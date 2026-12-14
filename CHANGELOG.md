@@ -8,3 +8,7 @@
 - Family website in six languages, QR codes, agent skills, the quality gate for pull requests.
 - Not verified: nothing has been sliced, printed or built by an adult; print times and grams are estimates; no translation has been read aloud by a native speaker.
 - The PDFs embed subsets of macOS system fonts (`NOTICE.md`).
+
+## Unreleased
+
+- First run of the pull-request checks on GitHub.
