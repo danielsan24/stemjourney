@@ -239,6 +239,14 @@ def check_origin(root):
             fail(f"{code}: redirect path {r!r} must be q/<code>")
 
 
+
+def _same_pixels(a, b):
+    """PNG files are compared by their pixels, not their bytes: the compressed stream that zlib writes differs
+    between platforms and library builds (first seen on GitHub's Linux runner), while the image is the same."""
+    from PIL import Image
+    ia, ib = Image.open(io.BytesIO(a)), Image.open(io.BytesIO(b))
+    return ia.mode == ib.mode and ia.size == ib.size and ia.tobytes() == ib.tobytes()
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(Path(__file__).resolve().parents[2]))
@@ -283,7 +291,7 @@ def main():
         p = root / rel
         if not p.is_file():
             fail(f"missing {rel}")
-        elif p.read_bytes() != data:
+        elif p.read_bytes() != data and not (str(rel).endswith(".png") and _same_pixels(p.read_bytes(), data)):
             fail(f"{rel} differs from what make_qr.py generates (run it again)")
     have = {str(p.relative_to(root)) for sub in ("site/qr", "site/q") for p in (root / sub).glob("*") if p.is_file()}
     # site/qr/index.html is the family site's QR page (tools/site/build_site.py), not a generated code file
