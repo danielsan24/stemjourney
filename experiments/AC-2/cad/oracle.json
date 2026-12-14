@@ -1,0 +1,405 @@
+{
+ "zero": "middle (axis) of the start post; every length along the board (x)",
+ "slot_90": 90.0,
+ "slot_60": 60.0,
+ "slot_30": 30.0,
+ "slot_top_edge_range_mm": {
+  "90": [
+   89.9,
+   90.1
+  ],
+  "60": [
+   59.9,
+   60.1
+  ],
+  "30": [
+   29.9,
+   30.1
+  ]
+ },
+ "slot_top_edge_range_bridge_S_mm": {
+  "90": [
+   89.75,
+   90.25
+  ],
+  "60": [
+   59.75,
+   60.25
+  ],
+  "30": [
+   29.75,
+   30.25
+  ]
+ },
+ "band_short": 60.0,
+ "band_long": 90.0,
+ "band_width": 8.0,
+ "post_neck_height_mm": 9.0,
+ "ear_distance": 30,
+ "ear_distance_note": "not a CAD number: the contract's listening position, kept",
+ "mass": 35,
+ "mass_g": 35,
+ "print_h": 1.1,
+ "plates_220": 1,
+ "plates_180": 1,
+ "post_A_mm": 120.0,
+ "post_B_mm": 150.0,
+ "post_A_sideways_mm": 10.0,
+ "post_B_sideways_mm": -10.0,
+ "post_neck_d_mm": 8.0,
+ "post_cap_d_mm": 12.0,
+ "post_height_mm": 12.7,
+ "bridge_top_edge_height_mm": 20.0,
+ "band_seat_foot_mm": 1.0,
+ "band_seat_highest_mm": 8.7,
+ "plucked_part_mm": {
+  "90": 90.0,
+  "60": 60.0,
+  "30": 30.0
+ },
+ "pluck_point_mm": {
+  "90": 45.0,
+  "60": 30.0,
+  "30": 15.0
+ },
+ "plucked_middle_height_mm": 10.5,
+ "half_of_60": true,
+ "steps_semitones_band_at_foot": {
+  "s90_60": 6.76,
+  "s60_30": 12.26,
+  "s90_30": 19.02,
+  "sAB_60": 3.98,
+  "stretch_A_90": 1.867,
+  "stretch_B_90": 2.233,
+  "middle_height_mm": {
+   "90": 10.5,
+   "60": 10.5,
+   "30": 10.5
+  }
+ },
+ "steps_semitones_band_at_lip": {
+  "s90_60": 6.91,
+  "s60_30": 12.11,
+  "s90_30": 19.02,
+  "sAB_60": 4.22,
+  "stretch_A_90": 1.804,
+  "stretch_B_90": 2.191,
+  "middle_height_mm": {
+   "90": 14.35,
+   "60": 14.35,
+   "30": 14.35
+  }
+ },
+ "procedure": "the child's procedure on the CAD: the bridge posed in each slot (M and S, both ways round, pushed to either side of the slot's play); its top edge's x read from the start post's axis; semitones from experiments/AC-2/model.py at nominal assumptions on the CAD numbers, with the band at the post foot (model seat) and climbed to the lip",
+ "profile_pluck": [
+  "no bridge: band on the board, a thup",
+  "bridge in slot 90: a note",
+  "slot 60: higher",
+  "slot 30: higher again (about the 60 note, one octave up)"
+ ],
+ "loads_model_estimate": {
+  "stretch_nominal_A_60": 1.85,
+  "stretch_max": 2.83,
+  "tension_nominal_N": 2.3,
+  "tension_max_N": 24.3,
+  "post_pull_max_N": 48.6,
+  "post_root_stress_MPa": 6.1,
+  "post_root_margin": 3.28,
+  "post_root_worst_post": "start",
+  "arm_mm": 6.75,
+  "arm_band_width_mm": 4.5,
+  "steepest_pull_deg": 32.3,
+  "post_root_stress_without_rib_MPa": 8.6,
+  "post_root_margin_without_rib": 2.33,
+  "post_root_stress_without_rib_pull_at_lip_top_MPa": 11.5,
+  "pla_across_layers_MPa_assumed": 20.0,
+  "skin_mm": 1.2,
+  "posts": {
+   "start": {
+    "rib_w_l_h_mm": [
+     2.4,
+     3.0,
+     3.0
+    ],
+    "stress_MPa": 6.1,
+    "worst_height_mm": 1.2,
+    "margin": 3.28,
+    "margin_pull_at_lip_top": 2.31,
+    "sections": [
+     {
+      "z_mm": 0.0,
+      "area_mm2": 32.6,
+      "I_mm4": 328.2,
+      "tension_fibre_mm": 5.2,
+      "stress_MPa": 6.0
+     },
+     {
+      "z_mm": 0.3,
+      "area_mm2": 31.9,
+      "I_mm4": 304.6,
+      "tension_fibre_mm": 5.07,
+      "stress_MPa": 6.03
+     },
+     {
+      "z_mm": 0.6,
+      "area_mm2": 31.2,
+      "I_mm4": 282.5,
+      "tension_fibre_mm": 4.94,
+      "stress_MPa": 6.07
+     },
+     {
+      "z_mm": 0.9,
+      "area_mm2": 30.5,
+      "I_mm4": 261.7,
+      "tension_fibre_mm": 4.82,
+      "stress_MPa": 6.09
+     },
+     {
+      "z_mm": 1.2,
+      "area_mm2": 29.7,
+      "I_mm4": 242.3,
+      "tension_fibre_mm": 4.69,
+      "stress_MPa": 6.1
+     },
+     {
+      "z_mm": 1.5,
+      "area_mm2": 29.0,
+      "I_mm4": 224.2,
+      "tension_fibre_mm": 4.57,
+      "stress_MPa": 6.1
+     },
+     {
+      "z_mm": 1.8,
+      "area_mm2": 28.3,
+      "I_mm4": 207.3,
+      "tension_fibre_mm": 4.45,
+      "stress_MPa": 6.08
+     },
+     {
+      "z_mm": 2.1,
+      "area_mm2": 27.6,
+      "I_mm4": 191.7,
+      "tension_fibre_mm": 4.33,
+      "stress_MPa": 6.05
+     },
+     {
+      "z_mm": 2.4,
+      "area_mm2": 26.9,
+      "I_mm4": 177.4,
+      "tension_fibre_mm": 4.21,
+      "stress_MPa": 5.99
+     },
+     {
+      "z_mm": 2.7,
+      "area_mm2": 26.2,
+      "I_mm4": 165.0,
+      "tension_fibre_mm": 4.11,
+      "stress_MPa": 5.89
+     },
+     {
+      "z_mm": 3.0,
+      "area_mm2": 25.6,
+      "I_mm4": 152.8,
+      "tension_fibre_mm": 4.0,
+      "stress_MPa": 5.79
+     }
+    ]
+   },
+   "A": {
+    "rib_w_l_h_mm": [
+     3.2,
+     5.0,
+     5.0
+    ],
+    "stress_MPa": 4.34,
+    "worst_height_mm": 0.5,
+    "margin": 4.61,
+    "margin_pull_at_lip_top": 3.25,
+    "sections": [
+     {
+      "z_mm": 0.0,
+      "area_mm2": 37.7,
+      "I_mm4": 560.2,
+      "tension_fibre_mm": 6.21,
+      "stress_MPa": 4.33
+     },
+     {
+      "z_mm": 0.5,
+      "area_mm2": 36.5,
+      "I_mm4": 501.2,
+      "tension_fibre_mm": 5.98,
+      "stress_MPa": 4.34
+     },
+     {
+      "z_mm": 1.0,
+      "area_mm2": 35.3,
+      "I_mm4": 446.8,
+      "tension_fibre_mm": 5.76,
+      "stress_MPa": 4.34
+     },
+     {
+      "z_mm": 1.5,
+      "area_mm2": 34.1,
+      "I_mm4": 396.8,
+      "tension_fibre_mm": 5.53,
+      "stress_MPa": 4.32
+     },
+     {
+      "z_mm": 2.0,
+      "area_mm2": 32.9,
+      "I_mm4": 350.9,
+      "tension_fibre_mm": 5.31,
+      "stress_MPa": 4.28
+     },
+     {
+      "z_mm": 2.5,
+      "area_mm2": 31.7,
+      "I_mm4": 309.1,
+      "tension_fibre_mm": 5.09,
+      "stress_MPa": 4.22
+     },
+     {
+      "z_mm": 3.0,
+      "area_mm2": 30.5,
+      "I_mm4": 271.3,
+      "tension_fibre_mm": 4.87,
+      "stress_MPa": 4.12
+     },
+     {
+      "z_mm": 3.5,
+      "area_mm2": 29.3,
+      "I_mm4": 237.2,
+      "tension_fibre_mm": 4.65,
+      "stress_MPa": 3.99
+     },
+     {
+      "z_mm": 4.0,
+      "area_mm2": 28.1,
+      "I_mm4": 206.6,
+      "tension_fibre_mm": 4.44,
+      "stress_MPa": 3.8
+     },
+     {
+      "z_mm": 4.5,
+      "area_mm2": 26.9,
+      "I_mm4": 179.7,
+      "tension_fibre_mm": 4.23,
+      "stress_MPa": 3.54
+     },
+     {
+      "z_mm": 5.0,
+      "area_mm2": 25.6,
+      "I_mm4": 152.8,
+      "tension_fibre_mm": 4.0,
+      "stress_MPa": 3.24
+     }
+    ]
+   },
+   "B": {
+    "rib_w_l_h_mm": [
+     3.2,
+     5.0,
+     5.0
+    ],
+    "stress_MPa": 4.34,
+    "worst_height_mm": 0.5,
+    "margin": 4.61,
+    "margin_pull_at_lip_top": 3.25,
+    "sections": [
+     {
+      "z_mm": 0.0,
+      "area_mm2": 37.7,
+      "I_mm4": 560.2,
+      "tension_fibre_mm": 6.21,
+      "stress_MPa": 4.33
+     },
+     {
+      "z_mm": 0.5,
+      "area_mm2": 36.5,
+      "I_mm4": 501.2,
+      "tension_fibre_mm": 5.98,
+      "stress_MPa": 4.34
+     },
+     {
+      "z_mm": 1.0,
+      "area_mm2": 35.3,
+      "I_mm4": 446.8,
+      "tension_fibre_mm": 5.76,
+      "stress_MPa": 4.34
+     },
+     {
+      "z_mm": 1.5,
+      "area_mm2": 34.1,
+      "I_mm4": 396.8,
+      "tension_fibre_mm": 5.53,
+      "stress_MPa": 4.32
+     },
+     {
+      "z_mm": 2.0,
+      "area_mm2": 32.9,
+      "I_mm4": 350.9,
+      "tension_fibre_mm": 5.31,
+      "stress_MPa": 4.28
+     },
+     {
+      "z_mm": 2.5,
+      "area_mm2": 31.7,
+      "I_mm4": 309.1,
+      "tension_fibre_mm": 5.09,
+      "stress_MPa": 4.22
+     },
+     {
+      "z_mm": 3.0,
+      "area_mm2": 30.5,
+      "I_mm4": 271.3,
+      "tension_fibre_mm": 4.87,
+      "stress_MPa": 4.12
+     },
+     {
+      "z_mm": 3.5,
+      "area_mm2": 29.3,
+      "I_mm4": 237.2,
+      "tension_fibre_mm": 4.65,
+      "stress_MPa": 3.99
+     },
+     {
+      "z_mm": 4.0,
+      "area_mm2": 28.1,
+      "I_mm4": 206.6,
+      "tension_fibre_mm": 4.44,
+      "stress_MPa": 3.8
+     },
+     {
+      "z_mm": 4.5,
+      "area_mm2": 26.9,
+      "I_mm4": 179.7,
+      "tension_fibre_mm": 4.23,
+      "stress_MPa": 3.54
+     },
+     {
+      "z_mm": 5.0,
+      "area_mm2": 25.6,
+      "I_mm4": 152.8,
+      "tension_fibre_mm": 4.0,
+      "stress_MPa": 3.24
+     }
+    ]
+   }
+  },
+  "bridge_down_max_N": 36.1,
+  "bridge_down_nominal_N": 3.5,
+  "start_rib_touch_swing_mm": 5.3
+ },
+ "cer_evidence": {
+  "lengths_mm": [
+   90,
+   60,
+   30
+  ],
+  "half_of_60": "30 is half of 60",
+  "expected_steps_semitones": {
+   "90_to_60": 6.76,
+   "60_to_30": 12.26
+  }
+ }
+}

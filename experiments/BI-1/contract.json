@@ -1,0 +1,887 @@
+{
+ "item": "BI-1",
+ "title": "A Drop that Magnifies",
+ "station": 26,
+ "next_station": 27,
+ "panels": 20,
+ "contract_note": "stage 1 run 7 (s1-r7-BI-1, 2026-12-10). Estimates only: no CAD, nothing bench-tested; effect sizes modelled (experiments/BI-1/model.py). make_figs.py sets L10N_LABELS = True. No English words inside comic art: every word in a bubble, caption or label unit.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 393.0 mm, instructions 678.2 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "A round drop of water on the phone's front camera makes small things look bigger, and a smaller, more curved drop makes them look bigger still.",
+ "variable": "the drop: one drop from end 1 (one dot, wide tip) or from end 2 (two dots, thin tip) of the drop stick",
+ "explorers_question": "Can one drop of water turn a phone into a microscope?",
+ "answer": {
+  "statement": "The small drop from end 2 makes the salt grains and the stripes look about 2 to 3 times bigger on the screen than the wide drop from end 1; it shows a smaller patch and is sharp only with the frame lower, closer to the drop.",
+  "tokens": [
+   "(?i)\\b(end 2|small(er|est)?|tin(y|ier|iest)|narrow)\\b[^.?]{0,40}\\b(bigger|biggest|larger|magnif\\w*)\\b(?!\\?)",
+   "(?i)\\b(end 1|big(ger)?|wide|large)\\b drop[^.?]{0,40}\\b(smaller|less|not as big)\\b(?!\\?)",
+   "(?i)\\b(2|3|two|three) times bigger\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bmore curved\\b",
+   "(?i)\\b(curv\\w+|round\\w*)[^.]{0,30}\\bbends?\\b",
+   "(?i)\\bbends? (the )?light\\b",
+   "(?i)\\brefract\\w*\\b",
+   "(?i)\\bfocal\\b",
+   "(?i)\\bacts? like a lens\\b"
+  ],
+  "symbols": [
+   "result-drops",
+   "why-drop",
+   "contrast-drops",
+   "logbook-filled"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the set-up, the two ends of the drop stick and their drops side by side as options, a blurry screen (the designed failure), an empty table and the guess cards; never which drop gives the bigger picture, never a magnified screen next to a named drop, never a filled table"
+ },
+ "story_need": {
+  "problem": "Signora Rosa's two kitchen jars have lost their labels. One holds salt, one sugar; nobody may taste them, and through the Looker and her reading glasses both are 'just white dots'.",
+  "resolved_by": "the child's result: the small drop from end 2 shows the grains big enough to see their shapes; jar 1's grains are little boxes, so jar 1 is salt (jar 1 = salt in frame 1, jar 2 = sugar in frame 2)",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)\\bend 2\\b[^.]{0,60}\\bboxes\\b",
+  "setups": [
+   {
+    "id": "white_dots",
+    "regex": "(?i)just white dots",
+    "page": 4
+   },
+   {
+    "id": "no_tasting",
+    "regex": "(?i)nobody tastes",
+    "page": 4
+   },
+   {
+    "id": "salt_boxes",
+    "regex": "(?i)salt grains are (tiny|little) boxes",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "end 1",
+   "reason": "It's the biggest drop. Big drop, big picture!",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: end 1"
+  },
+  {
+   "who": "mira",
+   "guess": "the same",
+   "reason": "It's the same water. About 10 times bigger, both.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: the same"
+  },
+  {
+   "who": "pia",
+   "guess": "end 2",
+   "reason": "Like Teo's magnifier.",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)my guess: end 2"
+  }
+ ],
+ "recall": {
+  "sentence": "Pinhole camera: light goes in straight lines. / Grating glasses: light changed direction!",
+  "regex": "(?i)grating glasses: light changed direction"
+ },
+ "parts": [
+  {
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "qty": 1,
+   "id": "stage",
+   "name": "stage",
+   "role": "deck that rests on the phone's front on two feet (the plate's two sides) either side of the camera dot, a 28 mm window over the dot, rails for the slider, end walls and posts that hold one frame straight above the window"
+  },
+  {
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "qty": 1,
+   "id": "focus_slider",
+   "name": "focus slider",
+   "role": "U-shaped double ramp under the frame's four bumps: lifts the film level from 2 to 15 mm above the glass, 0.25 mm per mm of push (52 mm of push); S variant if it sticks"
+  },
+  {
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "qty": 1,
+   "id": "frame_1",
+   "name": "frame 1",
+   "role": "sample frame, one dot: salt sealed between two layers of cling film"
+  },
+  {
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "qty": 1,
+   "id": "frame_2",
+   "name": "frame 2",
+   "role": "sample frame, two dots: sugar sealed between two layers of cling film"
+  },
+  {
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "qty": 1,
+   "id": "stripe_frame",
+   "name": "stripe frame",
+   "role": "frame with 19 printed stripes 1.0 mm apart across its 20 mm window (pitch from the CAD)"
+  },
+  {
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "qty": 1,
+   "id": "drop_stick",
+   "name": "drop stick",
+   "role": "stick 90 mm long: end 1 (one dot) round tip 4 mm, end 2 (two dots) thin tip 1.5 mm; each lifts one drop from the pot"
+  }
+ ],
+ "variants": [
+  {
+   "id": "slider_s",
+   "name": "S slider",
+   "for": "focus slider too tight in the stage",
+   "fix_regex": "(?i)\\bS slider\\b"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "a smartphone with a front (selfie) camera",
+    "qty": "1, with a front (selfie) camera; with its case 62 to 85 mm wide (not measured; the phone check on page 2 rules out a phone that does not fit)"
+   },
+   {
+    "item": "water",
+    "qty": "a little, in a yoghurt pot"
+   },
+   {
+    "item": "yoghurt pots",
+    "qty": "1, for the water"
+   },
+   {
+    "item": "kitchen salt",
+    "qty": "a pinch"
+   },
+   {
+    "item": "sugar",
+    "qty": "a pinch"
+   },
+   {
+    "item": "cling film",
+    "qty": "4 pieces, about 8 × 5 cm"
+   },
+   {
+    "item": "tape",
+    "qty": "a roll"
+   },
+   {
+    "item": "paper",
+    "qty": "kitchen paper, 4 sheets (under the phone, wiping)"
+   },
+   {
+    "item": "a ruler",
+    "qty": "9-12 only: millimetre marks"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "write it or say it (both bands; recording is write-or-say, spec section 8)"
+   },
+   {
+    "item": "journey map",
+    "why": "mark circle 26"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "paper",
+    "why": "a torn edge to look at (your choice)"
+   },
+   {
+    "item": "string",
+    "why": "a sample you choose"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "gap1_hi",
+   "what": "expected stripe gap on screen, end 1 (upper end)",
+   "unit": "mm",
+   "tolerance": 3.0,
+   "booklet_regex": "(?i)stripe gap with end 1: about \\d+ to (\\d+) mm",
+   "page": 10
+  },
+  {
+   "id": "gap2_hi",
+   "what": "expected stripe gap on screen, end 2 (upper end)",
+   "unit": "mm",
+   "tolerance": 6.0,
+   "booklet_regex": "(?i)with end 2: about \\d+ to (\\d+) mm",
+   "page": 10
+  },
+  {
+   "id": "stripe_pitch",
+   "what": "printed stripe pitch on the stripe frame",
+   "unit": "mm",
+   "tolerance": 0.05,
+   "booklet_regex": "(?i)stripes are printed (\\d+) mm apart",
+   "page": 10
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "all blurry (the slider pushed all the way in: the designed failure)",
+   "recovery": "move the focus slider slowly, a little at a time, both ways",
+   "fix_regex": "(?i)move the focus slider slowly"
+  },
+  {
+   "symptom": "the screen shows the ceiling, nothing magnified",
+   "recovery": "the drop is not on the camera dot: wipe it and put a new drop on the dot",
+   "fix_regex": "(?i)new drop on the dot"
+  },
+  {
+   "symptom": "water touched the film",
+   "recovery": "lift the frame, wipe the drop and the film with kitchen paper, start with a new drop",
+   "fix_regex": "(?i)wipe the drop and the film"
+  },
+  {
+   "symptom": "too dark",
+   "recovery": "move nearer the window",
+   "fix_regex": "(?i)nearer the window"
+  },
+  {
+   "symptom": "letters or grains look reversed",
+   "recovery": "the selfie camera's mirror; it does not change the size",
+   "fix_regex": "(?i)selfie camera's mirror"
+  },
+  {
+   "symptom": "the slider sticks (too tight)",
+   "recovery": "the grown-up prints the S slider before the next session",
+   "fix_regex": "(?i)S slider"
+  },
+  {
+   "symptom": "a part cracks",
+   "recovery": "stop; wipe the phone dry; put the parts away; a new part is printed before the next session",
+   "fix_regex": "(?i)put the parts away"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*drop stick)(?=[^.]*focus slider)(?=[^.]*stage)(?=[^.]*frames)",
+   "why": "F/N, GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away and reprint the part",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[^.]*snapped tip of the drop stick)",
+   "why": "F13"
+  },
+  {
+   "id": "printed_30mm",
+   "page": 3,
+   "regex": "(?i)every printed part is at least 30 mm long",
+   "why": "F13, GUIDANCE 7.3"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job\\. print in a ventilated room; children stay away from the running printer",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "no_tasting",
+   "page": 2,
+   "regex": "(?i)nothing is eaten or drunk after use in an experiment",
+   "why": "F4, GUIDANCE 7.1"
+  },
+  {
+   "id": "grains_sealed",
+   "page": 2,
+   "regex": "(?i)the grains are sealed in",
+   "why": "F13 (grains trapped), F4"
+  },
+  {
+   "id": "phone_check",
+   "page": 2,
+   "regex": "(?i)both feet sit on the phone and the camera dot shows inside the window",
+   "why": "LESSONS 57 (item size check)"
+  },
+  {
+   "id": "water_phone",
+   "page": 3,
+   "regex": "(?i)one drop at a time, only on the camera dot, never near the charging port, the speaker or the buttons\\. wipe spills at once",
+   "why": "F16, GUIDANCE 7.3 spills"
+  },
+  {
+   "id": "wet_floor",
+   "page": 3,
+   "regex": "(?i)water on the floor makes it slippery",
+   "why": "F16, GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*drop stick)(?=[^.]*stage)(?=[^.]*focus slider)(?=[^.]*frame)(?=[^.]*water runs)",
+   "why": "F17, LESSONS 54"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "regex": "(?i)you do:.*the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "cannot_do_step",
+   "page": 3,
+   "regex": "(?i)a child who cannot hold the drop stick steady",
+   "why": "run-7 lesson: option for a child who cannot do a physical step"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*one drop at a time",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)clean-up \\(3 min\\)",
+   "why": "F"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "N"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)\\b(guess|pick)\\b",
+   "why": "G"
+  },
+  {
+   "id": "drop_repeat_p7",
+   "page": 7,
+   "regex": "(?i)one drop at a time, only on the camera dot, never near the charging port, the speaker or the buttons\\. wipe spills at once",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "drop_repeat_p8",
+   "page": 8,
+   "regex": "(?i)one drop at a time, only on the camera dot, never near the charging port, the speaker or the buttons\\. wipe spills at once",
+   "why": "12a"
+  },
+  {
+   "id": "drop_repeat_p9",
+   "page": 9,
+   "regex": "(?i)one drop at a time, only on the camera dot, never near the charging port, the speaker or the buttons\\. wipe spills at once",
+   "why": "12a"
+  },
+  {
+   "id": "cannot_do_repeat_p7",
+   "page": 7,
+   "regex": "(?i)a child who cannot hold the drop stick steady",
+   "why": "run-7 lesson"
+  },
+  {
+   "id": "no_taste_repeat_p8",
+   "page": 8,
+   "regex": "(?i)nobody tastes the salt or the sugar",
+   "why": "12a"
+  },
+  {
+   "id": "unit_stripe_gap",
+   "page": 8,
+   "regex": "(?i)stripe gap\\W+= on the screen, from the middle of one dark stripe to the middle of the next",
+   "why": "run-7 lesson: define every counted unit"
+  },
+  {
+   "id": "unit_times_bigger",
+   "page": 10,
+   "regex": "(?i)times bigger = the stripe gap on the screen",
+   "why": "run-7 lesson: define every counted unit"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show someone",
+   "why": "H"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 26",
+   "why": "need"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)grating glasses: light changed direction",
+   "why": "H"
+  },
+  {
+   "id": "r1_K_slider_first",
+   "page": 7,
+   "regex": "(?i)push the focus slider into the stage, all the way",
+   "why": "K r1: slider in before the frame"
+  },
+  {
+   "id": "r1_N_evidence",
+   "page": 3,
+   "regex": "(?i)did anything you saw change your guess",
+   "why": "N r1"
+  },
+  {
+   "id": "r1_N_resume",
+   "page": 3,
+   "regex": "(?i)at step 17 push the focus slider in",
+   "why": "N r1"
+  },
+  {
+   "id": "r1_G_trials",
+   "page": 10,
+   "regex": "(?i)read each stripe gap three times",
+   "why": "G r1: repeated trials 9-12"
+  },
+  {
+   "id": "r1_G_p13",
+   "page": 13,
+   "regex": "(?i)which drop made the bigger picture on your phone",
+   "why": "G r1"
+  },
+  {
+   "id": "r1_C_drop_choice",
+   "page": 10,
+   "regex": "(?i)choose the drop: end 1 or end 2",
+   "why": "C r1, spec section 2"
+  },
+  {
+   "id": "r1_B_pencil",
+   "page": 2,
+   "regex": "(?i)a pencil \\(write it or say it\\)",
+   "why": "B r1"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/card-end1.svg",
+   "illustrations/card-end2.svg",
+   "illustrations/card-same.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover (a phone and a drop; no magnified screen)"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom (part tiles)",
+    "needed",
+    "nice",
+    "grownup: plan, print, test fit, sample frames + no tasting, phone check"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "session set-up",
+    "water and the phone + supervision + who does what + cannot-do option",
+    "inspect + stop if + bin bits",
+    "younger children",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "hook: Rosa's unlabelled jars, nobody tastes, 'just white dots' through the Looker",
+    "Explorer's Question"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "Ines: salt grains are little boxes",
+    "the drop on the lid (CH-1 next pull) + recall: grating glasses",
+    "the drop stick's two ends"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses (end 1 / the same / end 2), surface reasons",
+    "reader picks a card or writes a guess"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "set-up steps 1-6, drop/phone line and cannot-do option in full"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "Try it 1: blurry first (designed failure), focus, stripe frame; drop line and no-tasting in full",
+    "stripe gap unit",
+    "guess cards"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "Try it 2: end 2, fair test; drop line in full",
+    "If it doesn't work"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find + table",
+    "9-12 logbook (times bigger defined, CER)",
+    "your-choice sample",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "characters' blurry first look and slow focusing",
+    "their two drops: end 2 bigger",
+    "why it works (6-8 contrast picture / 9-12 CER)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "story return: end 2 shows boxes in jar 1: salt",
+    "Best wrong guess (Mira's 'the same')",
+    "next pull (black felt-tip spreading on wet paper)"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "show someone",
+    "mark the map circle 26",
+    "stamp: small round drop under a big salt box"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "page-12 activity C: find and count the tiny things that only show close up",
+    "Try this too (9-12): a drop between end 1 and end 2"
+   ],
+   "optional": [
+    "decoration"
+   ]
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "stripe pitch on the stripe frame (1.0 mm)",
+   "used_in": [
+    "page 10 logbook",
+    "page 10 What to expect",
+    "model.py pitch"
+   ]
+  },
+  {
+   "quantity": "drop stick tip diameters (end 1 about 4 mm, end 2 about 1.5 mm)",
+   "used_in": [
+    "model.py d1, d2",
+    "page 7 step 3",
+    "page 9 step 15"
+   ]
+  },
+  {
+   "quantity": "focus slider range (film 2 to 15 mm above the glass)",
+   "used_in": [
+    "model.py film_height",
+    "page 8 steps 8-9",
+    "page 9 step 18 and help row"
+   ]
+  },
+  {
+   "quantity": "stage foot spacing and window width (phones 62 to 85 mm wide)",
+   "used_in": [
+    "page 2 Needed row",
+    "page 2 phone check",
+    "page 7 step 5"
+   ]
+  },
+  {
+   "quantity": "focus slider lift rate (0.25 mm per mm of push, 52 mm of push; stage 2A)",
+   "used_in": [
+    "page 8 steps 7-8",
+    "cad/oracle.json lift_per_mm_push"
+   ]
+  },
+  {
+   "quantity": "camera dot within 7.5 mm of the phone's centre line on a 62 mm phone (stage 2A)",
+   "used_in": [
+    "page 2 phone check"
+   ]
+  }
+ ],
+ "glossary": {
+  "drop": [
+   "droplet",
+   "blob",
+   "bead"
+  ],
+  "stripe gap": [
+   "spacing",
+   "line gap",
+   "distance between lines"
+  ],
+  "times bigger": [
+   "zoom",
+   "power",
+   "magnification"
+  ],
+  "focus slider": [
+   "wedge",
+   "ramp",
+   "height wedge"
+  ],
+  "sharp": [
+   "in focus",
+   "focused"
+  ],
+  "camera dot": [
+   "lens hole",
+   "camera hole",
+   "selfie lens"
+  ],
+  "stage": [
+   "bridge",
+   "holder"
+  ],
+  "frame": [
+   "slide",
+   "sample holder"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the days before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "test_fit_slider",
+   "when": "right after printing",
+   "regex": "(?i)print the S slider"
+  },
+  {
+   "id": "sample_frames",
+   "when": "the day before",
+   "regex": "(?i)sample frames \\(10 min\\), the day before"
+  },
+  {
+   "id": "phone_check",
+   "when": "the day before",
+   "regex": "(?i)phone check \\(2 min\\)"
+  },
+  {
+   "id": "session_setup",
+   "when": "the day itself",
+   "regex": "(?i)session day \\(2 min\\)"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 12"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)pour the water down the sink and rinse the yoghurt pot"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)keep the stage, the slider, the drop stick and the stripe frame"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "A round drop of water makes small things look bigger. A smaller, rounder drop makes them look bigger still.",
+   "true_for": [
+    "end_1",
+    "end_2"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_a",
+   "text": "Light changes direction where it goes from air into the water and out again. A curved drop bends the light like a lens.",
+   "true_for": [
+    "end_1",
+    "end_2"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_b",
+   "text": "The small drop's top is more curved, so it bends the light more. The picture is bigger, and you see a smaller patch. The frame must sit closer to the drop to be sharp.",
+   "true_for": [
+    "end_2 (against end_1)"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_not_bigger",
+   "text": "A bigger drop does not give a bigger picture. Its top is flatter, so it bends the light less.",
+   "true_for": [
+    "end_1"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 8 step 9, page 9 step 18 (sliding the focus slider)",
+   "part": "focus slider (no load; moving part, light)",
+   "load_off_by": "nobody: nothing is loaded",
+   "hands_away": "fingers stay off the drop and the window",
+   "hands": {
+    "child": 2,
+    "grown-up": 0
+   }
+  },
+  {
+   "where": "page 9 step 14 (wiping the drop)",
+   "part": "water on the phone",
+   "load_off_by": "grown-up wipes with kitchen paper",
+   "hands_away": "child's hands off the phone while it is wiped",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 10 What to expect",
+   "text": "Stripe gap with end 1: about 5 to 10 mm",
+   "model_output": "g1 = 6.9 mm nominal, p05-p95 4.3-9.9 mm; booklet uses oracle.json gap1 5-10, gap2 12-26 (2C fix)",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "With end 2: about 12 to 26 mm, usually 2 to 3 times the end 1 gap",
+   "model_output": "g2 = 17.2 mm nominal, p05-p95 10.4-25.8 mm; ratio 2.5 (1.5-4.0); booklet uses oracle.json gap1 5-10, gap2 12-26 (2C fix)",
+   "result": "ok"
+  },
+  {
+   "where": "science why_912_b",
+   "text": "the small drop must sit closer to be sharp",
+   "model_output": "h2 = 3.7 mm < h1 = 9.0 mm above the glass",
+   "result": "ok"
+  },
+  {
+   "where": "page 12 story return",
+   "text": "end 2 shows salt grains as boxes; end 1 'still small'",
+   "model_output": "salt2 = 6.9 mm on screen (4.2-10.1) vs salt1 = 2.7 mm (1.7-3.9)",
+   "result": "ok"
+  },
+  {
+   "where": "page 8 step 7 (designed failure)",
+   "text": "slider all the way in: all blurry",
+   "model_output": "sharp film heights 2.4-14.3 mm over all homes; slider top 15 mm; depth of field under 1 mm",
+   "result": "ok"
+  },
+  {
+   "where": "contrast verdict",
+   "text": "the child sees end 2 bigger",
+   "model_output": "clear 76.8 %, marginal 22.0 %, not visible 1.2 % of 1000 simulated homes; end 2 bigger in 100 %",
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{"judge":"E","item":"LO-2","round":1,"score":3,"carried_from_round":null,
+"evidence":[
+"E5.1 met: Rosa's locked tin has a two-digit dial and a tag of four dark/light circles (p4 panels 2-3); only by counting with the printed wheels do the children turn 1 0 1 1 into 11 (p12 panels 17-18) and the tin opens. Without the experiment the story has no resolution.",
+"E5.2/E5.3 met: story.md has reading_blocks with readers, reading_qualitative notes per child block, and a generated reading_check (ok:true, no flags). The comic is measured against the stricter 6-8 limits (max 12 words per sentence, FK <= 2.9); the 9-12 blocks are <= 148 words per page and FK <= 5.3.",
+"E5.4 mostly met: the children guess first (p6 panels 9-12), Teo spots the wrong start (p11 panel 14: 'Look at turn 0.'), Pia reads turn 8, Mira decodes 1 0 1 1. Ines states the dark=1 code convention (p5 panel 8) but not the science.",
+"E-names check passes: page 2 has a Who's who strip with a face and name for Mira, Teo, Pia, Coil, Signora Ines and Signora Rosa; all six are named in captions or bubbles by p5 panel 6.",
+"Plain-English check fails at p11 panel 16: 'Not one slower. Good wrong guess!' answers a guess ('one slower') that nobody makes anywhere in the comic, which breaks the HUMAN_DIRECTIVES 12 plain-English line.",
+"Plain-English check fails at p4 panel 3: the caption 'Coil the snail reads the tag. \"The number is what the wheels say.\"' presents a quote with no speaker. The tag in the picture shows only circles, and the bible (section 2) says Coil never speaks.",
+"Plain-English is unclear at p4 panels 2 and 4: 'Two number wheels' (the tin's dial) and then Teo's 'Which wheels? No numbers!' mix up the dial's wheels and the tag's circles before the counter's wheels appear on p5.",
+"Teo's reason on p6 panel 9 ('Same wheel, so they change together') is not a reason a reader can follow, and his wrong guess is never resolved in the story; only Mira's and Pia's guesses are checked on p11.",
+"Register is warm and never sarcastic, but the humour is thin (E3.2): the only light moments are 'Oops. Not a fair start.' and Coil's '?'. Neither Ines's question-for-a-question habit nor the Guess-then-Go fist tap from the bible appears.",
+"The Next Pull (p12 panel 20, the railing's shadow and 'Could the sun be a clock too?') is specific and pulls to the next puzzle; Coil is in the panel.",
+"No resemblance to the comparison-set mascots or the supplementary characters; no talking down; the language is action-focused."
+],
+"blocking_fixes":[
+"content/LO-2/illustrations/make_comic.py, panel 16 (p11): replace 'Not one slower. Good wrong guess!' with a line that answers a guess actually made, e.g. Teo: 'Not all together. My guess was wrong, and now I know why!' (this also resolves his p6 panel 9 guess).",
+"content/LO-2/illustrations/make_comic.py, panel 3 (p4): make the line's source plain. Either print 'THE NUMBER IS WHAT THE WHEELS SAY' on the drawn tag and change the caption to 'The tag says: the number is what the wheels say.', or give the line to a named child in a bubble. Coil must not appear to speak.",
+"content/LO-2/illustrations/make_comic.py, panels 2 and 4 (p4): name the objects so they cannot be mixed up. Panel 2: 'The lock has two number wheels. It won't open!'. Panel 4, Teo: 'The tag has circles, not numbers!'.",
+"content/LO-2/illustrations/make_comic.py, panel 9 (p6): give Teo a reason a reader can follow, e.g. 'My guess: after 1 turn. One crank turns them all at once.'",
+"content/LO-2/illustrations/make_comic.py, one of panels 10-14 (p6 or p11): add one beat of the bible's humour, such as Ines answering with a question ('What do you think will happen?') at Guess first, or the Guess-then-Go fist tap, so the register is not flat (E3.2 -> E5.5)."
+],
+"non_blocking":[
+"p5 panel 5: the lentil-board recall works without the earlier adventure because the drawing shows the two ways; keep it.",
+"p11 panel 15: the caption 'All set to 0. Count again.' sits at the bottom of the panel but happens first. Move it to the top-left."
+],
+"confidence":"med"}

@@ -1,0 +1,719 @@
+# MC-1 — translation units for 'it'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init MC-1 it
+meta:
+  exp_id: MC-1
+  lang: it
+  revised: true
+  read_aloud: false
+  translated: '2026-11-20'
+  scope: complete
+  stage: passed
+units:
+- id: s.title
+  kind: title
+  src: Gear Teeth Count
+  tgt: Conta i denti!
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 2 · The Hum Room · MC-1 Machines</p>
+  tgt: <p class="adv">Avventura 2 · La Stanza del Ronzio · MC-1 Macchine</p>
+  note: '2026-11-26: A1 mini note / topic code / MC-3 Q-021 wording, orchestrator (HUMAN_DIRECTIVES 15, Q-024)'
+- id: s.p01.02
+  kind: para
+  src: Gear Teeth Count
+  tgt: Conta i denti!
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: A big gear turns once. How many times does the small gear turn?
+  tgt: Un ingranaggio grande fa un giro. Quanti giri fa quello piccolo?
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: '**Printed (size M):** 8 parts, about 67.6 g (`experiments/MC-1/cad/out/`). Top-up: none. Spare sizes (under 9 g each; all together about 16 g) only if the fix box on page 7 asks. **Needed from home:** nothing. The printed parts are all you need. **Nice to have:**'
+  tgt: '**Da stampare (taglia M):** 8 pezzi, circa 67,6 g (`experiments/MC-1/cad/out/`). Da comprare: niente. Taglie extra (meno di 9 g l''una, circa 16 g in tutto) solo se lo chiede il riquadro a pagina 7. **Da casa serve:** niente. Bastano i pezzi stampati. **Utile, non necessario:**'
+- id: s.p02.03
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.04
+  kind: para
+  src: '**Stay with the child for the whole session:** 40 min (6–8) or 50 min (9–12). Essential: up to page 11. Pause after the Build or Try it. 9–12: the Claim-Evidence-Reasoning (CER) on page 8 can wait.'
+  tgt: '**Resta con la ragazza o il ragazzo tutto il tempo:** 40 min (6–8 anni) o 50 min (9–12). Essenziale: fino a pagina 11. Pausa dopo «Costruisci» o «Prova». 9–12: l''Affermazione-Prove-Ragionamento (pagina 8) può aspettare.'
+  note: 'rev: safety actor restored (who to stay with)'
+- id: s.p02.05
+  kind: para
+  src: '**Missed adventure 1?** Every step is pictured. No big map yet? Print `dist/pdf-a3/journey_map.pdf` at A3 or on two taped A4 sheets.'
+  tgt: '**Saltata l''avventura 1?** Ogni passo è illustrato. Niente mappa? Stampa `dist/it-IT/pdf-a3/journey_map.pdf` in A3 (o 2 A4).'
+- id: s.p02.06
+  kind: para
+  src: '**Print the week before:** 2.2 h, 67.6 g of PLA, in a ventilated room, away from the children (the only mains device). A1 mini: `cad/out/a1mini/`. **Straight after printing (5 min):** check each pin clicks in, each gear spins freely, and the pair and the train turn together. Stiff or loose? Reprint now (10–25 min). The knob is loose on purpose: it pops out, it does not snap. **On the day:** remove strings and any first-layer lip; use a clear, flat table. One colour? Outline the small gear''s arrow.'
+  tgt: '**Stampa la settimana prima:** 2,2 h, 67,6 g di PLA, stanza ventilata, bambini lontani (unico apparecchio a corrente). A1 mini: `cad/out/a1mini/`. **Subito dopo (5 min):** controlla: ogni perno fa clic, ogni ingranaggio gira libero, coppia e treno girano insieme. Duro o lasco? Ristampa subito (10–25 min). Pomello lasco apposta: si sfila, non si spezza. **Quel giorno:** togli fili e sbavature; tavolo libero e piano. Un colore? Ripassa la freccia piccola.'
+  note: 'rev: now restored | 2026-11-26: A1 mini note / topic code / MC-3 Q-021 wording, orchestrator (HUMAN_DIRECTIVES 15, Q-024) | 2026-11-26 layout fixer: trimmed for fit | 2026-11-26 fixer r2: ''controlla'' restores the verb ''check'' (N minor; coordinator); ''Un colore?'' condensed so page 2 holds'
+- id: s.p02.07
+  kind: para
+  src: '**Hazards:** no flame, heat, water, chemicals, magnets or batteries. The teeth can pinch a fingertip: turn by the knob only, fingers away from where the teeth meet; slowly, except the one fast spin on page 7.'
+  tgt: '**Pericoli:** niente fiamme, calore, acqua, sostanze chimiche, calamite, batterie. I denti possono pizzicare un dito: si gira solo dal pomello, dita lontane da dove i denti si incontrano; piano, tranne l''unico giro veloce di pagina 7.'
+  note: 'rev: where the teeth meet, not any teeth'
+- id: s.p02.08
+  kind: para
+  src: |-
+    - **Small parts:** every part is at least 30 mm, but pins and knob could still choke a toddler: keep them in a lidded pot, away from under-3s. No test objects (coins, beads, marbles).
+    - **Check before every session:** pin tails and gear teeth. Cracked or snapped? Bin the small piece at once; reprint.
+    - **Stop and check** if a gear sticks, wobbles or needs force (fix box, page 7).
+    - **Gear hunt:** stay with them; open nothing; bicycles: look, don't turn.
+  tgt: |-
+    - **Pezzi piccoli:** tutti di almeno 30 mm, ma perni e pomello possono soffocare un bambino piccolo: tienili in un vasetto chiuso, lontano dai minori di 3 anni. Niente oggetti di prova (monete, perline, biglie).
+    - **Prima di ogni uso controlla** linguette dei perni e denti. Crepati o spezzati? Butta subito il pezzetto e ristampa.
+    - **Fermati e controlla** se un ingranaggio si blocca, traballa o va forzato (riquadro a pagina 7).
+    - **Caccia agli ingranaggi:** resta con loro; non aprite niente; bici: si guarda, non si gira.
+  note: 'rev: safety imperative keep restored; gender va forzato; fix box named'
+- id: s.p02.09
+  kind: para
+  src: '**You do:** printing, reprints, reading the steps aloud (6–8), pulling pins out (squeeze the tail tips). **The child does:** building (you help if a pin won''t click), guessing, turning, counting, saying or writing the results.'
+  tgt: '**Fai tu:** stampa, ristampe, leggere i passi a voce alta (6–8), togliere i perni (stringi le linguette). **Ragazza o ragazzo:** costruisce (aiuti se un perno non fa clic), indovina, gira, conta, dice o scrive i risultati.'
+  note: 'rev: aloud restored'
+- id: s.p02.10
+  kind: para
+  src: '**Ask, don''t tell:** at the guess (page 5): "Why do you think so?" Let the fast spin happen, then: "How could we count fairly?" Hint: "Watch only the small arrow." Don''t say the answer. A wrong guess? "What did the count teach you?" Before page 11: "Why 3? Show me with the teeth." 9–12: help only when asked.'
+  tgt: '**Chiedi, non spiegare:** a pagina 5: «Perché pensi così?» Lascia fare il giro veloce, poi: «Come contare in modo giusto?» Aiuto: «Guarda solo la freccia piccola.» Non dire la risposta. Previsione sbagliata? «Che cosa ti ha insegnato il conto?» Prima di pagina 11: «Perché 3? Fammelo vedere coi denti.» 9–12: aiuta solo se richiesto.'
+  note: 'rev: fairly restored (bene = well)'
+- id: s.p02.11
+  kind: para
+  src: '**Expect:** opposite ways; big gear once, small gear 3 times (45 ÷ 15). Middle gear in: still 3, the same way as the big gear. Knob in the 30: small gear 2. 45 turning, 30 counted: 1½. **Words:** *gear*, a wheel with teeth; *turn*, the arrow back to its triangle; *gear ratio* (9–12), 3 to 1 here. **Clean-up:** parts in the pot (back in adventures 3, 5, 6 and later).'
+  tgt: '**Aspettati:** versi opposti; grande 1 giro, piccolo 3 (45 : 15). Ingranaggio in mezzo: sempre 3, verso del grande. Pomello nel 30: piccolo 2. Gira il 45, conta il 30: 1½. **Parole:** *ingranaggio*, ruota con i denti; *giro*, la freccia torna al triangolo; *rapporto di trasmissione* (9–12), qui 3 a 1. **Alla fine:** pezzi nel vasetto (servono nelle avventure 3, 5, 6…).'
+  note: 'rev: which gear does 2 made explicit'
+- id: s.p05.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p05.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first, then try! **Ages 6–8:** Which way will the small gear turn? Point to A or B.
+  tgt: <span class="reader">legge un grande</span> Prima indovina, poi prova! **6–8 anni:** In che verso girerà l'ingranaggio piccolo? Indica A o B.
+- id: s.p05.03
+  kind: para
+  src: '**A** the same way'
+  tgt: '**A** nello stesso verso'
+- id: s.p05.04
+  kind: para
+  src: '**B** the opposite way'
+  tgt: '**B** nel verso opposto'
+- id: s.p05.05
+  kind: para
+  src: 'The big gear turns once. How many times will the small one turn? **1, 2 or 3?** Will a middle gear make it faster? Say your guess, or circle it: **A · B** and **1 · 2 · 3**.'
+  tgt: 'L''ingranaggio grande fa un giro. Quanti giri farà il piccolo? **1, 2 o 3?** Un ingranaggio in mezzo lo farà andare più veloce? Di'' la tua previsione, o cerchiala: **A · B** e **1 · 2 · 3**.'
+- id: s.p05.06
+  kind: para
+  src: '**Ages 9–12:** Count the teeth: 45 on the big gear, 15 on the small one. Before you build, write your guess in the Logbook (page 8, row 1). Or say it to your grown-up. "If the big gear turns once, the small gear turns __ times, because …" Will Mira''s middle gear make it faster?'
+  tgt: '**9–12 anni:** Conta i denti: 45 sull''ingranaggio grande, 15 sul piccolo. Prima di costruire, scrivi la tua previsione nel Diario (pagina 8, riga 1). Oppure dilla a un grande. «Se l''ingranaggio grande fa un giro, il piccolo fa __ giri, perché …» L''ingranaggio in mezzo di Mira lo farà andare più veloce?'
+- id: s.p06.01
+  kind: para
+  src: Build it
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: '**1.** Gear first, then the board! Slide the big gear onto a pin, number 45 on top.'
+  tgt: '**1.** Prima l''ingranaggio, poi la base! Infila l''ingranaggio grande su un perno, con il numero 45 in alto.'
+- id: s.p06.03
+  kind: para
+  src: '**2.** Push its pin into the hole by triangle **45**. Click! Turn the gear so its arrow points at the triangle. The white box names the hole.'
+  tgt: '**2.** Spingi il perno nel foro accanto al triangolo **45**. Clic! Gira l''ingranaggio finché la freccia punta al triangolo. Il riquadro bianco dice il nome del foro.'
+- id: s.p06.04
+  kind: para
+  src: '**3.** Slide the small gear onto a pin.'
+  tgt: '**3.** Infila l''ingranaggio piccolo su un perno.'
+- id: s.p06.05
+  kind: para
+  src: '**4.** Point its arrow (the cut-out) at triangle **15** (see the circle). Push the pin into hole **15**. Click!'
+  tgt: '**4.** Punta la sua freccia (la tacca) verso il triangolo **15** (guarda il cerchio). Spingi il perno nel foro **15**. Clic!'
+- id: s.p06.06
+  kind: para
+  src: '**5.** Put the knob into the big gear''s small hole. It is loose on purpose: if it pops out, put it back.'
+  tgt: '**5.** Metti il pomello nel foro piccolo dell''ingranaggio grande. Ha gioco apposta: se si sfila, rimettilo.'
+- id: s.p06.07
+  kind: para
+  src: '**Ready!** Each gear has an arrow. Watch the arrows to count the turns.'
+  tgt: '**Pronti!** Ogni ingranaggio ha una freccia. Guarda le frecce per contare i giri.'
+- id: s.p07.01
+  kind: para
+  src: Try it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Your turn first:** turn the knob fast, fingers on the knob only. Can you count the small gear''s turns? Too fast? How could you count fairly? Say an idea first. Then:'
+  tgt: '<span class="reader">legge un grande</span> **Prima tu:** gira il pomello veloce, dita solo sul pomello. Riesci a contare i giri del piccolo? Troppo veloce? Come contare bene? Di'' un''idea. Poi:'
+- id: s.p07.03
+  kind: para
+  src: |-
+    1. Check the zero: both arrows on their triangles.
+    2. Hold the board still with your other hand (or a grown-up holds it). Turn the knob slowly, once round. Stop when the knob gear's arrow is back on its triangle.
+    3. Count each time the small arrow comes back to its triangle. Don't count the start; count the last one.
+    4. Which way did each gear turn? Say it, or write it. Look at your guess on page 5. Were you right?
+  tgt: |-
+    1. Controlla lo zero: le due frecce sui loro triangoli.
+    2. Tieni ferma la base con l'altra mano (o la tiene un grande). Gira il pomello piano, un giro. Fermati quando la freccia del grande torna sul suo triangolo.
+    3. Conta ogni volta che la freccia piccola torna sul triangolo. Non contare la partenza; conta l'ultima.
+    4. In che verso ha girato ogni ingranaggio? Dillo o scrivilo. Avevi previsto giusto (pagina 5)?
+  note: 'rev: knob gear''s arrow clarified; step 3 full sentence'
+- id: s.p07.04
+  kind: para
+  src: '**5.** Mira''s middle gear. Guess, then count! Which way does the small gear turn now?'
+  tgt: '**5.** L''ingranaggio in mezzo di Mira. Prima indovina, poi conta! In che verso gira ora l''ingranaggio piccolo?'
+- id: s.p07.05
+  kind: para
+  src: '**5a** Squeeze the small gear''s pin tail tips, then pull it out (grown-up helps).'
+  tgt: '**5a** Stringi le linguette del perno del piccolo e sfilalo (aiuta un grande).'
+- id: s.p07.06
+  kind: para
+  src: '**5b** Slide the 30 gear onto the third pin.'
+  tgt: '**5b** Infila l''ingranaggio 30 sul terzo perno.'
+- id: s.p07.07
+  kind: para
+  src: '**5c** Every arrow on its triangle. Push the 30 gear''s pin into **T30**, the small gear''s into **T15**.'
+  tgt: '**5c** Ogni freccia sul suo triangolo. Spingi il perno del 30 in **T30**, quello del piccolo in **T15**.'
+- id: s.p07.08
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p07.09
+  kind: para
+  src: |-
+    - **A gear is stiff on its pin:** ask a grown-up to print the S pin. **A gear wobbles or a pin is loose:** the L pin. The letter on the head says the size.
+    - **Two gears are stiff together:** ask for an "easy" gear (marked E): the 15 for the pair, the 30 for the train.
+    - **The small gear doesn't reach the big one, or its teeth jam:** use hole **15**, not **T15**.
+    - **A gear won't go on (its pin is in the board), or an arrow is off its triangle:** squeeze the tail tips, pull the pin out, gear on the pin, aim, push it back in.
+    - **A pin won't click in:** push firmly, or ask for the S pin. **The knob falls out too easily:** wrap one turn of tape round its peg, or ask a grown-up to print the knob L.
+    - **My count changes, or I lost count:** check the zero again; turn slowly, counting out loud. **A number "and a bit":** stop when the knob gear's arrow is back on its triangle.
+  tgt: |-
+    - **Un ingranaggio gira duro sul perno:** chiedi a un grande il perno S. **Traballa o il perno è lasco:** il perno L. La lettera sulla testa è la taglia.
+    - **Due ingranaggi duri insieme:** chiedi un «facile» (E): il 15 per la coppia, il 30 per il treno.
+    - **Il piccolo non arriva al grande, o i denti si incastrano:** foro **15**, non **T15**.
+    - **Un ingranaggio non entra (perno già nella base), o una freccia è fuori dal triangolo:** stringi le linguette, sfila il perno, ingranaggio sul perno, punta, rispingi.
+    - **Un perno non fa clic:** spingi forte, o chiedi il perno S. **Il pomello si sfila troppo:** un giro di nastro adesivo sul piolo, o chiedi a un grande il pomello L.
+    - **Il conto cambia o l'ho perso:** ricontrolla lo zero; gira piano, contando ad alta voce. **Un numero «e un pezzetto»:** fermati quando la freccia dell'ingranaggio col pomello torna sul triangolo.
+  note: 'rev: knob gear''s arrow clarified'
+- id: s.p08.01
+  kind: para
+  src: Logbook <span class="reader">ages 9–12</span>
+  tgt: Diario <span class="reader">9–12 anni</span>
+- id: s.p08.02
+  kind: para
+  src: <p class="skip"><span class="reader">6–8</span> Skip to page 9, or help an older child count.</p>
+  tgt: <p class="skip"><span class="reader">6–8</span> Vai a pagina 9, o aiuta a contare chi è più grande.</p>
+- id: s.p08.03
+  kind: para
+  src: 'Predict each row, then count. Write it, or say it. Rebuild for each row, arrows on triangles first. Row 1: your pair. Row 2: this picture (45 out, knob in the 30). Row 3: picture 5c. Stop when the knob gear''s arrow is back on its triangle. Part of a turn? Write the part: a half turn is ½.'
+  tgt: 'Per ogni riga prima prevedi, poi conta. Scrivilo o dillo. Ricostruisci per ogni riga, prima le frecce sui triangoli. Riga 1: la tua coppia. Riga 2: questa figura (via il 45, pomello nel 30). Riga 3: la figura 5c. Fermati quando la freccia dell''ingranaggio col pomello torna sul suo triangolo. Un pezzo di giro? Scrivi il pezzo: mezzo giro è ½.'
+- id: s.p08.04
+  kind: para
+  src: |-
+    | turning gear (knob) | counted gear | my guess | turns I counted | same or opposite? |
+    |---|---|---|---|---|
+    | 45 | 15 | | | |
+    | 30 | 15 | | | |
+    | 45 → 30 → 15 | 15 | | | |
+    | my choice: | | | | |
+  tgt: |-
+    | ingranaggio che giri (pomello) | ingranaggio che conti | la mia previsione | giri contati | stesso verso o opposto? |
+    |---|---|---|---|---|
+    | 45 | 15 | | | |
+    | 30 | 15 | | | |
+    | 45 → 30 → 15 | 15 | | | |
+    | scelgo io: | | | | |
+- id: s.p08.05
+  kind: para
+  src: '**Claim · Evidence · Reasoning.** Mira shows how. She put a salt cap and a foil ball on a balance (two pans on equal arms). **Claim:** the salt cap is heavier. **Evidence:** its pan went down; 5 blocks levelled it, the foil ball 2. **Reasoning:** equal arms tip towards the heavier side.'
+  tgt: '**Affermazione · Prove · Ragionamento.** Mira ti fa vedere come. Ha messo un tappo di sale e una pallina di stagnola su una bilancia (due piatti su bracci uguali). **Affermazione:** il tappo di sale è più pesante. **Prove:** il suo piatto è sceso; 5 blocchetti l''hanno pareggiato, per la pallina ne sono bastati 2. **Ragionamento:** con bracci uguali, la bilancia pende dal lato più pesante.'
+  note: 'rev: ambiguous ellipsis'
+- id: s.p08.06
+  kind: para
+  src: 'Now write yours. Clue: where gears meet, teeth pass one for one. Look at rows 1 and 2: how do the teeth numbers match your counts? One gear turning 4 times for another''s 1 is a **gear ratio** of 4 to 1.'
+  tgt: 'Ora scrivi i tuoi. Indizio: dove gli ingranaggi si toccano, i denti passano uno a uno, un dente per un dente. Guarda le righe 1 e 2: come si accordano i numeri dei denti con i tuoi conti? Un ingranaggio che fa 4 giri per 1 giro di un altro è un **rapporto di trasmissione** di 4 a 1.'
+  note: 'rev: one for one (not one at a time); yours agreement'
+- id: s.p08.07
+  kind: para
+  src: '<b>Claim:</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f;display:flex;align-items:flex-end"><b>Evidence (from my table):</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f;display:flex;align-items:flex-end"><b>Reasoning:</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f">'
+  tgt: '<b>Affermazione:</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f;display:flex;align-items:flex-end"><b>Prove (dalla mia tabella):</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f;display:flex;align-items:flex-end"><b>Ragionamento:</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f">'
+- id: s.p11.01
+  kind: para
+  src: Well done! Adventure 2 is complete
+  tgt: Ben fatto! L'avventura 2 è completa
+  note: 'rev: inclusive for girl or boy reader'
+- id: s.p11.02
+  kind: title
+  src: Mark your map
+  tgt: ''
+- id: s.p11.03
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Draw two gears in circle **2** on your big map. Draw their arrows the way your gears turned. Add one tick for each turn you counted. (9–12: add "teeth 3 to 1".) Then colour Coil''s trail to circle 3. No big map yet? See page 2.'
+  tgt: '<span class="reader">legge un grande</span> Disegna due ingranaggi nel cerchio **2** della mappa grande, con le frecce nel verso in cui hanno girato. Un segno per giro. (9–12: «denti 3 a 1».) Poi colora la scia di Coil fino al cerchio 3. Manca la mappa? Pagina 2.'
+- id: s.p11.04
+  kind: para
+  src: '**Show someone you choose.** Ask them to guess first. Then turn the knob together and count. (9–12: explain it with your CER.)'
+  tgt: '**Fallo vedere a chi vuoi.** Prima fai indovinare. Poi girate insieme il pomello e contate. (9–12: spiegalo con Affermazione-Prove-Ragionamento.)'
+- id: s.p11.05
+  kind: para
+  src: The science of gears
+  tgt: La scienza degli ingranaggi
+- id: s.p11.06
+  kind: title
+  src: Why it works
+  tgt: ''
+- id: s.p11.07
+  kind: para
+  src: '**Two gears:** opposite ways.'
+  tgt: '**Due ingranaggi:** versi opposti.'
+- id: s.p11.08
+  kind: para
+  src: '**A middle gear:** big and small turn the same way.'
+  tgt: '**Un ingranaggio in mezzo:** grande e piccolo girano nello stesso verso.'
+- id: s.p11.09
+  kind: para
+  src: <span class="reader">read aloud</span> **Gears** that touch turn **opposite ways**. You counted it! Tooth by tooth, 45 teeth go round 15 teeth **3 times**.
+  tgt: <span class="reader">ad alta voce</span> Gli **ingranaggi** che si toccano girano in **versi opposti**. L'hai contato tu! Dente dopo dente, 45 denti fanno girare 15 denti **3 volte**.
+- id: s.p11.10
+  kind: para
+  src: '**Try this too: your choice!** <span class="reader">optional</span> Build the train from Try it step 5. Which gear gets the knob? Point!'
+  tgt: '**Prova anche questo: scegli tu!** <span class="reader">facoltativo</span> Costruisci il treno (Prova, passo 5). Dove va il pomello? Indica!'
+- id: s.p11.11
+  kind: para
+  src: '**the 45**'
+  tgt: '**il 45**'
+- id: s.p11.12
+  kind: para
+  src: '**the 30**'
+  tgt: '**il 30**'
+- id: s.p11.13
+  kind: para
+  src: 'Zero first: both arrows on their triangles. Guess: how many turns for the small gear? Count until the knob gear''s arrow is back on its triangle.'
+  tgt: 'Prima lo zero: frecce sui triangoli. Indovina i giri del piccolo. Conta finché la freccia dell''ingranaggio col pomello torna sul suo triangolo.'
+  note: 'rev: knob gear''s arrow clarified'
+- id: s.p11.14
+  kind: para
+  src: '**Try this too, 9–12: your own test.** <span class="reader">optional</span> Knob in the 45 or the 30; count any gear. Predict, fill in the "my choice" row, then test. Counting the 45 while the 30 turns? Turn until the 45''s arrow is back on its triangle; write both counts.'
+  tgt: '**Prova anche questo, 9–12: la tua prova.** <span class="reader">facoltativo</span> Pomello nel 45 o nel 30; conta un ingranaggio a scelta. Prevedi, compila la riga «scelgo io», prova. Conti il 45 mentre gira il 30? Gira finché la freccia del 45 torna sul triangolo; scrivi i due conti.'
+- id: s.p12.01
+  kind: para
+  src: Gears in everyday life
+  tgt: Ingranaggi di tutti i giorni
+- id: s.p12.02
+  kind: para
+  src: '**Gear hunt** with a grown-up: look for gears at home. Don''t open anything. Bicycles: look, don''t turn.'
+  tgt: '**Caccia agli ingranaggi** in casa, con un grande. Non aprire niente. Bici: si guarda, non si gira.'
+  note: 'rev: word order only (look for is in caccia); page must hold'
+- id: s.p12.03
+  kind: para
+  src: '**Hand whisk.** A big gear spins small gears fast.'
+  tgt: '**Frullino a manovella.** Un ingranaggio grande fa girare veloci quelli piccoli.'
+- id: s.p12.04
+  kind: para
+  src: '**Bicycle.** A chain joins the pedal gear to a small back gear. Both turn the same way.'
+  tgt: '**Bici.** Una catena unisce l''ingranaggio dei pedali a un ingranaggio piccolo dietro. Girano tutti e due nello stesso verso.'
+- id: s.p12.05
+  kind: para
+  src: '**Clock.** The minute hand turns 12 times. Gears turn the hour hand once (a simple sketch).'
+  tgt: '**Orologio.** La lancetta dei minuti fa 12 giri. Gli ingranaggi fanno fare un giro a quella delle ore (un disegno semplificato).'
+- id: s.p12.06
+  kind: para
+  src: '**Salad spinner.** Gears in the lid spin the basket many times for each turn.'
+  tgt: '**Centrifuga per insalata.** Gli ingranaggi nel coperchio fanno girare il cestello tante volte per ogni giro.'
+- id: s.p12.07
+  kind: para
+  src: Follow the gear chain!
+  tgt: Segui la catena di ingranaggi!
+- id: s.p12.08
+  kind: para
+  src: Start at Teo's crank. Draw a line from gear to gear to the lobby clock. Gears pass the turn only where they touch. A wall stops the turn.
+  tgt: Parti dalla manovella di Teo. Traccia una linea di ingranaggio in ingranaggio fino all'orologio dell'ingresso. Il giro passa solo dove si toccano. Un muro lo ferma.
+- id: s.p12.09
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · opera originale dei contributori di StemJourney · Apache-2.0 · vedi NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: Pia brings her grandma's whisk. Coil the snail watches.
+  tgt: Pia porta il frullino della nonna. Coil, la lumaca, guarda.
+- id: c.p01.pia
+  kind: bubble
+  src: 'Grandma''s riddle: how many spins for one turn?'
+  tgt: 'L''indovinello della nonna: quanti giri per un giro di manovella?'
+- id: c.p02.fx
+  kind: fx
+  src: WHIZZ!
+  tgt: ''
+- id: c.p02.caption
+  kind: caption
+  src: Teo turns the handle fast.
+  tgt: Teo gira la manovella veloce.
+- id: c.p02.teo
+  kind: bubble
+  src: Wheee! Look at it go!
+  tgt: Yu-huu! Guarda come gira!
+- id: c.p03.mira
+  kind: bubble
+  src: Too fast to count!
+  tgt: Troppo veloce per contare!
+- id: c.p03.teo
+  kind: bubble
+  src: Mira, a big gear bites a small one!
+  tgt: Mira, un ingranaggio grande ne morde uno piccolo!
+- id: c.p04.caption
+  kind: caption
+  src: What do you think?
+  tgt: E tu, che cosa ne pensi?
+- id: c.p04.ines
+  kind: bubble
+  src: How could we make it slow enough?
+  tgt: Come possiamo farlo andare abbastanza piano?
+- id: c.p04.pia
+  kind: bubble
+  src: Big gears, Signora Ines! With marks to count!
+  tgt: Ingranaggi grandi, Signora Ines! Con i segni per contare!
+- id: c.p05.fx
+  kind: fx
+  src: hmmm
+  tgt: ''
+- id: c.p05.ines
+  kind: bubble
+  src: Your gears are printed. Look at the teeth!
+  tgt: I vostri ingranaggi sono stampati. Guardate i denti!
+- id: c.p05.pia
+  kind: bubble
+  src: Eight parts. Just what we need!
+  tgt: Otto pezzi. Proprio quelli che servono!
+- id: c.p06.caption
+  kind: caption
+  src: The numbers are the teeth.
+  tgt: I numeri dicono quanti denti ci sono.
+- id: c.p06.teo
+  kind: bubble
+  src: Big 45, middle 30, small 15! Spin time!
+  tgt: Grande 45, medio 30, piccolo 15! Si gira!
+- id: c.p07.mira
+  kind: bubble
+  src: 'Wait, Teo! Signora Ines says: guess first!'
+  tgt: 'Aspetta, Teo! La Signora Ines dice: prima indovina!'
+- id: c.p08.ines
+  kind: bubble
+  src: The big one turns once. The small one?
+  tgt: Il grande fa un giro. E il piccolo?
+- id: c.p09.teo
+  kind: bubble
+  src: Same way round, like bike wheels!
+  tgt: Nello stesso verso, come le ruote della bici!
+- id: c.p10.mira
+  kind: bubble
+  src: 'My number''s a secret. A middle gear: faster!'
+  tgt: 'Il mio numero è segreto. Con un ingranaggio in mezzo: più veloce!'
+- id: c.p11.pia
+  kind: bubble
+  src: Big gear, more teeth. Small gear spins more!
+  tgt: Ingranaggio grande, più denti. Il piccolo gira di più!
+- id: c.p12.pia
+  kind: bubble
+  src: Your turn! Guess first, then build it!
+  tgt: Tocca a te! Prima indovina, poi costruisci!
+- id: c.p13.fx
+  kind: fx
+  src: WHIRR!
+  tgt: ''
+- id: c.p13.caption
+  kind: caption
+  src: Teo spun the knob fast.
+  tgt: Teo ha girato il pomello veloce.
+- id: c.p13.teo
+  kind: bubble
+  src: Wheee! How many was that?
+  tgt: Yu-huu! Quanti giri erano?
+- id: c.p14.pia
+  kind: bubble
+  src: Slowly! Watch the small arrow.
+  tgt: Piano! Guarda la freccia piccola.
+- id: c.p14.mira
+  kind: bubble
+  src: 'Zero first: both arrows on their triangles!'
+  tgt: 'Prima lo zero: tutte e due le frecce sui triangoli!'
+- id: c.p15.fx
+  kind: fx
+  src: 1... 2... 3!
+  tgt: ''
+- id: c.p15.teo
+  kind: bubble
+  src: Three turns, the other way!
+  tgt: Tre giri, nell'altro verso!
+- id: c.p15.pia
+  kind: bubble
+  src: Each big tooth pushes one small tooth.
+  tgt: Ogni dente grande spinge un dente piccolo.
+- id: c.p16.mira
+  kind: bubble
+  src: My middle gear... still 3!
+  tgt: Il mio ingranaggio in mezzo... sempre 3!
+- id: c.p16.pia
+  kind: bubble
+  src: A middle gear only changes the way!
+  tgt: L'ingranaggio in mezzo cambia solo il verso!
+- id: c.p17.mira
+  kind: bubble
+  src: Faster was wrong. I'll rub it out.
+  tgt: «Più veloce» era sbagliato. Lo cancello.
+- id: c.p17.ines
+  kind: bubble
+  src: Wait. What did it teach you?
+  tgt: Aspetta. Che cosa ti ha insegnato?
+- id: c.p18.mira
+  kind: bubble
+  src: Keeping both. A middle gear changes the way!
+  tgt: Li tengo tutti e due. L'ingranaggio in mezzo cambia il verso!
+- id: c.p19.caption
+  kind: caption
+  src: Your count said 3. Now the whisk, slowly.
+  tgt: Il tuo conto diceva 3. Ora il frullino, piano.
+- id: c.p19.pia
+  kind: bubble
+  src: '18 and 6. Like 45 and 15: 3!'
+  tgt: '18 e 6. Come 45 e 15: 3!'
+- id: c.p19.teo
+  kind: bubble
+  src: One, two, three! Riddle solved!
+  tgt: Uno, due, tre! Indovinello risolto!
+- id: c.p20.caption
+  kind: caption
+  src: Next time...
+  tgt: La prossima volta...
+- id: c.p20.teo
+  kind: bubble
+  src: Why did Signora Rosa's bird stop nodding?
+  tgt: Perché l'uccellino della Signora Rosa non fa più sì con la testa?
+- id: mark-the-map.teo
+  kind: bubble
+  src: Circle 2 is yours!
+  tgt: Il cerchio 2 è tuo!
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: fig.activity.1
+  kind: label
+  src: Crank
+  tgt: Manovella
+- id: fig.activity.2
+  kind: label
+  src: Clock
+  tgt: Orologio
+- id: fig.bom.1
+  kind: label
+  src: board
+  tgt: base
+- id: fig.bom.2
+  kind: label
+  src: gear 45
+  tgt: 'il 45'
+  note: 'two lines: the tile is 28 mm wide'
+- id: fig.bom.3
+  kind: label
+  src: gear 30
+  tgt: 'il 30'
+  note: 'two lines: the tile is 28 mm wide'
+- id: fig.bom.4
+  kind: label
+  src: gear 15
+  tgt: 'il 15'
+  note: 'two lines: the tile is 28 mm wide'
+- id: fig.bom.5
+  kind: label
+  src: pin M
+  tgt: ''
+- id: fig.bom.6
+  kind: label
+  src: crank knob
+  tgt: pomello
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: easy
+  tgt: ''
+- id: fig.facts.3
+  kind: label
+  src: '6–8: 40 · 9–12: 50 min'
+  tgt: '6–8: 40 · 9–12: 50 min'
+- id: fig.facts.4
+  kind: label
+  src: 'print: about 2.2 h, 67 g'
+  tgt: 'stampa: circa 2,2 h, 67 g'
+- id: fig.facts.5
+  kind: label
+  src: builds on adventure 1
+  tgt: segue l'avventura 1
+- id: fig.facts.6
+  kind: label
+  src: 'grown-up: page 2 first'
+  tgt: ''
+- id: fig.gear30-pin.1
+  kind: label
+  src: gear 30
+  tgt: il 30
+  note: 'the tile is about 12 mm wide: ingranaggio 30 does not fit even on two lines; master-side fix would allow the full term'
+- id: fig.gear30-pin.2
+  kind: label
+  src: pin
+  tgt: perno
+- id: fig.kit.1
+  kind: label
+  src: pencil
+  tgt: ''
+- id: fig.kit.2
+  kind: label
+  src: tape
+  tgt: ''
+- id: fig.kit.3
+  kind: label
+  src: yoghurt pot
+  tgt: vasetto di yogurt
+- id: fig.kit.4
+  kind: label
+  src: markers
+  tgt: ''
+- id: fig.kit.5
+  kind: label
+  src: big map
+  tgt: mappa grande
+- id: fig.remove-pin.1
+  kind: label
+  src: squeeze
+  tgt: stringi
+- id: fig.remove-pin.2
+  kind: label
+  src: pull
+  tgt: sfila
+- id: fig.stamp.1
+  kind: label
+  src: Example
+  tgt: ''
+- id: fig.stamp.2
+  kind: label
+  src: Practise here,
+  tgt: Prova qui,
+- id: fig.stamp.3
+  kind: label
+  src: then on the map
+  tgt: poi sulla mappa
+- id: fig.step-1.1
+  kind: label
+  src: on top
+  tgt: in alto
+- id: fig.step-1.2
+  kind: label
+  src: arrow
+  tgt: freccia
+- id: fig.step-1.3
+  kind: label
+  src: gear 45
+  tgt: 'il 45'
+- id: fig.step-1.4
+  kind: label
+  src: pin
+  tgt: perno
+- id: fig.step-2.1
+  kind: label
+  src: from
+  tgt: dal
+- id: fig.step-2.2
+  kind: label
+  src: step 1
+  tgt: passo 1
+- id: fig.step-2.3
+  kind: label
+  src: board
+  tgt: base
+- id: fig.step-3.1
+  kind: label
+  src: gear 15
+  tgt: 'il 15'
+- id: fig.step-3.2
+  kind: label
+  src: pin
+  tgt: perno
+- id: fig.step-4.1
+  kind: label
+  src: from
+  tgt: dal
+- id: fig.step-4.2
+  kind: label
+  src: step 3
+  tgt: passo 3
+- id: fig.step-5.1
+  kind: label
+  src: knob
+  tgt: pomello
+- id: fig.try-it.1
+  kind: label
+  src: start and
+  tgt: parti e
+- id: fig.try-it.2
+  kind: label
+  src: stop here
+  tgt: fermati qui
+- id: fig.try-it.3
+  kind: label
+  src: count this
+  tgt: 'conta qui'
+- id: fig.try-it.4
+  kind: label
+  src: arrow
+  tgt: freccia
+- id: fig.why-train.1
+  kind: label
+  src: 1 turn
+  tgt: 1 giro
+- id: fig.why-train.2
+  kind: label
+  src: still
+  tgt: sempre
+- id: fig.why-train.3
+  kind: label
+  src: 3 turns
+  tgt: 3 giri
+- id: fig.why.1
+  kind: label
+  src: 1 turn
+  tgt: 1 giro
+- id: fig.why.2
+  kind: label
+  src: 3 turns
+  tgt: 3 giri
+layout:
+  c.p03.mira:
+    w: 36
+  c.p04.ines:
+    w: 44

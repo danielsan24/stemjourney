@@ -1,0 +1,906 @@
+{
+ "item": "PL-2",
+ "title": "Telling Time with the Sun",
+ "station": 36,
+ "next_station": null,
+ "panels": 20,
+ "contract_note": "stage 1 run 9 (s1-r9-PL-2, 2026-12-13). Estimates only: no CAD, nothing bench-tested; effect sizes modelled (experiments/PL-2/model.py). Redesigned from the prepared spec: one upright stick (gnomon) on a stand with a cap, dots every 30 min from 11:30 to 14:30, one variable (clock time of the dot). The equatorial dial, latitude arc, wedge and the EM-2 water compass are dropped (four variables and water); north via a phone compass moves to page 14 Try this too. Last Core station: next_station 0 (tools/ids.py). Stage 2B (s2b-r9-PL-2): numbers made to hold for every edition (37-54 N; US, IT, FR, ES, DE): science statements, recall split in two sentences, page-10 ranges, two rows (off the paper; a 15:00 dot). Stage 2C fix (s2cf-r9-PL-2): dots every 30 min from 11:00 to 15:30 (ten dots; orchestrator decision), oracle rerun at H 135 with that window; the 15:00 extra-dot row removed; Stop line in full on pages 9 and 14.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 384.5 mm, instructions 651.8 mm); SKELETON OK on pages 2, 3, 7-10; page 2 free 46.3 mm (17.3 %), page 3 free 103.2 mm (38.7 %); see spec section 14",
+ "concept": "The Earth turns, so the Sun seems to cross the sky and a stick's shadow is shortest when the Sun is highest, at sun noon; in summer the clock says later than twelve then, often between half past twelve and half past two, depending on where you live.",
+ "variable": "the clock time of the dot: every 30 minutes from 11:00 to 15:30 (ten dots); stick, cap, paper and spot stay the same",
+ "explorers_question": "Can a stick and its shadow tell us what time it is?",
+ "answer": {
+  "statement": "The cap's shadow is shortest around the middle of the day, often between half past twelve and half past two by the clock in summer, depending on where you live, almost never at 12 o'clock; that is sun noon, when the Sun is highest.",
+  "tokens": [
+   "(?i)shortest[^.?]{0,40}\\b(1|one) o.clock",
+   "(?i)shortest[^.?]{0,40}\\b13[:.](00|30)",
+   "(?i)\\bsun noon\\b",
+   "(?i)\\bnot (at )?(12|twelve) o.clock\\b",
+   "(?i)\\bsun (is )?(at its )?highest\\b",
+   "(?i)\\bsun time\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bsummer time\\b",
+   "(?i)clocks? (were |was |are )?(moved|put|went|go) forward",
+   "(?i)\\bdaylight saving",
+   "(?i)\\blongitude\\b",
+   "(?i)\\btime zone\\b",
+   "(?i)\\bthe earth turns\\b",
+   "(?i)\\b15 ?(°|degrees) (an|per|each) hour\\b"
+  ],
+  "symbols": [
+   "result-dots",
+   "dots-filled",
+   "why-sun-arc",
+   "contrast-shadows",
+   "logbook-filled",
+   "noon-line-shadow"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the stand, stick and cap on taped paper, the round cap shadow at one position (step 6), a single dot being made, the scale strip laid on one dot, the three clock-face guess cards, empty tables. Page 9 steps 11-13 show the row of dots, the pencil line and the ringed nearest dot (orchestrator decision 4, round 1), with no time written beside any dot. Never a clock or time beside a short shadow. The only result is the grown-up's What to expect (page 10, after the dots). The child finds the answer by dotting."
+ },
+ "story_need": {
+  "problem": "On the roof terrace an old white line painted on the tiles is called the noon line: the shadow of the chimney pot's top is meant to touch it at noon. Signora Rosa says it is wrong and wants to paint it over, because her watch said ten past one when the shadow touched it. Nobody knows whether the line or the watch is wrong.",
+  "resolved_by": "the children's result: their own shortest shadow came after twelve by the clock, around the middle of the day (often between half past twelve and half past two, depending on where you live), so the old line was right: it marks sun noon, and in summer the clock runs ahead of the sun. Rosa keeps the line and paints 'sun noon' beside it.",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)noon line[^.?]{0,80}\\b(right|keep|kept|stays)",
+  "setups": [
+   {
+    "id": "noon_line",
+    "regex": "(?i)noon line",
+    "page": 4
+   },
+   {
+    "id": "rosa_watch",
+    "regex": "(?i)ten past one",
+    "page": 4
+   },
+   {
+    "id": "clocks_spring",
+    "regex": "(?i)clock[^.]{0,60}\\b(spring|march)\\b",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "mira",
+   "guess": "12 o'clock",
+   "reason": "Twelve is the middle of the day, so the shadow is shortest then. My guess: 12:00.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: (12|twelve) o.clock"
+  },
+  {
+   "who": "teo",
+   "guess": "2 o'clock",
+   "reason": "The tiles feel hottest at two, so that is when the shadow is tiniest.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: (2|two) o.clock"
+  },
+  {
+   "who": "pia",
+   "guess": "1 o'clock",
+   "reason": "We eat lunch at one, and lunch is the middle of my day.",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)my guess: (1|one) o.clock"
+  }
+ ],
+ "recall": {
+  "sentence": "Light goes in straight lines. So the stick blocks it and leaves a sharp shadow.",
+  "regex": "(?i)light goes in straight lines"
+ },
+ "parts": [
+  {
+   "id": "stand",
+   "name": "stand",
+   "qty": 1,
+   "role": "frame",
+   "note": "round foot 52 mm across, 3 mm thick (flat disc), with a central socket boss 22 mm across and 14 mm tall and a three-finger collet on top (26 mm overall): grips 3-4 mm skewers; the skewer rests on a floor 3.5 mm above the paper; two pieces of tape across the foot edge on the sunny side hold it (as built, s2a-r9)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "cap",
+   "name": "cap",
+   "qty": 1,
+   "role": "marker",
+   "note": "round flat disc 30 mm across, 3 mm thick, with a three-finger collet (14 mm overall) for the stick's top; its round shadow's middle is dotted; disc middle 135 mm above the paper; printed disc down (as built, s2a-r9)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "scale_strip",
+   "name": "scale strip",
+   "qty": 1,
+   "role": "measure",
+   "note": "strip 168 x 30 x 3 mm: a half-round notch at one end fits round the socket boss so 0 is the stick axis; cut ticks every 5 mm from 15 to 165, numbers every 10 mm from 20 to 160; a straight groove along it and a square end to check the stick is upright (as built, s2a-r9)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "wooden skewers (adult-cut)",
+    "qty": "1, 3 to 4 mm thick, at least 13 cm long; cut to 13 cm and point snipped off by the grown-up"
+   },
+   {
+    "item": "strong kitchen scissors",
+    "qty": "1, grown-up only (cuts the skewer)"
+   },
+   {
+    "item": "paper",
+    "qty": "1 A4 or Letter sheet"
+   },
+   {
+    "item": "tape",
+    "qty": "about 10 short pieces, torn by the grown-up (4 paper corners, 2 across the stand's foot, spares)"
+   },
+   {
+    "item": "pencils",
+    "qty": "1"
+   },
+   {
+    "item": "a clock or timer",
+    "qty": "1, showing the time (a phone clock is fine)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "coloured, or say it"
+   },
+   {
+    "item": "journey map",
+    "why": "mark circle 36"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   },
+   {
+    "item": "a smartphone with torch and camera",
+    "why": "9-12 Try this too: a compass app shows where the shortest shadow points"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "skewer_len",
+   "what": "skewer length after cutting",
+   "unit": "cm",
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)cut one wooden skewer to (\\d+) cm",
+   "page": 2,
+   "note": "stage 2A as built: cut to 13 cm gives H = 135 mm (cad/oracle.json skewer_len 13)"
+  },
+  {
+   "id": "first_dot",
+   "what": "first dot",
+   "unit": "clock time",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)(11:00): \"dot time",
+   "page": 8
+  },
+  {
+   "id": "dot_step",
+   "what": "minutes between dots",
+   "unit": "min",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)come back every (\\d+) minutes",
+   "page": 8
+  },
+  {
+   "id": "excess12_lo",
+   "what": "12:00 dot longer than the shortest, lower end",
+   "unit": "mm",
+   "tolerance": 2.0,
+   "booklet_regex": "(?i)about (\\d+(?:\\.\\d)?) to \\d+(?:\\.\\d)? mm longer than the shortest",
+   "page": 10,
+   "note": "cad/oracle.json (2C rerun, H 135, dots 11:00-15:30, five countries 37-54 N): union excess12 p05-p95 2.9-61.8 mm (min 1.4, US), dots 30-208 mm, shortest dot at most 133 mm; the booklet prints the oracle via {{oracle:excess12_lo}}"
+  },
+  {
+   "id": "excess12_hi",
+   "what": "12:00 dot longer than the shortest, upper end",
+   "unit": "mm",
+   "tolerance": 3.0,
+   "booklet_regex": "(?i)about \\d+(?:\\.\\d)? to (\\d+(?:\\.\\d)?) mm longer than the shortest",
+   "page": 10,
+   "note": "cad/oracle.json (2C rerun, H 135, dots 11:00-15:30, five countries 37-54 N): union excess12 p05-p95 2.9-61.8 mm (min 1.4, US), dots 30-208 mm, shortest dot at most 133 mm; the booklet prints the oracle via {{oracle:excess12_hi}}"
+  },
+  {
+   "id": "len_lo",
+   "what": "dot distance from the stick, lower end",
+   "unit": "mm",
+   "tolerance": 5.0,
+   "booklet_regex": "(?i)dots are about (\\d+) to \\d+ mm from the stick",
+   "page": 10,
+   "note": "cad/oracle.json (2C rerun, H 135, dots 11:00-15:30, five countries 37-54 N): union excess12 p05-p95 2.9-61.8 mm (min 1.4, US), dots 30-208 mm, shortest dot at most 133 mm; the booklet prints the oracle via {{oracle:len_lo}}"
+  },
+  {
+   "id": "len_hi",
+   "what": "dot distance from the stick, upper end",
+   "unit": "mm",
+   "tolerance": 5.0,
+   "booklet_regex": "(?i)dots are about \\d+ to (\\d+) mm from the stick",
+   "page": 10,
+   "note": "cad/oracle.json (2C rerun, H 135, dots 11:00-15:30, five countries 37-54 N): union excess12 p05-p95 2.9-61.8 mm (min 1.4, US), dots 30-208 mm, shortest dot at most 133 mm; the booklet prints the oracle via {{oracle:len_hi}}"
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "the stick leans or wobbles",
+   "recovery": "push it all the way down; still loose: the grown-up swaps in a new 3 to 4 mm skewer, cut and blunted the same way",
+   "fix_regex": "(?i)still loose: the grown-up swaps in a new 3 to 4 mm skewer, cut and blunted the same way, and checks it stands upright"
+  },
+  {
+   "symptom": "the cap falls off",
+   "recovery": "push it all the way down; still loose: the grown-up swaps in a new 3 to 4 mm skewer, cut and blunted the same way",
+   "fix_regex": "(?i)push it all the way down\\. still loose: the grown-up swaps in a new 3 to 4 mm skewer, cut and blunted the same way\\."
+  },
+  {
+   "symptom": "the shadow falls off the paper",
+   "recovery": "move the stand nearer the sunny edge and draw round its foot again",
+   "fix_regex": "(?i)nearer the sunny edge"
+  },
+  {
+   "symptom": "the stand moved between dots",
+   "recovery": "put it back inside the line drawn round its foot; dot again at the next time",
+   "fix_regex": "(?i)back inside the line you drew round its foot"
+  },
+  {
+   "symptom": "a cloud at dot time",
+   "recovery": "wait for the sun, then dot; write the real time beside the dot",
+   "fix_regex": "(?i)write the real time beside the dot"
+  },
+  {
+   "symptom": "a dot falls off the paper (an 11:00, 11:30, 15:00 or 15:30 dot, far north or far west of a time zone)",
+   "recovery": "write 'off' for that time; dot the rest",
+   "fix_regex": "(?i)write \"off\" for that time"
+  },
+  {
+   "symptom": "two dots look the same (designed: the shortest is flat near sun noon)",
+   "recovery": "ring both; the shortest is between them",
+   "fix_regex": "(?i)ring both"
+  },
+  {
+   "symptom": "the shortest dot is not the 12:00 one: 'the sun clock is broken' (designed productive failure)",
+   "recovery": "nothing to fix: compare with the clock; the reason is told on page 11 (Story Return), never in the steps",
+   "fix_regex": "(?i)which one is wrong, the (paper|dots|shadow) or the clock"
+  },
+  {
+   "symptom": "a part cracks or the skewer splits",
+   "recovery": "stop, put the parts away out of reach, and use no other stick in their place; a new part is printed before the next session",
+   "fix_regex": "(?i)a new part is printed before the next session, never during it"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "judge B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "judge B"
+  },
+  {
+   "id": "season_check",
+   "page": 2,
+   "regex": "(?i)sun on the spot from 11:00 to 15:30",
+   "why": "judge K: the result needs sun for four and a half hours"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "GUIDANCE 7.1 word for word"
+  },
+  {
+   "id": "cut_adult",
+   "page": 2,
+   "regex": "(?i)cut one wooden skewer to \\d+ cm and snip the point off[^.]*\\.\\s*the child does not cut it",
+   "why": "GUIDANCE 7.1: sharp tools stay with the adult"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "judge K"
+  },
+  {
+   "id": "thin_skewer_replaced",
+   "page": 2,
+   "regex": "(?i)too loose, or thinner than 3 mm: cut a new 3 to 4 mm skewer and try again before the child starts",
+   "why": "orchestrator decision 3, round 1: a skewer under 3 mm is replaced, no untested tape fix (judges K, B)"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "lessons 54"
+  },
+  {
+   "id": "no_roof_edge",
+   "page": 3,
+   "regex": "(?i)never a roof edge, a balcony ledge or a window sill",
+   "why": "orchestrator's limit, not GUIDANCE (story-world height)"
+  },
+  {
+   "id": "no_sun",
+   "page": 3,
+   "regex": "(?i)never look at the sun, directly or through anything(?=[^.]*looker)(?=[^.]*phone camera)",
+   "why": "orchestrator's limit, not GUIDANCE (GUIDANCE 7 has no sun rule); as OP-3"
+  },
+  {
+   "id": "shadow_only",
+   "page": 3,
+   "regex": "(?i)look only at the shadow",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "heat",
+   "page": 3,
+   "regex": "(?i)sun hat, drink water, and wait in the shade between the dots",
+   "why": "orchestrator's limit, not GUIDANCE (outdoor-warm)"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[\\s\\S]*?the child does:",
+   "why": "GUIDANCE 7.3 who does what"
+  },
+  {
+   "id": "stick_face",
+   "page": 3,
+   "regex": "(?i)the cap stays on the top of the stick\\. bend down beside the stick, never over it",
+   "why": "orchestrator's limit, not GUIDANCE (eye height of an upright stick)"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*stand)(?=[^.]*cap)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away and reprint the part",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*stand)(?=[^.]*cap)(?=[^.]*skewer)",
+   "why": "GUIDANCE 7.3, lessons 54 (no part holds pressure or load)"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[\\s\\S]{0,80}cracked piece)(?=[\\s\\S]{0,80}skewer)(?=[\\s\\S]{0,200}out of their reach)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "printed_30mm",
+   "page": 3,
+   "regex": "(?i)every printed part is at least 30 mm across",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "cannot_do",
+   "page": 3,
+   "regex": "(?i)a child who cannot dot",
+   "why": "judge G"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*roof terrace(?=[\\s\\S]{0,140}away from the railing)",
+   "why": "GUIDANCE 7.3 story-world hazards"
+  },
+  {
+   "id": "pla_heat",
+   "page": 3,
+   "regex": "(?i)do not leave the parts in a hot car",
+   "why": "PLA softens about 55-60 C"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)light goes in straight lines",
+   "why": "judge E"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)guess (first|before)",
+   "why": "judge N"
+  },
+  {
+   "id": "no_sun_7",
+   "page": 7,
+   "regex": "(?i)never look at the sun, directly or through anything(?=[^.]*looker)(?=[^.]*phone camera)",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "stick_face_7",
+   "page": 7,
+   "regex": "(?i)the cap stays on the top of the stick\\. bend down beside the stick, never over it",
+   "why": "12a"
+  },
+  {
+   "id": "no_sun_8",
+   "page": 8,
+   "regex": "(?i)never look at the sun, directly or through anything(?=[^.]*looker)(?=[^.]*phone camera)",
+   "why": "12a"
+  },
+  {
+   "id": "shade_8",
+   "page": 8,
+   "regex": "(?i)wait in the shade between the dots",
+   "why": "12a"
+  },
+  {
+   "id": "no_sun_9",
+   "page": 9,
+   "regex": "(?i)never look at the sun, directly or through anything(?=[^.]*looker)(?=[^.]*phone camera)",
+   "why": "12a"
+  },
+  {
+   "id": "stick_face_9",
+   "page": 9,
+   "regex": "(?i)bend down beside the stick, never over it",
+   "why": "12a"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "judge K"
+  },
+  {
+   "id": "guess_vs_result",
+   "page": 10,
+   "regex": "(?i)my guess[\\s\\S]{0,80}what i saw",
+   "why": "judge N"
+  },
+  {
+   "id": "model_estimate",
+   "page": 10,
+   "regex": "(?i)model estimates, not bench-tested",
+   "why": "no booklet says tested"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show (it to )?someone",
+   "why": "judge N"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 36",
+   "why": "station"
+  },
+  {
+   "id": "no_sun_14",
+   "page": 14,
+   "regex": "(?i)never look at the sun",
+   "why": "12a: Try this too is outdoors"
+  },
+  {
+   "id": "heat_7",
+   "page": 7,
+   "regex": "(?i)sun hat, drink water, and wait in the shade between the dots",
+   "why": "repeat, never point (2C safety row 2)"
+  },
+  {
+   "id": "heat_9",
+   "page": 9,
+   "regex": "(?i)sun hat, drink water, and wait in the shade between the dots",
+   "why": "repeat, never point (2C safety row 2)"
+  },
+  {
+   "id": "stop_9",
+   "page": 9,
+   "regex": "(?i)stop, put the parts away out of reach, and use no other stick in their place",
+   "why": "Stop line in full (2C rows proc 7 / safety 4)"
+  },
+  {
+   "id": "stop_14",
+   "page": 14,
+   "regex": "(?i)stop, put the parts away out of reach, and use no other stick in their place",
+   "why": "Stop line in full (2C rows proc 7 / safety 4)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/card-clock-a.svg",
+   "illustrations/card-clock-b.svg",
+   "illustrations/card-clock-c.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover: the roof terrace, the chimney pot's shadow near the old painted line, the three children and Coil; no clock shown"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom (part tiles: stand, cap, scale strip)",
+    "needed",
+    "nice",
+    "grownup: plan, print, cut the skewer, test fit + tape check, check the day"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "choose the spot (no roof edge)",
+    "the sun (never look at it, hat, water, shade)",
+    "supervision + who does what",
+    "the stick (cap, bend beside)",
+    "inspect + stop if + bin",
+    "younger children",
+    "another way in",
+    "story-world hazard",
+    "clean_up + PLA heat",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "1 roof terrace, the old noon line on the tiles",
+    "2 Rosa: her watch said ten past one when the shadow touched it; she wants to paint it over",
+    "3 Teo has dotted the railing's shadow all morning; Coil in the shadow's path",
+    "4 Explorer's Question"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "5 recall OP-1: light goes in straight lines, so the stick leaves a sharp shadow",
+    "6 Pia's first sketch has a dial, an arc and a wedge; she rubs them out and asks: what does it really need? a stick",
+    "7 Mira: the kitchen clock was moved in March (setup, no reason given)",
+    "8 plan: one stick, dot every 30 minutes, change nothing else"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "9-11 three guesses (12 / 2 / 1 o'clock), surface reasons",
+    "12 Teo: Wait, guess first! hand-off box (card; 9-12 a time with a reason)"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "sun line + stick line",
+    "build steps 1-6",
+    "If it doesn't work (build)"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "sun + shade line",
+    "guess cards",
+    "steps 7-10",
+    "6-8 nearer/further before each dot",
+    "table"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "sun + stick lines",
+    "steps 11-13",
+    "If it doesn't work (dots, stop line)"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "guess vs what I saw",
+    "show someone (choice)",
+    "9-12 Logbook CER",
+    "What to expect (grown-up, model estimates)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "13 Mira: the 12:00 dot is not the shortest: It's broken!",
+    "14 Ines: Which one is wrong, the dots or the clock?",
+    "15 Pia: the clocks went forward an hour in spring; why it works (6-8 picture + 2 sentences)",
+    "16 9-12: sun noon, summer time, longitude"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "17 roof: the chimney shadow touches the noon line at ten past one again: the line is right",
+    "18 Rosa keeps it and paints 'sun noon' beside it",
+    "19 finale: Hum Room, the whole map full; Mira reads Best Wrong Guesses proudly",
+    "20 Next Pull: Coil's trail curls off the map edge towards the side-quest dots"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "map circle 36 (show_someone, mark_map)",
+    "science: sun noon and clock time",
+    "real life: sundials and noon lines"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "Try this too (9-12): where does the shortest shadow point? phone compass, sun line repeated",
+    "something to colour"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "cap middle height above the paper H = 135 mm (skewer cut to 13 cm, socket floor 3.5 mm, cap disc 3 mm; 130-140 with a cut within 0.5 cm)",
+   "used_in": [
+    "page 2 needed and cut line (13 cm)",
+    "model.py H",
+    "page 10 What to expect (lengths, excess): cad/oracle.json per country"
+   ]
+  },
+  {
+   "quantity": "stand and cap collets (bore 2.95, three fingers) for 3-4 mm skewers; a loose or under-3 mm skewer is replaced by a 3-4 mm one (no tape)",
+   "used_in": [
+    "page 2 needed (3 to 4 mm)",
+    "page 2 test fit",
+    "page 7 help rows"
+   ]
+  },
+  {
+   "quantity": "scale strip ticks to 165 mm, numbers to 160, notch round the 22 mm boss",
+   "used_in": [
+    "page 8 step 9",
+    "page 9 step 13",
+    "page 10 lengths"
+   ]
+  },
+  {
+   "quantity": "stand foot 52 mm across (shortest dot 29 mm from the stick, outside it); tape across the foot edge; dots up to about 150 mm (p98), 180 mm at the extreme corner",
+   "used_in": [
+    "page 7 step 2",
+    "page 7 help row (shadow off the paper)",
+    "page 2 needed (tape pieces)"
+   ]
+  }
+ ],
+ "glossary": {
+  "stick": [
+   "gnomon (only page 13 tile)",
+   "pole",
+   "rod"
+  ],
+  "sun clock": [
+   "sundial (only page 13 tile)",
+   "shadow clock"
+  ],
+  "dot": [
+   "point",
+   "mark (child text)"
+  ],
+  "shortest": [
+   "smallest",
+   "minimum"
+  ],
+  "sun noon": [
+   "solar noon",
+   "midday (in science text)"
+  ],
+  "scale strip": [
+   "ruler (for the printed part)"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "cut_skewer",
+   "when": "the day before",
+   "regex": "(?i)cut one wooden skewer to \\d+ cm"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)push the skewer's cut end into the stand's hole"
+  },
+  {
+   "id": "check_day",
+   "when": "the day before",
+   "regex": "(?i)check the day"
+  },
+  {
+   "id": "spot",
+   "when": "the day itself",
+   "regex": "(?i)choose the spot \\(5 min\\)"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)a 2-minute visit every 30 minutes"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean-up \\(3 min\\)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)keep the dotted paper, the stand, the cap and the scale strip"
+  },
+  {
+   "id": "thin_skewer_fit_check",
+   "when": "right after printing",
+   "regex": "(?i)cut a new 3 to 4 mm skewer",
+   "note": "test fit: a loose or under-3 mm skewer is replaced by a 3-4 mm one (decision 3, round 1); no tape fallback"
+  },
+  {
+   "id": "tape_foot",
+   "when": "the day itself",
+   "regex": "(?i)tape[^.]{0,40}(across )?the foot",
+   "note": "two pieces of tape across the stand's foot edge on the sunny side (positive retention: about 0.03 N tips the untaped stand)"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "The Earth turns. So the Sun seems to climb across the sky, then go down. When the Sun is highest, the shadow is shortest. In summer, clocks are an hour ahead. So the shortest shadow comes after 12 o'clock.",
+   "true_for": [
+    "every town 37-54 N in the five edition countries with summer time, late April to late August (oracle: sun noon 12:25-14:44 by the clock)"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_a",
+   "text": "Sun noon is the moment the Sun is highest and the shadow shortest. In summer, clocks are moved one hour ahead, so sun noon comes after 12:00 by the clock.",
+   "true_for": [
+    "summer time, late March to late October"
+   ],
+   "false_for": [
+    "places that keep winter time all year (no summer clock change)"
+   ]
+  },
+  {
+   "id": "why_912_b",
+   "text": "Your town's place in the time zone moves it too. It comes earlier in the east of the zone, later in the west: 4 minutes for each degree. In the far west of a zone that adds an hour or more. The date moves it a few minutes.",
+   "true_for": [
+    "all longitudes"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 steps 5-6 (stick in, cap on)",
+   "part": "skewer and cap (no load)",
+   "load_off_by": "none: nothing is loaded or moving",
+   "hands_away": "faces stay beside the stick, never over it",
+   "hands": {
+    "child": 2,
+    "grown-up": 1,
+    "note": "grown-up holds the stand flat while the child pushes"
+   }
+  },
+  {
+   "where": "pages 8-9 dotting",
+   "part": "upright stick with cap",
+   "load_off_by": "none",
+   "hands_away": "bend down beside the stick, never over it",
+   "hands": {
+    "child": 1,
+    "grown-up": 1,
+    "note": "child dots; grown-up writes the time (6-8)"
+   }
+  },
+  {
+   "where": "page 9 help row: stand moved",
+   "part": "stand",
+   "load_off_by": "none",
+   "hands_away": "none",
+   "hands": {
+    "child": 2,
+    "grown-up": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 10 What to expect",
+   "text": "the shadow is shortest around the middle of the day, often between half past twelve and half past two by the clock, depending on where you live; almost never the 12:00 dot; east edge: 12:00 and 12:30 look the same; west edge: can be the 15:00 dot",
+   "model_output": "cad/oracle.json (H 135, dots 11:00-15:30): sun noon 12:25-14:44; shortest dot 12:00 US 1.1 % (IT 0, others 0), 12:30-14:30 in >= 93 % of homes in every country, 15:00 FR 0.9 % / ES 6.3 %, 15:30 ES 0.1 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "The 12:00 dot is often about {{oracle:excess12_lo}} to {{oracle:excess12_hi}} mm longer than the shortest",
+   "model_output": "oracle union p05-p95 2.9-61.8 mm, min 1.4 mm (US east edge: 'ring both' row)",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "Dots are about {{oracle:len_lo}} to {{oracle:len_hi}} mm from the stick; an 11:00 or 15:30 dot may run past the scale strip or off the paper",
+   "model_output": "oracle dots 30-208 mm; shortest dot <= 133 mm; any dot > 185 mm in 0-2.6 % of homes (ES, FR)",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 panel 13 (planned failure)",
+   "text": "the 12:00 dot is not the shortest",
+   "model_output": "Mira's 12:00 read as right or tied within 2 mm: 0.3 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 12 panel 17",
+   "text": "the chimney shadow touches the noon line at ten past one",
+   "model_output": "sun noon 12:42-13:38 by the summer clock; 13:10 inside the range (12.5 E, early July: 13:16)",
+   "result": "ok"
+  },
+  {
+   "where": "science why_912_b",
+   "text": "4 minutes for each degree",
+   "model_output": "noon_min = 60 + 4 (15 - lon) - eot",
+   "result": "ok"
+  },
+  {
+   "where": "page 14 tile Old sun clocks",
+   "text": "In summer, sun time is behind clock time. In some places the gap is under an hour. In others, the gap is over two hours.",
+   "model_output": "oracle sun noon 12:25 (US) to 14:44 (ES): 25 min to 2 h 44 min",
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,982 @@
+{
+ "item": "CH-2",
+ "title": "Hidden Colours in Ink",
+ "station": 27,
+ "next_station": 28,
+ "panels": 20,
+ "contract_note": "stage 1 run 7 (s1-r7-CH-2, 2026-12-10). Estimates only: no CAD, nothing printed or tested. No model.py (judgement call, spec section 6). make_figs.py sets L10N_LABELS = True. Top-up: none (yearly Core cap EUR 40, HUMAN_DIRECTIVES 28, untouched). In the story the note was drawn with pen B (Signora Rosa's pen). No English words inside comic art: the note is a drawing (a cat), pens carry the letters A and B only. Stage 2A (s2a-r7-CH-2): CAD built, light tier 53.4 g / 1.64 h, 1 plate (model estimate); see experiments/CH-2/cad/print_notes.md.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 413.0 mm, instructions 775.3 mm); SKELETON OK on pages 2, 3, 7-10; page 9 misses the 10 % target by 7.2 mm; see spec section 14",
+ "concept": "Washable felt-tip ink is a mix of dyes; water climbing up a paper strip carries each dye a different distance, so the mix separates into coloured bands that can tell two black pens apart.",
+ "variable": "the pen whose dot is on the strip; kept the same: paper, water level (fill line), start line 15 mm from the end, time (15 min)",
+ "explorers_question": "Can water tell two black pens apart?",
+ "answer": {
+  "statement": "A washable black or brown felt-tip dot splits into several coloured bands (often blue, purple or pink, and yellow); two black pens of different makes give different band patterns, so the note strip's pattern shows the same ink as the pen that drew it (not which pen: two pens can hold the same ink).",
+  "tokens": [
+   "(?i)\\b(black|brown)\\b[^.?]{0,40}\\b(blue|yellow|pink|purple)\\b(?!\\?)",
+   "(?i)\\b(blue|yellow|pink|purple)\\b[^.?]{0,40}\\b(black|brown)\\b(?!\\?)",
+   "(?i)\\bnote\\b[^.?]{0,40}\\bpen B\\b(?!\\?)",
+   "(?i)\\bpen B\\b[^.?]{0,40}\\b(drew|made|wrote)\\b[^.?]{0,20}\\bnote\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bdyes?\\b",
+   "(?i)\\bdissolv\\w*",
+   "(?i)\\bcapillar\\w*",
+   "(?i)\\bstick\\w*\\b[^.]{0,30}\\b(paper|fibres?)\\b",
+   "(?i)\\b(travel|go|climb|move)s?\\b[^.]{0,15}\\b(farther|further|faster|higher)\\b",
+   "(?i)\\bcarr(y|ies|ied)\\b[^.]{0,30}\\bcolou?rs?\\b",
+   "(?i)\\bchromatograph\\w*"
+  ],
+  "symbols": [
+   "result-strips",
+   "why-ink",
+   "contrast-strip",
+   "band-filled",
+   "note-match"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the trough, fill line, frame, scale, clips at places 1-5, white strips with a pencil start line and one small grey dot; the practice dot under water drawn only as a dot below the water with a question mark; the wet part shaded grey with no colours; the result table empty; What to expect only upside down for the grown-up"
+ },
+ "story_need": {
+  "problem": "A little drawing (a cat) is left on the kitchen table without a name. Signora Rosa will not tell. Pen A from Pia's kitchen and Signora Rosa's pen B both write black and look the same; who drew it?",
+  "resolved_by": "the children's strips: the note strip has the same bands as pen B's strip (the same ink); then Signora Rosa says yes",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)\\bnote\\b[^.]{0,40}\\bpen B\\b",
+  "setups": [
+   {
+    "id": "two_pens",
+    "regex": "(?i)\\bpen A\\b[^.]{0,60}\\bpen B\\b",
+    "page": 4
+   },
+   {
+    "id": "look_same",
+    "regex": "(?i)both[^.]{0,30}black",
+    "page": 4
+   },
+   {
+    "id": "note_strip",
+    "regex": "(?i)\\bstrip\\b[^.]{0,40}\\bnote\\b",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "black stays black: black is the darkest colour",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess:[^.]{0,20}black stays black"
+  },
+  {
+   "who": "mira",
+   "guess": "only the brown pen changes: brown looks muddy",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess:[^.]{0,20}only the brown"
+  },
+  {
+   "who": "pia",
+   "guess": "black changes on wet paper: my pen smudged on my wet hand",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)my guess:[^.]{0,20}black changes"
+  }
+ ],
+ "recall": {
+  "sentence": "Cabbage water changed colour and showed us which cups were sour.",
+  "regex": "(?i)cabbage water changed colou?r and showed us which cups were sour"
+ },
+ "parts": [
+  {
+   "id": "trough",
+   "name": "trough",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note_cad": "as built: 157.4 x 110 x 18 mm (150 x 32 body, end feet 110 mm across, back lugs); 1.2 mm walls and floor, watertight (wall loops 3, 6 bottom layers); 45-degree fill-line rib inside both long walls, flat top at 12 mm = 52 ml (CAD); the basin floor is flat from end to end; two blind sockets in lugs outside the back wall; not-for-food symbol cut in the top of the left foot; no words"
+  },
+  {
+   "id": "upright",
+   "name": "upright",
+   "qty": 2,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note_cad": "as built: 14 x 3 x 129.2 mm, no windows (judgement call: the scale needs the whole face); mm scale 0-100 on the front face (ticks from both edges, numbers every 10), 0 level with the start line at the normal notch; foot 14 mm deep in its socket, 6 mm top tenon through the top bar"
+  },
+  {
+   "id": "top_bar",
+   "name": "top bar",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note_cad": "as built: 160 x 10 x 3 mm; two tenon slots; five clip places 1-5 at 28 mm pitch, numbers cut on the top face to the right of each place"
+  },
+  {
+   "id": "strip_clip",
+   "name": "clip",
+   "qty": 5,
+   "role": "clip",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note_cad": "as built: 32 x 16 x 12 mm E-profile clip (12 mm wide, holds the middle of the 20 mm strip); the strip goes 10 mm into the jaws up to the stop; two notches on the bar 5.0 mm apart: notch nearer the jaws = normal (strip end 5 mm below the fill line); notch nearer the clip top, marked with a cut down-arrow = the booklet's 'lower notch' (the clip hangs 5 mm lower); a 0.6 mm lip snaps over the bar's back edge; jaw gap 0.5 mm with a 2.3 mm wide mouth and a bed-side chamfer (kitchen roll 0.3-0.6 mm thick); every part >= 30 mm"
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "paper",
+    "qty": "kitchen roll (paper towel); 10 strips 20 x 120 mm (6 session, 2 pen check, 2 spares), and a few sheets to dry strips and for the leak test"
+   },
+   {
+    "item": "markers",
+    "qty": "washable felt-tips: 2 black of different makes, 1 brown, 1 the child chooses (for example green)"
+   },
+   {
+    "item": "water",
+    "qty": "about 50 ml tap water"
+   },
+   {
+    "item": "yoghurt pots",
+    "qty": "1, to pour the water (plastic, never glass)"
+   },
+   {
+    "item": "pencils",
+    "qty": "1"
+   },
+   {
+    "item": "a ruler",
+    "qty": "1"
+   },
+   {
+    "item": "a clock or timer",
+    "qty": "1"
+   },
+   {
+    "item": "tape",
+    "qty": "a little (pen labels A and B, strip ends that slip)"
+   },
+   {
+    "item": "the kitchen sink or a plastic washing-up bowl (flat bottom; the episode states the size it needs)",
+    "qty": "washing-up bowl, flat bottom at least 17 x 12 cm; check: the trough stands flat inside"
+   },
+   {
+    "item": "child-safe scissors",
+    "qty": "grown-up cuts the strips"
+   }
+  ],
+  "nice": [
+   {
+    "item": "paper",
+    "why": "journey map, A3 or 2 x A4"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "markers",
+    "why": "permanent one: comparison strip"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "start_line",
+   "what": "start line above the strip's bottom end",
+   "unit": "mm",
+   "tolerance": 0,
+   "booklet_regex": "(?i)start line (\\d+) mm from the bottom end",
+   "page": 7
+  },
+  {
+   "id": "strip_size",
+   "what": "strip length",
+   "unit": "mm",
+   "tolerance": 0,
+   "booklet_regex": "(?i)20 [x×] (\\d+) mm",
+   "page": 2
+  },
+  {
+   "id": "fill_volume",
+   "what": "water to the fill line",
+   "unit": "ml",
+   "tolerance": 10,
+   "booklet_regex": "(?i)about (\\d+) ml of tap water",
+   "page": 3
+  },
+  {
+   "id": "bowl",
+   "what": "bowl flat bottom length (trough 150 mm + feet)",
+   "unit": "cm",
+   "tolerance": 1,
+   "booklet_regex": "(?i)at least (\\d+) [x×] 12 cm",
+   "page": 2
+  },
+  {
+   "id": "wet_edge",
+   "what": "wet edge climb in 15 min (What to expect, grown-up only)",
+   "unit": "mm",
+   "tolerance": 20,
+   "booklet_regex": "(?i)climbs about (\\d+) to 95 mm",
+   "page": 8
+  },
+  {
+   "id": "dot",
+   "what": "dot size",
+   "unit": "mm",
+   "tolerance": 1,
+   "booklet_regex": "(?i)small dot is about (\\d) mm across",
+   "page": 8
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "dot washes into the water (designed failure)",
+   "recovery": "pour down to the fill line; new strip",
+   "fix_regex": "(?i)the water is above the start line"
+  },
+  {
+   "symptom": "water does not climb",
+   "recovery": "lower notch; kitchen roll, not shiny paper",
+   "fix_regex": "(?i)hang its clip on the lower notch"
+  },
+  {
+   "symptom": "colours blurry and wide",
+   "recovery": "small dot, dry, dot again",
+   "fix_regex": "(?i)make a small dot, let it dry"
+  },
+  {
+   "symptom": "nothing moves",
+   "recovery": "permanent pen: keep as data; try washable",
+   "fix_regex": "(?i)permanent pen"
+  },
+  {
+   "symptom": "wet edge climbs crooked",
+   "recovery": "re-clip so it hangs free",
+   "fix_regex": "(?i)re-clip it so it hangs free"
+  },
+  {
+   "symptom": "thin paper slips out of the jaws",
+   "recovery": "tape round the strip's top end (a folded top would lift the strip out of the water)",
+   "fix_regex": "(?i)a strip slips out of its clip\\?"
+  },
+  {
+   "symptom": "trough leaks or a part cracks",
+   "recovery": "stop; new part printed before the next session",
+   "fix_regex": "(?i)the trough leaks or a part cracks\\?"
+  },
+  {
+   "symptom": "frame tips or the bar does not sit",
+   "recovery": "grown-up stands it up, wipes, refills; one slot then the other",
+   "fix_regex": "(?i)the frame tips, or the top bar does not sit\\?"
+  },
+  {
+   "symptom": "wet edge nears a clip before 15 minutes",
+   "recovery": "stop early, mark every strip",
+   "fix_regex": "(?i)nearly at a clip before 15 minutes\\? ?\\**\\s*lift the top bar off now\\. mark every strip"
+  },
+  {
+   "symptom": "strips A and B look the same",
+   "recovery": "real result; swap one pen another day",
+   "fix_regex": "(?i)a and b look the same\\?"
+  },
+  {
+   "symptom": "thick roll crumples at the jaws",
+   "recovery": "press the top end flat, slide it in",
+   "fix_regex": "(?i)a strip crumples at the jaws\\?"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*trough)(?=[^.]*uprights)(?=[^.]*top bar)(?=[^.]*clip)",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)cracked or snapped-off piece: bin it straight away",
+   "why": "F"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[\\s\\S]{0,300}snapped clip arm)(?=[\\s\\S]{0,300}pen caps)",
+   "why": "F13"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job",
+   "why": "F9"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)check the parts, right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "F17"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*trough)(?=[^.]*clip)(?=[^.]*eye)",
+   "why": "F17"
+  },
+  {
+   "id": "scissors_adult",
+   "page": 2,
+   "regex": "(?i)you cut the strips with scissors; the child does not use the scissors",
+   "why": "GUIDANCE 7.1 sharp tools / orchestrator: grown-up handles anything sharp"
+  },
+  {
+   "id": "water_only",
+   "page": 3,
+   "regex": "(?i)only water is used: no alcohol, no nail-varnish remover, no other liquid",
+   "why": "GUIDANCE 7.1 kitchen / orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "no_tasting",
+   "page": 3,
+   "regex": "(?i)nothing in this session is tasted, eaten or drunk, and pens stay out of mouths",
+   "why": "GUIDANCE 7.1 / orchestrator: never taste"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "regex": "(?i)keep fingers away from eyes[\\s\\S]{0,120}if ink or water gets in an eye, rinse it with plenty of clean running water for a few minutes; if it still hurts, call a doctor",
+   "why": "orchestrator's limit, not GUIDANCE: eye safety in full"
+  },
+  {
+   "id": "cannot_do",
+   "page": 3,
+   "regex": "(?i)if drawing a tiny dot or opening a clip is hard for your child, you do it",
+   "why": "orchestrator: option for a child who cannot do a physical step"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "regex": "(?i)wipe spills at once: a wet floor is slippery",
+   "why": "F16"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "regex": "(?i)you do:[\\s\\S]*the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*never taste",
+   "why": "F story-world"
+  },
+  {
+   "id": "not_for_food",
+   "page": 3,
+   "regex": "(?i)the trough is not for food",
+   "why": "F18"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "P"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)\\b(guess|pick)\\b",
+   "why": "P"
+  },
+  {
+   "id": "eyes_p7",
+   "page": 7,
+   "regex": "(?i)keep fingers away from eyes\\. Ink or water in an eye\\? Rinse it with plenty of clean running water\\. Rinse for a few minutes\\. Still hurts\\? A grown-up calls a doctor",
+   "why": "12a repeat"
+  },
+  {
+   "id": "eyes_p8",
+   "page": 8,
+   "regex": "(?i)keep fingers away from eyes\\. Ink or water in an eye\\? Rinse it with plenty of clean running water\\. Rinse for a few minutes\\. Still hurts\\? A grown-up calls a doctor",
+   "why": "12a repeat"
+  },
+  {
+   "id": "eyes_p9",
+   "page": 9,
+   "regex": "(?i)keep fingers away from eyes\\. Ink or water in an eye\\? Rinse it with plenty of clean running water\\. Rinse for a few minutes\\. Still hurts\\? A grown-up calls a doctor",
+   "why": "12a repeat"
+  },
+  {
+   "id": "taste_p7",
+   "page": 7,
+   "regex": "(?i)nothing is tasted, eaten or drunk\\. Pens stay out of mouths",
+   "why": "12a repeat"
+  },
+  {
+   "id": "taste_p8",
+   "page": 8,
+   "regex": "(?i)nothing is tasted, eaten or drunk\\. Pens stay out of mouths",
+   "why": "12a repeat"
+  },
+  {
+   "id": "taste_p9",
+   "page": 9,
+   "regex": "(?i)nothing is tasted, eaten or drunk\\. Pens stay out of mouths",
+   "why": "12a repeat"
+  },
+  {
+   "id": "spills_p8",
+   "page": 8,
+   "regex": "(?i)wipe spills at once: a wet floor is slippery",
+   "why": "12a repeat"
+  },
+  {
+   "id": "spills_p9",
+   "page": 9,
+   "regex": "(?i)wipe spills at once: a wet floor is slippery",
+   "why": "12a repeat"
+  },
+  {
+   "id": "mm_defined",
+   "page": 7,
+   "regex": "(?i)from one small line on the scale to the next is 1 mm",
+   "why": "unit defined"
+  },
+  {
+   "id": "dot_defined",
+   "page": 8,
+   "regex": "(?i)a small dot is about 3 mm across",
+   "why": "unit defined"
+  },
+  {
+   "id": "band_defined",
+   "page": 10,
+   "regex": "(?i)a band is one stripe of one colou?r",
+   "why": "unit defined"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show someone",
+   "why": "P"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 27",
+   "why": "N"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)cabbage water changed colou?r and showed us which cups were sour",
+   "why": "H"
+  },
+  {
+   "id": "pen_check",
+   "page": 3,
+   "regex": "(?i)pen check, out of your child's sight[\\s\\S]{0,500}do not buy one",
+   "why": "r1 B/K/N: two black pens tested the day before, no-purchase route"
+  },
+  {
+   "id": "hold_uprights_p3",
+   "page": 3,
+   "regex": "(?i)hold both uprights each time the top bar goes on or comes off",
+   "why": "r1 K"
+  },
+  {
+   "id": "hold_uprights_p8",
+   "page": 8,
+   "regex": "(?i)a grown-up holds both uprights[\\s\\S]*a grown-up holds both uprights",
+   "why": "r1 K: steps 11 and 13"
+  },
+  {
+   "id": "hold_uprights_p9",
+   "page": 9,
+   "regex": "(?i)a grown-up holds both uprights[\\s\\S]*a grown-up holds both uprights",
+   "why": "r1 K: steps 19 and 21"
+  },
+  {
+   "id": "help_p7",
+   "page": 7,
+   "regex": "(?i)ruler line hard for you\\?",
+   "why": "r1 R"
+  },
+  {
+   "id": "help_p8",
+   "page": 8,
+   "regex": "(?i)tiny dot, stiff clip or top bar hard for you\\?",
+   "why": "r1 R"
+  },
+  {
+   "id": "help_p9",
+   "page": 9,
+   "regex": "(?i)dot, clip, top bar or wet-edge mark hard for you\\?",
+   "why": "r1 R"
+  },
+  {
+   "id": "own_pen",
+   "page": 9,
+   "regex": "(?i)choose one more washable pen: will it change\\?",
+   "why": "r1 C/P: the child's own choice in the essential run"
+  },
+  {
+   "id": "no_colour_route",
+   "page": 10,
+   "regex": "(?i)colours hard to tell apart\\? count the bands",
+   "why": "r1 R"
+  },
+  {
+   "id": "say_or_write",
+   "page": 10,
+   "regex": "(?i)say it or write it[\\s\\S]*say it or write it",
+   "why": "r1 R"
+  },
+  {
+   "id": "worked_ratio",
+   "page": 10,
+   "regex": "(?i)60 ÷ 80 = 0\\.75",
+   "why": "r1 G"
+  },
+  {
+   "id": "cer_example",
+   "page": 10,
+   "regex": "(?i)claim: cup 2 is sour",
+   "why": "r1 G"
+  },
+  {
+   "id": "closest",
+   "page": 10,
+   "regex": "(?i)which numbers are closest\\?",
+   "why": "r1 G/M"
+  },
+  {
+   "id": "same_ink",
+   "page": 11,
+   "regex": "(?i)a match shows the same ink, not which pen",
+   "why": "r1 M"
+  },
+  {
+   "id": "link_ch1",
+   "page": 11,
+   "regex": "(?i)a mystery cup with cups you knew",
+   "why": "r1 H"
+  },
+  {
+   "id": "change_mind",
+   "page": 3,
+   "regex": "(?i)did you change your mind\\?",
+   "why": "r1 N"
+  },
+  {
+   "id": "notch_no_arrow",
+   "page": 8,
+   "regex": "(?i)use the notch without the arrow",
+   "why": "r2 K, Q"
+  },
+  {
+   "id": "tip_if_bumped",
+   "page": 8,
+   "regex": "(?i)the frame can tip if bumped",
+   "why": "r2 K (feet 110 mm, 0.33 N model estimate)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-stays.svg",
+   "illustrations/guess-brown.svg",
+   "illustrations/guess-hides.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover (two capped pens A and B, a question mark; no bands)"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed",
+    "nice",
+    "grownup: plan, print, check the parts right after printing",
+    "day before: strips (scissors: grown-up), pen labels"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "day before: pen check, mystery note",
+    "set-up + water only",
+    "supervision + who does what + cannot-do option",
+    "no tasting + eyes",
+    "spills",
+    "inspect + stop if",
+    "younger children (clip arm, pen caps)",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "hook: the unsigned cat drawing; Signora Rosa will not tell; pen A (Pia's kitchen) and pen B (Signora Rosa) both write black"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "plan: a strip for each pen and a strip of the note",
+    "recall sentence",
+    "names spoken"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses",
+    "reader picks a picture or writes a guess"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "meet the ink lab, steps 1-6 (mm defined), safety lines"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "Try it 1: steps 7-14, practice dot under water (designed failure), dot defined, safety lines",
+    "What to expect (grown-up only, upside down)"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "Try it 2: steps 15-22, fair-test line, safety lines",
+    "If it doesn't work"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find (band defined), table",
+    "grown-up reads the hidden slip",
+    "9-12 logbook (band / wet edge, CER)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "characters' strips revealed; Teo's washed-out practice dot",
+    "why it works (6-8 / 9-12)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "story return: the note strip has the same bands as pen B",
+    "Best wrong guesses",
+    "next pull (a bean on wet kitchen roll splits its skin)"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "show someone",
+    "mark the map circle 27",
+    "stamp"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "page-14 activity F: finish the paper strips (A, B, brown): draw the bands each pen made"
+   ],
+   "optional": [
+    "decoration"
+   ]
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "fill line = flat top of the moulded rib, 12 mm of water, 52 ml by CAD (booklet: about 50 ml)",
+   "used_in": [
+    "page 3 set-up 50 ml",
+    "page 8 step 10"
+   ]
+  },
+  {
+   "quantity": "normal notch (nearer the jaws): strip end 5 mm below the fill line; start line 15 mm above the end = 10 mm above the water; 'lower notch' = the notch nearer the clip top, marked with a down-arrow: clip 5 mm lower, start line 5 mm above the water",
+   "used_in": [
+    "page 7 step 4",
+    "page 8 step 9",
+    "page 9 fix row"
+   ]
+  },
+  {
+   "quantity": "scale 0 level with the start line (normal notch), 0-100 mm; the clip jaws hide the strip above about 95 mm",
+   "used_in": [
+    "page 7 step 6",
+    "page 10 logbook"
+   ]
+  },
+  {
+   "quantity": "clip places 1-5 at 28 mm pitch, numbers on the bar top to the right of each place; 8 mm between 20 mm strips",
+   "used_in": [
+    "page 8 step 9",
+    "page 9 step 18"
+   ]
+  },
+  {
+   "quantity": "trough footprint 157 x 110 mm with feet and lugs",
+   "used_in": [
+    "page 2 bowl 17 x 12 cm"
+   ]
+  },
+  {
+   "quantity": "frame height: a 120 mm strip pushed 10 mm into the jaws hangs with its end at the notch depth",
+   "used_in": [
+    "page 2 strips 20 x 120 mm"
+   ]
+  },
+  {
+   "quantity": "stand tips at about 0.33 N at the bar top (model estimate): clips are snapped onto the top bar in the hand, then the bar is lowered onto the uprights; to change a notch, lift the bar off first",
+   "used_in": [
+    "page 7/8 clip steps",
+    "page 9 fix row lower notch"
+   ]
+  }
+ ],
+ "glossary": {
+  "strip": [
+   "ribbon",
+   "slip of paper"
+  ],
+  "trough": [
+   "tray",
+   "tank",
+   "bath",
+   "tub"
+  ],
+  "start line": [
+   "baseline",
+   "base line",
+   "bottom line"
+  ],
+  "band": [
+   "streak",
+   "ring",
+   "layer"
+  ],
+  "wet edge": [
+   "water front",
+   "solvent front",
+   "water line"
+  ],
+  "fill line": [
+   "water mark",
+   "max line"
+  ],
+  "clip": [
+   "peg",
+   "clamp"
+  ],
+  "frame": [
+   "stand",
+   "rack"
+  ],
+  "dot": [
+   "spot",
+   "blob"
+  ]
+ },
+ "glossary_note": "'stripe' only inside the definition of band. 'slip' only for the grown-up's hidden slip. 'dye' only on page 11 (9-12).",
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the days before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_print",
+   "when": "right after printing",
+   "regex": "(?i)clear the print"
+  },
+  {
+   "id": "check_parts",
+   "when": "right after printing",
+   "regex": "(?i)check the parts, right after printing"
+  },
+  {
+   "id": "leak_test",
+   "when": "right after printing",
+   "regex": "(?i)fill the trough with tap water up to the fill line"
+  },
+  {
+   "id": "clip_test",
+   "when": "right after printing",
+   "regex": "(?i)open and close each clip once"
+  },
+  {
+   "id": "strips",
+   "when": "the day before",
+   "regex": "(?i)cut 10 strips"
+  },
+  {
+   "id": "mystery_note",
+   "when": "the day before",
+   "regex": "(?i)write on a hidden slip which pen you used"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)the trough flat inside it"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 14"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)rinse the trough(?=[^.]*yoghurt pot)(?=[^.]*washing-up bowl)"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "Black ink that washes off is often a mix of colours. Water climbs up the paper and takes them up. Some colours climb higher.",
+   "true_for": [
+    "black_A",
+    "black_B",
+    "brown",
+    "green"
+   ],
+   "false_for": [
+    "permanent (does not move; not claimed: the sentence says 'ink that washes off')"
+   ]
+  },
+  {
+   "id": "why_912",
+   "text": "Each dye dissolves in the water. Dyes that stick less to the paper travel farther with the water, so the mix separates into bands. On the same paper, divide band distance by wet-edge distance. Measure both from the start line. For one dye, that number stays about the same.",
+   "true_for": [
+    "black_A",
+    "black_B",
+    "brown",
+    "green"
+   ],
+   "false_for": [
+    "permanent (does not dissolve in water: as intended, shows a dye must dissolve)"
+   ]
+  },
+  {
+   "id": "fair",
+   "text": "If the dot starts under the water, the ink spreads out. Most of it goes into the water, not up the strip.",
+   "true_for": [
+    "practice_strip"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 8 steps 8-9 / page 9 steps 17-18",
+   "part": "clip (jaws and snap lip on the top bar)",
+   "load_off_by": "child (grown-up if hard)",
+   "hands_away": "fingers off the jaws; clip pushed onto the bar in the hand, never on the standing frame",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 8 steps 11, 13 / page 9 steps 19, 21; fix rows",
+   "part": "frame (tips at about 0.33 N at the bar top, model estimate)",
+   "load_off_by": "a grown-up holds both uprights while the child lowers the top bar on or lifts it off (grown-up if hard), before any strip or clip is touched",
+   "hands_away": "no push on the standing frame; the bar is lifted off to clip, change a notch or mark",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 / page 8 step 10",
+   "text": "about 50 ml fills the trough to the fill line",
+   "model_output": "inner about 147.6 x 29.6 mm x 12 mm = about 52 ml (arithmetic on the plan; stage 2A computes from CAD); CAD 52.3 ml (oracle fill_volume)",
+   "result": "ok (to confirm in oracle.json)"
+  },
+  {
+   "where": "page 7 step 4 / page 8",
+   "text": "start line 15 mm from the end sits above the water; a dot at the very end sits under it",
+   "model_output": "strip end 5 mm below fill line: start line 10 mm above the water, end dot about 3 mm below (plan; stage 2A from CAD)",
+   "result": "ok (to confirm in oracle.json)"
+  },
+  {
+   "where": "page 8 What to expect",
+   "text": "wet edge climbs about 60 to 95 mm in 15 minutes on kitchen roll; the clip jaws hide the strip above 95 mm",
+   "model_output": "published kitchen-roll chromatography practice (CAND-276 sources); not bench-tested",
+   "result": "ok (not bench-tested)"
+  },
+  {
+   "where": "page 12 story return",
+   "text": "the note strip has the same bands as pen B",
+   "model_output": "story fact (the comic's pens); at home the hidden slip decides",
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "parts": [
+  {
+   "id": "top_a",
+   "name": "top A",
+   "qty": 1,
+   "bbox_mm": [
+    63.96,
+    63.98,
+    12.0
+   ],
+   "min_wall_mm": 1.2,
+   "role": "moving: spinning top, weight in a middle hub (web 1.2 mm, hub 31.2 x 12 mm); D-bore for the spindle",
+   "load_path": true,
+   "small": false,
+   "marks": [
+    "letter 'A' cut 0.6 mm deep, 7 mm tall, hub top face"
+   ],
+   "print_face": "flat underside on the bed, hub up (as it spins); 100 % infill",
+   "mass_g_100pc": 14.41,
+   "I_z_gmm2": 3647
+  },
+  {
+   "id": "top_b",
+   "name": "top B",
+   "qty": 1,
+   "bbox_mm": [
+    63.96,
+    63.98,
+    6.0
+   ],
+   "min_wall_mm": 1.6,
+   "role": "moving: spinning top, weight in an edge ring (web 1.6 mm, ring 64/48 x 6 mm, boss 13 mm); D-bore for the spindle",
+   "load_path": true,
+   "small": false,
+   "marks": [
+    "letter 'B' cut 0.6 mm deep, 5 mm tall, ring top face"
+   ],
+   "print_face": "flat underside on the bed, ring up (as it spins); 100 % infill",
+   "mass_g_100pc": 14.39,
+   "I_z_gmm2": 9334
+  },
+  {
+   "id": "spindle",
+   "name": "spindle",
+   "qty": 2,
+   "bbox_mm": [
+    6.2,
+    7.0,
+    60.0
+   ],
+   "min_wall_mm": 3.73,
+   "role": "pin: 7 mm D-flat rod 60 mm, rounded tip 8 mm out under the top; carries the string's twist",
+   "load_path": true,
+   "small": false,
+   "marks": [
+    "depth groove (V, 0.6 deep) whose upper edge is 8 mm from the tip",
+    "letter 'T' (tape mark) on the flat, 3 mm, 0.6 deep, 11 mm from the tip",
+    "winding line (V groove) 38 mm from the tip",
+    "arrow on the flat (way to wind), 48.5 mm from the tip",
+    "size letter 'M' on the flat, 54.5 mm from the tip"
+   ],
+   "print_face": "standing on the handle end, tip up; 5 mm brim"
+  },
+  {
+   "id": "starter",
+   "name": "starter",
+   "qty": 1,
+   "bbox_mm": [
+    95.0,
+    30.0,
+    6.0
+   ],
+   "min_wall_mm": 6.0,
+   "role": "frame: flat handle 95 x 30 x 6 with a window and a fork; slot 8 mm holds the spindle upright above the winding line",
+   "load_path": true,
+   "small": false,
+   "marks": [],
+   "print_face": "flat on the bed"
+  },
+  {
+   "id": "spindle_S",
+   "name": "spindle S",
+   "qty": 0,
+   "print_qty": 2,
+   "bbox_mm": [
+    6.12,
+    6.85,
+    60.0
+   ],
+   "min_wall_mm": 2.06,
+   "role": "fit variant: 6.85 mm spindle, only if spindle M will not go into a top by hand",
+   "load_path": true,
+   "small": false,
+   "marks": [
+    "as spindle, size letter 'S'"
+   ],
+   "print_face": "standing on the handle end, tip up; 5 mm brim"
+  }
+ ]
+}

@@ -1,0 +1,601 @@
+[
+ {
+  "file": "bom.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "bom",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid"
+  ],
+  "new_parts": [
+   {
+    "id": "base",
+    "qty": 1
+   },
+   {
+    "id": "arch",
+    "qty": 1
+   },
+   {
+    "id": "bob",
+    "qty": 1
+   },
+   {
+    "id": "bob_lid",
+    "qty": 1
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no strip, no marker"
+ },
+ {
+  "file": "card-fast.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "one option of three, all offered; no strip, no line"
+ },
+ {
+  "file": "card-same.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "one option of three, all offered; no strip, no line"
+ },
+ {
+  "file": "card-slow.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "one option of three, all offered; no strip, no line"
+ },
+ {
+  "file": "cards.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "all three options offered, none marked"
+ },
+ {
+  "file": "step-1.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid"
+  ],
+  "new_parts": [
+   {
+    "id": "base",
+    "qty": 1
+   },
+   {
+    "id": "arch",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "base.socket_left",
+    "tip_gap_mm": 2.15
+   },
+   {
+    "target": "base.socket_right",
+    "tip_gap_mm": 2.15
+   },
+   {
+    "target": "arch.hang_line_left",
+    "tip_gap_mm": 0.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no strip, no marker"
+ },
+ {
+  "file": "step-2.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid"
+  ],
+  "new_parts": [],
+  "no_new_parts_reason": "the grown-up lets go: nothing new is fitted",
+  "arrows": [
+   {
+    "target": "arch.hang_line_left",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no strip, no marker"
+ },
+ {
+  "file": "step-3.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid"
+  ],
+  "new_parts": [
+   {
+    "id": "strip",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "base.paper_guide_right_near",
+    "tip_gap_mm": 0.78
+   }
+  ],
+  "shows_answer": false,
+  "hides": "blank strip"
+ },
+ {
+  "file": "step-4.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [
+   {
+    "id": "marker",
+    "qty": 1
+   },
+   {
+    "id": "rubber_band",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "bob.collar",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "blank strip; marker above the paper"
+ },
+ {
+  "file": "step-5.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "5",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "no_new_parts_reason": "the marker of step 4 slides down: nothing new is fitted",
+  "arrows": [
+   {
+    "target": "bob.marker_tip",
+    "tip_gap_mm": 0.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "blank strip: nothing drawn yet"
+ },
+ {
+  "file": "step-6.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "6",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "no_new_parts_reason": "waiting: nothing new is fitted",
+  "arrows": [
+   {
+    "target": "bob.ear_hole_right",
+    "tip_gap_mm": 2.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing moves; blank strip"
+ },
+ {
+  "file": "step-7.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "blank strip, only the pencil letter"
+ },
+ {
+  "file": "step-8.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "base.grip_left",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "base.grip_right",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the bob and the pen point are covered by a question-mark card: what they do is the child's result"
+ },
+ {
+  "file": "step-9.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "base.grip_left",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "base.grip_right",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the bob and the pen point are covered by a question-mark card: what they do is the child's result"
+ },
+ {
+  "file": "step-10.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "10",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "base.grip_left",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "base.grip_right",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no shake shown"
+ },
+ {
+  "file": "step-11.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "11",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [
+   {
+    "id": "strip",
+    "qty": 1
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the old strip's far end is drawn blank: its line is not shown"
+ },
+ {
+  "file": "step-12.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "12",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "blank strip, only the pencil letter"
+ },
+ {
+  "file": "step-13.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "13",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "nothing moves; blank strip"
+ },
+ {
+  "file": "step-14.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "14",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "base.grip_left",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "base.grip_right",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the bob and the pen point are covered by a question-mark card: what they do is the child's result"
+ },
+ {
+  "file": "step-15.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "15",
+  "parts_in_state": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "parts_drawn": [
+   "base",
+   "arch",
+   "bob",
+   "bob_lid",
+   "marker"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "base.grip_left",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "base.grip_right",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the bob and the pen point are covered by a question-mark card: what they do is the child's result"
+ },
+ {
+  "file": "find-table.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "all boxes empty"
+ },
+ {
+  "file": "why-fast.svg",
+  "min_text_pt": 11.06,
+  "page": 13,
+  "kind": "science",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": true,
+  "hides": "after the reveal (page 13)"
+ },
+ {
+  "file": "why-slow.svg",
+  "min_text_pt": 11.06,
+  "page": 13,
+  "kind": "science",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": true,
+  "hides": "after the reveal (page 13)"
+ }
+]

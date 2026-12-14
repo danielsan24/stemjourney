@@ -1,0 +1,140 @@
+{
+ "count_90": 4,
+ "count_60": 6,
+ "count_45": 8,
+ "mass": 45,
+ "foil_piece": 10,
+ "foil_piece_cm": [
+  10,
+  12
+ ],
+ "printed_g_estimate": 44.9,
+ "printed_h_estimate": 1.41,
+ "plates_220": 1,
+ "evidence_rows": [
+  {
+   "slot": 90,
+   "angle_deg_measured": 90.0,
+   "arrows_counted": 4,
+   "angle_x_arrows": 360
+  },
+  {
+   "slot": 60,
+   "angle_deg_measured": 60.0,
+   "arrows_counted": 6,
+   "angle_x_arrows": 360
+  },
+  {
+   "slot": 45,
+   "angle_deg_measured": 45.0,
+   "arrows_counted": 8,
+   "angle_x_arrows": 360
+  }
+ ],
+ "profile_counting": [
+  "start at the real arrow, the one between the mirrors",
+  "go round the circle once",
+  "back at the real arrow: stop",
+  "count again; a third time if the two counts differ"
+ ],
+ "eye_position": {
+  "says": "close one eye; put the open eye just above the tops of the mirrors, about 2 cm past their far ends, on the middle line between them (looking in from the open end)",
+  "height_above_paper_mm": 95.0,
+  "above_mirror_tops_mm": 13.4,
+  "from_corner_mm": 110.0,
+  "past_mirror_ends_mm": 20.0,
+  "window_height_mm": [
+   85.0,
+   110.0
+  ],
+  "window_from_corner_mm": [
+   95.0,
+   130.0
+  ],
+  "window_off_middle_line_mm": 15.0,
+  "window_share_all_seen": 0.965
+ },
+ "arrow_spot": {
+  "says": "the arrow lies between the mirrors on the middle line, halfway from the stand's round edge to the mirrors' far ends, pointing across; after every move, slide the paper so it sits in the middle again",
+  "from_corner_mm": 65.0,
+  "length_mm": 20.0,
+  "per_slot_xy_mm": {
+   "90": [
+    46.0,
+    46.0
+   ],
+   "60": [
+    56.3,
+    32.5
+   ],
+   "45": [
+    60.1,
+    24.9
+   ]
+  },
+  "angle_from_mirror_A_deg": {
+   "90": 45.0,
+   "60": 30.0,
+   "45": 22.5
+  }
+ },
+ "seen_from_eye": {
+  "90": 4,
+  "60": 6,
+  "45": 8
+ },
+ "eye_height_cm": 9.5,
+ "eye_from_corner_cm": 11,
+ "eye_past_ends_cm": 2,
+ "eye_above_tops_cm": 1,
+ "mirror_top_cm": 8.2,
+ "arrow_spot_90": 6.5,
+ "arrow_spot_60": 6.5,
+ "arrow_spot_45": 6.5,
+ "arrow_from_stand_edge_cm": 2.6,
+ "arrow_from_mirror_ends_cm": 2.5,
+ "arrow_angle_from_mirror_A_deg": {
+  "90": 45.0,
+  "60": 30.0,
+  "45": 22.5
+ },
+ "seen_from_30cm_above_paper": {
+  "90": 1,
+  "60": 1,
+  "45": 1
+ },
+ "cad": {
+  "slot_angles_deg": {
+   "90": 90.0,
+   "60": 60.0,
+   "45": 45.0
+  },
+  "mirror_mm": [
+   90.0,
+   80.0,
+   2.0
+  ],
+  "slot_mm": {
+   "M": 2.4,
+   "L": 2.55
+  },
+  "stand_bbox_mm": [
+   56.4,
+   56.4,
+   12.0
+  ],
+  "visible_mirror_beyond_stand_mm": 50.0,
+  "mirror_top_above_paper_mm": 81.6,
+  "model_py_inputs_match": true,
+  "vertex_gap_worst_mm": {
+   "M": 0.35,
+   "L": 0.5
+  },
+  "mirror_lean_deg": {
+   "M": 1.65,
+   "L": 2.48
+  },
+  "least_tipping_push_N": 0.16
+ },
+ "note": "counts computed on the model: the real arrow and its images in two mirrors at the angles measured on the exported stand, counted once round the circle (360 / angle when the angle divides 360), and checked by the sight line from the stated eye (model.sight_mask: every bounce inside the mirror, under its top edge, above the stand, no path through the stand); from 30 cm above the paper only the real arrow shows. Geometry, not a bench test. Grams and hours are model estimates (tools/check_mesh.py volume model, no slicer)."
+}

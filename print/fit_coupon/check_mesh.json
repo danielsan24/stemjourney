@@ -1,0 +1,185 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "print/fit_coupon",
+  "total_grams": 32.9,
+  "total_hours": 1.07,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 1,
+   "total_hours": 1.07,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "coupon_syringe",
+    7.0
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  }
+ },
+ "parts": [
+  {
+   "file": "print/fit_coupon/out/coupon_marble.stl",
+   "faces": 5034,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 13.435,
+   "bodies": 1,
+   "bbox_mm": [
+    159.0,
+    30.0,
+    4.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 2.12,
+    "p01_mm": 0.63,
+    "min_mm": 0.06,
+    "median_mm": 4.0
+   },
+   "est_grams": 11.5,
+   "est_hours": 0.42,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     159.0,
+     30.0
+    ],
+    "height_mm": 4.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 10.5,
+     "y": 75.0,
+     "z": 176.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "print/fit_coupon/out/coupon_straw.stl",
+   "faces": 5244,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 12.065,
+   "bodies": 1,
+   "bbox_mm": [
+    110.0,
+    30.0,
+    4.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 2.74,
+    "p01_mm": 0.59,
+    "min_mm": 0.09,
+    "median_mm": 4.0
+   },
+   "est_grams": 9.6,
+   "est_hours": 0.37,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     110.0,
+     30.0
+    ],
+    "height_mm": 4.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 35.0,
+     "y": 75.0,
+     "z": 176.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "print/fit_coupon/out/coupon_syringe.stl",
+   "faces": 5944,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 13.685,
+   "bodies": 1,
+   "bbox_mm": [
+    166.0,
+    30.0,
+    4.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 2.21,
+    "p01_mm": 0.55,
+    "min_mm": 0.09,
+    "median_mm": 4.0
+   },
+   "est_grams": 11.8,
+   "est_hours": 0.43,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     166.0,
+     30.0
+    ],
+    "height_mm": 4.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 7.0,
+     "y": 75.0,
+     "z": 176.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1015 @@
+{
+ "item": "PL-1",
+ "title": "Draw the Shake",
+ "station": 32,
+ "next_station": 33,
+ "panels": 20,
+ "contract_note": "stage 1 run 8 (s1-r8-PL-1, 2026-12-12). Estimates only: no CAD, nothing bench-tested; effect sizes modelled (experiments/PL-1/model.py). Redesigned from the batch-7 spec: one variable (how fast the base moves over the same 2 cm), no crank, no empty-bob trial. Strips are told apart by letters A, B, C, never by colour. No English words inside comic art.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 384.6 mm, instructions 676.6 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "A heavy pen hanging on a string stays almost still when the ground under it shakes fast, so it draws the shake on paper that moves with the ground; a slow push it simply follows.",
+ "variable": "how fast the child moves the base over the same 2 cm: a fast shake (about 3 a second) or a slow push (one way in about 2 seconds)",
+ "explorers_question": "Which shake can the hanging pen draw? A fast one or a slow one?",
+ "answer": {
+  "statement": "The fast shake draws a wide zigzag (about 10 to 30 mm); the slow push over the same 2 cm draws an almost straight line, because the bob follows a slow push but has no time to follow a fast shake.",
+  "tokens": [
+   "(?i)\\bfast shake\\b[^.?]{0,40}\\b(wide|wider|big|bigger) (zig ?zag|line)\\b",
+   "(?i)\\bslow push\\b[^.?]{0,40}\\b(almost|nearly) straight\\b",
+   "(?i)\\b(almost|nearly) straight line\\b",
+   "(?i)\\bpen\\b[^.?]{0,30}\\bstays? (almost |nearly )?still\\b",
+   "(?i)\\bfast\\b[^.?]{0,20}\\bwins\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\binertia\\b",
+   "(?i)\\bno time to follow\\b",
+   "(?i)\\bfaster than (its|the bob.s) own swing\\b",
+   "(?i)\\bheavy\\b[^.?]{0,30}\\bhard to (get )?mov",
+   "(?i)\\bswings? along\\b",
+   "(?i)\\bfollows? (a|the) slow\\b"
+  ],
+  "symbols": [
+   "result-strips",
+   "why-bob",
+   "contrast-strips",
+   "logbook-filled",
+   "strip-a-filled",
+   "strip-b-filled"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the shake-drawer, hands on the grips, the tape marks, blank strips labelled A, B, C, the guess cards, empty tables. Never a strip with a line drawn on it, never a still bob over a moving base. The only result is the grown-up's What to expect (page 10, upside down, after the shakes). The child finds the answer by shaking."
+ },
+ "story_need": {
+  "problem": "Signora Rosa's flower pots on the roof shelf keep wobbling to the edge. Signor Aldo blames the wind rocking the old shelf slowly; Rosa blames the fan box next to it, which rattles fast. Ines lets the shake-drawer record a windy morning with the fan on: the strip shows a zigzag, and nobody knows which shake drew it.",
+  "resolved_by": "the children's result: a slow push draws an almost straight line, a fast shake a zigzag, so the zigzag on the roof strip came from the fan's fast rattle; the fan gets a folded cloth under it and the next strip is straight",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)zigzag[^.?]{0,60}\\bfan\\b",
+  "setups": [
+   {
+    "id": "fan_box",
+    "regex": "(?i)fan box",
+    "page": 4
+   },
+   {
+    "id": "wind_sway",
+    "regex": "(?i)wind[^.]{0,40}\\b(rock|sway)",
+    "page": 4
+   },
+   {
+    "id": "roof_strip",
+    "regex": "(?i)\\bstrip\\b[^.]{0,40}\\bzigzag",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "the slow push",
+   "reason": "The slow push goes all the way to the mark, every time.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: the slow push\\b"
+  },
+  {
+   "who": "pia",
+   "guess": "the same",
+   "reason": "Both go 2 cm, so both lines are 2 cm.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: the same\\b"
+  },
+  {
+   "who": "mira",
+   "guess": "the fast shake",
+   "reason": "The fast one rattles louder, and louder shows more. My guess: 8 mm.",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)my guess: the fast shake\\b"
+  }
+ ],
+ "recall": {
+  "sentence": "Every bob has its own swing. The short bob swung faster.",
+  "regex": "(?i)every bob has its own swing"
+ },
+ "parts": [
+  {
+   "id": "base",
+   "name": "base",
+   "qty": 1,
+   "role": "frame",
+   "note": "open ladder 168 x 76 mm: a deck for the 50 mm strip, two paper guides at each strip end (lips over the strip edges), two end grips with a cut double arrow, two sockets for the arch feet; printed flat",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "arch",
+   "name": "arch",
+   "qty": 1,
+   "role": "frame",
+   "note": "flat-printed arch 168 mm tall, 140 wide, 120 mm inside, 4 thick; two string holes through the top beam, 57 mm apart (no notches); a hang line with a pointer on the front of each leg (the lid top hangs level with it); two feet push into the base",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "bob",
+   "name": "bob",
+   "qty": 1,
+   "role": "moving",
+   "note": "cup 45 mm across, 32 mm tall: coins (about 50 g) stand on edge round a central marker tube; slit collar (bore 15.5: markers 13-15 mm; 8-13 mm get a few turns of tape) closed by a rubber band; two ears with string holes; a top line inside (coins stay under it); snap bead",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "bob_lid",
+   "name": "lid",
+   "qty": 1,
+   "role": "cover",
+   "note": "push-on lid 49 mm across with a snap bead (it clicks; twisting while pressing helps); taped shut by the adult; a hole for the collar; a nail tab",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "markers",
+    "qty": "1 felt-tip marker, 13 to 15 mm wide and at most 14.5 cm long without its cap, with its cap"
+   },
+   {
+    "item": "coins",
+    "qty": "about 50 g (for example 10 coins of about 5 g), handled by the adult, sealed in the bob"
+   },
+   {
+    "item": "string",
+    "qty": "50 cm"
+   },
+   {
+    "item": "rubber bands",
+    "qty": "1"
+   },
+   {
+    "item": "tape",
+    "qty": "a few short pieces"
+   },
+   {
+    "item": "paper",
+    "qty": "2 A4 or Letter sheets, cut into 8 strips 50 mm wide"
+   },
+   {
+    "item": "pencils",
+    "qty": "1"
+   },
+   {
+    "item": "a ruler",
+    "qty": "1, with mm (9-12)"
+   },
+   {
+    "item": "a clock or timer",
+    "qty": "1, showing seconds (9-12)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "a kitchen scale",
+    "why": "weigh the coins"
+   },
+   {
+    "item": "pencils",
+    "why": "coloured, or say it"
+   },
+   {
+    "item": "journey map",
+    "why": "mark circle 32"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "gap",
+   "what": "distance between the tape marks",
+   "unit": "cm",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)one (\\d+) cm beyond the other grip end",
+   "page": 3
+  },
+  {
+   "id": "strip_w",
+   "what": "paper strip width",
+   "unit": "mm",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)8 strips (\\d+) mm wide",
+   "page": 2
+  },
+  {
+   "id": "coins",
+   "what": "coins in the bob",
+   "unit": "g",
+   "tolerance": 10.0,
+   "booklet_regex": "(?i)coins, about (\\d+) g",
+   "page": 2
+  },
+  {
+   "id": "string",
+   "what": "string length",
+   "unit": "cm",
+   "tolerance": 5.0,
+   "booklet_regex": "(?i)string, (\\d+) cm",
+   "page": 2,
+   "note": "stage 2A: two parallel strings 120 mm from ear to beam hole need about 43 cm with two knots (cad/checks.json)"
+  },
+  {
+   "id": "fast_rate",
+   "what": "fast shakes per second",
+   "unit": "1/s",
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)(\\d+) times a second",
+   "page": 8
+  },
+  {
+   "id": "fast_lo",
+   "what": "fast zigzag width, lower end",
+   "unit": "mm",
+   "tolerance": 3.0,
+   "booklet_regex": "(?i)zigzag about (\\d+) to \\d+ mm wide",
+   "page": 10
+  },
+  {
+   "id": "fast_hi",
+   "what": "fast zigzag width, upper end",
+   "unit": "mm",
+   "tolerance": 5.0,
+   "booklet_regex": "(?i)zigzag about \\d+ to (\\d+) mm wide",
+   "page": 10
+  },
+  {
+   "id": "slow_hi",
+   "what": "slow line width, at most",
+   "unit": "mm",
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)under about (\\d+) mm wide",
+   "page": 10
+  },
+  {
+   "id": "swings10",
+   "what": "own swings in 10 seconds",
+   "unit": "swings",
+   "tolerance": 1.5,
+   "booklet_regex": "(?i)about (\\d+) times in 10 seconds",
+   "page": 10
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "no line",
+   "recovery": "slide the marker down a little",
+   "fix_regex": "(?i)slide the marker down a little"
+  },
+  {
+   "symptom": "paper tears or the line is thick",
+   "recovery": "slide the marker up a little",
+   "fix_regex": "(?i)slide the marker up a little"
+  },
+  {
+   "symptom": "the bob tilts or spins",
+   "recovery": "one string end tied through each ear; both strings hang straight",
+   "fix_regex": "(?i)one (string )?end through each ear"
+  },
+  {
+   "symptom": "the arch wobbles (test fit)",
+   "recovery": "one turn of tape round each foot",
+   "fix_regex": "(?i)one turn of tape round each (arch )?foot"
+  },
+  {
+   "symptom": "the pen runs off the strip (start of a fast shake)",
+   "recovery": "shake a little faster and stay between the marks",
+   "fix_regex": "(?i)shake a little faster and stay between the marks"
+  },
+  {
+   "symptom": "line B wiggles too (the slow push was jerky: the designed comparison fails)",
+   "recovery": "push smoothly, no jerk, new strip",
+   "fix_regex": "(?i)push smoothly; do not stop with a jerk"
+  },
+  {
+   "symptom": "the base slides away",
+   "recovery": "hold both grips; shake on the table, not on a cloth",
+   "fix_regex": "(?i)shake on the table, not on a cloth"
+  },
+  {
+   "symptom": "the strip jams",
+   "recovery": "pull straight and flat; new straight-edged strip",
+   "fix_regex": "(?i)pull it straight and flat"
+  },
+  {
+   "symptom": "the lid opens or a part cracks",
+   "recovery": "stop; adult puts the bob away closed and counts the coins back; reprint before the next session",
+   "fix_regex": "(?i)counts the coins back"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "coins_adult",
+   "page": 3,
+   "regex": "(?i)coins are small parts: you handle them, the child does not",
+   "why": "F13, GUIDANCE 7.1 small parts"
+  },
+  {
+   "id": "lid_taped",
+   "page": 3,
+   "regex": "(?i)push the lid on until it clicks, then put one turn of tape round the joint",
+   "why": "F13 captive"
+  },
+  {
+   "id": "cut_adult",
+   "page": 3,
+   "regex": "(?i)you cut 8 paper strips[^.]*; the child does not cut them",
+   "why": "F14, GUIDANCE 7.1 sharp tools stay with the adult"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[^.]*\\.\\s*\\**the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "shaking",
+   "page": 3,
+   "regex": "(?i)holds the base by its two end grips and moves it on the table, between the tape marks\\. never lift it",
+   "why": "F"
+  },
+  {
+   "id": "string_neck",
+   "page": 3,
+   "regex": "(?i)the string never goes round a neck",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*base)(?=[^.]*arch)(?=[^.]*bob)(?=[^.]*lid)",
+   "why": "F/N, GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away and reprint the part",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*base)(?=[^.]*arch)(?=[^.]*bob)(?=[^.]*lid)",
+   "why": "F17, LESSONS 54 (the string carries the bob's load)"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[\\s\\S]{0,60}coins)(?=[\\s\\S]{0,250}out of their reach)",
+   "why": "F13"
+  },
+  {
+   "id": "printed_30mm",
+   "page": 3,
+   "regex": "(?i)every printed part is at least 30 mm across",
+   "why": "F13, GUIDANCE 7.3"
+  },
+  {
+   "id": "cannot_do",
+   "page": 3,
+   "regex": "(?i)a child who cannot shake with both hands",
+   "why": "run 7 lesson (another way in)"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*roof terrace(?=[\\s\\S]{0,120}away from the railing)",
+   "why": "F, GUIDANCE 7.3 story-world hazards"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "G"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)every bob has its own swing",
+   "why": "H"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)guess (first|before)",
+   "why": "G"
+  },
+  {
+   "id": "coins_p7",
+   "page": 7,
+   "regex": "(?i)the coins stay inside the bob; the lid stays on\\. the string never goes round a neck",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "grip_p8",
+   "page": 8,
+   "regex": "(?i)hold the base by its two grips\\. move it on the table, between the tape marks; never lift it\\. fingers stay out from under the arch",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "grip_p9",
+   "page": 9,
+   "regex": "(?i)hold the base by its two grips\\. move it on the table, between the tape marks; never lift it\\. fingers stay out from under the arch",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "coins_p9",
+   "page": 9,
+   "regex": "(?i)the coins stay inside the bob",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "middle_method",
+   "page": 8,
+   "regex": "(?i)put the three in order and take the middle one\\. example",
+   "why": "method with a worked example (9-12)"
+  },
+  {
+   "id": "own_choice",
+   "page": 9,
+   "regex": "(?i)your own shake\\.\\** choose one",
+   "why": "promised child choice, both bands"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "guess_vs_result",
+   "page": 10,
+   "regex": "(?i)my guess[\\s\\S]{0,80}what i saw",
+   "why": "compare result with guess"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show (it to )?someone",
+   "why": "GUIDANCE 3.1"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 32",
+   "why": "map"
+  },
+  {
+   "id": "r1_K_tip_drag",
+   "page": 9,
+   "regex": "(?i)if it moves along with the base, the tip presses too hard",
+   "why": "fix-r9-PL-1-r1 #1 K"
+  },
+  {
+   "id": "r1_K_swing_def",
+   "page": 9,
+   "regex": "(?i)one swing is out and back to where it started",
+   "why": "fix-r9-PL-1-r1 #2/#5 K M"
+  },
+  {
+   "id": "r1_M_shake_def",
+   "page": 8,
+   "regex": "(?i)there and back is one shake",
+   "why": "fix-r9-PL-1-r1 #5 M"
+  },
+  {
+   "id": "r1_M_no_time",
+   "page": 13,
+   "regex": "(?i)has its own swing\\. When the base shakes fast, the bob has no time to follow",
+   "why": "fix-r9-PL-1-r1 #4 M; wording per fix-r9-PL-1-cc #14 M"
+  },
+  {
+   "id": "r1_M_why912",
+   "page": 11,
+   "regex": "(?i)needs part of one of its own swings to start following",
+   "why": "fix-r9-PL-1-r1 #4 M; wording per fix-r9-PL-1-cc #12 M"
+  },
+  {
+   "id": "r1_B_marker",
+   "page": 2,
+   "regex": "(?i)felt-tip marker, 13 to 15 mm wide",
+   "why": "fix-r9-PL-1-r1 #8 B"
+  },
+  {
+   "id": "r2_B_tape_shake_check",
+   "page": 7,
+   "regex": "(?i)tips the bob and shakes the base: if the marker moves, use another marker",
+   "why": "fix-r9-PL-1-cc #5 B (replaces r1_B_tape_untested: fallback checked by the grown-up, no claim)"
+  },
+  {
+   "id": "r1_C_strip_c_run",
+   "page": 9,
+   "regex": "(?i)Slide in new strip C, tip just touches",
+   "why": "fix-r9-PL-1-r1 #19 C"
+  },
+  {
+   "id": "r1_N_ask",
+   "page": 3,
+   "regex": "(?i)What did you see that changed your mind",
+   "why": "fix-r9-PL-1-r1 #20 N"
+  },
+  {
+   "id": "r1_N_dont_fix",
+   "page": 3,
+   "regex": "(?i)Don't build or fix it for them",
+   "why": "fix-r9-PL-1-r1 #20 N"
+  },
+  {
+   "id": "r1_N_which_strip",
+   "page": 10,
+   "regex": "(?i)Which strip shows it\\?",
+   "why": "fix-r9-PL-1-r1 #21 N"
+  },
+  {
+   "id": "r1_H_em2",
+   "page": 14,
+   "regex": "(?i)shake along the strip instead of across it",
+   "why": "fix-r9-PL-1-r1 #17 H"
+  },
+  {
+   "id": "r1_P_reads_alone",
+   "page": 10,
+   "regex": "(?i)9.12 reads alone",
+   "why": "fix-r9-PL-1-r1 #22 P"
+  },
+  {
+   "id": "r2_B_testfit_thin",
+   "page": 3,
+   "regex": "(?i)Thinner marker\\? Tape it until snug, then shake the base fast",
+   "why": "fix-r9-PL-1-cc #5 B"
+  },
+  {
+   "id": "r2_K_tip_off",
+   "page": 9,
+   "regex": "(?i)slides the marker up, tip off the table",
+   "why": "fix-r9-PL-1-cc #2 K"
+  },
+  {
+   "id": "r2_E_no_backref",
+   "page": 14,
+   "regex": "(?i)so far you shook across the strip",
+   "why": "fix-r9-PL-1-cc #8 E"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/card-fast.svg",
+   "illustrations/card-same.svg",
+   "illustrations/card-slow.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover: the shake-drawer on the roof-terrace table next to the fan box and Rosa's flower pots; no line on the strip"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom (part tiles)",
+    "needed",
+    "nice",
+    "grownup: plan, print, load the bob, cut strips, test fit"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "get ready (tape marks)",
+    "supervision + who does what",
+    "shaking rules + string",
+    "inspect + stop if + bin",
+    "younger children",
+    "another way in",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "1 roof terrace: Rosa's flower pots have wobbled to the shelf edge again",
+    "2 Aldo: the wind rocks the old shelf slowly; Rosa: the fan box rattles fast",
+    "3 Ines brings her shake-drawer; Coil on the railing",
+    "4 Explorer's Question"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "5 recall: AC-3 lamps: every bob has its own swing",
+    "6 a windy morning, fan on: Ines pulls the strip; the strip shows a zigzag",
+    "7 which shake drew it? nobody knows",
+    "8 plan: move the base the same 2 cm, fast or slow; change nothing else"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "9-11 three guesses (slow push / the same / fast shake), surface reasons",
+    "12 Teo: Guess first! hand-off box (card, or 9-12 mm guess with a reason)"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "build steps 1-6 with coin and string lines",
+    "If it doesn't work (build)"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "grip line",
+    "guess cards",
+    "steps 7-10 Shake A",
+    "9-12 three tries, worked example, table"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "grip + coin lines",
+    "steps 11-14 Shake B",
+    "step 15 your own shake (both bands); 9-12 own swings",
+    "table",
+    "If it doesn't work"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find: guess against what I saw",
+    "show-someone choice",
+    "9-12 Logbook + CER",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "13 Teo's slow push: an almost straight line; is it broken?",
+    "14 the fast shake: a wide zigzag; Teo's wrong guess (Mira's 8 mm too small goes in Best Wrong Guesses)",
+    "15 strips side by side",
+    "why it works 6-8 and 9-12 (cause named)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "17 back on the roof: the zigzag strip came from the fan's fast rattle",
+    "18 folded cloth under the fan; next strip straight; pots stay put",
+    "19 Rosa and Aldo shake hands",
+    "20 Next Pull: coded note signed with a wheel"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "map circle 32, trail to 33, stamp, show someone",
+    "the science: bob over a moving base, two diagrams"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "everyday-life tiles (seismometers)",
+    "activity D: design your own shake (PAGE12_ROTATION)",
+    "Try this too: shake along the strip instead of across (EM-2 direction), with the grip and coin lines in full"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "string length L, ear top to the top of the beam hole, 120 mm on two parallel strings (no notches; the lid top hangs level with the hang line on each arch leg)",
+   "used_in": [
+    "page 2 needed (string 50 cm)",
+    "page 7 steps 2-3",
+    "model.py L",
+    "page 10 What to expect (own swings)"
+   ]
+  },
+  {
+   "quantity": "paper guide width (50 mm strip)",
+   "used_in": [
+    "page 2 needed",
+    "page 7 step 5"
+   ]
+  },
+  {
+   "quantity": "marker bore 15.5 and slit collar (markers 13 to 15 mm; 8 to 13 mm with tape round them, not yet tested, page 7 help row only; marker at most 145 mm long)",
+   "used_in": [
+    "page 2 needed",
+    "page 2 test fit",
+    "page 7 step 4"
+   ]
+  },
+  {
+   "quantity": "bob 45 mm, lid 49 mm; every printed part at least 45 mm across",
+   "used_in": [
+    "page 3 printed_30mm"
+   ]
+  },
+  {
+   "quantity": "coins stand on edge round the tube, under the top line (about 50 g; coins 15 to 27 mm across)",
+   "used_in": [
+    "page 2 load the bob"
+   ]
+  },
+  {
+   "quantity": "string holes: through the two ears and the two beam holes (closed holes, positive retention)",
+   "used_in": [
+    "page 7 steps 2-3"
+   ]
+  }
+ ],
+ "glossary": {
+  "bob": [
+   "weight",
+   "plumb",
+   "pendulum (child text)"
+  ],
+  "shake-drawer": [
+   "seismograph (only page 14 tile)",
+   "seismometer (only page 14 tile)",
+   "the machine",
+   "drawing machine"
+  ],
+  "zigzag": [
+   "wiggle",
+   "scribble"
+  ],
+  "strip": [
+   "ribbon",
+   "paper tape"
+  ],
+  "width": [
+   "size",
+   "amplitude"
+  ],
+  "fast shake": [
+   "vibration"
+  ],
+  "slow push": [
+   "sway (child text)"
+  ],
+  "middle width": [
+   "median",
+   "average"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "load_bob",
+   "when": "the day before",
+   "regex": "(?i)load the bob"
+  },
+  {
+   "id": "cut_strips",
+   "when": "the day before",
+   "regex": "(?i)you cut 8 paper strips"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)push the arch into the base: it stands straight"
+  },
+  {
+   "id": "get_ready",
+   "when": "the day itself",
+   "regex": "(?i)get ready \\(5 min\\)"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 6"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean-up \\(3 min\\)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)keep the bob closed with the coins inside"
+  },
+  {
+   "id": "test_fit_marker",
+   "when": "right after printing",
+   "regex": "(?i)close the rubber band round the collar"
+  },
+  {
+   "id": "test_fit_lid",
+   "when": "right after printing",
+   "regex": "(?i)click the lid on"
+  },
+  {
+   "id": "set_hang",
+   "when": "the day before",
+   "regex": "(?i)hang line"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "The bob is heavy and hangs on a string. When the base shakes fast, the bob stays almost still. The paper moves under the pen. When the base moves slowly, the bob goes along with it.",
+   "true_for": [
+    "fast shake",
+    "slow push"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_a",
+   "text": "A heavy bob needs time to start moving. Shaken much faster than its own swing, it has no time to follow. So the pen stays nearly still and draws the base's move.",
+   "true_for": [
+    "fast shake (about 3 a second, own swing about 1.4 a second)"
+   ],
+   "false_for": [
+    "slow push"
+   ]
+  },
+  {
+   "id": "why_912_b",
+   "text": "Pushed much slower than its own swing, the bob swings along with the base. So the pen draws an almost straight line.",
+   "true_for": [
+    "slow push"
+   ],
+   "false_for": [
+    "fast shake"
+   ]
+  },
+  {
+   "id": "why_912_c",
+   "text": "Real shake-drawers that record earthquakes use the same idea. A heavy mass stays still while the ground moves.",
+   "true_for": [
+    "all"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 steps 1-2 (arch in, bob hangs)",
+   "part": "bob on its string (about 75 g: 17 g printed, 50 g coins, a marker)",
+   "load_off_by": "grown-up holds the bob from below while the child pushes the arch feet into the base, then lets it hang",
+   "hands_away": "none needed: the load is light and hangs inside the arch",
+   "hands": {
+    "child": 2,
+    "grown-up": 1,
+    "note": "grown-up's hand under the bob"
+   }
+  },
+  {
+   "where": "pages 8-9 steps 7-15 (shaking)",
+   "part": "base with arch and swinging bob",
+   "load_off_by": "child stops the base; the bob settles in 3 seconds",
+   "hands_away": "fingers stay out from under the arch while the bob swings",
+   "hands": {
+    "child": 2,
+    "grown-up": 1,
+    "note": "child: both grips; grown-up: one hand pulls the strip"
+   }
+  },
+  {
+   "where": "page 3 Stop line, page 9 fix row, page 14 safety box (lid opens, part cracks, string frays)",
+   "part": "bob with coins",
+   "load_off_by": "grown-up holds the bob and lifts the arch out of the base with the bob still tied on",
+   "hands_away": "child hands off",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 10 What to expect",
+   "text": "Shake A often draws a zigzag about 10 to 30 mm wide",
+   "model_output": "fast = 20.4 mm nominal, p05-p95 12.3-25.5, worst case 12.6",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "Shake B: almost straight, under about 3 mm",
+   "model_output": "slow = 0.8 mm nominal, p05-p95 0.3-2.4, worst case 2.7; under 3 mm read in 86 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "about 14 times in 10 seconds",
+   "model_output": "swings10 = 14.4, p05-p95 13.6-15.3",
+   "result": "ok"
+  },
+  {
+   "where": "page 8 worked example",
+   "text": "7, 4, 9 -> middle 7 mm",
+   "model_output": "method example only: inside neither the fast range (10-30) nor the slow range (under 3), so it gives nothing away before Shake A (s4-r8-PL-1)",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 panel 15",
+   "text": "strip A about 20 mm wide, strip B almost straight",
+   "model_output": "fast 20.4, slow 0.8",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 Mira's guess",
+   "text": "8 mm (too small: a wrong guess)",
+   "model_output": "fast p05 = 12.3 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 why_912_a",
+   "text": "fast shake much faster than its own swing",
+   "model_output": "f_fast 3.0 /s vs 1/T0 = 1.44 /s; within 0.5 /s in 0 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 9 fix row",
+   "text": "pen runs off the strip at the start",
+   "model_output": "fast_start = 28 mm nominal; over 44 mm in 1.1 % of homes",
+   "result": "ok"
+  }
+ ],
+ "stage2a_note": "s2a-r8-PL-1 2026-12-12: notches 1-4 dropped: the bob hangs on two parallel strings through two holes in the arch beam (one string, both ends tied to the bob's ears, middle along the back of the beam). Page 7 step 3 'Hook the string in notch 2' becomes 'Thread the string up through one hole in the arch, along the back and down through the other; the lid top hangs level with the hang lines'. String 50 cm (was 40). Coins stand on edge under a top line (not a fill line). Thin markers 8-13 mm: tape round them. Lid is push-on with a click."
+}

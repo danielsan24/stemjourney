@@ -1,0 +1,199 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "EM-2",
+  "total_grams": 64.2,
+  "total_hours": 1.95,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 2,
+   "total_hours": 2.1,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "bowl",
+    21.02
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  },
+  "print_settings": {
+   "walls": 2.0,
+   "top": 5.0,
+   "bottom": 3.0,
+   "infill": 15.0,
+   "line": "Print settings: wall loops 2, top shell layers 5, bottom shell layers 3, sparse infill 15 % (stock). The 1.2 mm floors (6 layers) are solid with these settings (3 bottom + 5 top shell layers overlap),"
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/EM-2/cad/out/bowl.stl",
+   "faces": 3630,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 44.315,
+   "area_mm2": 46177.8,
+   "bodies": 1,
+   "bbox_mm": [
+    137.91,
+    137.96,
+    22.9
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 0.97,
+    "p01_mm": 0.58,
+    "min_mm": 0.05,
+    "median_mm": 3.75
+   },
+   "est_grams": 49.9,
+   "est_hours": 1.5,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "min_wall_override_mm": 0.9,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     137.91,
+     137.96
+    ],
+    "height_mm": 22.9,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 21.05,
+     "y": 21.02,
+     "z": 157.1
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/EM-2/cad/out/float_a.stl",
+   "faces": 1130,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 5.96,
+   "area_mm2": 9468.7,
+   "bodies": 1,
+   "bbox_mm": [
+    65.96,
+    65.98,
+    6.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.09,
+    "p01_mm": 0.51,
+    "min_mm": 0.5,
+    "median_mm": 1.79
+   },
+   "est_grams": 7.4,
+   "est_hours": 0.31,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "min_wall_override_mm": 1.0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     65.96,
+     65.98
+    ],
+    "height_mm": 6.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 57.02,
+     "y": 57.01,
+     "z": 174.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/EM-2/cad/out/float_b.stl",
+   "faces": 1434,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 5.973,
+   "area_mm2": 9479.9,
+   "bodies": 1,
+   "bbox_mm": [
+    65.96,
+    65.98,
+    6.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.2,
+    "p01_mm": 0.53,
+    "min_mm": 0.5,
+    "median_mm": 2.0
+   },
+   "est_grams": 7.4,
+   "est_hours": 0.31,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     65.96,
+     65.98
+    ],
+    "height_mm": 6.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 57.02,
+     "y": 57.01,
+     "z": 174.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

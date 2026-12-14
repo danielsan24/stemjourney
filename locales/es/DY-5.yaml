@@ -1,0 +1,956 @@
+# DY-5 — translation units for 'es'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init DY-5 es
+meta:
+  exp_id: DY-5
+  lang: es
+  stage: passed
+  revised: true
+  read_aloud: false
+units:
+- id: s.title
+  kind: title
+  src: The Courtyard Glider
+  tgt: Planeador del patio
+  note: pre-filled from locales/es/map.yaml title.DY-5 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 24 · The Courtyard · DY-5 Motion</p>
+  tgt: <p class="adv">Aventura 24 · El patio · DY-5 Movimiento</p>
+- id: s.p01.02
+  kind: para
+  src: The Courtyard Glider
+  tgt: Planeador del patio
+  note: pre-filled from locales/es/map.yaml title.DY-5 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: Which nose cap makes our glider fly long and smooth?
+  tgt: ¿Qué tapón de morro hace que nuestro planeador vuele lejos y suave?
+- id: s.p01.05
+  kind: para
+  src: <p class="poe">Guess · Watch · Explain</p>
+  tgt: <p class="poe">Adivina · Observa · Explica</p>
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: '**Needed:** 1 wooden skewer, 3 to 4 mm thick, at least 25 cm long (a grown-up cuts it) · filament: about 71 g PLA, or 64 g LW-PLA if you own it (model estimates) · 2 small rubber bands, 4 to 6 cm long laid flat (1 + 1 spare) · tape · 3 sheets of paper, each folded in four (landing markers) · a pencil (your slot dot) · scissors (a grown-up cuts out the card gauge and the picture cards) · a clear lane: 12 m on grass on a calm day, or at least 8 m indoors (page 3).'
+  tgt: '**Necesitas:** 1 pincho de brocheta de madera de 3–4 mm de grosor y 25 cm como mínimo (lo corta un adulto) · filamento: unos 71 g de PLA, o 64 g de LW-PLA si lo tienes (estimaciones del modelo) · 2 gomas pequeñas de 4–6 cm en plano (1 + 1 de repuesto) · cinta adhesiva · 3 hojas dobladas en cuatro (marcas) · un lápiz (punto de ranura) · tijeras (un adulto recorta plantilla y tarjetas) · pista despejada: 12 m en hierba sin viento, o 8 m mínimo dentro de casa (pág. 3).'
+  note: condensed list wording to fit page 2
+- id: s.p02.03
+  kind: para
+  src: '**Nice to have:** a pencil for the child (write, or say it) · journey map, A3 or 2 × A4 (mark circle 24) · coloured pencils or markers (map and page 14) · yoghurt pot (keep the caps) · a kitchen scale that reads 1 g (the weigh check; no scale: page 3).'
+  tgt: '**Opcional:** un lápiz para la niña o el niño (escribe o lo dice) · mapa del viaje, A3 o 2 × A4 (círculo 24) · lápices de colores o rotuladores (mapa y pág. 14) · vaso de yogur (para los tapones) · báscula de cocina de 1 g (control de peso; sin báscula: pág. 3).'
+  note: condensed list
+- id: s.p02.04
+  kind: para
+  src: '**Sizes:** the joiner comes in S, M and L. Print M first; the test fit below tells you if you need S or L.'
+  tgt: '**Tallas:** la unión viene en S, M y L. Imprime la M; la prueba de encaje dice si necesitas S o L.'
+  note: condensed
+- id: s.p02.05
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.06
+  kind: para
+  src: '**Plan.** Essential: up to page 13. Another day: page 14 and Try this too (never essential). Pause? After step 8 (the built glider on a high shelf, the caps in the pot). **Times:** print a day ahead (model estimate); skewer 5 min; test fit 3 min; weigh and trim 10 min; session 40 min (6–8) or 60 min (9–12); clean-up 3 min.'
+  tgt: '**Plan.** Imprescindible: hasta la pág. 13. Otro día: pág. 14 y Prueba también esto (nunca imprescindible). ¿Pausa? Tras el paso 8 (planeador en estante alto, tapones en el vaso). **Tiempos:** imprimir, un día antes (estimación del modelo); pincho 5 min; encaje 3; pesar 10; sesión 40 (6–8) o 60 min (9–12); recoger 3.'
+  note: plan/times condensed
+- id: s.p02.07
+  kind: para
+  src: '**The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Lightweight foaming filament (LW-PLA) prints hotter and is handled by the adult only. Files: `dist/print/DY-5/`, 2 plates (`bed_220mm/`; A1 mini: `bed_180mm/`). The plates mix LW-PLA and PLA parts: print each filament as its own job from `single_parts/`. The PLA set is the default: nothing to buy. Own LW-PLA? Its set is better: cap 2 glides more often. Print its flow-test strip first; in the slicer, change "flow" until its wall is about 0.45 mm (4 sheets of paper). Cannot tell? Print the PLA set; its cap 2 may dive in some homes (model estimates).'
+  tgt: '**El día antes: imprimir es tarea de un adulto.** Imprime en una habitación ventilada; los niños se quedan lejos de la impresora en marcha. El filamento ligero espumado (LW-PLA) imprime más caliente y solo lo manipula el adulto. Archivos: `dist/print/DY-5/`, 2 placas (`bed_220mm/`; A1 mini: `bed_180mm/`); cada filamento aparte, desde `single_parts/`. Por defecto, PLA: nada que comprar. ¿Tienes LW-PLA? Mejor: su tapón 2 planea más a menudo. Imprime su tira de flujo; en el laminador, ajusta el «flujo» hasta una pared de unos 0,45 mm (4 hojas). ¿Dudas? Imprime el juego PLA; su tapón 2 puede caer en picado en algunas casas (estimaciones del modelo).'
+  note: technical print wording condensed; safety sentences (ventilated room, children away, LW-PLA adult only) kept whole
+- id: s.p02.08
+  kind: para
+  src: '**You clear the prints, not the child:** peel off loose strings with your fingers only, never a blade. Bin LW-PLA crumbs straight away.'
+  tgt: '**Limpias tú las piezas, no la niña o el niño:** quita los hilos sueltos solo con los dedos, nunca con una cuchilla. Las migas de LW-PLA, enseguida a la basura.'
+- id: s.p02.09
+  kind: para
+  src: '**Skewer (5 min): you cut, never the child.** Cut the skewer to 24 cm on the card gauge, then snip off both points so the ends are blunt: for each cut, roll the skewer under the scissors blade to score a ring, then snap it. **Bin the points and offcuts straight away.** On the card gauge, from "nose end", pencil a line at your set''s clamp mark: the clamp stops there.'
+  tgt: '**Pincho (5 min): cortas tú, nunca la niña o el niño.** Corta el pincho a 24 cm con la plantilla y corta las dos puntas para que los extremos queden romos: en cada corte, rueda el pincho bajo la hoja de las tijeras para marcar un anillo y pártelo. **Tira a la basura las puntas y los recortes enseguida.** Desde «extremo del morro», marca a lápiz la línea de pinza de tu juego (tope de la pinza).'
+  note: gauge-line wording condensed; cutting/bin safety kept whole
+- id: s.p02.10
+  kind: para
+  src: '**Test fit (3 min), right after printing,** so a reprint is done before session day. Push each wing panel onto the joiner, the tongue''s cut corner back and on top (one way only): it slides in to the shoulder and stays. Too tight: print the next smaller tongue size; loose, the next larger (`fit_variants.3mf`). Push each cap onto the skewer. Tape the skewer where each cap, the clamp and the tail holder sit, until each pushes on firmly: about 1 turn (4 mm skewer), 5 (3.5 mm), 10 (3 mm). **A new part is printed before the next session, never during it.**'
+  tgt: '**Prueba de encaje (3 min), tras imprimir,** para reimprimir a tiempo. Mete cada panel de ala en la unión, esquina cortada atrás y arriba (un solo sentido), hasta el tope. ¿Apretado? Una talla menor; ¿suelto?, mayor (`fit_variants.3mf`). Pon cinta en el pincho bajo cada tapón, la pinza y el portacola hasta que entren firmes: 1 vuelta (4 mm), 5 (3,5 mm), 10 (3 mm) aprox. **Una pieza nueva se imprime antes de la sesión siguiente, nunca durante ella.**'
+  note: fit procedure condensed; reprint never-during sentence kept whole
+- id: s.p03.01
+  kind: title
+  src: Grown-up check, continued
+  tgt: Control del adulto, continuación
+- id: s.p03.02
+  kind: para
+  src: '**Weigh and trim (10 min), the day before, without your child,** so the flights stay a surprise. Build the glider with cap 2 (steps 1–8). On the scale it must weigh 38 g or less (LW-PLA set) or 47 g or less (PLA set) (model estimates). Heavier: take off any extra tape. Still heavier: PLA set, reprint any part that came out solid; LW-PLA set, a wing panel over 7 g, lower the flow and reprint both (model estimates). No scale? No extra tape; the launches below decide. Launch on the empty lane, the nose cap on, nobody in front. Then 3 gentle, level launches with the tail in each slot in turn: middle, lower, upper. Keep the slot where it flew farthest and smoothest; mark it with a pencil dot. Light enough, yet less than 3 steps in every slot? This week, fly the Card-Plate Glider instead: the journey''s gentler, optional card glider. The tail stays in that slot for the whole session. Then take off the cap, tail and wings for your child''s build (6–8: leave it built with the tail and fin out; on page 7 your child checks each step and does steps 7 and 8).'
+  tgt: '**Pesar y ajustar (10 min), el día antes, sin tu niña o tu niño,** para que los vuelos sean una sorpresa. Monta el planeador con el tapón 2 (pasos 1–8). En la báscula debe pesar 38 g o menos (juego LW-PLA) o 47 g o menos (juego PLA) (estimaciones del modelo). ¿Más? Quita la cinta de sobra. ¿Aún más? PLA: reimprime toda pieza que salió maciza; LW-PLA: si un panel de ala pasa de 7 g, baja el flujo y reimprime los dos (estimaciones del modelo). ¿Sin báscula? Sin cinta de sobra; deciden los lanzamientos. Lanza en la pista vacía, con el tapón de morro puesto y nadie delante. Luego 3 lanzamientos suaves y horizontales con la cola en cada ranura por turno: central, inferior, superior. Elige la ranura del vuelo más largo y suave; márcala con un punto de lápiz. ¿Ligero, pero menos de 3 pasos en todas las ranuras? Esta semana, vuela el planeador de placa de cartulina (del viaje, opcional y más sencillo). La cola se queda en esa ranura toda la sesión. Luego quita tapón, cola y alas para su montaje (6–8: déjalo montado, sin cola ni deriva; en la pág. 7 la niña o el niño comprueba cada paso y hace los pasos 7 y 8).'
+  note: procedure wording condensed; launch safety kept whole
+- id: s.p03.03
+  kind: para
+  src: '**Session day: the lane (2 min).** At least 12 m long and empty: no road, window or pet at the far end. Grass on a calm day, or a long hall. No 12 m? Indoors, at least 8 m (a corridor, two rooms with the doors open): cap 2 glides about 3 to 7 m (model estimate). Lay a strip of tape as the launch line (in a hall), or a string held down with two stones (on grass).'
+  tgt: '**Día de la sesión: la pista (2 min).** Al menos 12 m de largo y vacía: ni carretera, ni ventana, ni mascota al fondo. Hierba sin viento, o un pasillo largo. ¿Sin 12 m? Dentro de casa, al menos 8 m (pasillo, dos habitaciones con las puertas abiertas): el tapón 2 planea unos 3 a 7 m (estimación del modelo). Línea de lanzamiento: una tira de cinta (en un pasillo) o una cuerda sujeta con dos piedras (en hierba).'
+  note: condensed wording; lane hazards kept
+- id: s.p03.04
+  kind: para
+  src: '**While you test: stay with your child for the whole session.** A grown-up stays with the child at every launch. **You do:** print, cut the skewer, weigh and trim, clear the lane, and launch (6–8: every launch). **The child does:** 6–8: chooses each cap, pushes it on, holds up a picture card, and puts the paper marker down after "Clear!". 9–12: builds, balances, guesses, launches, counts steps and records.'
+  tgt: '**Mientras probáis: quédate con tu niña o tu niño durante toda la sesión.** Un adulto se queda con la niña o el niño en cada lanzamiento. **Tú haces:** imprimir, cortar el pincho, pesar y ajustar, despejar la pista y lanzar (6–8: todos los lanzamientos). **La niña o el niño hace:** 6–8: elige cada tapón, lo mete, levanta una tarjeta de dibujo y pone la marca de papel después de «¡Despejado!». 9–12: monta, equilibra, adivina, lanza, cuenta pasos y anota.'
+- id: s.p03.05
+  kind: para
+  src: '**Launching.** **Eyes: the round nose cap is on for every flight. Launch only along the empty lane, never towards a face. Everyone else stands behind the launcher until the launcher says "Clear!".** A gentle, level push from the shoulder, never a throw. One glider in the air at a time. A child who cannot launch, push a cap on or walk the lane: you do that part while the child says what to do and makes the guess.'
+  tgt: '**Lanzar.** **Ojos: el tapón de morro redondo está puesto en cada vuelo. Lanza solo a lo largo de la pista vacía, nunca hacia una cara. Todos los demás se quedan detrás de quien lanza hasta que quien lanza dice «¡Despejado!».** Un empujón suave y horizontal desde el hombro, nunca un tiro. Un solo planeador en el aire cada vez. ¿Una niña o un niño no puede lanzar, meter un tapón o recorrer la pista? Haces tú esa parte mientras ella o él dice qué hacer y hace la predicción.'
+- id: s.p03.06
+  kind: para
+  src: '**Rubber band:** faces away from the band while it is stretched; let it go only once it sits on both hooks.'
+  tgt: '**Goma:** la cara lejos de la goma mientras está estirada; suéltala solo cuando esté en los dos ganchos.'
+- id: s.p03.07
+  kind: para
+  src: '**Check before every session:** the wing panels, the joiner, the clamp, the tail, the fin, the tail holder and the caps. **Stop if** a wing panel, the joiner, the clamp, the tail or a cap cracks, the skewer splits, or the rubber band is nicked, sticky or snaps: stop flying and put the parts away. A new part is printed before the next session, never during it; fit the spare band only after this check. LW-PLA breaks into crumbly bits: pick them up and bin them.'
+  tgt: '**Comprueba antes de cada sesión:** paneles de ala, unión, pinza, cola, deriva, portacola y tapones. **Para si** un panel de ala, la unión, la pinza, la cola o un tapón se raja, el pincho se astilla, o la goma tiene un corte, está pegajosa o se rompe: deja de volar y guarda las piezas. Una pieza nueva se imprime antes de la sesión siguiente, nunca durante ella; la goma de repuesto, solo después de esta comprobación. El LW-PLA se desmigaja: recoge los trocitos y tíralos a la basura.'
+- id: s.p03.08
+  kind: para
+  src: '**Younger children in the house (under 3):** bin any broken bit, such as a crumbled wing edge, and the skewer points straight away; keep the caps and the rubber bands out of their reach. Every printed part is at least 30 mm long.'
+  tgt: '**Niños menores de 3 años en casa:** tira enseguida a la basura todo trozo roto (como un borde de ala desmigajado) y las puntas del pincho; tapones y gomas, fuera de su alcance. Cada pieza impresa mide al menos 30 mm.'
+- id: s.p03.09
+  kind: para
+  src: '**In the story,** the children launch down an empty lane and wait behind the tape line, with Signora Ines beside them: at home too, nobody walks into the lane until "Clear!". On page 12 Pia''s mother has put out lemon juice and cold red-cabbage water in the kitchen: at home, a grown-up cuts and pours.'
+  tgt: '**En la historia,** los niños lanzan por una pista vacía y esperan tras la cinta, con Signora Ines: en casa también, nadie entra en la pista hasta «¡Despejado!». En la pág. 12, la madre de Pia deja zumo de limón y agua fría de lombarda en la cocina: en casa, corta y sirve un adulto.'
+- id: s.p03.10
+  kind: para
+  src: '**Clean-up (3 min):** collect every part and any bits, the paper markers and the tape line or string. Keep the glider on a high shelf, the caps in the pot.'
+  tgt: '**Recoger (3 min):** recoge todas las piezas y trocitos, las marcas de papel y la línea de cinta o la cuerda. Planeador en estante alto, tapones en el vaso.'
+  note: condensed list
+- id: s.p03.11
+  kind: para
+  src: '**Ask, don''t tell.** Let the child choose and guess. At the guess: "Why do you think so?" Nose-first? Let it surprise them, then ask "What could we take off?"; smallest hint first. After the flights the child explains first; then ask "Which flight made you sure?" Link back once: "What did the long beam do?" Next day: "Where did the glider balance?"'
+  tgt: '**Pregunta, no expliques.** Que elija y adivine: «¿Por qué lo crees?». ¿Cae de morro? Que le sorprenda; luego: «¿Qué podríamos quitar?» (la pista más pequeña primero). Tras los vuelos, explica primero ella o él; luego: «¿Qué vuelo te convenció?». Una vez: «¿Qué hizo la viga?». Al día siguiente: «¿Dónde se equilibraba?»'
+  note: coaching condensed, every point kept
+- id: s.p06.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! For each cap, tick a picture card. Say it or write it.
+  tgt: <span class="reader">lee un adulto</span> ¡Primero adivina! Para cada tapón, marca una tarjeta de dibujo. Dilo o escríbelo.
+- id: s.p06.03
+  kind: para
+  src: '**cap 1**</div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="cp" markdown="1">![](illustrations/cap-2.svg) **cap 2**</div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="cp" markdown="1">![](illustrations/cap-3.svg) **cap 3**</div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span>'
+  tgt: '**tapón 1**</div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="cp" markdown="1">![](illustrations/cap-2.svg) **tapón 2**</div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="cp" markdown="1">![](illustrations/cap-3.svg) **tapón 3**</div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span></div>
+
+    <div class="tk"><span class="tb"></span>'
+- id: s.p06.04
+  kind: para
+  src: '**9–12:** "I think cap ___ will fly longest and smoothest, because ___." Draw a path for each cap.'
+  tgt: '**9–12:** «Creo que el tapón ___ volará más lejos y más suave, porque ___.» Dibuja una trayectoria para cada tapón.'
+- id: s.p07.01
+  kind: para
+  src: Build it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **A grown-up stays with you. The skewer ends are blunt.** 9–12 builds alone. With 6–8, the glider is already built: the child checks each step with its picture and does steps 7 and 8. A push that is stiff? Ask a grown-up. A step you cannot do? The grown-up does it while you say what to do.'
+  tgt: '<span class="reader">lee un adulto</span> **Un adulto se queda contigo. Los extremos del pincho son romos.** De 9 a 12 años se monta solo. Con 6–8, el planeador ya está montado: la niña o el niño comprueba cada paso con su dibujo y hace los pasos 7 y 8. ¿Algo cuesta de meter? Pide ayuda a un adulto. ¿Un paso que no puedes hacer? Lo hace el adulto mientras tú dices qué hacer.'
+- id: s.p07.03
+  kind: para
+  src: '**1.** Push wing panel L onto the joiner, up to the shoulder. The slanted corner goes at the back, on top.'
+  tgt: '**1.** Mete el panel de ala L en la unión, hasta el tope. La esquina inclinada va detrás, arriba.'
+- id: s.p07.04
+  kind: para
+  src: '**2.** Push wing panel R onto the joiner, up to the shoulder. The slanted corner goes at the back, on top.'
+  tgt: '**2.** Mete el panel de ala R en la unión, hasta el tope. La esquina inclinada va detrás, arriba.'
+- id: s.p07.05
+  kind: para
+  src: '**3.** Slide the clamp onto the skewer, hooks down. Stop at the mark for your set.'
+  tgt: '**3.** Desliza la pinza en el pincho, con los ganchos hacia abajo. Para en la marca de tu juego.'
+- id: s.p07.06
+  kind: para
+  src: '**4.** Sit the joiner''s middle block in the clamp. The V of the wings points up.'
+  tgt: '**4.** Asienta el bloque central de la unión en la pinza. La V de las alas apunta hacia arriba.'
+- id: s.p07.07
+  kind: para
+  src: '**5.** Put one rubber band over both hooks of the clamp. Faces away from the band while it is stretched. Let it go only once it sits on both hooks.'
+  tgt: '**5.** Pasa una goma por los dos ganchos de la pinza. La cara lejos de la goma mientras está estirada. Suéltala solo cuando esté en los dos ganchos.'
+- id: s.p07.08
+  kind: para
+  src: '**6.** Push the tail holder onto the back end of the skewer, as far as it goes. Flat side down.'
+  tgt: '**6.** Mete el portacola en el extremo trasero del pincho, hasta el fondo. El lado plano abajo.'
+- id: s.p07.09
+  kind: para
+  src: '**7.** Slide the tail, tab first, into the slot with the pencil dot.'
+  tgt: '**7.** Desliza la cola, con la pestaña primero, en la ranura del punto de lápiz.'
+- id: s.p07.10
+  kind: para
+  src: '**8.** Push the fin, tab first, into the top slot. It stands straight up.'
+  tgt: '**8.** Mete la deriva, con la pestaña primero, en la ranura de arriba. Queda bien derecha.'
+- id: s.p07.11
+  kind: para
+  src: '**Check:** from the front, the wings make a shallow V and the tail sits level. Nothing wobbles when you lift the glider by the skewer.'
+  tgt: '**Comprueba:** desde delante, las alas forman una V poco marcada y la cola queda horizontal. Nada se mueve cuando levantas el planeador por el pincho.'
+- id: s.p07.12
+  kind: para
+  src: '**A part cracks, the skewer splits or the band snaps?** Stop. Put the parts away. A grown-up prints a new part before the next session.'
+  tgt: '**¿Una pieza se raja, el pincho se astilla o la goma se rompe?** Para. Guarda las piezas. Un adulto imprime una pieza nueva antes de la sesión siguiente.'
+- id: s.p08.01
+  kind: para
+  src: 'Try it 1: Pia''s glider'
+  tgt: 'Pruébalo 1: el planeador de Pia'
+- id: s.p08.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Eyes: the round nose cap is on for every flight. Launch only along the empty lane, never towards a face. Everyone else stands behind the launcher until the launcher says "Clear!".** A gentle, level push from the shoulder, never a throw. One glider in the air at a time. With 6–8, the grown-up launches. A child who cannot launch or walk the lane: the grown-up does it while the child says what to do.'
+  tgt: '<span class="reader">lee un adulto</span> **Ojos: el tapón de morro redondo está puesto en cada vuelo. Lanza solo a lo largo de la pista vacía, nunca hacia una cara. Todos los demás se quedan detrás de quien lanza hasta que quien lanza dice «¡Despejado!».** Un empujón suave y horizontal desde el hombro, nunca un tiro. Un solo planeador en el aire cada vez. Con 6–8, lanza el adulto. Si una niña o un niño no puede lanzar o recorrer la pista: lo hace el adulto mientras ella o él dice qué hacer.'
+- id: s.p08.03
+  kind: para
+  src: '**One step** = one foot, heel touching the toe of the other foot. **One launch** = one gentle push from behind the line.'
+  tgt: '**Un paso** = un pie, con el talón tocando la punta del otro pie. **Un lanzamiento** = un empujón suave desde detrás de la línea.'
+- id: s.p08.04
+  kind: para
+  src: '**9. Try it:** push cap 3 (three dots) onto the nose of the skewer.'
+  tgt: '**9. Pruébalo:** mete el tapón 3 (tres puntos) en el morro del pincho.'
+- id: s.p08.05
+  kind: para
+  src: '**10.** Wrap two strips of tape round cap 3, like Pia.'
+  tgt: '**10.** Enrolla dos tiras de cinta adhesiva alrededor del tapón 3, como Pia.'
+- id: s.p08.06
+  kind: para
+  src: '**11.** Put one fingertip under each wing, right below the small arrow on top. Which way does it tip: nose down, tail down, or level?'
+  tgt: '**11.** Pon la punta de un dedo bajo cada ala, justo debajo de la flechita de arriba. ¿Hacia dónde se inclina: morro abajo, cola abajo u horizontal?'
+- id: s.p08.07
+  kind: para
+  src: '**12.** Hold up your picture card. Launch from behind the line.'
+  tgt: '**12.** Levanta tu tarjeta de dibujo. Lanza desde detrás de la línea.'
+- id: s.p08.08
+  kind: para
+  src: '**13.** After "Clear!", put a paper marker where it landed.'
+  tgt: '**13.** Después de «¡Despejado!», pon una marca de papel donde aterrizó.'
+- id: s.p08.09
+  kind: para
+  src: '**14.** Count your steps from the line to the marker. What happened?'
+  tgt: '**14.** Cuenta tus pasos desde la línea hasta la marca. ¿Qué pasó?'
+- id: s.p08.10
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Picture cards** (a grown-up cuts them out, or point to them):'
+  tgt: '<span class="reader">lee un adulto</span> **Tarjetas de dibujo** (las recorta un adulto, o señálalas):'
+- id: s.p09.01
+  kind: para
+  src: 'Try it 2: three caps'
+  tgt: 'Pruébalo 2: tres tapones'
+- id: s.p09.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Eyes: the round nose cap is on for every flight. Launch only along the empty lane, never towards a face. Everyone else stands behind the launcher until the launcher says "Clear!".** A gentle, level push from the shoulder, never a throw. One glider in the air at a time. With 6–8, the grown-up launches. A child who cannot launch or walk the lane: the grown-up does it and counts aloud. The child chooses and says "Go".'
+  tgt: '<span class="reader">lee un adulto</span> **Ojos: el tapón de morro redondo está puesto en cada vuelo. Lanza solo a lo largo de la pista vacía, nunca hacia una cara. Todos los demás se quedan detrás de quien lanza hasta que quien lanza dice «¡Despejado!».** Un empujón suave y horizontal desde el hombro, nunca un tiro. Un solo planeador en el aire cada vez. Con 6–8, lanza el adulto. ¿Una niña o un niño no puede lanzar o recorrer la pista? Lo hace el adulto y cuenta en voz alta; ella o él elige y dice «Ya».'
+- id: s.p09.03
+  kind: para
+  src: '**Fair test:** same launcher, height, push and tail slot; only the cap changes. After each launch: a marker; count steps straight from the line. After three: the middle one (in order), then ✓ or ✗.'
+  tgt: '**Prueba justa:** misma persona, altura, empujón y ranura; solo cambia el tapón. Tras cada lanzamiento: una marca; cuenta pasos rectos desde la línea. Tras tres: el del medio (en orden) y ✓ o ✗.'
+  note: fair-test wording condensed
+- id: s.p09.04
+  kind: para
+  src: '**15.** Take the tape off cap 3. Leave any tape on the skewer.'
+  tgt: '**15.** Quita la cinta del tapón 3 (no la del pincho).'
+  note: condensed
+- id: s.p09.05
+  kind: para
+  src: '**16.** Push the cap you choose onto the nose.'
+  tgt: '**16.** Mete en el morro el tapón que elijas.'
+- id: s.p09.06
+  kind: para
+  src: '**17.** Hold up your picture card for this cap.'
+  tgt: '**17.** Levanta tu tarjeta para este tapón.'
+- id: s.p09.07
+  kind: para
+  src: '**18.** Launch it three times. Fill in its row.'
+  tgt: '**18.** Lánzalo tres veces. Rellena su fila.'
+- id: s.p09.08
+  kind: para
+  src: '**19.** Do steps 16 to 18 with each of the other two caps.'
+  tgt: '**19.** Haz los pasos 16 a 18 con los otros dos tapones.'
+- id: s.p09.09
+  kind: para
+  src: '| cap | my card | launch 1 | launch 2 | launch 3 | middle | ✓ or ✗ |
+
+    |---|---|---|---|---|---|---|
+
+    | **3 + tape** |  |  |  |  |  |
+
+    | **1** |  |  |  |  |  |
+
+    | **2** |  |  |  |  |  |
+
+    | **3** |  |  |  |  |  |'
+  tgt: '| tapón | mi tarjeta | lanz. 1 | lanz. 2 | lanz. 3 | del medio | ✓ o ✗ |
+
+    |---|---|---|---|---|---|---|
+
+    | **3 + cinta** |  |  |  |  |  |
+
+    | **1** |  |  |  |  |  |
+
+    | **2** |  |  |  |  |  |
+
+    | **3** |  |  |  |  |  |'
+- id: s.p09.10
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p09.11
+  kind: para
+  src: '- **It lands nose-first every time?** Take off the tape, then try fewer dots. Check it on two fingertips.
+
+    - **It swoops up, slows and drops?** Try a cap with more dots. After all three, a grown-up may move the tail one slot lower.
+
+    - **It turns hard to one side?** Push both wing panels fully onto the joiner; set the fin straight.
+
+    - **It rolls over?** Is the V of the wings pointing up? The joiner fits only one way: turn it over.
+
+    - **A wing pops off on landing?** On purpose: sit the joiner back in the clamp. You or a grown-up put the band over both hooks again. Faces away from the band while it is stretched. Let it go only once it sits on both hooks.
+
+    - **Every cap sinks fast?** A grown-up will weigh it again: 38 g or less (LW-PLA set), 47 g or less (PLA set), and check the clamp mark. Launch level, never down. Still under 3 steps with cap 2 after 3 gentle, level launches? A grown-up reprints any heavy part. Light enough and still short? Fly the Card-Plate Glider instead: the journey''s gentler, optional card glider.
+
+    - **A cap, the clamp or the tail slips off?** A grown-up tapes under it; clamp back on its mark.
+
+    - **A wing too tight or loose?** A grown-up prints the next tongue size (S/M/L) before the session.
+
+    - **A part cracks, the skewer splits or the band snaps?** Stop. Put the parts away. Ask a grown-up: a new part is printed before the next session.'
+  tgt: '- **¿Siempre de morro?** Quita la cinta y prueba menos puntos; compruébalo en dos dedos.
+
+    - **¿Sube, frena y cae?** Más puntos. Tras los tres, un adulto puede bajar la cola una ranura.
+
+    - **¿Gira fuerte a un lado?** Mete del todo los dos paneles en la unión; endereza la deriva.
+
+    - **¿Da la vuelta?** ¿La V apunta arriba? La unión encaja de una sola manera: dale la vuelta.
+
+    - **¿Se suelta un ala al aterrizar?** Es a propósito: asienta otra vez la unión en la pinza. Tú o un adulto volvéis a pasar la goma por los dos ganchos. La cara lejos de la goma mientras está estirada. Suéltala solo cuando esté en los dos ganchos.
+
+    - **¿Todos caen rápido?** Un adulto lo pesa otra vez (38 g o menos LW-PLA, 47 g o menos PLA) y mira la marca de la pinza. Lanza horizontal, nunca hacia abajo. ¿Menos de 3 pasos con el tapón 2 tras 3 lanzamientos suaves y horizontales? Un adulto reimprime toda pieza pesada. ¿Ligero pero corto? Usa el planeador de placa de cartulina (opcional).
+
+    - **¿Se sale un tapón, la pinza o la cola?** Un adulto pone cinta debajo; la pinza, en su marca.
+
+    - **¿Ala apretada o suelta?** Un adulto imprime otra talla de lengüeta (S/M/L) antes de la sesión.
+
+    - **¿Una pieza se raja, el pincho se astilla o la goma se rompe?** Para. Guarda las piezas. Pide ayuda a un adulto: una pieza nueva se imprime antes de la sesión siguiente.'
+  note: non-hazard rows condensed; band, stop and grown-up rows kept whole
+- id: s.p10.01
+  kind: para
+  src: What did you find?
+  tgt: ¿Qué has descubierto?
+- id: s.p10.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Your guess: which card did you tick for each cap? Tick it again. Now look at your flight table. Which cap gave a long, smooth path? Was your guess right? Not sure yet is a real answer. Fly it again another day.'
+  tgt: '<span class="reader">lee un adulto</span> Tu predicción: ¿qué tarjeta marcaste para cada tapón? Márcala otra vez. Ahora mira tu tabla de vuelos. ¿Qué tapón dio una trayectoria larga y suave? ¿Acertaste? «Aún no lo sé» es una respuesta de verdad. Vuélvelo a probar otro día.'
+- id: s.p10.03
+  kind: para
+  src: '**cap 1**</div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><span class="bx">☐</span> not sure yet</div>
+
+    <div class="cp" markdown="1">![](illustrations/cap-2.svg) **cap 2**</div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><span class="bx">☐</span> not sure yet</div>
+
+    <div class="cp" markdown="1">![](illustrations/cap-3.svg) **cap 3**</div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><span class="bx">☐</span> not sure yet'
+  tgt: '**tapón 1**</div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><span class="bx">☐</span> aún no lo sé</div>
+
+    <div class="cp" markdown="1">![](illustrations/cap-2.svg) **tapón 2**</div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><span class="bx">☐</span> aún no lo sé</div>
+
+    <div class="cp" markdown="1">![](illustrations/cap-3.svg) **tapón 3**</div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><p><span class="bx">☐</span></p></div>
+
+    <div markdown="1"><span class="bx">☐</span> aún no lo sé'
+- id: s.p10.04
+  kind: para
+  src: '**9–12 Logbook** (fill it in now). Draw the path of each cap from the launch line: three empty boxes, one per cap.'
+  tgt: '**9–12 Cuaderno** (rellénalo ahora). Dibuja la trayectoria de cada tapón desde la línea de lanzamiento: tres recuadros vacíos, uno por tapón.'
+- id: s.p10.05
+  kind: para
+  src: cap 1</div><div>cap 2</div><div>cap 3
+  tgt: tapón 1</div><div>tapón 2</div><div>tapón 3
+- id: s.p10.06
+  kind: para
+  src: 'With each cap, put one fingertip under each wing, right below the small arrow on top. Tick for each cap: nose down, level, or tail down. cap 1 ☐ ☐ ☐ · cap 2 ☐ ☐ ☐ · cap 3 ☐ ☐ ☐'
+  tgt: 'Con cada tapón, pon la punta de un dedo bajo cada ala, justo debajo de la flechita de arriba. Marca para cada tapón: morro abajo, horizontal o cola abajo. tapón 1 ☐ ☐ ☐ · tapón 2 ☐ ☐ ☐ · tapón 3 ☐ ☐ ☐'
+- id: s.p10.07
+  kind: para
+  src: '**Claim:** What did you see? Which cap flew long and smooth? ___'
+  tgt: '**Afirmación:** ¿Qué viste? ¿Qué tapón voló lejos y suave? ___'
+- id: s.p10.08
+  kind: para
+  src: '**Evidence:** Copy the middle number for each cap: cap 1 ___ cap 2 ___ cap 3 ___. Compare them.'
+  tgt: '**Pruebas:** Copia el número del medio de cada tapón: tapón 1 ___ tapón 2 ___ tapón 3 ___. Compáralos.'
+- id: s.p10.09
+  kind: para
+  src: '**Reasoning:** Where did each cap make the glider tip? How does that match its path? ___'
+  tgt: '**Razonamiento:** ¿Dónde hizo cada tapón que el planeador se inclinara? ¿Cómo encaja eso con su trayectoria? ___'
+- id: s.p10.10
+  kind: title
+  src: What to expect
+  tgt: Qué esperar
+- id: s.p10.11
+  kind: para
+  src: '**What to expect (grown-up only).** Model estimates, not a bench test. Cap 3 dives into the ground, about 2 to 4 m from the line (10 to 20 steps). Cap 2 dips, then glides, about 3 to 7 m (LW-PLA set) or 3 to 6 m (PLA set) (about 5 steps to a metre). Cap 1 swoops up, slows, drops and lands short. The path shape is the result; distances vary from home to home. With your tail slot, cap 2 glides in about 96 % of homes in the model (LW-PLA set), 84 % (PLA set).'
+  tgt: '**Qué esperar (solo para el adulto).** Estimaciones del modelo, no una prueba en banco. El tapón 3 cae en picado al suelo, a unos 2 a 4 m de la línea (10 a 20 pasos). El tapón 2 baja un poco y luego planea, unos 3 a 7 m (juego de LW-PLA) o 3 a 6 m (juego de PLA) (unos 5 pasos por metro). El tapón 1 sube de golpe, se frena, cae y aterriza corto. La forma de la trayectoria es el resultado; las distancias cambian de una casa a otra. Con tu ranura de cola, el tapón 2 planea en un 96 % de las casas del modelo (juego de LW-PLA), 84 % (juego de PLA).'
+- id: s.p13.01
+  kind: title
+  src: Well done!
+  tgt: ¡Muy bien!
+- id: s.p13.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Well done! Find circle 24 on your map. Draw the path each cap made for you, from one launch point. Circle the one that flew longest and smoothest. Colour Coil's trail to circle 25. **9–12:** you may add three words, such as "balance = glide".
+  tgt: <span class="reader">lee un adulto</span> ¡Muy bien! Busca el círculo 24 en tu mapa. Dibuja la trayectoria que hizo cada tapón, desde un mismo punto de lanzamiento. Rodea el que voló más lejos y más suave. Colorea el rastro de Coil hasta el círculo 25. **9–12:** puedes añadir tres palabras, como «equilibrio = planeo».
+- id: s.p13.03
+  kind: title
+  src: The science of the glider
+  tgt: La ciencia del planeador
+- id: s.p13.04
+  kind: para
+  src: Where the glider **balances** changes how it flies. **Too heavy at the front**, it **dives**. **Too light at the front**, it **swoops**.
+  tgt: El punto donde el planeador se **equilibra** cambia cómo vuela. **Demasiado peso delante**, cae en **picado**. **Demasiado poco peso delante**, **sube de golpe y cae**.
+- id: s.p13.05
+  kind: para
+  src: '**9–12:** Before you read on, say in one sentence why cap 2 glides. Does this say the same? What would you add? The moving air pushes up on the wing. The glider flies steady when it balances a little behind the wing''s front edge, near the small arrow. Balanced in front of the arrow, the nose drops and the glider speeds downhill. Balanced behind it, the nose rises, the glider slows, loses its lift and drops. A heavier glider does not fly farther. Cap 3 is the heaviest, and it dives before cap 2 ends its glide.'
+  tgt: '**9–12:** Antes de seguir leyendo, di en una frase por qué planea el tapón 2. ¿Esto dice lo mismo? ¿Qué añadirías? El aire en movimiento empuja el ala hacia arriba. El planeador vuela estable cuando se equilibra un poco por detrás del borde delantero del ala, cerca de la flechita. Equilibrado delante de la flecha, el morro baja y el planeador acelera cuesta abajo. Equilibrado detrás, el morro sube, el planeador se frena, pierde la sustentación y cae. Un planeador más pesado no vuela más lejos. El tapón 3 es el más pesado, y cae en picado antes de que el tapón 2 termine su planeo.'
+- id: s.p13.06
+  kind: title
+  src: Show someone
+  tgt: Enséñaselo a alguien
+- id: s.p13.07
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Show the glider to a grown-up or a friend. Let them guess first: which cap? **9–12:** explain where the glider balances with each cap.'
+  tgt: '<span class="reader">lee un adulto</span> Enseña el planeador a un adulto o a un amigo. Deja que adivine primero: ¿qué tapón? **9–12:** explica dónde se equilibra el planeador con cada tapón.'
+- id: s.p13.08
+  kind: title
+  src: Launching
+  tgt: Lanzar
+- id: s.p13.09
+  kind: para
+  src: '**Eyes: the round nose cap is on for every flight. Launch only along the empty lane, never towards a face. Everyone else stands behind the launcher until the launcher says "Clear!".** A gentle, level push from the shoulder, never a throw. One glider in the air at a time. With 6–8, the grown-up launches. A grown-up stays with you.'
+  tgt: '**Ojos: el tapón de morro redondo está puesto en cada vuelo. Lanza solo a lo largo de la pista vacía, nunca hacia una cara. Todos los demás se quedan detrás de quien lanza hasta que quien lanza dice «¡Despejado!».** Un empujón suave y horizontal desde el hombro, nunca un tiro. Un solo planeador en el aire cada vez. Con 6–8, lanza el adulto. Un adulto se queda contigo.'
+- id: s.p14.01
+  kind: para
+  src: Balance and gliding in everyday life
+  tgt: El equilibrio y el planeo en la vida diaria
+- id: s.p14.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A gull.** It glides on still wings, with no flapping.
+  tgt: <span class="reader">lee un adulto</span> **Una gaviota.** Planea con las alas quietas, sin aletear.
+- id: s.p14.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A paper aeroplane.** More paper folded at the nose changes its flight.
+  tgt: <span class="reader">lee un adulto</span> **Un avión de papel.** Más papel en el morro cambia su vuelo.
+- id: s.p14.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A kite.** Its long tail at the back helps it fly steady.
+  tgt: <span class="reader">lee un adulto</span> **Una cometa.** Su larga cola detrás la ayuda a volar estable.
+- id: s.p14.05
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A wheelbarrow.** A load near the wheel is easier to lift.
+  tgt: <span class="reader">lee un adulto</span> **Una carretilla.** Con la carga cerca de la rueda, cuesta menos levantarla.
+- id: s.p14.06
+  kind: para
+  src: Design your own glider
+  tgt: Diseña tu propio planeador
+- id: s.p14.07
+  kind: para
+  src: <span class="reader">grown-up reads</span> Draw your own glider from the side. Give it a nose cap. Draw a small arrow on its wing. Draw a dot where it balances. Is the dot on the arrow? Draw its path.
+  tgt: <span class="reader">lee un adulto</span> Dibuja tu planeador de lado, con un tapón de morro y una flechita en el ala. Dibuja un punto donde se equilibra. ¿Está en la flecha? Dibuja su trayectoria.
+  note: condensed
+- id: s.p14.08
+  kind: title
+  src: Try this too (another day, never essential; 15 min)
+  tgt: Prueba también esto (otro día, nunca imprescindible; 15 min)
+- id: s.p14.09
+  kind: para
+  src: '**Set-up:** the glider, the three caps, tape, three paper markers and the tape launch line on the empty lane. Keep the tail in the grown-up''s slot unless you choose the tail. **Eyes: the round nose cap is on for every flight. Launch only along the empty lane, never towards a face. Everyone else stands behind the launcher until the launcher says "Clear!".** A gentle, level push from the shoulder, never a throw. One glider in the air at a time. A grown-up stays with you. 6–8: the grown-up launches. A stiff push? Ask a grown-up. A child who cannot launch or walk the lane: the grown-up does it while the child says what to do. **One step** = one foot, heel touching the toe of the other foot. **What to expect (grown-up only):** model estimates. A higher tail slot makes the nose rise more; a lower slot, less. One strip of tape on cap 2 was not modelled: watch what happens. **Stop if** a wing panel, the joiner, the clamp, the tail or a cap cracks, the skewer splits, or the rubber band is nicked, sticky or snaps: stop flying and put the parts away. **Clean-up:** paper markers in the recycling; pick up the tape line or string; the glider on a high shelf, the caps in the pot.'
+  tgt: '**Preparación:** el planeador, los tres tapones, cinta adhesiva, tres marcas de papel y la línea de lanzamiento de cinta en la pista vacía. Deja la cola en la ranura del adulto, salvo si eliges la cola. **Ojos: el tapón de morro redondo está puesto en cada vuelo. Lanza solo a lo largo de la pista vacía, nunca hacia una cara. Todos los demás se quedan detrás de quien lanza hasta que quien lanza dice «¡Despejado!».** Un empujón suave y horizontal desde el hombro, nunca un tiro. Un solo planeador en el aire cada vez. Un adulto se queda contigo. 6–8: lanza el adulto. ¿Algo cuesta de meter? Pide ayuda a un adulto. Si una niña o un niño no puede lanzar o recorrer la pista: lo hace el adulto mientras ella o él dice qué hacer. **Un paso** = un pie, con el talón tocando la punta del otro pie. **Qué esperar (solo para el adulto):** estimaciones del modelo. Una ranura de cola más alta hace que el morro suba más; una más baja, menos. Una tira de cinta en el tapón 2 no se ha modelado: observa qué pasa. **Para si** un panel de ala, la unión, la pinza, la cola o un tapón se raja, el pincho se astilla, o la goma tiene un corte, está pegajosa o se rompe: deja de volar y guarda las piezas. **Recoger:** las marcas de papel al reciclaje; recoge la línea de cinta o la cuerda; el planeador en un estante alto, los tapones en el vaso.'
+- id: s.p14.10
+  kind: para
+  src: '**Pia, 6–8:** <span class="reader">grown-up reads</span> You choose: cap 2, or cap 2 with one strip of tape. Guess first with a picture card. Launch three times. Count your steps.'
+  tgt: '**Pia, 6–8:** <span class="reader">lee un adulto</span> Tú eliges: el tapón 2, o el tapón 2 con una tira de cinta. Adivina primero con una tarjeta de dibujo. Lanza tres veces. Cuenta tus pasos.'
+- id: s.p14.11
+  kind: para
+  src: '**Mira, 9–12:** <span class="reader">grown-up reads</span> Choose one thing to change, and name it yourself. Change only the cap, the tape on the cap, or the tail slot; never the launch. Keep everything else the same. Launch three times before and three times after. Compare the paths.'
+  tgt: '**Mira, 9–12:** <span class="reader">lee un adulto</span> Elige una cosa que cambiar y nómbrala tú. Cambia solo el tapón, su cinta o la ranura de cola; nunca el lanzamiento. Lo demás, igual. Lanza tres veces antes y tres después. Compara las trayectorias.'
+  note: condensed
+- id: s.p14.12
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · obra original de The StemJourney contributors · Apache-2.0 · ver NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: A paper aeroplane drifts all the way to the old bench.
+  tgt: Un avión de papel planea hasta el banco viejo.
+- id: c.p01.teo
+  kind: bubble
+  src: Whoa! That is about 25 steps!
+  tgt: ¡Hala! ¡Eso son unos 25 pasos!
+- id: c.p02.caption
+  kind: caption
+  src: Signora Rosa pins up a note.
+  tgt: Signora Rosa cuelga una nota.
+- id: c.p02.rosa
+  kind: bubble
+  src: A glide contest, down the lane!
+  tgt: ¡Un concurso de planeo, por la pista!
+- id: c.p02.pia
+  kind: bubble
+  src: I will build a real glider!
+  tgt: ¡Voy a hacer un planeador de verdad!
+- id: c.p03.caption
+  kind: caption
+  src: Signora Ines prints the wing panels.
+  tgt: Signora Ines imprime los paneles de ala.
+- id: c.p03.ines
+  kind: bubble
+  src: This filament prints hot. My job.
+  tgt: Este filamento imprime caliente. Es cosa mía.
+- id: c.p03.ines.2
+  kind: bubble
+  src: Now they are cool. Here you go!
+  tgt: Ya están fríos. ¡Tomad!
+- id: c.p04.pia
+  kind: bubble
+  src: Cap 3 and extra tape. Just in case!
+  tgt: Tapón 3 y más cinta. ¡Por si acaso!
+- id: c.p05.caption
+  kind: caption
+  src: 'The rule: reach the old bench and land on its belly.'
+  tgt: 'La regla: llegar al banco viejo y aterrizar de panza.'
+- id: c.p05.rosa
+  kind: bubble
+  src: Never nose-first!
+  tgt: ¡Nunca de morro!
+- id: c.p06.mira
+  kind: bubble
+  src: Cap 1, cap 2, cap 3.
+  tgt: Tapón 1, tapón 2, tapón 3.
+- id: c.p06.mira.2
+  kind: bubble
+  src: Same outside. Different dots.
+  tgt: Iguales por fuera. Distintos puntos.
+- id: c.p07.caption
+  kind: caption
+  src: Teo, Mira, Pia and Coil the snail get ready.
+  tgt: Teo, Mira, Pia y Coil el caracol se preparan.
+- id: c.p07.teo
+  kind: bubble
+  src: I made picture cards. Dive, glide, swoop.
+  tgt: He hecho tarjetas. Picado, planeo, sube y cae.
+- id: c.p08.mira
+  kind: bubble
+  src: A long beam tips to its heavy side.
+  tgt: Una viga larga se inclina hacia su lado pesado.
+- id: c.p08.mira.2
+  kind: bubble
+  src: Balance it, and both sides sit level.
+  tgt: Equilíbrala, y los dos lados quedan rectos.
+- id: c.p09.teo
+  kind: bubble
+  src: Wait! Guess first, then go!
+  tgt: ¡Espera! ¡Primero adivina, luego lanza!
+- id: c.p10.ines
+  kind: bubble
+  src: Which cap flies long and smooth?
+  tgt: ¿Qué tapón vuela lejos y suave?
+- id: c.p10.pia
+  kind: bubble
+  src: 'My guess: cap 3, heavy like a stone.'
+  tgt: 'Yo digo: tapón 3, pesado como una piedra.'
+- id: c.p11.teo
+  kind: bubble
+  src: 'My guess: cap 1, light like a leaf.'
+  tgt: 'Yo digo: tapón 1, ligero como una hoja.'
+- id: c.p11.mira
+  kind: bubble
+  src: 'My guess: cap 2, the middle one.'
+  tgt: 'Yo digo: tapón 2, el del medio.'
+- id: c.p12.caption
+  kind: caption
+  src: Your turn! Guess first, then turn the page.
+  tgt: ¡Te toca! Primero adivina, luego pasa la página.
+- id: c.p12.teo
+  kind: bubble
+  src: Guess, then go!
+  tgt: ¡Adivina y lanza!
+- id: c.p13.fx
+  kind: fx
+  src: Thud!
+  tgt: ''
+- id: c.p13.caption
+  kind: caption
+  src: Nose-first. Again. And again.
+  tgt: De morro. Otra vez. Y otra.
+- id: c.p13.pia
+  kind: bubble
+  src: More tape!
+  tgt: ¡Más cinta!
+- id: c.p14.mira
+  kind: bubble
+  src: Like the beam, the heavy nose tips down.
+  tgt: Como la viga, el morro pesado baja.
+- id: c.p14.teo
+  kind: bubble
+  src: The nose always lands first.
+  tgt: El morro siempre aterriza primero.
+- id: c.p15.pia
+  kind: bubble
+  src: This time, I take things off.
+  tgt: Esta vez, quito cosas.
+- id: c.p16.fx
+  kind: fx
+  src: Whoosh...
+  tgt: ''
+- id: c.p16.mira
+  kind: bubble
+  src: Cap 2 glides!
+  tgt: ¡El tapón 2 planea!
+- id: c.p16.teo
+  kind: bubble
+  src: Cap 1 swooped up, then dropped.
+  tgt: El tapón 1 subió y luego cayó.
+- id: c.p17.mira
+  kind: bubble
+  src: Erase the bad flights?
+  tgt: ¿Borramos los vuelos malos?
+- id: c.p17.pia
+  kind: bubble
+  src: Keep it. It is evidence.
+  tgt: Déjalos. Son pruebas.
+- id: c.p18.caption
+  kind: caption
+  src: Saturday. Cap 2 glides past the old bench and lands on its belly.
+  tgt: Sábado. El tapón 2 pasa el banco viejo y aterriza de panza.
+- id: c.p18.rosa
+  kind: bubble
+  src: On its belly! It counts!
+  tgt: ¡De panza! ¡Vale!
+- id: c.p19.caption
+  kind: caption
+  src: The courtyard trail is done. Six builds!
+  tgt: La ruta del patio está hecha. ¡Seis construcciones!
+- id: c.p19.mira
+  kind: bubble
+  src: 'Best wrong guess: Pia''s stone.'
+  tgt: 'La mejor predicción errónea: la piedra de Pia.'
+- id: c.p19.pia
+  kind: bubble
+  src: A stone has no wings to glide!
+  tgt: ¡Una piedra no tiene alas para planear!
+- id: c.p20.caption
+  kind: caption
+  src: A drop of lemon turns the purple water pink.
+  tgt: Una gota de limón vuelve rosa el agua morada.
+- id: c.p20.teo
+  kind: bubble
+  src: Pink? How?
+  tgt: ¿Rosa? ¿Cómo?
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: ww.role.rosa
+  kind: role
+  src: neighbour
+  tgt: ''
+- id: fig.bom.1
+  kind: label
+  src: ×2 wing panel
+  tgt: ×2 ala
+- id: fig.bom.2
+  kind: label
+  src: ×1 joiner
+  tgt: ×1 unión
+- id: fig.bom.3
+  kind: label
+  src: ×1 clamp
+  tgt: ×1 pinza
+- id: fig.bom.4
+  kind: label
+  src: ×1 cap 1
+  tgt: ×1 tapón 1
+- id: fig.bom.5
+  kind: label
+  src: ×1 cap 2
+  tgt: ×1 tapón 2
+- id: fig.bom.6
+  kind: label
+  src: ×1 cap 3
+  tgt: ×1 tapón 3
+- id: fig.bom.7
+  kind: label
+  src: ×1 tail
+  tgt: ×1 cola
+- id: fig.bom.8
+  kind: label
+  src: ×1 fin
+  tgt: ×1 deriva
+- id: fig.bom.9
+  kind: label
+  src: ×1 tail holder
+  tgt: ×1 porta-|cola
+- id: fig.bom.10
+  kind: label
+  src: clamp, LW-PLA set ▸
+  tgt: pinza, juego LW-PLA ▸
+- id: fig.bom.11
+  kind: label
+  src: ◂ clamp, PLA set
+  tgt: ◂ pinza, juego PLA
+- id: fig.bom.12
+  kind: label
+  src: ✂ nose end
+  tgt: ✂ extremo del morro
+- id: fig.bom.13
+  kind: label
+  src: join here
+  tgt: une aquí
+- id: fig.bom.14
+  kind: label
+  src: cut here ✂
+  tgt: corta aquí ✂
+- id: fig.bom.15
+  kind: label
+  src: card gauge · print at 100 %
+  tgt: plantilla · imprimir al 100 %
+- id: fig.bom.16
+  kind: label
+  src: ×1 test strip
+  tgt: ×1 tira de prueba
+- id: fig.bom.17
+  kind: label
+  src: (grown-up)
+  tgt: (adulto)
+- id: fig.card-dive.1
+  kind: label
+  src: dive
+  tgt: picado
+- id: fig.card-glide.1
+  kind: label
+  src: glide
+  tgt: planeo
+- id: fig.card-swoop.1
+  kind: label
+  src: swoop
+  tgt: sube y cae
+- id: fig.cards.1
+  kind: label
+  src: dive
+  tgt: picado
+- id: fig.cards.2
+  kind: label
+  src: glide
+  tgt: planeo
+- id: fig.cards.3
+  kind: label
+  src: swoop
+  tgt: sube y cae
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: difficulty 3
+  tgt: dificultad 3
+- id: fig.facts.3
+  kind: label
+  src: 40 min (6–8), 60 min (9–12)
+  tgt: 40 min (6–8), 60 min (9–12)
+- id: fig.facts.4
+  kind: label
+  src: 'print a day ahead: about 2.7 h, 64 g (LW-PLA set) (model)'
+  tgt: 'imprime el día antes: unas 2,7 h, 64 g (LW-PLA) (modelo)'
+- id: fig.facts.5
+  kind: label
+  src: 'grown-up: page 2 first'
+  tgt: 'adulto: pág. 2 antes'
+  note: 'episode override of shared string: shorter so the label shows whole on page 1'
+- id: fig.facts.6
+  kind: label
+  src: 'a clear lane 12 m long, outdoors or indoors (page 3); builds on: a beam balances level'
+  tgt: 'pista de 12 m despejada, fuera o dentro (pág. 3); se basa en: una viga en equilibrio'
+- id: fig.parts-7.1
+  kind: label
+  src: ×2 wing panel
+  tgt: ×2 ala
+- id: fig.parts-7.2
+  kind: label
+  src: ×1 joiner
+  tgt: ×1 unión
+- id: fig.parts-7.3
+  kind: label
+  src: ×1 clamp
+  tgt: ×1 pinza
+- id: fig.parts-7.4
+  kind: label
+  src: ×1 cut skewer
+  tgt: ×1 pincho|cortado
+- id: fig.parts-7.5
+  kind: label
+  src: ×1 tail holder
+  tgt: ×1 porta-|cola
+- id: fig.parts-7.6
+  kind: label
+  src: ×1 tail
+  tgt: ×1 cola
+- id: fig.parts-7.7
+  kind: label
+  src: ×1 fin
+  tgt: ×1 deriva
+- id: fig.parts-7.8
+  kind: label
+  src: ×1 rubber band
+  tgt: ×1 goma
+- id: fig.step-10.1
+  kind: label
+  src: ×2 tape
+  tgt: ×2 cinta
+- id: fig.step-12.1
+  kind: label
+  src: empty lane
+  tgt: pista vacía
+- id: fig.step-12.2
+  kind: label
+  src: line
+  tgt: línea
+- id: fig.step-13.1
+  kind: label
+  src: Clear!
+  tgt: ¡Despejado!
+- id: fig.step-14.1
+  kind: label
+  src: line
+  tgt: línea
+- id: fig.step-14.2
+  kind: label
+  src: marker
+  tgt: marca
+- id: fig.step-3.1
+  kind: label
+  src: nose end
+  tgt: extremo del morro
+- id: fig.step-4.1
+  kind: label
+  src: V up
+  tgt: V arriba
+- id: fig.step-6.1
+  kind: label
+  src: flat side down
+  tgt: lado plano abajo
+- id: fig.why-contrast.1
+  kind: label
+  src: 'cap 3: dive'
+  tgt: 'tapón 3: picado'
+- id: fig.why-contrast.2
+  kind: label
+  src: 'cap 2: glide'
+  tgt: 'tapón 2: planeo'
+- id: fig.why-contrast.3
+  kind: label
+  src: 'cap 1: swoop'
+  tgt: 'tapón 1: sube y cae'

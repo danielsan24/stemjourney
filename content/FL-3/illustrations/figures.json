@@ -1,0 +1,792 @@
+[
+ {
+  "file": "bom.svg",
+  "page": 2,
+  "kind": "bom",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [],
+  "new_parts": [
+   {
+    "id": "diver_1",
+    "qty": 1
+   },
+   {
+    "id": "diver_2",
+    "qty": 1
+   },
+   {
+    "id": "diver_3",
+    "qty": 1
+   }
+  ],
+  "min_text_pt": 11.9,
+  "hides": "parts only, out of the water; dots 1, 2, 3 and the 5 rings darkened",
+  "shows_answer": false
+ },
+ {
+  "file": "ready.svg",
+  "page": 6,
+  "kind": "bom",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [],
+  "new_parts": [
+   {
+    "id": "diver_1",
+    "qty": 1
+   },
+   {
+    "id": "diver_2",
+    "qty": 1
+   },
+   {
+    "id": "diver_3",
+    "qty": 1
+   }
+  ],
+  "hides": "parts strip only (no water, no floating diver)",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "step-1.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [
+   {
+    "id": "bottle",
+    "qty": 1
+   },
+   {
+    "id": "water",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "bottle.neck",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "no diver: the bottle filled nearly full",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "step-2.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [
+   {
+    "id": "jug",
+    "qty": 1
+   },
+   {
+    "id": "water",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "jug.water",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "no diver",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "rings.svg",
+  "page": 6,
+  "kind": "inset",
+  "parts_in_state": [
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_3"
+  ],
+  "arrows": [
+   {
+    "target": "diver_3.ring_1",
+    "tip_gap_mm": 1.0
+   },
+   {
+    "target": "diver_3.ring_2",
+    "tip_gap_mm": 1.0
+   },
+   {
+    "target": "diver_3.ring_3",
+    "tip_gap_mm": 1.0
+   },
+   {
+    "target": "diver_3.ring_4",
+    "tip_gap_mm": 1.0
+   },
+   {
+    "target": "diver_3.ring_5",
+    "tip_gap_mm": 1.0
+   },
+   {
+    "target": "diver_3.bottom_hole",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "diver_3.dot_2",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "omitted_note": "diver 3 whole (0.74 x) and its stem drawn 2 times bigger",
+  "hides": "out of the water: the parts of a diver and how to count rings only",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "step-3.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [
+   {
+    "target": "diver_1.bottom_hole",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "the diver is held under the water; nothing floats",
+  "new_parts": [
+   {
+    "id": "diver_1",
+    "qty": 1
+   }
+  ],
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "step-4.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [
+   {
+    "target": "syringe.plunger",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "syringe only, out of the water",
+  "new_parts": [
+   {
+    "id": "syringe",
+    "qty": 1
+   }
+  ],
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "step-5.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "5",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [
+   {
+    "target": "syringe.plunger",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "diver_1.bottom_hole",
+    "tip_gap_mm": 0.5
+   }
+  ],
+  "labels": [
+   "push about 2 ml",
+   "air"
+  ],
+  "syringe_angle_deg": 40.0,
+  "no_new_parts_reason": "the diver and the syringe are already in use (steps 3 and 4)",
+  "hides": "step 5 is practice for the syringe push: the close-up shows the air pocket it makes; nothing about the race",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-6.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "6",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [
+   {
+    "target": "diver_1.bottom_hole",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "the diver is held under the water; nothing floats",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-7.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [],
+  "hides": "the diver is drawn where the hand lets it go; what it does next is a '?'",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-8.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [
+   {
+    "target": "syringe.plunger",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "syringe only, out of the water",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-9.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "diver_2"
+  ],
+  "parts_drawn": [
+   "diver_2"
+  ],
+  "arrows": [
+   {
+    "target": "syringe.plunger",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "diver_2.bottom_hole",
+    "tip_gap_mm": 0.6
+   }
+  ],
+  "hides": "the diver is held under the water by the hand: where it goes when let go is not drawn",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-10.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "10",
+  "parts_in_state": [
+   "diver_2"
+  ],
+  "parts_drawn": [
+   "diver_2"
+  ],
+  "arrows": [],
+  "hides": "the diver is drawn where the hand lets it go; what it does next is a '?'",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-11.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "11",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2"
+  ],
+  "arrows": [
+   {
+    "target": "bottle.neck",
+    "tip_gap_mm": 0.6
+   },
+   {
+    "target": "diver_2.bottom_hole",
+    "tip_gap_mm": 0.0,
+    "what": "fingertip over the hole (zoom)"
+   }
+  ],
+  "hides": "divers floating as set (rings showing), before any squeeze; the new diver held from below, fingertip on its hole",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-12.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "12",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2"
+  ],
+  "arrows": [
+   {
+    "target": "bottle.neck",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "divers as they float before the squeeze (apart, rings showing); water topped up to where the bottle narrows",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-13.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "13",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2"
+  ],
+  "arrows": [],
+  "hides": "diver 1 (full) on the bottom and diver 2 (5 ml) at the top before the squeeze: the Try it 1 contrast; what the squeeze does is a '?'",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-14.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "14",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2"
+  ],
+  "arrows": [],
+  "hides": "hands off; what happens is a '?'",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-15.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "15",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2"
+  ],
+  "arrows": [
+   {
+    "target": "sink",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "hides": "the bottle emptied into the sink; no squeeze, no result",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-16.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "16",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [
+   {
+    "target": "syringe.plunger",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "diver_1.bottom_hole",
+    "tip_gap_mm": 0.6
+   }
+  ],
+  "hides": "the diver is held under the water by the hand: where it goes when let go is not drawn",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-17.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "17",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [],
+  "hides": "the diver is drawn where the hand lets it go; what it does next is a '?'",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-18.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "18",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [],
+  "hides": "the set-up only (rings showing in the jug); the count is a '?'",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-19.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "19",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [
+   {
+    "target": "syringe.plunger",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "diver_1.bottom_hole",
+    "tip_gap_mm": 0.5
+   }
+  ],
+  "hides": "the diver held under the water during a small push",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-20.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "20",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [
+   {
+    "target": "diver_1.body",
+    "tip_gap_mm": 1.2
+   }
+  ],
+  "hides": "the diver tipped part-way under the water (hole end coming level), one bubble out",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-21.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "21",
+  "parts_in_state": [
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [],
+  "hides": "the set-up only: diver 2 at 2 rings, diver 3 at 1 ring, in the jug (as panel 8)",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-22.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "22",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [
+   {
+    "target": "bottle.neck",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "no diver: the bottle filled again as in step 1",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-23.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "23",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [
+   {
+    "target": "bottle.neck",
+    "tip_gap_mm": 0.6
+   },
+   {
+    "target": "diver_3.bottom_hole",
+    "tip_gap_mm": 0.0,
+    "what": "fingertip over the hole (zoom)"
+   }
+  ],
+  "hides": "divers floating as set (rings showing), before any squeeze; the new diver held from below, fingertip on its hole",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-24.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "24",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [
+   {
+    "target": "bottle.neck",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "divers as they float before the squeeze (apart, rings showing); water topped up to where the bottle narrows",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-25.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "25",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [],
+  "hides": "all three divers drawn at the top with a '?': the race order is not shown",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-26.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "26",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [],
+  "hides": "hands off, all three at the top, '?'",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "try-27.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "27",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "hides": "the guess cards only, no result",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "guess-a.svg",
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "option": "A",
+  "hides": "one of three options drawn alike (contract choice_set_rule); the set is shown together",
+  "min_text_pt": 11.2
+ },
+ {
+  "file": "guess-b.svg",
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "option": "B",
+  "hides": "one of three options drawn alike (contract choice_set_rule); the set is shown together",
+  "min_text_pt": 11.2
+ },
+ {
+  "file": "guess-c.svg",
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "parts_drawn": [
+   "diver_1",
+   "diver_2",
+   "diver_3"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "option": "C",
+  "hides": "one of three options drawn alike (contract choice_set_rule); the set is shown together",
+  "min_text_pt": 11.2
+ },
+ {
+  "file": "why-loose.svg",
+  "page": 11,
+  "kind": "science",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [],
+  "bubble_low_z": 30.72,
+  "air_ml": 2.81,
+  "hides": "after the reveal (page 11): diver 1 cut through its axis to show the air bubble",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ },
+ {
+  "file": "why-squeezed.svg",
+  "page": 11,
+  "kind": "science",
+  "parts_in_state": [
+   "diver_1"
+  ],
+  "parts_drawn": [
+   "diver_1"
+  ],
+  "arrows": [],
+  "bubble_low_z": 33.7,
+  "air_ml": 2.414,
+  "hides": "after the reveal (page 11): diver 1 cut through its axis to show the air bubble",
+  "min_text_pt": 11.2,
+  "shows_answer": false
+ }
+]

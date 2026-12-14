@@ -1,0 +1,246 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "OP-3",
+  "total_grams": 21.7,
+  "total_hours": 0.76,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 1,
+   "total_hours": 0.76,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "eye_cap_L",
+    63.17
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/OP-3/cad/out/eye_cap.stl",
+   "faces": 2024,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 23.594,
+   "bodies": 1,
+   "bbox_mm": [
+    52.85,
+    53.45,
+    21.2
+   ],
+   "overhang_area_mm2": 0.852141447816543,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 3.0,
+     "span_mm": 0.6,
+     "z_mm": 19.7
+    }
+   ],
+   "wall": {
+    "p05_mm": 1.2,
+    "p01_mm": 1.2,
+    "min_mm": 0.28,
+    "median_mm": 10.56
+   },
+   "est_grams": 15.1,
+   "est_hours": 0.52,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     52.85,
+     53.45
+    ],
+    "height_mm": 21.2,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 63.58,
+     "y": 63.27,
+     "z": 158.8
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/OP-3/cad/out/eye_cap_L.stl",
+   "faces": 1912,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 23.808,
+   "bodies": 1,
+   "bbox_mm": [
+    53.05,
+    53.65,
+    21.2
+   ],
+   "overhang_area_mm2": 0.28193722592546805,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 3.0,
+     "span_mm": 0.6,
+     "z_mm": 19.7
+    }
+   ],
+   "wall": {
+    "p05_mm": 1.2,
+    "p01_mm": 1.2,
+    "min_mm": 0.33,
+    "median_mm": 11.08
+   },
+   "est_grams": 15.2,
+   "est_hours": 0.52,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     53.05,
+     53.65
+    ],
+    "height_mm": 21.2,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 63.48,
+     "y": 63.17,
+     "z": 158.8
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/OP-3/cad/out/slit_cap.stl",
+   "faces": 1338,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 5.348,
+   "bodies": 1,
+   "bbox_mm": [
+    52.85,
+    53.45,
+    9.2
+   ],
+   "overhang_area_mm2": 1.2921141316471911,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.2,
+    "p01_mm": 0.93,
+    "min_mm": 0.07,
+    "median_mm": 1.51
+   },
+   "est_grams": 6.6,
+   "est_hours": 0.29,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     52.85,
+     53.45
+    ],
+    "height_mm": 9.2,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 63.58,
+     "y": 63.27,
+     "z": 170.8
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/OP-3/cad/out/slit_cap_L.stl",
+   "faces": 1220,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 5.384,
+   "bodies": 1,
+   "bbox_mm": [
+    53.05,
+    53.65,
+    9.2
+   ],
+   "overhang_area_mm2": 0.7219073245544094,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.2,
+    "p01_mm": 1.2,
+    "min_mm": 0.07,
+    "median_mm": 1.51
+   },
+   "est_grams": 6.7,
+   "est_hours": 0.29,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     53.05,
+     53.65
+    ],
+    "height_mm": 9.2,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 63.48,
+     "y": 63.17,
+     "z": 170.8
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

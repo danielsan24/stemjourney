@@ -1,0 +1,908 @@
+[
+ {
+  "file": "bom.svg",
+  "page": 2,
+  "kind": "bom",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "arrows": [],
+  "new_parts": [
+   {
+    "id": "tube",
+    "qty": 1
+   },
+   {
+    "id": "cap_M",
+    "qty": 1
+   },
+   {
+    "id": "pod_1",
+    "qty": 1
+   },
+   {
+    "id": "pod_2",
+    "qty": 1
+   },
+   {
+    "id": "lid",
+    "qty": 2
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.9,
+  "layout": "fx-FL-2-3: one column per part, one scale (raised view, as page 6), label centred under each part",
+  "hides": "parts only, out of the water"
+ },
+ {
+  "file": "step-1.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [
+   "tube",
+   "pod_1",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "pod_1",
+   "lid"
+  ],
+  "omitted_named_in_caption": [
+   "lid"
+  ],
+  "omitted_note": "the lids are glued in the pods (drawn on them); the tube is drawn with a cut-away window",
+  "new_parts": [
+   {
+    "id": "pod_1",
+    "qty": 1
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no water: build only",
+  "arrows": [
+   {
+    "target": "tube.open_end",
+    "tip_gap_mm": 1.04
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "step-2.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "tube",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "omitted_named_in_caption": [
+   "lid"
+  ],
+  "omitted_note": "the lids are glued in the pods (drawn on them); the tube is drawn with a cut-away window",
+  "new_parts": [
+   {
+    "id": "pod_2",
+    "qty": 1
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no water: build only",
+  "arrows": [
+   {
+    "target": "tube.open_end",
+    "tip_gap_mm": 1.04
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "step-3.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "new_parts": [
+   {
+    "id": "cap_M",
+    "qty": 1
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no water: build only",
+  "tip_note": "the cap's open end is drawn over the tube's open end; the arrow pushes the cap down onto it",
+  "arrows": [
+   {
+    "target": "tube.open_end",
+    "tip_gap_mm": 0.27
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "step-4.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "new_parts": [],
+  "no_new_parts_reason": "pushes the cap of step 3 down; end state: the cap edge on the 142 tick",
+  "reading_callout": 142,
+  "shows_answer": false,
+  "hides": "no water",
+  "arrows": [
+   {
+    "target": "cap_M.closed_top",
+    "tip_gap_mm": 0.75
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "step-5.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "5",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "new_parts": [
+   {
+    "id": "tape",
+    "qty": 1,
+    "note": "one turn, household"
+   }
+  ],
+  "reading_callout": 142,
+  "shows_answer": false,
+  "hides": "no water",
+  "arrows": [
+   {
+    "target": "tube.tape_seam_band",
+    "tip_gap_mm": 1.17
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "step-6.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "6",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [
+   {
+    "id": "kitchen scale",
+    "qty": 1
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no tube yet",
+  "arrows": [
+   {
+    "target": "scale.display",
+    "tip_gap_mm": 0.93
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "step-7.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "7",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "new_parts": [],
+  "no_new_parts_reason": "the built tube goes on the scale",
+  "shows_answer": false,
+  "hides": "no water: the weight only (the grams are the adult's target, page 2)",
+  "arrows": [
+   {
+    "target": "cap_M.closed_top",
+    "tip_gap_mm": 0.65
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-8.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "reading_callout": 142,
+  "shows_answer": false,
+  "hides": "out of the water: the reading only (cap in)",
+  "arrows": [
+   {
+    "target": "tube.cap_edge_cap_in",
+    "tip_gap_mm": 0.6
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-9.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "shows_answer": false,
+  "hides": "cap in only (the baseline, page 4); the cap-out test is not drawn",
+  "no_arrow_reason": "fx-FL-2-2 (D r2 #8): the open hand and its short curved 'let go' arrow show the release",
+  "arrows": [],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-10.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "10",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "shows_answer": false,
+  "hides": "cap in only (the baseline seen on page 4)",
+  "arrows": [],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-11.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "11",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "shows_answer": false,
+  "hides": "cap in only (the baseline seen on page 4)",
+  "arrows": [],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-12.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "12",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "shows_answer": false,
+  "hides": "the tube is out of the water",
+  "arrows": [
+   {
+    "target": "tube.side",
+    "tip_gap_mm": 1.32
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-13.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "13",
+  "adult_help": "6-8: a grown-up may start the peel (R r2 #57)",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "shows_answer": false,
+  "hides": "out of the water",
+  "arrows": [
+   {
+    "target": "tube.tape_seam_band",
+    "tip_gap_mm": 0.12
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-14.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "14",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "new_parts": [
+   {
+    "id": "paper",
+    "qty": 1,
+    "note": "home kit: a sheet of kitchen paper"
+   }
+  ],
+  "shows_answer": false,
+  "frames": [
+   "cap off (arrow up)",
+   "tube tipped over the sink, drops",
+   "paper dries the rim (arrow), cap beside",
+   "cap back on (arrow down)"
+  ],
+  "action_note": "fx-FL-2-4 (D r4 #2): one step, a 2 x 2 strip: every action of the step text drawn",
+  "arrows": [],
+  "no_arrow_reason": "2-D arrows inside the strip frames (one per action that moves a part)",
+  "min_text_pt": 11.3,
+  "hides": "out of the water: emptying and drying only"
+ },
+ {
+  "file": "try-15.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "15",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "reading_callout": 180,
+  "shows_answer": false,
+  "hides": "out of the water: the cap position only, no result",
+  "arrows": [
+   {
+    "target": "tube.cap_edge_top_mark",
+    "tip_gap_mm": 0.09
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-16.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "16",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "reading_callout": 180,
+  "shows_answer": false,
+  "hides": "out of the water",
+  "arrows": [
+   {
+    "target": "tube.tape_seam_band",
+    "tip_gap_mm": 0.7
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-17.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "17",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "shows_answer": false,
+  "no_arrow_reason": "a hand holds it still above the water",
+  "hides": "the result of the cap-out test: the tube is held above the water with a question mark",
+  "arrows": [],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-18.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "18",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "chosen_mark": "?",
+  "shows_answer": false,
+  "hides": "no water; the cap still at the top mark, as step 17 left it; no number named",
+  "arrows": [
+   {
+    "target": "tube.tick_170",
+    "tip_gap_mm": 0.47
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-19.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "19",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "shows_answer": false,
+  "hides": "out of the water",
+  "arrows": [
+   {
+    "target": "tube.tape_seam_band",
+    "tip_gap_mm": 0.11
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-20.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "20",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "chosen_mark": "?",
+  "shows_answer": false,
+  "hides": "no water; the mark is the child's choice (a '?')",
+  "arrows": [
+   {
+    "target": "tube.tick_170",
+    "tip_gap_mm": 0.09
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-21.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "21",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "chosen_mark": "?",
+  "shows_answer": false,
+  "hides": "no water",
+  "arrows": [
+   {
+    "target": "tube.tape_seam_band",
+    "tip_gap_mm": 0.74
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-22.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "22",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "shows_answer": false,
+  "no_arrow_reason": "the tests of steps 8 to 11, result hidden",
+  "hides": "the result at the child's mark: held above the water with a question mark",
+  "arrows": [],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "try-23.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "23",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "chosen_mark": "?",
+  "shows_answer": false,
+  "hides": "no water; the next mark is the child's choice",
+  "arrows": [
+   {
+    "target": "tube.cap_edge",
+    "tip_gap_mm": 1.87
+   },
+   {
+    "target": "tube.cap_edge",
+    "tip_gap_mm": 1.87
+   }
+  ],
+  "min_text_pt": 11.3
+ },
+ {
+  "file": "scale.svg",
+  "page": 6,
+  "kind": "scale",
+  "parts_in_state": [
+   "tube",
+   "cap_M"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "scale": "2:1 from fl_2.mark_heights()",
+  "hides": "the scale only (cap in, the baseline)"
+ },
+ {
+  "file": "guess-a.svg",
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": null,
+  "hides": "a guess option, not a result: the three cards differ only by the tube's height in the water"
+ },
+ {
+  "file": "guess-b.svg",
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": null,
+  "hides": "a guess option, not a result: the three cards differ only by the tube's height in the water"
+ },
+ {
+  "file": "guess-c.svg",
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": null,
+  "hides": "a guess option, not a result: the three cards differ only by the tube's height in the water"
+ },
+ {
+  "file": "why.svg",
+  "page": 11,
+  "kind": "science",
+  "parts_in_state": [
+   "tube",
+   "cap_M",
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "parts_drawn": [
+   "tube",
+   "cap_M"
+  ],
+  "omitted_named_in_caption": [
+   "pod_1",
+   "pod_2",
+   "lid"
+  ],
+  "arrows": [],
+  "shows_answer": true,
+  "min_text_pt": 11.3,
+  "arrow_scale": {
+   "weight_g": 160.0,
+   "push_short_g": 141.9,
+   "push_long_g": 179.9,
+   "state": "both tubes all under water; the short tube rests on the floor (sinks), the long tube is drawn lifted in mid-water with motion lines (rises)",
+   "key": "down arrows orange = weight, up arrows blue = push up; the same arrows and colours on the bold words in story.md"
+  },
+  "hides": "after the reveal (page 11)"
+ }
+]

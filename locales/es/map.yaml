@@ -1,0 +1,718 @@
+# Journey map strings for this language (closing-gaps Task 4, 2026-11-26). id + exact English src + tgt, as in the booklets.
+meta:
+  lang: es
+  what: 'journey map strings (tools/build_map.py --locale); titles are binding: tools/l10n.py init pre-fills a new booklet''s title from here'
+  stage: passed
+  revised: true
+  read_aloud: false
+  judged: T, D, H (judges/JUDGES_L10N.md, The journey map in a locale); verdicts judges/verdicts/es-ES/MAP/; rounds T 2, D 2, H 1
+units:
+- id: doc.title
+  kind: doc
+  src: The Spindle Street Discovery Trail
+  tgt: La ruta de los hallazgos de la calle Spindle
+  note: same words as block.title1 + block.title2
+- id: block.instruction
+  kind: block
+  src: After each adventure, draw what you found in its circle, then colour the trail to the next one.
+  tgt: Después de cada aventura, dibuja en su círculo lo que descubriste y luego colorea el camino hasta la siguiente.
+- id: block.status
+  kind: block
+  src: 'Status {date}: {built} built, {passed} passed, {prepared} prepared, {held} held. Messy is fine!'
+  tgt: '{date}: {built} hechas, {passed} listas, {prepared} previstas, {held} en espera. ¡Vale manchar!'
+  note: 'revised (was: {date}: {built} listas, {passed} validadas, {prepared} previstas, {held} en espera. ¡Borrones, sí!): built = booklet made (hechas), still being tested; passed = finished and released,
+    so passed is the one that is lista; ¡Borrones, sí! did not clearly say that mess is fine (¡Vale manchar! does, in Spain; ¡Borrones permitidos! and ¡Sin miedo a los borrones! did not fit the line)'
+- id: block.subtitle
+  kind: block
+  src: 'One year, 36 adventures: from the Hum Room up to the rooftop.'
+  tgt: 'Un año, 36 aventuras: de la sala del zumbido a la azotea.'
+- id: block.title1
+  kind: block
+  src: The Spindle Street
+  tgt: La ruta de los hallazgos
+  note: “El sendero de los descubrimientos” (152.7 mm) did not fit the title box (111 mm)
+- id: block.title2
+  kind: block
+  src: Discovery Trail
+  tgt: de la calle Spindle
+- id: key.ages68
+  kind: key
+  src: ages 6–8
+  tgt: 6–8 años
+- id: key.ages912
+  kind: key
+  src: ages 9–12
+  tgt: 9–12 años
+- id: key.easy
+  kind: key
+  src: easy
+  tgt: fácil
+- id: key.from
+  kind: key
+  src: '“from 1”: its station'
+  tgt: '«desde 1»: sale de la 1'
+  note: 'revised (was: «desde 1»: su aventura): the tag names the numbered stop (station) the side-quest branches from; said explicitly'
+- id: key.harder
+  kind: key
+  src: harder
+  tgt: más difícil
+- id: key.head
+  kind: key
+  src: MAP KEY
+  tgt: LEYENDA
+- id: key.rest2
+  kind: key
+  src: (catch up, repeat,
+  tgt: (ponerte al día, repetir,
+- id: key.rest3
+  kind: key
+  src: side-quest or seasonal stop)
+  tgt: misión extra o estacional)
+- id: key.season
+  kind: key
+  src: 'season:'
+  tgt: 'temporada:'
+- id: key.season2
+  kind: key
+  src: ' do it when the weather'
+  tgt: ' hazla si el tiempo'
+- id: key.season3
+  kind: key
+  src: fits (or at a later rest stop)
+  tgt: acompaña (o en otra pausa)
+- id: key.sidequest
+  kind: key
+  src: side-quest
+  tgt: misión extra
+- id: status.built
+  kind: status
+  src: built
+  tgt: hecha
+  note: 'revised (was: lista): a built booklet is made but still being tested (hecha); lista now marks passed; en prueba did not fit the status row'
+- id: status.held
+  kind: status
+  src: held
+  tgt: en espera
+  note: 'revised (was: espera): a bare noun read oddly; en espera = on hold (pausa is already the rest stop)'
+- id: status.passed
+  kind: status
+  src: passed
+  tgt: lista
+  note: 'revised (was: validada): passed = checked and released; to a family that is ready (lista)'
+- id: status.prepared
+  kind: status
+  src: prepared
+  tgt: prevista
+- id: legend.head
+  kind: legend
+  src: TOPIC CODES
+  tgt: CÓDIGOS DE LOS TEMAS
+- id: legend.tail
+  kind: legend
+  src: '(MC-1: adventure; MC+1: side-quest)'
+  tgt: '(MC-1: aventura; MC+1: misión extra)'
+- id: topic.AC
+  kind: topic
+  src: sound
+  tgt: Sonido
+  note: 'fixed: glossary row topic.AC'
+- id: topic.BI
+  kind: topic
+  src: living things
+  tgt: Seres vivos
+  note: 'fixed: glossary row topic.BI'
+- id: topic.CH
+  kind: topic
+  src: kitchen chemistry
+  tgt: Química de cocina y materiales
+  note: 'fixed: glossary row topic.CH'
+- id: topic.DY
+  kind: topic
+  src: motion
+  tgt: Movimiento y energía
+  note: 'fixed: glossary row topic.DY'
+- id: topic.EM
+  kind: topic
+  src: magnets
+  tgt: Imanes y electricidad estática
+  note: 'fixed: glossary row topic.EM'
+- id: topic.FL
+  kind: topic
+  src: water
+  tgt: Agua y fluidos
+  note: 'fixed: glossary row topic.FL'
+- id: topic.LO
+  kind: topic
+  src: logic and codes
+  tgt: Lógica y códigos
+  note: 'fixed: glossary row topic.LO'
+- id: topic.MA
+  kind: topic
+  src: shapes and chance
+  tgt: Formas y azar
+  note: 'fixed: glossary row topic.MA'
+- id: topic.MC
+  kind: topic
+  src: machines
+  tgt: Máquinas
+  note: 'fixed: glossary row topic.MC'
+- id: topic.MS
+  kind: topic
+  src: measuring
+  tgt: Medir
+  note: 'fixed: glossary row topic.MS'
+- id: topic.OP
+  kind: topic
+  src: light
+  tgt: Luz
+  note: 'fixed: glossary row topic.OP'
+- id: topic.PL
+  kind: topic
+  src: earth and sky
+  tgt: Tierra y cielo
+  note: 'fixed: glossary row topic.PL'
+- id: place.1
+  kind: place
+  src: The Hum Room
+  tgt: La sala del zumbido
+  note: 'fixed: the place name on the five booklet covers (s.p01.01)'
+- id: place.2
+  kind: place
+  src: Water Upstairs
+  tgt: El agua de arriba
+- id: place.3
+  kind: place
+  src: The Stairwell
+  tgt: La escalera
+- id: place.4
+  kind: place
+  src: The Courtyard
+  tgt: El patio
+- id: place.5
+  kind: place
+  src: The Kitchen Lab
+  tgt: El laboratorio de la cocina
+- id: place.6
+  kind: place
+  src: The Rooftop
+  tgt: La azotea
+- id: theme.1
+  kind: theme
+  src: Things we make can measure, lift and push for us.
+  tgt: Nuestros inventos miden, levantan y empujan por nosotros.
+- id: theme.2
+  kind: theme
+  src: Water pushes back, and we can make it work.
+  tgt: El agua también empuja, y podemos ponerla a trabajar.
+- id: theme.3
+  kind: theme
+  src: Light and sound travel, bounce and bend, and we can catch them.
+  tgt: La luz y el sonido viajan, rebotan y se desvían, y podemos atraparlos.
+- id: theme.4
+  kind: theme
+  src: Energy changes form, and things move because of it.
+  tgt: La energía cambia de forma, y por eso las cosas se mueven.
+- id: theme.5
+  kind: theme
+  src: Everyday stuff changes, grows and reacts if we look closely.
+  tgt: Las cosas de cada día cambian, crecen y reaccionan si miramos de cerca.
+- id: theme.6
+  kind: theme
+  src: Patterns in the sky and in numbers help us predict.
+  tgt: Los patrones del cielo y los números ayudan a predecir.
+- id: rest.label
+  kind: rest
+  src: rest stop
+  tgt: pausa
+- id: rest.week
+  kind: rest
+  src: week
+  tgt: semana
+- id: rest.weeks
+  kind: rest
+  src: weeks
+  tgt: semanas
+- id: tag.from
+  kind: tag
+  src: from
+  tgt: desde
+- id: cast.start
+  kind: cast
+  src: start here
+  tgt: empieza aquí
+- id: season.PL-2.0.0
+  kind: season
+  src: '36: on a sunny, warm day,'
+  tgt: '36: un día de sol y calor,'
+- id: season.PL-2.1.0
+  kind: season
+  src: here or at the last rest stop
+  tgt: o en la última pausa
+- id: season.PL-2.2.0
+  kind: season
+  src: '6–8: walk-through'
+  tgt: '6–8: paso a paso'
+- id: short.MS-1
+  kind: short
+  src: Guess-then-Weigh Balance
+  tgt: Adivina y luego pesa
+  note: 'rim-only short form; the booklet title La balanza de adivinar y pesar (45.8 mm) does not fit the 43.1 mm rim; title.MS-1 unchanged (reviser: removed a duplicate note key)'
+- id: short.MC-2
+  kind: short
+  src: The Dancing Cam
+  tgt: La leva que hace bailar
+  note: 'fixed: the booklet''s translated title (the English rim uses a short form; this one must equal the booklet title)'
+- id: short.FL-2
+  kind: short
+  src: Float, Sink or Hover?
+  tgt: ¿Flota o se hunde?
+  note: rim-only short form (reviser); title.FL-2 ¿Flota, se hunde o se queda en medio? does not fit the 43.1 mm rim
+- id: short.PL-2
+  kind: short
+  src: Telling Time by Sun
+  tgt: La hora con el sol
+- id: short.MC-1
+  kind: short
+  src: Gear Teeth Count
+  tgt: Cuenta los dientes
+  note: rim-only short form; the booklet title Cuenta los dientes de los engranajes does not fit the 43.1 mm rim; title.MC-1 unchanged
+- id: short.MA-1
+  kind: short
+  src: Rollers That Aren't Round
+  tgt: Rodillos no redondos
+  note: rim-only short form; the booklet title Rodillos que no son redondos does not fit the 43.1 mm rim; title.MA-1 unchanged
+- id: short.MC-3
+  kind: short
+  src: 'Pulleys: Can a Wheel Help?'
+  tgt: 'Poleas: ¿ayuda una rueda?'
+  note: 'rim-only short form; the booklet title Poleas: ¿una rueda puede ayudar? does not fit the 43.1 mm rim; title.MC-3 unchanged'
+- id: title.MS-1
+  kind: title
+  src: The Guess-then-Weigh Balance
+  tgt: La balanza de adivinar y pesar
+  note: 'fixed: the booklet''s translated title (locales/es/MS-1.yaml s.title)'
+- id: title.MC-1
+  kind: title
+  src: Gear Teeth Count
+  tgt: Cuenta los dientes de los engranajes
+  note: 'fixed: the booklet''s translated title (locales/es/MC-1.yaml s.title)'
+- id: title.MC-2
+  kind: title
+  src: The Cam That Makes Things Dance
+  tgt: La leva que hace bailar
+  note: 'fixed: the booklet''s translated title (locales/es/MC-2.yaml s.title)'
+- id: title.MA-1
+  kind: title
+  src: Rollers That Aren't Round
+  tgt: Rodillos que no son redondos
+  note: 'fixed: the booklet''s translated title (locales/es/MA-1.yaml s.title)'
+- id: title.MC-3
+  kind: title
+  src: 'Pulleys: Can a Wheel Help?'
+  tgt: 'Poleas: ¿una rueda puede ayudar?'
+  note: 'fixed: the booklet''s translated title (locales/es/MC-3.yaml s.title)'
+- id: title.MA-2
+  kind: title
+  src: Spinning Patterns
+  tgt: Dibujos que giran
+- id: title.FL-1
+  kind: title
+  src: A Tornado in a Bottle
+  tgt: Un tornado en una botella
+- id: title.FL-2
+  kind: title
+  src: Float, Sink or Hover?
+  tgt: ¿Flota, se hunde o se queda en medio?
+  note: 'revised (was: ¿Sube, baja o se queda?): float and sink are the words of the adventure (sube is wrong for a floating thing); the full title is restored for the booklet, the rim uses short.FL-2'
+- id: title.FL-3
+  kind: title
+  src: The Diving Squeeze
+  tgt: El buzo que baja al apretar
+- id: title.FL-4
+  kind: title
+  src: Lift with Water
+  tgt: Levanta con agua
+- id: title.FL-5
+  kind: title
+  src: Water Walks Uphill
+  tgt: El agua que sube sola
+  note: 'shortened for the rim (was: El agua que camina hacia arriba)'
+- id: title.MS-2
+  kind: title
+  src: The Dripping Clock
+  tgt: El reloj de gotas
+- id: title.OP-1
+  kind: title
+  src: Upside-down Window
+  tgt: La ventana del revés
+- id: title.OP-2
+  kind: title
+  src: Infinite Patterns
+  tgt: Reflejos sin fin
+- id: title.AC-1
+  kind: title
+  src: Straws that Sing
+  tgt: Pajitas que cantan
+- id: title.AC-2
+  kind: title
+  src: Stretch a Note
+  tgt: Estira una nota
+- id: title.AC-3
+  kind: title
+  src: The Dancing Pendulums
+  tgt: Los péndulos que bailan
+- id: title.OP-3
+  kind: title
+  src: Rainbow Catcher
+  tgt: Caza el arcoíris
+- id: title.DY-1
+  kind: title
+  src: Straw Rocket Range
+  tgt: ¿Hasta dónde va el cohete?
+  note: 'shortened for the rim (was: Cohetes de pajita: ¿hasta dónde?)'
+- id: title.DY-2
+  kind: title
+  src: The Longest Spin
+  tgt: El giro más largo
+- id: title.EM-1
+  kind: title
+  src: The Invisible Pull Maze
+  tgt: El laberinto del imán
+  note: 'shortened for the rim (was: El laberinto de la fuerza invisible)'
+- id: title.DY-3
+  kind: title
+  src: Rubber-band Racer
+  tgt: El coche de gomas
+- id: title.DY-4
+  kind: title
+  src: The Stubborn Spinner
+  tgt: La peonza cabezota
+- id: title.DY-5
+  kind: title
+  src: The Courtyard Glider
+  tgt: Planeador del patio
+  note: 'shortened: the detour corridor DY-5->CH-1 needs room (was: El planeador del patio)'
+- id: title.CH-1
+  kind: title
+  src: Cabbage Colour Detective
+  tgt: Detective de col lombarda
+  note: 'shortened for the rim (was: El detective de la col lombarda)'
+- id: title.BI-1
+  kind: title
+  src: A Drop that Magnifies
+  tgt: Una gota que hace de lupa
+- id: title.CH-2
+  kind: title
+  src: Hidden Colours in Ink
+  tgt: Colores ocultos en la tinta
+  note: 'shortened for the rim (was: Colores escondidos en la tinta)'
+- id: title.BI-2
+  kind: title
+  src: Window on a Seed
+  tgt: Mira crecer una semilla
+  note: 'revised (was: Una ventana a una semilla): English calque; the adventure is watching a seed sprout through a viewer'
+- id: title.BI-3
+  kind: title
+  src: Yeast Breathes
+  tgt: La levadura respira
+- id: title.BI-4
+  kind: title
+  src: Listen to Your Heart
+  tgt: Escucha tu corazón
+- id: title.EM-2
+  kind: title
+  src: Which Way is North?
+  tgt: ¿Dónde está el norte?
+- id: title.PL-1
+  kind: title
+  src: Draw the Shake
+  tgt: Dibuja el temblor
+- id: title.LO-1
+  kind: title
+  src: The Secret Wheel
+  tgt: La rueda secreta
+- id: title.MA-3
+  kind: title
+  src: Where Will the Lentils Fall?
+  tgt: ¿Dónde caerán las lentejas?
+- id: title.LO-2
+  kind: title
+  src: Counting Without Fingers
+  tgt: Contar sin dedos
+- id: title.PL-2
+  kind: title
+  src: Telling Time with the Sun
+  tgt: Leer la hora con el sol
+- id: title.MS+1
+  kind: title
+  src: The Swinging-Pointer Scale
+  tgt: La báscula de aguja que se balancea
+  note: 'revised (was: La báscula de aguja oscilante): oscilante is not a child''s word'
+- id: title.MS+2
+  kind: title
+  src: The Overflow Can Detective
+  tgt: El detective del bote que rebosa
+- id: title.MS+3
+  kind: title
+  src: The Stretchy Weighing Scale
+  tgt: La báscula elástica
+- id: title.MS+4
+  kind: title
+  src: The Clicking Measuring Wheel
+  tgt: La rueda de medir que hace clic
+- id: title.MS+5
+  kind: title
+  src: How Tall Is the Courtyard Tree?
+  tgt: ¿Cuánto mide el árbol del patio?
+- id: title.MC+1
+  kind: title
+  src: The Click-Click Crane
+  tgt: La grúa clic-clic
+- id: title.MC+2
+  kind: title
+  src: Turn It, Slide It
+  tgt: Gíralo, deslízalo
+- id: title.MC+3
+  kind: title
+  src: The Screw That Turns a Wheel
+  tgt: El tornillo que hace girar una rueda
+- id: title.MC+4
+  kind: title
+  src: Two Wheels, Two Speeds
+  tgt: Dos ruedas, dos velocidades
+- id: title.MC+5
+  kind: title
+  src: The Floating Tower
+  tgt: La torre flotante
+- id: title.MA+1
+  kind: title
+  src: How Many Pointy Cups Fill the Box?
+  tgt: ¿Cuántos cucuruchos llenan la caja?
+- id: title.MA+2
+  kind: title
+  src: The Two-Arm Drawing Machine
+  tgt: La máquina de dibujar de dos brazos
+- id: title.MA+3
+  kind: title
+  src: Soap Film Shortcuts
+  tgt: Atajos con agua jabonosa
+- id: title.MA+4
+  kind: title
+  src: The Bridge That Holds Itself Up
+  tgt: El puente que se sostiene solo
+- id: title.MA+5
+  kind: title
+  src: The Oval-Drawing Machine
+  tgt: La máquina de dibujar óvalos
+- id: title.FL+1
+  kind: title
+  src: The Water-Muscle Arm
+  tgt: El brazo con músculos de agua
+- id: title.FL+2
+  kind: title
+  src: The Claw Game
+  tgt: El juego de la garra
+- id: title.FL+3
+  kind: title
+  src: Beetle Boats
+  tgt: Barcos escarabajo
+- id: title.FL+4
+  kind: title
+  src: The Squeeze Pump
+  tgt: La bomba de apretar
+- id: title.FL+5
+  kind: title
+  src: Three Fish, Three Depths
+  tgt: Tres peces, tres profundidades
+- id: title.OP+1
+  kind: title
+  src: The Turn-Dark Window
+  tgt: La ventana que se oscurece
+- id: title.OP+2
+  kind: title
+  src: Rainbows Inside Plastic
+  tgt: Arcoíris dentro del plástico
+- id: title.OP+3
+  kind: title
+  src: The Lens Rail
+  tgt: El carril de las lentes
+- id: title.OP+4
+  kind: title
+  src: How Big Is the Pinhole Picture?
+  tgt: ¿Cómo de grande es la imagen del agujerito?
+- id: title.OP+5
+  kind: title
+  src: The Spinning Picture Drum
+  tgt: El tambor de dibujos animados
+- id: title.AC+1
+  kind: title
+  src: The Wave Ladder
+  tgt: La escalera de ondas
+- id: title.AC+2
+  kind: title
+  src: Three Sizes of Whistle
+  tgt: Silbatos de tres tamaños
+- id: title.AC+3
+  kind: title
+  src: The String Telephone
+  tgt: El teléfono de cuerda
+- id: title.AC+4
+  kind: title
+  src: Tubes That Sing When You Blow
+  tgt: Tubos que cantan al soplar
+- id: title.AC+5
+  kind: title
+  src: The Copycat Comb
+  tgt: El peine copión
+- id: title.DY+1
+  kind: title
+  src: Two Paths to the Target
+  tgt: Dos caminos hasta la diana
+- id: title.DY+2
+  kind: title
+  src: The Counterweight Thrower
+  tgt: La catapulta de contrapeso
+- id: title.DY+3
+  kind: title
+  src: The Geared Top Launcher
+  tgt: El lanzador de peonzas con engranajes
+- id: title.DY+4
+  kind: title
+  src: The Windmill Lifter
+  tgt: El molino que levanta pesos
+- id: title.DY+5
+  kind: title
+  src: The Ice Cube Race
+  tgt: La carrera de cubitos de hielo
+- id: title.DY+6
+  kind: title
+  src: The Card-Plate Glider
+  tgt: El planeador de cartulina
+- id: title.DY+7
+  kind: title
+  src: The Printed Dart Glider
+  tgt: El planeador dardo impreso en 3D
+  note: 'revised (was: El planeador dardo impreso): impreso alone is unclear (printed on paper?)'
+- id: title.EM+1
+  kind: title
+  src: How Far Does the Magnet Reach?
+  tgt: ¿Hasta dónde llega el imán?
+- id: title.EM+2
+  kind: title
+  src: Weighing an Invisible Pull
+  tgt: Pesar una fuerza invisible
+- id: title.EM+3
+  kind: title
+  src: What Stops the Magnet's Pull?
+  tgt: ¿Qué frena la fuerza del imán?
+- id: title.EM+4
+  kind: title
+  src: Leaves That Push Apart
+  tgt: Hojitas que se separan
+- id: title.EM+5
+  kind: title
+  src: Charge You Can Carry
+  tgt: Electricidad que puedes llevar
+- id: title.CH+1
+  kind: title
+  src: The Goo That Fights Back
+  tgt: La masa que se resiste
+- id: title.CH+2
+  kind: title
+  src: The Sieve Tower
+  tgt: La torre de coladores
+- id: title.CH+3
+  kind: title
+  src: The Fizz Press
+  tgt: La prensa de las burbujas
+- id: title.CH+4
+  kind: title
+  src: Molecules You Can Hold
+  tgt: Moléculas en tu mano
+- id: title.CH+5
+  kind: title
+  src: The Crystal Garden Tray
+  tgt: La bandeja del jardín de cristales
+- id: title.BI+1
+  kind: title
+  src: Light from Below
+  tgt: Luz desde abajo
+- id: title.BI+2
+  kind: title
+  src: The Bottle That Breathes
+  tgt: La botella que respira
+- id: title.BI+3
+  kind: title
+  src: Damp or Dry? A Minibeast Choice
+  tgt: ¿Húmedo o seco? Los bichitos eligen
+- id: title.BI+4
+  kind: title
+  src: The Pulse Pointer
+  tgt: La aguja del pulso
+- id: title.BI+5
+  kind: title
+  src: The Window Bee Hotel
+  tgt: El hotel de abejas de la ventana
+- id: title.PL+1
+  kind: title
+  src: Stars on the Ceiling
+  tgt: Estrellas en el techo
+- id: title.PL+2
+  kind: title
+  src: The Shake Table Towers
+  tgt: Torres sobre la mesa que tiembla
+- id: title.PL+3
+  kind: title
+  src: The Crank-Turned Sky Machine
+  tgt: La máquina del cielo con manivela
+- id: title.PL+4
+  kind: title
+  src: The Weather Pointer
+  tgt: La aguja que adivina el tiempo
+  note: 'revised (was: La aguja del tiempo): read as a clock hand; this is a barometer pointer that foretells the weather'
+- id: title.PL+5
+  kind: title
+  src: Count the Wind
+  tgt: Cuenta el viento
+- id: title.LO+1
+  kind: title
+  src: The Marble Adding Machine
+  tgt: La máquina de sumar con canicas
+- id: title.LO+2
+  kind: title
+  src: The Marble Computer That Stops by Itself
+  tgt: El ordenador de canicas que se para solo
+- id: title.LO+3
+  kind: title
+  src: The Slide-and-Peg Computer
+  tgt: El ordenador de correderas y clavijas
+- id: title.LO+4
+  kind: title
+  src: The Five-and-One Bead Counter
+  tgt: El ábaco de cinco y uno
+- id: title.LO+5
+  kind: title
+  src: Push-Stick Logic Gates
+  tgt: Puertas lógicas de palitos
+- id: split.cut
+  kind: split
+  src: cut here
+  tgt: corta aquí
+- id: split.sheet1
+  kind: split
+  src: 'sheet 1 of 2: left half'
+  tgt: 'hoja 1 de 2: mitad izquierda'
+- id: split.sheet2
+  kind: split
+  src: 'sheet 2 of 2: right half'
+  tgt: 'hoja 2 de 2: mitad derecha'
+- id: split.tape
+  kind: split
+  src: 'tape here: lay the other sheet on this strip'
+  tgt: 'cinta aquí: pon la otra hoja sobre esta franja'
+  note: 'revised (was: cinta aquí: pon encima la otra hoja): the strip (esta franja) was dropped'
+- id: short.BI-4
+  kind: short
+  src: Listen to Your Heart
+  tgt: Oye tu corazón
+  note: 'orchestrator: rim-only short form (closing-gaps Task 4): the full title runs to within 0.5 mm of the station''s number badge (build check); the full title stays in title.BI-4'

@@ -1,0 +1,1275 @@
+{
+ "item": "MA-2",
+ "title": "Spinning Patterns",
+ "station": 6,
+ "next_station": 7,
+ "panels": 22,
+ "contract_note": "Stage 1 (s1-MA-2, 2026-11-27) from experiments/MA-2/spec.md (§12-§15 mirror this file). Gear standard from experiments/MC-1/cad/mc_1.py, never redefined. Every number the adult is told to expect is computed by stage 2A in cad/oracle.json. Regex note for stage 2B: the Guess-first question puts '?' straight after 'four points' ('Which wheel draws four points?'), so the options that follow never read as 'four points ... wheel 18' in one clause.",
+ "concept": "A toothed wheel rolling inside a toothed ring draws a looping pattern, and the number of points in the pattern is set by the two tooth counts.",
+ "variable": "the wheel (its number of teeth: wheel 24, wheel 18; 9-12 also gear 30 and gear 45); the ring (72 teeth), the marker, the paper and the hole (outer) stay the same. The hole is changed only in Try this too, after the result.",
+ "explorers_question": "What decides how many points a spinning pattern has?",
+ "answer": {
+  "statement": "Wheel 18 draws the four-point pattern: its 18 teeth fit round the ring's 72 teeth 4 times, so it makes 4 points in one lap; wheel 24 makes 3. The hole changes the size of the points, not their number. 9-12: gear 30 makes 12 points after 5 laps (72 divided by 6, the biggest number that divides 72 and 30); gear 45 makes 8 points after 5 laps.",
+  "tokens": [
+   "\\b(three|3)[- ]points?\\b",
+   "\\b(twelve|12)[- ]points?\\b",
+   "\\b(eight|8)[- ]points?\\b",
+   "\\bwheel (18|eighteen)\\W{0,3}(draws|draw|makes|made|gives|drew)\\b[^.?!:]{0,30}\\b(four|4)\\b",
+   "\\b(four|4)[- ]points?\\b[^.?!:]{0,30}\\bwheel (18|eighteen)\\b",
+   "\\bwheel (24|twenty-four)\\W{0,3}(draws|draw|makes|made|gives|drew)\\b[^.?!:]{0,30}\\b(three|3)\\b",
+   "\\brounded (triangle|square)\\b",
+   "\\bstar[- ]shaped\\b",
+   "\\b(five|5) laps\\b",
+   "\\bthe teeth decide",
+   "\\bhole (does ?n[o']t|doesn't|did ?n[o']t|never) change[s]? the (number|count)",
+   "\\bsame number of points\\b"
+  ],
+  "mechanism_tokens": [
+   "\\b(go|goes|went|fit|fits|fitted) (round|around) the ring('s)?( 72 teeth)? (\\d+|once|twice|three|four|five) times?\\b",
+   "\\bfits? (round|around|into) the ring\\b",
+   "\\b72 ?(÷|/|divided by)",
+   "÷",
+   "\\bdivides? (both|into|exactly)\\b",
+   "\\bbiggest number that\\b",
+   "\\bcommon (factor|divisor)",
+   "\\ball (of )?(its|the wheel's|the) teeth (have )?rolled\\b"
+  ],
+  "symbols": [
+   "pattern-",
+   "result-",
+   "science-contrast",
+   "cer-"
+  ],
+  "reveal_page": 9,
+  "instruction_pages_may_show": "Pages 6-8: the ring taped on paper, a wheel in the ring with its arrow at the start triangle, the marker in the outer hole, a hand cut at the wrist pushing the wheel along the teeth, and at most the first few millimetres of line; the pattern area is covered by a sheet or the hand with a question mark (alt text says so). The Try-it-first figure may show a messy, broken line (the slip), never a finished or countable pattern. The Logbook rows are empty."
+ },
+ "story_need": {
+  "problem": "Signora Rosa wants a neat flower with exactly four points on the card for her four grandchildren, one point for each; by hand it comes out wobbly. Which wheel draws four points?",
+  "resolved_by": "the child's own count: wheel 18 makes 4 points in one lap (wheel 24 makes 3)",
+  "resolution_page": 10,
+  "resolution_regex": "(?i)wheel 18[^.?!]{0,80}\\b(four|4)\\b|\\b(four|4) points[^.?!]{0,80}wheel 18",
+  "setups": [
+   {
+    "id": "four_grandchildren",
+    "regex": "(?i)four grandchildren",
+    "page": 3
+   },
+   {
+    "id": "four_points_wanted",
+    "regex": "(?i)\\b(four|4) points\\b",
+    "page": 3
+   },
+   {
+    "id": "ring_72",
+    "regex": "\\b72\\b",
+    "page": 4
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "My guess: wheel 18. It's smaller!",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)my guess: wheel 18",
+   "reason_is_surface": "size; gear 30 (bigger than wheel 24, 12 points) later shows size is not the rule"
+  },
+  {
+   "who": "mira",
+   "guess": "My guess: wheel 24. More teeth, more points.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)my guess: wheel 24",
+   "after": "p9 rub-out beat: she starts to rub it out, Ines asks what it taught her, she keeps both"
+  },
+  {
+   "who": "pia",
+   "guess": "My guess: both the same. What if the hole decides?",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)my guess: both",
+   "after": "becomes her Try this too (inner hole: same number of points)"
+  }
+ ],
+ "later_guesses": [
+  {
+   "who": "mira",
+   "guess": "My guess: 2 points. 72 ÷ 30 = 2.4.",
+   "right": false,
+   "page": 10,
+   "band": "9-12",
+   "regex": "(?i)2\\.4",
+   "after": "gear 30 makes 12 points after 5 laps; she keeps the guess. Stated after the first result (p9), before the characters draw with gear 30; the reader's own gear 30 guess is in the p8 Logbook before drawing"
+  }
+ ],
+ "recall": {
+  "sentence": "When gears mesh, teeth pass one by one.",
+  "regex": "(?i)teeth pass one by one",
+  "page": 4,
+  "note": "fx-MA-2-1 (judge H r1): said by Pia holding gear 30 from the gear set against the ring, after 'Our gear set!' (one sentence, no number or title; 8-word bubble cap)"
+ },
+ "next_pull": "In the Hum Room's little sink, the water drains in a perfect swirl with a hollow, whistling hole in the middle; Coil leans over the plughole, antennae '!'.",
+ "parts": [
+  {
+   "id": "ring",
+   "name": "ring",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "teeth",
+   "reused_from": null,
+   "marks": [
+    "start triangle (cut through) at one tooth space",
+    "debossed number 72",
+    "four tape tabs"
+   ],
+   "bbox_mm": [
+    158.0,
+    165.0,
+    6.0
+   ],
+   "as_built": "stage 2A, cad/ma_2.py (2026-11-27)"
+  },
+  {
+   "id": "wheel_24",
+   "name": "wheel 24",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "teeth",
+   "reused_from": null,
+   "marks": [
+    "start arrow (cut through) at one tooth",
+    "debossed number 24",
+    "outer pen hole (r = 14) and inner pen hole (r = 7), on opposite sides of the centre"
+   ],
+   "bbox_mm": [
+    51.2,
+    51.2,
+    6.0
+   ],
+   "as_built": "stage 2A, cad/ma_2.py (2026-11-27)"
+  },
+  {
+   "id": "wheel_18",
+   "name": "wheel 18",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "teeth",
+   "reused_from": null,
+   "marks": [
+    "start arrow (cut through) at one tooth",
+    "debossed number 18",
+    "outer pen hole (r = 10) and inner pen hole (r = 4.5), on opposite sides of the centre"
+   ],
+   "bbox_mm": [
+    39.2,
+    38.9,
+    6.0
+   ],
+   "as_built": "stage 2A, cad/ma_2.py (2026-11-27)"
+  },
+  {
+   "id": "gear30",
+   "name": "gear 30",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "teeth",
+   "reused_from": "MC-1",
+   "band": "9-12 (optional 6-8 choice)",
+   "note": "not reprinted; marker in its 6.3 mm crank hole (r = 20); its through-cut arrow is the start arrow; reused from MC-1, not printed here (MC-1 out/gear30)"
+  },
+  {
+   "id": "gear45",
+   "name": "gear 45",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "teeth",
+   "reused_from": "MC-1",
+   "band": "9-12",
+   "note": "not reprinted; marker in its 6.3 mm crank hole (r = 30); reused from MC-1, not printed here (MC-1 out/gear45)"
+  }
+ ],
+ "reused_parts_note": "gear30 and gear45 come from MC-1 and are not in MA-2's meshes. tools/precheck.py compares every contract part's qty with check_mesh.json qty_in_episode; stage 2A either lists the two MC-1 meshes in MA-2's check_mesh.json with qty_in_episode 1 and reused_from MC-1 (not printed), or precheck needs a shared change to skip parts with reused_from (reported by stage 1).",
+ "variants": [],
+ "variants_note": "No S/M/L: the marker is a cone resting in a hole (no press, location or slip fit), and the mesh centre is held by hand, so a tight mesh cannot bind. Adjustable feature: one turn of tape round the marker. Stage 2A adds the gear standard's BACKLASH_EASY wheel variant (and a variant entry and failure row) only if its internal-gear check finds a binding case.",
+ "home": {
+  "needed": [
+   {
+    "item": "paper",
+    "qty": "5 sheets (6-8) or 7 sheets (9-12), A4 or larger (at least 180 x 180 mm): try-first, one per wheel drawn, one spare"
+   },
+   {
+    "item": "tape",
+    "qty": "4 short strips per sheet (masking tape is best)"
+   },
+   {
+    "item": "marker",
+    "qty": "1, thin felt-tip (or a sharp pencil)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencil",
+    "why": "for the Logbook"
+   },
+   {
+    "item": "journey map (A3)",
+    "why": "mark station 6"
+   },
+   {
+    "item": "a second colour (marker or coloured pencils)",
+    "why": "next wheel; colour the pattern"
+   },
+   {
+    "item": "pot to store the parts",
+    "why": "keep parts together"
+   },
+   {
+    "item": "cardboard",
+    "why": "a firm base"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "points_w24",
+   "what": "points drawn by wheel 24",
+   "unit": "points",
+   "planned": 3,
+   "tolerance": 0,
+   "booklet_regex": "(?i)wheel 24\\D{0,30}?(\\d+) points",
+   "page": 2
+  },
+  {
+   "id": "laps_w24",
+   "what": "laps of wheel 24 until its arrow is back at the start triangle",
+   "unit": "laps",
+   "planned": 1,
+   "tolerance": 0,
+   "booklet_regex": "(?i)wheel 24[^.;]{0,40}? in (\\d+|one) laps?",
+   "page": 2
+  },
+  {
+   "id": "points_w18",
+   "what": "points drawn by wheel 18",
+   "unit": "points",
+   "planned": 4,
+   "tolerance": 0,
+   "booklet_regex": "(?i)wheel 18\\D{0,30}?(\\d+) points",
+   "page": 2
+  },
+  {
+   "id": "laps_w18",
+   "what": "laps of wheel 18",
+   "unit": "laps",
+   "planned": 1,
+   "tolerance": 0,
+   "booklet_regex": "(?i)wheel 18[^.;]{0,40}? in (\\d+|one) laps?",
+   "page": 2
+  },
+  {
+   "id": "points_g30",
+   "what": "points drawn by gear 30",
+   "unit": "points",
+   "planned": 12,
+   "tolerance": 0,
+   "booklet_regex": "(?i)gear 30\\D{0,30}?(\\d+) points",
+   "page": 2
+  },
+  {
+   "id": "laps_g30",
+   "what": "laps of gear 30",
+   "unit": "laps",
+   "planned": 5,
+   "tolerance": 0,
+   "booklet_regex": "(?i)gear 30[^.;]{0,40}? in (\\d+) laps",
+   "page": 2
+  },
+  {
+   "id": "points_g45",
+   "what": "points drawn by gear 45",
+   "unit": "points",
+   "planned": 8,
+   "tolerance": 0,
+   "booklet_regex": "(?i)gear 45\\D{0,30}?(\\d+) points",
+   "page": 2
+  },
+  {
+   "id": "laps_g45",
+   "what": "laps of gear 45",
+   "unit": "laps",
+   "planned": 5,
+   "tolerance": 0,
+   "booklet_regex": "(?i)gear 45[^.;]{0,40}? in (\\d+) laps",
+   "page": 2
+  }
+ ],
+ "measurements_note": "Counts, exact from the tooth counts (points = 72 / gcd, laps = teeth / gcd); stage 2A computes them in cad/oracle.json from the CAD tooth counts. They appear before page 9 only in the adult Expect line of the Grown-up check: 'Expect (for the grown-up, not aloud): wheel 24, 3 points in 1 lap; wheel 18, 4 points in 1 lap; gear 30, 12 points in 5 laps; gear 45, 8 points in 5 laps.'",
+ "failure_rows": [
+  {
+   "id": "slip",
+   "symptom": "Pattern goes messy part-way, lines do not join",
+   "recovery": "Hold the marker lightly; push the wheel into the teeth as you go; start again on a fresh sheet",
+   "fix_regex": "(?i)hold the marker lightly"
+  },
+  {
+   "id": "ring_slides",
+   "symptom": "Ring slides on the paper",
+   "recovery": "Tape all four tabs; put a piece of cardboard under the paper",
+   "fix_regex": "(?i)tape all four tabs"
+  },
+  {
+   "id": "no_line",
+   "symptom": "Marker does not reach the paper, or no line",
+   "recovery": "Use a thinner marker or a sharp pencil in the outer hole; test it on scrap paper first",
+   "fix_regex": "(?i)thinner marker|sharp pencil"
+  },
+  {
+   "id": "wobble",
+   "symptom": "Marker wobbles in the hole and the line doubles",
+   "recovery": "Wrap one turn of tape round the marker just above its tip",
+   "fix_regex": "(?i)turn of tape round the marker"
+  },
+  {
+   "id": "stuck",
+   "symptom": "Wheel sticks at one spot of the ring",
+   "recovery": "Lift the wheel over that spot and go on; if it sticks every time, ask a grown-up to print the ring again",
+   "fix_regex": "(?i)print the ring again"
+  },
+  {
+   "id": "not_closed",
+   "symptom": "Points do not match, or the pattern looks unfinished (9-12)",
+   "recovery": "Keep going until the wheel's arrow points at the start triangle again",
+   "fix_regex": "(?i)arrow (points at|is back at) the start triangle"
+  },
+  {
+   "id": "smudge",
+   "symptom": "Lines smudge",
+   "recovery": "Start on the side away from your writing hand; use a pencil or let it dry",
+   "fix_regex": "(?i)away from your writing hand"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "explorers_question",
+   "page": 1,
+   "regex": "(?i)What decides how many points a spinning pattern has\\?",
+   "why": "GUIDANCE 3.1"
+  },
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/MA-2/",
+   "why": "BUILDER 1.7, HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "supervision",
+   "page": 2,
+   "regex": "(?i)Stay for the whole session",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)Printing is a grown-?\\s?up job[^.]{0,60}ventilated room",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?is)Test fit \\(2 min[^)]{0,80}\\).{0,300}?wheel 18.{0,300}?(thinner marker|sharp pencil).{0,300}?print the ring again",
+   "why": "BUILDER 1.3 and rule 17; judges K, N"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "judge B/F: strings and loose first-layer edge by hand, no blade"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential:.{0,60}Optional, another day",
+   "why": "judge K/N: must-do / extra split (rule 17)"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)(Need a pause|Pause)\\?.{0,40}first pattern",
+   "why": "judge N (rule 17)"
+  },
+  {
+   "id": "hazards",
+   "page": 2,
+   "regex": "(?i)Hazards:\\W+no flame, heat, magnets, batteries",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "regex": "(?i)(every|each|all) (printed )?parts? (is|are) (at least|over|bigger than|≥) ?30 mm",
+   "why": "judge F; GUIDANCE 7.1 small parts"
+  },
+  {
+   "id": "under3",
+   "page": 2,
+   "regex": "(?i)Under-3s in the house:[^.]{0,120}marker caps",
+   "why": "judge F; younger children"
+  },
+  {
+   "id": "pens_point_down",
+   "page": 2,
+   "regex": "(?i)point down",
+   "why": "judge F: markers away from faces"
+  },
+  {
+   "id": "inspect",
+   "page": 2,
+   "regex": "(?i)Each session:\\W+check the teeth",
+   "why": "judge F; every-session inspection (rule 8)"
+  },
+  {
+   "id": "bin_broken",
+   "page": 2,
+   "regex": "(?i)Bin (any|the) broken (bit|tooth|part)",
+   "why": "judge F (rule 8)"
+  },
+  {
+   "id": "roles",
+   "page": 2,
+   "regex": "(?i)You do:.{0,160}The child( does)?:",
+   "why": "GUIDANCE 7.1 what the adult does / what the child does"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 2,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "helper_prompts",
+   "page": 2,
+   "regex": "(?i)Helper prompts",
+   "why": "judge N"
+  },
+  {
+   "id": "link_back",
+   "page": 2,
+   "regex": "(?i)Link back:",
+   "why": "judge H (adult link-back prompt, MC-1 / MA-1; rule 9)"
+  },
+  {
+   "id": "later_recall",
+   "page": 2,
+   "regex": "(?i)later (this|in the) week",
+   "why": "judge N: invite later recall"
+  },
+  {
+   "id": "expect",
+   "page": 2,
+   "regex": "(?i)Expect \\(for the grown-up, not aloud\\):[^.]{0,20}wheel 24",
+   "why": "judge K: expected results for the adult only; label fx-MA-2-3 (judge N r3): the adult keeps the counts from the child"
+  },
+  {
+   "id": "no_gear_set",
+   "page": 2,
+   "regex": "(?i)no gear set",
+   "why": "judge B/K: families without the MC-1 gears"
+  },
+  {
+   "id": "keep_parts",
+   "page": 2,
+   "regex": "(?i)Clean-up and keep( \\([^)]*\\))?:",
+   "why": "judge F; rule 17 keep-the-parts line"
+  },
+  {
+   "id": "recall",
+   "page": 4,
+   "regex": "(?i)teeth pass one by one",
+   "why": "judge H (rule 9)"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "regex": "(?i)Guess first",
+   "why": "GUIDANCE 3.1; BOOKLET_TEMPLATE"
+  },
+  {
+   "id": "try_it_first",
+   "page": 7,
+   "regex": "(?i)Try it: press hard",
+   "why": "GUIDANCE 3.1 beat 5 (reader meets the failure first)"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": [
+    7,
+    8
+   ],
+   "regex": "(?i)If it doesn't work",
+   "why": "judge K"
+  },
+  {
+   "id": "open_step",
+   "page": 8,
+   "regex": "(?i)Find a way to draw a pattern with more points",
+   "why": "judge C: 6-8 real choice; guided discovery"
+  },
+  {
+   "id": "logbook",
+   "page": 8,
+   "regex": "(?i)Logbook",
+   "why": "9-12 record (CER evidence)"
+  },
+  {
+   "id": "next_pull",
+   "page": 10,
+   "regex": "(?i)plughole",
+   "why": "GUIDANCE 3.1 beat 10"
+  },
+  {
+   "id": "mark_map",
+   "page": 11,
+   "regex": "(?i)circle 6",
+   "why": "GUIDANCE 3.2 stamp"
+  },
+  {
+   "id": "show_someone",
+   "page": 11,
+   "regex": "(?i)Show someone",
+   "why": "judge C"
+  },
+  {
+   "id": "why_roll",
+   "page": 11,
+   "regex": "(?i)all of the wheel's teeth have rolled along the ring",
+   "why": "judge M: the exact general statement"
+  },
+  {
+   "id": "fx1_under3_store",
+   "page": 2,
+   "regex": "(?i)marker caps, the crank knob and any broken tooth away; store the pot",
+   "why": "fx-MA-2-1 F#1 r1 (wording changed by fx-MA-2-2 r2)"
+  },
+  {
+   "id": "fx1_stop_rule",
+   "page": 2,
+   "regex": "(?i)tooth snaps or the ring cracks\\? Stop",
+   "why": "fx-MA-2-1 N#23 r1"
+  },
+  {
+   "id": "fx1_result_beat",
+   "page": 2,
+   "regex": "(?i)After counting: \"What did your drawing show you\\?\"[^.]{0,4}.{0,120}One hint only",
+   "why": "fx-MA-2-1 N#22 r1 (wording changed by fx-MA-2-2 r2)"
+  },
+  {
+   "id": "fx1_session_split",
+   "page": 2,
+   "regex": "(?i)Essential: up to Why it works \\(page 11\\), with Mark your map",
+   "why": "fx-MA-2-1 N#24 / P#82 r1 (wording changed by fx-MA-2-2 r2)"
+  },
+  {
+   "id": "fx1_small_hands_adult",
+   "page": 2,
+   "regex": "(?i)Small hands\\? You hold the marker upright",
+   "why": "fx-MA-2-1 R#11 r1"
+  },
+  {
+   "id": "fx1_link_back_roll",
+   "page": 2,
+   "regex": "(?i)rolling dot",
+   "why": "fx-MA-2-1 H#16 r1"
+  },
+  {
+   "id": "fx1_session_sheets",
+   "page": 2,
+   "regex": "(?i)lay out 5 sheets \\(6–8\\) or 7 \\(9–12\\), tape and a marker",
+   "why": "fx-MA-2-1 B#12/#13 r1"
+  },
+  {
+   "id": "fx1_knob_hole_p2",
+   "page": 2,
+   "regex": "(?i)you take out the crank knob and keep it in the pot; marker in the knob's hole",
+   "why": "fx-MA-2-1 K#3/Q#10 r1 (wording changed by fx-MA-2-2 r2)"
+  },
+  {
+   "id": "fx1_step5_hole",
+   "page": 6,
+   "regex": "(?i)outer hole \\(nearer the teeth\\)",
+   "why": "fx-MA-2-1 K#5 r1"
+  },
+  {
+   "id": "fx1_q_key",
+   "page": 7,
+   "regex": "(?i)In the pictures, a card with a \\W*\\?\\W* covers the drawing\\. You will see your own drawing when you count",
+   "why": "fx-MA-2-1 D#6 r1, brief rule §3.2 (wording changed by fx-MA-2-2 r2)"
+  },
+  {
+   "id": "fx1_step4_alt",
+   "page": 7,
+   "regex": "(?i)Step 4 hard to hold\\?",
+   "why": "fx-MA-2-1 R#11 r1"
+  },
+  {
+   "id": "fx1_step8_flow",
+   "page": 7,
+   "regex": "(?i)Next wheel: 6–8, choose it on page 8",
+   "why": "fx-MA-2-1 C#17 r1"
+  },
+  {
+   "id": "fx1_choice_flow",
+   "page": 8,
+   "regex": "(?i)Pick wheel 18, or gear 30 from the gear set\\..{0,140}Then draw the other one too",
+   "why": "fx-MA-2-1 C#18 r1 (span widened by fx-MA-2-2 r2 for the F#1 crank-knob sentence)"
+  },
+  {
+   "id": "fx1_gear_box",
+   "page": 8,
+   "regex": "(?i)a grown-up takes out the crank knob and keeps it in the pot until clean-up\\. Put the marker in the knob's hole.{0,200}Keep going until its arrow points at the start triangle again",
+   "why": "fx-MA-2-1 K#3/#4 r1 (wording changed by fx-MA-2-2 r2)"
+  },
+  {
+   "id": "fx1_cer_lines",
+   "page": 11,
+   "regex": "(?is)Claim:.{0,20}Evidence \\(my Logbook row\\):.{0,20}Reasoning:",
+   "why": "fx-MA-2-1 G#29 r1"
+  },
+  {
+   "id": "fx1_pia_prompt",
+   "page": 11,
+   "regex": "(?i)What changed\\? What stayed the same\\?",
+   "why": "fx-MA-2-1 C#19/N#21 r1"
+  },
+  {
+   "id": "fx1_gears_tile",
+   "page": 12,
+   "regex": "(?i)So the teeth wear evenly",
+   "why": "fx-MA-2-1 E#28 r1 (wording changed by fx-MA-2-2 r2)"
+  },
+  {
+   "id": "fx2_small_parts_knob",
+   "page": 2,
+   "regex": "(?i)Every part is at least 30 mm; you hold the thin crank knob",
+   "why": "fx-MA-2-2 F#2b r2"
+  },
+  {
+   "id": "fx2_cleanup_knob",
+   "page": 2,
+   "regex": "(?i)push the crank knob back into its gear",
+   "why": "fx-MA-2-2 F#2d r2"
+  },
+  {
+   "id": "fx2_cer_later",
+   "page": 2,
+   "regex": "(?i)Claim · Evidence · Reasoning lines can wait till later this week",
+   "why": "fx-MA-2-2 N#20 r2"
+  },
+  {
+   "id": "fx2_link_answers",
+   "page": 2,
+   "regex": "(?i)Their teeth fit together: turn one, the other turns.{0,80}A curved, looping line",
+   "why": "fx-MA-2-2 N#21 r2"
+  },
+  {
+   "id": "fx2_changed_mind",
+   "page": 2,
+   "regex": "(?i)Was your guess right\\? What in your drawing changed your mind\\?",
+   "why": "fx-MA-2-2 N#22 r2"
+  },
+  {
+   "id": "fx2_choice_knob",
+   "page": 8,
+   "regex": "(?i)Gear 30\\? A grown-up takes out its crank knob",
+   "why": "fx-MA-2-2 F#1 r2"
+  },
+  {
+   "id": "fx2_laps_def",
+   "page": 8,
+   "regex": "(?i)Laps: do not count the start\\. Say one each time the wheel comes back to the start triangle",
+   "why": "fx-MA-2-2 K#8 r2"
+  },
+  {
+   "id": "fx2_laps_recovery",
+   "page": 8,
+   "regex": "(?i)Not sure how many laps\\? Draw again and count the laps out loud",
+   "why": "fx-MA-2-2 K#8 r2; wording fx-MA-2-3 (judges E, G r3): no 'rule' before the reader meets it"
+  },
+  {
+   "id": "fx2_ask_first",
+   "page": 7,
+   "regex": "(?i)let it go messy, then ask \"What were the teeth doing\\?\"",
+   "why": "fx-MA-2-2 N#19 r2"
+  },
+  {
+   "id": "fx2_jump_row",
+   "page": [
+    7,
+    8
+   ],
+   "regex": "(?i)It jumps; lines do not join",
+   "why": "fx-MA-2-2 E#14 r2"
+  },
+  {
+   "id": "fx2_clock_tile",
+   "page": 12,
+   "regex": "(?i)Its hands meet 11 times, then the pattern repeats",
+   "why": "fx-MA-2-2 E#16 r2"
+  },
+  {
+   "id": "fx2_cer_biggest",
+   "page": 11,
+   "regex": "(?i)6 is the biggest number that divides 72 and 30",
+   "why": "fx-MA-2-2 M#36 r2"
+  },
+  {
+   "id": "fx2_map_rule",
+   "page": 11,
+   "regex": "(?i)after the Claim · Evidence · Reasoning below, add your own rule",
+   "why": "fx-MA-2-2 G#18 r2"
+  },
+  {
+   "id": "fx3_teo_fit_round",
+   "page": 9,
+   "regex": "(?i)18\\s+teeth\\s+fit\\s+round\\s+72\\s+teeth\\s+4\\s+times",
+   "why": "fx-MA-2-3, judge M r3 (blocking): the p9 bubble says the teeth fit round 72 teeth 4 times, never 'go round the ring' (read as 4 laps)"
+  },
+  {
+   "id": "fx3_why_fit_round",
+   "page": 11,
+   "regex": "(?i)Wheel\\s+18's\\s+teeth\\s+fit\\s+round\\s+the\\s+ring's\\s+72\\s+teeth\\s+4\\s+times.",
+   "why": "fx-MA-2-3, judge M r3 (blocking): p11 6-8 Why sentence consistent with the p9 bubble"
+  },
+  {
+   "id": "fx3_cer_mechanism",
+   "page": 11,
+   "regex": "(?i)Reasoning:\\s+each\\s+time\\s+all\\s+30\\s+teeth\\s+have\\s+rolled\\s+along\\s+the\\s+ring,\\s+the\\s+marker\\s+makes\\s+one\\s+point\\.\\s+In\\s+5\\s+laps,[^.]{0,40}360[^.]{0,30}12 sets of 30\\.\\s+So points = 72 ÷",
+   "why": "fx-MA-2-3, judge M r3 (blocking): the CER reasoning names the mechanism and the laps before the formula"
+  },
+  {
+   "id": "fx3_rolling_dot_p11",
+   "page": 11,
+   "regex": "(?i)The\\s+marker\\s+is\\s+a\\s+dot\\s+on\\s+a\\s+rolling\\s+wheel\\.\\s+So\\s+it\\s+draws\\s+a\\s+curved\\s+line",
+   "why": "fx-MA-2-3, judge H r3: the one child sentence restating the rolling-shape idea"
+  },
+  {
+   "id": "fx3_choice_knob_named",
+   "page": 8,
+   "regex": "(?i)Gear 30\\? A grown-up takes out its crank knob, the handle",
+   "why": "fx-MA-2-3, judges E, R r3: the knob is described where first named"
+  },
+  {
+   "id": "fx3_spokes_p8",
+   "page": 8,
+   "regex": "(?i)Not\\s+the\\s+middle\\s+hole,\\s+not\\s+one\\s+of\\s+the\\s+big\\s+gaps\\s+between\\s+the\\s+spokes",
+   "why": "fx-MA-2-3, judges E, R r3: no 'window', a part the booklet never names"
+  },
+  {
+   "id": "fx3_spokes_p2",
+   "page": 2,
+   "regex": "(?i)not\\s+the\\s+middle\\s+hole\\s+or\\s+a\\s+gap\\s+between\\s+the\\s+spokes",
+   "why": "fx-MA-2-3, judge R r3"
+  },
+  {
+   "id": "fx3_say_or_write",
+   "page": 8,
+   "regex": "(?i)Write\\s+or\\s+say\\s+your\\s+guess\\s+for\\s+a\\s+row[^.]*\\.\\s+A\\s+grown-up\\s+can\\s+write\\s+it\\s+down[\\s\\S]{0,400}Say\\s+or\\s+write\\s+one\\s+sentence",
+   "why": "fx-MA-2-3, judge B r3: recording is 'say it or write it' (HUMAN_DIRECTIVES 12)"
+  },
+  {
+   "id": "fx3_no_erasing",
+   "page": 10,
+   "regex": "(?i)No\\s+erasing\\s+my\\s+guess",
+   "why": "fx-MA-2-3, judge R r3: Mira's keep-the-guess line is literal"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-w24.svg",
+   "illustrations/guess-w18.svg",
+   "illustrations/guess-both.svg"
+  ]
+ ],
+ "choice_set_rule": "Three different drawings (wheel 24 alone, wheel 18 alone, both wheels side by side with '='), each with its label; no pattern drawn in any of them.",
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover picture (ring and wheel 24 on paper, marker in the outer hole; the paper visibly empty: no drawing exists yet, so nothing is hidden; fx-MA-2-1, judge D r1 and brief rule §3.2)",
+    "explorers_question",
+    "facts strip"
+   ],
+   "optional": [
+    "priority 1: 'Look for these' POE icons"
+   ]
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom tiles (ring x1, wheel 24 x1, wheel 18 x1; from the gear set: gear 30 x1, gear 45 x1, 9-12)",
+    "print_pack",
+    "needed_row",
+    "nice_row",
+    "supervision",
+    "printer_adult",
+    "test_fit",
+    "clear_prints",
+    "essential_optional",
+    "pause_point",
+    "hazards",
+    "small_parts",
+    "under3",
+    "pens_point_down",
+    "inspect",
+    "bin_broken",
+    "roles",
+    "ask_dont_tell",
+    "helper_prompts",
+    "link_back",
+    "later_recall",
+    "expect",
+    "no_gear_set",
+    "keep_parts"
+   ],
+   "optional": [
+    "priority 1: curriculum pointer",
+    "priority 2: second helper prompt",
+    "priority 3: A1 mini sentence beyond the print-pack line"
+   ]
+  },
+  "3": {
+   "required": [
+    "4 panels",
+    "hook: Rosa's wobbly card",
+    "setup four_grandchildren and four_points_wanted",
+    "names spoken (Mira, Teo, Pia, Ines, Rosa, Coil by p4)"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "4 panels",
+    "Ines prints the ring and two wheels",
+    "recall",
+    "explorers_question",
+    "numbers 72 / 24 / 18 seen on the parts"
+   ],
+   "optional": [
+    "priority 1: Coil '?' gag"
+   ]
+  },
+  "5": {
+   "required": [
+    "4 panels",
+    "three guesses, each 'My guess: ...' held by its guesser",
+    "Guess-then-Go fists",
+    "guess_first box with the three choice pictures and the 9-12 sentence frame"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "build steps 1-5, one action and one picture each: paper down; ring on, start triangle at the top; tape the tabs x4; wheel in, arrow at the triangle; marker in the outer hole",
+    "parts strip with xN"
+   ],
+   "optional": [
+    "priority 1: cardboard-under-paper tip"
+   ]
+  },
+  "7": {
+   "required": [
+    "try_it_first",
+    "try it steps (marker held lightly, push into the teeth, stop when the arrow is back at the triangle, tick and count)",
+    "numbered swap steps (lift the wheel, new sheet, next wheel)",
+    "if_it_doesnt_work box with every failure row",
+    "the '?' key at the first '?' card: 'In the pictures, a card with a ? covers the drawing. You will see your own drawing when you count.' (fx-MA-2-2, judges R, E r2)",
+    "Step 4 alternative for small hands (judge R r1)"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "logbook (9-12: wheel, my guess, points counted, laps; rows wheel 24, wheel 18, gear 30, gear 45; empty)",
+    "open_step (6-8): wheel 18 or gear 30 (not yet drawn; wheel 24 is drawn on p7), guess, draw, count, then the other one too (judges C and G r1)",
+    "Gear 30 and gear 45 box: a grown-up takes out the crank knob and keeps it in the pot until clean-up, marker in the knob's hole; keep going until the arrow points at the start triangle again (no lap count); laps recovery row (fx-MA-2-2, judges F, K r2)",
+    "no_gear_set line",
+    "9-12 rule-finding prompt with no mechanism words (judge G r1)"
+   ],
+   "optional": [
+    "priority 1: second-colour tip"
+   ]
+  },
+  "9": {
+   "required": [
+    "result panels: wheel 24 and wheel 18 patterns",
+    "Teo's messy first try and the fix",
+    "Mira's rub-out beat (keeps both)",
+    "why in the children's words (why_count_68)"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "9-12 gear 30 surprise (Mira's 2.4 guess, 5 laps, 12 points, kept)",
+    "story return: Rosa's four-point flower with wheel 18 (resolution_regex)",
+    "border round the Hum Room region; Mira reads the region label; Teo 'And draw!'",
+    "next_pull"
+   ],
+   "optional": [
+    "priority 1: Rosa's thank-you panel"
+   ]
+  },
+  "11": {
+   "required": [
+    "congratulations + mark_map (circle 6, trail to 7, worked example)",
+    "science: two contrast diagrams (why_count_68)",
+    "why_roll",
+    "why_hole: not on p11 (judges C and N r1: Pia's box asks 'What changed? What stayed the same?'); the statement is for the adult in the p2 Expect line",
+    "Try this too x2 (Pia: inner hole; 6-8 real choice of wheel and hole)",
+    "show_someone",
+    "9-12 CER box (why_rule_912)",
+    "CER: find-it prompt (no worked numbers for the child's own wheel) and three labelled lines Claim / Evidence / Reasoning (judges C, G r1)"
+   ],
+   "optional": [
+    "priority 1: second Try this too picture"
+   ]
+  },
+  "12": {
+   "required": [
+    "everyday life, 4 tiles",
+    "activity F: finish the spinning pattern (half the points drawn round a centre; draw the rest)"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "ring teeth (72)",
+   "used_in": [
+    "answer",
+    "science_statements",
+    "oracle points_* and laps_*",
+    "p4 panel numbers",
+    "p9-p11 explanation",
+    "p11 diagrams",
+    "9-12 CER",
+    "p2 Expect line",
+    "premise"
+   ]
+  },
+  {
+   "quantity": "wheel teeth 24, 18; MC-1 gear teeth 30, 45",
+   "used_in": [
+    "part names",
+    "oracle",
+    "p8 Logbook rows",
+    "p5 choice pictures",
+    "p9-p11",
+    "premise"
+   ]
+  },
+  {
+   "quantity": "MC-1 MODULE, TIP_RELIEF, BACKLASH, GEAR_T",
+   "used_in": [
+    "ring and wheel teeth",
+    "internal-gear interference check for 18, 24, 30, 45 teeth (stage 2A)",
+    "cad/ma_2.py internal_mesh_checks(): no binding at nominal and +-0.15, so no BACKLASH_EASY variant"
+   ]
+  },
+  {
+   "quantity": "PEN_HOLE (4.5, MC-1) through a 3 mm floor (PEN_FLOOR, counterbore PEN_RECESS_D 7.6), and the outer / inner hole radii (24: 14 / 7; 18: 10 / 4.5)",
+   "used_in": [
+    "marker reach",
+    "pattern size",
+    "p11 inner-hole Try this too",
+    "figures of steps 5 and 7",
+    "model.py inputs d_w24_*, d_w18_*"
+   ]
+  },
+  {
+   "quantity": "MC-1 CRANK_HOLE (6.3) and crank radii 20 / 30",
+   "used_in": [
+    "marker in gear 30 and gear 45",
+    "wobble failure row",
+    "model.py inputs d_g30, d_g45"
+   ]
+  },
+  {
+   "quantity": "ring footprint (158 x 165 mm as built, with tabs and triangle boss)",
+   "used_in": [
+    "Needed paper size (at least 180 mm)",
+    "A1 mini line",
+    "p6 step figures"
+   ]
+  },
+  {
+   "quantity": "start triangle and arrow positions",
+   "used_in": [
+    "build step 4",
+    "why_close end reference",
+    "Try-it figures"
+   ]
+  },
+  {
+   "quantity": "assumed marker class (thin felt-tip: <= 4.5 mm wide for its last 5.5 mm, <= 6.3 mm for its last 8.5 mm; not measured)",
+   "used_in": [
+    "marker reach in cad/ma_2.py marker_checks()",
+    "Needed row (thin felt-tip markers)",
+    "no_line failure row",
+    "print_notes Needs a human"
+   ]
+  },
+  {
+   "quantity": "cad/oracle.json (points_*, laps_*, depth_*, span_*, spacing_*)",
+   "used_in": [
+    "p2 Expect line",
+    "p9-p11",
+    "9-12 CER evidence"
+   ]
+  }
+ ],
+ "glossary": {
+  "point": [
+   "petal",
+   "petals",
+   "lobe",
+   "lobes",
+   "bump",
+   "bumps",
+   "spike",
+   "spikes",
+   "loop",
+   "loops"
+  ],
+  "lap": [
+   "circuit",
+   "orbit"
+  ],
+  "ring": [
+   "hoop",
+   "outer gear",
+   "ring gear"
+  ],
+  "wheel": [
+   "cog",
+   "cogs",
+   "spinner",
+   "disc"
+  ],
+  "teeth": [
+   "notches"
+  ],
+  "start triangle": [
+   "start dot",
+   "start mark"
+  ],
+  "arrow": [
+   "pointer"
+  ],
+  "marker": [
+   "felt pen",
+   "felt-tip pen"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "before the week (about 1.1 h, one plate; model estimate)",
+   "regex": "(?i)ventilated room"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing, before the child joins (2 min), so a reprint never costs session time",
+   "regex": "(?i)Test fit \\(2 min"
+  },
+  {
+   "id": "clear_prints",
+   "when": "after printing, before the session: strings and any loose first-layer edge, by hand",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "lay_out",
+   "when": "before the session (5 min): 5 sheets (6-8) or 7 (9-12), tape, a marker",
+   "regex": "(?i)lay out \\d+ sheets"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential:"
+  },
+  {
+   "id": "pause_point",
+   "when": "during the session: after the first pattern",
+   "regex": "(?i)(Need a pause|Pause)\\?"
+  },
+  {
+   "id": "keep_parts",
+   "when": "after the session (5 min): caps on, used tape in the bin, spare sheets to recycling, parts in the pot with the gear set",
+   "regex": "(?i)Clean-up and keep( \\([^)]*\\))?:"
+  },
+  {
+   "id": "expect",
+   "when": "before the session (for the grown-up only)",
+   "regex": "(?i)Expect \\(for the grown-up, not aloud\\):"
+  }
+ ],
+ "adult_prep_note": "Stage 2A adds any action its print_notes.md 'After printing' section requires (one-colour prints: outline the start triangle and arrows with a marker if they read only by shadow).",
+ "science_statements": [
+  {
+   "id": "why_roll",
+   "text": "Each time all of the wheel's teeth have rolled along the ring, the marker makes one point.",
+   "true_for": [
+    "wheel_24",
+    "wheel_18",
+    "gear30",
+    "gear45",
+    "inner hole"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_count_68",
+   "text": "Wheel 18's teeth fit round the ring's 72 teeth 4 times. So it makes 4 points. Wheel 24's fit round 3 times. So it makes 3.",
+   "true_for": [
+    "wheel_24",
+    "wheel_18",
+    "inner hole"
+   ],
+   "false_for": [
+    "gear30 (72 / 30 is not whole)",
+    "gear45 (72 / 45 is not whole)"
+   ],
+   "note": "only on a page or box that shows wheels 18 and 24 alone"
+  },
+  {
+   "id": "why_close",
+   "text": "The pattern is finished when the wheel's arrow points at the start triangle again.",
+   "true_for": [
+    "wheel_24 (1 lap)",
+    "wheel_18 (1 lap)",
+    "gear30 (5 laps)",
+    "gear45 (5 laps)"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_rule_912",
+   "text": "Points = 72 ÷ the biggest number that divides both tooth counts.",
+   "true_for": [
+    "wheel_24 (72 / 24)",
+    "wheel_18 (72 / 18)",
+    "gear30 (72 / 6)",
+    "gear45 (72 / 9)"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_hole",
+   "text": "A hole nearer the middle of the wheel makes smaller, rounder points. The number of points stays the same.",
+   "true_for": [
+    "wheel_24",
+    "wheel_18"
+   ],
+   "false_for": [],
+   "note": "gear 30 and gear 45 have one marker hole each; after fx-MA-2-1 (judges C, N r1) this statement is only in the p2 Expect line (adult), never in the child's Try this too box"
+  }
+ ],
+ "never_say": [
+  "the wheel turns 3 times / 4 times (a wheel rolling inside the ring spins (72 - z) / z times per lap: 2 for wheel 24, 3 for wheel 18)",
+  "p11 child boxes: the inner-hole result ('smaller, rounder points', 'the number of points stays the same') or the biggest-number list for the child's own wheels (fx-MA-2-1, judges C, G, N r1)"
+ ],
+ "contract_log": [
+  "2026-11-27 s1-MA-2: first version (stage 1)",
+  "2026-11-27 s2b-MA-2: science_statements why_count_68 and why_hole split into sentences of <= 12 words (same words, comma/semicolon -> full stop) so the 6-8 read-aloud blocks on p11 meet the 12-word sentence cap; meaning unchanged",
+  "2026-11-27 s3-MA-2: reconciled with the as-built CAD: spec.md §9 and §15 ring size 168 mm -> 158 x 165 x 6 mm (check_mesh.json); script.md placeholders filled from oracle.json, check_mesh.json (1.06 h, 32.3 g, model estimates) and HOW_TO_PRINT.md (bed_220mm 1 plate, bed_180mm 2 plates); page-2 tray says gear 30 / gear 45 are from the gear set, not printed here",
+  "2026-11-27 s3-MA-2: story.md departs from the script only for blocking reading_check flags: p11 map sentence split (15 -> 2 sentences), p12 tiles and activity line shortened (76 + 22 -> 46 + 14 words); p10 Mira's 9-word bubble split in two (same words). No required line moved or cut; details in scratch/MA-2/stage3_notes.md",
+  "2026-11-27 pr-MA-2 (stage 4): story.md p7 Try-it line 'press hard on the marker, all the way round' (one verb; regex try_it_first unchanged); p9 Mira 'Wheel 24 drew fewer points. I'll keep both.' (was 'More teeth, not more points', false for gear 30/45); p12 tiles: 'so wear is shared' restored, starfish 'Many have 5 arms' (script's hedge), clock and activity line shortened to keep the 60-word cap; p4 panel 7 staging: Mira's raised open hand (wait) replaces the wrist hold (script.md updated). No required line moved or cut. Also p8 Logbook: 'Gear 30 and gear 45 have one hole: put the marker there.' (build step 5 names the wheels' outer hole only).",
+  "2026-11-27 fx-MA-2-1 (fixer, after round 1): home kit (paper 5/7, marker x1, second colour to Nice to have), adult_prep regexes (lay out N sheets, Clean-up and keep (5 min)), reused_part_features (crank knob's hole, from MC-1 CRANK_HOLE), recall moved into Pia's bubble ('When gears mesh, teeth pass one by one.'), page_plan 1/7/8/11 updated (cover paper empty; ? key; choice flow and gear box; why_hole only in the p2 Expect line; CER lines), 17 regression-ledger lines added to required_lines. Details: judges/logs/MA-2/judge_log.md ## fx-MA-2-1.",
+  "fx-MA-2-2 (2026-11-27): crank knob handling (F r2), wording changes of fx1 ledger lines, 13 fx2_* ledger lines, page_plan p7/p8 wording.",
+  "fx-MA-2-3 (2026-11-27, after round 3): M #1 p9 bubble and p11 why_count_68 'fit round'; M #2 CER mechanism + 360-teeth line before the formula ('Laps = 30 ÷ 6 = 5' dropped for the 9-12 page cap); E/G laps recovery wording; E/R knob named 'the handle', 'window' -> gaps between the spokes (p2, p8); R Mira 'No erasing my guess!'; N Expect label; H rolling-dot sentence p11; B 'write or say'. p11 mapmark 9-12 sentence set in parentheses (band-correct count); p11 box margins 2 mm, CER line pitch 2.4 mm. 9 fx3_* ledger lines."
+ ],
+ "later_guesses_note": "Not in 'guesses' on purpose: precheck requires every 'guesses' regex before the reveal page; Mira's 9-12 gear 30 guess comes after the first result (p10). The reader's own gear 30 guess is in the p8 Logbook.",
+ "reused_part_features": {
+  "_note": "fx-MA-2-1 (judges K and Q r1, brief conflict 2, rule §3.5: fix from the model). The marker hole of the reused gears is MC-1's CRANK_HOLE (experiments/MC-1/cad/mc_1.py: Ø 6.3 through, the crank knob's slip-fit hole on the -Y spoke, between the 8.45 bore and the teeth); features.json 'crank hole (marker)'. Every page says it in the child_words; choice8.svg marks it from features.json.",
+  "gear30": {
+   "marker_hole": "crank hole",
+   "cad": "MC-1 CRANK_HOLE, Ø 6.3 mm through, r = 20 mm (-Y), tooth tip radius 31.6",
+   "child_words": "a grown-up takes out the crank knob and keeps it in the pot until clean-up (p2: you take out the crank knob and keep it in the pot; pushed back into its gear at clean-up); put the marker in the knob's hole, not the middle hole or a window",
+   "pages": [
+    2,
+    7,
+    8
+   ]
+  },
+  "gear45": {
+   "marker_hole": "crank hole",
+   "cad": "MC-1 CRANK_HOLE, Ø 6.3 mm through, r = 30 mm (-Y), tooth tip radius 46.6",
+   "child_words": "a grown-up takes out the crank knob and keeps it in the pot until clean-up (p2: you take out the crank knob and keep it in the pot; pushed back into its gear at clean-up); put the marker in the knob's hole, not the middle hole or a window",
+   "pages": [
+    2,
+    7,
+    8
+   ]
+  },
+  "wheel_24": {
+   "marker_hole": "outer pen hole",
+   "cad": "PEN_HOLE Ø 4.5, r = 14 (outer, -Y); inner r = 7 (+Y)",
+   "child_words": "the outer hole (nearer the teeth)",
+   "pages": [
+    6
+   ]
+  },
+  "wheel_18": {
+   "marker_hole": "outer pen hole",
+   "cad": "PEN_HOLE Ø 4.5, r = 10 (outer, -Y); inner r = 4.5 (+Y)",
+   "child_words": "the outer hole (nearer the teeth)",
+   "pages": [
+    6
+   ]
+  },
+  "crank_knob": {
+   "cad": "MC-1 crank(): grip Ø 12 x 27.5 mm (CRANK_BODY_L) + peg Ø 6.0 x 4.0 mm (CRANK_PEG, CRANK_PEG_L); overall 31.5 mm long, 12 mm across",
+   "size_class": "meets the >= 30 mm rule on its length only (31.5 mm), thin (12 mm across): treated as a loose small item while out of its gear",
+   "control": "adult removes it, keeps it in the pot, pushes it back into its gear at clean-up; named in the p2 Hazards, Under-3s and Clean-up lines",
+   "added_by": "fx-MA-2-2 (judge F r2)"
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "judge": "P",
+ "item": "LO-2",
+ "round": 3,
+ "score": 4,
+ "carried_from_round": 1,
+ "evidence": [
+  "Labels consistent across spec.md front matter, premise.md header, content/map/stations.yaml line 37, design/JOURNEY.md week 44, release/INDEX.md row LO-2 and booklet page 1: band 9-12, difficulty 2, 55 min (within the 60-min 9-12 cap; P1.3 not triggered).",
+  "Difficulty 2 is honest under P5.5: one new device (the Geneva-step binary counter), no new method beyond MC-1 turn counting, LO-1 symbol-as-number and MA-3 two-ways paths; comparable to MA-3 (difficulty 2) and above LO-1 (difficulty 1).",
+  "Single-band episode handles the other band (JOURNEY band rule): spec §1, premise italic line and booklet page 2 Times line give a 6-8 sibling role (turns the crank, says 'one!'); JOURNEY §4 and INDEX list Optional LO+4 (6-8, difficulty 1) as the week-44 6-8 alternative.",
+  "Prerequisites stated as specific episodes in spec §4 and JOURNEY week 44 (MC-1, LO-1, MA-3); booklet page 5 panel recaps MA-3 ('At every pin on the lentil board… one of two ways'); turning and reading are taught from scratch in build steps pages 7-9, so a family that skipped MC-1/LO-1 can still run it.",
+  "Pausing is normal, not failure: page 2 Plan gives a pause point after step 10 and 'Another day: page 14 … never essential'; spec failure table 'lost count → turn on until all show 0'; no streak language anywhere.",
+  "P5.4: premise header gives print 1.6 h / 51 g, prep 10 min, session 55 min, from home pencil and paper; INDEX gives band, difficulty, session, to buy: none.",
+  "Weak spots: cover (page 1) 'builds on: two ways at every pin' names a skill only, not the episodes; INDEX.md LO-2 row prints '6-8: None' (a raw null) and has no booklet link while neighbours LO-1, MA-3, PL-2 do; the page 5 recap names 'the lentil board' without saying what it was, so a family that skipped MA-3 meets an unintroduced object."
+ ],
+ "blocking_fixes": [
+  "dist/pdf-a4/LO-2.pdf page 1 (content/LO-2/story.md cover facts / illustrations/facts.svg): change 'builds on: two ways at every pin' to 'builds on: Adventures 33 and 34 (MA-3 lentil board, LO-1 secret wheel) — not needed: the recap is on page 5' or equivalent naming the prerequisite episodes, so P5.2 holds where families look.",
+  "release/INDEX.md row LO-2: replace '6-8: None / 9-12: 55' with '9-12: 55 (6-8: sibling role, or LO+4)' and add the '[booklet](../dist/pdf-a4/LO-2.pdf)' link like the neighbouring rows."
+ ],
+ "non_blocking": [
+  "content/LO-2/story.md page 5 panel (comic-2.svg recap caption): add one plain clause, e.g. 'On the lentil board, a lentil fell left or right at every pin', so the recap stands alone for a family that skipped MA-3.",
+  "release/INDEX.md: prep minutes (10) are only in the premise; adding them to the row would let families compare before committing."
+ ],
+ "confidence": "med"
+}

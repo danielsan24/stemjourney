@@ -1,0 +1,1630 @@
+{
+ "item": "FL-3",
+ "title": "The Diving Squeeze",
+ "station": 9,
+ "next_station": 10,
+ "panels": 20,
+ "contract_note": "Stage 1 (s1-FL-3, 2026-11-27) from experiments/FL-3/spec.md and model.py. Numbers are design values / model estimates; Stage 2A replaces planned values from cad/oracle.json. station 9, next_station 10: station numbers come from tools/ids.py, not from weeks.",
+ "concept": "Air can be squashed but water hardly can: squeezing a closed bottle of water squashes the air bubble in each diver, so it takes up less room for the same plastic and sinks; the less spare air, the smaller the squeeze that sends it down.",
+ "variable": "the spare air in a diver, set with the syringe in the jug and read as rings showing on its stem above the water (3, 2, 1 for diver 1, 2, 3); same bottle, same water, same slow two-hand squeeze, all three raced together",
+ "explorers_question": "What does a squeeze do to a diver inside a bottle?",
+ "answer": {
+  "statement": "With a slow squeeze, the diver with the fewest rings showing (least spare air) dives first: diver 3 (1 ring), then diver 2 (2 rings), then diver 1 (3 rings, the hardest squeeze; it may not dive for a 6-8 child); let go and they rise again.",
+  "tokens": [
+   "(?i)\\bdiver 3 (dives|dived|went|goes)( down)? first",
+   "(?i)\\bfewest rings\\b",
+   "(?i)\\b(1|one)[- ]ring (diver |one )?(dives|dived|went|goes)( down)? first",
+   "(?i)\\b(least|less) (spare )?air\\b[^.]{0,30}\\b(first|dives?)\\b",
+   "(?i)\\bthen diver 2,? then diver 1\\b",
+   "(?i)\\b(3|three)[- ]rings? (diver |one )?(dives|dived|went|goes)( down)? last\\b",
+   "(?i)\\bsmallest squeeze\\b",
+   "(?i)\\bdiver 1 (needs|needed|took) the hardest squeeze",
+   "(?i)\\bthe lowest (one|diver) (dives|dived|went|goes)( down)? first"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bbubble (gets|got|is|goes) (smaller|squashed|squeezed)",
+   "(?i)\\bair (squashes|squashed|is squashed|gets squashed|can be squashed)",
+   "(?i)\\bwater (creeps|squeezes|pushes) (up )?in(to|side)?\\b",
+   "(?i)\\btakes? up less room\\b",
+   "(?i)\\bspare air\\b",
+   "(?i)\\bpressure\\b",
+   "(?i)\\bcompress",
+   "(?i)\\bwater (hardly|can't|cannot|does not|doesn't) (be )?squash",
+   "(?i)\\bheavy for its size\\b"
+  ],
+  "symbols": [
+   "race-result",
+   "why-contrast",
+   "comic-9",
+   "comic-10",
+   "rings-drop"
+  ],
+  "reveal_page": 9,
+  "instruction_pages_may_show": "Pages 6-8 may show the divers, the jug, the syringe pushing air in from below, the contrast trial (the full diver on the jug bottom, the big-bubble diver floating high with its body out), each diver floating with 3, 2 or 1 rings showing (the set-up already on page 4), and the capped bottle with all three divers at the top and two hands squeezing, with a '?' (result hidden). Never one diver down and the others up in the race, never the race order, never a filled order column.",
+  "tokens_note": "Guesses on page 5 name an option with a surface reason ('My guess: diver 3. It sits lowest.'): a guess, not a result. The set-up 'diver 3 shows 1 ring' (p4, p8) is the variable, not the answer. The words 'spare air' are first used on p9 or later. Grown-up checks are exempt; page 8's What to expect is upside down and marked Grown-up only."
+ },
+ "story_need": {
+  "problem": "Signora Rosa's soft squeeze cannot make Pia's fish dive ('My hands are not strong any more'). She wants a diver that goes down with a soft squeeze and comes back up.",
+  "resolved_by": "the race result (fewest rings showing dives with the smallest squeeze) plus Teo's failure (a full diver never comes back): the children set Rosa's diver to 1 ring; her soft squeeze sends it down and it rises when she lets go",
+  "resolution_page": 10,
+  "resolution_regex": "(?is)Rosa.{0,200}\\b(1|one) ring\\b",
+  "setups": [
+   {
+    "id": "soft_squeeze",
+    "regex": "(?i)soft(ly)? squeeze|squeezes softly",
+    "page": 3
+   },
+   {
+    "id": "weak_hands",
+    "regex": "(?i)hands are not strong any more",
+    "page": 3
+   },
+   {
+    "id": "come_back",
+    "regex": "(?i)comes? back up",
+    "page": 3
+   },
+   {
+    "id": "rings",
+    "regex": "(?i)Count the rings above the water",
+    "page": 4
+   },
+   {
+    "id": "three_settings",
+    "regex": "(?is)diver 1 shows 3 rings.{0,80}diver 3 shows 1",
+    "page": 4
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "mira",
+   "guess": "diver 1 dives first",
+   "reason": "it is number one (a number, not a mechanism)",
+   "form": "Logbook line held open; rub-out beat on page 9, she keeps both lines",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)My guess: diver 1\\. It is number one"
+  },
+  {
+   "who": "teo",
+   "guess": "all three dive together",
+   "reason": "same squeeze for all (a surface sameness)",
+   "form": "his drawing, card B, in Teo's hand",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)My guess: all at once"
+  },
+  {
+   "who": "pia",
+   "guess": "diver 3 dives first",
+   "reason": "it sits lowest (where it sits, not why)",
+   "form": "card C in Pia's hand",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)My guess: diver 3\\. It sits lowest"
+  }
+ ],
+ "recall": {
+  "sentence": "Same weight, but bigger: it floats higher.",
+  "regex": "(?i)Same weight, but bigger: it floats higher",
+  "page": 4,
+  "who": "mira",
+  "link_back_prompt": "Grown-up check, Ask don't tell: 'What floats higher: small or big, with the same weight?'",
+  "note": "fx-FL-3-1 (judges R, E, P round 1): a self-contained restatement in Mira's bubble, no earlier object named (one recall, no reference, FIXER template 3.4)"
+ },
+ "next_pull": {
+  "page": 10,
+  "text": "An old photo on the Hum Room wall: young Ines in her bus-garage coverall under a whole bus lifted high on one shining post. Coil on the frame, antennae '?'.",
+  "regex": "(?i)bus"
+ },
+ "parts": [
+  {
+   "id": "diver_1",
+   "name": "diver 1",
+   "qty": 1,
+   "role": "diver",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "diver stem",
+   "reused_from": null,
+   "reused_features": [],
+   "bbox_mm": [
+    17.99,
+    17.99,
+    74.0
+   ],
+   "marks": [
+    "1 dot cut into the body near the bottom (no words)",
+    "5 rings cut round the stem, 3 mm apart, counted from the tip"
+   ],
+   "note": "solid PLA, 100 % infill, wall loops 5, brim 5 mm; 26 mm solid bottom with a Ø6 hole (the weight low), above it an open-bottom air space Ø13 with a cone roof (holds about 3.4 ml), a 45° shoulder and a Ø7 x 18 stem; 74 mm long, longer than the small-parts cylinder (57 mm). Floats upright with 1-4 rings showing and with a full air space (asserted on the CAD). Divers 1-3 differ only in the dots. As built by s2a-FL-3 (cad/fl_3.py)."
+  },
+  {
+   "id": "diver_2",
+   "name": "diver 2",
+   "qty": 1,
+   "role": "diver",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "diver stem",
+   "reused_from": null,
+   "reused_features": [],
+   "bbox_mm": [
+    17.99,
+    17.99,
+    74.0
+   ],
+   "marks": [
+    "2 dots cut into the body near the bottom (no words)",
+    "5 rings cut round the stem, 3 mm apart, counted from the tip"
+   ],
+   "note": "solid PLA, 100 % infill, wall loops 5, brim 5 mm; 26 mm solid bottom with a Ø6 hole (the weight low), above it an open-bottom air space Ø13 with a cone roof (holds about 3.4 ml), a 45° shoulder and a Ø7 x 18 stem; 74 mm long, longer than the small-parts cylinder (57 mm). Floats upright with 1-4 rings showing and with a full air space (asserted on the CAD). Divers 1-3 differ only in the dots. As built by s2a-FL-3 (cad/fl_3.py)."
+  },
+  {
+   "id": "diver_3",
+   "name": "diver 3",
+   "qty": 1,
+   "role": "diver",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "diver stem",
+   "reused_from": null,
+   "reused_features": [],
+   "bbox_mm": [
+    17.99,
+    17.99,
+    74.0
+   ],
+   "marks": [
+    "3 dots cut into the body near the bottom (no words)",
+    "5 rings cut round the stem, 3 mm apart, counted from the tip"
+   ],
+   "note": "solid PLA, 100 % infill, wall loops 5, brim 5 mm; 26 mm solid bottom with a Ø6 hole (the weight low), above it an open-bottom air space Ø13 with a cone roof (holds about 3.4 ml), a 45° shoulder and a Ø7 x 18 stem; 74 mm long, longer than the small-parts cylinder (57 mm). Floats upright with 1-4 rings showing and with a full air space (asserted on the CAD). Divers 1-3 differ only in the dots. As built by s2a-FL-3 (cad/fl_3.py)."
+  }
+ ],
+ "variants": [],
+ "variants_note": "No S/M/L variant: the only adjustable fit is the air, set with the syringe. The neck (Ø18 body in a neck of at least 21 mm, +3.0) and the syringe tip (about 4 mm at a Ø6 hole, +2.0) are generous; the test fit checks the neck.",
+ "home": {
+  "needed": [
+   {
+    "item": "plastic bottles",
+    "qty": "1 clear, smooth-sided plastic fizzy-drink bottle, 1.5 L, with its cap (the strong kind; never glass, never a thin still-water bottle)"
+   },
+   {
+    "item": "water",
+    "qty": "room-temperature tap water: about 1.5 L for the bottle, about 10 cm deep in the jug; nobody drinks it"
+   },
+   {
+    "item": "a measuring jug",
+    "qty": "1, plastic, holds at least 10 cm of water"
+   },
+   {
+    "item": "needle-free syringes",
+    "qty": "1, 5 ml with lines every 0.2 ml (air only)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "paper",
+    "why": "under the jug for spills, or work at the sink (judge B round 1: the experiment does not fail without it)"
+   },
+   {
+    "item": "pencil",
+    "why": "write the guess (or say it)"
+   },
+   {
+    "item": "markers",
+    "why": "darken rings and dots"
+   },
+   {
+    "item": "journey map (A3 or 2 x A4)",
+    "why": "mark circle 9"
+   },
+   {
+    "item": "coloured pencils or markers",
+    "why": "map and page 12"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "store the divers"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "air_start",
+   "what": "air the grown-up (or 9-12 child) pushes in first before the small pushes (model: about 2.4 ml makes a diver just float)",
+   "unit": "ml",
+   "planned": 2,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)push in about (\\d) ml",
+   "page": 6
+  },
+  {
+   "id": "rings_drop",
+   "what": "rings a 3-ring diver sinks by under a gentle squeeze that does not make it dive (model 1.2)",
+   "unit": "rings",
+   "planned": 1,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)about (\\d) ring lower",
+   "page": 8
+  }
+ ],
+ "measurements_note": "Planned values from experiments/FL-3/model.py (expected.md). Stage 2A computes the neutral air from the CAD's solid volume and PLA density (oracle va_n), the ml per ring (stem area x pitch) and the kPa per ring, and rounds the booklet's 'about 2 ml' down from va_n (start low, then add). The booklet never quotes kPa.",
+ "failure_rows": [
+  {
+   "id": "over_full",
+   "symptom": "Diver lies on the bottom and stays down, even when you let go",
+   "recovery": "Take it out; tip the water out; push in air and set it again so at least 1 ring shows",
+   "fix_regex": "(?i)stays down, even when you let go",
+   "designed_failure": true
+  },
+  {
+   "id": "too_much_air",
+   "symptom": "Diver will not dive however hard you squeeze",
+   "recovery": "Under the water, tip it slowly from hole down towards lying flat; stop and turn it back hole down the moment one bubble comes out; set it again to 1-3 rings (fx-FL-3-4, K r4 #1)",
+   "fix_regex": "(?i)will not dive however hard",
+   "designed_failure": true
+  },
+  {
+   "id": "no_return",
+   "symptom": "Diver dives but will not come back up",
+   "recovery": "A grown-up pours it out; set it again; still loses air after 10 minutes? Stop: a grown-up checks it for a crack and prints a new one",
+   "fix_regex": "(?i)will not come back up"
+  },
+  {
+   "id": "no_effect",
+   "symptom": "Squeezing does almost nothing",
+   "recovery": "Cap tight; water just where the bottle starts to narrow: the divers float apart and a squeeze still works (one rule for both: fx-FL-3-5, K r5 #5)",
+   "fix_regex": "(?i)Squeezing does almost nothing"
+  },
+  {
+   "id": "tie",
+   "symptom": "Two divers dive together",
+   "recovery": "Set them again with the water in the middle between two rings",
+   "fix_regex": "(?i)Two divers dive together"
+  },
+  {
+   "id": "neck",
+   "symptom": "Diver sticks in the neck",
+   "recovery": "A grown-up tips the bottle so it slides through straight",
+   "fix_regex": "(?i)sticks in the neck"
+  },
+  {
+   "id": "on_side",
+   "symptom": "Diver floats on its side",
+   "recovery": "Tap it under the water so a bubble stuck to its side floats off; still on its side? Water got into the plastic (a leaky print): a grown-up prints a new one",
+   "fix_regex": "(?i)floats on its side",
+   "cause": "as built (s2a-FL-3) the 26 mm solid bottom keeps every state upright, a full air space included (oracle upright_righting_arm_mm > 0), so a big bubble is no longer the cause; the CAD leaves two: an outside bubble clinging to one side of the body, or water trapped inside the plastic of a leaky print (the page-2 leak test finds it)"
+  },
+  {
+   "id": "warm",
+   "symptom": "Results change during the session",
+   "recovery": "Use room-temperature tap water; let the bottle rest a minute between runs",
+   "fix_regex": "(?i)rest a minute"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/FL-3/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)Printing is a grown-?\\s?up job",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "slicer_solid",
+   "page": 2,
+   "regex": "(?i)wall loops 5, sparse infill 100 %",
+   "why": "judge K: solid divers hold the air and give the weight (FL-2 lesson)"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "judge B/F: post-print clean-up"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?is)Test fit \\(2 min.{0,80}right after printing.{0,200}neck",
+   "why": "judge N/K; BUILDER 1.3, rule 17: every diver drops through the empty bottle's neck"
+  },
+  {
+   "id": "leak_test",
+   "page": 2,
+   "regex": "(?is)Leak test.{0,200}10 minutes",
+   "why": "judge K: a diver that loses air through the print is found before session day"
+  },
+  {
+   "id": "mark_darken",
+   "page": 2,
+   "regex": "(?i)marker (over|into) the rings",
+   "why": "BUILDER rule 17: marks on single-colour prints (fx-FL-3-2: B r2 #12, marked optional: markers are Nice to have)"
+  },
+  {
+   "id": "set_divers_68",
+   "page": 2,
+   "regex": "(?i)you set the divers",
+   "why": "judge K/N: who sets the air for the younger band (fx-FL-3-3, P r3 #11 option b: both bands)"
+  },
+  {
+   "id": "fill_level",
+   "page": 2,
+   "regex": "(?i)fill the bottle nearly full",
+   "why": "judge K: fill level (model head_ml, depth_cm); fx-FL-3-4, K r4 #2: one fill rule, no fixed 2 cm"
+  },
+  {
+   "id": "supervision",
+   "page": 2,
+   "regex": "(?i)Stay (beside the water )?for the whole session",
+   "why": "judge F; GUIDANCE 7.1, water"
+  },
+  {
+   "id": "you_do",
+   "page": 2,
+   "regex": "(?i)You do:",
+   "why": "judge F17; GUIDANCE 7.3 (retro R1)"
+  },
+  {
+   "id": "child_does",
+   "page": 2,
+   "regex": "(?i)The child does:",
+   "why": "judge F17; GUIDANCE 7.3 (retro R1)"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "regex": "(?i)The bottle cap and any syringe tip cap are small parts",
+   "why": "judge F; GUIDANCE 7.3 (fx-FL-3-6, F r6 #1: the syringe tip cap named)"
+  },
+  {
+   "id": "keep_small",
+   "page": 2,
+   "regex": "(?i)You keep both caps and the syringe",
+   "why": "judge F: who keeps any small part (lesson from today's builds) (fx-FL-3-6, F r6 #1)"
+  },
+  {
+   "id": "under3",
+   "page": 2,
+   "regex": "(?i)Younger children in the house \\(under 3\\)[^.]*broken[^.]*out of reach",
+   "why": "judge F13; GUIDANCE 7.3 (retro R1): one sentence naming broken bits and storage out of reach"
+  },
+  {
+   "id": "inspect",
+   "page": 2,
+   "regex": "(?i)Check before every session",
+   "why": "judge F; GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 2,
+   "regex": "(?i)broken bit.{0,40}bin",
+   "why": "judge F; GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_if",
+   "page": 2,
+   "regex": "(?i)Stop if the bottle (splits|leaks)",
+   "why": "judge F17; GUIDANCE 7.3 (retro R1)"
+  },
+  {
+   "id": "spill",
+   "page": 2,
+   "regex": "(?i)wipe spills at once.{0,80}wet floor is slippery",
+   "why": "judge F16; GUIDANCE 7.3"
+  },
+  {
+   "id": "spill_paper_under",
+   "page": 2,
+   "regex": "(?i)paper under the jug, or work at the sink",
+   "why": "judge B/F: paper, no towel (FL-2 lesson) (regex updated by fx-FL-3-1, round 1)"
+  },
+  {
+   "id": "water_plastic",
+   "page": 2,
+   "regex": "(?i)plastic.{0,60}never glass",
+   "why": "judge F: liquids rule"
+  },
+  {
+   "id": "squeeze_hands",
+   "page": 2,
+   "regex": "(?i)Only hands squeeze the bottle",
+   "why": "judge F: GUIDANCE 7.1 pressure interpretation"
+  },
+  {
+   "id": "syringe_air",
+   "page": 2,
+   "regex": "(?i)The syringe has no needle",
+   "why": "judge F: tool shown in the story"
+  },
+  {
+   "id": "story_hazards",
+   "page": 2,
+   "regex": "(?i)In the story,? a grown-?\\s?up is beside",
+   "why": "judge F: every story-world hazard named (GUIDANCE 7.3, retro R1)"
+  },
+  {
+   "id": "nobody_drinks",
+   "page": 2,
+   "regex": "(?i)nobody drinks",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential:.{0,160}Try this too is optional, about 10 min\\).{0,20}Optional, another day",
+   "why": "judge K/N (BUILDER rule 17); fx-FL-3-4, N r4 #12: Try this too optional with its time"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)(Need a pause|Pause)\\?.{0,40}After Try it 2",
+   "why": "judge N (BUILDER rule 17)"
+  },
+  {
+   "id": "cleanup_keep",
+   "page": 2,
+   "regex": "(?i)Clean-up.{0,160}pour the water",
+   "why": "judge F/K; GUIDANCE 7.3"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 2,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N; BOOKLET_TEMPLATE p2"
+  },
+  {
+   "id": "explain_first",
+   "page": 2,
+   "regex": "(?i)Let the child explain first",
+   "why": "judge G/N: the child explains before the booklet does"
+  },
+  {
+   "id": "link_back",
+   "page": 2,
+   "regex": "(?i)What floats higher: small or big, with the same weight",
+   "why": "judge H/N: link-back prompt in the adult block (regex updated by fx-FL-3-1, round 1)"
+  },
+  {
+   "id": "names_p3",
+   "page": 3,
+   "regex": "(?i)Teo.{0,200}Pia.{0,200}Mira|Mira.{0,200}Teo.{0,200}Pia|Pia.{0,200}Teo.{0,200}Mira",
+   "why": "HUMAN_DIRECTIVES 12: names spoken by p4"
+  },
+  {
+   "id": "rosa_named",
+   "page": 3,
+   "regex": "(?i)Signora Rosa",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "soft_squeeze",
+   "page": 3,
+   "regex": "(?i)soft(ly)? squeeze|squeezes softly",
+   "why": "BUILDER rule 16: set-up"
+  },
+  {
+   "id": "weak_hands",
+   "page": 3,
+   "regex": "(?i)hands are not strong any more",
+   "why": "BUILDER rule 16: set-up"
+  },
+  {
+   "id": "recall",
+   "page": 4,
+   "regex": "(?i)Same weight, but bigger: it floats higher",
+   "why": "judge H; BUILDER rule 9 (regex updated by fx-FL-3-1, round 1)"
+  },
+  {
+   "id": "rings_setup",
+   "page": 4,
+   "regex": "(?i)Count the rings above the water",
+   "why": "BUILDER rule 16: set-up"
+  },
+  {
+   "id": "printing_p4",
+   "page": 4,
+   "regex": "(?i)Printing is a grown-?\\s?up job|Ines (prints|starts the printer)",
+   "why": "STORY_BIBLE: Ines runs the printer"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "regex": "(?i)Guess first",
+   "why": "BOOKLET_TEMPLATE; judge G"
+  },
+  {
+   "id": "ring_intro",
+   "page": 6,
+   "regex": "(?i)Each ring is a little mark on the stem",
+   "why": "judge G/Q: the reading is taught before it is used"
+  },
+  {
+   "id": "try_first",
+   "page": 7,
+   "regex": "(?i)Try it 1:.{0,160}What happens\\?",
+   "why": "productive failure: the reader meets it first (GUIDANCE 3.1)"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 7,
+   "regex": "(?i)If it doesn't work",
+   "why": "judge K"
+  },
+  {
+   "id": "say_or_write_7",
+   "page": 7,
+   "regex": "(?i)Say (it|what you see) or write it",
+   "why": "HUMAN_DIRECTIVES 12: recording is say it or write it"
+  },
+  {
+   "id": "adult_sets_68",
+   "page": 8,
+   "regex": "(?i)Both age groups: a grown-up pushes the syringe",
+   "why": "judge K/R: the 6-8 path (regex updated by fx-FL-3-1, round 1; fx-FL-3-3, P r3 #11 option b: the grown-up pushes for both bands)"
+  },
+  {
+   "id": "race_question",
+   "page": 8,
+   "regex": "(?i)Which dives first\\?",
+   "why": "result hidden: a question, not a promise (FL-2 lesson)"
+  },
+  {
+   "id": "say_or_write_row",
+   "page": 8,
+   "regex": "(?i)Say or write one column per run",
+   "why": "judge B (FL-2 lesson) (fx-FL-3-2: G r2 #15, columns are runs)"
+  },
+  {
+   "id": "expect",
+   "page": 8,
+   "regex": "(?i)What to expect",
+   "why": "judge K/N: ranges for the adult only"
+  },
+  {
+   "id": "upside_down_expect",
+   "page": 8,
+   "regex": "(?is)Grown-up only\\..{0,240}about \\d ring lower",
+   "why": "judge N/C: results for the adult only, upside down (FL-2 lesson)"
+  },
+  {
+   "id": "in_between",
+   "page": 9,
+   "regex": "(?i)Somewhere in between",
+   "why": "productive failure resolved by the characters"
+  },
+  {
+   "id": "rub_out",
+   "page": 9,
+   "regex": "(?i)What did it teach you",
+   "why": "BUILDER rule 3; STORY_BIBLE Mira arc 2"
+  },
+  {
+   "id": "resolution",
+   "page": 10,
+   "regex": "(?is)Rosa.{0,200}\\b(1|one) ring\\b",
+   "why": "BUILDER rule 1"
+  },
+  {
+   "id": "why_68_story",
+   "page": 10,
+   "regex": "(?i)The squeeze makes the (air )?bubble smaller",
+   "why": "Teo gives the 6-8 why in his words (STORY_BIBLE)"
+  },
+  {
+   "id": "mark_map",
+   "page": 11,
+   "regex": "(?i)In circle 9 on your (big )?map",
+   "why": "GUIDANCE 3.2"
+  },
+  {
+   "id": "say_idea_first",
+   "page": 11,
+   "regex": "(?i)Say your idea first",
+   "why": "judge G/C: the child explains first"
+  },
+  {
+   "id": "cer_first",
+   "page": 11,
+   "regex": "(?i)Write yours first",
+   "why": "judge G (FL-2 lesson)"
+  },
+  {
+   "id": "try_too_68",
+   "page": 11,
+   "regex": "(?i)6–8: choose (one|a) diver",
+   "why": "judge C: a real choice for 6-8"
+  },
+  {
+   "id": "try_too_912",
+   "page": 11,
+   "regex": "(?i)9–12: choose the rings",
+   "why": "judge C/G: the 9-12 child chooses the variable"
+  },
+  {
+   "id": "show_someone",
+   "page": 11,
+   "regex": "(?i)Show it to someone you choose",
+   "why": "judge C"
+  },
+  {
+   "id": "show_grownup",
+   "page": 11,
+   "regex": "(?is)A grown-?\\s*up stays\\s+by\\s+the\\s+water",
+   "why": "judge F (FL-2 lesson)"
+  },
+  {
+   "id": "join_dots",
+   "page": 12,
+   "regex": "(?i)Join the dots",
+   "why": "PAGE12_ROTATION row FL-3: J"
+  },
+  {
+   "id": "fx1_printer_children",
+   "page": 2,
+   "regex": "(?i)children stay away from the running printer",
+   "why": "fx-FL-3-1, judge F r1 #1"
+  },
+  {
+   "id": "fx1_story_printer",
+   "page": 2,
+   "regex": "(?i)Ines prints the divers: at home, printing is done with children away",
+   "why": "fx-FL-3-1, judge F r1 #2"
+  },
+  {
+   "id": "fx1_times",
+   "page": 2,
+   "regex": "(?is)Times:.{0,200}clean-up 5 min",
+   "why": "fx-FL-3-1, judge N r1 #25"
+  },
+  {
+   "id": "fx1_leak_fix",
+   "page": 2,
+   "regex": "(?is)Leak test:.{0,120}3 rings.{0,200}flow \\+5",
+   "why": "fx-FL-3-1, judge N r1 #26"
+  },
+  {
+   "id": "fx1_clear_gloss",
+   "page": 2,
+   "regex": "(?i)peel the thin flat brim off each diver with your fingers",
+   "why": "fx-FL-3-1, judge N r1 #27"
+  },
+  {
+   "id": "fx1_ask_beats",
+   "page": 2,
+   "regex": "(?is)After Try it 2:.{0,80}After the race:.{0,120}Next day:",
+   "why": "fx-FL-3-1, judge N r1 #28"
+  },
+  {
+   "id": "fx1_cleanup_full",
+   "page": 2,
+   "regex": "(?i)bottle to the recycling",
+   "why": "fx-FL-3-1, judge N r1 #29"
+  },
+  {
+   "id": "fx1_set_at_try3",
+   "page": 2,
+   "regex": "(?i)you set the divers(\\*\\*)? at Try it 3",
+   "why": "fx-FL-3-1, judge K r1 #6"
+  },
+  {
+   "id": "fx1_child_help",
+   "page": 2,
+   "regex": "(?i)fills divers \\(with your help, 6–8\\)",
+   "why": "fx-FL-3-1, judge R r1 #11"
+  },
+  {
+   "id": "fx1_try1_68",
+   "page": 7,
+   "regex": "(?i)6–8: a grown-up holds the diver; you push the syringe",
+   "why": "fx-FL-3-1, judge R r1 #11"
+  },
+  {
+   "id": "fx1_hole_up",
+   "page": 6,
+   "regex": "(?i)turn a diver hole up and give it a little shake",
+   "why": "fx-FL-3-1, judge K r1 #4"
+  },
+  {
+   "id": "fx1_too_many",
+   "page": 8,
+   "regex": "(?i)Too many rings\\? Under the water, tip it slowly\\. One bubble out: turn it back",
+   "why": "fx-FL-3-1, judge K r1 #3; fx-FL-3-4, K r4 #1"
+  },
+  {
+   "id": "fx1_too_much_fix",
+   "page": 7,
+   "regex": "(?i)tip it slowly from hole down towards flat\\. One bubble out: turn it back hole down at once",
+   "why": "fx-FL-3-1, judge K r1 #3; fx-FL-3-4, K r4 #1"
+  },
+  {
+   "id": "fx1_one_line",
+   "page": 8,
+   "regex": "(?i)Push the plunger about half a line more",
+   "why": "fx-FL-3-1, judge K r1 #5 (fx-FL-3-2: K r2 #1, half a line)"
+  },
+  {
+   "id": "fx1_ring_ml",
+   "page": 8,
+   "regex": "(?i)1 ring is about 0\\.1 ml",
+   "why": "fx-FL-3-1, judge K r1 #5"
+  },
+  {
+   "id": "fx1_watch_gentle",
+   "page": 8,
+   "regex": "(?i)Squeeze slowly\\. Watch all three divers' rings",
+   "why": "fx-FL-3-1, judge G r1 #24; fx-FL-3-2: C r2 #21 + G r2 #69 (rings watched, no diver named)"
+  },
+  {
+   "id": "fx1_68_role",
+   "page": 8,
+   "regex": "(?i)You count the rings and say \"more\" or \"stop\"",
+   "why": "fx-FL-3-1, judge C r1 #42"
+  },
+  {
+   "id": "fx1_sinks_when",
+   "page": 11,
+   "regex": "(?i)once it weighs more than the water it pushes aside, it sinks",
+   "why": "fx-FL-3-1, judge M r1 #8"
+  },
+  {
+   "id": "fx1_spare_air",
+   "page": 11,
+   "regex": "(?i)Fewer rings showing means less spare air, so a smaller squeeze is enough",
+   "why": "fx-FL-3-1, judges G r1 #23, M #8"
+  },
+  {
+   "id": "fx1_rings_decide",
+   "page": 9,
+   "regex": "(?i)The rings decide, not the diver's number",
+   "why": "fx-FL-3-1, judges R #14, E #20"
+  },
+  {
+   "id": "fx1_wrong_guess",
+   "page": 9,
+   "regex": "(?i)My wrong guess stays in my Logbook",
+   "why": "fx-FL-3-1, judges R #14, E #20"
+  },
+  {
+   "id": "fx1_photo",
+   "page": 10,
+   "regex": "(?i)Old photo: Ines at her bus garage",
+   "why": "fx-FL-3-1, judges R #15, D #54; fx-FL-3-2: D r2 #6, E #18, R #52 (caption matches the drawing; working, not hurt)"
+  },
+  {
+   "id": "fx1_bus_up",
+   "page": 10,
+   "regex": "(?i)One post holds the bus up",
+   "why": "fx-FL-3-1, judge R #15"
+  },
+  {
+   "id": "fx2_K1_halfline_expect",
+   "page": 8,
+   "regex": "(?i)then half a line at a time \\(one line is about 0\\.2 ml",
+   "why": "fx-FL-3-2: K r2 #1"
+  },
+  {
+   "id": "fx2_K2_syringe_5ml",
+   "page": 2,
+   "regex": "(?i)Use a 5 ml syringe: lines every 0\\.5 ml move too much air",
+   "why": "fx-FL-3-2: K r2 #2, B #11 (kit tile: syringe 5 ml (0.2 ml lines))"
+  },
+  {
+   "id": "fx2_K3_carry",
+   "page": 7,
+   "regex": "(?i)carries each diver straight up, hole down, finger on the hole; at the neck, the finger comes away\\. Never tip it",
+   "why": "fx-FL-3-2: K r2 #3"
+  },
+  {
+   "id": "fx2_K3_fixrow",
+   "page": 7,
+   "regex": "(?i)Rings changed in the bottle\\?.{0,40}set it again in the jug.{0,20}hole down",
+   "why": "fx-FL-3-2: K r2 #3"
+  },
+  {
+   "id": "fx2_K3_step23",
+   "page": 8,
+   "regex": "(?i)lowers them in, hole down, finger on the hole\\. Never tip them",
+   "why": "fx-FL-3-2: K r2 #3"
+  },
+  {
+   "id": "fx2_M9_bigair",
+   "page": 8,
+   "regex": "(?i)floats high: the whole stem and a little of the body out",
+   "why": "fx-FL-3-2: M r2 #9"
+  },
+  {
+   "id": "fx2_M10_check",
+   "page": 11,
+   "regex": "(?i)Water hardly squashes\\. So squeezing the bottle pushes harder on the water everywhere inside it, right up into each diver's hole",
+   "why": "fx-FL-3-2: M r2 #10"
+  },
+  {
+   "id": "fx2_M8_bottles",
+   "page": 12,
+   "regex": "(?i)Shut bottles\\.",
+   "why": "fx-FL-3-2: M r2 #8 (no sponge tile)"
+  },
+  {
+   "id": "fx2_B12_marker_optional",
+   "page": 2,
+   "regex": "(?i)Evening before \\(optional\\)",
+   "why": "fx-FL-3-2: B r2 #12"
+  },
+  {
+   "id": "fx2_G14_own_race",
+   "page": 11,
+   "regex": "(?i)Say your idea first: why did diver 3 go down first\\?",
+   "why": "fx-FL-3-2: G r2 #14"
+  },
+  {
+   "id": "fx2_G14_rings",
+   "page": 11,
+   "regex": "(?i)Fewest rings: a small squeeze is enough",
+   "why": "fx-FL-3-2: G r2 #14"
+  },
+  {
+   "id": "fx2_R17_step5",
+   "page": 6,
+   "regex": "(?i)6–8: at step 5, a grown-up holds the diver",
+   "why": "fx-FL-3-2: R r2 #17"
+  },
+  {
+   "id": "fx2_C21_watch_all",
+   "page": 8,
+   "regex": "(?i)Watch all three divers",
+   "why": "fx-FL-3-2: C r2 #21"
+  },
+  {
+   "id": "fx2_N24_diver1",
+   "page": 8,
+   "regex": "(?i)That is fine: do not let air out of it",
+   "why": "fx-FL-3-2: N r2 #24"
+  },
+  {
+   "id": "fx2_E19_bottle",
+   "page": 12,
+   "regex": "(?i)What is inside the bottle\\?",
+   "why": "fx-FL-3-2: E r2 #19"
+  },
+  {
+   "id": "fx2_G13_idea_before",
+   "page": 8,
+   "regex": "(?i)Why did that diver go first\\? Say your idea",
+   "why": "fx-FL-3-2: G r2 #13 option 2: the child says an idea before panel 17 gives the mechanism"
+  },
+  {
+   "id": "fx3_K1_mid_rings",
+   "page": 8,
+   "regex": "(?i)Diver 1 needs 3, water between rings, not on one",
+   "why": "fx-FL-3-3, judge K r3 #1"
+  },
+  {
+   "id": "fx3_K2_fill_wide",
+   "page": 6,
+   "regex": "(?i)fills the bottle nearly full, to just below where it starts to narrow",
+   "why": "fx-FL-3-3, judge K r3 #2; fx-FL-3-4, K r4 #2"
+  },
+  {
+   "id": "fx3_K2_crowd_row",
+   "page": 7,
+   "regex": "(?i)adds water to where it narrows; cap on tight",
+   "why": "fx-FL-3-3, judge K r3 #2"
+  },
+  {
+   "id": "fx3_K3_bottle_first",
+   "page": 7,
+   "regex": "(?is)stays down, even when you let go\\?.{0,20}In the bottle\\? Pour it out first \\(step 15\\).{0,400}however hard you squeeze\\?.{0,20}In the bottle\\? Pour it out first \\(step 15\\)",
+   "why": "fx-FL-3-3, judge K r3 #3"
+  },
+  {
+   "id": "fx3_M10_same_weight",
+   "page": 11,
+   "regex": "(?i)The diver weighs the same\\. It takes up \\*?\\*?less room",
+   "why": "fx-FL-3-3, judge M r3 #10 (also p10 panel 17 caption)"
+  },
+  {
+   "id": "fx3_M10_same_weight_comic",
+   "page": 10,
+   "regex": "(?i)The diver weighs the same\\. It takes up less room, so it sinks",
+   "why": "fx-FL-3-3, judge M r3 #10"
+  },
+  {
+   "id": "fx3_N_no_diver_named",
+   "page": 2,
+   "regex": "(?i)Next day: \"Why did that diver go first\\?\"",
+   "why": "fx-FL-3-3, judge N r3 #18"
+  },
+  {
+   "id": "fx3_N_step_in",
+   "page": 2,
+   "regex": "(?i)Step in for safety or a stuck syringe push: needed help is no give-away\\. Other ways are fine",
+   "why": "fx-FL-3-3, judge N r3 #19"
+  },
+  {
+   "id": "fx3_P_adult_sets",
+   "page": 8,
+   "regex": "(?i)Both age groups: a grown-up pushes the syringe and lets air out",
+   "why": "fx-FL-3-3, judge P r3 #11 option b"
+  },
+  {
+   "id": "fx4_K1_tip_row",
+   "page": 7,
+   "regex": "(?i)will not dive however hard you squeeze\\?.{0,80}tip it slowly from hole down towards flat",
+   "why": "fx-FL-3-4, K r4 #1 (blocking)"
+  },
+  {
+   "id": "fx4_K2_no_effect_row",
+   "page": 7,
+   "regex": "(?i)Squeezing does almost nothing, or divers crowd or tilt\\?\\*?\\*? Cap tight\\. Water just where the bottle starts to narrow: the divers float apart and a squeeze still works",
+   "why": "fx-FL-3-4, K r4 #2 (blocking)"
+  },
+  {
+   "id": "fx4_K2_session_day",
+   "page": 2,
+   "regex": "(?i)Session day:\\*?\\*? fill the bottle nearly full \\(step 1\\)",
+   "why": "fx-FL-3-4, K r4 #2 (blocking)"
+  },
+  {
+   "id": "fx4_D4_ring_legend",
+   "page": 6,
+   "regex": "(?i)Each ring is a little mark on the stem\\. Count them from the tip",
+   "why": "fx-FL-3-4, D r4 #4 (blocking): figure rule in figures.json rings.svg (arrows diver_3.bottom_hole, diver_3.dot_2; labels 'hole', 'dots = diver number')"
+  },
+  {
+   "id": "fx4_N12_try_too_optional",
+   "page": 2,
+   "regex": "(?i)Try this too is optional, about 10 min",
+   "why": "fx-FL-3-4, N r4 #12"
+  },
+  {
+   "id": "fx5_K4_finger_header",
+   "page": 7,
+   "regex": "(?i)finger on the hole; at the neck, the finger comes away",
+   "why": "fx-FL-3-5, K r5 #4 (blocking)"
+  },
+  {
+   "id": "fx5_K4_step11",
+   "page": 7,
+   "regex": "(?i)11\\. A grown-up lowers both in, hole down, finger on the hole",
+   "why": "fx-FL-3-5, K r5 #4 (blocking)"
+  },
+  {
+   "id": "fx5_K4_fixrow",
+   "page": 7,
+   "regex": "(?i)Rings changed in the bottle\\?.{0,40}set it again in the jug\\. Carry it hole down, finger on the hole",
+   "why": "fx-FL-3-5, K r5 #4 (blocking)"
+  },
+  {
+   "id": "fx5_D7_step12",
+   "page": 7,
+   "regex": "(?i)12\\. A grown-up adds water to where it narrows; cap on tight",
+   "why": "fx-FL-3-5, D r5 #7 (pictured level step; figure try-12.svg fill_cap_fig)"
+  },
+  {
+   "id": "fx5_D7_step24",
+   "page": 8,
+   "regex": "(?i)24\\. A grown-\\s?up adds water to where it narrows; cap on tight",
+   "why": "fx-FL-3-5, D r5 #7 (figure try-24.svg fill_cap_fig)"
+  },
+  {
+   "id": "fx6_F1_tip_cap",
+   "page": 2,
+   "regex": "(?i)take the tip cap off before the session and put it away",
+   "why": "fx-FL-3-6, F r6 #1 (blocking): spec section 9, F13"
+  },
+  {
+   "id": "fx6_D6_dots20",
+   "page": 12,
+   "regex": "(?i)Join the dots from 1 to 20",
+   "why": "fx-FL-3-6, D r6 #6: the smaller diver (0.55 x) with 20 dots about 5 mm apart"
+  },
+  {
+   "id": "fx7_B5_reprint",
+   "page": 2,
+   "regex": "(?i)reprint \\(one diver: about 12 g, about 30 min\\)",
+   "why": "fx-FL-3-7, B r7 #5 (blocking)"
+  },
+  {
+   "id": "fx7_B7_say_or_write",
+   "page": 11,
+   "regex": "(?i)Say or write yours first",
+   "why": "fx-FL-3-7, B r7 #7 (blocking; HUMAN_DIRECTIVES 12)"
+  },
+  {
+   "id": "fx7_K8_neck",
+   "page": 7,
+   "regex": "(?i)finger on the hole; at the neck, the finger comes away",
+   "why": "fx-FL-3-7, K r7 #8 + N r7 #16"
+  },
+  {
+   "id": "fx8_B2_bottle_1p5",
+   "page": 2,
+   "regex": "1\\.5 L",
+   "why": "fx-FL-3-8, B r8 #2 (blocking): the bottle is 1.5 L everywhere (the size model.py checks); never '1-1.5 L'"
+  }
+ ],
+ "story_rules": [
+  "Every story scene with water deeper than a basin (the jug, the full bottle, the sink), a tool (the syringe) or a hazard shows a grown-up (Ines or Rosa) within reach; page 2 names each (story_hazards).",
+  "No words drawn into comic art: every word is a Panel.say bubble, a caption or fx (retro R1, LESSONS 7, 30).",
+  "Teo squeezes with both hands round the bottle, never with a foot, a tool or sitting on it.",
+  "The syringe only ever pushes air into a diver under the water; it is never put on the bottle or blocked with a finger.",
+  "Characters never say 'spare air', 'squash', 'bubble gets smaller' or 'pressure' before page 9."
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "choice_set_rule": "Cards A, B, C show the same capped bottle with the same three divers drawn the same size, two hands squeezing: A diver 1 at the bottom, 2 and 3 at the top; B all three at the bottom; C diver 3 at the bottom, 1 and 2 at the top. Divers are told apart by their dots only; rings are not drawn differently between cards; a letter and at most three words per card.",
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover picture (Pia's bottle with the three numbered divers floating apart, hands on it; no race: fx-FL-3-5, D r5 #8)",
+    "explorers_question",
+    "facts strip",
+    "POE icons"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom tiles (diver 1, 2, 3 x1)",
+    "print_pack",
+    "needed_row",
+    "nice_row",
+    "printer_adult",
+    "slicer_solid",
+    "clear_prints",
+    "test_fit",
+    "leak_test",
+    "mark_darken",
+    "set_divers_68",
+    "fill_level",
+    "supervision",
+    "you_do",
+    "child_does",
+    "small_parts",
+    "keep_small",
+    "under3",
+    "inspect",
+    "bin_broken",
+    "stop_if",
+    "spill",
+    "spill_paper_under",
+    "water_plastic",
+    "squeeze_hands",
+    "syringe_air",
+    "story_hazards",
+    "nobody_drinks",
+    "essential_optional",
+    "pause_point",
+    "cleanup_keep",
+    "ask_dont_tell",
+    "explain_first",
+    "link_back"
+   ],
+   "optional": [
+    "why a fizzy-drink bottle (priority 1)",
+    "decoration note (priority 2)"
+   ]
+  },
+  "3": {
+   "required": [
+    "panels 1-4: Pia's fish dives and rises; Signora Rosa's soft squeeze does nothing; weak hands; one that goes down and comes back up",
+    "names_p3",
+    "rosa_named"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "panels 5-8: Ines's question; Ines prints three divers; recall; rings and 'count the rings above the water'; the divers showing 3, 2, 1 rings with Ines beside the jug"
+   ],
+   "optional": [
+    "Coil reaction (priority 1)"
+   ]
+  },
+  "5": {
+   "required": [
+    "panels 9-12: race question, Guess-then-Go, three guesses held by the guessers, fist-tap, hand-off",
+    "guess_first"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "Get ready steps 1-5, one action each, parts strip xN, no characters",
+    "ring_intro",
+    "air_start"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "Try it 1 contrast in the jug (try_first)",
+    "Try it 2 the same two in the bottle (result hidden)",
+    "if_it_doesnt_work (every failure row)",
+    "say_or_write_7"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "Try it 3 set diver 1, 2, 3 to 3, 2, 1 rings",
+    "adult_sets_68",
+    "Try it 4 race (race_question; result hidden)",
+    "9-12 Logbook with Mira's first row (rings only)",
+    "say_or_write_row",
+    "expect",
+    "upside_down_expect"
+   ],
+   "optional": [
+    "9-12 repeat note (priority 1)"
+   ]
+  },
+  "9": {
+   "required": [
+    "panels 13-16: Teo's full diver stays down, Pia's air diver won't dive, in_between, set again; race reveal; rub_out; Teo's gentle squeeze with the Looker"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "panels 17-20: why_68_story, resolution (Rosa's diver at 1 ring dives and rises), next pull"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "congratulations",
+    "mark_map",
+    "say_idea_first",
+    "why diagrams (two)",
+    "why <= 2 sentences",
+    "9-12 CER (cer_first)",
+    "try_too_68",
+    "try_too_912",
+    "show_someone",
+    "show_grownup"
+   ],
+   "optional": [
+    "choose your own mark (priority 1)"
+   ]
+  },
+  "12": {
+   "required": [
+    "everyday life 4 tiles",
+    "activity J join-the-dots: the diver in the bottle (kitchen sink, Teo's hands on the bottle, a grown-up beside him)",
+    "join_dots"
+   ],
+   "optional": []
+  }
+ },
+ "page12": {
+  "type": "J",
+  "scene": "kitchen sink, Teo's hands on the bottle, a grown-up beside him",
+  "what": "join the dots to find the diver in the bottle"
+ },
+ "depends_on": [
+  {
+   "quantity": "BODY_D 18 mm (passes a fizzy-drink bottle neck of at least 21 mm: object we do not print; NECK_BORE_MIN 21, not verified)",
+   "used_in": [
+    "p2 test_fit",
+    "failure row neck",
+    "p6 figures",
+    "A1MINI_FITS body_in_bottle_neck (meets: bought: fizzy-drink bottle neck)"
+   ]
+  },
+  {
+   "quantity": "HOLE_D 6 mm through the 26 mm solid bottom (syringe tip about 4 mm: object we do not print)",
+   "used_in": [
+    "p6 step 5 figure",
+    "A1MINI_FITS syringe_tip_hole (meets: bought: needle-free syringe tip)"
+   ]
+  },
+  {
+   "quantity": "STEM_D 7 mm, RING_PITCH 3 mm, 5 rings counted from the tip",
+   "used_in": [
+    "ml per ring (about 0.11) and kPa per ring (about 4.5) in oracle.json and model.py",
+    "p4, p6-p8 ring figures",
+    "p8 What to expect",
+    "p11 try_too_912 (rings 1-4)"
+   ]
+  },
+  {
+   "quantity": "solid PLA volume 10.03 ml (CAD) and density -> neutral air va_n 2.43 ml (oracle.json va_n_ml)",
+   "used_in": [
+    "p6 step 5 'push in about 2 ml'",
+    "measurements air_start (2)",
+    "model.py vp_ml",
+    "print grams (12.4 g each)"
+   ]
+  },
+  {
+   "quantity": "air space Ø13 with a 40° cone roof above the 26 mm solid bottom: holds 3.44 ml; 5 ml from the syringe fills it and the rest bubbles out of the hole",
+   "used_in": [
+    "Try it 1 (5 ml of air: the big-bubble diver floats high, the whole stem and about 4 mm of the body out; needs about 42 kPa to dive: will not dive)",
+    "failure row too_much_air",
+    "failure row on_side (a full air space still floats upright on the CAD)"
+   ]
+  },
+  {
+   "quantity": "dots 1, 2, 3 on the body",
+   "used_in": [
+    "p2 bom tiles",
+    "p4, p8 labels",
+    "choice cards A-C",
+    "cad/parts.json"
+   ]
+  },
+  {
+   "quantity": "bottle fill level: nearly full, then with the divers in add or pour out until they float side by side, not touching (fx-FL-3-4, K r4 #2)",
+   "used_in": [
+    "p2 fill_level (Session day)",
+    "p6 step 1",
+    "failure rows no_effect and crowd",
+    "model.py head_ml, depth_cm (design values)"
+   ]
+  },
+  {
+   "quantity": "rings_drop (gentle 5 kPa squeeze, oracle.json rings_drop_model 1.23 -> 1 ring)",
+   "used_in": [
+    "p8 What to expect",
+    "p9 Teo's Looker panel"
+   ]
+  },
+  {
+   "quantity": "BOTTOM_H 26 mm solid bottom (the weight low): righting arm > 0 at 5-20° tilt in every state shown (oracle.json upright_righting_arm_mm)",
+   "used_in": [
+    "p4, p6-p8 and p9-p10 pictures: divers float upright",
+    "Try it 1 big-bubble diver upright",
+    "failure row on_side",
+    "spec §8 diver row"
+   ]
+  },
+  {
+   "quantity": "squeeze to dive per rings showing (oracle.json dp_sink_kpa: about 6.7, 11.2, 15.6 kPa for 1, 2, 3 rings)",
+   "used_in": [
+    "answer order (diver 3, 2, 1)",
+    "p8 What to expect",
+    "expected.md verdicts"
+   ]
+  }
+ ],
+ "glossary": {
+  "diver": [
+   "capsule",
+   "cartesian",
+   "float toy",
+   "bobber"
+  ],
+  "rings showing": [
+   "notches",
+   "grooves",
+   "ticks"
+  ],
+  "set": [
+   "trim",
+   "trimmed",
+   "trimming",
+   "tune",
+   "ballast"
+  ],
+  "stem": [
+   "snorkel",
+   "spike",
+   "mast"
+  ],
+  "jug": [
+   "cup",
+   "bowl",
+   "beaker"
+  ],
+  "squeeze": [
+   "crush",
+   "squish"
+  ],
+  "spare air": [
+   "extra air",
+   "leftover air",
+   "buoyancy"
+  ],
+  "air bubble": [
+   "air pocket",
+   "air space"
+  ]
+ },
+ "glossary_note": "'fish' is Pia's toy in the hook (the FL-2 Next Pull object, itself a diver): p4 says 'Pia's fish is a diver' once, and the printed parts are always divers. 'sink' is the ordinary verb (the full diver sinks in the jug); 'dive' is going down in the bottle under a squeeze. 'spare air' is a mechanism token: first said on p9 or later. 'air space' is banned in child text (it is the CAD's word for the cavity); page 2 may use it. 'neck' is the bottle's neck only.",
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "a day or more before the session",
+   "regex": "(?i)Printing is a grown-?\\s?up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit_neck",
+   "when": "right after printing, so a reprint is done before session day (2 min)",
+   "regex": "(?i)Test fit \\(2 min"
+  },
+  {
+   "id": "leak_test",
+   "when": "right after printing (2 min, then 10 minutes of waiting)",
+   "regex": "(?i)Leak test"
+  },
+  {
+   "id": "mark_darken",
+   "when": "the evening before, if the print is one colour (3 min)",
+   "regex": "(?i)marker (over|into) the rings"
+  },
+  {
+   "id": "fill_bottle",
+   "when": "session day, just before the start (3 min)",
+   "regex": "(?i)fill the bottle nearly full"
+  },
+  {
+   "id": "set_divers_68",
+   "when": "session day, at Try it 3 (both bands since fx-FL-3-3, 10 min)",
+   "regex": "(?i)you set the divers"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential:"
+  },
+  {
+   "id": "pause_point",
+   "when": "during the session",
+   "regex": "(?i)(Need a pause|Pause)\\?"
+  },
+  {
+   "id": "keep_parts",
+   "when": "after the session",
+   "regex": "(?i)keep the (three )?divers"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "squash",
+   "text": "Squeezing the bottle makes the air bubble in each diver smaller. Water hardly squashes at all.",
+   "true_for": [
+    "d1_3rings",
+    "d2_2rings",
+    "d3_1ring",
+    "big_air"
+   ],
+   "false_for": [
+    "full_0 (no bubble to squash)"
+   ]
+  },
+  {
+   "id": "less_room",
+   "text": "A smaller bubble means the diver takes up less room. Its plastic weighs the same, so it sits lower.",
+   "true_for": [
+    "d1_3rings",
+    "d2_2rings",
+    "d3_1ring",
+    "big_air"
+   ],
+   "false_for": [
+    "full_0"
+   ],
+   "note": "the body is plastic plus bubble; the water in the air space is counted as outside water"
+  },
+  {
+   "id": "why_68",
+   "text": "The squeeze makes the bubble smaller. Now the diver takes up less room, so it sinks.",
+   "true_for": [
+    "d1_3rings",
+    "d2_2rings",
+    "d3_1ring (each once the squeeze is hard enough)"
+   ],
+   "false_for": [
+    "big_air (never hard enough for a hand)",
+    "full_0 (sinks without a squeeze)"
+   ],
+   "note": "6-8 why, two sentences of at most 12 words; said by Teo on p10 and on p11"
+  },
+  {
+   "id": "order",
+   "text": "The fewer rings showing, the less spare air, so a smaller squeeze sends it down.",
+   "true_for": [
+    "d1_3rings",
+    "d2_2rings",
+    "d3_1ring"
+   ],
+   "false_for": [
+    "full_0 (already down)"
+   ],
+   "note": "9-12 reasoning, after the test only"
+  },
+  {
+   "id": "rise",
+   "text": "Let go, and the bubble grows back. The diver rises again.",
+   "true_for": [
+    "d1_3rings",
+    "d2_2rings",
+    "d3_1ring"
+   ],
+   "false_for": [
+    "full_0 (no bubble)",
+    "big_air (never went down)"
+   ],
+   "note": "model: a 1-ring diver has about 4.7 kPa to spare at the bottom of a 27 cm column"
+  },
+  {
+   "id": "deeper",
+   "text": "Deeper down, the water squashes the bubble a little more, so a diver that has started down keeps going.",
+   "true_for": [
+    "d1_3rings",
+    "d2_2rings",
+    "d3_1ring",
+    "big_air"
+   ],
+   "false_for": [
+    "full_0"
+   ],
+   "note": "9-12 only (p11 or the Grown-up check); explains why one with almost no spare air may stay down"
+  }
+ ],
+ "contract_log": [
+  "s1-FL-3 (2026-11-27): first contract, from the stage-1 spec (ring-stem divers, race of 3/2/1 rings, Signora Rosa's soft squeeze as the story need); lessons of FL-1, FL-2, MA-2 applied from the start: page-2 under-3s sentence, You do / The child does, spill line, Stop if, who keeps small parts, story-world hazards, paper not towel, child explains first, 9-12 chooses the variable in Try this too, no words in comic art.",
+  "s3-FL-3 (2026-11-27): reconciled with the as-built CAD (s2a-FL-3: 26 mm solid bottom, air space 3.44 ml, upright in every state). failure_rows.on_side: the old cause and recovery ('bubble too big': let a little air out; push the air in hole down) contradicted oracle upright_righting_arm_mm (a full air space floats upright); recovery now 'tap it under the water to free a stuck bubble; still on its side? water in the plastic: a grown-up prints a new one', with a cause field. symptom and fix_regex unchanged.",
+  "2026-11-27 fx-FL-3-1: recall rewritten (R/E/P r1), paper to Nice to have (B r1), 6-8 session 45 min with the divers set at Try it 3 (K/P/C r1), difficulty 2 (P r1), regexes recall/link_back/spill_paper_under/adult_sets_68 updated, 23 fx1_* regression lines added",
+  "2026-11-27 fx-FL-3-2: regexes for steps 19 (half a line) and the Logbook (column) updated; 15 fx2_* required lines added; syringe now 5 ml with 0.2 ml lines (kit tile, p6 strip, p2).",
+  "fx-FL-3-3 (2026-11-27): P r3 #11 option b (grown-up sets the divers for both bands): set_divers_68, fx1_set_at_try3, adult_sets_68 regexes and the adult_prep set_divers_68 row updated; 9 regression lines fx3_* added.",
+  "fx-FL-3-4 (2026-11-28): rework cycle pass 1 after round 4. K r4 #1 (tip slowly towards flat, turn back at one bubble; step 20 redrawn at 70 deg), K r4 #2 (one fill rule seen with the divers in; no fixed 2 cm: fill_level, fx3_K2_fill_wide, adult_prep fill_bottle, depends_on, failure_rows no_effect), K r4 #3 (Needs a human bench list in print_notes and spec), D r4 #4-#6 (figure fixes, no text), N r4 #12 (essential_optional regex). 5 fx4_* regression lines added.",
+  "fx-FL-3-6 (2026-11-28): rework pass 3 after round 6. F r6 #1 (syringe tip cap named on p2; small_parts and keep_small regexes updated, fx6_F1_tip_cap added); D r6 #4-#6 and Q r6 #7 figure fixes (4 fx6_* figure rules); activity 24 -> 20 dots (fx6_D6_dots20). K r6 #2 and #3 not applied: no room on p7 and p8 (reported to the orchestrator).",
+  "2026-11-29 fx-FL-3-7: syringe qty 5 ml with 0.2 ml lines (B r7 #4); fx5_K4_finger_header and fx2_K3_carry now 'at the neck' (K r7 #8, N r7 #16); 3 fx7_* required lines; figure rules fx7_D1/D2/D3."
+ ],
+ "figure_rules": [
+  {
+   "id": "fx5_D6_apart",
+   "figures": [
+    "try-23.svg",
+    "try-24.svg",
+    "try-25.svg",
+    "try-26.svg",
+    "cover.svg",
+    "comic-*.svg"
+   ],
+   "rule": "floating divers drawn apart: make_figs.top_divers / make_comic.top3 centres 29 mm (11 mm gap between 18 mm bodies)",
+   "why": "fx-FL-3-5, D r5 #6"
+  },
+  {
+   "id": "fx5_D8_cover",
+   "figures": [
+    "cover.svg"
+   ],
+   "rule": "cover bottle holds the three numbered divers (top3), not the fish",
+   "why": "fx-FL-3-5, D r5 #8"
+  },
+  {
+   "id": "fx5_K5_fill",
+   "figures": [
+    "figlib.water_z"
+   ],
+   "rule": "water drawn just where the bottle starts to narrow (B_WATER = shoulder start + 4 mm); model.py head_ml 220, depth_cm 24.4",
+   "why": "fx-FL-3-5, K r5 #5"
+  },
+  {
+   "id": "fx6_Q7_finger_hole",
+   "figures": [
+    "try-11.svg",
+    "try-23.svg"
+   ],
+   "rule": "the diver going into the neck is held from below, hole down and stem up, a fingertip covering the bottom hole (make_figs.finger_hole), with a round close-up of the fingertip on the hole; no hand on the stem tip",
+   "why": "fx-FL-3-6, Q r6 #7 (blocking)"
+  },
+  {
+   "id": "fx6_D4_step5",
+   "figures": [
+    "step-5.svg"
+   ],
+   "rule": "syringe tip points up into the hole on the diver's bottom face (40 deg from upright: the 5 ml syringe and the diver do not fit upright in 10 cm of water); amount shown as the arrow label 'push about 2 ml' along the barrel, no leader to a barrel line; round close-up of the air pocket",
+   "why": "fx-FL-3-6, D r6 #4 (blocking)"
+  },
+  {
+   "id": "fx6_D5_panel17",
+   "figures": [
+    "comic-5.svg"
+   ],
+   "rule": "panel 17: Teo in a standard assets.svg pose (teo-build-l), the bottle held at his hands with both hands round it, inward squeeze arrows (figlib.squeeze_marks); no redrawn arm (teo_hold not used)",
+   "why": "fx-FL-3-6, D r6 #5 (blocking)"
+  },
+  {
+   "id": "fx6_D6_activity",
+   "figures": [
+    "activity.svg"
+   ],
+   "rule": "join-the-dots diver at 0.55 x (about half the bottle's water height), 3 rings above the waterline, rings drawn light on the stem, 20 dots; 'Start' inside the bottle clear of its outline; Teo in teo-build-l with both hands at the bottle's side",
+   "why": "fx-FL-3-6, D r6 #6 (blocking)"
+  },
+  {
+   "id": "fx7_D1_why_zoom",
+   "figures": [
+    "why-squeezed.svg"
+   ],
+   "rule": "the squeezed bubble keeps its true size (p0/(p0+dp), about 86 %); a round close-up shows the dashed line where the loose bubble ended, an up arrow to the smaller bubble's edge, and the label 'smaller'",
+   "why": "fx-FL-3-7, D r7 #1 (accuracy rule: size kept)"
+  },
+  {
+   "id": "fx7_D2_guess_zoom",
+   "figures": [
+    "guess-a.svg",
+    "guess-c.svg"
+   ],
+   "rule": "zoom circle under the right-hand arrows beside the bottle base; both hands and both pairs of inward arrows visible on A, B and C; the three cards the same size",
+   "why": "fx-FL-3-7, D r7 #2"
+  },
+  {
+   "id": "fx7_D3_join_dots",
+   "figures": [
+    "activity.svg"
+   ],
+   "rule": "diver drawn 0.95 x (about 17 x 70 mm); dots >= 6 mm apart (5.99 measured); every number inside the bottle, >= 1 mm from every other number and clear of the bottle outline, waterline and ring strokes (make_comic.relabel); Teo's two hands on the bottle, his hair clear of its outline",
+   "why": "fx-FL-3-7, D r7 #3 + R r7 #9"
+  },
+  {
+   "id": "fx8_Q1_waterline_behind",
+   "figures": [
+    "cover.svg",
+    "comic-*.svg",
+    "step-*.svg",
+    "try-*.svg",
+    "guess-*.svg",
+    "whoswho.svg"
+   ],
+   "rule": "figlib.bottle and figlib.jug draw the water surface line BEHIND the divers (before `front`), width figlib.waterline_w (<= 0.4 ring pitch, >= 0.2 mm), colour WATERLINE; at fl_3.waterline_rings(n) exactly n rings show above it and none is covered",
+   "why": "fx-FL-3-8, Q r8 #1 (blocking)"
+  },
+  {
+   "id": "fx9_Q_tip_past_flat",
+   "figures": [
+    "try-20.svg"
+   ],
+   "rule": "step 20: the diver is drawn tipped just past flat (tilt 100 deg in make_figs.tip_fig): the hole end a little ABOVE the stem end, the one bubble leaving the hole; air only leaves the 6 mm channel at or past flat (CAD), as the figure title says",
+   "why": "fx-FL-3-9, Q r9 (blocking)"
+  }
+ ]
+}

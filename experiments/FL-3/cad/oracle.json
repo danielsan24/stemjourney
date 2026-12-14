@@ -1,0 +1,118 @@
+{
+ "air_start": 2,
+ "rings_drop": 1,
+ "rings_drop_model": 1.23,
+ "va_n_ml": 2.43,
+ "vp_ml": 10.033,
+ "solid_grams_each": 12.4,
+ "cavity_full_ml": 3.44,
+ "stem_area_eff_mm2": 35.79,
+ "ml_per_ring": 0.107,
+ "spare_ml": {
+  "1": 0.161,
+  "2": 0.269,
+  "3": 0.376,
+  "4": 0.483
+ },
+ "air_ml_at_rings": {
+  "1": 2.59,
+  "2": 2.7,
+  "3": 2.81
+ },
+ "dp_sink_kpa": {
+  "1": 6.7,
+  "2": 11.2,
+  "3": 15.6
+ },
+ "kpa_per_ring": 4.5,
+ "first_dive_order_rings": [
+  1,
+  2,
+  3
+ ],
+ "first_dive_order_divers": [
+  3,
+  2,
+  1
+ ],
+ "rise_margin_1ring_kpa": 4.3,
+ "rise_margin_0ring_kpa": -2.4,
+ "full_net_pull_g": 2.43,
+ "big_bubble_air_ml": 3.44,
+ "big_bubble_body_out_mm": 3.8,
+ "big_bubble_dive_kpa": 41.8,
+ "upright_righting_arm_mm": {
+  "neutral_submerged": {
+   "5.0": 0.278,
+   "10.0": 0.552,
+   "20.0": 1.084
+  },
+  "rings_1": {
+   "5.0": 0.235,
+   "10.0": 0.467,
+   "20.0": 0.916
+  },
+  "rings_2": {
+   "5.0": 0.208,
+   "10.0": 0.413,
+   "20.0": 0.81
+  },
+  "rings_3": {
+   "5.0": 0.182,
+   "10.0": 0.362,
+   "20.0": 0.71
+  },
+  "rings_4": {
+   "5.0": 0.159,
+   "10.0": 0.315,
+   "20.0": 0.617
+  },
+  "big_bubble": {
+   "5.0": 0.084,
+   "10.0": 0.167,
+   "20.0": 0.331
+  }
+ },
+ "printed_g_estimate": 37.3,
+ "printed_h_estimate": 1.19,
+ "neck_clearance_mm": 3.0,
+ "profile_race": [
+  "squeeze slowly",
+  "1-ring diver dives",
+  "2-ring diver dives",
+  "3-ring diver dives (or not, for a soft squeeze)",
+  "let go",
+  "all rise"
+ ],
+ "profile_full_diver": [
+  "let go in the jug",
+  "sinks",
+  "stays down"
+ ],
+ "profile_big_bubble": [
+  "let go in the jug",
+  "floats with its body out",
+  "will not dive when squeezed"
+ ],
+ "evidence_rows": [
+  {
+   "diver": 1,
+   "rings": 3,
+   "squeeze_kpa_model": 15.6,
+   "order": 3
+  },
+  {
+   "diver": 2,
+   "rings": 2,
+   "squeeze_kpa_model": 11.2,
+   "order": 2
+  },
+  {
+   "diver": 3,
+   "rings": 1,
+   "squeeze_kpa_model": 6.7,
+   "order": 1
+  }
+ ],
+ "_note": "Computed by experiments/FL-3/cad/fl_3.py: vp_ml is diver 1's CAD solid volume (the three differ by under 0.5 % through their dots); spare_ml is the CAD volume above the waterline for n rings showing (between ring n and n + 1, counted from the tip); these replace the model's INPUTS and model.py (va_n, dp_sink, rings_drop, rise_margin) gives the rest. air_start is va_n rounded down to a whole ml (start low, then add); rings_drop is the 5 kPa gentle squeeze on a 3-ring diver, rounded. Upright: the diver tilted 5, 10 and 20 degrees, the bubble moved to the top of the tilted air space and the waterline found again; the righting arm (centre of the water pushed aside minus the plastic's centre of gravity, across) is positive in every state, from CAD volumes. Grams: solid (100 % infill) volume x 1.24 g/cm3; hours at 8 mm3/s + 0.15 h per plate (model estimate, no slicer)."
+}

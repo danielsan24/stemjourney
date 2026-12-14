@@ -1,0 +1,1691 @@
+{
+  "item": "FL-4",
+  "title": "Lift with Water",
+  "station": 10,
+  "next_station": 11,
+  "panels": 20,
+  "design": "version 5 (s1r5-FL-4, 2026-12-03): one water post. A 10 ml lift syringe stands tip down in a printed stand; a printed box rides on its plunger; a 20 cm tube full of water joins it to a hand syringe, thin (5 ml) or wide (20 ml). A plastic jug filled to 500 ml stands on the stand's two rails and keeps it steady.",
+  "concept": "Water carries a push down a tube: the water you push out of one syringe goes into the other, so the same 5 ml lifts the box the same height, whichever syringe pushes it.",
+  "explorers_question": "Thin syringe or wide syringe: which one lifts the box higher?",
+  "answer": {
+    "statement": "Both lift the box to the same line (about line 5 on the lift syringe); the wide syringe's plunger moves a much shorter way but needs a harder push.",
+    "tokens": [
+      "(?i)\\bsame line\\b",
+      "(?i)\\bjust as high\\b",
+      "(?i)\\bno difference\\b",
+      "(?i)\\bboth\\b[^.]{0,40}\\b(reach|reached|reaches|stop|stopped|stops)\\b[^.]{0,20}\\bline 5\\b",
+      "(?i)\\bsame height\\b",
+      "(?i)\\bas high as each other\\b"
+    ],
+    "mechanism_tokens": [
+      "(?i)\\bsame (amount of )?water\\b",
+      "(?i)\\b(5|five) ml\\b[^.]{0,30}\\b(in|out|goes|went|comes|came)\\b[^.]{0,30}\\b(5|five) ml\\b",
+      "(?i)\\bwater (can't|cannot|doesn't|does not|hardly|won't) (be )?squash",
+      "(?i)\\bwater (has|had) nowhere else to go\\b",
+      "(?i)\\b(volume|amount)\\b[^.]{0,30}\\bthe same\\b",
+      "(?i)\\bwhat goes in\\b[^.]{0,30}\\bcomes out\\b"
+    ],
+    "symbols": [
+      "lift-line5",
+      "lift-result",
+      "result-same",
+      "compare-lines"
+    ],
+    "reveal_page": 11,
+    "instruction_pages_may_show": "the lift syringe with its seal on line 0 before a push, the hand syringe on line 5, arrows for push and pull, the box moving up with an arrow, and a question mark at the lift's lines; never the line the lift's seal stops at after a push, and never two lifts side by side at one height"
+  },
+  "story_need": {
+    "problem": "Signora Rosa wants the club's water lift to carry her box up to the landing (the landing is line 5 on the lift). Her thumb is stiff and bends only a little, so she can push a plunger only a short way. The wide syringe's plunger moves a short way: will it still lift the box to the landing?",
+    "resolved_by": "the child's own result: the wide syringe lifts the box to the same line as the thin one, so Rosa can use the wide syringe and its short push",
+    "resolution_page": 12,
+    "resolution_regex": "(?i)(Rosa[^.]{0,120}wide syringe[^.]{0,120}landing|landing[^.]{0,120}Rosa[^.]{0,120}wide syringe)",
+    "setups": [
+      {
+        "id": "stiff_thumb",
+        "regex": "(?i)thumb[^.]{0,40}(stiff|bends only a little|short way)",
+        "page": 4
+      },
+      {
+        "id": "landing_line",
+        "regex": "(?i)landing[^.]{0,40}line 5",
+        "page": 5
+      },
+      {
+        "id": "wide_short_push",
+        "regex": "(?i)wide syringe[^.]{0,60}short",
+        "page": 5
+      }
+    ]
+  },
+  "guesses": [
+    {
+      "who": "teo",
+      "guess": "My guess: the wide one lifts it higher. It's bigger!",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)My guess: the wide one",
+      "reason_kind": "surface: size"
+    },
+    {
+      "who": "mira",
+      "guess": "My guess: the thin one lifts it higher. Its plunger goes further.",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)My guess: the thin one",
+      "reason_kind": "surface: how far the plunger moves"
+    },
+    {
+      "who": "pia",
+      "guess": "What if it's a tie? It's the same box.",
+      "right": true,
+      "page": 6,
+      "regex": "(?i)What if it's a tie",
+      "reason_kind": "surface: the box is the same (never the water)"
+    }
+  ],
+  "recall": {
+    "sentence": "Squeeze air, and it gets smaller.",
+    "regex": "(?i)Squeeze air, and it gets smaller",
+    "page": 11,
+    "who": "pia",
+    "link_back_prompt": "Grown-up check, Ask don't tell: 'What happens to air when you squeeze it?'",
+    "note": "FL-3 (air squashes); said when Teo sees the bubble from a dry tube. Only the air half is recalled: 'water hardly squashes' is a mechanism token."
+  },
+  "next_pull": "Coil looks at a screw-shaped shell by the rain tub: how could a turning shape carry water up? (FL-5)",
+  "parts": [
+    {
+      "id": "stand",
+      "name": "stand",
+      "qty": 1,
+      "role": "frame",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null,
+      "note": "as built (stage 2A, cad/parts.json): 168 x 100 x 167.6 mm, 56.7 g (model). Two rails (jug foot stands on them, 100 mm outer, 80 inner); a holder (open-front U) that the 10 ml lift syringe clicks into from the front past two ribs on springy fingers, its wings resting on the holder's top 98 mm up; lines 0 to 6 read through the open front; a tube clip in front of the tower that the tube is pressed down into; a box channel with two front lips and a gate at the top where the box goes in from the front; a top bar (two ledges) that stops the box at about lift line 8; variant letter M cut in the base"
+    },
+    {
+      "id": "box",
+      "name": "box",
+      "qty": 1,
+      "role": "moving",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": "stand's channel (two lips in front; in and out only through the gate at the top; the top bar stops it)",
+      "inspect_each_session": true,
+      "reused_from": null,
+      "note": "as built: 40 x 34 x 13 mm, 7.8 g (model); a round pocket underneath sits on the lift plunger's thumb rest; kept in the channel by the lips over lines 0 to 5.5; goes in and out through the gate"
+    }
+  ],
+  "bought": [
+    {
+      "item": "needle-free syringes",
+      "sizes_ml": [
+        5,
+        10,
+        20
+      ],
+      "roles": {
+        "5": "thin syringe (hand)",
+        "10": "lift syringe",
+        "20": "wide syringe (hand)"
+      },
+      "loaded": true
+    },
+    {
+      "item": "flexible tubing",
+      "size": "about 35 cm, cut by the grown-up with scissors the day before; aquarium air tube 4 mm inside, 6 mm outside (35 cm holds about 4.2 to 4.6 ml, under the 5 ml that steps 4-5 push through; build run 8, Q-053 (a))",
+      "loaded": true,
+      "note": "build run 8 (Q-053 (a)): 35 cm of 4 mm tube holds 4.2 to 4.6 ml (under the 5 ml push; 50 cm would hold 6.3 ml). The path the change (steps 16-17, join in the jug's water) needs with the lift in the holder and the tube in the clip: tip to clip up to 34 mm, clip up over the rim of a jug at most 16 cm tall (rim up to about 165 mm above the table, about 170 mm of tube with the 48 mm sideways run and the bend), down to 2 cm under the 500 ml surface (about 110 mm in a 1 litre jug whose 500 ml line is about half its 1 litre line), so about 315 mm: 35 cm leaves about 35 mm; a 17 cm jug leaves about 7 mm, too little (assumed jug shape, not measured). Was 50 cm of 3 mm tube (stage 2C fix s2cfix-r5-FL-4)",
+      "topup": "aquarium air tube 4/6 mm, a pack of about 3 m, 9.49 EUR (topups.csv, build run 8; the same pack serves BI-3 and BI-4)"
+    }
+  ],
+  "variants": [
+    {
+      "id": "paper_wrap",
+      "name": "paper strip",
+      "for": "the lift syringe wobbles in the stand",
+      "fix_regex": "(?i)strip of paper once round"
+    },
+    {
+      "id": "stand_S",
+      "name": "stand S",
+      "for": "the lift syringe still wobbles with one paper strip (a thin barrel; Week 1 syringe number 17.2 or smaller): print stand S before the next session",
+      "fix_regex": "(?i)\\bstand S\\b"
+    },
+    {
+      "id": "stand_L",
+      "name": "stand L",
+      "for": "the lift syringe does not click into the stand (Week 1 syringe number 18.2 or larger, or the printer prints holes small): print stand L before the next session",
+      "fix_regex": "(?i)\\bstand L\\b"
+    }
+  ],
+  "home": {
+    "needed": [
+      {
+        "item": "needle-free syringes",
+        "qty": "3: one 5 ml (thin), one 10 ml (lift, a numbered line for every 1 ml), one 20 ml (wide; thin and wide need only a line 5); clean, plungers moving smoothly; a screw-collar tip works: the tube goes onto the tip inside the collar"
+      },
+      {
+        "item": "aquarium air tube",
+        "qty": "top-up (build run 8, Q-053 (a), HUMAN_DIRECTIVES 31): aquarium air tube (airline tubing), 4 mm inside, 6 mm outside, a pack of about 3 m (any soft tube of that size works), tight on all three tips; the grown-up cuts 35 cm, no longer (35 cm holds 4.2 to 4.6 ml, under the 5 ml push; 50 cm would hold 6.3 ml); the rest stays with the grown-up as the spare; the same pack serves BI-3 and BI-4; experiments/FL-4/topups.csv",
+        "topup": true
+      },
+      {
+        "item": "measuring jug",
+        "qty": "1, plastic (not glass), 1 litre, with a 500 ml line, foot 90 to 150 mm across (stands on both rails), at most 16 cm tall (the 35 cm tube must reach into its water from the clip; build run 8); taller: a plastic food tub instead, at most 16 cm tall, foot 90 to 150 mm, 500 ml poured in from the jug (no purchase; page 2 Needed and page 3 test fit, fix-r8-FL-4-b)"
+      },
+      {
+        "item": "water",
+        "qty": "500 ml, from the tap"
+      },
+      {
+        "item": "ruler",
+        "qty": "1, mm (9-12)"
+      },
+      {
+        "item": "scissors",
+        "qty": "1 pair, for the grown-up only: cut the tube the day before; they stay with the grown-up (stage 4, s4-r5-FL-4: the only tool the booklet uses, now in the Needed list)"
+      }
+    ],
+    "nice": [
+      {
+        "item": "kitchen paper",
+        "why": "drips, or a cloth; one strip for a loose syringe (round 2, judge B: moved from Needed, the experiment does not fail without it)"
+      },
+      {
+        "item": "pencils",
+        "why": "write, or say it"
+      },
+      {
+        "item": "journey map",
+        "why": "mark circle 10"
+      },
+      {
+        "item": "markers",
+        "why": "map and last page"
+      },
+      {
+        "item": "yoghurt pots",
+        "why": "keep the parts"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "lift_line",
+      "what": "line the lift syringe's seal reaches after either hand syringe is pushed from line 5 right in",
+      "unit": "ml",
+      "tolerance": 0.5,
+      "booklet_regex": "(?i)lift's seal reaches about line (\\d)",
+      "page": 10,
+      "model": "lift_thin, lift_wide (expected.md)"
+    },
+    {
+      "id": "box_rise_low",
+      "what": "box rise, low end",
+      "unit": "mm",
+      "tolerance": 2.0,
+      "booklet_regex": "(?i)box rises about (\\d+) to \\d+ mm",
+      "page": 10,
+      "model": "rise_thin p05"
+    },
+    {
+      "id": "box_rise_high",
+      "what": "box rise, high end",
+      "unit": "mm",
+      "tolerance": 2.0,
+      "booklet_regex": "(?i)box rises about \\d+ to (\\d+) mm",
+      "page": 10,
+      "model": "rise_thin p95"
+    },
+    {
+      "id": "thin_push_low",
+      "what": "thin plunger's push, line 5 to right in, low end",
+      "unit": "mm",
+      "tolerance": 2.0,
+      "booklet_regex": "(?i)thin plunger moves about (\\d+) to \\d+ mm",
+      "page": 10,
+      "model": "travel_thin"
+    },
+    {
+      "id": "thin_push_high",
+      "what": "thin plunger's push, high end",
+      "unit": "mm",
+      "tolerance": 2.0,
+      "booklet_regex": "(?i)thin plunger moves about \\d+ to (\\d+) mm",
+      "page": 10,
+      "model": "travel_thin"
+    },
+    {
+      "id": "wide_push_low",
+      "what": "wide plunger's push, low end",
+      "unit": "mm",
+      "tolerance": 2.0,
+      "booklet_regex": "(?i)wide one about (\\d+) to \\d+ mm",
+      "page": 10,
+      "model": "travel_wide"
+    },
+    {
+      "id": "wide_push_high",
+      "what": "wide plunger's push, high end",
+      "unit": "mm",
+      "tolerance": 2.0,
+      "booklet_regex": "(?i)wide one about \\d+ to (\\d+) mm",
+      "page": 10,
+      "model": "travel_wide"
+    },
+    {
+      "id": "bubble_low",
+      "what": "bubble under the lift's seal with a dry tube, low end",
+      "unit": "ml",
+      "tolerance": 0.5,
+      "booklet_regex": "(?i)bubble of about (\\d) to \\d ml",
+      "page": 10,
+      "model": "fail_bubble"
+    },
+    {
+      "id": "bubble_high",
+      "what": "bubble under the lift's seal with a dry tube, high end",
+      "unit": "ml",
+      "tolerance": 0.5,
+      "booklet_regex": "(?i)bubble of about \\d to (\\d) ml",
+      "page": 10,
+      "model": "fail_bubble p95 (35 cm tube of 4 mm inside; build run 8 re-ran the oracle)"
+    }
+  ],
+  "failure_rows": [
+    {
+      "symptom": "a bubble as tall as one line or more under the lift's seal, a springy push, or the seal does not go back to line 0 (a bubble smaller than a pea is normal: the air from the lift's dry tip)",
+      "recovery": "air is inside: pull the plunger back before you undo a join (hand plunger to line 5); lift the box out through the gate; a grown-up lifts the tube out of the clip and pulls the lift syringe straight forward out of the holder; tip down, over the jug, pull the tube off the lift's tip; push the lift's plunger right in; a grown-up holds the tube's free end deep in the water while the child pushes the hand plunger right in and pulls it back to line 5; over the jug, rejoin the tube's wet end to the lift's tip; click the lift back in, clip the tube, put the box back in",
+      "fix_regex": "(?i)A grown-up holds the tube's free end deep in the water: push the hand plunger slowly right in",
+      "designed_failure": true,
+      "note": "stage 2C fix (s2cfix-r5-FL-4): refill-the-tube-then-rejoin (orchestrator decision b); pressing the box down left the air in the tube next to the lift's tip"
+    },
+    {
+      "symptom": "the box stays up when you let go",
+      "recovery": "normal: pull the plunger back to line 5",
+      "fix_regex": "(?i)The box stays up when you let go"
+    },
+    {
+      "symptom": "the tube slips off or drips",
+      "recovery": "stop, pull the hand plunger back, let go; a grown-up wipes up and pushes the tube back on as far as it goes; a bubble now: row 1; twice: stop for today; before the next session a grown-up cuts 1 cm off the stretched end, or a new 35 cm piece from the spare tubing (no purchase)",
+      "fix_regex": "(?i)The tube slips off or drips"
+    },
+    {
+      "symptom": "the lift syringe wobbles",
+      "recovery": "pull back; box out through the gate; a grown-up unclips the tube, pulls the syringe straight forward, wraps one strip of paper once round its barrel, clicks it back, clips the tube; still wobbles: stop for today, print stand S before the next session; will not click in: stand L",
+      "fix_regex": "(?i)strip of paper once round"
+    },
+    {
+      "symptom": "the box sticks or leans",
+      "recovery": "pull back, lift the box up to the gate and out to the front, put it back in pocket down, narrow end in front; never force it",
+      "fix_regex": "(?i)The box sticks or leans"
+    },
+    {
+      "symptom": "pulled past line 5, or the box touched the top bar",
+      "recovery": "stop pushing, move the hand plunger back to line 5, start that try again; a bubble: row 1",
+      "fix_regex": "(?i)You pulled past line 5"
+    },
+    {
+      "symptom": "too hard to push",
+      "recovery": "a grown-up pushes or pulls with you; never lean on the stand or the box",
+      "fix_regex": "(?i)Too hard to push"
+    }
+  ],
+  "required_lines": [
+    {
+      "id": "whoswho",
+      "page": 2,
+      "regex": "(?i)Who's who",
+      "why": "HUMAN_DIRECTIVES 12 (in the who's-who picture)"
+    },
+    {
+      "id": "needed_row",
+      "page": 2,
+      "regex": "Needed",
+      "why": "judge B"
+    },
+    {
+      "id": "nice_row",
+      "page": 2,
+      "regex": "Nice to have",
+      "why": "judge B"
+    },
+    {
+      "id": "essential_optional",
+      "page": 2,
+      "regex": "(?i)Essential: pages 1 to 13, except Try this too",
+      "why": "BUILDER rule 17; round 1 (C, N, P; orchestrator conflict 2): Try this too and page 14 are another day"
+    },
+    {
+      "id": "pause_point",
+      "page": 2,
+      "regex": "(?i)Pause\\? After Try it 1 \\(pull the plunger back to line 5 and lift the jug off first\\)",
+      "why": "judges N and F"
+    },
+    {
+      "id": "printer_adult",
+      "page": 2,
+      "regex": "(?i)printing is a grown-?\\s?up job",
+      "why": "judge F"
+    },
+    {
+      "id": "printer_away",
+      "page": 2,
+      "regex": "(?i)children stay away from the running printer",
+      "why": "judge F"
+    },
+    {
+      "id": "print_pack",
+      "page": 2,
+      "regex": "dist/print/FL-4/",
+      "why": "HUMAN_DIRECTIVES 21"
+    },
+    {
+      "id": "clear_prints",
+      "page": 2,
+      "regex": "(?i)Clear the prints:[^.]*fingers only, never a blade",
+      "why": "BUILDER rule 17; judge F"
+    },
+    {
+      "id": "test_fit",
+      "page": 2,
+      "regex": "(?is)Test fit \\(3 min\\), right after printing.{0,400}holder.{0,700}box.{0,300}clip",
+      "why": "judge N/K: every fit (syringe clicks into the holder, box through the gate, tube clip); the jug check runs on over the page break (jug_rails, page 3); stage 2C fix (s2cfix-r5-FL-4)"
+    },
+    {
+      "id": "paper_wrap",
+      "page": 2,
+      "regex": "(?i)Wobbles\\? Wrap one strip of paper once round the barrel",
+      "why": "the one fit variant"
+    },
+    {
+      "id": "no_force",
+      "page": 3,
+      "regex": "(?i)never force, cut or sand it",
+      "why": "judge F: no blade, no sanding"
+    },
+    {
+      "id": "reprint_before_next",
+      "page": 3,
+      "regex": "(?i)a new part is printed before the next session, never during it",
+      "why": "LESSONS 54"
+    },
+    {
+      "id": "no_needles",
+      "page": 2,
+      "regex": "(?i)Syringes have no needles",
+      "why": "judge F"
+    },
+    {
+      "id": "tip_caps",
+      "page": 2,
+      "regex": "(?i)You keep the tip caps",
+      "why": "judge F: small parts"
+    },
+    {
+      "id": "session_setup",
+      "page": 3,
+      "regex": "(?is)Session day, set-up.{0,500}not the floor.{0,200}kitchen paper",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "electric",
+      "page": 3,
+      "regex": "(?i)phones, cables and plugs away from the water",
+      "why": "judge F"
+    },
+    {
+      "id": "jug_steady",
+      "page": 3,
+      "regex": "(?i)The jug of water keeps the stand steady: push only when it stands on both rails",
+      "why": "tipping: about 1.9 to 2.5 N with the jug, 0.2 N without (model)"
+    },
+    {
+      "id": "jug_adult",
+      "page": 3,
+      "regex": "(?i)Only you lift the jug",
+      "why": "LESSONS 53"
+    },
+    {
+      "id": "supervision",
+      "page": 3,
+      "regex": "(?i)stay beside the child and the water for the whole session",
+      "why": "judge F"
+    },
+    {
+      "id": "water_rules",
+      "page": 3,
+      "regex": "(?i)nobody drinks it\\. Jug: plastic, never glass",
+      "why": "judge F; GUIDANCE 7.1"
+    },
+    {
+      "id": "spill",
+      "page": 3,
+      "regex": "(?i)Wipe spills at once: a wet floor is slippery",
+      "why": "judge F16"
+    },
+    {
+      "id": "you_do",
+      "page": 3,
+      "regex": "(?i)You do:",
+      "why": "judge F17"
+    },
+    {
+      "id": "child_does",
+      "page": 3,
+      "regex": "(?i)The child does:",
+      "why": "judge F17"
+    },
+    {
+      "id": "mouth",
+      "page": 3,
+      "regex": "(?i)Never put the tube or a syringe in your mouth; never suck or blow",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "point",
+      "page": 3,
+      "regex": "(?i)Never point an open end at anyone",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "faces",
+      "page": 3,
+      "regex": "(?i)Keep faces away from joins and open ends",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "pull_back_join",
+      "page": 3,
+      "regex": "(?i)Pull the plunger back before you undo a join",
+      "why": "orchestrator's line (not GUIDANCE); GUIDANCE 7.3: undo a join only after the push is released"
+    },
+    {
+      "id": "line5_only",
+      "page": 3,
+      "regex": "(?i)pull a syringe only to line 5",
+      "why": "over-push: the wide syringe holds 20 ml, the lift 10 ml"
+    },
+    {
+      "id": "stays_up",
+      "page": 3,
+      "regex": "(?i)the box may stay up: that is normal",
+      "why": "friction-held pressure, GUIDANCE 7.1 (human 2026-12-03)"
+    },
+    {
+      "id": "fingers",
+      "page": 3,
+      "regex": "(?i)Keep fingers off the box and the top bar",
+      "why": "pinch point at the top bar"
+    },
+    {
+      "id": "top_bar",
+      "page": 3,
+      "regex": "(?i)Stop pushing when the box touches the top bar",
+      "why": "over-push"
+    },
+    {
+      "id": "hard_push",
+      "page": 3,
+      "regex": "(?i)Hard to push\\? A grown-up helps",
+      "why": "judge F; wide push about 13 to 23 N (model)"
+    },
+    {
+      "id": "inspect",
+      "page": 3,
+      "regex": "(?i)Check before every session:\\** the stand, the box, the three syringes, the tube and the jug",
+      "why": "judge F; LESSONS 54 (the jug too); moved to the start of session-day set-up (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "bin_broken",
+      "page": 3,
+      "regex": "(?i)broken bit: bin it",
+      "why": "judge F"
+    },
+    {
+      "id": "stop_condition",
+      "page": 3,
+      "regex": "(?i)Stop if(?=[^:]*\\bstand\\b)(?=[^:]*\\bbox\\b)(?=[^:]*\\bsyringe\\b)(?=[^:]*\\btube\\b)(?=[^:]*\\bjug\\b)",
+      "why": "LESSONS 54: every part that holds pressure or load, one lookahead per name, ends at the colon"
+    },
+    {
+      "id": "under3",
+      "page": 3,
+      "regex": "(?i)Younger children in the house \\(under 3\\)[^.]*broken[^.]*out of their reach",
+      "why": "judge F13; names the holder's springy fingers and the tube clip (the snap features) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "neck",
+      "page": 3,
+      "regex": "(?i)Never put the tube round a neck",
+      "why": "judge F: tubing"
+    },
+    {
+      "id": "small_parts",
+      "page": 3,
+      "regex": "(?i)Every printed part is bigger than 30 mm",
+      "why": "judge F; CAD must confirm"
+    },
+    {
+      "id": "story_hazards",
+      "page": 3,
+      "regex": "(?is)In the story,.{0,10}only grown-ups carry the heavy box on the stairs",
+      "why": "judge F; the story shows a stairwell and a heavy box"
+    },
+    {
+      "id": "story_printer",
+      "page": 3,
+      "regex": "(?i)The story's printer runs with children away from it",
+      "why": "judge F"
+    },
+    {
+      "id": "clean_up",
+      "page": 3,
+      "regex": "(?is)Clean-up.{0,180}empty(?=[^.]*\\bthin syringe\\b)(?=[^.]*\\bwide syringe\\b)(?=[^.]*\\blift syringe\\b)(?=[^.]*\\btube\\b)(?=[^.]*\\bjug\\b)",
+      "why": "LESSONS 54: every item that held water"
+    },
+    {
+      "id": "keep_parts",
+      "page": 3,
+      "regex": "(?i)Keep the printed parts",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "ask_dont_tell",
+      "page": 3,
+      "regex": "(?i)Ask, don't tell",
+      "why": "judge N"
+    },
+    {
+      "id": "explain_first",
+      "page": 3,
+      "regex": "(?i)let the child explain first",
+      "why": "judges G and N"
+    },
+    {
+      "id": "link_back",
+      "page": 3,
+      "regex": "(?i)What happens to air when you squeeze it",
+      "why": "judges H and N; FL-3"
+    },
+    {
+      "id": "recall",
+      "page": 11,
+      "regex": "(?i)Squeeze air, and it gets smaller",
+      "why": "judge H; FL-3"
+    },
+    {
+      "id": "guess_first",
+      "page": 6,
+      "regex": "(?i)Guess first",
+      "why": "judge G"
+    },
+    {
+      "id": "supervise_7",
+      "page": 7,
+      "regex": "(?i)A grown-up stays beside you",
+      "why": "repeated at its step (12a)"
+    },
+    {
+      "id": "mouth_7",
+      "page": 7,
+      "regex": "(?i)Never put the tube or a syringe in your mouth; never suck or blow",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "point_7",
+      "page": 7,
+      "regex": "(?i)Never point an open end at anyone",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "faces_7",
+      "page": 7,
+      "regex": "(?i)Keep faces away from joins and open ends",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "jug_7",
+      "page": 7,
+      "regex": "(?i)Push only when the jug of water stands on both rails",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "supervise_8",
+      "page": 8,
+      "regex": "(?i)A grown-up stays beside you",
+      "why": "repeated at its step (12a)"
+    },
+    {
+      "id": "mouth_8",
+      "page": 8,
+      "regex": "(?i)Never put the tube or a syringe in your mouth; never suck or blow",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "point_8",
+      "page": 8,
+      "regex": "(?i)Never point an open end at anyone",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "faces_8",
+      "page": 8,
+      "regex": "(?i)Keep faces away from joins and open ends",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "jug_8",
+      "page": 8,
+      "regex": "(?i)Push only when the jug of water stands on both rails",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "supervise_9",
+      "page": 9,
+      "regex": "(?i)A grown-up stays beside you",
+      "why": "repeated at its step (12a)"
+    },
+    {
+      "id": "mouth_9",
+      "page": 9,
+      "regex": "(?i)Never put the tube or a syringe in your mouth; never suck or blow",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "point_9",
+      "page": 9,
+      "regex": "(?i)Never point an open end at anyone",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "faces_9",
+      "page": 9,
+      "regex": "(?i)Keep faces away from joins and open ends",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "jug_9",
+      "page": 9,
+      "regex": "(?i)Push only when the jug of water stands on both rails",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "fingers_8",
+      "page": 8,
+      "regex": "(?i)Keep fingers off the box and the top bar",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "hard_8",
+      "page": 8,
+      "regex": "(?i)Hard to push\\? A grown-up helps",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "stop_8",
+      "page": 8,
+      "regex": "(?i)Stop if(?=[^:]*\\bstand\\b)(?=[^:]*\\bbox\\b)(?=[^:]*\\bsyringe\\b)(?=[^:]*\\btube\\b)(?=[^:]*\\bjug\\b)",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "fingers_9",
+      "page": 9,
+      "regex": "(?i)Keep fingers off the box and the top bar",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "hard_9",
+      "page": 9,
+      "regex": "(?i)Hard to push\\? A grown-up helps",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "stop_9",
+      "page": 9,
+      "regex": "(?i)Stop if(?=[^:]*\\bstand\\b)(?=[^:]*\\bbox\\b)(?=[^:]*\\bsyringe\\b)(?=[^:]*\\btube\\b)(?=[^:]*\\bjug\\b)",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "pull_back_join_8",
+      "page": 8,
+      "regex": "(?i)Pull the plunger back before you undo a join",
+      "why": "repeated at the change (orchestrator's line)"
+    },
+    {
+      "id": "line5_7",
+      "page": 7,
+      "regex": "(?i)Pull a syringe only to line 5",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "spill_7",
+      "page": 7,
+      "regex": "(?i)Wipe spills at once: a wet floor is slippery",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "spill_9",
+      "page": 9,
+      "regex": "(?i)Wipe spills at once: a wet floor is slippery",
+      "why": "repeated at its step"
+    },
+    {
+      "id": "bubbles",
+      "page": 7,
+      "regex": "(?i)Watch the bubbles",
+      "why": "the air leaves the tube (planned failure, story)"
+    },
+    {
+      "id": "say_or_write",
+      "page": 8,
+      "regex": "(?i)Say it or write it",
+      "why": "HUMAN_DIRECTIVES 12"
+    },
+    {
+      "id": "fair_test",
+      "page": 9,
+      "regex": "(?i)Fair test:",
+      "why": "FL-1 fair test"
+    },
+    {
+      "id": "middle_value",
+      "page": 9,
+      "regex": "(?i)the one in the middle is the middle value",
+      "why": "FL-1; 9-12"
+    },
+    {
+      "id": "if_it_doesnt_work",
+      "page": 10,
+      "regex": "(?i)If it doesn't work",
+      "why": "judge K"
+    },
+    {
+      "id": "keep_guess",
+      "page": 9,
+      "regex": "(?i)Keep your guess, even if it was wrong",
+      "why": "constraint 3"
+    },
+    {
+      "id": "expect",
+      "page": 10,
+      "regex": "(?i)What to expect",
+      "why": "judges K and N"
+    },
+    {
+      "id": "show_someone",
+      "page": 13,
+      "regex": "(?i)Show (it to )?someone",
+      "why": "judge C"
+    },
+    {
+      "id": "mark_map",
+      "page": 13,
+      "regex": "(?i)circle 10",
+      "why": "GUIDANCE 3.2; tools/ids.py"
+    },
+    {
+      "id": "cut_tube",
+      "page": 2,
+      "regex": "(?i)Cut the tube:\\** with scissors, cut 35 cm",
+      "why": "judge F14: no hidden cutting; the grown-up cuts the tube, the scissors stay with them (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "stand_S_L",
+      "page": 2,
+      "regex": "(?i)Still wobbles\\? Print stand S\\. Will not click in\\? Print stand L",
+      "why": "contract variants stand_S, stand_L (fit-coupon S/M/L) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "jug_rails",
+      "page": 3,
+      "regex": "(?i)Stand the empty jug on the two rails[^.]*: its foot rests on both\\. Not on both\\? Use another plastic jug",
+      "why": "spec section 6 family check; without the jug the stand tips at 0.2 N (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "tube_end_7",
+      "page": 7,
+      "regex": "(?i)Steps 4 and 5: a grown-up holds the tube's free end deep in the water",
+      "why": "LESSONS 53: at most two hands per person (safety row 4) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "stiff_7",
+      "page": 7,
+      "regex": "(?i)Stiff\\?\\** If a tube will not go onto a tip or into the clip, or the syringe will not click in, ask a grown-up",
+      "why": "R5.4: adult alternative for steps 3, 6, 7, 8 (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "seal_edge_7",
+      "page": 7,
+      "regex": "(?i)Read a seal at its edge nearest the tip",
+      "why": "M1.2: which edge of the seal is read (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "seal_edge_8",
+      "page": 8,
+      "regex": "(?i)Read a seal at its edge nearest the tip",
+      "why": "repeated at its step (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "seal_edge_9",
+      "page": 9,
+      "regex": "(?i)Read a seal at its edge nearest the tip",
+      "why": "repeated at its step (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "pull_help_8",
+      "page": 8,
+      "regex": "(?i)hard to pull\\? A grown-up helps",
+      "why": "pulling back draws the lift down against seal friction (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "pull_help_9",
+      "page": 9,
+      "regex": "(?i)hard to pull\\? A grown-up helps",
+      "why": "repeated at its step (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "stiff_8",
+      "page": 8,
+      "regex": "(?i)Stiff\\?\\** If the tube will not come off or go on, a grown-up does it",
+      "why": "R5.4: adult alternative for steps 16-17 (safety row 5) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "spill_8",
+      "page": 8,
+      "regex": "(?i)Wipe spills at once: a wet floor is slippery",
+      "why": "repeated at the change (safety row 14) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "check_before_undo_8",
+      "page": 8,
+      "regex": "(?i)Pull the plunger back before you undo a join\\.\\** Check: the thin syringe's seal is back on line 5",
+      "why": "LESSONS 53: the load-off is checked before the join is undone (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "jug_10",
+      "page": 10,
+      "regex": "(?i)Push only when the jug of water stands on both rails",
+      "why": "repeated above the help rows (safety row 15) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "spill_10",
+      "page": 10,
+      "regex": "(?i)Wipe spills at once: a wet floor is slippery",
+      "why": "repeated above the help rows (safety row 15) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "supervise_10",
+      "page": 10,
+      "regex": "(?i)A grown-up stays beside you",
+      "why": "repeated above the help rows (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "pull_back_join_10",
+      "page": 10,
+      "regex": "(?i)Air is inside\\.\\s*\\**Pull the plunger back before you undo a join",
+      "why": "orchestrator's line at the head of the row that undoes a join (decision b) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "supervise_13",
+      "page": 13,
+      "regex": "(?i)A grown-up stays beside you",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "mouth_13",
+      "page": 13,
+      "regex": "(?i)Never put the tube or a syringe in your mouth; never suck or blow",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "point_13",
+      "page": 13,
+      "regex": "(?i)Never point an open end at anyone",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "faces_13",
+      "page": 13,
+      "regex": "(?i)Keep faces away from joins and open ends",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "jug_13",
+      "page": 13,
+      "regex": "(?i)Push only when the jug of water stands on both rails",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "fingers_13",
+      "page": 13,
+      "regex": "(?i)Keep fingers off the box and the top bar",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "top_bar_13",
+      "page": 13,
+      "regex": "(?i)Stop pushing when the box touches the top bar",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "hard_13",
+      "page": 13,
+      "regex": "(?i)Hard to push\\? A grown-up helps",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "pull_back_join_13",
+      "page": 13,
+      "regex": "(?i)Pull the plunger back before you undo a join",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "stop_13",
+      "page": 13,
+      "regex": "(?i)Stop if(?=[^:]*\\bstand\\b)(?=[^:]*\\bbox\\b)(?=[^:]*\\bsyringe\\b)(?=[^:]*\\btube\\b)(?=[^:]*\\bjug\\b)",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "each_try_13",
+      "page": 13,
+      "regex": "(?i)Each try: the lift's seal on line 0, the hand syringe's seal on line 5",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "nothing_on_box_13",
+      "page": 13,
+      "regex": "(?i)Put nothing on the box; never block the tube",
+      "why": "Try this too and Show someone push the lift again: repeated at the step (safety rows 2, 3, 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "nothing_on_box",
+      "page": 3,
+      "regex": "(?i)Nothing goes on the box but the box: no coins or small things",
+      "why": "GUIDANCE 7.3 test objects; F12 (safety row 17) (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "id": "r1_air_small",
+      "page": 8,
+      "regex": "(?i)A bubble smaller than a pea under the lift's seal is normal",
+      "why": "round 1 K fix 2: small tip bubble is normal (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_air_big_8",
+      "page": 8,
+      "regex": "(?i)A bubble as tall as one line or more",
+      "why": "round 1 K fix 2: trigger by size (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_air_big_10",
+      "page": 10,
+      "regex": "(?i)A bubble as tall as one line or more under the lift's seal \\(smaller than a pea is normal\\)",
+      "why": "round 1 K fix 2 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_bubbles_stop",
+      "page": 7,
+      "regex": "(?i)Watch the bubbles: they stop before the plunger is right in",
+      "why": "round 1 K fix 3: child-visible tube check (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_tube_too_much",
+      "page": 10,
+      "regex": "(?i)The tube holds too much: a grown-up cuts a new 35 cm piece",
+      "why": "round 1 K fix 3: recovery for a wide tube (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_tube_size",
+      "page": 2,
+      "regex": "(?i)4 mm inside, 6 mm outside[^·]*cut 35 cm; longer holds over 5 ml",
+      "why": "round 1 K fix 3, B fix 12, A fix 10 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_one_apart",
+      "page": 9,
+      "regex": "(?i)Thin and wide one line apart\\? Normal: try both again",
+      "why": "round 1 K fix 4 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_syringe_lines",
+      "page": 2,
+      "regex": "(?i)thin and wide need only a line 5; a screw-collar tip is fine",
+      "why": "round 1 B fix 13 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_scissors",
+      "page": 2,
+      "regex": "(?i)scissors \\(grown-up only\\)",
+      "why": "round 1 B fix 14 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_spare_tube",
+      "page": 10,
+      "regex": "(?i)a new 35 cm piece from the spare tubing",
+      "why": "round 1 B fix 15 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_reprint_g",
+      "page": 2,
+      "regex": "(?i)stand S or L: 56 g",
+      "why": "round 1 B fix 15 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_coupon",
+      "page": 2,
+      "regex": "(?i)Week 1 coupon:\\** syringe number 17\\.2 or less\\? Print stand S",
+      "why": "round 1 H fix 21, A fix 8 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_harder",
+      "page": 9,
+      "regex": "(?i)Which push felt harder",
+      "why": "round 1 G fix 23 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_map_finding",
+      "page": 13,
+      "regex": "(?i)In circle 10, draw the seal's line: thin and wide",
+      "why": "round 1 H fix 20 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_names_ref",
+      "page": 2,
+      "regex": "(?i)Part names: picture on page 10",
+      "why": "round 1 N fix 26 (names.svg on page 10) (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_cleanup_when",
+      "page": 3,
+      "regex": "(?i)after the science on page 13; after Try this too if you do it",
+      "why": "round 1 N fix 27 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_ledges",
+      "page": 3,
+      "regex": "(?i)the top bar's two thin ledges",
+      "why": "round 1 F item 29 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r1_maze_prompt",
+      "page": 14,
+      "regex": "(?i)Follow the tube from the wide syringe to the lift",
+      "why": "round 1 D fix 5 (fx-r5-FL-4-1)"
+    },
+    {
+      "id": "r2_read_long_lines",
+      "page": 8,
+      "regex": "(?i)Hard to read\\? The numbers may be upside down\\. Count only the long numbered lines up from line 0"
+    },
+    {
+      "id": "r2_tube_bent_row",
+      "page": 10,
+      "regex": "(?i)Very hard to push, and the box hardly rises\\?\\** Stop\\. Pull the hand plunger back to line 5\\. Tube bent flat under the holder\\?"
+    },
+    {
+      "id": "r2_tube_bent_testfit",
+      "page": 3,
+      "regex": "(?i)click the lift syringe in and clip the tube: the tube must not bend flat under the holder"
+    },
+    {
+      "id": "r2_tube_topup",
+      "page": 2,
+      "regex": "(?i)top-up:\\** aquarium air tube, 4 mm inside"
+    },
+    {
+      "id": "r2_paper_nice",
+      "page": 2,
+      "regex": "(?i)Nice to have:\\** kitchen paper or a cloth"
+    },
+    {
+      "id": "r2_explain_before_comic",
+      "page": 3,
+      "regex": "(?i)Before you read the comic on page 11, let the child explain first"
+    },
+    {
+      "id": "r2_evidence_prompt",
+      "page": 3,
+      "regex": "(?i)What did you see that changed your mind, or kept it\\?"
+    },
+    {
+      "id": "r2_own_why",
+      "page": 9,
+      "regex": "(?i)Why did the box stop there\\? Say it, then read (the comic on )?page 11"
+    },
+    {
+      "id": "r2_choice_912",
+      "page": 13,
+      "regex": "(?i)\\(b\\) Line 5 to 3 with thin, then with wide: do the lift lines match again\\?"
+    },
+    {
+      "id": "r2_week_ahead",
+      "page": 2,
+      "regex": "(?i)A week ahead: buy the tube \\(top-up\\)"
+    },
+    {
+      "id": "r2_topup_cost",
+      "page": 2,
+      "regex": "(?i)top-up:\\** aquarium air tube, 4 mm inside, 6 mm outside \\(3 m pack, about 9\\.49 EUR\\)"
+    }
+  ],
+  "choice_sets": [
+    [
+      "illustrations/guess-teo.svg",
+      "illustrations/guess-mira.svg",
+      "illustrations/guess-pia.svg"
+    ]
+  ],
+  "page_plan": {
+    "1": {
+      "required": [
+        "title",
+        "explorers_question",
+        "cover_device",
+        "bands",
+        "difficulty",
+        "times",
+        "builds_on"
+      ],
+      "optional": []
+    },
+    "2": {
+      "required": [
+        "whoswho",
+        "bom",
+        "needed",
+        "nice",
+        "grownup_plan",
+        "printing",
+        "clear_prints",
+        "cut_tube",
+        "test_fit (holder, S/M/L, box through the gate, clip)",
+        "no_needles_tip_caps"
+      ],
+      "optional": []
+    },
+    "3": {
+      "required": [
+        "test_fit continued (jug on the rails, family check, no_force, reprint_before_next)",
+        "session_setup (opens with inspect)",
+        "jug_steady",
+        "supervision",
+        "water_rules",
+        "spill",
+        "you_do_child_does",
+        "tubes_and_syringes",
+        "nothing_on_box",
+        "stop_condition",
+        "under3",
+        "story_hazards",
+        "clean_up",
+        "ask_dont_tell"
+      ],
+      "optional": []
+    },
+    "4": {
+      "required": [
+        "hook: Rosa's box and the landing",
+        "stiff thumb (setup)",
+        "names spoken"
+      ],
+      "optional": []
+    },
+    "5": {
+      "required": [
+        "the club's water lift model",
+        "landing is line 5 (setup)",
+        "thin and wide syringes; the wide one's short push (setup)",
+        "all names spoken by panel 8"
+      ],
+      "optional": [
+        "Coil"
+      ]
+    },
+    "6": {
+      "required": [
+        "Prediction Moment: three guesses",
+        "Guess-then-Go",
+        "Guess first box",
+        "hand-off to the instructions"
+      ],
+      "optional": []
+    },
+    "7": {
+      "required": [
+        "safety block (with the grown-up's hand on the tube's end for steps 4-5 and the seal-edge rule)",
+        "steps 1-9 (build, fill the tube, join, holder, clip, box through the gate)",
+        "stiff line",
+        "line 5 only",
+        "spill line"
+      ],
+      "optional": [
+        "parts strip (priority 1)"
+      ]
+    },
+    "8": {
+      "required": [
+        "safety block",
+        "Try it 1 steps 10-13",
+        "say it or write it, nearer line, row 1 pointer (forward)",
+        "9-12 three tries",
+        "pause and how to go on",
+        "change to the wide syringe steps 14-17 with the pull-back line and the check",
+        "stiff line",
+        "stop line",
+        "spill line"
+      ],
+      "optional": []
+    },
+    "9": {
+      "required": [
+        "safety block",
+        "Try it 2 steps 18-21",
+        "fair test",
+        "9-12 three tries and middle value",
+        "9-12 ruler push",
+        "stop line",
+        "spill line",
+        "results card",
+        "What did you find (guess repeated)",
+        "keep your guess",
+        "9-12 Logbook (CER), under the card"
+      ],
+      "optional": []
+    },
+    "10": {
+      "required": [
+        "If it doesn't work (safety, jug and spill lines above the rows)",
+        "What to expect (upside down)",
+        "names.svg: labelled stand (round 1 N), under the help rows"
+      ],
+      "optional": []
+    },
+    "11": {
+      "required": [
+        "Teo's dry-tube bubble (planned failure)",
+        "recall",
+        "fill and retry",
+        "the result: both reach the landing line",
+        "Mira's rub-out beat, keeps both"
+      ],
+      "optional": []
+    },
+    "12": {
+      "required": [
+        "Rosa uses the wide syringe: box to the landing",
+        "why in the children's words",
+        "Next Pull"
+      ],
+      "optional": []
+    },
+    "13": {
+      "required": [
+        "congratulations",
+        "mark_map circle 10, trail to 11",
+        "science: two diagrams, why in 2 sentences",
+        "safety block and each-try line",
+        "Try this too x2",
+        "show_someone"
+      ],
+      "optional": []
+    },
+    "14": {
+      "required": [
+        "everyday life: 4 tiles",
+        "activity (design/PAGE12_ROTATION.md row 10: maze, follow the water pipe)"
+      ],
+      "optional": []
+    },
+    "_note": "stage 2C fix (s2cfix-r5-FL-4): What did you find? and the 9-12 Logbook moved to page 9 (under the results card; no back and forth); page 8 has steps 10-17, page 9 steps 18-21"
+  },
+  "depends_on": [
+    {
+      "quantity": "rail outer width 100 mm and the jug at 500 ml",
+      "used_in": [
+        "page 3 jug_steady",
+        "page 7-9 jug lines",
+        "model tip_jug"
+      ]
+    },
+    {
+      "quantity": "holder bore (S 17.2 / M 17.7 / L 18.2 mm = the Week 1 syringe ladder number each is printed for: 17.2 or smaller / 17.7 / 18.2 or larger) and its two ribs (the syringe clicks in from the front); wings on the holder's top",
+      "used_in": [
+        "page 2 test fit",
+        "page 7 step 7",
+        "page 10 rows 1 and 4"
+      ]
+    },
+    {
+      "quantity": "top bar height (box stops at about lift line 8: 8.0 nominal, 6.3 to 9.6 over syringe brands)",
+      "used_in": [
+        "page 3 top_bar",
+        "page 10 row 'past line 5'"
+      ]
+    },
+    {
+      "quantity": "open front of the tower: lift lines 0 to 6 visible",
+      "used_in": [
+        "page 8 step 11",
+        "page 9 step 19"
+      ]
+    },
+    {
+      "quantity": "tube clip in front of the tower (the tube is pressed down into it)",
+      "used_in": [
+        "page 7 step 8",
+        "page 2 test fit",
+        "page 10 rows 1 and 4"
+      ]
+    },
+    {
+      "quantity": "box mass 7.8 g (CAD estimate)",
+      "used_in": [
+        "model dp",
+        "model stays_up"
+      ]
+    },
+    {
+      "quantity": "plate count (1 plate on a 220 mm bed)",
+      "used_in": [
+        "page 2 printing"
+      ]
+    },
+    {
+      "quantity": "grams 65 and hours 2.0 (CAD estimate 64.5 g, 1.96 h)",
+      "used_in": [
+        "page 1 times",
+        "page 2 Times"
+      ]
+    },
+    {
+      "quantity": "tube length about 35 cm, 4 mm inside (path tip -> clip -> over the jug's rim -> 3 cm under the water; tube volume under 5 ml)",
+      "used_in": [
+        "page 2 Needed and cut_tube",
+        "page 8 steps 16-17",
+        "page 10 row 1",
+        "model tube_ml, fail_bubble"
+      ]
+    }
+  ],
+  "glossary": {
+    "wide syringe": [
+      "big syringe",
+      "fat syringe",
+      "large syringe"
+    ],
+    "thin syringe": [
+      "small syringe",
+      "skinny syringe",
+      "little syringe"
+    ],
+    "lift syringe": [
+      "lift cylinder",
+      "post syringe"
+    ],
+    "line": [
+      "graduation",
+      "tick"
+    ],
+    "seal": [
+      "rubber end",
+      "stopper",
+      "bung"
+    ],
+    "box": [
+      "parcel",
+      "bus",
+      "load"
+    ],
+    "tube": [
+      "pipe",
+      "hose"
+    ],
+    "holder": [
+      "slot"
+    ]
+  },
+  "adult_prep": [
+    {
+      "id": "print",
+      "when": "the day before",
+      "regex": "(?i)printing is a grown-?\\s?up job"
+    },
+    {
+      "id": "clear_prints",
+      "when": "right after printing",
+      "regex": "(?i)Clear the prints"
+    },
+    {
+      "id": "cut_tube",
+      "when": "the day before: cut 35 cm of tubing with scissors; the scissors stay with the grown-up",
+      "regex": "(?i)Cut the tube:"
+    },
+    {
+      "id": "test_fit",
+      "when": "right after printing (3 min): syringe clicks into the holder from the front, wings on top; wobble: paper strip, then stand S; will not click in: stand L; box in through the gate, down the channel; tube pressed down into the clip; jug's foot on both rails, else another plastic jug",
+      "regex": "(?i)Test fit \\(3 min\\), right after printing"
+    },
+    {
+      "id": "tip_caps",
+      "when": "the day before",
+      "regex": "(?i)You keep the tip caps"
+    },
+    {
+      "id": "setup",
+      "when": "session day, before the start (5 min): jug to 500 ml on the rails",
+      "regex": "(?i)Session day, set-up"
+    },
+    {
+      "id": "must_do_extra",
+      "when": "planning",
+      "regex": "(?i)Essential: pages 1 to 13, except Try this too"
+    },
+    {
+      "id": "pause_point",
+      "when": "after Try it 1",
+      "regex": "(?i)Pause\\?"
+    },
+    {
+      "id": "clean_up",
+      "when": "straight after the session (5 min)",
+      "regex": "(?is)Clean-up.{0,180}empty(?=[^.]*\\bthin syringe\\b)(?=[^.]*\\bwide syringe\\b)(?=[^.]*\\blift syringe\\b)(?=[^.]*\\btube\\b)(?=[^.]*\\bjug\\b)"
+    },
+    {
+      "id": "keep_parts",
+      "when": "after the session",
+      "regex": "(?i)Keep the printed parts"
+    }
+  ],
+  "science_statements": [
+    {
+      "id": "why_same",
+      "text": "Your two lines match. Your water went into the lift. Water hardly squashes. So 5 ml from each syringe lifts the box the same.",
+      "true_for": [
+        "thin",
+        "wide"
+      ],
+      "false_for": [
+        "dry_tube"
+      ],
+      "text_stage1": "The water you push out of the hand syringe goes along the tube into the lift syringe. Water hardly squashes, so the same 5 ml lifts the box the same height, whichever syringe pushes it.",
+      "note": "stage 2B (s2b-r5-FL-4): split into sentences of <= 12 words (6-8) / <= 18 words (9-12); meaning and truth table unchanged; stage 2C fix (s2cfix-r5-FL-4): 'from either syringe' restored (procedure row 28); stage 4 (s4-r5-FL-4): 'along the tube into the lift syringe' -> 'through the tube to the lift' for reading level (FK 4.1 -> 2.8); meaning and truth table unchanged; round 1 (fx-r5-FL-4-1, judge G): tied to the child's own two lines on the card; four short sentences, not two, because two sentences broke the 6-8 caps (12 words, FK 3) - reading rule first (§3 rule 3); truth table unchanged"
+    },
+    {
+      "id": "why_wide_short",
+      "text": "The wide syringe holds more water in each mm of its barrel. So its plunger moves a shorter way for the same 5 ml. But it needs a harder push.",
+      "true_for": [
+        "wide"
+      ],
+      "false_for": [
+        "thin"
+      ],
+      "text_stage1": "The wide syringe holds more water in each mm, so its plunger moves a shorter way for the same 5 ml, but it needs a harder push.",
+      "note": "stage 2B (s2b-r5-FL-4): split into sentences of <= 12 words (6-8) / <= 18 words (9-12); meaning and truth table unchanged"
+    },
+    {
+      "id": "why_air",
+      "text": "Air squashes. Air in the tube makes the push springy. It shows as a bubble under the lift's seal.",
+      "true_for": [
+        "dry_tube"
+      ],
+      "false_for": [
+        "thin",
+        "wide"
+      ],
+      "text_stage1": "Air squashes: air in the tube makes the push springy and shows as a bubble under the lift's seal.",
+      "note": "stage 2B (s2b-r5-FL-4): split into sentences of <= 12 words (6-8) / <= 18 words (9-12); meaning and truth table unchanged"
+    }
+  ],
+  "variants_for_science": {
+    "thin": "5 ml hand syringe, tube full of water",
+    "wide": "20 ml hand syringe, tube full of water",
+    "dry_tube": "story only: the tube joined dry"
+  },
+  "load_steps": [
+    {
+      "where": "page 7, before step 1 (set-up)",
+      "part": "jug with 500 ml of water (about 0.6 kg)",
+      "load_off_by": "the grown-up lifts and places it",
+      "hands_away": "the child's hands stay off the stand until the jug stands on both rails",
+      "hands": {
+        "grown-up": 2,
+        "child": 0
+      }
+    },
+    {
+      "where": "page 7 steps 4 and 5 (fill the tube)",
+      "part": "the thin syringe and the tube's free end in the jug",
+      "load_off_by": "no load; the child holds the barrel and moves the plunger",
+      "hands_away": "faces away from the open end",
+      "hands": {
+        "grown-up": 1,
+        "child": 2
+      },
+      "note": "the grown-up holds the tube's free end deep in the water (stage 2C fix (s2cfix-r5-FL-4), safety row 4)"
+    },
+    {
+      "where": "page 8 step 11, page 9 step 19 (the push); page 13 Try this too",
+      "part": "water pressure in the syringes and tube; the box rising",
+      "load_off_by": "the child pulls the plunger back to line 5",
+      "hands_away": "everyone's fingers stay off the box and the top bar while someone pushes",
+      "hands": {
+        "grown-up": 0,
+        "child": 2
+      },
+      "note": "one hand holds the barrel, the other pushes; a grown-up may add one hand on a hard push"
+    },
+    {
+      "where": "page 8 steps 14-17 (change to the wide syringe)",
+      "part": "the join at the thin syringe",
+      "load_off_by": "the child pulls the thin plunger back to line 5 (step 13); it is checked under the pull-back line, before step 16 undoes the join",
+      "hands_away": "faces away from the join; the tube's end goes into the water at once",
+      "hands": {
+        "grown-up": 1,
+        "child": 2
+      },
+      "note": "a grown-up can hold the tube's end deep in the water; a stiff join: the grown-up does it"
+    },
+    {
+      "where": "page 10 row 1 (air out)",
+      "part": "the box and the lift plunger",
+      "load_off_by": "pull the hand plunger back to line 5 first; box out through the gate; a grown-up takes the lift syringe out of the holder",
+      "hands_away": "the tube is pulled off the lift's tip with the tip down over the jug; the open end goes into the water, never turned up",
+      "hands": {
+        "grown-up": 2,
+        "child": 2
+      },
+      "note": "the grown-up unclips the tube, takes the lift out, and holds the tube's free end deep in the water; the child pushes and pulls the hand plunger (stage 2C fix (s2cfix-r5-FL-4))"
+    },
+    {
+      "where": "page 3 clean-up",
+      "part": "syringes, tube and jug with water",
+      "load_off_by": "pull back to line 5 first",
+      "hands_away": "undo joins over the sink, faces away",
+      "hands": {
+        "grown-up": 2,
+        "child": 0
+      }
+    }
+  ],
+  "model_checks": [
+    {
+      "where": "page 10 What to expect",
+      "text": "With either syringe the lift's seal reaches about line 5 (between 4.5 and 5)",
+      "model_output": "lift_thin p05-p95 = 4.80-4.96 ml; lift_wide = 4.80-4.96 ml; lowest corner 4.72 ml",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 What to expect",
+      "text": "the box rises about 25 to 30 mm",
+      "model_output": "rise_thin p05-p95 = 24.7-29.2 mm (build run 8, 35 cm tube of 4 mm inside)",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 What to expect",
+      "text": "The thin plunger moves about 38 to 44 mm, the wide one about 15 to 18 mm",
+      "model_output": "travel_thin = 38.0-43.8 mm; travel_wide = 15.2-17.5 mm",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 What to expect",
+      "text": "the wide push feels harder",
+      "model_output": "push_wide = 12.6-23.4 N; push_thin = 5.3-10.2 N",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 What to expect",
+      "text": "a bubble of about 1 to 2 ml shows under the lift's seal",
+      "model_output": "fail_bubble = 1.09-1.94 ml",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 What to expect",
+      "text": "Lines one apart now and then are normal",
+      "model_output": "same numbered line in 87.0 % of simulated families, within half a line 87.3 %, thin minus wide p05 to p95 -0.53 to +0.55 ml (model rerun stage 4)",
+      "result": "ok"
+    },
+    {
+      "where": "page 3, page 10 row 3",
+      "text": "When you let go, the box may stay up",
+      "model_output": "stays_up_thin 7.8-15.3 N, stays_up_wide 7.4-13.8 N (positive: friction holds it up)",
+      "result": "ok"
+    },
+    {
+      "where": "page 3 jug_steady",
+      "text": "The jug of water keeps the stand steady",
+      "model_output": "tip_jug = 1.94-2.47 N; tip_alone = 0.19-0.23 N",
+      "result": "ok"
+    },
+    {
+      "where": "page 9 fair test / page 13 science",
+      "text": "Which fluid goes where: the water from the hand syringe goes along the tube into the lift syringe; air (dry tube) goes ahead of the water and rises to the lift's seal",
+      "model_output": "lift_ml = V_set - air shrinkage - tube swelling; fail_bubble = V_tube p0/(p0+dp)",
+      "result": "ok"
+    },
+    {
+      "where": "page 12",
+      "text": "Rosa's short push with the wide syringe lifts the box to the landing (line 5)",
+      "model_output": "lift_wide 4.80-4.96 ml with travel_wide 15.2-17.5 mm",
+      "result": "ok"
+    }
+  ],
+  "safety_rule_quotes": {
+    "GUIDANCE_7_1_pressure": "Pressure: nothing sealed is pressurised — no gas, reaction, compressed air or plugged syringe. Water systems are open or vented (a hand-pushed syringe-to-syringe hydraulic line with no plug, valve or stored pressure passes; pressure that a syringe holds only by the friction of its own seal after the hand lets go is not \"stored pressure\" and is allowed: human, 2026-12-03, HUMAN_DIRECTIVES 25)",
+    "GUIDANCE_7_3_tubes": "Liquid in tubes or syringes (only episodes that have it): never put a tube or syringe in your mouth (never suck or blow); never point an open end at anyone; keep faces away from joins and open ends; undo a join only after the push is released (pull back first). Recovery rows never tip an open end up near a face (LESSONS 52).",
+    "orchestrator_line": "pull the plunger back before you undo a join (orchestrator's limit, not GUIDANCE; it is met word for word)"
+  },
+  "pages": 14,
+  "print_estimate": {
+    "grams_cad": 64.5,
+    "hours_cad": 1.96,
+    "grams_planned": 52,
+    "hours_planned": 1.8,
+    "tier": "light (0 points), cad/check_mesh.json",
+    "plates_220": 1,
+    "plates_180": 1,
+    "a1mini": "native fit (stand 168 x 100 x 167.6 mm)"
+  }
+}

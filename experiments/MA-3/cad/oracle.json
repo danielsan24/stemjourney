@@ -1,0 +1,90 @@
+{
+ "n_lentils": 80,
+ "mid_lo": 15,
+ "mid_hi": 25,
+ "edge_hi": 5,
+ "rows": 7,
+ "bins": 8,
+ "ways_down": [
+  1,
+  7,
+  21,
+  35,
+  35,
+  21,
+  7,
+  1
+ ],
+ "evidence": {
+  "expected_mid_p05_p95": [
+   15.2,
+   23.4
+  ],
+  "expected_edge_p05_p95": [
+   0.4,
+   4.2
+  ],
+  "one_run_mid_bin_p05_p95": [
+   12,
+   27
+  ],
+  "one_run_mid_bin_p10_p90": [
+   14,
+   25
+  ],
+  "one_run_edge_bin_p95": 5,
+  "level_nominal_counts": [
+   1.1,
+   5.5,
+   13.3,
+   20.0,
+   20.0,
+   13.3,
+   5.5,
+   1.1
+  ],
+  "book_nominal_counts_low_side_first": [
+   6.1,
+   16.7,
+   22.4,
+   18.9,
+   10.7,
+   4.1,
+   1.0,
+   0.1
+  ],
+  "book_low_half_nominal": 64.1,
+  "book_tilt_deg": [
+   13.0,
+   19.1
+  ],
+  "book_tip_offset_mm": [
+   12.6,
+   18.3
+  ],
+  "side_line_tilt_deg": 4.1,
+  "paper_fold_tip_offset_mm": 0.13
+ },
+ "oracle_note": "mid_lo / mid_hi / edge_hi are the stage-1 booklet ranges, checked here: the expected count of a middle bin over the assumption ranges is inside 15-25 and of an edge bin inside 0-5; a single run adds counting chance (one_run_* above), so a run outside the range is possible and the booklet says 'about'",
+ "pointer_reading": {
+  "eye": "in front of the board, eyes level with the pointer tip, about 30 cm away",
+  "level": "tip on the middle mark",
+  "book": "tip past the side line on the high side's opposite (towards the low foot)",
+  "tip_from_peg_mm": 56.0
+ },
+ "profile_reset": [
+  "pointer off",
+  "turn the board end over end, top towards you",
+  "hold upside down, count to 5",
+  "lentils slide down the side chutes to the top",
+  "turn it back upright, set it in its feet"
+ ],
+ "profile_run": [
+  "lentils drop onto the arms",
+  "one at a time through the gate",
+  "left or right at every pin",
+  "into the bins",
+  "a hill (level) or a heap on the low side (book)"
+ ],
+ "note": "model estimate, not bench-tested (experiments/MA-3/model.py run with the CAD's 7 rows and 8 bins)"
+}

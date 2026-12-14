@@ -1,0 +1,14 @@
+# Locale registry (design/L10N.md §2). A locale = a language pack (lang) + its own conventions.
+#   edition    bilingual: English bubbles + translation under each panel | full | variant (same language as the master)
+#   paper      a4 | letter (booklet); the map uses a3 | tabloid to match
+#   page_scale the paper template scales the page (en-US Letter: 0.99, human 2026-11-26); the pre-check text floor
+#              is 11 pt times this scale on that paper (10.9 pt accepted for en-US only)
+#   decimal    decimal mark; division: the school division sign; quotes: quotation marks for speech in running text
+#   bubble_words  word cap per bubble when the bubble itself is translated (full / variant editions)
+#   readability   formula reported by the pre-check on paragraphs of 40+ words (a flag for review, never a pass mark)
+locales:
+  en-US: {lang: en-US, edition: variant,   paper: letter, page_scale: 0.99, decimal: ".", division: "÷", quotes: "“”", bubble_words: 8}
+  it-IT: {lang: it,    edition: bilingual, paper: a4,     decimal: ",", division: ":", quotes: "«»", bubble_words: 10, readability: gulpease}
+  fr-FR: {lang: fr,    edition: bilingual, paper: a4,     decimal: ",", division: ":", quotes: "« »", bubble_words: 10}
+  es-ES: {lang: es,    edition: bilingual, paper: a4,     decimal: ",", division: ":", quotes: "«»", bubble_words: 10}
+  de-DE: {lang: de,    edition: bilingual, paper: a4,     decimal: ",", division: ":", quotes: "„“", bubble_words: 9}

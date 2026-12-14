@@ -1,0 +1,110 @@
+{
+  "exp": "FL-5",
+  "tier": "core",
+  "batch": 3,
+  "status": "passed",
+  "steps": {
+    "spec": "done",
+    "premise": "done",
+    "cad": "done",
+    "content": "done",
+    "render": "done",
+    "gate": "deferred",
+    "panel": "passed"
+  },
+  "checksums": {
+    "pdf": "6647d4aa9464fe84d4fe634c8ca31c13bf3b30a1738fb091e09f6b7f2329ed71"
+  },
+  "stages": {
+    "spec": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:18:38Z",
+      "ended_utc": "2026-12-03T20:24:28Z",
+      "by": "s1r5-FL-5",
+      "note": "run 5 stage 1 done: 14 pages decided by tools/page_ladder.py (1 point), SKELETON OK (used 238.7/210.9/231.5/241.3/261.7/216.5 mm on pages 2,3,7-10; 10 % target missed on p8 by 1.0 and p9 by 21.4 mm; p9 has 5.3 mm free, first to overflow in translation). Print tier estimate light (70.1 g, 2.3 h, hand model; no CAD). Two tilts, sink/bowl in HOME_KIT (HUMAN_DIRECTIVES 25). Estimates only, nothing bench-tested."
+    },
+    "contract": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:18:38Z",
+      "ended_utc": "2026-12-03T20:24:28Z",
+      "by": "s1r5-FL-5",
+      "note": "run 5 stage 1 done: 14 pages decided by tools/page_ladder.py (1 point), SKELETON OK (used 238.7/210.9/231.5/241.3/261.7/216.5 mm on pages 2,3,7-10; 10 % target missed on p8 by 1.0 and p9 by 21.4 mm; p9 has 5.3 mm free, first to overflow in translation). Print tier estimate light (70.1 g, 2.3 h, hand model; no CAD). Two tilts, sink/bowl in HOME_KIT (HUMAN_DIRECTIVES 25). Estimates only, nothing bench-tested."
+    },
+    "script": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:26:00Z",
+      "ended_utc": "2026-12-03T20:38:42Z",
+      "by": "s2b-r5-FL-5",
+      "note": "content/FL-5/script.md: 14 pages, 20 panels; wordcount OK; contract regexes OK (required, adult_prep, guesses, recall, setups, resolution, fix rows, no answer/mechanism token before p11, glossary, no back pointers); SKELETON OK p2 234.3, p3 243.2, p7 232.3, p8 242.3, p9 255.9, p10 256.8 mm. Time cap held in the script: 100+ ends the tries at a tilt; minute checkpoints in the Grown-up check. Contract changed: explorers_question and why_pockets split into two sentences; nice row map and page 14."
+    },
+    "cad": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:39:05Z",
+      "by": "s2a-r5-FL-5",
+      "note": "stage 2A done (s2a-r5-FL-5): 4 parts (screw 34.6 g, stand 28.1 g, crank 3.2 g, cup 6.0 g), light tier 71.9 g / 2.17 h model estimate (0.1 g headroom), 1 plate at 220 mm, 2 at 180 mm (A1 mini native fit); all assembly asserts pass; flag H moved to x 145 at the spout depth (model.py x_flag still 125, <=0.7 mm effect); cup not-for-drinking symbol; least tipping push 2.8 N with the full jug. Nothing sliced or bench-tested.",
+      "ended_utc": "2026-12-03T21:00:39Z"
+    },
+    "illustration": {
+      "state": "done",
+      "started_utc": "2026-12-04T07:52:07Z",
+      "by": "s3b-r5-FL-5",
+      "note": "s3b-r5-FL-5: 16 pages, check_pdf OK, reading_check OK, comic lint and check_names clean, PRECHECK PASS (0 fail, 4 warn: 3 cadsrc, 1 status before this update)",
+      "ended_utc": "2026-12-04T12:42:14Z"
+    },
+    "render": {
+      "state": "done",
+      "started_utc": "2026-12-04T07:52:07Z",
+      "by": "s3b-r5-FL-5",
+      "note": "s3b-r5-FL-5: 16 pages, check_pdf OK, reading_check OK, comic lint and check_names clean, PRECHECK PASS (0 fail, 4 warn: 3 cadsrc, 1 status before this update)",
+      "ended_utc": "2026-12-04T12:42:14Z"
+    },
+    "precheck": {
+      "state": "done",
+      "started_utc": "2026-12-04T13:38:00Z",
+      "ended_utc": "2026-12-04T12:56:41Z",
+      "by": "s4-r5-FL-5",
+      "note": "stage 4 pre-review (s4-r5-FL-5): PRECHECK PASS 0 fail, 1 warn (72 g headroom); 3 cadsrc WARNs fixed (BEAD_FLAT_INSET, MU_SINK; STL md5 unchanged); fixed: cover (device at panel scale, Pia in front, held screw away from flag H), p15 pockets (bottom of tube, level surface, CAD flight positions), p14 Mira bubble true for arrow 2 only, p5 panel 8 bubble order, p16 Ines beside the water butt, stale x_flag 125 / page pointers in spec, print_notes, model.py. Log: judges/logs/FL-5/prereview.md"
+    }
+  },
+  "history": [
+    {
+      "held": {
+        "reason": "run 4 stage 1 STOPPED on page fit after two rounds: with the card the child needs on the facing page, page 9 is 11.4 mm too long and page 8 (266.0 mm) runs onto a second sheet (re-measured by the orchestrator: same). The design is now two tilts (25 and 45 degrees), turns to fill a 15 ml cup, and a height flag. It is not a 2 x 2. 70.1 g (hard cap 90, without the 10 % headroom under 72), 2.3 h, 43 / 57 min, model effect clear for both bands even with all modelled assumptions at their worst together (repeated errors not modelled). Open: page space; the container (a kitchen sink or washing-up bowl is not in HOME_KIT); replacing the accepted 2 x 2 (HUMAN_DIRECTIVES 16) in the linked files; the full 1 L jug must stay on the stand (3.0 N with it, 0.1 N without; the stand may slide at 1.8 to 3.1 N; the jug alone tips at 1.6 N); the air gap at the mouth can fall to 1.3 mm at 45 degrees; a try can reach 100 turns and go over the time cap. Estimates only: no CAD, nothing bench-tested. Drafts: judges/logs/FL-5/run4_draft/.",
+        "previous": {
+          "utc": "2026-11-30",
+          "stage": "stage 1 (no CAD, no script, nothing drawn or judged)",
+          "why": "accepted 110 mm screw: outlet below both cup marks (checked by hand). With the corrected 165 mm screw: about 97 g (hard cap 90), 9-12 session 68-74 min (cap 60), a dish that is not in HOME_KIT, and page 2 at 275.6 mm of 267. Estimates; nothing built or bench-tested.",
+          "next": "human decision Q-036"
+        },
+        "updated_utc": "2026-12-01T20:38:59Z"
+      }
+    }
+  ],
+  "updated_utc": "2026-12-04T12:56:41Z",
+  "passed": {
+    "round": 3,
+    "run": 6,
+    "date_utc": "2026-12-05T10:55Z",
+    "closed_by": "panel",
+    "scores": {
+      "F": 5,
+      "L": 5,
+      "K": 4,
+      "D": 3,
+      "M": 4,
+      "Q": 4,
+      "A": 4,
+      "R": 4,
+      "B": 4,
+      "E": 4,
+      "H": 4,
+      "G": 4,
+      "C": 4,
+      "N": 4,
+      "P": 4
+    },
+    "pdf_sha256": "1746332c62ba7d6cb7476e55b3c2ed68b8b598f4397dec30dcb2b25f29421ab0",
+    "note": "English PASSED in judge round 3 (run 6; F L K B N re-run, others carried). D at 3 passes under HUMAN_DIRECTIVES 27. Open rows for a 5 in judges/verdicts/FL-5/round-3/ (K: page-9 'water runs down the screw' fallback needs a grown-up action; air-gap check at 45 deg). Run 6 fx-r6-FL-5-clock: 'clock' kit label made translatable (word joiner); 16 page images byte-identical.",
+    "pdf_sha256_after_clock_label": "6647d4aa9464fe84d4fe634c8ca31c13bf3b30a1738fb091e09f6b7f2329ed71"
+  }
+}

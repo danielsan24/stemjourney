@@ -1,0 +1,885 @@
+# FL-3 — translation units for 'de'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init FL-3 de
+meta:
+  exp_id: FL-3
+  lang: de
+  stage: passed
+  revised: true
+  read_aloud: false
+units:
+- id: s.title
+  kind: title
+  src: The Diving Squeeze
+  tgt: Der Flaschentaucher
+  note: pre-filled from locales/de/map.yaml title.FL-3 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Water Upstairs · Diving · FL-3</p>
+  tgt: <p class="adv">Wasser im Haus · Tauchen · FL-3</p>
+- id: s.p01.02
+  kind: para
+  src: The Diving Squeeze
+  tgt: Der Flaschentaucher
+  note: pre-filled from locales/de/map.yaml title.FL-3 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: What does a squeeze do to a diver inside a bottle?
+  tgt: Was macht Drücken mit einem Taucher in einer Flasche?
+  note: 'revision: smoother question'
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.03
+  kind: para
+  src: '**Stay for the whole session.** Essential: pages 3–11 (Try this too is optional, about 10 min). Optional, another day: page 12. Pause? After Try it 2. **Times:** print 1.2 h, a day ahead; test fit 2 min, leak test 20 min; set-up 5 min; session 45 min (6–8), 50 (9–12); clean-up 5 min.'
+  tgt: '**Bleib die ganze Zeit da.** Nötig: S. 3–11 („Probier auch das“ freiw., ca. 10 Min.); S. 12 später, freiw. Pause? Nach Versuch 2. **Zeiten:** Druck 1,2 h, Vortag; Passprobe 2, Dichtprobe 20; Aufbau 5; Versuch 45 (6–8), 50 (9–12); Aufräumen 5 Min.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p02.04
+  kind: para
+  src: '**Printing is a grown-up job** (ventilated room; children stay away from the running printer): wall loops 5, sparse infill 100 %, brim 5 mm. Print files: `dist/print/FL-3/`. Bed 220 mm+: `bed_220mm/`, 1 plate. A1 mini: `bed_180mm/`.'
+  tgt: '**Drucken ist Sache der Erwachsenen** (gelüfteter Raum; Kinder fern vom laufenden Drucker): 5 Wandlinien, Füllung 100 %, Brim 5 mm. `dist/print/FL-3/`; Bett 220 mm+: `bed_220mm/`, 1 Platte; A1 mini: `bed_180mm/`.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p02.05
+  kind: para
+  src: 'Clear the prints: peel the thin flat brim off each diver with your fingers only. **Test fit (2 min),** right after printing, so a reprint is done before session day: drop each diver through the bottle neck. **Leak test:** set each diver to 3 rings in the jug (steps 3–5 and 16–20) and wait 10 minutes. Fewer rings, or it sinks? Reprint with flow +5 % and half the wall speed; never glue it.'
+  tgt: 'Brim jedes Tauchers nur mit den Fingern abziehen. **Passprobe (2 Min.)** gleich nach dem Druck: jeden Taucher durch den Flaschenhals fallen lassen. **Dichtprobe:** jeden im Messbecher auf 3 Ringe einstellen (Schr. 3–5, 16–20), 10 Min. warten. Weniger Ringe oder sinkt er? Neu drucken: Fluss +5 %, Wandtempo ½; nie kleben.'
+  note: 'revision: restored "each diver", "bottle" neck, the "or" and verbs so the test lines stay instructions; rest condensed (non-safety)'
+- id: s.p02.06
+  kind: para
+  src: '**Evening before (optional):** marker over the rings and dots. **Session day:** fill the bottle nearly full (step 1). **You set the divers** at Try it 3, about 10 min; the child counts rings.'
+  tgt: '**Vorabend (freiw.):** Ringe, Punkte nachmalen. **Versuchstag:** Flasche fast voll füllen (Schritt 1). **Du stellst die Taucher ein** (Versuch 3, ca. 10 Min.); Kind zählt Ringe.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p02.07
+  kind: para
+  src: '**You do:** print, fill, cap; divers in and out. **The child does:** fills divers (with your help, 6–8), counts rings, guesses, squeezes, records. Use a 5 ml syringe: lines every 0.5 ml move too much air.'
+  tgt: '**Du:** drucken, füllen, Deckel zu; Taucher rein/raus. **Das Kind:** füllt Taucher (6–8 mit dir), zählt Ringe, rät, drückt, notiert. 5-ml-Spritze nehmen; 0,5-ml-Striche zu grob.'
+  note: 'revision: "Use" restored as an instruction; rest condensed (non-safety)'
+- id: s.p02.08
+  kind: para
+  src: '**The bottle cap and any syringe tip cap are small parts. You keep both caps and the syringe; take the tip cap off before the session and put it away.** **Younger children in the house (under 3):** bin any broken bit (a snapped stem); store everything out of reach.'
+  tgt: '**Flaschendeckel und jede Spritzen-Schutzkappe sind Kleinteile. Du verwahrst beide Kappen und die Spritze; nimm die Schutzkappe vor dem Versuch ab und leg sie weg.** **Jüngere Kinder im Haus (unter 3):** jedes abgebrochene Stück (z. B. ein Stiel) wegwerfen; alles außer Reichweite lagern.'
+  note: 'revision: wording tightened to fit page 2; every cap, actor, jede/jedes, unter 3 kept'
+- id: s.p02.09
+  kind: para
+  src: '**Check before every session:** stems, bodies, bottle; a broken bit: bin it. **Stop if the bottle splits** or leaks, or a diver cracks: empty it; reprint (one diver: about 12 g, about 30 min).'
+  tgt: '**Vor jedem Versuch prüfen:** Stiele, Körper, Flasche; Abgebrochenes wegwerfen. **Aufhören, wenn die Flasche reißt** oder leckt oder ein Taucher Risse hat: ausleeren; neu drucken (je ca. 12 g, 30 Min.).'
+  note: 'revision: reißt for a diver -> Risse hat; je ca. covers both estimates; fit page 2'
+- id: s.p02.10
+  kind: para
+  src: 'Plastic only, never glass; nobody drinks the water. Put paper under the jug, or work at the sink. Wipe spills at once: a wet floor is slippery. **Only hands squeeze the bottle. The syringe has no needle:** air only. **In the story, a grown-up is beside** the water. Ines prints the divers: at home, printing is done with children away from the running printer.'
+  tgt: 'Nur Kunststoff, nie Glas; niemand trinkt das Wasser. Papier unter den Messbecher oder an der Spüle arbeiten. Verschüttetes sofort wischen: nasser Boden rutscht. **Nur Hände drücken die Flasche. Die Spritze hat keine Nadel:** nur Luft. **In der Geschichte ist ein Erwachsener** am Wasser. Ines druckt die Taucher; zu Hause: Kinder fern vom laufenden Drucker.'
+  note: 'revision: Messbecher as elsewhere; printing-away rule kept; trimmed to fit page 2'
+- id: s.p02.11
+  kind: para
+  src: '**Clean-up:** pour the water into the sink; catch the divers in your hand, dry them; keep the divers in a closed pot; bottle to the recycling, broken bits in the bin.'
+  tgt: '**Aufräumen:** Wasser in die Spüle, Taucher auffangen, trocknen, geschlossen lagern; Flasche: Recycling; Bruch: Müll.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p02.12
+  kind: para
+  src: '**Ask, don''t tell:** don''t take over; one question at a time. At the guess: "Why?" Never tell the race order: What to expect (page 8) is for you. After Try it 2: "What is the air doing?" After the race: "Was your guess right? What made you think again?" Next day: "Why did that diver go first?" Let it fail; smallest hint first. Step in for safety or a stuck syringe push: needed help is no give-away. Other ways are fine. Let the child explain first. "What floats higher: small or big, with the same weight?"'
+  tgt: '**Fragen statt erklären:** nicht übernehmen; je eine Frage. Bei der Vermutung: „Warum?“ Reihenfolge nie verraten: S. 8 nur für dich. Nach Versuch 2: „Was macht die Luft?“ Nach dem Rennen: „Richtig vermutet? Was ließ dich umdenken?“ Tags darauf: „Warum ging der zuerst?“ Fehler zulassen; kleinster Tipp zuerst. Hilf bei Gefahr, klemmender Spritze. Andere Wege ok; Kind erklärt zuerst. „Gleich schwer: schwimmt klein oder groß höher?“'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p05.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p05.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! Which diver will dive first? Point to A, B or C. Say it or write it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Erst raten! Welcher Taucher taucht zuerst? Zeig auf A, B oder C. Sag es oder schreib es auf.
+- id: s.p05.03
+  kind: para
+  src: '**A** diver 1'
+  tgt: '**A** Taucher 1'
+- id: s.p05.04
+  kind: para
+  src: '**B** all at once'
+  tgt: '**B** alle gleichzeitig'
+- id: s.p05.05
+  kind: para
+  src: '**C** diver 3'
+  tgt: '**C** Taucher 3'
+- id: s.p05.06
+  kind: para
+  src: '**9–12:** Your guess and a reason. With a slow squeeze, diver ___ will dive first, because ___. Say it or write it.'
+  tgt: '**9–12:** Deine Vermutung und ein Grund. Bei langsamem Drücken taucht Taucher ___ zuerst, weil ___. Sag es oder schreib es auf.'
+- id: s.p05.07
+  kind: para
+  src: The steps are on the next page.
+  tgt: Die Schritte stehen auf der nächsten Seite.
+- id: s.p06.01
+  kind: para
+  src: 'Try it: get ready'
+  tgt: 'Probier es aus: vorbereiten'
+- id: s.p06.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> the steps aloud; the child does them with the pictures (6–8: at step 5, a grown-up holds the diver. You push the syringe.)'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> die Schritte; das Kind macht sie nach den Bildern (6–8: bei Schritt 5 hält ein Erwachsener den Taucher. Du drückst die Spritze.)'
+- id: s.p06.03
+  kind: para
+  src: '**1.** A grown-up fills the bottle nearly full, to just below where it starts to narrow.'
+  tgt: '**1.** Ein Erwachsener füllt die Flasche fast voll, bis knapp unter die Stelle, wo sie schmaler wird.'
+- id: s.p06.04
+  kind: para
+  src: '**2.** A grown-up fills the jug about 10 cm deep.'
+  tgt: '**2.** Ein Erwachsener füllt den Messbecher etwa 10 cm hoch.'
+- id: s.p06.05
+  kind: para
+  src: Each ring is a little mark on the stem. Count them from the tip.
+  tgt: Jeder Ring ist eine kleine Marke am Stiel. Zähl sie von oben.
+- id: s.p06.06
+  kind: para
+  src: '**3.** Under the water, turn a diver hole up and give it a little shake until no bubbles rise.'
+  tgt: '**3.** Unter Wasser einen Taucher mit dem Loch nach oben drehen und leicht schütteln, bis keine Blasen mehr aufsteigen.'
+- id: s.p06.07
+  kind: para
+  src: '**4.** Pull the syringe out to 3 ml of air.'
+  tgt: '**4.** Zieh die Spritze auf 3 ml Luft auf.'
+- id: s.p06.08
+  kind: para
+  src: '**5.** Hole down, under the water: push in about 2 ml from below.'
+  tgt: '**5.** Loch nach unten, unter Wasser: etwa 2 ml von unten hineindrücken.'
+- id: s.p06.09
+  kind: para
+  src: The syringe is for air only. Never put it on the bottle.
+  tgt: Die Spritze ist nur für Luft. Steck sie nie auf die Flasche.
+- id: s.p07.01
+  kind: para
+  src: Try it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Try it 1: two divers in the jug. What happens?** (6–8: a grown-up holds the diver; you push the syringe.)'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Versuch 1: zwei Taucher im Messbecher. Was passiert?** (6–8: ein Erwachsener hält den Taucher; du drückst die Spritze.)'
+- id: s.p07.03
+  kind: para
+  src: '**6.** Fill diver 1 with water, as in step 3.'
+  tgt: '**6.** Taucher 1 mit Wasser füllen, wie Schritt 3.'
+- id: s.p07.04
+  kind: para
+  src: '**7.** Let go of diver 1 in the jug.'
+  tgt: '**7.** Lass Taucher 1 im Messbecher los.'
+- id: s.p07.05
+  kind: para
+  src: '**8.** Pull the syringe out to 5 ml of air.'
+  tgt: '**8.** Zieh die Spritze auf 5 ml Luft auf.'
+- id: s.p07.06
+  kind: para
+  src: '**9.** Hole down, under the water: push all 5 ml into diver 2. It fills up; the rest bubbles out of the hole.'
+  tgt: '**9.** Loch unten, unter Wasser: alle 5 ml in Taucher 2. Rest blubbert raus.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p07.07
+  kind: para
+  src: '**10.** Let go of diver 2. Say what you see or write it.'
+  tgt: '**10.** Lass Taucher 2 los. Sag oder schreib, was du siehst.'
+- id: s.p07.08
+  kind: para
+  src: '**Try it 2: the same two in the bottle.** A grown-up carries each diver straight up, hole down, finger on the hole; at the neck, the finger comes away. Never tip it: tipping changes its air.'
+  tgt: '**Versuch 2: dieselben zwei in der Flasche.** Ein Erwachsener trägt jeden gerade hoch, Loch unten, Finger drauf; am Hals Finger weg. Nie kippen: Kippen ändert seine Luft.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p07.09
+  kind: para
+  src: '**11.** A grown-up lowers both in, hole down, finger on the hole.'
+  tgt: '**11.** Ein Erwachsener: beide hinein, Loch unten, Finger drauf.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p07.10
+  kind: para
+  src: '**12.** A grown-up adds water to where it narrows; cap on tight.'
+  tgt: '**12.** Ein Erwachsener füllt nach bis zur Enge; Deckel fest zu.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p07.11
+  kind: para
+  src: '**13.** Squeeze the bottle slowly with both hands. What happens?'
+  tgt: '**13.** Flasche langsam mit beiden Händen drücken. Was passiert?'
+- id: s.p07.12
+  kind: para
+  src: '**14.** Let go. What happens now?'
+  tgt: '**14.** Lass los. Was passiert jetzt?'
+- id: s.p07.13
+  kind: para
+  src: '**15.** A grown-up pours the water and both divers out into the sink.'
+  tgt: '**15.** Ein Erwachsener gießt alles in die Spüle.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p07.14
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p07.15
+  kind: para
+  src: |-
+    - **Diver lies on the bottom and stays down, even when you let go?** In the bottle? Pour it out first (step 15). Tip the water out. Set it again so at least 1 ring shows.
+    - **Diver will not dive however hard you squeeze?** In the bottle? Pour it out first (step 15). Under the water, tip it slowly from hole down towards flat. One bubble out: turn it back hole down at once. Set it again to 1–3 rings.
+    - **Diver dives but will not come back up?** A grown-up pours it out; set it again. Still loses air? Stop: a grown-up prints a new one.
+    - **Squeezing does almost nothing, or divers crowd or tilt?** Cap tight. Water just where the bottle starts to narrow: the divers float apart and a squeeze still works.
+    - **Two divers dive together?** Set them so the water is in the middle between two rings.
+    - **Diver sticks in the neck?** A grown-up tips the bottle so it slides through straight.
+    - **Diver floats on its side?** Tap it under the water to free a stuck bubble. Still on its side? A grown-up prints a new one.
+    - **Rings changed in the bottle?** Set it again in the jug. Carry it hole down, finger on the hole.
+    - **Results change in the session?** Room-temperature water; let it rest a minute between runs.
+  tgt: |-
+    - **Taucher bleibt am Boden, auch beim Loslassen?** In der Flasche? Erst ausgießen (Schritt 15). Wasser auskippen. Neu einstellen: mindestens 1 Ring sichtbar.
+    - **Taucht nicht, egal wie fest du drückst?** In der Flasche? Erst ausgießen (Schritt 15). Unter Wasser langsam von Loch unten Richtung flach kippen. Eine Blase raus: sofort zurück, Loch unten. Neu auf 1–3 Ringe.
+    - **Taucht, kommt nicht hoch?** Ein Erwachsener gießt ihn aus; neu einstellen. Verliert er weiter Luft? Aufhören: ein Erwachsener druckt einen neuen.
+    - **Drücken wirkt kaum, Taucher drängen oder kippen?** Deckel fest. Wasser genau bis zur Enge: Taucher schwimmen getrennt, Drücken wirkt.
+    - **Zwei tauchen zusammen?** Wasser mitten zwischen zwei Ringe einstellen.
+    - **Steckt im Hals?** Ein Erwachsener kippt die Flasche, damit er gerade durchrutscht.
+    - **Liegt schief?** Unter Wasser antippen, damit eine festsitzende Blase frei wird. Immer noch? Ein Erwachsener druckt einen neuen.
+    - **Ringe in der Flasche anders?** Im Messbecher neu einstellen. Loch unten tragen, Finger drauf.
+    - **Ergebnisse schwanken?** Wasser mit Zimmertemperatur; zwischen Läufen 1 Minute warten.
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.01
+  kind: para
+  src: 'Try it 3: set the three divers'
+  tgt: 'Versuch 3: die drei Taucher einstellen'
+- id: s.p08.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Both age groups: a grown-up pushes the syringe and lets air out. You count the rings and say "more" or "stop".'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Alle Altersgruppen: ein Erwachsener drückt die Spritze, lässt Luft ab. Du zählst Ringe, sagst „mehr“ oder „stopp“.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.03
+  kind: para
+  src: '**16.** Steps 3, 4 and 5 with diver 1.'
+  tgt: '**16.** Schritte 3, 4 und 5 mit Taucher 1.'
+- id: s.p08.04
+  kind: para
+  src: '**17.** Let go of diver 1.'
+  tgt: '**17.** Lass Taucher 1 los.'
+- id: s.p08.05
+  kind: para
+  src: '**18.** Count the rings above the water. Diver 1 needs 3, water between rings, not on one.'
+  tgt: '**18.** Ringe über Wasser zählen. Taucher 1: 3; Wasser zwischen Ringen.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.06
+  kind: para
+  src: '**19.** Sinks, or too few rings? Push the plunger about half a line more.'
+  tgt: '**19.** Sinkt er, zu wenig Ringe? Kolben ca. ½ Strich weiter.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.07
+  kind: para
+  src: '**20.** Too many rings? Under the water, tip it slowly. One bubble out: turn it back.'
+  tgt: '**20.** Zu viele Ringe? Unter Wasser langsam kippen. Blase raus: zurück.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.08
+  kind: para
+  src: '**21.** Steps 16 to 20 again: diver 2 (2 rings), diver 3 (1 ring).'
+  tgt: '**21.** Schritte 16–20: Taucher 2 (2 Ringe), Taucher 3 (1 Ring).'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.09
+  kind: para
+  src: 'Try it 4: the race. Which dives first?'
+  tgt: 'Versuch 4: das Wettrennen. Wer taucht zuerst?'
+- id: s.p08.10
+  kind: para
+  src: '**22.** A grown-up refills the bottle (step 1).'
+  tgt: '**22.** Ein Erwachsener füllt die Flasche (Schritt 1).'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.11
+  kind: para
+  src: '**23.** A grown-up lowers them in, hole down, finger on the hole. Never tip them.'
+  tgt: '**23.** Ein Erwachsener: hinein, Loch unten, Finger drauf. Nie kippen.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.12
+  kind: para
+  src: '**24.** A grown-up adds water to where it narrows; cap on tight.'
+  tgt: '**24.** Ein Erwachsener füllt nach bis zur Enge; Deckel fest zu.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.13
+  kind: para
+  src: '**25.** Squeeze slowly. Watch all three divers'' rings. Which dives first?'
+  tgt: '**25.** Langsam drücken. Beobachte die Ringe aller drei. Wer taucht zuerst?'
+- id: s.p08.14
+  kind: para
+  src: '**26.** Let go. What happens now?'
+  tgt: '**26.** Lass los. Was passiert jetzt?'
+- id: s.p08.15
+  kind: para
+  src: '**27.** Was your guess right? Why did that diver go first? Say your idea.'
+  tgt: '**27.** Richtig geraten? Warum ging er zuerst? Sag deine Idee.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.16
+  kind: para
+  src: '**Logbook** <span class="reader">ages 9–12</span> Race three times. Say or write one column per run. Eyes level with the water.'
+  tgt: '**Forscherheft** <span class="reader">9–12 Jahre</span> Dreimal rennen; je Lauf eine Spalte sagen oder schreiben. Augen auf Wasserhöhe.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p08.17
+  kind: para
+  src: |-
+    | diver | rings showing | order in run 1 | run 2 | run 3 |
+    |---|---|---|---|---|
+    | *Mira:* diver 1 | 3 | | | |
+    | diver 2 | | | | |
+    | diver 3 | | | | |
+  tgt: |-
+    | Taucher | Ringe sichtbar | Platz Lauf 1 | Lauf 2 | Lauf 3 |
+    |---|---|---|---|---|
+    | *Mira:* Taucher 1 | 3 | | | |
+    | Taucher 2 | | | | |
+    | Taucher 3 | | | | |
+- id: s.p08.18
+  kind: para
+  src: 'My guess: diver ___ first. What happened? ___'
+  tgt: 'Meine Vermutung: Taucher ___ zuerst. Was ist passiert? ___'
+- id: s.p08.19
+  kind: title
+  src: What to expect
+  tgt: Was dich erwartet
+- id: s.p08.20
+  kind: para
+  src: '**Grown-up only.** A gentle squeeze that does not make it dive: a 3-ring diver sits about 1 ring lower. In the jug, a full diver sinks; one with 5 ml of air floats high: the whole stem and a little of the body out. Push in about 2 ml first, then half a line at a time (one line is about 0.2 ml = about 2 rings; 1 ring is about 0.1 ml). Race: diver 3 first, then diver 2, then diver 1; diver 1 may not dive for a 6–8 child. That is fine: do not let air out of it. The order of the others is the result. You may give one firm squeeze after the child to show diver 1 goes last. Let go: all rise. Model estimates, not a bench test.'
+  tgt: '**Nur für Erwachsene.** Sanftes Drücken ohne Tauchen: ein 3-Ring-Taucher sinkt ca. 1 Ring. Im Messbecher sinkt ein voller Taucher; einer mit 5 ml Luft schwimmt hoch: ganzer Stiel und etwas Körper draußen. Erst ca. 2 ml hinein, dann je einen halben Strich (1 Strich ≈ 0,2 ml ≈ 2 Ringe; 1 Ring ≈ 0,1 ml). Rennen: Taucher 3, dann 2, dann 1; Taucher 1 taucht bei 6–8 vielleicht nicht. Kein Problem: keine Luft ablassen. Die Reihenfolge der anderen ist das Ergebnis. Nach dem Kind darfst du einmal fest drücken: Taucher 1 geht zuletzt. Loslassen: alle steigen. Modellschätzungen, kein Labortest.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p11.01
+  kind: title
+  src: Mark your map
+  tgt: ''
+- id: s.p11.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Well done, explorer! In circle 9 on your big map, draw a bottle. Draw one diver with a big bubble at the top. Draw one with a small bubble at the bottom. Add two squeezing hands. Then colour Coil's trail to circle 10.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Gut gemacht! Mal in Kreis 9 deiner großen Karte eine Flasche. Einen Taucher mit großer Blase oben. Einen mit kleiner Blase unten. Dazu zwei drückende Hände. Dann Coils Spur bis Kreis 10 ausmalen.
+- id: s.p11.03
+  kind: para
+  src: '**9–12:** Add three words, like "air squashes most".'
+  tgt: '**9–12:** Schreib drei Wörter dazu, etwa „Luft drückt sich zusammen“.'
+- id: s.p11.04
+  kind: para
+  src: The science of diving
+  tgt: Die Wissenschaft vom Tauchen
+- id: s.p11.05
+  kind: para
+  src: '<span class="reader">6–8</span> Say your idea first: why did diver 3 go down first?'
+  tgt: '<span class="reader">6–8</span> Sag zuerst deine Idee: Warum ging Taucher 3 zuerst unter?'
+- id: s.p11.06
+  kind: para
+  src: The **squeeze** makes the **bubble smaller**. The diver weighs the same. It takes up **less room**, so it **sinks**.
+  tgt: Das **Drücken** macht die **Blase kleiner**. Der Taucher wiegt gleich viel. Er braucht **weniger Platz**, also **sinkt** er.
+- id: s.p11.07
+  kind: para
+  src: '**Fewest rings: a small squeeze is enough.**'
+  tgt: '**Wenigste Ringe: ein kleines Drücken reicht.**'
+- id: s.p11.08
+  kind: para
+  src: '**9–12:** Say or write yours first. **Claim.** What did you see? ___ **Evidence.** Compare your rings showing column with the order columns. ___ **Reasoning.** Why does that order come back each run? Use the words bubble and squeeze. ___'
+  tgt: '**9–12:** Erst deins sagen oder schreiben. **Behauptung.** Was hast du gesehen? ___ **Beleg.** Vergleich die Spalte „Ringe sichtbar“ mit den Platz-Spalten. ___ **Begründung.** Warum kommt diese Reihenfolge jedes Mal? Benutze die Wörter Blase und Drücken. ___'
+- id: s.p11.09
+  kind: para
+  src: '**Then check.** Water hardly squashes. So squeezing the bottle pushes harder on the water everywhere inside it, right up into each diver''s hole. That push makes each bubble smaller. A smaller bubble means the diver takes up less room. Its plastic weighs the same, so once it weighs more than the water it pushes aside, it sinks. Let go: the bubble grows back; the diver rises. Fewer rings showing means less spare air, so a smaller squeeze is enough. That is why diver 3 dives first and diver 1 last.'
+  tgt: '**Dann prüfen.** Wasser lässt sich kaum zusammendrücken. Drückst du die Flasche, drückt das Wasser überall stärker, bis ins Loch jedes Tauchers. Das macht jede Blase kleiner: der Taucher braucht weniger Platz. Sein Kunststoff wiegt gleich viel; wiegt er mehr als das verdrängte Wasser, sinkt er. Loslassen: die Blase wächst, er steigt. Weniger Ringe heißt weniger übrige Luft: kleineres Drücken reicht. Darum taucht Taucher 3 zuerst, Taucher 1 zuletzt.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p11.10
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Try this too.** Teo: "Can you make one stop halfway?" 6–8: choose one diver. Guess: soft squeeze or hard? Then try to stop it halfway. Pia: "What if you choose the rings?" 9–12: choose the rings for each diver, from 1 to 4. Two the same is fine. Guess the order, then race.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Probier auch das.** Teo: „Kannst du einen auf halber Höhe anhalten?“ 6–8: Wähl einen Taucher. Rate: sanft oder fest? Dann halt ihn auf halber Höhe an. Pia: „Und wenn du die Ringe wählst?“ 9–12: Wähl Ringe für jeden, 1 bis 4. Zwei gleiche gehen. Reihenfolge raten, dann Rennen.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p11.11
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Show someone.** Show it to someone you choose. Ask them to guess which diver dives first. Then let them squeeze. A grown-up stays by the water. 9–12: explain the race order with your table.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Zeig es jemandem**, den du wählst. Lass raten, welcher Taucher zuerst taucht. Dann drücken lassen. Ein Erwachsener bleibt am Wasser. 9–12: Erklär die Reihenfolge mit deiner Tabelle.'
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: s.p12.01
+  kind: para
+  src: Diving in everyday life
+  tgt: Tauchen im Alltag
+- id: s.p12.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Fish.** Many fish have a small bag of air. Deeper down, water squeezes it smaller.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Fische.** Viele Fische haben eine kleine Luftblase. Tiefer unten drückt Wasser sie kleiner.
+- id: s.p12.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Submarine.** Nobody squeezes a real submarine. It lets water into its tanks to go down.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **U-Boot.** Niemand drückt ein echtes U-Boot. Es lässt Wasser in seine Tanks, um abzutauchen.
+- id: s.p12.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Divers.** Deep down, water squeezes the air in their ears.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Taucher.** Tief unten drückt das Wasser auf die Luft in ihren Ohren.
+- id: s.p12.05
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Shut bottles.** A shut bottle full of air squashes a lot. Full of water, it hardly squashes.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Geschlossene Flaschen.** Voll Luft lassen sie sich stark drücken, voll Wasser kaum.
+- id: s.p12.06
+  kind: para
+  src: Join the dots at the kitchen sink!
+  tgt: Verbinde die Punkte an der Küchenspüle!
+- id: s.p12.07
+  kind: para
+  src: Join the dots from 1 to 20. What is inside the bottle? Then colour it in.
+  tgt: Verbinde die Punkte 1 bis 20. Was ist in der Flasche? Dann ausmalen.
+- id: s.p12.08
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · Originalwerk der StemJourney-Mitwirkenden · Apache-2.0 · siehe NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: In the Hum Room, Pia squeezes her bottle. Teo and Mira watch.
+  tgt: Im Summraum drückt Pia ihre Flasche. Teo und Mira schauen.
+- id: c.p01.teo
+  kind: bubble
+  src: The fish dives!
+  tgt: Der Fisch taucht!
+- id: c.p02.fx
+  kind: fx
+  src: Bloop!
+  tgt: ''
+- id: c.p02.pia
+  kind: bubble
+  src: I let go. Up it comes!
+  tgt: Ich lass los. Er kommt hoch!
+- id: c.p03.caption
+  kind: caption
+  src: Signora Rosa from downstairs tries a soft squeeze.
+  tgt: Signora Rosa von unten drückt sanft.
+- id: c.p03.rosa
+  kind: bubble
+  src: It stays at the top.
+  tgt: Er bleibt oben.
+- id: c.p03.rosa.2
+  kind: bubble
+  src: My hands are not strong any more.
+  tgt: Meine Hände sind schwach.
+- id: c.p04.rosa
+  kind: bubble
+  src: Can you make one for a soft squeeze?
+  tgt: Einen für sanftes Drücken?
+- id: c.p04.rosa.2
+  kind: bubble
+  src: And it must come back up!
+  tgt: Und er muss hochkommen!
+- id: c.p04.mira
+  kind: bubble
+  src: We can try.
+  tgt: Wir versuchen es.
+- id: c.p05.caption
+  kind: caption
+  src: Coil the snail watches.
+  tgt: Coil, die Schnecke, schaut zu.
+- id: c.p05.ines
+  kind: bubble
+  src: What does the squeeze do inside?
+  tgt: Was macht das Drücken drinnen?
+- id: c.p06.caption
+  kind: caption
+  src: Ines prints three divers. They have 1, 2 and 3 dots.
+  tgt: Ines druckt drei Taucher. Sie haben 1, 2 und 3 Punkte.
+- id: c.p06.pia
+  kind: bubble
+  src: My fish is a diver!
+  tgt: Mein Fisch ist ein Taucher!
+- id: c.p07.caption
+  kind: caption
+  src: Mira thinks back.
+  tgt: Mira denkt zurück.
+- id: c.p07.mira
+  kind: bubble
+  src: 'Same weight, but bigger: it floats higher.'
+  tgt: 'Gleich schwer, größer: schwimmt höher.'
+- id: c.p07.ines
+  kind: bubble
+  src: Count the rings above the water.
+  tgt: Zählt die Ringe über dem Wasser.
+- id: c.p08.caption
+  kind: caption
+  src: Diver 1 shows 3 rings. Diver 2 shows 2. Diver 3 shows 1.
+  tgt: Taucher 1 zeigt 3 Ringe, 2 zeigt 2, 3 zeigt 1.
+- id: c.p09.ines
+  kind: bubble
+  src: A slow squeeze, with both hands.
+  tgt: Langsam, mit beiden Händen.
+- id: c.p09.ines.2
+  kind: bubble
+  src: Which diver will dive first?
+  tgt: Wer taucht zuerst?
+- id: c.p09.teo
+  kind: bubble
+  src: Guess-then-Go!
+  tgt: Raten, dann los!
+- id: c.p10.mira
+  kind: bubble
+  src: 'My guess: diver 1. It is number one.'
+  tgt: Taucher 1! Er ist die Nummer eins.
+- id: c.p11.teo
+  kind: bubble
+  src: 'My guess: all at once! Same squeeze.'
+  tgt: Alle gleichzeitig! Gleiches Drücken.
+- id: c.p11.pia
+  kind: bubble
+  src: 'My guess: diver 3. It sits lowest.'
+  tgt: Taucher 3. Er liegt am tiefsten.
+- id: c.p12.fx
+  kind: fx
+  src: Tap!
+  tgt: ''
+- id: c.p12.caption
+  kind: caption
+  src: Your turn!
+  tgt: Du bist dran!
+- id: c.p12.teo
+  kind: bubble
+  src: Go!
+  tgt: Los!
+- id: c.p13.teo
+  kind: bubble
+  src: I filled mine right up. It stays down!
+  tgt: Meiner ist ganz voll. Bleibt unten!
+- id: c.p13.pia
+  kind: bubble
+  src: Mine has lots of air. No dive!
+  tgt: Meiner hat viel Luft. Taucht nicht!
+- id: c.p14.caption
+  kind: caption
+  src: 'They set the divers again: 3, 2 and 1 rings.'
+  tgt: 'Neu eingestellt: 3, 2 und 1 Ring.'
+- id: c.p14.mira
+  kind: bubble
+  src: Somewhere in between.
+  tgt: Irgendwo dazwischen.
+- id: c.p15.fx
+  kind: fx
+  src: Bloop!
+  tgt: ''
+- id: c.p15.teo
+  kind: bubble
+  src: Diver 3 dives first! Not all at once.
+  tgt: Taucher 3 zuerst! Nicht alle zugleich.
+- id: c.p15.pia
+  kind: bubble
+  src: My guess was right!
+  tgt: Richtig geraten!
+- id: c.p16.ines
+  kind: bubble
+  src: What did it teach you?
+  tgt: Was habt ihr gelernt?
+- id: c.p16.mira
+  kind: bubble
+  src: The rings decide, not the diver's number.
+  tgt: Die Ringe entscheiden, nicht die Nummer.
+- id: c.p16.mira.2
+  kind: bubble
+  src: My wrong guess stays in my Logbook.
+  tgt: Mein falscher Tipp bleibt im Heft.
+- id: c.p17.caption
+  kind: caption
+  src: The diver weighs the same. It takes up less room, so it sinks.
+  tgt: Er wiegt gleich viel, braucht weniger Platz, also sinkt er.
+- id: c.p17.teo
+  kind: bubble
+  src: The squeeze makes the bubble smaller.
+  tgt: Drücken macht die Blase kleiner.
+- id: c.p18.caption
+  kind: caption
+  src: They set Rosa's diver to 1 ring.
+  tgt: Rosas Taucher bekommt 1 Ring.
+- id: c.p18.teo
+  kind: bubble
+  src: 'Not 0 rings: mine stayed down.'
+  tgt: 'Nicht 0 Ringe: meiner blieb unten.'
+- id: c.p18.mira
+  kind: bubble
+  src: Fewest rings, smallest squeeze.
+  tgt: Wenigste Ringe, kleinstes Drücken.
+- id: c.p19.fx
+  kind: fx
+  src: Bloop!
+  tgt: ''
+- id: c.p19.rosa
+  kind: bubble
+  src: Down it goes!
+  tgt: Er taucht!
+- id: c.p19.rosa.2
+  kind: bubble
+  src: And it comes back up!
+  tgt: Und er kommt wieder hoch!
+- id: c.p20.caption
+  kind: caption
+  src: 'Old photo: Ines at her bus garage.'
+  tgt: 'Altes Foto: Ines in der Busgarage.'
+- id: c.p20.caption.2
+  kind: caption
+  src: One post holds the bus up. How?
+  tgt: Eine Säule hält den Bus. Wie?
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.rosa
+  kind: role
+  src: neighbour
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: fig.activity.1
+  kind: label
+  src: a diver
+  tgt: ein|Taucher
+- id: fig.activity.2
+  kind: label
+  src: Start
+  tgt: Start
+- id: fig.bom.1
+  kind: label
+  src: ×1 diver 1
+  tgt: ×1 Taucher 1
+- id: fig.bom.2
+  kind: label
+  src: ×1 diver 2
+  tgt: ×1 Taucher 2
+- id: fig.bom.3
+  kind: label
+  src: ×1 diver 3
+  tgt: ×1 Taucher 3
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: 45 min (6–8) · 50 min (9–12)
+  tgt: 45 Min. (6–8) · 50 Min. (9–12)
+- id: fig.facts.3
+  kind: label
+  src: difficulty 2 · easy for 6–8
+  tgt: Schwierigkeit 2 · leicht für 6–8
+- id: fig.facts.4
+  kind: label
+  src: print about 1.2 h, 37 g (model estimate, solid print)
+  tgt: Druck ca. 1,2 h, 37 g (Schätzung, massiv)
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: fig.facts.5
+  kind: label
+  src: 'builds on: float and sink, a fair test'
+  tgt: 'baut auf: schwimmen und sinken, ein fairer Test'
+- id: fig.facts.6
+  kind: label
+  src: 'grown-up: page 2 first'
+  tgt: ''
+- id: fig.facts.7
+  kind: label
+  src: Guess · Watch · Explain
+  tgt: Raten · Schauen · Erklären
+- id: fig.kit.1
+  kind: label
+  src: Needed
+  tgt: Benötigt
+- id: fig.kit.2
+  kind: label
+  src: fizzy-drink
+  tgt: Sprudel-
+- id: fig.kit.3
+  kind: label
+  src: bottle, cap, 1.5 L
+  tgt: flasche, Deckel, 1,5 l
+  note: 'revision: continues fig.kit.2 "Sprudel-" (lower-case after the line-break hyphen); German decimal comma, l'
+- id: fig.kit.4
+  kind: label
+  src: water
+  tgt: Wasser
+- id: fig.kit.5
+  kind: label
+  src: measuring
+  tgt: Mess-
+- id: fig.kit.6
+  kind: label
+  src: jug
+  tgt: becher
+- id: fig.kit.7
+  kind: label
+  src: needle-free
+  tgt: nadelfreie
+- id: fig.kit.8
+  kind: label
+  src: syringe 5 ml
+  tgt: Spritze 5 ml
+- id: fig.kit.9
+  kind: label
+  src: (0.2 ml lines)
+  tgt: (0,2-ml-Striche)
+- id: fig.kit.10
+  kind: label
+  src: Nice to
+  tgt: Schön zu
+- id: fig.kit.11
+  kind: label
+  src: have
+  tgt: haben
+- id: fig.kit.12
+  kind: label
+  src: paper
+  tgt: Papier
+- id: fig.kit.13
+  kind: label
+  src: pencil
+  tgt: ''
+- id: fig.kit.14
+  kind: label
+  src: markers
+  tgt: ''
+- id: fig.kit.15
+  kind: label
+  src: journey
+  tgt: Reise-
+- id: fig.kit.16
+  kind: label
+  src: map
+  tgt: Karte
+- id: fig.kit.17
+  kind: label
+  src: coloured
+  tgt: Bunt-
+- id: fig.kit.18
+  kind: label
+  src: pencils
+  tgt: stifte
+- id: fig.kit.19
+  kind: label
+  src: or markers
+  tgt: oder Filzstifte
+- id: fig.kit.20
+  kind: label
+  src: yoghurt
+  tgt: Joghurt-
+- id: fig.kit.21
+  kind: label
+  src: pots
+  tgt: becher
+- id: fig.ready.1
+  kind: label
+  src: ×1 diver 1
+  tgt: ×1 Nr. 1
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: fig.ready.2
+  kind: label
+  src: ×1 diver 2
+  tgt: ×1 Nr. 2
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: fig.ready.3
+  kind: label
+  src: ×1 diver 3
+  tgt: ×1 Nr. 3
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: fig.ready.4
+  kind: label
+  src: bottle, cap
+  tgt: Flasche, Deckel
+- id: fig.ready.5
+  kind: label
+  src: jug
+  tgt: Becher
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: fig.ready.6
+  kind: label
+  src: syringe 5 ml
+  tgt: Spritze 5 ml
+- id: fig.ready.7
+  kind: label
+  src: paper
+  tgt: Papier
+- id: fig.rings.1
+  kind: label
+  src: hole
+  tgt: Loch
+- id: fig.rings.2
+  kind: label
+  src: dots =
+  tgt: Punkte =
+- id: fig.rings.3
+  kind: label
+  src: diver number
+  tgt: Taucher-Nr.
+- id: fig.rings.4
+  kind: label
+  src: tip
+  tgt: oben
+  note: condensed to fit the page (non-safety wording only; safety meaning, actors, numbers kept)
+- id: fig.stamp.1
+  kind: label
+  src: Example
+  tgt: ''
+- id: fig.stamp.2
+  kind: label
+  src: Practise here
+  tgt: ''
+- id: fig.step-2.1
+  kind: label
+  src: 10 cm
+  tgt: 10 cm
+- id: fig.step-3.1
+  kind: label
+  src: hole
+  tgt: Loch
+- id: fig.step-4.1
+  kind: label
+  src: 3 ml
+  tgt: 3 ml
+- id: fig.step-5.1
+  kind: label
+  src: push about
+  tgt: drück etwa
+- id: fig.step-5.2
+  kind: label
+  src: 2 ml
+  tgt: 2 ml
+- id: fig.step-5.3
+  kind: label
+  src: air
+  tgt: Luft
+- id: fig.try-19.1
+  kind: label
+  src: +½ line
+  tgt: +½ Strich
+- id: fig.try-8.1
+  kind: label
+  src: 5 ml
+  tgt: 5 ml
+- id: fig.try-9.1
+  kind: label
+  src: 5 ml
+  tgt: 5 ml
+- id: fig.why-loose.1
+  kind: label
+  src: air
+  tgt: Luft
+- id: fig.why-loose.2
+  kind: label
+  src: water
+  tgt: Wasser
+- id: fig.why-squeezed.1
+  kind: label
+  src: smaller
+  tgt: kleiner
+- id: fig.why-squeezed.2
+  kind: label
+  src: air
+  tgt: Luft
+- id: fig.why-squeezed.3
+  kind: label
+  src: water
+  tgt: Wasser
+stale:
+- id: fig.kit.3
+  src: bottle, cap,
+  tgt: flasche, Deckel,

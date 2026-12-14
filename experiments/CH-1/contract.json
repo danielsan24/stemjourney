@@ -1,0 +1,824 @@
+{
+ "item": "CH-1",
+ "title": "Cabbage Colour Detective",
+ "station": 25,
+ "next_station": 26,
+ "panels": 20,
+ "contract_note": "stage 1 run 7 (s1-r7-CH-1, 2026-12-10). Estimates only: no CAD, nothing printed or dripped. No model.py (colour match, not a measured quantity; spec section 6 judgement call). make_figs.py sets L10N_LABELS = True. Top-up: none (yearly Core cap EUR 40 untouched). Mystery cups in the story: 1 salt water, 2 lemon juice, 3 citric-acid water.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 442.0 mm, instructions 725.5 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "Red-cabbage water changes colour with the liquid it meets, so its colour sorts kitchen liquids into sour, plain and baking-soda-like ones without tasting.",
+ "variable": "the liquid in the well (5 drops); kept the same: 5 drops of cabbage water, the plate, the light",
+ "explorers_question": "Can purple cabbage water tell us which cups are sour?",
+ "answer": {
+  "statement": "Sour liquids (vinegar, lemon, citric-acid water) turn cabbage water pink; plain ones (tap, salt, sugar water) leave it purple; baking-soda water turns it blue to blue-green.",
+  "tokens": [
+   "(?i)\\b(vinegar|lemon|citric|sour)\\b[^.?]{0,40}\\b(pink|red)\\b(?!\\?)",
+   "(?i)\\b(pink|red)\\b[^.?]{0,40}\\b(vinegar|lemon|citric|sour)\\b(?!\\?)",
+   "(?i)\\bbaking[- ]soda\\b[^.?]{0,40}\\b(blue|green)\\b(?!\\?)",
+   "(?i)\\bcups? 2 and 3\\b[^.?]{0,30}\\bsour\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bacids?\\b",
+   "(?i)\\bacidic\\b",
+   "(?i)\\b(base|bases|basic|alkaline|alkali)\\b",
+   "(?i)\\bpigments?\\b",
+   "(?i)\\banthocyanins?\\b",
+   "(?i)\\bph\\b"
+  ],
+  "symbols": [
+   "result-wells",
+   "why-cabbage",
+   "contrast-colours",
+   "team-filled",
+   "rank-line"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the empty plate with A1-C4, pots V, B, W, 1-5, syringe C, the 5 + 5 drop count, the empty team card; wells drawn with a hatch or question mark, never a colour; the What to expect box only upside down for the grown-up"
+ },
+ "story_need": {
+  "problem": "Signora Rosa brings three cups marked 1, 2, 3 and asks which are sour; cups 1 and 3 both look like plain water, and nobody may taste.",
+  "resolved_by": "the children's plate: cups 2 and 3 match the vinegar well A1",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)cups? 2 and 3\\b[^.]{0,30}\\bsour\\b",
+  "setups": [
+   {
+    "id": "three_cups",
+    "regex": "(?i)\\b1, 2 and 3\\b",
+    "page": 4
+   },
+   {
+    "id": "no_tasting",
+    "regex": "(?i)nobody tastes",
+    "page": 4
+   },
+   {
+    "id": "look_same",
+    "regex": "(?i)cups 1 and 3[^.]{0,30}look",
+    "page": 4
+   },
+   {
+    "id": "reference_row",
+    "regex": "(?i)vinegar[^.]{0,60}water[^.]{0,60}baking[- ]soda",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "everything goes pink: kitchens are full of sour things",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess:[^.]{0,20}everything goes pink"
+  },
+  {
+   "who": "mira",
+   "guess": "baking soda stays purple: it's just a powder",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess:[^.]{0,20}baking soda stays purple"
+  },
+  {
+   "who": "pia",
+   "guess": "baking soda changes colour: it fizzes in cakes, so it's different",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)my guess:[^.]{0,20}baking soda changes colou?r"
+  }
+ ],
+ "recall": {
+  "sentence": "When we lifted water, the same push on the syringe moved the same amount.",
+  "regex": "(?i)the same push on the syringe moved the same amount"
+ },
+ "parts": [
+  {
+   "id": "drop_plate",
+   "name": "drop plate",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note_cad": "as built (stage 2A): 120 x 98 x 9 mm; 3 x 4 blind wells 21 mm across, 2.25 ml; row letters A-C left, column numbers 1-4 above, cut 0.8 mm; '5 + 5' and crossed-out cup-and-fork cut in the front strip; flat bottom, NO feet; no words; 57.5 g, 1.76 h (model estimates, print settings line)"
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "red cabbage",
+    "qty": "1/4 head"
+   },
+   {
+    "item": "water",
+    "qty": "warm tap water about 300 ml; clean tap water for rinsing"
+   },
+   {
+    "item": "vinegar",
+    "qty": "white, 5 %, about 20 ml"
+   },
+   {
+    "item": "baking soda",
+    "qty": "5 g in 100 ml water"
+   },
+   {
+    "item": "needle-free syringes 5/10/20 ml",
+    "qty": "2 x 5 ml"
+   },
+   {
+    "item": "yoghurt pots",
+    "qty": "9 (or other small plastic pots, never glass)"
+   },
+   {
+    "item": "a measuring jug",
+    "qty": "1"
+   },
+   {
+    "item": "the kitchen sink or a plastic washing-up bowl (flat bottom; the episode states the size it needs)",
+    "qty": "washing-up bowl, flat bottom at least 15 x 12 cm; check: the plate lies flat inside"
+   },
+   {
+    "item": "tape",
+    "qty": "a little, for labels"
+   },
+   {
+    "item": "markers",
+    "qty": "1, for labels"
+   },
+   {
+    "item": "kitchen scale",
+    "qty": "1, grams"
+   },
+   {
+    "item": "a straw",
+    "qty": "1, for stirring"
+   },
+   {
+    "item": "paper",
+    "qty": "1 sheet (leak test)"
+   },
+   {
+    "item": "a plastic bottle with a cap",
+    "qty": "1, never glass (cabbage water, one day in the fridge)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "write, or say it"
+   },
+   {
+    "item": "paper",
+    "why": "journey map, A3 or 2 x A4"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   }
+  ],
+  "mystery_liquids": [
+   {
+    "item": "lemon or citric acid",
+    "qty": "bottled lemon juice, about 10 ml; or 2 g citric acid in 50 ml water (mystery liquid, optional)"
+   },
+   {
+    "item": "kitchen salt",
+    "qty": "5 g in 50 ml water (mystery liquid, optional)"
+   },
+   {
+    "item": "sugar",
+    "qty": "5 g in 50 ml water (mystery liquid, optional)"
+   },
+   {
+    "item": "milk",
+    "qty": "about 10 ml (mystery liquid, optional)"
+   },
+   {
+    "item": "dish soap",
+    "qty": "2 drops in 20 ml water (mystery liquid, optional)"
+   }
+  ],
+  "mystery_note": "fix-r7-CH-1-r1 (judge B r1): the five optional mystery liquids are not Needed; the grown-up picks three, the child two. Top-up: none (EUR 0).",
+  "topup_eur": 0
+ },
+ "measurements": [
+  {
+   "id": "drops",
+   "what": "drops of liquid and of cabbage water per well",
+   "unit": "drops",
+   "tolerance": 0,
+   "booklet_regex": "(?i)(\\d) \\+ 5",
+   "page": 7
+  },
+  {
+   "id": "contrast_ml",
+   "what": "water in the contrast well A4",
+   "unit": "ml",
+   "tolerance": 0,
+   "booklet_regex": "(?i)suck (\\d) ml of water",
+   "page": 8
+  },
+  {
+   "id": "plate_size",
+   "what": "plate length (bowl check)",
+   "unit": "mm",
+   "tolerance": 5.0,
+   "booklet_regex": "(?i)the plate is (\\d+) [x×] 98 [x×] 9 mm",
+   "page": 2,
+   "note_s3": "s3-r7-CH-1: regex moved from the bowl size (15 cm) to the plate length on the p2 Sizes line, so the oracle compares 120 mm with 120 mm"
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "a well is almost clear (designed failure)",
+   "recovery": "5 + 5 drops in a new well",
+   "fix_regex": "(?i)count again: 5 drops of liquid, then 5 drops of cabbage water"
+  },
+  {
+   "symptom": "all colours pale",
+   "recovery": "grown-up makes stronger cabbage water another day; today 10 drops",
+   "fix_regex": "(?i)use 10 drops of cabbage water"
+  },
+  {
+   "symptom": "liquid runs into the next well",
+   "recovery": "plate flat in the bowl; stop at 5 + 5",
+   "fix_regex": "(?i)is the plate flat in the bowl"
+  },
+  {
+   "symptom": "a well fizzes",
+   "recovery": "safe in the open plate; rinse; new well",
+   "fix_regex": "(?i)vinegar and baking soda met"
+  },
+  {
+   "symptom": "a well changes colour later",
+   "recovery": "rinse twice; new well",
+   "fix_regex": "(?i)the syringe was not rinsed"
+  },
+  {
+   "symptom": "the plate cracks or leaks",
+   "recovery": "stop; a new one printed before the next session",
+   "fix_regex": "(?i)the plate cracks or leaks\\?"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*well walls)(?=[^.]*edges)",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)cracked or snapped-off piece: bin it straight away",
+   "why": "F"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[^.]*chipped corner)",
+   "why": "F13"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job",
+   "why": "F9"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)check the plate, right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "F17"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*plate)(?=[^.]*eye)",
+   "why": "F17"
+  },
+  {
+   "id": "tear_adult",
+   "page": 2,
+   "regex": "(?i)you tear the cabbage by hand; no tools needed",
+   "why": "F14 / orchestrator's limit"
+  },
+  {
+   "id": "no_heat",
+   "page": 2,
+   "regex": "(?i)warm tap water \\(never hot",
+   "why": "GUIDANCE 7.1 heat"
+  },
+  {
+   "id": "liquids_only",
+   "page": 3,
+   "regex": "(?i)only these kitchen liquids, in these amounts",
+   "why": "GUIDANCE 7.1 kitchen / orchestrator's limit"
+  },
+  {
+   "id": "no_bleach",
+   "page": 3,
+   "regex": "(?i)no bleach, no washing soda, no cleaners other than the 2 drops of dish soap",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "no_tasting",
+   "page": 3,
+   "regex": "(?i)nothing in this session is tasted, eaten or drunk, not even the cabbage water",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "regex": "(?i)keep fingers away from eyes(?=[^.]*)[\\s\\S]{0,200}rinse it with plenty of clean running water for a few minutes; if it still hurts, (a grown-up )?calls? a doctor",
+   "why": "orchestrator's limit: eye safety in full"
+  },
+  {
+   "id": "syringe_rules",
+   "page": 3,
+   "regex": "(?i)never put a syringe in your mouth; never point it at anyone",
+   "why": "GUIDANCE 7.3 liquid in syringes"
+  },
+  {
+   "id": "cannot_push",
+   "page": 3,
+   "regex": "(?i)you push and the child counts and says \"stop\"",
+   "why": "orchestrator: option for a child who cannot do a physical step"
+  },
+  {
+   "id": "fizz_open",
+   "page": 3,
+   "regex": "(?i)never mix them in a closed bottle, syringe or pot with a lid",
+   "why": "GUIDANCE 7.1 pressure"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "regex": "(?i)wipe spills at once: a wet floor is slippery",
+   "why": "F16"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "regex": "(?i)you do:.*the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*never taste",
+   "why": "F story-world"
+  },
+  {
+   "id": "not_for_food",
+   "page": 3,
+   "regex": "(?i)it is not for food",
+   "why": "F18"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "P"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)\\b(guess|pick)\\b",
+   "why": "P"
+  },
+  {
+   "id": "eyes_p7",
+   "page": 7,
+   "regex": "(?i)keep fingers away from eyes\\. If a drop gets in an eye, rinse it with plenty of clean running water for a few minutes; if it still hurts, a grown-up calls a doctor",
+   "why": "12a repeat"
+  },
+  {
+   "id": "eyes_p8",
+   "page": 8,
+   "regex": "(?i)keep fingers away from eyes\\. If a drop gets in an eye, rinse it with plenty of clean running water for a few minutes; if it still hurts, a grown-up calls a doctor",
+   "why": "12a repeat"
+  },
+  {
+   "id": "eyes_p9",
+   "page": 9,
+   "regex": "(?i)keep fingers away from eyes\\. If a drop gets in an eye, rinse it with plenty of clean running water for a few minutes; if it still hurts, a grown-up calls a doctor",
+   "why": "12a repeat"
+  },
+  {
+   "id": "syringe_p7",
+   "page": 7,
+   "regex": "(?i)never put a syringe in your mouth or point it at anyone",
+   "why": "12a repeat"
+  },
+  {
+   "id": "syringe_p8",
+   "page": 8,
+   "regex": "(?i)never put a syringe in your mouth or point it at anyone",
+   "why": "12a repeat"
+  },
+  {
+   "id": "syringe_p9",
+   "page": 9,
+   "regex": "(?i)never put a syringe in your mouth or point it at anyone",
+   "why": "12a repeat"
+  },
+  {
+   "id": "taste_p7",
+   "page": 7,
+   "regex": "(?i)nothing is tasted",
+   "why": "12a repeat"
+  },
+  {
+   "id": "drop_defined",
+   "page": 7,
+   "regex": "(?i)push slowly until one drop falls",
+   "why": "unit defined"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show someone",
+   "why": "P"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 25",
+   "why": "N"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)the same push on the syringe moved the same amount",
+   "why": "H"
+  },
+  {
+   "id": "lemon_amount_p3",
+   "page": 3,
+   "regex": "(?i)lemon: bottled lemon juice, about 10 ml",
+   "why": "F r1 (fix-r7-CH-1-r1)"
+  },
+  {
+   "id": "lemon_amount_p13",
+   "page": 13,
+   "regex": "(?i)lemon: bottled lemon juice, about 10 ml",
+   "why": "F r1"
+  },
+  {
+   "id": "lemon_amount_p2",
+   "page": 2,
+   "regex": "(?i)bottled lemon juice, about 10 ml",
+   "why": "F r1"
+  },
+  {
+   "id": "topup_line",
+   "page": 2,
+   "regex": "(?i)top-up:\\s*none",
+   "why": "B r1"
+  },
+  {
+   "id": "cabbage_strength",
+   "page": 2,
+   "regex": "(?i)dark purple, like grape juice",
+   "why": "K r1"
+  },
+  {
+   "id": "ask_a4",
+   "page": 3,
+   "regex": "(?i)easier to see, A4 or A2",
+   "why": "N r1"
+  },
+  {
+   "id": "ask_changed_guess",
+   "page": 3,
+   "regex": "(?i)made you change a guess",
+   "why": "N r1"
+  },
+  {
+   "id": "cer_example",
+   "page": 10,
+   "regex": "(?i)Mira's example",
+   "why": "G r1"
+  },
+  {
+   "id": "colour_second_route",
+   "page": 9,
+   "regex": "(?i)hard to tell two colours apart",
+   "why": "R r1"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-pink.svg",
+   "illustrations/guess-purple.svg",
+   "illustrations/guess-blue.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed",
+    "nice",
+    "grownup: plan, print, check the plate, cabbage water (torn by hand: grown-up)"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "liquids and amounts",
+    "set-up + mystery pots",
+    "supervision + who does what",
+    "no tasting + eyes",
+    "syringes + cannot-push option",
+    "fizz",
+    "spills",
+    "inspect + stop if",
+    "younger children",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "hook: Signora Rosa's cups 1, 2, 3; cups 1 and 3 look the same; nobody tastes"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "the cabbage-water jug; plan: reference wells vinegar, water, baking soda",
+    "recall sentence"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses",
+    "reader picks a picture or writes a guess"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "meet the drop plate, steps 1-6 (drop defined, rinse, 5 + 5), safety lines"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "Try it 1: steps 7-9 contrast well A4 (designed failure), steps 10-13 reference wells, safety lines"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "Try it 2: steps 14-17 mystery pots, safety lines",
+    "team card",
+    "If it doesn't work"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find",
+    "grown-up reads the secret list",
+    "9-12 logbook (ranking + CER)",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "characters' wells revealed; Teo's faint well",
+    "why it works (6-8 / 9-12 CER)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "story return: cups 2 and 3 are sour",
+    "Best wrong guesses",
+    "next pull (water drop magnifies)"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "show someone",
+    "mark the map circle 25",
+    "stamp"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "page-12 activity K: colour the kitchen scene with the cabbage colour key"
+   ],
+   "optional": [
+    "decoration"
+   ]
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "well volume 2.25 ml, diameter 21 mm (5 + 5 fills 0.22, 1 ml + 1 drop fills 0.47)",
+   "used_in": [
+    "page 7 step 4",
+    "page 8 step 7 (1 ml fits)",
+    "page 9 fix row"
+   ]
+  },
+  {
+   "quantity": "plate footprint 120 x 98 mm (<= 130 x 100)",
+   "used_in": [
+    "page 2 bowl check 15 x 12 cm"
+   ]
+  },
+  {
+   "quantity": "cut labels A-C (rows) and 1-4 (columns), '5 + 5', not-for-food symbol; flat bottom, no feet",
+   "used_in": [
+    "page 7 steps 1 and 6",
+    "page 8-9 steps",
+    "page 9 fix row"
+   ]
+  }
+ ],
+ "glossary": {
+  "drop plate": [
+   "spot plate",
+   "palette",
+   "tray"
+  ],
+  "well": [
+   "hole",
+   "dip"
+  ],
+  "cabbage water": [
+   "indicator",
+   "cabbage juice",
+   "detective liquid"
+  ],
+  "sour": [
+   "acidic"
+  ],
+  "drop": [
+   "squirt",
+   "dribble"
+  ],
+  "team": [
+   "group",
+   "family"
+  ],
+  "pot": [
+   "jar",
+   "glass"
+  ]
+ },
+ "glossary_note": "'cup' is kept only for Signora Rosa's story cups 1-3; the home containers are 'pots'. 'acid' and 'base' only on page 11 (9-12). s3-r7-CH-1: 'cup' removed from the banned words of 'well': it is the name of Signora Rosa's story cups 1, 2 and 3 (singular on p12: 'Cup 2, lemon'); a well is never called a cup.",
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the days before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_print",
+   "when": "right after printing",
+   "regex": "(?i)clear the print"
+  },
+  {
+   "id": "check_plate",
+   "when": "right after printing",
+   "regex": "(?i)check the plate, right after printing"
+  },
+  {
+   "id": "leak_test",
+   "when": "right after printing",
+   "regex": "(?i)fill (every|each) well with water"
+  },
+  {
+   "id": "cabbage_water",
+   "when": "the day before",
+   "regex": "(?i)the day before: cabbage water"
+  },
+  {
+   "id": "liquids",
+   "when": "the day itself",
+   "regex": "(?i)only these kitchen liquids, in these amounts"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)lay the plate flat inside it"
+  },
+  {
+   "id": "mystery_pots",
+   "when": "the day itself",
+   "regex": "(?i)write down, out of sight, which is which"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 6"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)rinse the plate(?=[^.]*syringes)(?=[^.]*yoghurt pots)(?=[^.]*jug)(?=[^.]*bottle)(?=[^.]*washing-up bowl)"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "Cabbage water changes colour with what it meets. Sour liquids make it pink. Baking-soda water makes it blue.",
+   "true_for": [
+    "sour",
+    "baking_soda",
+    "plain (not claimed)"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912",
+   "text": "Cabbage water holds a colour that changes with acid. Acids such as vinegar turn it pink. Bases such as baking soda turn it blue-green. Plain water leaves it purple.",
+   "true_for": [
+    "sour",
+    "plain",
+    "baking_soda"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "fair",
+   "text": "With too little cabbage water, the colour is too faint to match.",
+   "true_for": [
+    "contrast_A4"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [],
+ "model_checks": [
+  {
+   "where": "page 8 step 7 / page 11",
+   "text": "1 ml of water + 1 drop of cabbage water looks almost clear next to 5 + 5",
+   "model_output": "dilution: 1/21 (A4) vs 1/2 (A2), about 10 times weaker (arithmetic; no model.py)",
+   "result": "ok"
+  },
+  {
+   "where": "page 7 step 4 / page 8",
+   "text": "5 + 5 drops fit a well; 1 ml fits well A4",
+   "model_output": "5 + 5 drops about 0.5 ml, 1 ml + 1 drop about 1.05 ml, well about 2 ml (stage 2A computes the well volume)",
+   "result": "ok (to confirm in oracle.json)"
+  },
+  {
+   "where": "page 12 story return",
+   "text": "cups 2 (lemon) and 3 (citric acid) match A1; cup 1 (salt water) matches A2",
+   "model_output": "published kitchen-chemistry practice: citric acid and lemon pink, salt water purple",
+   "result": "ok (not bench-tested)"
+  }
+ ]
+}

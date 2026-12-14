@@ -1,0 +1,705 @@
+# Journey map strings for this language (closing-gaps Task 4, 2026-11-26). id + exact English src + tgt, as in the booklets.
+meta:
+  lang: de
+  what: 'journey map strings (tools/build_map.py --locale); titles are binding: tools/l10n.py init pre-fills a new booklet''s title from here'
+  stage: passed
+  revised: true
+  read_aloud: false
+  judged: T, D, H (judges/JUDGES_L10N.md, The journey map in a locale); verdicts judges/verdicts/de-DE/MAP/; rounds T 1, D 1, H 1
+units:
+- id: doc.title
+  kind: doc
+  src: The Spindle Street Discovery Trail
+  tgt: Der Entdeckerpfad der Spindelstraße
+- id: block.instruction
+  kind: block
+  src: After each adventure, draw what you found in its circle, then colour the trail to the next one.
+  tgt: Mal nach jedem Abenteuer in seinen Kreis, was du entdeckt hast. Dann mal die Spur zum nächsten aus.
+  note: 'fit: two lines in the instruction box'
+- id: block.status
+  kind: block
+  src: 'Status {date}: {built} built, {passed} passed, {prepared} prepared, {held} held. Messy is fine!'
+  tgt: '{date}: {built} im Test, {passed} fertig, {prepared} geplant, {held} pausiert. Krakeln erlaubt!'
+  note: 'fit: status line; status words as in the key. Revised: was ''{built} fertig, {passed} geprüft, {prepared} Entwurf, {held} Pause. Krakelig okay!'' (status words fixed as in status.*; ''Krakelig
+    okay'' is telegraphic; ''Stand'' dropped so the line fits)'
+- id: block.subtitle
+  kind: block
+  src: 'One year, 36 adventures: from the Hum Room up to the rooftop.'
+  tgt: 'Ein Jahr, 36 Abenteuer: vom Summraum hinauf aufs Dach.'
+- id: block.title1
+  kind: block
+  src: The Spindle Street
+  tgt: Der Entdeckerpfad
+- id: block.title2
+  kind: block
+  src: Discovery Trail
+  tgt: der Spindelstraße
+- id: key.ages68
+  kind: key
+  src: ages 6–8
+  tgt: Alter 6–8
+  note: 'fit: ''6–8 Jahre'' ran into the 9–12 icon'
+- id: key.ages912
+  kind: key
+  src: ages 9–12
+  tgt: Alter 9–12
+- id: key.easy
+  kind: key
+  src: easy
+  tgt: leicht
+- id: key.from
+  kind: key
+  src: '“from 1”: its station'
+  tgt: '„ab 1“: seine Station'
+- id: key.harder
+  kind: key
+  src: harder
+  tgt: schwerer
+- id: key.head
+  kind: key
+  src: MAP KEY
+  tgt: LEGENDE
+- id: key.rest2
+  kind: key
+  src: (catch up, repeat,
+  tgt: (aufholen, wiederholen,
+- id: key.rest3
+  kind: key
+  src: side-quest or seasonal stop)
+  tgt: Extra oder Jahreszeit-Halt)
+  note: 'fit: rest-stop key (''Extra'' = Extra-Abenteuer, named just left of it)'
+- id: key.season
+  kind: key
+  src: 'season:'
+  tgt: 'Saison:'
+  note: 'fit: season key (''Jahreszeit:'' too wide)'
+- id: key.season2
+  kind: key
+  src: ' do it when the weather'
+  tgt: ' wenn das Wetter passt'
+- id: key.season3
+  kind: key
+  src: fits (or at a later rest stop)
+  tgt: (oder später an einer Rast)
+  note: 'fit: season key; ''Rast'' as on the map'
+- id: key.sidequest
+  kind: key
+  src: side-quest
+  tgt: Extra-Abenteuer
+- id: status.built
+  kind: status
+  src: built
+  tgt: im Test
+  note: 'fit: status row in the key. Revised: was ''fertig''; built = booklet made but not through the checks yet, ''fertig'' told families it was ready'
+- id: status.held
+  kind: status
+  src: held
+  tgt: pausiert
+  note: 'fit: status row in the key. Revised: was ''Pause''; held = held back for now (a side-quest stands in), ''Pause'' read like ''take a break'' next to the rest stops'
+- id: status.passed
+  kind: status
+  src: passed
+  tgt: fertig
+  note: 'fit: status row in the key. Revised: was ''geprüft'' (office language); passed = checked and released, i.e. ready to do'
+- id: status.prepared
+  kind: status
+  src: prepared
+  tgt: geplant
+  note: 'fit: status row in the key. Revised: was ''Entwurf''; prepared = planned, the booklet comes later; ''Entwurf'' (draft) sounds like an unusable booklet'
+- id: legend.head
+  kind: legend
+  src: TOPIC CODES
+  tgt: THEMEN-KÜRZEL
+- id: legend.tail
+  kind: legend
+  src: '(MC-1: adventure; MC+1: side-quest)'
+  tgt: '(MC-1: Abenteuer; MC+1: Extra-Abenteuer)'
+- id: topic.AC
+  kind: topic
+  src: sound
+  tgt: Schall
+  note: 'fixed: glossary row topic.AC'
+- id: topic.BI
+  kind: topic
+  src: living things
+  tgt: Lebewesen
+  note: 'fixed: glossary row topic.BI'
+- id: topic.CH
+  kind: topic
+  src: kitchen chemistry
+  tgt: Küchenchemie und Materialien
+  note: 'fixed: glossary row topic.CH'
+- id: topic.DY
+  kind: topic
+  src: motion
+  tgt: Bewegung und Energie
+  note: 'fixed: glossary row topic.DY'
+- id: topic.EM
+  kind: topic
+  src: magnets
+  tgt: Magnete und statische Elektrizität
+  note: 'fixed: glossary row topic.EM'
+- id: topic.FL
+  kind: topic
+  src: water
+  tgt: Wasser und Flüssigkeiten
+  note: 'fixed: glossary row topic.FL'
+- id: topic.LO
+  kind: topic
+  src: logic and codes
+  tgt: Logik und Codes
+  note: 'fixed: glossary row topic.LO'
+- id: topic.MA
+  kind: topic
+  src: shapes and chance
+  tgt: Formen und Zufall
+  note: 'fixed: glossary row topic.MA'
+- id: topic.MC
+  kind: topic
+  src: machines
+  tgt: Maschinen
+  note: 'fixed: glossary row topic.MC'
+- id: topic.MS
+  kind: topic
+  src: measuring
+  tgt: Messen
+  note: 'fixed: glossary row topic.MS'
+- id: topic.OP
+  kind: topic
+  src: light
+  tgt: Licht
+  note: 'fixed: glossary row topic.OP'
+- id: topic.PL
+  kind: topic
+  src: earth and sky
+  tgt: Erde und Himmel
+  note: 'fixed: glossary row topic.PL'
+- id: place.1
+  kind: place
+  src: The Hum Room
+  tgt: Der Summraum
+  note: 'fixed: the place name on the five booklet covers (s.p01.01)'
+- id: place.2
+  kind: place
+  src: Water Upstairs
+  tgt: Wasser im Haus
+  note: 'fit: ''Wasser oben im Haus'' made the arc-2 label too wide (it pushed the BI-1 tag onto a rest stop); the arc is the house''s pipes, sinks and roof tank'
+- id: place.3
+  kind: place
+  src: The Stairwell
+  tgt: Das Treppenhaus
+- id: place.4
+  kind: place
+  src: The Courtyard
+  tgt: Der Innenhof
+- id: place.5
+  kind: place
+  src: The Kitchen Lab
+  tgt: Das Küchenlabor
+- id: place.6
+  kind: place
+  src: The Rooftop
+  tgt: Das Dach
+- id: theme.1
+  kind: theme
+  src: Things we make can measure, lift and push for us.
+  tgt: Was wir bauen, kann für uns messen, heben und schieben.
+- id: theme.2
+  kind: theme
+  src: Water pushes back, and we can make it work.
+  tgt: Wasser drückt zurück und arbeitet für uns.
+  note: 'fit: shorter arc label'
+- id: theme.3
+  kind: theme
+  src: Light and sound travel, bounce and bend, and we can catch them.
+  tgt: Licht und Schall reisen, prallen ab, biegen um, und wir fangen sie ein.
+  note: 'fit: shorter arc label'
+- id: theme.4
+  kind: theme
+  src: Energy changes form, and things move because of it.
+  tgt: Energie wechselt die Form, und so bewegen sich Dinge.
+  note: 'fit: shorter arc label'
+- id: theme.5
+  kind: theme
+  src: Everyday stuff changes, grows and reacts if we look closely.
+  tgt: Alltagsdinge ändern sich, wachsen und reagieren, wenn wir hinschauen.
+  note: 'fit: shorter arc label'
+- id: theme.6
+  kind: theme
+  src: Patterns in the sky and in numbers help us predict.
+  tgt: Muster am Himmel und in Zahlen zeigen, was kommt.
+  note: 'fit: arc-6 label beside the PL-2 season note'
+- id: rest.label
+  kind: rest
+  src: rest stop
+  tgt: Rast
+  note: 'fit: ''Rastplatz · Wochen 46–52'' ran into the PL-2 season note'
+- id: rest.week
+  kind: rest
+  src: week
+  tgt: Woche
+- id: rest.weeks
+  kind: rest
+  src: weeks
+  tgt: Wochen
+- id: tag.from
+  kind: tag
+  src: from
+  tgt: ab
+- id: cast.start
+  kind: cast
+  src: start here
+  tgt: Hier geht’s los
+  note: 'Revised: was ''Start hier'' (a calque); what a German child says'
+- id: season.PL-2.0.0
+  kind: season
+  src: '36: on a sunny, warm day,'
+  tgt: '36: an einem Sonnentag,'
+  note: 'fit: season note beside the arc-6 label (warm is shown by the season icon)'
+- id: season.PL-2.1.0
+  kind: season
+  src: here or at the last rest stop
+  tgt: hier oder zur letzten Rast
+  note: 'fit: season note beside the arc-6 label'
+- id: season.PL-2.2.0
+  kind: season
+  src: '6–8: walk-through'
+  tgt: '6–8: geführte Runde'
+  note: 'fit: season note'
+- id: short.MS-1
+  kind: short
+  src: Guess-then-Weigh Balance
+  tgt: Die Rate-und-wiege-Waage
+  note: 'fixed: the booklet''s translated title (the English rim uses a short form; this one must equal the booklet title)'
+- id: short.MC-2
+  kind: short
+  src: The Dancing Cam
+  tgt: Die Tanz-Nocke
+  note: Revised, was 'Die Nocke, die tanzen lässt' (ungrammatical, 'lässt' has no object). rim-only short form (the booklet title, 51.1 mm, is too long for the 43.1 mm rim); the booklet title stays in title.MC-2
+- id: short.PL-2
+  kind: short
+  src: Telling Time by Sun
+  tgt: Die Sonnenuhr
+  note: 'rim-only short form: the full title ran under the station-36 badge (the English rim uses a short form too); the full title stays in title.PL-2'
+- id: short.FL-2
+  kind: short
+  src: Float, Sink or Hover?
+  tgt: Schwimmt, sinkt, schwebt?
+  note: rim-only short form (the title, 52.1 mm, is too long for the 43.1 mm rim); the full title stays in title.FL-2
+- id: title.MS-1
+  kind: title
+  src: The Guess-then-Weigh Balance
+  tgt: Die Rate-und-wiege-Waage
+  note: 'fixed: the booklet''s translated title (locales/de/MS-1.yaml s.title)'
+- id: title.MC-1
+  kind: title
+  src: Gear Teeth Count
+  tgt: 'Zahnräder: Zähne zählen'
+  note: 'fixed: the booklet''s translated title (locales/de/MC-1.yaml s.title)'
+- id: title.MC-2
+  kind: title
+  src: The Cam That Makes Things Dance
+  tgt: Die Nocke, die Dinge tanzen lässt
+  note: 'fixed: the booklet''s translated title (locales/de/MC-2.yaml s.title)'
+- id: title.MA-1
+  kind: title
+  src: Rollers That Aren't Round
+  tgt: Rollen, die nicht rund sind
+  note: 'fixed: the booklet''s translated title (locales/de/MA-1.yaml s.title)'
+- id: title.MC-3
+  kind: title
+  src: 'Pulleys: Can a Wheel Help?'
+  tgt: 'Seilrollen: Hilft ein Rad?'
+  note: 'fixed: the booklet''s translated title (locales/de/MC-3.yaml s.title)'
+- id: title.MA-2
+  kind: title
+  src: Spinning Patterns
+  tgt: Zahnrad-Muster
+  note: 'fit: ''Kreismuster mit Zahnrädern'' left no corridor for the rest-stop stalk'
+- id: title.FL-1
+  kind: title
+  src: A Tornado in a Bottle
+  tgt: Ein Tornado in der Flasche
+- id: title.FL-2
+  kind: title
+  src: Float, Sink or Hover?
+  tgt: Schwimmt, sinkt oder schwebt es?
+- id: title.FL-3
+  kind: title
+  src: The Diving Squeeze
+  tgt: Der Flaschentaucher
+- id: title.FL-4
+  kind: title
+  src: Lift with Water
+  tgt: Heben mit Wasser
+- id: title.FL-5
+  kind: title
+  src: Water Walks Uphill
+  tgt: Wasser klettert bergauf
+- id: title.MS-2
+  kind: title
+  src: The Dripping Clock
+  tgt: Die Tropfuhr
+- id: title.OP-1
+  kind: title
+  src: Upside-down Window
+  tgt: Das Fenster steht Kopf
+- id: title.OP-2
+  kind: title
+  src: Infinite Patterns
+  tgt: Endlose Muster
+- id: title.AC-1
+  kind: title
+  src: Straws that Sing
+  tgt: Singende Strohhalme
+- id: title.AC-2
+  kind: title
+  src: Stretch a Note
+  tgt: Töne aus dem Gummiband
+- id: title.AC-3
+  kind: title
+  src: The Dancing Pendulums
+  tgt: Die tanzenden Pendel
+- id: title.OP-3
+  kind: title
+  src: Rainbow Catcher
+  tgt: Regenbogenfänger
+  note: 'fit: ''Der Regenbogenfänger'' left no corridor for the rest-stop stalk before DY-1'
+- id: title.DY-1
+  kind: title
+  src: Straw Rocket Range
+  tgt: Wie weit fliegt die Rakete?
+- id: title.DY-2
+  kind: title
+  src: The Longest Spin
+  tgt: Wer dreht am längsten?
+  note: 'fit: ''Wer dreht sich am längsten?'' was 0.1 mm over the rim'
+- id: title.EM-1
+  kind: title
+  src: The Invisible Pull Maze
+  tgt: Das Magnet-Labyrinth
+- id: title.DY-3
+  kind: title
+  src: Rubber-band Racer
+  tgt: Der Gummiband-Flitzer
+- id: title.DY-4
+  kind: title
+  src: The Stubborn Spinner
+  tgt: Der sture Kreisel
+- id: title.DY-5
+  kind: title
+  src: The Courtyard Glider
+  tgt: Der Gleiter im Hof
+- id: title.CH-1
+  kind: title
+  src: Cabbage Colour Detective
+  tgt: Farbdetektive mit Rotkohl
+- id: title.BI-1
+  kind: title
+  src: A Drop that Magnifies
+  tgt: Die Tropfenlupe
+- id: title.CH-2
+  kind: title
+  src: Hidden Colours in Ink
+  tgt: Versteckte Farben in Tinte
+  note: 'fit: ''in der Tinte'' was over the rim'
+- id: title.BI-2
+  kind: title
+  src: Window on a Seed
+  tgt: Ein Samen hinter Glas
+- id: title.BI-3
+  kind: title
+  src: Yeast Breathes
+  tgt: Hefe atmet
+- id: title.BI-4
+  kind: title
+  src: Listen to Your Heart
+  tgt: Hör auf dein Herz
+- id: title.EM-2
+  kind: title
+  src: Which Way is North?
+  tgt: Wo ist Norden?
+- id: title.PL-1
+  kind: title
+  src: Draw the Shake
+  tgt: Zeichne das Beben
+- id: title.LO-1
+  kind: title
+  src: The Secret Wheel
+  tgt: Das Geheimrad
+- id: title.MA-3
+  kind: title
+  src: Where Will the Lentils Fall?
+  tgt: Wo landen die Linsen?
+- id: title.LO-2
+  kind: title
+  src: Counting Without Fingers
+  tgt: Zählen ohne Finger
+- id: title.PL-2
+  kind: title
+  src: Telling Time with the Sun
+  tgt: Die Sonne zeigt die Zeit
+- id: title.MS+1
+  kind: title
+  src: The Swinging-Pointer Scale
+  tgt: Die Zeigerwaage
+- id: title.MS+2
+  kind: title
+  src: The Overflow Can Detective
+  tgt: Der Überlauf-Detektiv
+- id: title.MS+3
+  kind: title
+  src: The Stretchy Weighing Scale
+  tgt: Die Gummiband-Waage
+- id: title.MS+4
+  kind: title
+  src: The Clicking Measuring Wheel
+  tgt: Das klickende Messrad
+- id: title.MS+5
+  kind: title
+  src: How Tall Is the Courtyard Tree?
+  tgt: Wie hoch ist der Baum im Hof?
+- id: title.MC+1
+  kind: title
+  src: The Click-Click Crane
+  tgt: Der Klick-Klack-Kran
+- id: title.MC+2
+  kind: title
+  src: Turn It, Slide It
+  tgt: Dreh es, schieb es
+- id: title.MC+3
+  kind: title
+  src: The Screw That Turns a Wheel
+  tgt: Die Schraube, die ein Rad dreht
+- id: title.MC+4
+  kind: title
+  src: Two Wheels, Two Speeds
+  tgt: Zwei Räder, zwei Tempos
+- id: title.MC+5
+  kind: title
+  src: The Floating Tower
+  tgt: Der schwebende Turm
+- id: title.MA+1
+  kind: title
+  src: How Many Pointy Cups Fill the Box?
+  tgt: Wie viele Spitztüten passen in die Kiste?
+- id: title.MA+2
+  kind: title
+  src: The Two-Arm Drawing Machine
+  tgt: Die Zweiarm-Zeichenmaschine
+- id: title.MA+3
+  kind: title
+  src: Soap Film Shortcuts
+  tgt: Abkürzungen aus Seifenhaut
+- id: title.MA+4
+  kind: title
+  src: The Bridge That Holds Itself Up
+  tgt: Die Brücke, die sich selbst hält
+- id: title.MA+5
+  kind: title
+  src: The Oval-Drawing Machine
+  tgt: Die Oval-Zeichenmaschine
+- id: title.FL+1
+  kind: title
+  src: The Water-Muscle Arm
+  tgt: Der Arm mit Wassermuskeln
+- id: title.FL+2
+  kind: title
+  src: The Claw Game
+  tgt: Der Greifautomat
+- id: title.FL+3
+  kind: title
+  src: Beetle Boats
+  tgt: Käferboote
+- id: title.FL+4
+  kind: title
+  src: The Squeeze Pump
+  tgt: Die Quetschpumpe
+- id: title.FL+5
+  kind: title
+  src: Three Fish, Three Depths
+  tgt: Drei Fische, drei Tiefen
+- id: title.OP+1
+  kind: title
+  src: The Turn-Dark Window
+  tgt: Das Fenster, das dunkel wird
+- id: title.OP+2
+  kind: title
+  src: Rainbows Inside Plastic
+  tgt: Regenbogen im Plastik
+- id: title.OP+3
+  kind: title
+  src: The Lens Rail
+  tgt: Die Linsenschiene
+- id: title.OP+4
+  kind: title
+  src: How Big Is the Pinhole Picture?
+  tgt: Wie groß ist das Lochkamerabild?
+- id: title.OP+5
+  kind: title
+  src: The Spinning Picture Drum
+  tgt: Die drehende Bildertrommel
+- id: title.AC+1
+  kind: title
+  src: The Wave Ladder
+  tgt: Die Wellenleiter
+- id: title.AC+2
+  kind: title
+  src: Three Sizes of Whistle
+  tgt: Pfeifen in drei Größen
+- id: title.AC+3
+  kind: title
+  src: The String Telephone
+  tgt: Das Schnurtelefon
+- id: title.AC+4
+  kind: title
+  src: Tubes That Sing When You Blow
+  tgt: Röhren, die beim Pusten singen
+- id: title.AC+5
+  kind: title
+  src: The Copycat Comb
+  tgt: Der Nachmach-Kamm
+- id: title.DY+1
+  kind: title
+  src: Two Paths to the Target
+  tgt: Zwei Wege zum Ziel
+- id: title.DY+2
+  kind: title
+  src: The Counterweight Thrower
+  tgt: Die Gegengewicht-Schleuder
+- id: title.DY+3
+  kind: title
+  src: The Geared Top Launcher
+  tgt: Der Kreisel-Starter mit Zahnrädern
+- id: title.DY+4
+  kind: title
+  src: The Windmill Lifter
+  tgt: Das Windrad, das hebt
+- id: title.DY+5
+  kind: title
+  src: The Ice Cube Race
+  tgt: Das Eiswürfel-Rennen
+- id: title.DY+6
+  kind: title
+  src: The Card-Plate Glider
+  tgt: Der Gleiter aus Karton
+- id: title.DY+7
+  kind: title
+  src: The Printed Dart Glider
+  tgt: Der gedruckte Pfeilgleiter
+- id: title.EM+1
+  kind: title
+  src: How Far Does the Magnet Reach?
+  tgt: Wie weit reicht der Magnet?
+- id: title.EM+2
+  kind: title
+  src: Weighing an Invisible Pull
+  tgt: Eine unsichtbare Kraft wiegen
+- id: title.EM+3
+  kind: title
+  src: What Stops the Magnet's Pull?
+  tgt: Was stoppt den Magneten?
+- id: title.EM+4
+  kind: title
+  src: Leaves That Push Apart
+  tgt: Blättchen, die sich abstoßen
+- id: title.EM+5
+  kind: title
+  src: Charge You Can Carry
+  tgt: Ladung zum Mitnehmen
+- id: title.CH+1
+  kind: title
+  src: The Goo That Fights Back
+  tgt: Der Schleim, der sich wehrt
+- id: title.CH+2
+  kind: title
+  src: The Sieve Tower
+  tgt: Der Siebturm
+- id: title.CH+3
+  kind: title
+  src: The Fizz Press
+  tgt: Die Sprudelpresse
+- id: title.CH+4
+  kind: title
+  src: Molecules You Can Hold
+  tgt: Moleküle zum Anfassen
+- id: title.CH+5
+  kind: title
+  src: The Crystal Garden Tray
+  tgt: Der Kristallgarten
+- id: title.BI+1
+  kind: title
+  src: Light from Below
+  tgt: Licht von unten
+- id: title.BI+2
+  kind: title
+  src: The Bottle That Breathes
+  tgt: Die Flasche, die atmet
+- id: title.BI+3
+  kind: title
+  src: Damp or Dry? A Minibeast Choice
+  tgt: Feucht oder trocken? Was Krabbeltiere wählen
+- id: title.BI+4
+  kind: title
+  src: The Pulse Pointer
+  tgt: Der Pulszeiger
+- id: title.BI+5
+  kind: title
+  src: The Window Bee Hotel
+  tgt: Das Bienenhotel am Fenster
+- id: title.PL+1
+  kind: title
+  src: Stars on the Ceiling
+  tgt: Sterne an der Decke
+- id: title.PL+2
+  kind: title
+  src: The Shake Table Towers
+  tgt: Türme auf dem Rütteltisch
+- id: title.PL+3
+  kind: title
+  src: The Crank-Turned Sky Machine
+  tgt: Die Himmelsmaschine mit Kurbel
+- id: title.PL+4
+  kind: title
+  src: The Weather Pointer
+  tgt: Der Wetterzeiger
+- id: title.PL+5
+  kind: title
+  src: Count the Wind
+  tgt: Zähl den Wind
+- id: title.LO+1
+  kind: title
+  src: The Marble Adding Machine
+  tgt: Die Murmel-Rechenmaschine
+- id: title.LO+2
+  kind: title
+  src: The Marble Computer That Stops by Itself
+  tgt: Der Murmelcomputer, der von selbst stoppt
+- id: title.LO+3
+  kind: title
+  src: The Slide-and-Peg Computer
+  tgt: Der Schieber-und-Stift-Computer
+- id: title.LO+4
+  kind: title
+  src: The Five-and-One Bead Counter
+  tgt: Der Fünf-und-eins-Perlenzähler
+- id: title.LO+5
+  kind: title
+  src: Push-Stick Logic Gates
+  tgt: Logikgatter mit Schiebestäben
+- id: split.cut
+  kind: split
+  src: cut here
+  tgt: hier schneiden
+- id: split.sheet1
+  kind: split
+  src: 'sheet 1 of 2: left half'
+  tgt: 'Blatt 1 von 2: linke Hälfte'
+- id: split.sheet2
+  kind: split
+  src: 'sheet 2 of 2: right half'
+  tgt: 'Blatt 2 von 2: rechte Hälfte'
+- id: split.tape
+  kind: split
+  src: 'tape here: lay the other sheet on this strip'
+  tgt: 'hier kleben: das andere Blatt auf diesen Streifen legen'

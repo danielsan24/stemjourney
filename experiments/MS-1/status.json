@@ -1,0 +1,284 @@
+{
+  "exp": "MS-1",
+  "tier": "core",
+  "batch": 1,
+  "status": "passed",
+  "steps": {
+    "spec": "done",
+    "premise": "done",
+    "cad": "done",
+    "content": "done",
+    "render": "done",
+    "gate": "running",
+    "panel": "pending",
+    "contract": "done"
+  },
+  "checksums": {
+    "dist/pdf-a4/MS-1.pdf": "b86b863588eb6d319060318894f431234327c127bc523bbaece912ac50f18e86"
+  },
+  "final_scores": {
+    "A": {
+      "score": 4,
+      "round": 6
+    },
+    "B": {
+      "score": 3,
+      "round": 8
+    },
+    "C": {
+      "score": 4,
+      "round": 8
+    },
+    "D": {
+      "score": 3,
+      "round": 8
+    },
+    "E": {
+      "score": 4,
+      "round": 8
+    },
+    "F": {
+      "score": 5,
+      "round": 8
+    },
+    "G": {
+      "score": 4,
+      "round": 8
+    },
+    "H": {
+      "score": 4,
+      "round": 7
+    },
+    "K": {
+      "score": 4,
+      "round": 8
+    },
+    "L": {
+      "score": 5,
+      "round": 7
+    },
+    "M": {
+      "score": 5,
+      "round": 8
+    },
+    "N": {
+      "score": 4,
+      "round": 8
+    },
+    "P": {
+      "score": 5,
+      "round": 7
+    },
+    "Q": {
+      "score": 3,
+      "round": 8
+    },
+    "R": {
+      "score": 4,
+      "round": 8
+    }
+  },
+  "final_scores_cycle2": {
+    "C": {
+      "score": 3,
+      "round": 12
+    },
+    "D": {
+      "score": 3,
+      "round": 12
+    },
+    "E": {
+      "score": 3,
+      "round": 12
+    },
+    "G": {
+      "score": 4,
+      "round": 12
+    },
+    "H": {
+      "score": 5,
+      "round": 11
+    },
+    "M": {
+      "score": 4,
+      "round": 12
+    },
+    "N": {
+      "score": 4,
+      "round": 11
+    },
+    "P": {
+      "score": 4,
+      "round": 10
+    },
+    "R": {
+      "score": 4,
+      "round": 10
+    },
+    "A": {
+      "score": 4,
+      "round": 9
+    },
+    "B": {
+      "score": 3,
+      "round": 9
+    },
+    "F": {
+      "score": 1,
+      "round": 9
+    },
+    "K": {
+      "score": 4,
+      "round": 9
+    },
+    "L": {
+      "score": 5,
+      "round": 9
+    },
+    "Q": {
+      "score": 3,
+      "round": 9
+    }
+  },
+  "fix_r13": {
+    "worker": "fx1-13",
+    "date": "2026-11-18T15:50Z",
+    "source": "judges/logs/MS-1/r13_fixes.md",
+    "blocking_applied": 15,
+    "blocking_total": 15,
+    "nonblocking_applied": "see judges/logs/MS-1/judge_log.md ## fx1-13",
+    "checks": {
+      "check_pdf": "OK, 12 pages, text >= 11 pt",
+      "reading_check": "OK, no flags",
+      "comic_lint": "OK",
+      "check_names": "OK (5 named by p3)"
+    },
+    "pdf_sha256": "1210fda1390c7ec8404902b429ad30e72e6f37bc1d7873f4872237d5f997f5c5",
+    "backup": "scratch/MS-1/backup_r13/"
+  },
+  "fix_r14": {
+    "worker": "fx1-14",
+    "date": "2026-11-18",
+    "source": "judges/logs/MS-1/r14_fixes.md",
+    "blocking_applied": 2,
+    "blocking_total": 2,
+    "nonblocking_applied": "4 of 7 (coloured pencils or markers; pan legs in Each session; 'drawn' on p12 Find and count; 1-euro example kept in spec); see judges/logs/MS-1/judge_log.md ## fx1-14",
+    "checks": {
+      "check_pdf": "OK, 12 pages, text >= 11 pt",
+      "reading_check": "OK, no flags",
+      "page_2_png": "checked: fits, no overlap"
+    },
+    "pdf_sha256": "6bf7a25b80768f74459813f16ad4019c61c222c319af30e56eccb37cf9f1e5b4",
+    "backup": "scratch/MS-1/backup_r14/"
+  },
+  "fix_r15": {
+    "worker": "fx1-15",
+    "date": "2026-11-18",
+    "source": "judges/logs/MS-1/r15_fixes.md",
+    "blocking_applied": 3,
+    "blocking_total": 4,
+    "blocking_human_blocked": "K bench test (print_notes.md Bench test table; needs a real printed set; QUESTIONS.md Q-005)",
+    "nonblocking_applied": "4 of 9 (B cap tile '≥ 30 mm'; B '(if you have them)' on p2 Test things; B p8 tool question moot: blade now named on p2 only; spec §6 rows for pan/foot fixes); see judges/logs/MS-1/judge_log.md ## fx1-15",
+    "checks": {
+      "check_pdf": "OK, 12 pages, text >= 11 pt",
+      "reading_check": "OK, no flags",
+      "comic_lint": "OK",
+      "check_names": "OK (5 named on p3)",
+      "pngs": "pp. 2, 7, 8 viewed: fit, no overlap"
+    },
+    "pdf_sha256": "7e2effa82b0f8c59a8e84d0157152caf05e22140468fc6612fcb41fd6e932a22",
+    "backup": "scratch/MS-1/backup_r15/"
+  },
+  "cycle2": {
+    "round": 20,
+    "result": "passed",
+    "scores": {
+      "A": 4,
+      "B": 4,
+      "C": 4,
+      "D": 4,
+      "E": 4,
+      "F": 5,
+      "G": 4,
+      "H": 4,
+      "K": 4,
+      "L": 5,
+      "M": 4,
+      "N": 4,
+      "P": 4,
+      "Q": 4,
+      "R": 5
+    },
+    "polish": "judges/logs/MS-1/post_pass_polish.md (rounds 19-20 section)",
+    "note": "rounds 19-20 approved 2026-11-20; fixers used proposals/FIXER_BRIEF_TEMPLATE.md + contract.json + tools/precheck.py"
+  },
+  "fix_r16": {
+    "worker": "fx1-16",
+    "date": "2026-11-19",
+    "source": "judges/logs/MS-1/r16_fixes.md",
+    "blocking_applied": "7 of 7 (Q step-3 arrow; A LID_CHAMFER + lid_S; B scissors in kit + foil 2nd sheet; N coin examples + still-stuck line; G Try it step 2/3 order)",
+    "blocking_human_blocked": "none blocking; A/K bench test (Q-005) and A slicer figures (Q-004) remain non-blocking and need a human print/slicer",
+    "figure_audit": "all 35 figures checked against text and CAD; fixed step-3 '2 drop' over right OUTER notch (70 mm), '1 slide' label off arrow 2, try-too '2 blocks' leader now on the blocks, p12 hidden items kept off scissors/hook/bottle/map circles (recounted 7/5/4)",
+    "nonblocking_applied": "M 'Many children'; E/G Why it works 'Look at page 5 and your table... mostly air'; R 'Pia's idea', 'your own thing'; D p12 overlaps; G spec 2-PS1-1 adjacent; H JOURNEY MA-1 height check; see judge_log ## fx1-16",
+    "checks": {
+      "check_pdf": "OK, 12 pages, text >= 11 pt",
+      "reading_check": "OK, no flags",
+      "comic_lint": "OK",
+      "check_names": "OK (5 named on p3)",
+      "cad_check": "all ok (lid/lid_S --minwall 0.8, chamfer reason in print_notes), 70.1 g / 2.3 h",
+      "pngs": "pp. 2, 5-8, 11, 12 viewed (+1, 3, 4, 9, 10 audited): fit, no overlap, arrows right"
+    },
+    "pdf_sha256": "36b34f70890597787b672fdc10c8574f154f8633ed4a4c0a493b366beeb0d30b",
+    "backup": "scratch/MS-1/backup_r16/"
+  },
+  "fix_r17": {
+    "worker": "fx1-17",
+    "date": "2026-11-19",
+    "source": "judges/logs/MS-1/r17_fixes.md",
+    "backup": "scratch/MS-1/backup_r17/",
+    "blocking_applied": "A 3/3 (BEAM_AXIAL_GAP 0.6 + DETENT_CLEAR 0.2 named and used in pin() and assembly_checks(), plus PIN_HEAD_D/T, DETENT_L, MACHINE_VAR, FREE_MIN, PRESS_MIN, WIN_SIDE_MIN for the remaining bare fit/check numbers; new asserts at +/-0.15; STL byte-identical, cad_check all ok 70.1 g / 2.3 h; print_notes Fits row 'pin axial / detent position'; total row hard cap 90 g / 5 h, design <= 72 g / 3.6 h via tools/notes_table.py)",
+    "blocking_for_5_applied": "E: p5 bubble 'B! Salt cap down. It weighs 2 blocks!' (8 words); reader tags on p8 fix box, p11 both Try this too, p12 tiles; p12 read-aloud 55 <= 60; p11 Why it works 2 sentences; reading_check.py opt-in reading_scope: all-read-aloud (MS-1 only) sums every untagged 6-8 block per page. G: 'between __ and __' in Stop rule and My results header",
+    "blocking_for_5_skipped": "K p2 2-min test fit and G p7 'why' line + p2 cue: each pushed p2 / p7 onto a 13th page; reverted (K test fit kept in spec §7 adult prep). K bench test: needs a human print (Q-005)",
+    "nonblocking_applied": "P premise 'scissors grown-up only'; A knife-ridge flank wording (30 deg from vertical) in print_notes and ms_1.py comment",
+    "checks": "check_pdf OK 12 pp, text >= 11 pt; pdf_preview 12 pages; reading_check OK no flags; comic lint + check_names OK (5 named p3); pages 5, 7, 8, 11, 12 viewed",
+    "pdf_sha256": "8bbdb9b375644e923ba4cd92cdd0bf67143daa438baa9f3aa63162a15a3210a3"
+  },
+  "fix_r18": {
+    "worker": "fx1-18",
+    "started_utc": "2026-11-20T07:21:56Z",
+    "ended_utc": "2026-11-20T07:44:47Z",
+    "source": "judges/logs/MS-1/r18_fixes.md + judges/verdicts/MS-1/round-17/R.json",
+    "method": "proposals/FIXER_BRIEF_TEMPLATE.md (trial), contract per experiments/STAGE1_SPEC_CONTRACT_BRIEF.md",
+    "blocking_applied": "5 of 6 (N/K test fit on p2; K print_notes claim + spec §7 note; K p8 foot fix in session; E p3 'The printer hums'; G p11 Why it works from the child's records)",
+    "blocking_not_applied": "E reading_check label vs totals: needs a shared-tool change (tools/reading_check.py has no way for a predict/mapmark/try-this-too block to carry band 'gu-reads'); reported",
+    "nonblocking_applied": "see judges/logs/MS-1/judge_log.md ## fx1-18",
+    "contract": "experiments/MS-1/contract.json (new)",
+    "figures_manifest": "content/MS-1/illustrations/figures.json (new, from make_manifest.py)",
+    "oracle": "experiments/MS-1/cad/oracle.json (new, from ms_1.py)",
+    "edit_render_cycles": 11,
+    "checks": {
+      "check_pdf": "OK, 12 pages, text >= 11 pt",
+      "reading_check": "OK, no flags",
+      "comic_lint": "OK",
+      "check_names": "OK (Teo, Pia, Ines, Coil p3; Mira p4)",
+      "cad_check": "all ok, 70.1 g / 2.3 h, check_mesh.json unchanged; STLs byte-identical after re-export",
+      "precheck": "1 FAIL (need: 'Adventure 1' = the booklet's own series label, a tool false positive), 3 WARN; before: 15 FAIL, 18 WARN"
+    },
+    "pdf_sha256": "876ce968daa75b2b6050c14fc00e6a451f0c01e594907ad5d4155c5f99e75feb",
+    "backup": "scratch/MS-1/backup_r18/"
+  },
+  "fix_r19": {
+    "worker": "fx1-19",
+    "started_utc": "2026-11-20T07:57:47Z",
+    "ended_utc": "2026-11-20T08:19:00Z",
+    "source": "judges/logs/MS-1/r19_fixes.md + judges/verdicts/MS-1/round-19/",
+    "method": "proposals/FIXER_BRIEF_TEMPLATE.md (trial), contract experiments/MS-1/contract.json",
+    "blocking_applied": "all: D p3 panel 2 Mira holds her Logbook; D p6 view key above step 4 + p7 try-4 zoom circle tied to the front-view pan; D p12 map circles numbered + dial with ticks and hand (answer key 7/5/4 recounted); E/G/N/R/C p11 Pia voices her idea, zero checked first (no skip), compare with 2; G p11 Why it works 2 sentences; H p2 coupon named; E 'Pia's idea'; R p8 rider's clip / pans back in the outside notches; N experience-link helper prompt on p2",
+    "blocking_not_applied": "none",
+    "needs_human": "Q-004, Q-005 (slicer run, bench test)",
+    "cycles": "16 edit/render cycles (9 booklet renders, 7 figure-only renders)",
+    "precheck": "1 FAIL (known false positive: p1 series label 'Adventure 1'), 3 WARN, identical to fx1-18_after.txt",
+    "pdf_sha256": "74338cae0bd923748a72021f31db708bd3815fcab7846a6f7fe94e56dcae6863",
+    "backup": "scratch/MS-1/backup_r19/"
+  }
+}

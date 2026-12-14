@@ -1,0 +1,149 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "BI-4",
+  "total_grams": 29.7,
+  "total_hours": 0.98,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 1,
+   "total_hours": 0.98,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "heart_cup",
+    65.0
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  },
+  "print_settings": {
+   "walls": 3.0,
+   "top": 5.0,
+   "bottom": 4.0,
+   "infill": 15.0,
+   "line": "Print settings: wall loops 3, top shell layers 5, bottom shell layers 4, sparse infill 15 %, layer height 0.2 mm, no supports, no brim."
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/BI-4/cad/out/ear_cup.stl",
+   "faces": 27634,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 26.276,
+   "area_mm2": 5803.3,
+   "bodies": 1,
+   "bbox_mm": [
+    40.0,
+    39.99,
+    24.0
+   ],
+   "overhang_area_mm2": 65.14842721239444,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 5.02,
+    "p01_mm": 5.0,
+    "min_mm": 1.94,
+    "median_mm": 18.49
+   },
+   "est_grams": 11.4,
+   "est_hours": 0.42,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     40.0,
+     39.99
+    ],
+    "height_mm": 24.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 70.0,
+     "y": 70.0,
+     "z": 156.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/BI-4/cad/out/heart_cup.stl",
+   "faces": 30158,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 40.146,
+   "area_mm2": 8158.2,
+   "bodies": 1,
+   "bbox_mm": [
+    50.0,
+    49.98,
+    24.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 5.04,
+    "p01_mm": 5.0,
+    "min_mm": 2.07,
+    "median_mm": 19.59
+   },
+   "est_grams": 16.8,
+   "est_hours": 0.57,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     50.0,
+     49.98
+    ],
+    "height_mm": 24.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 65.0,
+     "y": 65.01,
+     "z": 156.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

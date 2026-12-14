@@ -1,0 +1,287 @@
+{
+  "exp": "MC-2",
+  "tier": "core",
+  "batch": 1,
+  "status": "passed",
+  "steps": {
+    "spec": "done",
+    "premise": "done",
+    "cad": "done",
+    "content": "done",
+    "render": "done",
+    "gate": "passed",
+    "panel": "passed"
+  },
+  "checksums": {
+    "dist/pdf-a4/MC-2.pdf": "e3282d70d24f83fb74112908e773a9df1e97f2523532c2459c57d332171d01a7"
+  },
+  "prereview": "done: judges/logs/MC-2/prereview.md (moved out of experiments/ so judges cannot see it)",
+  "passed_utc": "2026-10-27T05:31:08Z",
+  "final_scores": {
+    "A": {
+      "score": 4,
+      "round": 6
+    },
+    "B": {
+      "score": 4,
+      "round": 6
+    },
+    "C": {
+      "score": 4,
+      "round": 8
+    },
+    "D": {
+      "score": 4,
+      "round": 6
+    },
+    "E": {
+      "score": 4,
+      "round": 6
+    },
+    "F": {
+      "score": 5,
+      "round": 8
+    },
+    "G": {
+      "score": 4,
+      "round": 8
+    },
+    "H": {
+      "score": 4,
+      "round": 8
+    },
+    "K": {
+      "score": 4,
+      "round": 7
+    },
+    "L": {
+      "score": 5,
+      "round": 8
+    },
+    "M": {
+      "score": 4,
+      "round": 8
+    },
+    "N": {
+      "score": 4,
+      "round": 8
+    },
+    "P": {
+      "score": 4,
+      "round": 8
+    },
+    "Q": {
+      "score": 4,
+      "round": 6
+    },
+    "R": {
+      "score": 4,
+      "round": 8
+    }
+  },
+  "format": "12-page comic booklet (pilot, design/BOOKLET_TEMPLATE.md); old 6-page PDF kept at scratch/tb1/old/MC-2.pdf; to be re-judged (HUMAN_DIRECTIVES 11)",
+  "final_scores_cycle2": {
+    "A": {
+      "score": 4,
+      "round": 12
+    },
+    "M": {
+      "score": 4,
+      "round": 12
+    },
+    "L": {
+      "score": 5,
+      "round": 12
+    },
+    "K": {
+      "score": 4,
+      "round": 12
+    },
+    "R": {
+      "score": 4,
+      "round": 12
+    },
+    "G": {
+      "score": 4,
+      "round": 12
+    },
+    "F": {
+      "score": 5,
+      "round": 12
+    },
+    "E": {
+      "score": 4,
+      "round": 12
+    },
+    "P": {
+      "score": 4,
+      "round": 12
+    },
+    "Q": {
+      "score": 4,
+      "round": 12
+    },
+    "D": {
+      "score": 4,
+      "round": 12
+    },
+    "H": {
+      "score": 4,
+      "round": 12
+    },
+    "C": {
+      "score": 4,
+      "round": 12
+    },
+    "N": {
+      "score": 4,
+      "round": 12
+    },
+    "B": {
+      "score": 5,
+      "round": 12
+    }
+  },
+  "passed_note": "PASSED 2026-10-28 in round 12 of the new-format cycle (HUMAN_DIRECTIVES 11): all 15 judges on the identical final 12-page version, every score 4\u20135, F 5, L 5, B 5. Post-pass polish in judges/logs/MC-2/post_pass_polish.md (not applied).",
+  "fix_r13": {
+    "by": "fx3-13",
+    "utc": "2026-11-18T16:01:51Z",
+    "source": "judges/logs/MC-2/r13_fixes.md",
+    "blocking_applied": 14,
+    "blocking_skipped": 0,
+    "checks": {
+      "check_pdf": "OK, 12 pages, all text >= 11 pt",
+      "reading_check": "OK, no flags",
+      "comic_lint": "pass (tails <= 0.9 face radii)",
+      "check_names": "pass, 6 named by page 3"
+    },
+    "pdf_sha256": "94624769c01051e187241567ecd6fc07598bacc36fce4671327cfab892ce8352",
+    "log": "judges/logs/MC-2/judge_log.md#fx3-13",
+    "backup": "scratch/MC-2/backup_r13/"
+  },
+  "fix_r14": {
+    "by": "fx3-14b",
+    "utc": "2026-11-18T20:27:06Z",
+    "source": "judges/logs/MC-2/r14_fixes.md",
+    "blocking_applied": 5,
+    "blocking_skipped": 1,
+    "blocking_skipped_note": "A: real Bambu Studio slice (Q-004) needs a human; logged, not applied",
+    "checks": {
+      "check_pdf": "OK, 12 pages, all text >= 11 pt",
+      "reading_check": "OK, no flags",
+      "comic_lint": "pass (tails <= 0.9 face radii)",
+      "check_names": "pass, 6 named by page 3"
+    },
+    "pdf_sha256": "40ba6775b504a0e370b908b02bb8b6d1cb63795c4bec2f61250e6c8516677324",
+    "log": "judges/logs/MC-2/judge_log.md#fx3-14b",
+    "backup": "scratch/MC-2/backup_r14/"
+  },
+  "fix_r15": {
+    "by": "fx3-15",
+    "utc": "2026-11-18T20:53:55Z",
+    "source": "judges/logs/MC-2/r15_fixes.md",
+    "blocking_applied": 1,
+    "blocking_skipped": 0,
+    "non_blocking_applied": 1,
+    "non_blocking_skipped": 1,
+    "non_blocking_skipped_note": "Q: egg/snail parts box beside the T2/T3 figure: no room (it covered the T3 tag); logged",
+    "audit": "every booklet figure (30 rows in the log) checked against mc_2.py and cad/out/preview; 3 extra fixes (T1, T6 captions name hidden near plate; step-8 inset strip covers the 30-32 marks)",
+    "checks": {
+      "check_pdf": "OK, 12 pages, all text >= 11 pt",
+      "reading_check": "OK, no flags",
+      "comic_lint": "pass (tails <= 0.67 face radii)",
+      "check_names": "pass",
+      "pdf_preview": "12 pages"
+    },
+    "pdf_sha256": "29ca24cdd1121cf2d883fc45a92fbecafbf8b8ae8938970801680e0bc1960788",
+    "log": "judges/logs/MC-2/judge_log.md#fx3-15",
+    "backup": "scratch/MC-2/backup_r15/"
+  },
+  "cycle2": {
+    "round": 18,
+    "result": "passed",
+    "scores": {
+      "A": 4,
+      "B": 4,
+      "C": 4,
+      "D": 4,
+      "E": 4,
+      "F": 5,
+      "G": 4,
+      "H": 4,
+      "K": 4,
+      "L": 5,
+      "M": 4,
+      "N": 4,
+      "P": 4,
+      "Q": 4,
+      "R": 4
+    },
+    "polish": "judges/logs/MC-2/post_pass_polish.md (cycle 2 extra-rounds section)",
+    "note": "extra rounds 17-18 approved by the human 2026-11-19"
+  },
+  "fix_r16": {
+    "by": "fx3-16",
+    "utc": "2026-11-19T19:02:40Z",
+    "source": "judges/logs/MC-2/r16_fixes.md",
+    "backup": "scratch/MC-2/backup_r16/",
+    "blocking_applied": 6,
+    "blocking_skipped": 2,
+    "blocking_applied_list": [
+      "D p3 panels 1-2: egg cam (CAD egg_pts, 8.20 square hole, arrow cut) turning on its square shaft; broken = two pieces split by a straight crack through the square hole, shaft stub left in the base, eggshell zigzag removed",
+      "D p5 panels 1-3: snail/snail/round cam CAD renders >= 25 mm wide in each panel; Mira's Logbook page with a 30 mm arrow, Pia's thought cloud flat-then-hump, Teo's card enlarged (round cam + bump-bump zigzag)",
+      "D p12: 'waits' = flat bar at the bottom of a small frame, 'waits at the top' = flat bar at its top",
+      "B p5 Guess first: 'Point to, or draw a line to, each cam's dance.' and 'Say it or write it: ...'",
+      "G p2 Grown-up check: T6 hint 'Can the step push the tip up?' + Expect 'Snail jams backwards: its step cannot lift the tip.'",
+      "E p5 panel 2: 'What if the snail cam makes it wait?'"
+    ],
+    "blocking_skipped_note": "K (mid-shaft line on p6) and Q (egg cam going in on swap.svg) blocking-for-5 not in this fixer's brief (both judges at 4 = pass); left for round 17 verdicts",
+    "non_blocking_applied": [
+      "C p12 'Which printed cam comes closest? Crank it and compare.'",
+      "B spec.md \u00a76 'A plate wobbles' row",
+      "B p8 'or one pencil'",
+      "C p2 Break reworded ('after Build step 8 if the child tires')",
+      "E p3 caption 'The egg-shaped wheel breaks.'"
+    ],
+    "non_blocking_skipped_note": "C 'turning ->' arrows under the p5 bars: page 5 has no spare height; others not cheap or out of scope",
+    "checks": {
+      "check_pdf": "OK, 12 pages, all text >= 11 pt",
+      "reading_check": "OK, no flags",
+      "comic_lint": "pass (tails <= 0.74)",
+      "check_names": "pass (all 6 named on p3)",
+      "pdf_preview": "12 pages",
+      "looked_at": "pages 2, 3, 5, 8, 10, 12 (p3/p5 at 250-300 dpi crops)"
+    },
+    "pdf_sha256": "54ae40ff7567bde759b74dcc9e1e6d3b7d0c9f81212eccbfaa08b3e624f2bec3"
+  },
+  "fix_r17": {
+    "by": "fx3-17",
+    "utc": "2026-11-19T19:44:08Z",
+    "source": "judges/logs/MC-2/r17_fixes.md",
+    "backup": "scratch/MC-2/backup_r17/",
+    "blocking_applied": 3,
+    "blocking_skipped": 0,
+    "blocking_applied_list": [
+      "E (E5.1, resolving D r16 vs E r17): p3 the bird's wheel turns hidden inside its wooden box; a small 11 x 8 mm window (inside the egg cam's 15 mm smallest radius) shows only the hub: square shaft end-on in the wheel's square hole, turn arrow round it. Broken: two hub pieces split by a straight crack through the square hole (half-square each), jagged outer break edges <= 12.4 mm, three small bits; shaft stub left in an empty window, rod dropped. Caption 'The hidden wheel breaks.'; alt texts, premise hook, spec \u00a72 and story.md page notes no longer name the shape. p10 panel 3 bird uses the same hidden-wheel box; p10 note 'as Rosa's bird did' -> 'testing shows the egg cam gives the wait-then-nod dance of Rosa's bird'. Cover now shows the machine with the round cam and a plain paper dancer (was the egg cam with the bird); p4 and p12 show no bird egg wheel.",
+      "M: p10 Logbook sign 'real: about 15 mm' (bubble kept: 8-word cap); p2 Expect line 'about 16 mm (round), 15 mm (egg, waits), 15-16 mm (snail); middle disc: still at 30 mm'",
+      "N: p2 Ask, don't tell adds 'Page 5 guess: \"What makes you think so?\" After T8: \"What did you see that changed (or kept) your guess?\"'; T8 'Was your guess right? What did you see that tells you? Say it or write it.'"
+    ],
+    "non_blocking_applied": [
+      "C/D/G/N p8 graph: trailing '1' dropped (axis 1-8)",
+      "R/N p2 'New here? Nothing is missing.' removed"
+    ],
+    "fit_trims": [
+      "p2: 'Reading = tip to shaft middle.' removed; check-every-session 'crank disc's middle (round both its holes)'",
+      "p7: T7 'in place of a cam' dropped; T8 'Look at your page 5 guesses (9-12: lift sentence too).'"
+    ],
+    "checks": {
+      "check_pdf": "OK, 12 pages, all text >= 11 pt",
+      "reading_check": "OK, no flags (p3 58 words)",
+      "comic_lint": "pass",
+      "check_names": "pass (all 6 named on p3)",
+      "pdf_preview": "12 pages",
+      "looked_at": "pages 1, 2, 3, 7, 8, 10, 12; p3 panels 1-2 at 250-500 dpi crops"
+    },
+    "pdf_sha256": "f512622f11cb148b867906bdc082813bcdd3bb646e9610ca54973415f8d540da"
+  }
+}

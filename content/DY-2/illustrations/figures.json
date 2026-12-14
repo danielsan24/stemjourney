@@ -1,0 +1,551 @@
+[
+ {
+  "file": "bom.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "bom",
+  "parts_in_state": [
+   "top_a",
+   "top_b",
+   "spindle",
+   "starter"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "top_b",
+   "spindle",
+   "starter"
+  ],
+  "new_parts": [
+   {
+    "id": "top_a",
+    "qty": 1
+   },
+   {
+    "id": "top_b",
+    "qty": 1
+   },
+   {
+    "id": "spindle",
+    "qty": 2
+   },
+   {
+    "id": "starter",
+    "qty": 1
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false
+ },
+ {
+  "file": "guess-a.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [
+   "top_a"
+  ],
+  "parts_drawn": [
+   "top_a"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no top spins, no spiral, no timer: only where each top is thick (the variable)"
+ },
+ {
+  "file": "guess-b.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [
+   "top_b"
+  ],
+  "parts_drawn": [
+   "top_b"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no top spins, no spiral, no timer: only where each top is thick (the variable)"
+ },
+ {
+  "file": "guess-same.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [
+   "top_a",
+   "top_b"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "top_b"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no top spins, no spiral, no timer: only where each top is thick (the variable)"
+ },
+ {
+  "file": "parts-7.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "bom",
+  "parts_in_state": [
+   "top_a",
+   "top_b",
+   "spindle"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "top_b",
+   "spindle"
+  ],
+  "new_parts": [
+   {
+    "id": "top_a",
+    "qty": 1
+   },
+   {
+    "id": "top_b",
+    "qty": 1
+   },
+   {
+    "id": "spindle",
+    "qty": 2
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false
+ },
+ {
+  "file": "step-1.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [
+   "top_a",
+   "top_b"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "top_b"
+  ],
+  "new_parts": [
+   {
+    "id": "top_a",
+    "qty": 1
+   },
+   {
+    "id": "top_b",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "top_a.thick_middle_hub",
+    "tip_gap_mm": 0.6
+   },
+   {
+    "target": "top_b.thick_edge_ring",
+    "tip_gap_mm": 0.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing spins"
+ },
+ {
+  "file": "step-2.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "top_a",
+   "spindle"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle"
+  ],
+  "new_parts": [
+   {
+    "id": "spindle",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "top_a.bore",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-3.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "top_b",
+   "spindle"
+  ],
+  "parts_drawn": [
+   "top_b",
+   "spindle"
+  ],
+  "new_parts": [
+   {
+    "id": "spindle",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "top_b.bore",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-4.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [
+   "top_a",
+   "spindle"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle"
+  ],
+  "no_new_parts_reason": "a check: nothing new is fitted",
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "spindle.tip",
+    "tip_gap_mm": 0.3
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-5.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "5",
+  "parts_in_state": [
+   "top_a",
+   "spindle"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle"
+  ],
+  "arrows": [
+   {
+    "target": "spindle.handle_end",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no spin time, no motion lines"
+ },
+ {
+  "file": "step-6.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "6",
+  "parts_in_state": [
+   "top_a",
+   "spindle"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle"
+  ],
+  "arrows": [
+   {
+    "target": "top_a.edge",
+    "tip_gap_mm": 1.52
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the timer shows 0.0 only"
+ },
+ {
+  "file": "step-7.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the table is empty"
+ },
+ {
+  "file": "step-8.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "top_b",
+   "spindle"
+  ],
+  "parts_drawn": [
+   "top_b",
+   "spindle"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no spin, no timer reading: a loop arrow only"
+ },
+ {
+  "file": "step-9.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no spin, no timer reading: a loop arrow only"
+ },
+ {
+  "file": "step-10.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "10",
+  "hides": "the top is not spinning: no motion lines, no timer reading",
+  "parts_in_state": [
+   "top_a",
+   "spindle"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle"
+  ],
+  "arrows": [
+   {
+    "target": "spindle (just above top A)",
+    "tip_gap_mm": 2.4
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-11.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "11",
+  "hides": "the top is not spinning: no motion lines, no timer reading",
+  "parts_in_state": [
+   "top_a",
+   "spindle"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle"
+  ],
+  "arrows": [
+   {
+    "target": "spindle.winding_line",
+    "tip_gap_mm": 0.4
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-12.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "12",
+  "hides": "the top is not spinning: no motion lines, no timer reading",
+  "parts_in_state": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "arrows": [
+   {
+    "target": "starter.fork_slot",
+    "tip_gap_mm": 1.5
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-13.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "13",
+  "hides": "the top is not spinning: no motion lines, no timer reading",
+  "parts_in_state": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "arrows": [
+   {
+    "target": "spindle.tip",
+    "tip_gap_mm": 1.41
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-14.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "14",
+  "hides": "the top is not spinning: no motion lines, no timer reading",
+  "parts_in_state": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "arrows": [],
+  "shows_answer": false
+ },
+ {
+  "file": "step-15.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "15",
+  "parts_in_state": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no spin shown"
+ },
+ {
+  "file": "step-16.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "16",
+  "parts_in_state": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "spindle",
+   "starter"
+  ],
+  "arrows": [
+   {
+    "target": "starter.handle_window",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no spin shown"
+ },
+ {
+  "file": "step-17.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "17",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the card is empty"
+ },
+ {
+  "file": "find-rows.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "guess",
+  "parts_in_state": [
+   "top_a",
+   "top_b"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "top_b"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "both tops the same size, side on; nothing spins"
+ },
+ {
+  "file": "pegs.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no windmill is drawn turning"
+ },
+ {
+  "file": "why-weight.svg",
+  "min_text_pt": 11.06,
+  "page": 13,
+  "kind": "science",
+  "parts_in_state": [
+   "top_a",
+   "top_b"
+  ],
+  "parts_drawn": [
+   "top_a",
+   "top_b"
+  ],
+  "arrows": [],
+  "shows_answer": true
+ },
+ {
+  "file": "why-bars.svg",
+  "min_text_pt": 11.06,
+  "page": 13,
+  "kind": "science",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": true
+ }
+]

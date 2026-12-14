@@ -1,0 +1,909 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "DY-5",
+  "total_grams": 61.8,
+  "total_hours": 2.03,
+  "plates": 2,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 2,
+   "total_hours": 2.03,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "wing_l",
+    7.5
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  },
+  "print_settings": {
+   "walls": 2.0,
+   "top": 5.0,
+   "bottom": 3.0,
+   "infill": 15.0,
+   "line": "Print settings: wall loops 2, top shell layers 5, bottom shell layers 3, sparse infill 15 % (stock, for the clamp, joiner and tail holder). Per-part exceptions (also in `parts.json`): **caps 1, 2, 3 a"
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/DY-5/cad/out/cap_1.stl",
+   "faces": 8188,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 6.015,
+   "area_mm2": 5919.7,
+   "bodies": 1,
+   "bbox_mm": [
+    28.8,
+    27.99,
+    32.0
+   ],
+   "overhang_area_mm2": 83.74733793848318,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.2,
+    "p01_mm": 1.2,
+    "min_mm": 1.19,
+    "median_mm": 3.55
+   },
+   "est_grams": 6.5,
+   "est_hours": 0.28,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     28.8,
+     27.99
+    ],
+    "height_mm": 32.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 75.6,
+     "y": 76.0,
+     "z": 148.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/cap_2.stl",
+   "faces": 8220,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 8.653,
+   "area_mm2": 5373.3,
+   "bodies": 1,
+   "bbox_mm": [
+    28.76,
+    27.99,
+    32.0
+   ],
+   "overhang_area_mm2": 85.40489637611077,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.2,
+    "p01_mm": 1.2,
+    "min_mm": 1.19,
+    "median_mm": 7.53
+   },
+   "est_grams": 6.7,
+   "est_hours": 0.29,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     28.76,
+     27.99
+    ],
+    "height_mm": 32.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 75.62,
+     "y": 76.0,
+     "z": 148.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/cap_3.stl",
+   "faces": 6614,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 16.546,
+   "area_mm2": 3713.6,
+   "bodies": 1,
+   "bbox_mm": [
+    28.8,
+    27.99,
+    32.0
+   ],
+   "overhang_area_mm2": 7.741466945878434,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 10.71,
+    "p01_mm": 10.14,
+    "min_mm": 2.12,
+    "median_mm": 11.78
+   },
+   "est_grams": 7.2,
+   "est_hours": 0.3,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     28.8,
+     27.99
+    ],
+    "height_mm": 32.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 75.6,
+     "y": 76.0,
+     "z": 148.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/clamp.stl",
+   "faces": 76,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 4.18,
+   "area_mm2": 2632.0,
+   "bodies": 1,
+   "bbox_mm": [
+    61.8,
+    17.0,
+    10.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 2.0,
+    "p01_mm": 2.0,
+    "min_mm": 2.0,
+    "median_mm": 10.0
+   },
+   "est_grams": 3.3,
+   "est_hours": 0.19,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     61.8,
+     17.0
+    ],
+    "height_mm": 10.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 59.1,
+     "y": 81.5,
+     "z": 170.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/fin.stl",
+   "faces": 44,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 1.057,
+   "area_mm2": 3278.8,
+   "bodies": 1,
+   "bbox_mm": [
+    50.0,
+    45.0,
+    2.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 0.56,
+    "p01_mm": 0.56,
+    "min_mm": 0.56,
+    "median_mm": 4.25
+   },
+   "est_grams": 1.3,
+   "est_hours": 0.14,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     50.0,
+     45.0
+    ],
+    "height_mm": 2.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 65.0,
+     "y": 67.5,
+     "z": 178.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/fin_pla.stl",
+   "faces": 60,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 0.747,
+   "area_mm2": 3330.5,
+   "bodies": 1,
+   "bbox_mm": [
+    50.0,
+    45.0,
+    2.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 0.4,
+    "p01_mm": 0.4,
+    "min_mm": 0.4,
+    "median_mm": 1.6
+   },
+   "est_grams": 0.9,
+   "est_hours": 0.13,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     50.0,
+     45.0
+    ],
+    "height_mm": 2.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 65.0,
+     "y": 67.5,
+     "z": 178.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/flow_strip.stl",
+   "faces": 32,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 1.608,
+   "area_mm2": 7360.4,
+   "bodies": 1,
+   "bbox_mm": [
+    100.0,
+    20.0,
+    15.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 0.45,
+    "p01_mm": 0.45,
+    "min_mm": 0.45,
+    "median_mm": 7.72
+   },
+   "est_grams": 2.0,
+   "est_hours": 0.16,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     100.0,
+     20.0
+    ],
+    "height_mm": 15.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 40.0,
+     "y": 80.0,
+     "z": 165.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/joiner.stl",
+   "faces": 284,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 3.526,
+   "area_mm2": 2164.6,
+   "bodies": 1,
+   "bbox_mm": [
+    62.2,
+    8.52,
+    12.0
+   ],
+   "overhang_area_mm2": 0.993698690443266,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 3.53,
+    "p01_mm": 0.54,
+    "min_mm": 0.38,
+    "median_mm": 6.4
+   },
+   "est_grams": 2.7,
+   "est_hours": 0.18,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     62.2,
+     8.52
+    ],
+    "height_mm": 12.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 58.9,
+     "y": 85.74,
+     "z": 168.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/joiner_L.stl",
+   "faces": 180,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 3.616,
+   "area_mm2": 2180.0,
+   "bodies": 1,
+   "bbox_mm": [
+    62.22,
+    8.67,
+    12.0
+   ],
+   "overhang_area_mm2": 0.3289252436401799,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 3.54,
+    "p01_mm": 3.53,
+    "min_mm": 3.5,
+    "median_mm": 7.0
+   },
+   "est_grams": 2.7,
+   "est_hours": 0.18,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     62.22,
+     8.67
+    ],
+    "height_mm": 12.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 58.89,
+     "y": 85.67,
+     "z": 168.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/joiner_S.stl",
+   "faces": 544,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 3.443,
+   "area_mm2": 2135.9,
+   "bodies": 1,
+   "bbox_mm": [
+    62.19,
+    8.37,
+    12.0
+   ],
+   "overhang_area_mm2": 3.510853767600731,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.44,
+    "p01_mm": 1.04,
+    "min_mm": 1.01,
+    "median_mm": 6.4
+   },
+   "est_grams": 2.7,
+   "est_hours": 0.17,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     62.19,
+     8.37
+    ],
+    "height_mm": 12.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 58.91,
+     "y": 85.81,
+     "z": 168.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/tail.stl",
+   "faces": 52,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 3.109,
+   "area_mm2": 10277.9,
+   "bodies": 1,
+   "bbox_mm": [
+    45.0,
+    110.0,
+    2.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 0.56,
+    "p01_mm": 0.56,
+    "min_mm": 0.56,
+    "median_mm": 1.6
+   },
+   "est_grams": 3.9,
+   "est_hours": 0.21,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     45.0,
+     110.0
+    ],
+    "height_mm": 2.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 67.5,
+     "y": 35.0,
+     "z": 178.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/tail_holder.stl",
+   "faces": 296,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 3.697,
+   "area_mm2": 3348.3,
+   "bodies": 1,
+   "bbox_mm": [
+    37.0,
+    26.0,
+    7.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 104.5,
+     "span_mm": 5.5,
+     "z_mm": 4.6
+    }
+   ],
+   "wall": {
+    "p05_mm": 1.61,
+    "p01_mm": 1.43,
+    "min_mm": 1.4,
+    "median_mm": 4.08
+   },
+   "est_grams": 3.7,
+   "est_hours": 0.2,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     37.0,
+     26.0
+    ],
+    "height_mm": 7.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 71.5,
+     "y": 77.0,
+     "z": 173.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/tail_pla.stl",
+   "faces": 68,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 2.172,
+   "area_mm2": 10337.0,
+   "bodies": 1,
+   "bbox_mm": [
+    45.0,
+    110.0,
+    2.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 0.4,
+    "p01_mm": 0.4,
+    "min_mm": 0.4,
+    "median_mm": 1.6
+   },
+   "est_grams": 2.7,
+   "est_hours": 0.18,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     45.0,
+     110.0
+    ],
+    "height_mm": 2.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 67.5,
+     "y": 35.0,
+     "z": 178.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/wing_l.stl",
+   "faces": 320,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 10.499,
+   "area_mm2": 34228.4,
+   "bodies": 1,
+   "bbox_mm": [
+    95.0,
+    165.0,
+    7.1
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 226.6,
+     "span_mm": 10.3,
+     "z_mm": 5.5
+    }
+   ],
+   "wall": {
+    "p05_mm": 0.56,
+    "p01_mm": 0.56,
+    "min_mm": 0.56,
+    "median_mm": 1.6
+   },
+   "est_grams": 13.0,
+   "est_hours": 0.46,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     95.0,
+     165.0
+    ],
+    "height_mm": 7.1,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 42.5,
+     "y": 7.5,
+     "z": 172.9
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/wing_l_pla.stl",
+   "faces": 224,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 7.562,
+   "area_mm2": 33303.2,
+   "bodies": 1,
+   "bbox_mm": [
+    95.0,
+    165.0,
+    7.1
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 226.6,
+     "span_mm": 10.3,
+     "z_mm": 5.5
+    }
+   ],
+   "wall": {
+    "p05_mm": 0.46,
+    "p01_mm": 0.4,
+    "min_mm": 0.4,
+    "median_mm": 1.8
+   },
+   "est_grams": 9.4,
+   "est_hours": 0.36,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     95.0,
+     165.0
+    ],
+    "height_mm": 7.1,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 42.5,
+     "y": 7.5,
+     "z": 172.9
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/wing_r.stl",
+   "faces": 496,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 10.494,
+   "area_mm2": 34239.4,
+   "bodies": 1,
+   "bbox_mm": [
+    95.0,
+    165.0,
+    7.1
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 216.4,
+     "span_mm": 10.3,
+     "z_mm": 5.5
+    },
+    {
+     "area_mm2": 10.4,
+     "span_mm": 4.0,
+     "z_mm": 6.5
+    }
+   ],
+   "wall": {
+    "p05_mm": 0.56,
+    "p01_mm": 0.56,
+    "min_mm": 0.21,
+    "median_mm": 1.6
+   },
+   "est_grams": 13.0,
+   "est_hours": 0.46,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     95.0,
+     165.0
+    ],
+    "height_mm": 7.1,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 42.5,
+     "y": 7.5,
+     "z": 172.9
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-5/cad/out/wing_r_pla.stl",
+   "faces": 400,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 7.556,
+   "area_mm2": 33314.2,
+   "bodies": 1,
+   "bbox_mm": [
+    95.0,
+    165.0,
+    7.1
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 216.4,
+     "span_mm": 10.3,
+     "z_mm": 5.5
+    },
+    {
+     "area_mm2": 10.4,
+     "span_mm": 4.0,
+     "z_mm": 6.5
+    }
+   ],
+   "wall": {
+    "p05_mm": 0.8,
+    "p01_mm": 0.4,
+    "min_mm": 0.21,
+    "median_mm": 1.6
+   },
+   "est_grams": 9.4,
+   "est_hours": 0.36,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     95.0,
+     165.0
+    ],
+    "height_mm": 7.1,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 42.5,
+     "y": 7.5,
+     "z": 172.9
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

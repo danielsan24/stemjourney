@@ -1,0 +1,116 @@
+[
+ {
+  "id": "board",
+  "name": "board",
+  "qty": 1,
+  "bbox_mm": [
+   110.0,
+   168.9,
+   18.7
+  ],
+  "min_wall_mm": 2.4,
+  "role": "frame: hopper (two 35-degree arms, 10 mm gate), 7 rows of 3 mm pins (28 pins), 8 bins 30 mm tall, two side return chutes, roof; 6 snap grooves; pointer peg",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "bin numbers 1-8, 4 mm tall, cut 0.6 mm in the bottom strip's face"
+  ],
+  "print_face": "back on the bed, channel and peg up; no supports",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 2,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "PLA, a light colour (lentils show up)"
+  }
+ },
+ {
+  "id": "guard",
+  "name": "guard",
+  "qty": 1,
+  "bbox_mm": [
+   113.35,
+   156.13,
+   11.7
+  ],
+  "min_wall_mm": 1.2,
+  "role": "cover: open lattice over the clear panel; 6 snap tabs; notch round the peg; mark plate",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "middle mark 1 x 9 mm and a side line each way 4 mm from it, cut 0.6 mm (under the pointer tip)",
+   "up arrow on the top rim",
+   "variant letter M (guard_L: L) 3 mm on the top rim"
+  ],
+  "print_face": "top face on the bed, tabs up; no supports",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 2,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "PLA, a light colour (lentils show up)"
+  }
+ },
+ {
+  "id": "foot",
+  "name": "foot",
+  "qty": 2,
+  "bbox_mm": [
+   28.0,
+   64.0,
+   12.0
+  ],
+  "min_wall_mm": 2.0,
+  "role": "stand: the board's bottom end goes 7 mm into its slot",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "variant letter M (foot_L: L) 3 mm on the outer end face, under the slot"
+  ],
+  "print_face": "bottom on the bed, slot up; no supports",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 2,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "PLA, a light colour (lentils show up)"
+  }
+ },
+ {
+  "id": "pointer",
+  "name": "pointer",
+  "qty": 1,
+  "bbox_mm": [
+   12.0,
+   60.0,
+   3.0
+  ],
+  "min_wall_mm": 2.0,
+  "role": "level check: hangs on the peg by a keyhole; tip on the middle mark = level",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "variant letter M (pointer_L: L) 3 mm on the face"
+  ],
+  "print_face": "flat on the bed; no supports",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 2,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "PLA, a light colour (lentils show up)"
+  }
+ }
+]

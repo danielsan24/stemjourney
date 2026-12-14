@@ -1,0 +1,1055 @@
+{
+ "item": "MS-1",
+ "title": "The Guess-then-Weigh Balance",
+ "station": 1,
+ "next_station": 2,
+ "panels": 20,
+ "contract_note": "Written by fixer fx1-18 (2026-11-20) from the current spec.md, cad/ms_1.py, cad/check_mesh.json and the round-18 booklet, per experiments/STAGE1_SPEC_CONTRACT_BRIEF.md. MS-1 was built before contracts existed; this file records the booklet as it stands so later passes cannot lose a required line.",
+ "concept": "An equal-arm balance tips down on the heavier side, and counting identical blocks that make it level again tells us how heavy something is.",
+ "variable": "the thing in the pan (foil ball, salt cap, cork, empty cap, the child's own thing); the balance, its zero and the blocks stay the same",
+ "explorers_question": "Is the biggest thing always the heaviest?",
+ "answer": {
+  "statement": "The small salt cap is heavier than the big foil ball: in the fair test the salt-cap side goes down (picture B), and it takes more blocks to level (about 4-6) than the foil ball (about 2), because the foil ball is mostly air.",
+  "tokens": [
+   "mostly air",
+   "\\bfoil ball (is|was) (the )?lighter\\b",
+   "\\b(salt cap|little cap|small cap) (is|was) (the )?heavier\\b",
+   "\\bbig is not (the same as )?heavy\\b",
+   "\\bbig can be light\\b",
+   "\\b(the )?(little|small) cap goes down\\b",
+   "\\bthe result is B\\b",
+   "\\bbig, but light\\b",
+   "\\bsmall, but heavy\\b"
+  ],
+  "mechanism_tokens": [
+   "mostly air",
+   "\\bboth pans at the ends\\b",
+   "\\blevel means the same weight\\b",
+   "\\bsame distance from the (middle|pin|pivot)\\b"
+  ],
+  "symbols": [
+   "why.svg",
+   "cad-bal-result",
+   "comic-4",
+   "comic-5"
+  ],
+  "reveal_page": 9,
+  "instruction_pages_may_show": "Pages 6-8 may show the balance level and empty (check the zero), the foil ball alone in the left pan tipping down (Try it step 1, the planned unfair try with the other pan empty), and the fair test with both things in the pans drawn level with a question mark and down-arrows on both pans (the result hidden). They never show the salt-cap side down, a filled results row or a count for the salt cap.",
+  "tokens_note": "Guesses on page 5 may name an option and a count (Mira: 'B! Salt cap down. It weighs 2 blocks!'; picture B 'salt-cap side down'): they are guesses, so 'salt cap down' is not a token. The Grown-up checks (p2, p8) are exempt."
+ },
+ "story_need": {
+  "problem": "Teo says his big foil ball is heavier because it is bigger; Pia asks whether it is the same weight as her little salt cap. Nobody can tell by looking.",
+  "resolved_by": "the fair test on the child's own balance and the block count: the salt cap goes down and takes 5 blocks against the foil ball's 2; Teo and Pia state the finding at the big map (panel 19)",
+  "resolution_page": 10,
+  "resolution_regex": "(?is)5 blocks.{0,600}Big is not the same as heavy",
+  "setups": [
+   {
+    "id": "foil_vs_cap",
+    "regex": "(?i)My foil ball is heavier\\. It's bigger",
+    "page": 3
+   },
+   {
+    "id": "block_unit",
+    "regex": "(?i)One block is one snail-length",
+    "page": 4
+   },
+   {
+    "id": "size_check",
+    "regex": "(?i)Hold a block on its edge beside each thing",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "A, the foil-ball side goes down",
+   "reason": "it is bigger",
+   "form": "card with picture A",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)A! My big foil ball goes down"
+  },
+  {
+   "who": "pia",
+   "guess": "C, it stays level",
+   "reason": "what if",
+   "form": "thought cloud with picture C",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)What if it stays level\\? C"
+  },
+  {
+   "who": "mira",
+   "guess": "B, the salt-cap side goes down, 2 blocks",
+   "reason": "a count, not a mechanism",
+   "form": "Logbook close-up with picture B; rub-out beat on page 10, she keeps both",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)B! Salt cap down\\. It weighs 2 blocks"
+  }
+ ],
+ "recall": {
+  "sentence": null,
+  "regex": null,
+  "note": "Entry episode of the year (design/JOURNEY.md): there is no earlier idea to recall, so no recall sentence and no required_line 'recall'."
+ },
+ "next_pull": {
+  "page": 10,
+  "text": "One turn. Lots of spins! How?",
+  "regex": "(?i)One turn\\. Lots of spins"
+ },
+ "parts": [
+  {
+   "id": "stand_column",
+   "name": "stand",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": false,
+   "reused_from": null,
+   "bbox_mm": [
+    100.0,
+    150.0,
+    10.0
+   ],
+   "marks": [
+    "three through-slot scale marks behind the pointer tip (centre, +/-9 mm)"
+   ]
+  },
+  {
+   "id": "stand_foot",
+   "name": "foot",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": false,
+   "reused_from": null,
+   "bbox_mm": [
+    100.0,
+    32.0,
+    3.0
+   ]
+  },
+  {
+   "id": "beam",
+   "name": "beam",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pointer tip",
+   "reused_from": null,
+   "bbox_mm": [
+    160.0,
+    95.0,
+    8.8
+   ]
+  },
+  {
+   "id": "pan",
+   "name": "pan",
+   "qty": 2,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pan legs",
+   "reused_from": null,
+   "bbox_mm": [
+    51.94,
+    56.8,
+    118.0
+   ]
+  },
+  {
+   "id": "rider",
+   "name": "rider",
+   "qty": 2,
+   "role": "trim",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "riders",
+   "reused_from": null,
+   "bbox_mm": [
+    8.6,
+    23.6,
+    30.0
+   ]
+  },
+  {
+   "id": "pin_M",
+   "name": "pin M",
+   "qty": 1,
+   "role": "pin",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pin",
+   "reused_from": null,
+   "bbox_mm": [
+    40.0,
+    12.0,
+    7.8
+   ]
+  },
+  {
+   "id": "block",
+   "name": "block",
+   "qty": 8,
+   "role": "unit",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": false,
+   "reused_from": null,
+   "bbox_mm": [
+    30.98,
+    30.99,
+    4.0
+   ]
+  },
+  {
+   "id": "lid",
+   "name": "lid",
+   "qty": 1,
+   "role": "seal",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": "beam (glued and taped over the two coins)",
+   "inspect_each_session": true,
+   "inspect_what": "lid",
+   "reused_from": null,
+   "bbox_mm": [
+    30.38,
+    30.39,
+    1.2
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "id": "pin_S",
+   "name": "S pin",
+   "for": "the beam is stiff, or the pin will not go in or click",
+   "fix_regex": "S pin|pin S",
+   "qty_default": 0
+  },
+  {
+   "id": "pin_L",
+   "name": "L pin",
+   "for": "the pin wobbles",
+   "fix_regex": "L pin|pin L",
+   "qty_default": 0
+  },
+  {
+   "id": "lid_S",
+   "name": "lid_S",
+   "for": "the lid will not press in",
+   "fix_regex": "lid_S",
+   "qty_default": 0
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "foil (aluminium), one 30 x 30 cm sheet",
+    "qty": "1 sheet (+1 for Try this too another day)"
+   },
+   {
+    "item": "bottle cap >= 30 mm",
+    "qty": "1"
+   },
+   {
+    "item": "salt (kitchen), about 8 g",
+    "qty": "1 capful"
+   },
+   {
+    "item": "tape",
+    "qty": "about 50 cm"
+   },
+   {
+    "item": "white glue",
+    "qty": "a few drops"
+   },
+   {
+    "item": "coins, 22-26 mm, >= 5.6 g, <= 2.9 mm thick",
+    "qty": "2, sealed in for good"
+   }
+  ],
+  "nice": [
+   {
+    "item": "cork",
+    "why": "more things to test"
+   },
+   {
+    "item": "cap, a 2nd empty one",
+    "why": "more things to test"
+   },
+   {
+    "item": "object the child chooses (>= 30 mm)",
+    "why": "own test"
+   },
+   {
+    "item": "ruler",
+    "why": "9-12 heights"
+   },
+   {
+    "item": "pencil",
+    "why": "write the guess (or say it)"
+   },
+   {
+    "item": "paper",
+    "why": "write the counts (or say them)"
+   },
+   {
+    "item": "kitchen scale",
+    "why": "9-12 grams, adult weighs once"
+   },
+   {
+    "item": "scissors (adult)",
+    "why": "threads that do not twist off, before the session"
+   },
+   {
+    "item": "pot (yoghurt) and cling film",
+    "why": "storage; required with under-3s"
+   },
+   {
+    "item": "journey map (A3 or 2 x A4)",
+    "why": "mark circle 1"
+   },
+   {
+    "item": "coloured pencils or markers",
+    "why": "map and page 12"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "try_too_far2_tip",
+   "what": "Try this too: blocks in the inside-notch pan that tip it against 2 blocks in the outside-notch pan (pans' own weight and pin friction included)",
+   "unit": "count",
+   "planned": 5,
+   "tolerance": 0,
+   "booklet_regex": "2 blocks in the outside-notch pan need about \\d[–-](\\d)",
+   "page": 8
+  },
+  {
+   "id": "try_too_far1_tip",
+   "what": "Try this too: blocks in the inside-notch pan that tip it against 1 block in the outside-notch pan",
+   "unit": "count",
+   "planned": 3,
+   "tolerance": 0,
+   "booklet_regex": "1 block needs about \\d[–-](\\d)",
+   "page": 8
+  }
+ ],
+ "measurements_note": "The household-object counts on p8 (salt cap about 4-6, foil ball about 2, cork 1-3, empty cap about 1) depend on the family's objects, not on the model, and stay estimates (spec §6). Only the Try-this-too counts are computed from the model (cad/oracle.json, written by cad/ms_1.py from assembly_checks()).",
+ "expect_line_template": "Many children guess A; the result is B, the salt-cap side down. ... Try this too: 2 blocks in the outside-notch pan need about 3-5 in the inside-notch pan; 1 block needs about 2-3 ...",
+ "failure_rows": [
+  {
+   "id": "zero_off",
+   "symptom": "Pointer leans before anything is in the pans",
+   "recovery": "Check the zero: slide the high side's rider out",
+   "fix_regex": "(?i)check the zero",
+   "designed_failure": true
+  },
+  {
+   "id": "unfair_try",
+   "symptom": "Only the foil ball in a pan: that side goes down",
+   "recovery": "Was that fair? Take the ball out, check the zero",
+   "fix_regex": "Was that fair\\?",
+   "designed_failure": true
+  },
+  {
+   "id": "upside_down",
+   "symptom": "Pointer points up",
+   "recovery": "Turn the beam over",
+   "fix_regex": "Pointer points up\\?"
+  },
+  {
+   "id": "swinging",
+   "symptom": "Pointer keeps swinging",
+   "recovery": "Wait until it is still; tap the stand once",
+   "fix_regex": "Pointer keeps swinging\\?"
+  },
+  {
+   "id": "stiff",
+   "symptom": "Beam is stiff or stays put",
+   "recovery": "A grown-up prints the S pin",
+   "fix_regex": "Beam is stiff",
+   "variant": "pin_S"
+  },
+  {
+   "id": "wobble",
+   "symptom": "Pin wobbles",
+   "recovery": "The L pin",
+   "fix_regex": "Pin wobbles\\?",
+   "variant": "pin_L"
+  },
+  {
+   "id": "pan_stuck",
+   "symptom": "A pan won't slide on",
+   "recovery": "Hold the hanger straight; still stuck: stop, the grown-up clears the hole after the session",
+   "fix_regex": "A pan won't slide on\\?"
+  },
+  {
+   "id": "foot_tight",
+   "symptom": "Foot won't go into the slot",
+   "recovery": "The grown-up rubs its edge on paper now and tries again; still stuck: reprint after the session",
+   "fix_regex": "(?s)Foot won't go into the slot\\?.{0,80}now"
+  },
+  {
+   "id": "stand_loose",
+   "symptom": "Stand wobbles",
+   "recovery": "One wrap of tape on the foot's slot",
+   "fix_regex": "One wrap of tape"
+  },
+  {
+   "id": "rider",
+   "symptom": "Rider won't clip on, slides by itself, went too far",
+   "recovery": "Open the rider's clip; tape strip; slide back",
+   "fix_regex": "Rider won't clip on"
+  },
+  {
+   "id": "pan_notch",
+   "symptom": "A pan wobbles in its notch",
+   "recovery": "A strip of tape on its pointed top",
+   "fix_regex": "in its notch\\?"
+  },
+  {
+   "id": "count_changes",
+   "symptom": "The count keeps changing",
+   "recovery": "Put blocks in gently, one at a time",
+   "fix_regex": "The count keeps changing\\?"
+  },
+  {
+   "id": "not_enough",
+   "symptom": "8 blocks are not enough",
+   "recovery": "Pour out some salt; or 'more than 8'",
+   "fix_regex": "8 blocks are not enough\\?"
+  },
+  {
+   "id": "inside_notch",
+   "symptom": "The pan won't reach the inside notch",
+   "recovery": "Slide that arm's rider nearer the middle; put both pans back in the outside notches and check the zero again with the other rider",
+   "fix_regex": "won't reach the inside notch"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "supervision",
+   "page": 2,
+   "regex": "(?i)Stay for the whole session",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential:.{0,40}Optional, another day",
+   "why": "judge K/N: must-do / extra split (BUILDER rule 17)"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)(Need a pause|Break|Pause)\\?.{0,20}After Build it",
+   "why": "judge N: pause point (BUILDER rule 17)"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)Printing is a grown-?\\s?up job:?\\W+in a ventilated room, children away",
+   "why": "judge F; GUIDANCE 7.1 'Printing is a grown-up job'"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "judge B/F: post-print clean-up before the session"
+  },
+  {
+   "id": "coins_sealed",
+   "page": 2,
+   "regex": "(?i)sealed in the pointer's pocket forever.{0,60}Press the lid on, glue it, tape it once",
+   "why": "judge F: coins captive"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?is)Test fit \\(2 min[^)]{0,60}before the child joins\\).{0,300}?clicks.{0,300}?pan.{0,200}?pin S.{0,80}?Pin L.{0,60}?take it apart",
+   "why": "judge N r18 (score 3), K r17/r18: the grown-up's 2-minute test fit right after printing, before the child joins; BUILDER rule 17 and 1.3. fx1-17 cut it for space; never cut it again."
+  },
+  {
+   "id": "test_things",
+   "page": 2,
+   "regex": "(?i)Test things:",
+   "why": "judge B/K"
+  },
+  {
+   "id": "hazards",
+   "page": 2,
+   "regex": "(?i)Hazards:\\W+no flame, heat, magnets, batteries",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "scissors_adult",
+   "page": 2,
+   "regex": "(?i)Scissors: grown-up only, before the session",
+   "why": "judge F"
+  },
+  {
+   "id": "salt_not_eaten",
+   "page": 2,
+   "regex": "(?i)Salt stays taped in, never eaten",
+   "why": "judge F; GUIDANCE 7.1 kitchen ingredients"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "regex": "(?i)Test objects ≥ 30 mm.{0,80}No loose coins, beads or marbles",
+   "why": "judge F; GUIDANCE 7.3 test objects >= 30 mm"
+  },
+  {
+   "id": "inspect",
+   "page": 2,
+   "regex": "(?i)Each session:\\W+check pin, riders, pointer tip, pan legs, lid",
+   "why": "judge F; GUIDANCE 7.3 check before every session"
+  },
+  {
+   "id": "bin_broken",
+   "page": 2,
+   "regex": "(?i)Bin the broken bit at once",
+   "why": "judge F; GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_lid",
+   "page": 2,
+   "regex": "(?i)Stop\\W+if the lid loosens",
+   "why": "judge F"
+  },
+  {
+   "id": "under3",
+   "page": 2,
+   "regex": "(?i)Under-3s in the house:.{0,120}covered yoghurt pot",
+   "why": "judge F; GUIDANCE 7.3 younger children"
+  },
+  {
+   "id": "coupon_marble",
+   "page": 2,
+   "regex": "(?i)coupon marble: only in your hand, then in a closed box",
+   "why": "judge F; fx1-19 (judge H r19): the line names the coupon itself ('Week-1 fit-test coupon marble'), see coupon_intro"
+  },
+  {
+   "id": "cleanup_pointer",
+   "page": 2,
+   "regex": "(?i)Clean-up and keep: p\\. 8",
+   "why": "judge F r18 nb; GUIDANCE 7.3 clean-up (the full line is on p8)"
+  },
+  {
+   "id": "roles",
+   "page": 2,
+   "regex": "(?i)You do:.{0,80}The child( does)?:",
+   "why": "GUIDANCE 7.1 what the adult does / what the child does"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 2,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "helper_prompts",
+   "page": 2,
+   "regex": "(?i)Helper prompts",
+   "why": "judge N"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "regex": "(?i)Guess first means",
+   "why": "judge C/G"
+  },
+  {
+   "id": "check_zero",
+   "page": 6,
+   "regex": "(?i)Check the zero means",
+   "why": "judge K/D"
+  },
+  {
+   "id": "build1_alt",
+   "page": 6,
+   "regex": "(?i)Too stiff\\? A grown-?\\s?up pushes",
+   "why": "judge R r17 nb: a grown-up alternative on every build step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 8,
+   "regex": "(?i)If it doesn't work",
+   "why": "judge K"
+  },
+  {
+   "id": "foot_in_session",
+   "page": 8,
+   "regex": "(?s)Foot won't go into the slot\\?.{0,80}on paper.{0,30}now",
+   "why": "judge K r18: the foot fix works inside the session"
+  },
+  {
+   "id": "expect",
+   "page": 8,
+   "regex": "(?i)what to expect",
+   "why": "judge K"
+  },
+  {
+   "id": "clean_up",
+   "page": 8,
+   "regex": "(?i)Clean-up \\(5 min\\).{0,120}broken bits straight in the bin",
+   "why": "judge F; GUIDANCE 7.3 clean-up and disposal"
+  },
+  {
+   "id": "why_records",
+   "page": 11,
+   "regex": "(?i)Page 5 and your table",
+   "why": "judge G r18, H r18: Why it works starts from the child's own records; fx1-19 (judge G r19): two sentences at most, see why_two"
+  },
+  {
+   "id": "mark_map",
+   "page": 11,
+   "regex": "(?i)In circle 1 on your big map",
+   "why": "judge H"
+  },
+  {
+   "id": "show_someone",
+   "page": 11,
+   "regex": "(?i)Show it to someone you choose",
+   "why": "judge N; R r17 nb wording"
+  },
+  {
+   "id": "printer_hums",
+   "page": 3,
+   "regex": "(?i)The printer hums",
+   "why": "judge E r18 blocking: panel 2 says what hums (comic-1.svg caption, make_comic.py)"
+  },
+  {
+   "id": "mira_logbook_p3",
+   "page": 3,
+   "figure_rule": "content/MS-1/illustrations/make_comic.py page 3 panel 2: Mira is drawn in a pose that holds her sun-yellow Logbook (talk, stand, point, think, write, worry, cheer or build; never 'surprised', whose Logbook hand falls behind a bubble or off the panel); every Mira panel and figure shows glasses, striped top and Logbook (STORY_BIBLE §3)",
+   "regex": "(?i)Signora Ines! A big map",
+   "why": "judge D r19 blocking: STORY_BIBLE fixed trait missing in p3 panel 2"
+  },
+  {
+   "id": "view_key_step4",
+   "page": 6,
+   "regex": "(?s)From here on, the front view:\\s+a flat bar is a pan\\..{0,200}near the middle",
+   "figure_rule": "view-key.svg sits in the step-4 cell above the step-4 picture (the first front view), never after it",
+   "why": "judge D r19 blocking: the 3/4 -> front view switch is introduced before the first picture that uses it"
+  },
+  {
+   "id": "try4_zoom",
+   "page": 7,
+   "figure_rule": "try-4.svg: the 3D pan with the foil ball is drawn inside a zoom circle joined by a dashed line to the front-view pan (red bar + string, the CAD pan as in view-key.svg); no beam drawn (no balance state shown)",
+   "regex": "(?i)How many blocks will match the salt cap",
+   "why": "judge D r19 blocking (part 2): Try it keeps the front-view convention"
+  },
+  {
+   "id": "find_count_circles",
+   "page": 12,
+   "figure_rule": "activity.svg (make_comic.py activity()): the two map-board circles carry the numbers 1 and 2 and a dashed trail; the pegboard dial has 12 tick marks and a hand; the only plain small circles in the scene are the 5 marbles; answer key 7 blocks, 5 marbles, 4 pencils",
+   "regex": "(?s)4\\W{0,3}pencils\\W{0,6}5\\W{0,3}marbles,\\W{0,6}7\\W{0,3}blocks,\\W{0,6}Answers:",
+   "why": "judge D r19 blocking: dashed circles and dial read as marbles",
+   "regex_note": "the key is printed upside down, so the PDF text runs from its last line to its first"
+  },
+  {
+   "id": "try_too_pia_voiced",
+   "page": 11,
+   "regex": "(?i)Pia asks:\\s+\"What if a pan moves in\\?\"",
+   "why": "judge E r19 blocking: Pia states her idea (no 'Pia's idea' pointing to an unseen event)"
+  },
+  {
+   "id": "try_too_zero_first",
+   "page": 11,
+   "regex": "(?i)moves in\\?\"\\s+Check the zero\\.\\s+Put 2 blocks in the right pan",
+   "why": "judges E, G, N, R, C r19: the zero is checked first and never skipped (no contradiction with p6 'every time'); never write 'Skip the zero check'"
+  },
+  {
+   "id": "try_too_compare",
+   "page": 11,
+   "regex": "(?i)Fewer than 2, the same, or more\\?",
+   "why": "judge G r19 blocking: says what the count is compared against"
+  },
+  {
+   "id": "why_two",
+   "page": 11,
+   "regex": "(?s)Page 5 and your table: the foil ball is big, but\\s+light\\.\\s+With both pans at the ends,\\s+level\\s+means the same\\s+weight\\.",
+   "why": "judge G r19 blocking: Why it works <= 2 sentences (6-8, GUIDANCE §3.1 beat 6), each <= 12 words"
+  },
+  {
+   "id": "coupon_intro",
+   "page": 2,
+   "regex": "(?i)Week-1 fit-test coupon marble:",
+   "why": "judge H r19 blocking: the coupon is named where its marble is mentioned"
+  },
+  {
+   "id": "experience_prompt",
+   "page": 2,
+   "regex": "(?i)\"What at home is big but light\\?\"",
+   "why": "judge N r19 blocking-for-5: one helper prompt links the idea to the child's own experience (asked after the test, so the answer is not given before it)"
+  },
+  {
+   "id": "rider_clip",
+   "page": 8,
+   "regex": "(?i)Open the rider's clip a little",
+   "why": "judge R r19: 'C' means picture C elsewhere; name the rider's clip"
+  },
+  {
+   "id": "inside_notch_back",
+   "page": 8,
+   "regex": "(?i)put both pans back in the outside\\s+notches and check the zero again",
+   "why": "judge R r19: 'with both pans back out' read as 'take both pans off'"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/predict-a.svg",
+   "illustrations/predict-b.svg",
+   "illustrations/predict-c.svg"
+  ]
+ ],
+ "choice_set_rule": "Each guess picture is the balance from the front with the foil ball left and the salt cap right, drawn A tipped left, B tipped right, C level; same scale and line weight.",
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover picture",
+    "explorers_question",
+    "facts strip",
+    "Look for these (POE icons)"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom tiles",
+    "printed line",
+    "needed_row",
+    "nice_row",
+    "supervision",
+    "essential_optional",
+    "pause_point",
+    "printer_adult",
+    "print quantities and files",
+    "clear_prints",
+    "test_fit",
+    "coins_sealed",
+    "test_things",
+    "hazards",
+    "scissors_adult",
+    "salt_not_eaten",
+    "small_parts",
+    "inspect",
+    "bin_broken",
+    "stop_lid",
+    "under3",
+    "coupon_marble",
+    "cleanup_pointer",
+    "roles",
+    "ask_dont_tell",
+    "helper_prompts"
+   ],
+   "optional": [
+    "priority 1 (cut first, cut in fx1-18): week-1 coupon pointer and details; they live in print/fit_coupon/print_notes.md and spec §8",
+    "priority 2 (cut in fx1-18): coin examples (spec §8 keeps them)",
+    "priority 3 (cut in fx1-18): 'Not every pause needs a question.', 'Remember a see-saw?', '(copies in the slicer app)'",
+    "priority 4 (kept): the map file path sentence",
+    "fx1-19: '(all year)' after Helper prompts and 'at the zero' after says \"stop\" cut for the coupon intro and the experience prompt"
+   ]
+  },
+  "3": {
+   "required": [
+    "4 panels",
+    "hook",
+    "names spoken"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "4 panels",
+    "Guess first rule",
+    "snail-length"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "4 panels",
+    "three guesses",
+    "Guess first! box with A/B/C pictures",
+    "size check"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "build steps 1-5 with parts strips",
+    "check_zero",
+    "grown-up alternative on every step",
+    "view key above step 4"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "try steps 1-6 with pictures",
+    "stop rule",
+    "My results table"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "if_it_doesnt_work",
+    "Logbook (9-12)",
+    "expect",
+    "clean_up"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "4 panels",
+    "unfair try",
+    "check the zero",
+    "fair test (reveal)"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "4 panels",
+    "Mira's rub-out beat, keeps both",
+    "finding stated",
+    "next_pull"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "mapmark",
+    "mark_map",
+    "show_someone",
+    "why_records",
+    "Try this too: Pia asks (heading \"Try this too\", zero checked first, compare with 2)"
+   ],
+   "optional": [
+    "Try this too: squeeze it (same box as Pia, under her steps; fx1-19)"
+   ]
+  },
+  "12": {
+   "required": [
+    "4 everyday tiles",
+    "Find and count",
+    "credit"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "NOTCH_X (70, 56) and TT_FAR",
+   "used_in": [
+    "p8 Try this too counts",
+    "p11 Try this too figure",
+    "p8 Logbook see-saw clue",
+    "spec §6",
+    "premise Try this too",
+    "cad/oracle.json"
+   ]
+  },
+  {
+   "quantity": "BLOCK (31 mm across)",
+   "used_in": [
+    "p4 panel 8 'about 3 cm'",
+    "p5 size check",
+    "p11 squeeze 'one block wide'",
+    "spec §3"
+   ]
+  },
+  {
+   "quantity": "N_BLOCKS (8)",
+   "used_in": [
+    "p2 tiles x8",
+    "p7 My results 'more than 8'",
+    "p8 fix box and Logbook",
+    "p12 credit-free"
+   ]
+  },
+  {
+   "quantity": "PIN_D S/M/L",
+   "used_in": [
+    "p2 test fit",
+    "p8 fix box",
+    "print_notes Fits table"
+   ]
+  },
+  {
+   "quantity": "LID_D, LID_S_DELTA",
+   "used_in": [
+    "p2 Coins line 'Print lid_S'",
+    "spec §8"
+   ]
+  },
+  {
+   "quantity": "COIN_POCKET_D, COIN_DEPTH (coins 22-26 mm, >= 5.6 g, <= 2.9 mm)",
+   "used_in": [
+    "p2 Coins line",
+    "spec §8",
+    "print_notes"
+   ]
+  },
+  {
+   "quantity": "check_mesh.json total grams and hours (70.1 g, 2.30 h)",
+   "used_in": [
+    "p1 facts",
+    "p2 printed line and Print bullet",
+    "spec front matter",
+    "premise header"
+   ]
+  }
+ ],
+ "glossary": {
+  "check the zero": [
+   "calibrate",
+   "tare",
+   "zero it"
+  ],
+  "level": [
+   "balanced out",
+   "even"
+  ],
+  "pan": [
+   "basket",
+   "bucket",
+   "tray"
+  ],
+  "rider": [
+   "slider",
+   "clip-on weight"
+  ],
+  "pointer": [
+   "needle",
+   "arrow on the beam"
+  ],
+  "snail-length": [
+   "snail length"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before",
+   "regex": "(?i)in a ventilated room"
+  },
+  {
+   "id": "clear_prints",
+   "when": "after printing, before the session",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing, before the child joins (2 min)",
+   "regex": "(?i)Test fit \\(2 min"
+  },
+  {
+   "id": "coins_lid",
+   "when": "after printing; 1 h glue drying",
+   "regex": "(?i)Press the lid on, glue it"
+  },
+  {
+   "id": "test_things",
+   "when": "before the session (5 min)",
+   "regex": "(?i)Test things:"
+  },
+  {
+   "id": "map",
+   "when": "once a year",
+   "regex": "(?i)journey_map"
+  },
+  {
+   "id": "pause_point",
+   "when": "during the session",
+   "regex": "(?i)(Need a pause|Break|Pause)\\?"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential:"
+  },
+  {
+   "id": "keep_parts",
+   "when": "after the session",
+   "regex": "(?i)Clean-up and keep: p\\. 8"
+  }
+ ],
+ "adult_prep_note": "The optional 9-12 block weighing (kitchen scale, 3 min) is asked for in the 9-12 Logbook on p8 ('Ask a grown-up to weigh all 8 blocks'), not in the p2 prep list (spec §7).",
+ "science_statements": [
+  {
+   "id": "why_light",
+   "text": "Page 5 and your table: the foil ball is big, but light.",
+   "true_for": [
+    "foil ball vs salt cap, both pans on the outside notches"
+   ],
+   "false_for": [],
+   "note": "fx1-19 (judge G r19): Why it works is two sentences, each <= 12 words; 'big' is the p5 size check, 'light' the p7 count. 'mostly air' is said by Teo on p10 (6-8 simplification, judge M r18 nb), never 'air makes it light'"
+  },
+  {
+   "id": "why_level",
+   "text": "With both pans at the ends, level means the same weight.",
+   "true_for": [
+    "both pans on the outside notches (70 mm)"
+   ],
+   "false_for": [
+    "one pan on the inside notch (Try this too: level needs more blocks nearer the middle)"
+   ]
+  },
+  {
+   "id": "seesaw",
+   "text": "The heavier child sits nearer the middle.",
+   "true_for": [
+    "a see-saw balanced level"
+   ],
+   "false_for": []
+  }
+ ],
+ "contract_log": [
+  "fx1-19 (2026-11-20): 12 required_lines added (r19 blocking fixes, 4 with figure_rule); failure_rows rider/inside_notch, science why_light, page_plan p6/p11/p2 updated"
+ ]
+}

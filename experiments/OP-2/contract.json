@@ -1,0 +1,1278 @@
+{
+  "item": "OP-2",
+  "title": "Infinite Patterns",
+  "station": 14,
+  "next_station": 15,
+  "panels": 20,
+  "contract_note": "stage 1 run 5 (s1r5-OP-2, 2026-12-03). Open V of two foil-wrapped printed mirrors in a slotted stand (slot A fixed; 90, 60, 45 for the other mirror). Estimates only: no CAD, nothing bench-tested. Stage 2B (s2b-r5-OP-2): glossary 'strip' freed for the paper strip of the loose-fit row; why_68 and reversed split into sentences within the reading caps; the start of a count is the real arrow between the mirrors (no dot).",
+  "concept": "Two mirrors at an angle make copies of a drawing round a circle, and the smaller the angle between them, the more copies you see.",
+  "variable": "the angle between the mirrors: slot 90, 60 or 45",
+  "explorers_question": "What changes how many copies two mirrors can make?",
+  "answer": {
+    "statement": "The smaller the angle, the more arrows you see: slot 90 shows 4, slot 60 shows 6 and slot 45 shows 8, the real arrow too (360 ÷ the angle).",
+    "tokens": [
+      "(?i)\\b(more|most) arrows? (at|in|with) (slot )?45\\b",
+      "(?i)\\b(fewer|fewest) arrows? (at|in|with) (slot )?90\\b",
+      "(?i)\\b(smaller|narrower|closer) (the )?(angle|mirrors|slot)[^.]{0,30}\\bmore\\b",
+      "(?i)\\b(slot )?90 (shows|showed|gives|gave|makes|made) (4|four)\\b",
+      "(?i)\\b(slot )?60 (shows|showed|gives|gave|makes|made) (6|six)\\b",
+      "(?i)\\b(slot )?45 (shows|showed|gives|gave|makes|made) (8|eight)\\b",
+      "(?i)\\b(4|four|6|six|8|eight) arrows\\b"
+    ],
+    "mechanism_tokens": [
+      "(?i)\\bbounce[sd]? (back and forth|again|twice|between|from one mirror)",
+      "(?i)\\b360\\b",
+      "(?i)\\breflection of (a|the) reflection\\b",
+      "(?i)\\b(slices?|wedges?)\\b[^.]{0,30}\\b(fit|fill)",
+      "(?i)\\bmirror-reversed\\b",
+      "(?i)\\b(fit|fill)s?\\b[^.]{0,30}\\b(slices?|wedges?)\\b"
+    ],
+    "symbols": [
+      "count-90",
+      "count-60",
+      "count-45",
+      "pattern-filled",
+      "card-filled"
+    ],
+    "reveal_page": 11,
+    "instruction_pages_may_show": "the stand with slot A and slots 90, 60 and 45, the mirrors going in, the arrow, the eye above the open end, an empty results card. Step pictures look into the V from above with the copies hidden (a hand, a question mark or a blank); no counts and no pattern, except in the upside-down What to expect box"
+  },
+  "story_need": {
+    "problem": "Signora Rosa's grandson Luca turns 6. She has drawn one candle and wants a picture of 6 candles in a ring for his card, made with two mirrors. Which slot makes exactly 6?",
+    "resolved_by": "the child's count: slot 60 shows 6 arrows, the real one too",
+    "resolution_page": 12,
+    "resolution_regex": "(?is)\\bslot 60\\b.{0,200}\\b(6|six) candles\\b|\\b(6|six) candles\\b.{0,200}\\bslot 60\\b",
+    "setups": [
+      {
+        "id": "six_candles",
+        "regex": "(?i)\\b(6|six) candles in a ring\\b",
+        "page": 4
+      },
+      {
+        "id": "luca_six",
+        "regex": "(?i)Luca (turns|is turning) (6|six)\\b",
+        "page": 4
+      },
+      {
+        "id": "one_candle",
+        "regex": "(?i)\\bone candle\\b",
+        "page": 4
+      },
+      {
+        "id": "slots",
+        "regex": "(?i)\\b90, 60 (and|or) 45\\b",
+        "page": 5
+      }
+    ]
+  },
+  "guesses": [
+    {
+      "who": "mira",
+      "guess": "slot 90 shows the most",
+      "reason": "it is the biggest number",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)My guess: (slot )?90"
+    },
+    {
+      "who": "pia",
+      "guess": "all three show the same",
+      "reason": "it is two mirrors every time",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)My guess: (they are|they're|all) (all )?the same"
+    },
+    {
+      "who": "teo",
+      "guess": "slot 45 shows the most",
+      "reason": "it is the pointiest",
+      "right": true,
+      "page": 6,
+      "regex": "(?i)My guess: (slot )?45"
+    }
+  ],
+  "recall": {
+    "sentence": "Light goes in straight lines, from a thing into your eye.",
+    "regex": "(?i)Light goes in straight lines, from a thing into your eye",
+    "page": 5,
+    "who": "pia",
+    "rests_on": "OP-1 (the box camera with a tiny hole)"
+  },
+  "next_pull": {
+    "question": "Why does each straw sing a different note?",
+    "page": 12,
+    "towards": "AC-1"
+  },
+  "parts": [
+    {
+      "id": "stand",
+      "name": "stand",
+      "qty": 1,
+      "role": "frame",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null,
+      "note": "quarter-round block 56 x 56 x 12 mm (CAD) with an L-shaped foot behind the mirrors; slot A and slots 90, 60, 45 (2.4 mm wide, labels cut into the top) and the letter M; a block behind the corner is the end stop; walls between the slots are 1.6 mm or more (thinner ones are cut away near the corner)"
+    },
+    {
+      "id": "mirror",
+      "name": "mirror",
+      "qty": 2,
+      "role": "mirror backer",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null,
+      "note": "flat plate 90 x 55 x 2.0 mm (CAD), printed flat; the smooth bed side carries the foil and faces into the V"
+    }
+  ],
+  "variants": [
+    {
+      "id": "stand_l",
+      "name": "stand L",
+      "for": "a mirror is tight in a slot",
+      "fix_regex": "(?i)stand L",
+      "note": "file stand_L: every slot 0.15 mm wider (2.55 mm); marked L on its top (the default stand is marked M)",
+      "file": "stand_L"
+    }
+  ],
+  "variants_note": "Loose slots are fixed with a folded strip of paper in the slot (no variant). The mirror has no variant.",
+  "home": {
+    "needed": [
+      {
+        "item": "aluminium foil",
+        "qty": "5 pieces, each about 10 x 12 cm (2 to wrap the mirrors, 2 spare for the re-wrap, 1 for the test fit with foil)"
+      },
+      {
+        "item": "tape",
+        "qty": "about 16 short strips (4 per mirror to wrap, 8 more for a re-wrap)"
+      },
+      {
+        "item": "paper",
+        "qty": "2 sheets, A4 or similar: one to draw on, one folded to rub the foil flat; and a scrap for a strip if a slot is loose"
+      },
+      {
+        "item": "markers",
+        "qty": "1 dark marker (for the arrow)"
+      }
+    ],
+    "nice": [
+      {
+        "item": "journey map (A3 or 2 x A4)",
+        "why": "mark circle 14"
+      },
+      {
+        "item": "pencils or markers, in colours",
+        "why": "write (or say); map; page 14"
+      },
+      {
+        "item": "yoghurt pots",
+        "why": "keep the parts"
+      },
+      {
+        "item": "a smartphone with torch and camera",
+        "why": "photo of the pattern"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "count_90",
+      "what": "arrows counted at slot 90, the real one too",
+      "unit": "arrows",
+      "planned": 4,
+      "tolerance": 0,
+      "booklet_regex": "(?i)\\b90:\\s+(\\d+) arrows",
+      "page": 10
+    },
+    {
+      "id": "count_60",
+      "what": "arrows counted at slot 60, the real one too",
+      "unit": "arrows",
+      "planned": 6,
+      "tolerance": 0,
+      "booklet_regex": "(?i)\\b60:\\s+(\\d+);",
+      "page": 10
+    },
+    {
+      "id": "count_45",
+      "what": "arrows counted at slot 45, the real one too",
+      "unit": "arrows",
+      "planned": 8,
+      "tolerance": 0,
+      "booklet_regex": "(?i)\\b45:\\s+(\\d+), the real one too",
+      "page": 10
+    },
+    {
+      "id": "mass",
+      "what": "printed mass, all parts",
+      "unit": "g",
+      "planned": 45,
+      "tolerance": 5,
+      "booklet_regex": "(?i)about [\\d.]+ h, (\\d+) g",
+      "page": 2
+    },
+    {
+      "id": "foil_piece",
+      "what": "foil piece size, long side (mirror 90 mm + 2 x 5 mm)",
+      "unit": "cm",
+      "planned": 10,
+      "tolerance": 1,
+      "booklet_regex": "(?i)each about (\\d+) × \\d+ cm",
+      "page": 2
+    }
+  ],
+  "failure_rows": [
+    {
+      "symptom": "arrows wobbly, blurry or hard to count (designed productive failure)",
+      "recovery": "keep that result; holding the stand, pull one mirror out, rub the foil flat with a folded sheet of paper from the middle out, push it back long edge down, then the other mirror; still wobbly: peel off the old foil and tape and wrap a new piece, smoothing as you go; re-centre the arrow",
+      "fix_regex": "(?i)Rub the foil flat with a folded sheet of paper"
+    },
+    {
+      "symptom": "still blurry after a new wrap, the mirror face feels bumpy (printed on a textured plate)",
+      "recovery": "a grown-up prints new mirrors before the next session (page 2: smooth plate, or ironing on the top surface and the foil on that face)",
+      "fix_regex": "(?i)Still blurry after a new wrap\\?"
+    },
+    {
+      "symptom": "only one or two arrows (eye too high or too far away)",
+      "recovery": "your eye is too high or too far away: close one eye, or cover it with your hand; bring the open eye down, just above the mirror tops, about 2 cm past their far ends; count again (the 45-versus-60 check is in the upside-down What to expect only: rule 2)",
+      "fix_regex": "(?i)Bring the open eye down, just above the mirror tops"
+    },
+    {
+      "symptom": "too dark to count",
+      "recovery": "move to a window or switch on a room light",
+      "fix_regex": "(?i)Move to a window"
+    },
+    {
+      "symptom": "gap or double line where the mirrors meet",
+      "recovery": "push both mirrors right to the end of their slots",
+      "fix_regex": "(?i)push both mirrors right to the slot ends"
+    },
+    {
+      "symptom": "a mirror leans or wobbles in its slot (loose fit)",
+      "recovery": "fold a strip of paper into the slot",
+      "fix_regex": "(?i)Fold a strip of paper into the slot"
+    },
+    {
+      "symptom": "a mirror will not go in (tight fit)",
+      "recovery": "never force it; a grown-up prints the stand L before the next session",
+      "fix_regex": "(?i)prints? the stand L"
+    },
+    {
+      "symptom": "the real arrow touches a mirror",
+      "recovery": "slide the paper so the arrow sits in the middle between the mirrors",
+      "fix_regex": "(?i)slide the paper\\. The arrow sits in the middle"
+    },
+    {
+      "symptom": "one arrow more or less each count",
+      "recovery": "start at the real arrow, go round once, count again",
+      "fix_regex": "(?i)Start at the real arrow and go round once"
+    },
+    {
+      "symptom": "at slot 45 one arrow hard to see",
+      "recovery": "the farthest one is the dimmest: look again, or rub the foil flatter",
+      "fix_regex": "(?i)The farthest (one )?is the dimmest"
+    },
+    {
+      "symptom": "a part cracks or a slot wall breaks",
+      "recovery": "stop, put the parts away, a grown-up prints a new part before the next session",
+      "fix_regex": "(?i)prints? a new part before the next session"
+    },
+    {
+      "symptom": "the stand tips over or slides (tips at about 0.16 N)",
+      "recovery": "stand it on a flat table, push both mirrors back in long edge down, slide the paper so the arrow is in the middle again; hold the stand whenever a mirror moves",
+      "fix_regex": "(?i)Stand it up on a flat table"
+    }
+  ],
+  "required_lines": [
+    {
+      "id": "whoswho",
+      "page": 2,
+      "regex": "(?i)Who's who",
+      "why": "HUMAN_DIRECTIVES 12 (in the who's-who picture, not drawn yet)"
+    },
+    {
+      "id": "needed_row",
+      "page": 2,
+      "regex": "Needed",
+      "why": "judge B"
+    },
+    {
+      "id": "nice_row",
+      "page": 2,
+      "regex": "Nice to have",
+      "why": "judge B"
+    },
+    {
+      "id": "essential_optional",
+      "page": 2,
+      "regex": "(?i)Essential: up to page 13",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "pause_point",
+      "page": 2,
+      "regex": "(?i)Pause\\? After the count at 90",
+      "why": "judge N"
+    },
+    {
+      "id": "printer_adult",
+      "page": 2,
+      "regex": "(?i)printing is a grown-?\\s?up job",
+      "why": "judge F, GUIDANCE 7.1"
+    },
+    {
+      "id": "printer_away",
+      "page": 2,
+      "regex": "(?i)children stay away from the running printer",
+      "why": "judge F, GUIDANCE 7.1"
+    },
+    {
+      "id": "print_pack",
+      "page": 2,
+      "regex": "dist/print/OP-2/",
+      "why": "HUMAN_DIRECTIVES 21"
+    },
+    {
+      "id": "clear_prints",
+      "page": 2,
+      "regex": "(?i)Clear the prints",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "test_fit",
+      "page": 2,
+      "regex": "(?is)Test fit \\(2 min\\), right after printing.{0,200}slot A(?=.{0,200}\\b90\\b)(?=.{0,200}\\b60\\b)(?=.{0,200}\\b45\\b)",
+      "why": "judge N/K: every slot"
+    },
+    {
+      "id": "no_force",
+      "page": 2,
+      "regex": "(?i)never force, cut or sand it",
+      "why": "judge F: no blade, no sanding"
+    },
+    {
+      "id": "reprint_before_next",
+      "page": 2,
+      "regex": "(?i)a new part is printed before the next session, never during it",
+      "why": "LESSONS 54"
+    },
+    {
+      "id": "no_glass",
+      "page": 2,
+      "regex": "(?i)No glass mirrors",
+      "why": "GUIDANCE 7.1: No lasers. No glass mirrors — foil or acrylic mirror only."
+    },
+    {
+      "id": "sharp_tools",
+      "page": 2,
+      "regex": "(?i)cutting edge and any scissors stay with you \\(9–\\s?12: child-safe scissors only, with you there\\)",
+      "why": "GUIDANCE 7.1 small parts and tools"
+    },
+    {
+      "id": "session_setup",
+      "page": 3,
+      "regex": "(?i)Session day, set-up",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "supervision",
+      "page": 3,
+      "regex": "(?i)stay with the child for the whole session",
+      "why": "judge F"
+    },
+    {
+      "id": "you_do",
+      "page": 3,
+      "regex": "You do:",
+      "why": "GUIDANCE 7.3 who does what"
+    },
+    {
+      "id": "child_does",
+      "page": 3,
+      "regex": "The child does:",
+      "why": "GUIDANCE 7.3 who does what"
+    },
+    {
+      "id": "foil_edges",
+      "page": 3,
+      "regex": "(?i)Fold every foil edge onto the back of the mirror and tape it down",
+      "why": "judge F"
+    },
+    {
+      "id": "mouth",
+      "page": 3,
+      "regex": "(?i)Foil and tape never go in the mouth",
+      "why": "judge F"
+    },
+    {
+      "id": "inspect",
+      "page": 3,
+      "regex": "(?i)Check before every session:(?=[^.]*slots)(?=[^.]*mirror)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "bin_broken",
+      "page": 3,
+      "regex": "(?i)A broken bit: bin it straight away",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "stop_condition",
+      "page": 3,
+      "regex": "(?i)stop if(?=[^.]*stand)(?=[^.]*mirror)",
+      "why": "GUIDANCE 7.3, LESSONS 54 (no part holds pressure or load; the stand and the mirrors are named)"
+    },
+    {
+      "id": "under3",
+      "page": 3,
+      "regex": "(?i)Younger children in the house \\(under 3\\)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "small_parts",
+      "page": 3,
+      "regex": "(?i)Every whole part is bigger than 30 mm; there are no small parts",
+      "why": "GUIDANCE 7.1 small parts"
+    },
+    {
+      "id": "story_hazards",
+      "page": 3,
+      "regex": "(?i)In the story,(?=[^.]*lift)(?=[^.]*printer)(?=[^.]*glass)(?=[^.]*(stair|window))",
+      "why": "GUIDANCE 7.3 story-world hazards; 2C: the lift's glass mirrors and the stairwell window seat are shown in the comic"
+    },
+    {
+      "id": "clean_up",
+      "page": 3,
+      "regex": "(?i)Clean-up \\(3 min\\)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "keep_parts",
+      "page": 3,
+      "regex": "(?i)Keep the printed parts together",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "ask_dont_tell",
+      "page": 3,
+      "regex": "(?i)Ask, don't tell",
+      "why": "judge N"
+    },
+    {
+      "id": "explain_first",
+      "page": 3,
+      "regex": "(?i)let the child explain first",
+      "why": "judge N"
+    },
+    {
+      "id": "link_back",
+      "page": 3,
+      "regex": "(?i)Link back:",
+      "why": "judge N, H"
+    },
+    {
+      "id": "supervision_7",
+      "page": 7,
+      "regex": "(?i)A grown-up stays with you",
+      "why": "repeat, never point (HUMAN_DIRECTIVES 24)"
+    },
+    {
+      "id": "foil_7",
+      "page": 7,
+      "regex": "(?i)Fold every foil edge onto the back and tape it down",
+      "why": "repeat, never point"
+    },
+    {
+      "id": "mouth_7",
+      "page": 7,
+      "regex": "(?i)Foil and tape never go in the mouth",
+      "why": "repeat, never point"
+    },
+    {
+      "id": "try_first",
+      "page": 8,
+      "regex": "(?i)Try it:",
+      "why": "GUIDANCE 3.1 productive failure met first"
+    },
+    {
+      "id": "if_it_doesnt_work",
+      "page": 8,
+      "regex": "(?i)If it doesn't work",
+      "why": "judge K"
+    },
+    {
+      "id": "stop_8",
+      "page": 8,
+      "regex": "(?i)A part cracks or a slot wall breaks\\?\\W{0,4}Stop",
+      "why": "repeat, never point"
+    },
+    {
+      "id": "say_or_write",
+      "page": 8,
+      "regex": "(?i)Say what you see, or write it",
+      "why": "HUMAN_DIRECTIVES 12"
+    },
+    {
+      "id": "how_to_count",
+      "page": 9,
+      "regex": "(?i)Start at the real arrow, the one between the two mirrors",
+      "why": "judge K: measurement procedure (stage 2B: the real arrow is the one between the mirrors, not 'the one with the dot': a dot on the paper is copied with the arrow)"
+    },
+    {
+      "id": "fair_test",
+      "page": 9,
+      "regex": "(?i)Fair test:",
+      "why": "since FL-1"
+    },
+    {
+      "id": "guess_first",
+      "page": 6,
+      "regex": "(?i)Guess first",
+      "why": "GUIDANCE 3.1"
+    },
+    {
+      "id": "expect",
+      "page": 10,
+      "regex": "(?i)What to expect \\(grown-up only",
+      "why": "judge K"
+    },
+    {
+      "id": "recall",
+      "page": 5,
+      "regex": "(?i)Light goes in straight lines, from a thing into your eye",
+      "why": "judge H"
+    },
+    {
+      "id": "show_someone",
+      "page": 13,
+      "regex": "(?i)Show someone",
+      "why": "judge C"
+    },
+    {
+      "id": "mark_map",
+      "page": 13,
+      "regex": "(?i)circle 14",
+      "why": "station 14"
+    },
+    {
+      "id": "hold_stand_8",
+      "page": 8,
+      "regex": "(?i)Hold the stand with one hand whenever you move a mirror",
+      "why": "LESSONS 53 (load_steps: one hand holds the stand); the stand tips at about 0.16 N (2C)"
+    },
+    {
+      "id": "hold_stand_9",
+      "page": 9,
+      "regex": "(?i)Hold the stand with one hand, or a grown-up holds it",
+      "why": "LESSONS 53, R5.4 adult alternative (2C)"
+    },
+    {
+      "id": "long_edge_7",
+      "page": 7,
+      "regex": "(?i)slot A\\. Long 9 cm edge down, tape facing out, to the corner",
+      "why": "LESSONS 56: where the mirror rests and which way round (features.json bottom_edge, corner_end) (2C)"
+    },
+    {
+      "id": "recentre_9",
+      "page": 9,
+      "regex": "(?i)Holding the stand, slide the paper\\. The arrow sits in the middle again",
+      "why": "each slot has its own drawing spot (features.json drawing_spot_90/_60/_45) (2C)"
+    },
+    {
+      "id": "knocked_8",
+      "page": 8,
+      "regex": "(?i)The stand tips over or slides\\?",
+      "why": "the stand tips at about 0.16 N (oracle least_tipping_push_N) (2C)"
+    },
+    {
+      "id": "r1_K1_row",
+      "page": 8,
+      "regex": "(?i)Only one or two arrows(, or no more at 45 than at 60)?\\?\\W{0,4}Your eye is too high or too far away",
+      "why": "fx-r5-OP-2-1 K1 (round 1)"
+    },
+    {
+      "id": "r1_K1_expect",
+      "page": 10,
+      "regex": "(?i)If 45 shows no more arrows than 60 or 90, the eye was too high or too far",
+      "why": "fx-r5-OP-2-1 K1"
+    },
+    {
+      "id": "r1_K2_setup",
+      "page": 3,
+      "regex": "(?i)Put the paper near the edge of the table, the open end of the mirrors towards the child",
+      "why": "fx-r5-OP-2-1 K2"
+    },
+    {
+      "id": "r1_K2_kneel_8",
+      "page": 8,
+      "regex": "(?i)Kneel at the table edge",
+      "why": "fx-r5-OP-2-1 K2"
+    },
+    {
+      "id": "r1_K2_kneel_9",
+      "page": 9,
+      "regex": "(?i)How to count:\\W{0,4}Kneel at the table edge",
+      "why": "fx-r5-OP-2-1 K2"
+    },
+    {
+      "id": "r1_K2_step10",
+      "page": 7,
+      "regex": "(?i)Put the stand on the paper, at the table edge\\. The open end faces you",
+      "why": "fx-r5-OP-2-1 K2"
+    },
+    {
+      "id": "r1_K3_plate",
+      "page": 2,
+      "regex": "(?i)Only a textured plate\\? Turn on ironing for the top surface",
+      "why": "fx-r5-OP-2-1 K3"
+    },
+    {
+      "id": "r1_K3_row",
+      "page": 8,
+      "regex": "(?i)Still blurry after a new wrap\\?",
+      "why": "fx-r5-OP-2-1 K3"
+    },
+    {
+      "id": "r1_R10_cover_8",
+      "page": 8,
+      "regex": "(?i)Close one eye, or cover it with your hand",
+      "why": "fx-r5-OP-2-1 R10"
+    },
+    {
+      "id": "r1_R10_cover_9",
+      "page": 9,
+      "regex": "(?i)Close one eye, or cover it with your hand(?=[\\s\\S]*one eye shut or covered)",
+      "why": "fx-r5-OP-2-1 R10"
+    },
+    {
+      "id": "r1_R11_halfway",
+      "page": 9,
+      "regex": "(?i)It is halfway from the stand to the mirror ends",
+      "why": "fx-r5-OP-2-1 R11"
+    },
+    {
+      "id": "r1_N24_pointer",
+      "page": 3,
+      "regex": "(?i)The expected counts are upside down on page 10; read them only after the child has counted",
+      "why": "fx-r5-OP-2-1 N24 (no counts on page 3)"
+    },
+    {
+      "id": "r1_N25_peace",
+      "page": 3,
+      "regex": "(?i)Don't turn every step into a question",
+      "why": "fx-r5-OP-2-1 N25"
+    },
+    {
+      "id": "r1_C23_test",
+      "page": 10,
+      "regex": "(?i)move the mirror to the slot you chose[\\s\\S]{0,400}Draw a small candle[\\s\\S]{0,400}Count the candles",
+      "why": "fx-r5-OP-2-1 C23 (C5.2 choice that changes what is seen)"
+    },
+    {
+      "id": "r1_G20_angle",
+      "page": 7,
+      "regex": "(?i)The slot number is the angle between the mirrors",
+      "why": "fx-r5-OP-2-1 G20"
+    },
+    {
+      "id": "r1_G22_cer",
+      "page": 10,
+      "regex": "(?i)Teo's example \\(the lift\\)",
+      "why": "fx-r5-OP-2-1 G22; example replaced by the lift (fx-r5-OP-2-2, E/G/R r2)"
+    },
+    {
+      "id": "r1_G64_match",
+      "page": 10,
+      "regex": "(?i)Did your counts match your guess\\?",
+      "why": "fx-r5-OP-2-1 G64"
+    },
+    {
+      "id": "r1_B12_tape",
+      "page": 2,
+      "regex": "(?i)tape: about 16 short strips \\(4 per mirror to wrap, 8 more for a re-?\\s?wrap\\)",
+      "why": "fx-r5-OP-2-1 B12"
+    },
+    {
+      "id": "r2_R_seat_3",
+      "page": 3,
+      "regex": "(?i)Can't kneel\\? Sit, and put the paper and the stand on a low stool",
+      "why": "fx-r5-OP-2-2 (round 2) R r2 seated alternative"
+    },
+    {
+      "id": "r2_R_seat_8",
+      "page": 8,
+      "regex": "(?i)Can't kneel\\? Sit, with the paper and stand on a low stool",
+      "why": "fx-r5-OP-2-2 (round 2) R r2"
+    },
+    {
+      "id": "r2_R_seat_9",
+      "page": 9,
+      "regex": "(?i)How to count:\\W{0,4}Kneel at the table edge\\. Can't kneel\\? Sit",
+      "why": "fx-r5-OP-2-2 (round 2) R r2"
+    },
+    {
+      "id": "r2_R_seat_13",
+      "page": 13,
+      "regex": "(?i)Kneel at the table edge \\(or sit, all on a low stool\\)",
+      "why": "fx-r5-OP-2-2 (round 2) R r2"
+    },
+    {
+      "id": "r2_R_seat_14",
+      "page": 14,
+      "regex": "(?i)can't kneel\\? sit, with the paper and stand on a low stool",
+      "why": "fx-r5-OP-2-2 (round 2) R r2"
+    },
+    {
+      "id": "r2_K_testwrap",
+      "page": 3,
+      "regex": "(?i)wrap one mirror with the fifth piece of foil as in Build steps 1 to 4[\\s\\S]{0,120}into slot A and into slot 45",
+      "why": "fx-r5-OP-2-2 (round 2) K r2"
+    },
+    {
+      "id": "r2_K_row45",
+      "page": 8,
+      "regex": "(?i)Only one or two arrows, or no more at 45 than at 60\\?",
+      "why": "fx-r5-OP-2-2 (round 2) K r2"
+    },
+    {
+      "id": "r2_G_columns",
+      "page": 10,
+      "regex": "(?i)Compare the columns slot and my count",
+      "why": "fx-r5-OP-2-2 (round 2) G r2"
+    },
+    {
+      "id": "r2_H_straight_68",
+      "page": 13,
+      "regex": "(?i)Light still goes in straight lines\\. It \\W{0,3}bounces",
+      "why": "fx-r5-OP-2-2 (round 2) H r2 (orchestrator decision 3)"
+    },
+    {
+      "id": "r2_H_straight_912",
+      "page": 13,
+      "regex": "(?i)Light still goes in straight lines, bouncing at each mirror",
+      "why": "fx-r5-OP-2-2 (round 2) H r2"
+    }
+  ],
+  "choice_sets": [
+    [
+      "illustrations/guess-90.svg",
+      "illustrations/guess-same.svg",
+      "illustrations/guess-45.svg"
+    ]
+  ],
+  "page_plan": {
+    "1": {
+      "required": [
+        "title",
+        "cover: the stand and mirrors in the stairwell, no pattern shown",
+        "explorers_question",
+        "facts"
+      ],
+      "optional": []
+    },
+    "2": {
+      "required": [
+        "whoswho",
+        "bom",
+        "needed_row",
+        "nice_row",
+        "essential_optional",
+        "pause_point",
+        "printer_adult",
+        "printer_away",
+        "print_pack",
+        "clear_prints",
+        "test_fit",
+        "no_force",
+        "reprint_before_next",
+        "no_glass",
+        "sharp_tools",
+        "r1_K3_plate",
+        "r1_B12_tape"
+      ],
+      "optional": []
+    },
+    "3": {
+      "required": [
+        "session_setup",
+        "supervision",
+        "you_do",
+        "child_does",
+        "foil_edges",
+        "mouth",
+        "inspect",
+        "bin_broken",
+        "stop_condition",
+        "under3",
+        "small_parts",
+        "story_hazards",
+        "clean_up",
+        "keep_parts",
+        "ask_dont_tell",
+        "explain_first",
+        "link_back",
+        "r1_K2_setup",
+        "r1_N24_pointer",
+        "r1_N25_peace",
+        "r2_R_seat_3",
+        "r2_K_testwrap"
+      ],
+      "optional": []
+    },
+    "4": {
+      "required": [
+        "panels 1-4: lift corner, more Teos; Rosa, Luca turns 6, one candle, 6 candles in a ring"
+      ],
+      "optional": []
+    },
+    "5": {
+      "required": [
+        "recall",
+        "panels 5-8: Hum Room, names, Ines prints the stand, slots 90, 60 and 45"
+      ],
+      "optional": []
+    },
+    "6": {
+      "required": [
+        "guess_first",
+        "panels 9-12: three guesses, Guess-then-Go, hand-off"
+      ],
+      "optional": []
+    },
+    "7": {
+      "required": [
+        "supervision_7",
+        "foil_7",
+        "mouth_7",
+        "parts strip",
+        "build steps 1-10",
+        "four slots note",
+        "long_edge_7",
+        "r1_K2_step10",
+        "r1_G20_angle"
+      ],
+      "optional": []
+    },
+    "8": {
+      "required": [
+        "try_first",
+        "say_or_write",
+        "Try it 1, steps 11-13",
+        "if_it_doesnt_work",
+        "stop_8",
+        "12 help rows",
+        "hold_stand_8",
+        "knocked_8",
+        "r1_K1_row",
+        "r1_K2_kneel_8",
+        "r1_K3_row",
+        "r1_R10_cover_8",
+        "r2_R_seat_8",
+        "r2_K_row45"
+      ],
+      "optional": []
+    },
+    "9": {
+      "required": [
+        "how_to_count",
+        "fair_test",
+        "Try it 2, steps 14-24",
+        "results card",
+        "hold_stand_9",
+        "recentre_9",
+        "r1_K2_kneel_9",
+        "r1_R10_cover_9",
+        "r1_R11_halfway",
+        "r2_R_seat_9"
+      ],
+      "optional": []
+    },
+    "10": {
+      "required": [
+        "which slot showed the most",
+        "not sure yet",
+        "Rosa's card choice",
+        "Try it 3, steps 25-27: test the chosen slot with a drawn candle (C5.2)",
+        "9-12 Logbook (CER with a worked example, multiply)",
+        "expect",
+        "r1_K1_expect",
+        "r1_C23_test",
+        "r1_G22_cer",
+        "r1_G64_match",
+        "r2_G_columns"
+      ],
+      "optional": [
+        "contrast picture (priority 1)"
+      ]
+    },
+    "11": {
+      "required": [
+        "panels 13-16: Teo's wrinkled foil, rubbed flat, the counts, Mira keeps her wrong guess (Best Wrong Guesses)"
+      ],
+      "optional": []
+    },
+    "12": {
+      "required": [
+        "panels 17-20: slot 60, 6 candles for Luca, Rosa's card, Next Pull: straws"
+      ],
+      "optional": []
+    },
+    "13": {
+      "required": [
+        "mark_map",
+        "show_someone",
+        "science: two diagrams, why (6-8 and 9-12)",
+        "Try this too: mirror-reversed arrow (9-12), choose your own slot and drawing (6-8)",
+        "r2_R_seat_13",
+        "r2_H_straight_68",
+        "r2_H_straight_912"
+      ],
+      "optional": []
+    },
+    "14": {
+      "required": [
+        "everyday life: 4 tiles",
+        "activity D: design your own pattern in one 45 wedge, predict, check with the stand",
+        "r2_R_seat_14"
+      ],
+      "optional": []
+    }
+  },
+  "depends_on": [
+    {
+      "quantity": "slot angles 90, 60, 45 (stand)",
+      "used_in": [
+        "page 2 test fit",
+        "page 5 panel",
+        "page 7 steps 7-8 and slots note",
+        "page 9 steps 14-24 and card",
+        "page 10 expect",
+        "page 12 resolution",
+        "model.py INPUTS",
+        "page 14 wedge",
+        "page 10 Try it 3 (steps 25-27) and pictures try-25..27"
+      ]
+    },
+    {
+      "quantity": "mirror size 90 x 80 mm (stage 2A revision; was 90 x 55)",
+      "used_in": [
+        "page 2 foil piece size about 10 x 12 cm",
+        "page 7 steps 1-3 pictures",
+        "page 7 steps 7-8, page 9 steps 14, 17, 21: long edge (90 mm) down"
+      ]
+    },
+    {
+      "quantity": "slot width 2.4 mm (mirror 2.0 mm + 0.40 free), stand L 2.55 mm; letters M / L on the stands",
+      "used_in": [
+        "page 2 test fit",
+        "page 8 help rows (paper strip, stand L)"
+      ]
+    },
+    {
+      "quantity": "mass and print time (CAD model estimate: about 1.4 h, 45 g)",
+      "used_in": [
+        "page 1 facts",
+        "page 2 Times"
+      ]
+    },
+    {
+      "quantity": "plates on a 220 mm bed (1; also 1 on a 180 mm bed)",
+      "used_in": [
+        "page 2 print_pack"
+      ]
+    },
+    {
+      "quantity": "stand size 56 x 56 x 12 mm and the visible mirror past the stand (50 mm); the real arrow about 65 mm from the corner",
+      "used_in": [
+        "page 7 steps pictures (features.json)",
+        "page 8 slide the paper",
+        "page 9 counting pictures"
+      ]
+    },
+    {
+      "quantity": "eye position (one eye just above the mirror tops, about 2 cm past their far ends: 95 mm up, 110 mm from the corner) and the arrow spot (halfway from the stand's round edge to the mirrors' far ends, 65 mm from the corner, on the middle line of each slot), oracle eye_position and arrow_spot (stage 2A)",
+      "used_in": [
+        "page 3 what to expect",
+        "page 7 step 10",
+        "page 8 step 11 and the 'Only one or two arrows?' row",
+        "page 9 How to count, steps 15, 18, 22",
+        "page 13 Try this too",
+        "page 14 activity",
+        "page 3 set-up (paper at the table edge, kneel)",
+        "page 10 step 27"
+      ]
+    }
+  ],
+  "glossary": {
+    "arrow": [
+      "drawing (for the child's arrow)",
+      "picture",
+      "shape"
+    ],
+    "the real arrow": [
+      "the original",
+      "the first one"
+    ],
+    "arrows you see (the count)": [
+      "images",
+      "clones",
+      "duplicates"
+    ],
+    "mirror": [
+      "panel",
+      "plate",
+      "backer"
+    ],
+    "stand": [
+      "base",
+      "holder",
+      "hub",
+      "block"
+    ],
+    "slot": [
+      "groove",
+      "notch",
+      "setting"
+    ],
+    "foil": [
+      "tinfoil",
+      "silver paper"
+    ],
+    "angle": [
+      "corner size",
+      "opening"
+    ]
+  },
+  "adult_prep": [
+    {
+      "id": "print",
+      "when": "the day before",
+      "regex": "(?i)printing is a grown-?\\s?up job"
+    },
+    {
+      "id": "clear_prints",
+      "when": "right after printing",
+      "regex": "(?i)Clear the prints"
+    },
+    {
+      "id": "test_fit",
+      "when": "right after printing (2 min): one mirror in slot A, the other in 90, 60 and 45",
+      "regex": "(?i)Test fit \\(2 min\\), right after printing"
+    },
+    {
+      "id": "foil",
+      "when": "the day before (4 min: foil and tape)",
+      "regex": "(?i)Foil and tape \\(4 min\\), the day before"
+    },
+    {
+      "id": "setup",
+      "when": "session day, before the start (2 min)",
+      "regex": "(?i)Session day, set-up"
+    },
+    {
+      "id": "must_do_extra",
+      "when": "planning",
+      "regex": "(?i)Essential: up to page 13"
+    },
+    {
+      "id": "pause_point",
+      "when": "after the count at 90",
+      "regex": "(?i)Pause\\?"
+    },
+    {
+      "id": "clean_up",
+      "when": "straight after the session (3 min)",
+      "regex": "(?i)Clean-up \\(3 min\\), straight after the session"
+    },
+    {
+      "id": "keep_parts",
+      "when": "after the session",
+      "regex": "(?i)Keep the printed parts together"
+    }
+  ],
+  "science_statements": [
+    {
+      "id": "why_68",
+      "text": "Light bounces off the mirrors into your eye. A smaller angle fits more arrows round the circle.",
+      "true_for": [
+        "slot 90",
+        "slot 60",
+        "slot 45"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "why_912",
+      "text": "Each mirror makes a copy of the arrow. Each copy is reflected in the other mirror, and that copy again in the first. The arrows, the real one too, fill the circle in equal wedges. For these slots, that is 360 ÷ the angle.",
+      "true_for": [
+        "slot 90 (4)",
+        "slot 60 (6)",
+        "slot 45 (8)"
+      ],
+      "false_for": [
+        "an angle that does not divide 360 (not in this booklet)"
+      ]
+    },
+    {
+      "id": "reversed",
+      "text": "Next-door arrows are mirror-reversed. An arrow that points round to the left sits next to one that points round to the right.",
+      "true_for": [
+        "slot 90",
+        "slot 60",
+        "slot 45"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "foil",
+      "text": "Flat foil keeps the arrows sharp. Wrinkles send the light off in many directions, so the far arrows blur and fade.",
+      "true_for": [
+        "every slot"
+      ],
+      "false_for": []
+    }
+  ],
+  "load_steps": [
+    {
+      "where": "page 7 steps 7-8",
+      "part": "mirror into a slot (no load, nothing moves by itself)",
+      "load_off_by": "nobody: the child pushes and lets go",
+      "hands_away": "none needed",
+      "hands": {
+        "grown-up": 0,
+        "child": 2
+      }
+    },
+    {
+      "where": "page 9 steps 14, 17 and 21 (and page 8 help rows, page 13 Try this too, page 14 activity)",
+      "part": "mirror out of one slot and into another (no load; the stand tips at about 0.16 N)",
+      "load_off_by": "nobody: the child pulls it up and lets go",
+      "hands_away": "none needed; one hand holds the stand, one moves the mirror; or a grown-up holds the stand and the child moves the mirror",
+      "hands": {
+        "grown-up": 0,
+        "child": 2
+      },
+      "alternative": {
+        "grown-up": 1,
+        "child": 1
+      }
+    },
+    {
+      "where": "page 8 step 13; page 9 steps 15, 18 and 22; page 8 help rows (re-centre the arrow)",
+      "part": "paper slid under the held stand (no load)",
+      "load_off_by": "nobody",
+      "hands_away": "none needed; one hand holds the stand, one slides the paper; or a grown-up holds the stand",
+      "hands": {
+        "grown-up": 0,
+        "child": 2
+      },
+      "alternative": {
+        "grown-up": 1,
+        "child": 1
+      }
+    },
+    {
+      "where": "page 8 help rows: rub the foil flat, re-wrap",
+      "part": "mirror out of its slot (no load)",
+      "load_off_by": "nobody",
+      "hands_away": "none needed; one hand holds the stand while the mirror is pulled out",
+      "hands": {
+        "grown-up": 0,
+        "child": 2
+      }
+    }
+  ],
+  "model_checks": [
+    {
+      "where": "page 10 expect",
+      "text": "90: 4 arrows; 60: 6; 45: 8, the real one too",
+      "model_output": "c90 = 4, c60 = 6, c45 = 8 drawings (nominal R_flat 0.70, T 0.10)",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 expect",
+      "text": "With dull foil the farthest arrow at 45 can be too dim, so 7 is possible",
+      "model_output": "c45 = 7 at R_flat 0.50; every slice countable at 45 in 83.0 % of simulated homes",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 expect and page 8 help row",
+      "text": "With wrinkled foil every slot looks blurry, about 3 to 5 arrows",
+      "model_output": "w90 = 3 (3-4), w45 = 3 (3-5) drawings",
+      "result": "ok"
+    },
+    {
+      "where": "page 8 help row",
+      "text": "At slot 45, the farthest one is the dimmest",
+      "model_output": "the copy opposite the real arrow is made by n/2 = 4 reflections, brightness R^4 = 0.24 (nominal), the lowest of all",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 Logbook",
+      "text": "Multiply each slot number by your count",
+      "model_output": "90 x 4 = 60 x 6 = 45 x 8 = 360 at nominal",
+      "result": "ok"
+    },
+    {
+      "where": "page 12 resolution",
+      "text": "slot 60 gives Rosa 6 candles in a ring",
+      "model_output": "c60 = 6 in 99.0 % of simulated homes (every slice countable)",
+      "result": "ok"
+    },
+    {
+      "where": "page 13 why (6-8)",
+      "text": "a smaller angle fits more arrows round the circle",
+      "model_output": "45 against 90: +4 drawings, ratio 7.1, clear; 98.8 % of homes clear, 0.0 % not visible",
+      "result": "ok"
+    },
+    {
+      "where": "page 11 failure panels",
+      "text": "Teo's wrinkled foil: blurry, fewer arrows; rubbed flat: sharp",
+      "model_output": "45 wrinkled then flat: +5 drawings, ratio 8.8, clear at every end of the ranges (+2 worst)",
+      "result": "ok"
+    },
+    {
+      "where": "page 2 Times",
+      "text": "about 1.4 h, 45 g",
+      "model_output": "CAD model estimate 44.9 g, 1.41 h (cad/oracle.json, mirror 90 x 80 x 2 mm; tools/check_mesh.py volume model, no slicer)",
+      "result": "estimate"
+    },
+    {
+      "where": "page 3 expect, page 8 'Only one or two arrows?' row, page 9 How to count",
+      "text": "counts 4 / 6 / 8 seen with one eye just above the mirror tops, about 2 cm past their far ends; from 30 cm above, only the real arrow shows",
+      "model_output": "oracle seen_from_eye 90: 4, 60: 6, 45: 8 (eye 95 mm up, 110 mm from the corner, window share all seen 0.965); seen_from_30cm_above_paper 1 / 1 / 1 (stage 2A s2a2-r5-OP-2, model.sight_mask, mirror 90 x 80 mm)",
+      "result": "ok"
+    }
+  ],
+  "regression_figures": [
+    {
+      "id": "r1_D4_Q9_step8",
+      "figure": "illustrations/step-8.svg",
+      "rule": "rendered from above the open end on the V's bisector (make_figs.py camera 'op2-v45', elevation 50 deg): slot 45 mouth, its cut label and both foil faces visible; the '45' ring beside the slot mouth inside the V; arrow tip on stand.slot_45_mouth"
+    },
+    {
+      "id": "r1_D5_p5_ray",
+      "figure": "illustrations/comic-2.svg",
+      "rule": "panel 6: no lamp; a dashed light ray from Rosa's candle paper on the table to Pia's eye, arrowhead towards the eye; Pia in a cheer pose with 'I remember!', no '?'"
+    },
+    {
+      "id": "r1_D6_p11_rub",
+      "figure": "illustrations/comic-4.svg",
+      "rule": "panel 15: Pia rubs a foil-grey mirror flat with a folded white paper, motion arrows, drawn at least 20 mm wide"
+    },
+    {
+      "id": "r1_D7_mirrors",
+      "figure": "illustrations/cad-dev-back45.svg, cad-dev-back60.svg",
+      "rule": "each mirror in the stand reads wider than tall (90 x 80 mm, long edge down): assembly turned by MIRROR_TURN in make_comic_figs.py"
+    },
+    {
+      "id": "r1_D8_p14",
+      "figure": "illustrations/activity.svg",
+      "rule": "Rosa's card outside the 45 wedge; no internal line in the grey stand area; a window and the window seat drawn in the frame; choices 'the same' / 'back to front'"
+    }
+  ]
+}

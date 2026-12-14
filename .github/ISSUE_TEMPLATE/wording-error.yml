@@ -1,0 +1,52 @@
+name: A wording error in a booklet
+description: A word, a sentence or a number in a booklet is wrong, unclear or hard to read aloud.
+title: "Wording: "
+labels: ["wording", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reading closely. If the problem is about safety (something that could hurt someone), please use the "A safety concern" form instead.
+        Do not write the name of a child. Do not paste an email address.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Which edition and language?
+      options:
+        - English (British, A4)
+        - English (US, Letter)
+        - Italian (it-IT)
+        - French (fr-FR)
+        - Spanish (es-ES)
+        - German (de-DE)
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: episode
+    attributes:
+      label: Episode
+      description: The code on the cover, for example MS-1 or LO-2.
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page number, and the box or picture if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: printed
+    attributes:
+      label: The words as printed
+      description: Copy them exactly as they appear on the page.
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What they should be
+      description: And, if you can, why (wrong, unclear, a word a child does not know, a number that does not match).
+    validations:
+      required: true

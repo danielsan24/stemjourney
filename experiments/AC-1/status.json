@@ -1,0 +1,90 @@
+{
+  "exp": "AC-1",
+  "tier": "core",
+  "batch": 3,
+  "status": "passed",
+  "steps": {
+    "spec": "done",
+    "premise": "done",
+    "cad": "done",
+    "content": "deferred",
+    "render": "done",
+    "gate": "deferred",
+    "panel": "passed",
+    "illustration": "done"
+  },
+  "checksums": {
+    "pdf": "781727ff22589e3e5282797d413ae1714c042dcd4a2a413571125cff03c98a15"
+  },
+  "stages": {
+    "spec": {
+      "state": "done",
+      "started_utc": "2026-12-04T07:50:46Z",
+      "ended_utc": "2026-12-04T08:03:54Z",
+      "by": "s1r5-AC-1",
+      "note": "run 5 stage 1 done: 14 pages decided by tools/page_ladder.py (1 point), SKELETON OK (p2 232.9 mm, every 10 % target met); light tier estimate about 28 g / 1.3 h (hand); one printed part (holder: 8 blind sockets + cutting groove, S/M/L = straw ladder 3/4/5); grown-up cuts the straws the day before; model.py/expected.md: straw 1 vs 8 clear in 100 % of simulated homes; session 39/49 min; contract.json written. Nothing drawn, printed or bench-tested."
+    },
+    "contract": {
+      "state": "done",
+      "started_utc": "2026-12-04T07:50:46Z",
+      "ended_utc": "2026-12-04T08:03:54Z",
+      "by": "s1r5-AC-1",
+      "note": "run 5 stage 1 done: 14 pages decided by tools/page_ladder.py (1 point), SKELETON OK (p2 232.9 mm, every 10 % target met); light tier estimate about 28 g / 1.3 h (hand); one printed part (holder: 8 blind sockets + cutting groove, S/M/L = straw ladder 3/4/5); grown-up cuts the straws the day before; model.py/expected.md: straw 1 vs 8 clear in 100 % of simulated homes; session 39/49 min; contract.json written. Nothing drawn, printed or bench-tested."
+    },
+    "script": {
+      "state": "done",
+      "started_utc": "2026-12-04T08:05:44Z",
+      "by": "s2b-r5-AC-1",
+      "ended_utc": "2026-12-04T08:25:30Z",
+      "note": "run 5 stage 2B: content/AC-1/script.md, 14 pages, 20 panels; WORDCOUNT OK; SKELETON OK (p2 2.4 mm free, p9 3.4 mm); check_pointers OK; no answer leak before p11. Contract edit was blocked: recall, explorers_question, why_68 need the orchestrator (script Self-check 8)."
+    },
+    "cad": {
+      "state": "done",
+      "started_utc": "2026-12-04T08:05:30Z",
+      "ended_utc": "2026-12-04T08:23:42Z",
+      "by": "s2a-r5-AC-1",
+      "note": "holder S/M/L (169 x 36 x 12.5, 8 ribbed sockets, groove with end wall + marks 1-8); 33.7 g, 1.09 h model estimate, light tier, 1 plate on 220 and 180 mm beds; A1 mini native fit; asserts pass; oracle/features/assembly_poses/parts written; tight socket -> next size UP (contract failure row corrected)."
+    },
+    "illustration": {
+      "state": "done",
+      "started_utc": "2026-12-04T12:59:28Z",
+      "ended_utc": "2026-12-04T18:02:37Z",
+      "by": "s3-r5-AC-1",
+      "note": "run 5 stage 3: 14 pages, check_pdf OK, reading_check OK, check_pointers OK; figures from holder.stl posed by assembly_poses; 20 panels (Luca drawn in make_comic.py); why_68 rewritten to FK 2.4 (script + contract)"
+    },
+    "render": {
+      "state": "done",
+      "started_utc": "2026-12-04T12:59:28Z",
+      "ended_utc": "2026-12-04T18:02:37Z",
+      "by": "s3-r5-AC-1",
+      "note": "dist/pdf-a4/AC-1.pdf sha256 6fc5feee70393a29; previews regenerated with the PDF"
+    }
+  },
+  "run5_closeout": "Stage 3 and stage 4 pre-review done (PRECHECK PASS, 20 warn). Next: cover check, judge round 1.",
+  "passed": {
+    "round": 3,
+    "run": 6,
+    "date_utc": "2026-12-05T16:10Z",
+    "closed_by": "closing check",
+    "scores": {
+      "F": 5,
+      "L": 5,
+      "K": 4,
+      "D": 3,
+      "M": 4,
+      "Q": 5,
+      "A": 4,
+      "R": 4,
+      "B": 4,
+      "E": 4,
+      "H": 4,
+      "G": 4,
+      "C": 4,
+      "N": 4,
+      "P": 3
+    },
+    "pdf_sha256": "512c2a4f76db3833d013fe1c8d3984452f2f6e822ec16ce6510e3ab26029ce95",
+    "note": "English PASSED run 6 after round 3 (panel at pass lines; D, P at 3) and CLOSING CHECK: PASS on the second check (judges/logs/AC-1/closing_check_2.md; first check failed only on Luca's missing character model, added to design/ by fx-r6-AC-1-3). Difficulty 2. Run 6 fx-r6-AC-1-labels: 'the shortest', 'highest', Luca's role made translatable; 14 page images byte-identical.",
+    "pdf_sha256_after_labels": "781727ff22589e3e5282797d413ae1714c042dcd4a2a413571125cff03c98a15"
+  }
+}

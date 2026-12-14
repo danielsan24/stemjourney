@@ -1,0 +1,107 @@
+{
+  "exp": "MS-2",
+  "tier": "core",
+  "batch": 3,
+  "status": "passed",
+  "steps": {
+    "spec": "done",
+    "premise": "done",
+    "cad": "done",
+    "content": "done",
+    "render": "done",
+    "gate": "deferred",
+    "panel": "passed"
+  },
+  "checksums": {
+    "pdf": "94d36cb365033e277d4e63b43fd8c1ba5a94495fe8e1d200af28ce95db48366f"
+  },
+  "stages": {
+    "spec": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:18:37Z",
+      "ended_utc": "2026-12-03T20:35:01Z",
+      "by": "s1r5-MS-2",
+      "note": "run 5 stage 1 done: 16 pages decided by tools/page_ladder.py (2 points), SKELETON OK; light tier estimate about 70 g / 2.1 h (hand model); the standing jug replaced by a full 1.5-2 L bottle lying across two ribs (worst tip push 2.6 N at the scale's top); tank with foot 150 x 136 x 166 mm; session 44/56 min; contract.json written. Nothing drawn, printed or bench-tested."
+    },
+    "contract": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:18:37Z",
+      "ended_utc": "2026-12-03T20:35:01Z",
+      "by": "s1r5-MS-2",
+      "note": "run 5 stage 1 done: 16 pages decided by tools/page_ladder.py (2 points), SKELETON OK; light tier estimate about 70 g / 2.1 h (hand model); the standing jug replaced by a full 1.5-2 L bottle lying across two ribs (worst tip push 2.6 N at the scale's top); tank with foot 150 x 136 x 166 mm; session 44/56 min; contract.json written. Nothing drawn, printed or bench-tested."
+    },
+    "script": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:36:01Z",
+      "ended_utc": "2026-12-03T20:47:30Z",
+      "by": "s2b-r5-MS-2",
+      "note": "script.md written: 16 pages, 20 panels (12 + 8); wordcount OK; every contract regex found on its page; SKELETON OK on pages 2, 3, 7-12 (p3 251.7, p7 261.7, p10 257.3 mm: 10 % target missed, fits); contract guesses[*].regex: \\s+ between guess and reason (two bubbles)."
+    },
+    "cad": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:35:47Z",
+      "ended_utc": "2026-12-03T21:00:07Z",
+      "by": "s2a-r5-MS-2",
+      "note": "cad/ms_2.py (+ ms_2_checks.py): 5 parts, every assert passes; cad_check exit 0 with --minwall scale=0.9: medium tier (1 point) 84.8 g / 2.52 h, model estimate, not sliced; water-tight 2.0 mm walls with wall loops 5, shells 5/5, seam Back (leak test by a human needed); A1 mini native fit (1 plate at 220 mm, 2 at 180 mm); print pack dist/print/MS-2/; worst tipping push 2.7 N at the scale's top; big bottle lies ALONG the ribs in the dip."
+    },
+    "illustration": {
+      "state": "done",
+      "started_utc": "2026-12-04T07:50:19Z",
+      "ended_utc": "2026-12-04T12:49:39Z",
+      "by": "s3b-r5-MS-2",
+      "note": "16 pages, check_pdf OK (min 11.0 pt); 34 technical figures (make_figs.py, figures.json) + 20 panels/cover/strips (make_comic.py); SKELETON OK; reading_check one flag (p15 science FK, contract-verbatim)"
+    },
+    "render": {
+      "state": "done",
+      "started_utc": "2026-12-04T08:50:00Z",
+      "ended_utc": "2026-12-04T12:49:39Z",
+      "by": "s3b-r5-MS-2",
+      "note": "dist/pdf-a4/MS-2.pdf + dist/preview/MS-2/page-1..16.png regenerated together"
+    },
+    "precheck": {
+      "state": "done",
+      "started_utc": "2026-12-04T12:50:28Z",
+      "ended_utc": "2026-12-04T13:07:57Z",
+      "by": "s4-r5-MS-2",
+      "note": "stage 4: glossary 'can' narrowed to noun forms; p15 6-8 science rewritten (FK 5.8 -> 2.8) in contract, script, story, spec; pre-review fixes: panel 18 bubbles under the clock in script order, panel 5 holes close-up (no stopper yet, both holes ringed), framed close-ups steps 6-8 and 16-18, steps 4-5 cropped to the tank's top; PRECHECK PASS; log judges/logs/MS-2/prereview.md"
+    }
+  },
+  "held_history": [
+    {
+      "reason": "run 4 stage 1 STOPPED on page fit after two rounds: page 8 is 44.9 mm and page 9 30.9 mm short of 267 (re-measured by the orchestrator: same). Pages 7 to 10 together are 31.6 mm over, and some required lines, pictures and help rows are still missing. The new setup (a printed tank with a float and pointer, held down by a full 1 L jug on its foot) needs no bottle, no cutting and nothing hanging. Holes and stretches are unchanged. Open before a restart: the human's choice on page space; the decision on the worst corner (1.1, not visible, with every assumption and error at its worst; 0.0 % of 4000 sampled homes); the jug on its own can tip at about 1.8 N (target 2.0 N); the tank is 170 mm long with no margin; leaks untested; the 7 test minutes done earlier are outside the 45/57 min (Q-008). No contract. All figures are estimates, not bench-tested. Drafts: judges/logs/MS-2/run4_draft/.",
+      "previous": {
+        "utc": "2026-11-30",
+        "stage": "stage 1 (no contract, no CAD, no script, nothing drawn or judged)",
+        "why": "page 2 uses 335.1 mm of 267 mm with every required and safety line included, after two design rounds; the bottle, stand and jug can tip at about 0.7-1.0 N if nobody holds them (hand estimate); session 46/61 min against 45/60; no real bottle measured (Q-034). The 2 x 2 itself is not what overflows; its interaction is still rated clear (3.6 / 6.0).",
+        "next": "human decision Q-038 (a simpler physical setup) and Q-034 (measure bottles)"
+      },
+      "updated_utc": "2026-12-01T20:36:03Z"
+    }
+  ],
+  "updated_utc": "2026-12-04T13:07:57Z",
+  "passed": {
+    "round": 4,
+    "run": 6,
+    "date_utc": "2026-12-05T11:00Z",
+    "closed_by": "closing check",
+    "scores": {
+      "F": 5,
+      "L": 5,
+      "K": 4,
+      "D": 3,
+      "M": 4,
+      "Q": 5,
+      "A": 4,
+      "R": 4,
+      "B": 4,
+      "E": 4,
+      "H": 4,
+      "G": 4,
+      "C": 4,
+      "N": 4,
+      "P": 4
+    },
+    "pdf_sha256": "94d36cb365033e277d4e63b43fd8c1ba5a94495fe8e1d200af28ce95db48366f",
+    "note": "English PASSED run 6: round 4 panel at pass lines (D 3); CLOSING CHECK: PASS on the pages changed in run 6 (judges/logs/MS-2/closing_check.md). 16 pages (ladder, 2 points); heavy print about 99 g / 2.9 h (model estimate)."
+  }
+}

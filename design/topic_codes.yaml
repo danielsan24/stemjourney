@@ -1,0 +1,119 @@
+# Topic codes for every experiment (Task C, 2026-11-26). Explained in design/TOPIC_CODES.md.
+# Since 2026-11-26 (HUMAN_DIRECTIVES 17) the code is the only id: each experiment is keyed by it. `was:` is the old id,
+# kept so old records can be read (design/ID_MAP.md). tools/ids.py reads this file for tier, order and module names.
+# Core: <TOPIC>-<n>, n rising in journey order inside the topic. Optional: <TOPIC>+<n>, n in order of the branch station.
+# Codes are frozen: never renumber, never reuse a retired code. Checked by tools/build_index.py.
+version: 1
+topics:
+  MC: {name: "Machines", rows: [R01], reads_as: "meccanica · mécanique · mecánica · Mechanik"}
+  FL: {name: "Water and fluids", rows: [R02], reads_as: "fluidi · fluides · fluidos · Fluide"}
+  OP: {name: "Light", rows: [R03], reads_as: "ottica · optique · óptica · Optik"}
+  AC: {name: "Sound", rows: [R04], reads_as: "acustica · acoustique · acústica · Akustik (K in German)"}
+  EM: {name: "Magnets and static electricity", rows: [R05], reads_as: "elettricità e magnetismo · électricité et magnétisme · electricidad y magnetismo · Elektrizität und Magnetismus"}
+  DY: {name: "Motion and energy", rows: [R06], reads_as: "dinamica · dynamique · dinámica · Dynamik (DI in it/es)"}
+  CH: {name: "Kitchen chemistry and materials", rows: [R07], reads_as: "chimica · chimie · química (QU in Spanish) · Chemie"}
+  BI: {name: "Living things", rows: [R08], reads_as: "biologia · biologie · biología · Biologie"}
+  PL: {name: "Earth and sky", rows: [R09], reads_as: "pianeta · planète · planeta · Planet"}
+  MA: {name: "Shapes and chance", rows: [R10], reads_as: "matematica · mathématiques · matemáticas · Mathematik"}
+  MS: {name: "Measuring", rows: [R11], reads_as: "misura · mesure · medida · Messen"}
+  LO: {name: "Logic and codes", rows: [R12], reads_as: "logica · logique · lógica · Logik"}
+experiments:
+  MS-1: {was: EXP-001, topic: MS, tier: core, station: 1, row: R11, also: [MC]}
+  MC-1: {was: EXP-002, topic: MC, tier: core, station: 2, row: R01}
+  MC-2: {was: EXP-003, topic: MC, tier: core, station: 3, row: R01}
+  MA-1: {was: EXP-004, topic: MA, tier: core, station: 4, row: R10}
+  MC-3: {was: EXP-005, topic: MC, tier: core, station: 5, row: R01}
+  MA-2: {was: EXP-006, topic: MA, tier: core, station: 6, row: R10, also: [MC]}
+  FL-1: {was: EXP-007, topic: FL, tier: core, station: 7, row: R02}
+  FL-2: {was: EXP-008, topic: FL, tier: core, station: 8, row: R02}
+  FL-3: {was: EXP-009, topic: FL, tier: core, station: 9, row: R02}
+  FL-4: {was: EXP-010, topic: FL, tier: core, station: 10, row: R02}
+  FL-5: {was: EXP-011, topic: FL, tier: core, station: 11, row: R02}
+  MS-2: {was: EXP-012, topic: MS, tier: core, station: 12, row: R11, also: [FL]}
+  OP-1: {was: EXP-013, topic: OP, tier: core, station: 13, row: R03}
+  OP-2: {was: EXP-014, topic: OP, tier: core, station: 14, row: R03}
+  AC-1: {was: EXP-015, topic: AC, tier: core, station: 15, row: R04}
+  AC-2: {was: EXP-016, topic: AC, tier: core, station: 16, row: R04}
+  AC-3: {was: EXP-017, topic: AC, tier: core, station: 17, row: R04, also: [DY]}
+  OP-3: {was: EXP-018, topic: OP, tier: core, station: 18, row: R03}
+  DY-1: {was: EXP-019, topic: DY, tier: core, station: 19, row: R06}
+  DY-2: {was: EXP-020, topic: DY, tier: core, station: 20, row: R06}
+  DY-4: {was: EXP-021, topic: DY, tier: core, station: 23, row: R06}
+  DY-3: {was: EXP-022, topic: DY, tier: core, station: 22, row: R06}
+  EM-1: {was: EXP-023, topic: EM, tier: core, station: 21, row: R05}
+  DY-5: {was: EXP-024, topic: DY, tier: core, station: 24, row: R06, also: [MA]}
+  CH-1: {was: EXP-025, topic: CH, tier: core, station: 25, row: R07}
+  CH-2: {was: EXP-026, topic: CH, tier: core, station: 27, row: R07}
+  BI-1: {was: EXP-027, topic: BI, tier: core, station: 26, row: R08}
+  BI-2: {was: EXP-028, topic: BI, tier: core, station: 28, row: R08}
+  BI-3: {was: EXP-029, topic: BI, tier: core, station: 29, row: R08}
+  BI-4: {was: EXP-030, topic: BI, tier: core, station: 30, row: R08, also: [AC]}
+  EM-2: {was: EXP-031, topic: EM, tier: core, station: 31, row: R05}
+  PL-1: {was: EXP-032, topic: PL, tier: core, station: 32, row: R09}
+  LO-1: {was: EXP-033, topic: LO, tier: core, station: 33, row: R12}
+  MA-3: {was: EXP-034, topic: MA, tier: core, station: 34, row: R10}
+  LO-2: {was: EXP-035, topic: LO, tier: core, station: 35, row: R12}
+  PL-2: {was: EXP-036, topic: PL, tier: core, station: 36, row: R09, also: [MS]}
+  MC+1: {was: EXP-101, topic: MC, tier: optional, branches_from: MC-1, row: R01}
+  MC+2: {was: EXP-102, topic: MC, tier: optional, branches_from: MC-1, row: R01}
+  MC+3: {was: EXP-103, topic: MC, tier: optional, branches_from: MC-1, row: R01}
+  MC+4: {was: EXP-104, topic: MC, tier: optional, branches_from: MC-1, row: R01}
+  MC+5: {was: EXP-105, topic: MC, tier: optional, branches_from: MC-1, row: R01}
+  MA+1: {was: EXP-106, topic: MA, tier: optional, branches_from: MA-1, row: R10}
+  MA+2: {was: EXP-107, topic: MA, tier: optional, branches_from: MA-1, row: R10}
+  MA+3: {was: EXP-108, topic: MA, tier: optional, branches_from: MA-1, row: R10}
+  MA+4: {was: EXP-109, topic: MA, tier: optional, branches_from: MA-1, row: R10}
+  MA+5: {was: EXP-110, topic: MA, tier: optional, branches_from: MA-1, row: R10}
+  MS+1: {was: EXP-111, topic: MS, tier: optional, branches_from: MS-1, row: R11}
+  MS+2: {was: EXP-112, topic: MS, tier: optional, branches_from: MS-1, row: R11}
+  MS+3: {was: EXP-113, topic: MS, tier: optional, branches_from: MS-1, row: R11}
+  MS+4: {was: EXP-114, topic: MS, tier: optional, branches_from: MS-1, row: R11}
+  MS+5: {was: EXP-115, topic: MS, tier: optional, branches_from: MS-1, row: R11}
+  FL+1: {was: EXP-116, topic: FL, tier: optional, branches_from: FL-1, row: R02}
+  FL+2: {was: EXP-117, topic: FL, tier: optional, branches_from: FL-1, row: R02}
+  FL+3: {was: EXP-118, topic: FL, tier: optional, branches_from: FL-1, row: R02}
+  FL+4: {was: EXP-119, topic: FL, tier: optional, branches_from: FL-1, row: R02}
+  FL+5: {was: EXP-120, topic: FL, tier: optional, branches_from: FL-1, row: R02}
+  OP+1: {was: EXP-121, topic: OP, tier: optional, branches_from: OP-1, row: R03}
+  OP+2: {was: EXP-122, topic: OP, tier: optional, branches_from: OP-1, row: R03}
+  OP+3: {was: EXP-123, topic: OP, tier: optional, branches_from: OP-1, row: R03}
+  OP+4: {was: EXP-124, topic: OP, tier: optional, branches_from: OP-1, row: R03}
+  OP+5: {was: EXP-125, topic: OP, tier: optional, branches_from: OP-1, row: R03}
+  AC+1: {was: EXP-126, topic: AC, tier: optional, branches_from: AC-1, row: R04}
+  AC+2: {was: EXP-127, topic: AC, tier: optional, branches_from: AC-1, row: R04}
+  AC+3: {was: EXP-128, topic: AC, tier: optional, branches_from: AC-1, row: R04}
+  AC+4: {was: EXP-129, topic: AC, tier: optional, branches_from: AC-1, row: R04}
+  AC+5: {was: EXP-130, topic: AC, tier: optional, branches_from: AC-1, row: R04}
+  EM+1: {was: EXP-131, topic: EM, tier: optional, branches_from: EM-1, row: R05}
+  EM+2: {was: EXP-132, topic: EM, tier: optional, branches_from: EM-1, row: R05}
+  EM+3: {was: EXP-133, topic: EM, tier: optional, branches_from: EM-1, row: R05}
+  EM+4: {was: EXP-134, topic: EM, tier: optional, branches_from: EM-1, row: R05}
+  EM+5: {was: EXP-135, topic: EM, tier: optional, branches_from: EM-1, row: R05}
+  DY+1: {was: EXP-136, topic: DY, tier: optional, branches_from: DY-1, row: R06}
+  DY+2: {was: EXP-137, topic: DY, tier: optional, branches_from: DY-1, row: R06}
+  DY+3: {was: EXP-138, topic: DY, tier: optional, branches_from: DY-1, row: R06}
+  DY+4: {was: EXP-139, topic: DY, tier: optional, branches_from: DY-1, row: R06}
+  DY+5: {was: EXP-140, topic: DY, tier: optional, branches_from: DY-1, row: R06}
+  DY+6: {was: EXP-141, topic: DY, tier: optional, branches_from: DY-1, row: R06}
+  DY+7: {was: EXP-142, topic: DY, tier: optional, branches_from: DY-1, row: R06}
+  CH+1: {was: EXP-143, topic: CH, tier: optional, branches_from: CH-1, row: R07}
+  CH+2: {was: EXP-144, topic: CH, tier: optional, branches_from: CH-1, row: R07}
+  CH+3: {was: EXP-145, topic: CH, tier: optional, branches_from: CH-1, row: R07}
+  CH+4: {was: EXP-146, topic: CH, tier: optional, branches_from: CH-1, row: R07}
+  CH+5: {was: EXP-147, topic: CH, tier: optional, branches_from: CH-1, row: R07}
+  BI+1: {was: EXP-148, topic: BI, tier: optional, branches_from: BI-1, row: R08}
+  BI+2: {was: EXP-149, topic: BI, tier: optional, branches_from: BI-1, row: R08}
+  BI+3: {was: EXP-150, topic: BI, tier: optional, branches_from: BI-1, row: R08}
+  BI+4: {was: EXP-151, topic: BI, tier: optional, branches_from: BI-1, row: R08}
+  BI+5: {was: EXP-152, topic: BI, tier: optional, branches_from: BI-1, row: R08}
+  PL+1: {was: EXP-153, topic: PL, tier: optional, branches_from: PL-1, row: R09}
+  PL+2: {was: EXP-154, topic: PL, tier: optional, branches_from: PL-1, row: R09}
+  PL+3: {was: EXP-155, topic: PL, tier: optional, branches_from: PL-1, row: R09}
+  PL+4: {was: EXP-156, topic: PL, tier: optional, branches_from: PL-1, row: R09}
+  PL+5: {was: EXP-157, topic: PL, tier: optional, branches_from: PL-1, row: R09}
+  LO+1: {was: EXP-158, topic: LO, tier: optional, branches_from: LO-1, row: R12}
+  LO+2: {was: EXP-159, topic: LO, tier: optional, branches_from: LO-1, row: R12}
+  LO+3: {was: EXP-160, topic: LO, tier: optional, branches_from: LO-1, row: R12}
+  LO+4: {was: EXP-161, topic: LO, tier: optional, branches_from: LO-1, row: R12}
+  LO+5: {was: EXP-162, topic: LO, tier: optional, branches_from: LO-1, row: R12}
+retired: {}   # old code -> the id that replaced it (an Optional promoted to Core: done with tools/rename_ids.py, never reused)

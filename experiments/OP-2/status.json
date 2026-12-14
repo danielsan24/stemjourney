@@ -1,0 +1,94 @@
+{
+  "exp": "OP-2",
+  "tier": "core",
+  "batch": 3,
+  "status": "passed",
+  "steps": {
+    "spec": "done",
+    "premise": "done",
+    "cad": "done",
+    "content": "done",
+    "render": "done",
+    "gate": "deferred",
+    "panel": "passed"
+  },
+  "checksums": {
+    "pdf": "d741ac91f8b7a3b5fd010bf40a7716c14256e871b82451366cc48869c7011fe4"
+  },
+  "stages": {
+    "spec": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:18:37Z",
+      "ended_utc": "2026-12-03T20:30:43Z",
+      "by": "s1r5-OP-2",
+      "note": "run 5 stage 1 done: open V (stand with slot A and slots 90/60/45, two foil-wrapped mirrors), 3 parts, about 33 g / 1.1 h (light tier, estimate). Pages: 14 (ladder DECIDED, SKELETON OK, every measured page meets 10 % free). Model: 45 vs 90 clear in 98.8 % of homes, 0 % not visible; planned failure (wrinkled foil) clear. Estimates only: no CAD, nothing bench-tested."
+    },
+    "contract": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:18:37Z",
+      "ended_utc": "2026-12-03T20:30:43Z",
+      "by": "s1r5-OP-2"
+    },
+    "script": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:31:31Z",
+      "by": "s2b-r5-OP-2",
+      "ended_utc": "2026-12-03T20:44:37Z",
+      "note": "content/OP-2/script.md: 14 pages, 20 panels; WORDCOUNT OK (2 adult-page WARNs, fit decided in mm); SKELETON OK p2 222.3, p3 201.4, p7 207.1, p8 208.0, p9 229.7, p10 238.0 mm (all meet the 10 % target); contract changed: real arrow = the one between the mirrors (no dot), why_68/reversed split, 'strip' freed; 3 Judgement call lines in spec §13."
+    },
+    "cad": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:31:18Z",
+      "by": "s2a-r5-OP-2",
+      "ended_utc": "2026-12-03T20:47:00Z",
+      "note": "stand (56 x 56 x 12, slots A/90/60/45 2.4 mm, labels cut, letter M, L foot) + 2 mirrors 90 x 55 x 2.0; stand L variant (2.55 mm). 35.1 g / 1.13 h model estimate, light tier, 1 plate (220 and 180 mm), A1 mini native fit. assembly_checks pass: angles 90/60/45 measured on solids, counts 4/6/8, no overlaps, least tipping push 0.18 N (hand statics)."
+    },
+    "illustration": {
+      "state": "done",
+      "started_utc": "2026-12-03T21:03:00Z",
+      "ended_utc": "2026-12-04T08:27:00Z",
+      "by": "s3-r5-OP-2 (stopped), s3b-r5-OP-2",
+      "note": "resumed 2026-12-04T07:50Z by s3b-r5-OP-2: tech figures (make_figs.py) kept and re-rendered from the revised CAD (mirror 90 x 80); story text checked against the current script; comic (20 panels), cover, facts, map, tiles, activity, who's who, alt text written new"
+    },
+    "render": {
+      "state": "done",
+      "started_utc": "2026-12-04T08:10:00Z",
+      "ended_utc": "2026-12-04T08:27:00Z",
+      "by": "s3b-r5-OP-2",
+      "note": "14 pages, check_pdf OK; precheck FAIL on script/contract-vs-tool conflicts listed in scratch/OP-2/s3b-r5-OP-2/visual_pass.md"
+    },
+    "precheck": {
+      "state": "done",
+      "started_utc": "2026-12-04T12:42:00Z",
+      "ended_utc": "2026-12-04T12:50:13Z",
+      "by": "s4-r5-OP-2",
+      "note": "stage 4: PRECHECK PASS (was 10 fail, 1 warn); pre-review fixes: under-3s pause line names broken bits, supervision line in checked form, slice->wedge, reading caps (p5, p13, p14), 'grey area', printed-part count line, panels 7/12/20 redrawn, step 2 one verb; log judges/logs/OP-2/prereview.md"
+    }
+  },
+  "passed": {
+    "round": 3,
+    "run": 6,
+    "date_utc": "2026-12-05T10:45Z",
+    "closed_by": "panel",
+    "scores": {
+      "F": 5,
+      "L": 5,
+      "K": 4,
+      "D": 3,
+      "M": 4,
+      "Q": 4,
+      "A": 4,
+      "R": 4,
+      "B": 5,
+      "E": 4,
+      "H": 4,
+      "G": 4,
+      "C": 4,
+      "N": 4,
+      "P": 4
+    },
+    "pdf_sha256": "ec65f3901b51a0338b439b16e86668e3abb7357f7b292494a7cfe94efb3ea7b7",
+    "note": "English PASSED in judge round 3 (run 6: L, Q, R completed round 3; others carried). D at 3 passes under HUMAN_DIRECTIVES 27. Run 6 fx-r6-OP-2-alt: alt text for fix-rub.svg (SVG titles re-applied); PDF bytes changed, all 14 page images pixel-identical.",
+    "pdf_sha256_after_alt_text": "d741ac91f8b7a3b5fd010bf40a7716c14256e871b82451366cc48869c7011fe4"
+  }
+}

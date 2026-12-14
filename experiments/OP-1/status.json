@@ -1,0 +1,123 @@
+{
+  "exp": "OP-1",
+  "tier": "core",
+  "batch": 3,
+  "status": "passed",
+  "steps": {
+    "spec": "done",
+    "premise": "done",
+    "cad": "done",
+    "content": "done",
+    "render": "done",
+    "gate": "deferred",
+    "panel": "passed"
+  },
+  "checksums": {
+    "pdf": "58588e954e074cb4f7c2e771d16dc3e10f15c51c1659c72e3865290bdefa4d0c"
+  },
+  "stages": {
+    "spec": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:18:37Z",
+      "ended_utc": "2026-12-03T20:33:56Z",
+      "by": "s1r5-OP-1",
+      "note": "run 5 stage 1 done: two-lid lensless camera (tube, viewer, lid 1 2.5 mm, lid 2 8 mm), about 59 g / 1.7 h (light, hand model), 43 / 53 min; Pages: 14 decided by tools/page_ladder.py, SKELETON OK; model: lid 1 picture seen 91 %, grey 2.9 % of simulated homes; planned failure grey 92.6 %. Nothing drawn in CAD, sliced, printed or bench-tested."
+    },
+    "contract": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:18:37Z",
+      "ended_utc": "2026-12-03T20:33:56Z",
+      "by": "s1r5-OP-1",
+      "note": "run 5 stage 1 done: two-lid lensless camera (tube, viewer, lid 1 2.5 mm, lid 2 8 mm), about 59 g / 1.7 h (light, hand model), 43 / 53 min; Pages: 14 decided by tools/page_ladder.py, SKELETON OK; model: lid 1 picture seen 91 %, grey 2.9 % of simulated homes; planned failure grey 92.6 %. Nothing drawn in CAD, sliced, printed or bench-tested."
+    },
+    "cad": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:34:57Z",
+      "by": "s2a-r5-OP-1",
+      "ended_utc": "2026-12-03T20:45:51Z",
+      "note": "run 5 stage 2A done: tube, viewer, lid 1 (2.5 mm), lid 2 (8 mm) + L set (viewer_L, lid_1_L, lid_2_L); 63.7 g / 1.94 h model estimate (not sliced), tier light (0 points); 1 plate on 220 mm and 1 on 180 mm (A1 mini native fit); cad_check exit 0; ribs added for retention; numerals cut, not raised; names and counts unchanged."
+    },
+    "script": {
+      "state": "done",
+      "started_utc": "2026-12-03T20:34:44Z",
+      "by": "s2b-r5-OP-1",
+      "ended_utc": "2026-12-03T20:45:55Z",
+      "note": "run 5 stage 2B done: content/OP-1/script.md, 14 pages, 22 panels; wordcount OK (WARN p2/p3 adult >300 words, allowed); SKELETON OK p2 227.3, p3 190.9, p7 152.1, p8 226.8, p9 145.4, p10 181.1 mm of 267; contract edited (explorers_question, science_statements split + two 6-8 sentences, paper_prep/scissors page [2,3], page_plan 7-9, step numbers)."
+    },
+    "illustration": {
+      "state": "done",
+      "started_utc": "2026-12-04T07:50:21Z",
+      "ended_utc": "2026-12-04T08:14:20Z",
+      "by": "s3b-r5-OP-1",
+      "note": "stage 3 (s3b-r5-OP-1): 31 technical figures from the CAD (make_figs.py, 20 kept or fixed from the stopped s3-r5 run, 11 new), comic CAD renders, 22 panels, cover, facts, who's who, map, tiles, colouring page (K)"
+    },
+    "render": {
+      "state": "done",
+      "started_utc": "2026-12-04T07:50:21Z",
+      "ended_utc": "2026-12-04T08:14:20Z",
+      "by": "s3b-r5-OP-1",
+      "note": "dist/pdf-a4/OP-1.pdf 14 pages, check_pdf OK, reading_check no flags, precheck PASS (0 fail, 7 warn), previews regenerated"
+    },
+    "precheck": {
+      "state": "done",
+      "started_utc": "2026-12-04T08:15:18Z",
+      "ended_utc": "2026-12-04T08:29:20Z",
+      "by": "s4-r5-OP-1",
+      "note": "stage 4 pre-review: 6 cap WARNs fixed (op_1.py reads the target from check_mesh.json; CAD, cad_check, print_pack re-run, geometry unchanged); why_68_sharp contracted to the stage-3 wording; 9 fixes (p7 strip label, step 4 orientation, panels 2/9/21, p9 'Too dark with one lid?', lid-icon rings); log judges/logs/OP-1/prereview.md"
+    },
+    "fix_r1": {
+      "state": "done",
+      "started_utc": "2026-12-04T12:44:32Z",
+      "ended_utc": "2026-12-04T13:07:22Z",
+      "by": "fx-r5-OP-1-1",
+      "note": "round-1 fixes (judges/logs/OP-1/fix_list_r1.md): comic hook/ending redrawn (side-wall shutter, faint wall picture, Teo looks for Rosa, child gives the choice), figures (paper occlusion steps 2-3, why diagrams shapes/patterns, rim label, map), text pages 1-3 and 7-13, contract/spec/print_notes/model.py glow(); precheck PASS; log judges/logs/OP-1/judge_log.md"
+    },
+    "fix_r2": {
+      "state": "done",
+      "started_utc": "2026-12-04T17:47:56Z",
+      "ended_utc": "2026-12-04T18:07:29Z",
+      "by": "fx-r5-OP-1-2",
+      "note": "round-2 fixer: 20 blocking items applied except A #11/#12 (human: slicer, bench fit; Needs-a-human lines written); figures (why diagrams, lid callouts, sketch, rings, window icon, shadow tile), comic p4/p6/p11/p12/map, template text, contract, spec, premise, script, print_notes; precheck PASS"
+    },
+    "fix_r3": {
+      "state": "done",
+      "started_utc": "2026-12-04T22:46:05Z",
+      "ended_utc": "2026-12-04T23:01:26Z",
+      "by": "fx-r5-OP-1-3",
+      "note": "round-3 fixer: all 13 blocking rows applied (E hook line p5 + landing payoff p12 per orchestrator decision r3 (1), flagged against expected.md; K window lines p3/p8 and comparison p9; D sketch gap + 'window point', p14 Teo aims at the window; A lid letter moved off the numeral, lid wall p01 1.2, tier light 64.0 g / 1.94 h; R p12 caption; G three choice rows; C Mira ideas; N cover steps 9-11, help when stuck; B foil kept as untested model fix, Needs a human). PRECHECK PASS."
+    },
+    "fix_r6": {
+      "state": "done",
+      "by": "fx-r6-OP-1-4",
+      "at": "2026-12-05T10:04Z",
+      "note": "page-12 ending restored to the Hum Room (Teo looks, Rosa sees Mira's drawing); round-3 landing ending withdrawn (expected.md)"
+    }
+  },
+  "updated_utc": "2026-12-04T13:07:22Z",
+  "passed": {
+    "round": 5,
+    "run": 6,
+    "date_utc": "2026-12-05T10:50Z",
+    "closed_by": "closing check",
+    "scores": {
+      "F": 5,
+      "L": 5,
+      "K": 4,
+      "D": 4,
+      "M": 5,
+      "Q": 5,
+      "A": 4,
+      "R": 4,
+      "B": 4,
+      "E": 4,
+      "H": 5,
+      "G": 4,
+      "C": 4,
+      "N": 4,
+      "P": 5
+    },
+    "pdf_sha256": "31eae9c4fdd26b4041676a8d331d8d7b909a71ff1bc36b93d11ed96cdf5713c7",
+    "note": "English PASSED run 6: page-12 ending restored to a modelled one (fx-r6-OP-1-4), faint-not-blurred fixes (fx-r6-OP-1-5); round 5 panel at pass lines; CLOSING CHECK: PASS (judges/logs/OP-1/closing_check.md), required by the run prompt. Run 6 fx-r6-OP-1-hole: 'hole' figure label made translatable (word joiner); 14 page images byte-identical.",
+    "pdf_sha256_after_hole_label": "58588e954e074cb4f7c2e771d16dc3e10f15c51c1659c72e3865290bdefa4d0c"
+  }
+}

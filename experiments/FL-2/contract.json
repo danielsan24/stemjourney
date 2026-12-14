@@ -1,0 +1,1372 @@
+{
+ "item": "FL-2",
+ "title": "Float, Sink or Hover?",
+ "station": 8,
+ "next_station": 9,
+ "panels": 20,
+ "contract_note": "Stage 1 (s1-FL-2, 2026-11-27) from experiments/FL-2/spec.md and model.py. Numbers are design values / model estimates; Stage 2A replaces planned values from cad/oracle.json.",
+ "concept": "Whether a sealed thing floats or sinks depends on its weight compared with its size: with the same weight inside, making it bigger can turn sinking into floating.",
+ "variable": "the tube's outside size: the cap slid in (about 140 ml) or out (about 180 ml) along the printed ml scale; the two sealed pods (the weight), the water and the way it is lowered stay the same",
+ "explorers_question": "What makes something float, sink or hover?",
+ "answer": {
+  "statement": "With the same two pods inside, the tube sinks with the cap in and floats with the cap out: a bigger size for the same weight makes it float (9-12: it changes over near the mark where its ml equal its grams, about 155-165 ml for a 160 g tube).",
+  "tokens": [
+   "(?i)\\b(cap out|bigger|longer|pulled out)\\b.{0,30}\\bfloat(s|ed)\\b",
+   "(?i)\\bsame (two )?(pods|weight)\\b.{0,40}\\bfloat(s|ed)\\b",
+   "(?i)\\bsize (matters|decides)\\b",
+   "(?i)\\bnot (just|only) (the )?weight\\b",
+   "(?i)\\bheavy for its size\\b",
+   "(?i)\\b(sinks|sank) at \\d{3} ?ml.{0,40}float",
+   "(?i)\\bfloats at 1[5-8]\\d\\b",
+   "(?i)\\bit (floats|floated|came up)!? (now|this time)\\b",
+   "(?i)\\bnearly hover\\b",
+   "(?i)\\bmake it bigger\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bpush(es|ed)? (more )?water aside\\b",
+   "(?i)\\bpush(es)? (it )?up harder\\b",
+   "(?i)\\b(as heavy as|heavier than|lighter than) (the|its) water\\b",
+   "(?i)\\bsame (amount|size) of water\\b",
+   "(?i)\\bArchimedes\\b",
+   "(?i)\\b1 ?g(ram)? (for|per) (every )?(1 )?ml\\b",
+   "(?i)\\bgrams? (is|are) (more|less|fewer) than (its|the) ml\\b",
+   "(?i)\\bml (equal|match)(es)? (its|the) grams\\b"
+  ],
+  "symbols": [
+   "why-contrast",
+   "result-capout",
+   "tube-floating",
+   "switch-marks",
+   "comic-9",
+   "comic-10"
+  ],
+  "reveal_page": 9,
+  "instruction_pages_may_show": "Pages 6-8 may show the build, the cap-in tube at the bottom of the water (the baseline already seen on page 4), the cap being slid to the top mark and taped, and the cap-out tube held in a hand just above the water with a '?' (the result hidden). The nearly-hover hunt shows the cap moving one mark with arrows and a '?'. They never show the cap-out tube floating, the change-over marks, or a filled cap-out row.",
+  "tokens_note": "Guesses on page 5 name an option ('My guess: it floats. Long boats float!'): a guess, not a result. The cap-in sinking (page 4 and Try it 1) is the baseline that sets up the question, not the answer. Grown-up checks (p2, p8) are exempt."
+ },
+ "story_need": {
+  "problem": "Teo's toy submarine hovered halfway down the rain barrel yesterday and lies on the bottom today. It is sealed: nobody can open it or take weight out. Teo says it broke; Mira says it got too heavy.",
+  "resolved_by": "the cap-out result (same weight, bigger size, floats): the children make the submarine bigger without making it heavier by taping Pia's little closed plastic bottle to it, and it comes up; Teo's leaky seam in the hunt explains why it sank (water crept in: heavier, same size)",
+  "resolution_page": 10,
+  "resolution_regex": "(?is)can't make it lighter.{0,300}bigger",
+  "setups": [
+   {
+    "id": "sealed",
+    "regex": "(?i)sealed",
+    "page": 3
+   },
+   {
+    "id": "little_bottle",
+    "regex": "(?i)little (empty )?(plastic )?bottle",
+    "page": 3
+   },
+   {
+    "id": "same_pods",
+    "regex": "(?i)same (two )?pods",
+    "page": 4
+   },
+   {
+    "id": "baseline_sinks",
+    "regex": "(?i)like the submarine",
+    "page": 4
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "it hovers",
+   "reason": "like my submarine did (a memory, not a mechanism)",
+   "form": "card B (hover) in Teo's hand",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)My guess: it hovers"
+  },
+  {
+   "who": "mira",
+   "guess": "it sinks again",
+   "reason": "same pods, same weight",
+   "form": "Logbook line held open; rub-out beat on page 9, she keeps both lines",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)My guess: it sinks again"
+  },
+  {
+   "who": "pia",
+   "guess": "it floats",
+   "reason": "long boats float (a surface likeness)",
+   "form": "card A (float) in Pia's hand",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)My guess: it floats"
+  }
+ ],
+ "recall": {
+  "sentence": "A balance goes down on the heavier side.",
+  "regex": "(?i)balance goes down on the heavier side",
+  "page": 4,
+  "who": "mira",
+  "link_back_prompt": "Grown-up check, Ask don't tell: 'What did the balance tell us about heavy and light?'"
+ },
+ "next_pull": {
+  "page": 10,
+  "text": "A bottle of water holds a plastic fish. Squeeze: the fish dives. Let go: it rises. How?",
+  "regex": "(?i)the fish dives"
+ },
+ "parts": [
+  {
+   "id": "tube",
+   "name": "tube",
+   "qty": 1,
+   "role": "body",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "tube wall and floor (a crack leaks)",
+   "reused_from": null,
+   "bbox_mm": [
+    45.97,
+    45.99,
+    75.0
+   ],
+   "marks": [
+    "cut ml scale (0.6 mm deep, never raised: the cap slides over it): a tick every 2 ml, numbers every 10 ml from 140 to 180, the 180 tick is the long top mark; no words"
+   ]
+  },
+  {
+   "id": "cap_M",
+   "name": "cap",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "cap lower edge",
+   "reused_from": null,
+   "bbox_mm": [
+    50.37,
+    50.38,
+    40.0
+   ],
+   "marks": [
+    "letter M cut into the closed top"
+   ],
+   "bore_mm": 46.45
+  },
+  {
+   "id": "pod_1",
+   "name": "pod 1",
+   "qty": 1,
+   "role": "weight",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pod lids (tug test)",
+   "reused_from": null,
+   "bbox_mm": [
+    35.98,
+    35.99,
+    28.0
+   ],
+   "marks": [
+    "number 1 cut into the bottom"
+   ],
+   "note": "Ø 36 does not fit the 31.7 mm small-parts cylinder; coins sealed inside by the adult; pods 1 and 2 differ only in the number cut into the bottom"
+  },
+  {
+   "id": "pod_2",
+   "name": "pod 2",
+   "qty": 1,
+   "role": "weight",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pod lids (tug test)",
+   "reused_from": null,
+   "bbox_mm": [
+    35.98,
+    35.99,
+    28.0
+   ],
+   "marks": [
+    "number 2 cut into the bottom"
+   ],
+   "note": "Ø 36 does not fit the 31.7 mm small-parts cylinder; coins sealed inside by the adult; pods 1 and 2 differ only in the number cut into the bottom"
+  },
+  {
+   "id": "lid",
+   "name": "lid",
+   "qty": 2,
+   "role": "seal",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": "pod (glued with a full ring, wrapped in cling film and tape)",
+   "inspect_each_session": true,
+   "inspect_what": "lid glue ring",
+   "reused_from": null,
+   "bbox_mm": [
+    35.98,
+    35.99,
+    4.0
+   ],
+   "marks": []
+  }
+ ],
+ "variants": [
+  {
+   "id": "cap_S",
+   "name": "S cap",
+   "for": "the cap slides down by itself (too loose)",
+   "fix_regex": "S cap",
+   "qty_default": 0,
+   "bore_mm": 46.35,
+   "bbox_mm": [
+    50.37,
+    50.38,
+    40.0
+   ],
+   "marks": [
+    "letter S cut into the closed top"
+   ]
+  },
+  {
+   "id": "cap_L",
+   "name": "L cap",
+   "for": "the cap will not slide on (too tight)",
+   "fix_regex": "L cap",
+   "qty_default": 0,
+   "bore_mm": 46.55,
+   "bbox_mm": [
+    50.37,
+    50.38,
+    40.0
+   ],
+   "marks": [
+    "letter L cut into the closed top"
+   ]
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "coins",
+    "qty": "about 91 g in all (model estimate, oracle coins_g_total), until the tube reads 157-163 g; coins 22-32 mm across (20-cent euro or larger); heavier coins or steel washers if the pods are full and it is still under 157 g; adult only, sealed in for good (about 3 EUR)"
+   },
+   {
+    "item": "a kitchen scale",
+    "qty": "1 (adult sets the weight; 9-12 weighs the tube)"
+   },
+   {
+    "item": "tape",
+    "qty": "clear plastic sticky tape, about 2 m, so the mark reads through it; not paper tape (water soaks through)"
+   },
+   {
+    "item": "white glue",
+    "qty": "a few drops (adult)"
+   },
+   {
+    "item": "cling film",
+    "qty": "2 small pieces (adult)"
+   },
+   {
+    "item": "paper",
+    "qty": "kitchen paper or old newspaper, a few sheets: dries the tube and cap edge before re-taping; under the bowl or sink edge for spills (fx-FL-2-2: no towel)"
+   },
+   {
+    "item": "water",
+    "qty": "the kitchen sink (or a plastic washing-up bowl), about 15 cm deep; never glass"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencil",
+    "why": "write the guess (or say it)"
+   },
+   {
+    "item": "markers",
+    "why": "darken the marks"
+   },
+   {
+    "item": "journey map (A3 or 2 x A4)",
+    "why": "mark circle 8"
+   },
+   {
+    "item": "coloured pencils or markers",
+    "why": "map and page 12"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "store the pods"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "mass_total",
+   "what": "finished tube with both pods, cap and one turn of tape on the kitchen scale (adult's target)",
+   "unit": "g",
+   "planned": 160,
+   "tolerance": 3.0,
+   "booklet_regex": "(?i)about (\\d{3}) g",
+   "page": 8
+  },
+  {
+   "id": "v_in",
+   "what": "scale reading at the cap edge, cap pushed fully in",
+   "unit": "ml",
+   "planned": 142,
+   "tolerance": 4.0,
+   "booklet_regex": "(?i)cap in[^.]{0,40}about (\\d{3}) ml",
+   "page": 8
+  },
+  {
+   "id": "v_out",
+   "what": "scale reading at the cap edge, cap at the top mark",
+   "unit": "ml",
+   "planned": 180,
+   "tolerance": 4.0,
+   "booklet_regex": "(?i)cap out[^.]{0,40}about (\\d{3}) ml",
+   "page": 8
+  },
+  {
+   "id": "switch_lo",
+   "what": "lower end of the expected change-over range (sinks below, floats above)",
+   "unit": "ml",
+   "planned": 155,
+   "tolerance": 3.0,
+   "booklet_regex": "(?i)between about (\\d{3}) and \\d{3} ml",
+   "page": 8
+  },
+  {
+   "id": "switch_hi",
+   "what": "upper end of the expected change-over range",
+   "unit": "ml",
+   "planned": 165,
+   "tolerance": 3.0,
+   "booklet_regex": "(?i)between about \\d{3} and (\\d{3}) ml",
+   "page": 8
+  }
+ ],
+ "measurements_note": "planned values from experiments/FL-2/model.py (expected.md); Stage 2A computes v_in, v_out from the CAD and sets mass_total = midpoint rounded to 5 g; the switch range is mass_total ± 5 ml (model spread about ± 3 ml plus reading).",
+ "failure_rows": [
+  {
+   "id": "leak_seam",
+   "symptom": "It only just floats, then sinks after a minute",
+   "recovery": "Take it out; empty and dry any water inside; a new turn of tape pressed flat all round; try again",
+   "fix_regex": "(?i)sinks after a (minute|while)",
+   "designed_failure": true
+  },
+  {
+   "id": "drifts",
+   "symptom": "It goes down or up only slowly, then stops at the bottom or the top",
+   "recovery": "That is normal near the change-over. Write what it did at 15 (sinks slowly or floats slowly) and find the two marks where the result changes (page 8, under the Logbook: met in the hunt, not before it; fx-FL-2-3, judges M r3 #8, C r3 #18, N r3 #19)",
+   "fix_regex": "(?i)goes down or up only slowly",
+   "designed_failure": true
+  },
+  {
+   "id": "cap_tight",
+   "symptom": "Cap won't slide on",
+   "recovery": "Ask a grown-up to print the L cap",
+   "fix_regex": "L cap",
+   "variant": "cap_L"
+  },
+  {
+   "id": "cap_loose",
+   "symptom": "Cap slides down by itself",
+   "recovery": "One turn of tape round the tube under the cap edge, or ask a grown-up to print the S cap",
+   "fix_regex": "S cap",
+   "variant": "cap_S"
+  },
+  {
+   "id": "tipped",
+   "symptom": "Tube floats tipped over",
+   "recovery": "Push both pods to the bottom before the cap goes on; tipped still counts as floats",
+   "fix_regex": "(?i)floats tipped"
+  },
+  {
+   "id": "bubbles",
+   "symptom": "Bubbles stick to the tube",
+   "recovery": "Tap it gently under the water",
+   "fix_regex": "(?i)bubbles"
+  },
+  {
+   "id": "water_inside",
+   "symptom": "Water inside the tube",
+   "recovery": "Dry it, new tape pressed flat; still leaks: a grown-up prints a new tube",
+   "fix_regex": "(?i)water inside"
+  },
+  {
+   "id": "numbers",
+   "symptom": "(9-12) The numbers and the result disagree",
+   "recovery": "Read right at the cap edge, at eye height; check the scale shows 0 and weigh again",
+   "fix_regex": "(?i)at the cap edge"
+  },
+  {
+   "id": "pod_loose",
+   "symptom": "A pod feels wet, or its lid moves when tugged",
+   "recovery": "Stop; give it to the grown-up",
+   "fix_regex": "(?i)lid moves"
+  },
+  {
+   "id": "too_light",
+   "symptom": "Cap in, but it floats",
+   "recovery": "The tube is too light: the grown-up weighs it (about 160 g) and fills new pods with more coins",
+   "fix_regex": "(?i)Cap in, but it floats"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/FL-2/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "supervision",
+   "page": 2,
+   "regex": "(?i)Stay (beside the water )?for the whole session",
+   "why": "judge F; GUIDANCE 7.1, water"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential:.{0,120}Optional, another day",
+   "why": "judge K/N (BUILDER rule 17)"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)(Need a pause|Pause)\\?.{0,30}After Build it",
+   "why": "judge N (BUILDER rule 17)"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)Printing is a grown-?\\s?up job",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "judge B/F: post-print clean-up"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?is)Test fit \\(2 min.{0,80}right after printing.{0,300}L cap.{0,120}S cap",
+   "why": "judge N/K; BUILDER 1.3, rule 17"
+  },
+  {
+   "id": "leak_test",
+   "page": 2,
+   "regex": "(?i)Leak test",
+   "why": "judge K: empty tube tested in the water before session day"
+  },
+  {
+   "id": "mark_darken",
+   "page": 2,
+   "regex": "(?i)marker over the (raised )?marks",
+   "why": "BUILDER rule 17: marks on single-colour prints"
+  },
+  {
+   "id": "coins_sealed",
+   "page": 2,
+   "regex": "(?is)coins.{0,120}glue.{0,80}full ring.{0,120}cling film",
+   "why": "judge F: coins captive"
+  },
+  {
+   "id": "target_weight",
+   "page": 2,
+   "regex": "(?i)until the whole tube weighs (about )?\\d{3} g",
+   "why": "judge K: the adult sets the weight"
+  },
+  {
+   "id": "tug_lids",
+   "page": 2,
+   "regex": "(?i)Tug every lid",
+   "why": "judge F"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "regex": "(?i)Coins are small parts",
+   "why": "judge F; GUIDANCE 7.3"
+  },
+  {
+   "id": "under3",
+   "page": 2,
+   "regex": "(?i)Younger children in the house",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "inspect",
+   "page": 2,
+   "regex": "(?i)Check before every session",
+   "why": "judge F; GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 2,
+   "regex": "(?i)broken bit.{0,40}bin",
+   "why": "judge F; GUIDANCE 7.3"
+  },
+  {
+   "id": "water_plastic",
+   "page": 2,
+   "regex": "(?i)plastic.{0,60}never glass",
+   "why": "judge F: liquids rule"
+  },
+  {
+   "id": "cleanup_keep",
+   "page": 2,
+   "regex": "(?i)Clean-up.{0,160}let the water out",
+   "why": "judge F/K; GUIDANCE 7.3"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 2,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N; BOOKLET_TEMPLATE p2"
+  },
+  {
+   "id": "link_back",
+   "page": 2,
+   "regex": "(?i)What did the balance tell us",
+   "why": "judge H/N: link-back prompt in the adult block"
+  },
+  {
+   "id": "names_p3",
+   "page": 3,
+   "regex": "(?i)Teo.{0,200}Pia.{0,200}Mira|Mira.{0,200}Teo.{0,200}Pia",
+   "why": "HUMAN_DIRECTIVES 12: names spoken by p4"
+  },
+  {
+   "id": "recall",
+   "page": 4,
+   "regex": "(?i)balance goes down on the heavier side",
+   "why": "judge H; BUILDER rule 9"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "regex": "(?i)Guess first",
+   "why": "BOOKLET_TEMPLATE; judge G"
+  },
+  {
+   "id": "try_first_hover",
+   "page": 8,
+   "regex": "(?i)Try it 3: can it stay in the middle\\?",
+   "why": "productive failure: reader meets it first (GUIDANCE 3.1 beat 5); fx-FL-2-1: a question, not a promise (E49, R85, C105); 'nearly hover' is an answer token"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 7,
+   "regex": "(?i)If it doesn't work",
+   "why": "judge K"
+  },
+  {
+   "id": "expect",
+   "page": 8,
+   "regex": "(?i)What to expect",
+   "why": "judge K/N: ranges for the adult only"
+  },
+  {
+   "id": "rub_out",
+   "page": 9,
+   "regex": "(?i)What did it teach you",
+   "why": "BUILDER rule 3; STORY_BIBLE Mira arc 2"
+  },
+  {
+   "id": "resolution",
+   "page": 10,
+   "regex": "(?is)can't make it lighter.{0,300}bigger",
+   "why": "BUILDER rule 1"
+  },
+  {
+   "id": "show_someone",
+   "page": 11,
+   "regex": "(?i)Show it to someone you choose",
+   "why": "judge C"
+  },
+  {
+   "id": "mark_map",
+   "page": 11,
+   "regex": "(?i)In circle 8 on your (big )?map",
+   "why": "GUIDANCE 3.2"
+  },
+  {
+   "id": "try_too_one_pod",
+   "page": 11,
+   "regex": "(?i)What if (we take )?one pod (out)?",
+   "why": "Pia owns Try this too (STORY_BIBLE)"
+  },
+  {
+   "id": "spill_paper",
+   "page": 2,
+   "regex": "(?i)wet floor is slippery",
+   "why": "judge F r1 #1, N r1 #40 (fx-FL-2-1)"
+  },
+  {
+   "id": "child_role",
+   "page": 2,
+   "regex": "(?i)The child never opens a pod",
+   "why": "judge F r1 #2 (fx-FL-2-1)"
+  },
+  {
+   "id": "slicer_watertight",
+   "page": 2,
+   "regex": "(?i)wall loops 5, sparse infill 100 %, seam at the back",
+   "why": "judge K r1 #3 (fx-FL-2-1)"
+  },
+  {
+   "id": "leak_test_full",
+   "page": 2,
+   "regex": "(?i)1 cm below the rim.{0,80}sheet of paper",
+   "why": "judge K r1 #4, F r1 #53 (fx-FL-2-1); fx-FL-2-2: paper, not paper towel (B r2 #61)"
+  },
+  {
+   "id": "coins_amount",
+   "page": 2,
+   "regex": "(?is)about \\d{2} g of coins.{0,40}22\\s*[–-]\\s*32 mm",
+   "why": "judge K r1 #6, B r1 #25 (fx-FL-2-1); fx-FL-2-2: 91 g (solid tube and cap, A r2 #15), size range (R r2 #56)"
+  },
+  {
+   "id": "tape_kind",
+   "page": 2,
+   "regex": "(?i)plastic tape, not paper tape",
+   "why": "judge B r1 #26 (fx-FL-2-1)"
+  },
+  {
+   "id": "paper_step",
+   "page": 7,
+   "regex": "(?i)Dry the tube and the cap edge with paper",
+   "why": "judge K r1 #5 (fx-FL-2-1); fx-FL-2-2: paper, no towel (B r2 #16)"
+  },
+  {
+   "id": "too_light_row",
+   "page": 7,
+   "regex": "(?i)Cap in, but it floats",
+   "why": "judge K r1 #6 (fx-FL-2-1)"
+  },
+  {
+   "id": "tape_68",
+   "page": 6,
+   "regex": "(?i)6–8: a grown-up may tear the tape",
+   "why": "judge R r1 #21 (fx-FL-2-1)"
+  },
+  {
+   "id": "say_why_16",
+   "page": 7,
+   "regex": "(?i)Why do you think it did that\\? Say your idea",
+   "why": "judge G r1 #34 (fx-FL-2-1)"
+  },
+  {
+   "id": "scale_intro",
+   "page": 6,
+   "regex": "(?i)Each small mark is 2 ml",
+   "why": "judge G r1 #31, Q r1 #19 (fx-FL-2-1)"
+  },
+  {
+   "id": "choose_step",
+   "page": 8,
+   "regex": "(?i)You choose how far to move the cap",
+   "why": "judge C r1 #38 (fx-FL-2-1)"
+  },
+  {
+   "id": "two_tries",
+   "page": 8,
+   "regex": "(?i)not a number, so two tries check it",
+   "why": "judge H r1 #29 (fx-FL-2-1)"
+  },
+  {
+   "id": "expect_one_pod",
+   "page": 8,
+   "regex": "(?i)One pod out.{0,20}near 100 g",
+   "why": "judge N r1 #41 (fx-FL-2-1)"
+  },
+  {
+   "id": "say_idea_first",
+   "page": 11,
+   "regex": "(?i)Say your idea first",
+   "why": "judge G r1 #34, C r1 #37 (fx-FL-2-1)"
+  },
+  {
+   "id": "exact_push",
+   "page": 11,
+   "regex": "(?i)as hard as the weight of the water the tube pushes aside",
+   "why": "judge M r1 #16 (fx-FL-2-1)"
+  },
+  {
+   "id": "cer_scaffold",
+   "page": 11,
+   "regex": "(?i)Write yours first",
+   "why": "judge G r1 #35 (fx-FL-2-1)"
+  },
+  {
+   "id": "try_too_child",
+   "page": 11,
+   "regex": "(?i)Take pod 2 out",
+   "why": "judge C r1 #39 (fx-FL-2-1)"
+  },
+  {
+   "id": "show_grownup",
+   "page": 11,
+   "regex": "(?is)A grown-?\\s*up stays\\s+by\\s+the\\s+water",
+   "why": "judge F r1 #55 (fx-FL-2-1)"
+  },
+  {
+   "id": "rain_barrel",
+   "page": 2,
+   "regex": "(?i)Rain barrel, fountain, bucket or pond:.{0,60}beside open water.{0,80}never lean in",
+   "why": "judge F r2 #1 (fx-FL-2-2); F r5 #1 (fx-FL-2-5): the page-12 fountain named"
+  },
+  {
+   "id": "pod_stop_wet",
+   "page": 2,
+   "regex": "(?i)Stop\\*{0,2} if a pod feels wet or its lid moves",
+   "why": "judge K r2 #3, F r2 #28 (fx-FL-2-2): not a rattle"
+  },
+  {
+   "id": "coins_fallback",
+   "page": 2,
+   "regex": "(?i)still under 157 g\\? Heavier coins.{0,40}washers",
+   "why": "judge K r2 #5 (fx-FL-2-2)"
+  },
+  {
+   "id": "coins_window",
+   "page": 2,
+   "regex": "(?is)about 160 g\\s*\\(157\\s*[–-]\\s*163 g\\)",
+   "why": "judge K r2 #32 (fx-FL-2-2)"
+  },
+  {
+   "id": "tape_clear",
+   "page": 2,
+   "regex": "(?i)Clear plastic tape, not paper tape",
+   "why": "judge K r2 #6 (fx-FL-2-2)"
+  },
+  {
+   "id": "spill_paper_under",
+   "page": 2,
+   "regex": "(?i)paper under the bowl or sink edge",
+   "why": "judges B r2 #16, F, N (fx-FL-2-2, brief decision 1)"
+  },
+  {
+   "id": "nobody_drinks",
+   "page": 2,
+   "regex": "(?i)nobody drinks",
+   "why": "judge F r2 #29 (fx-FL-2-2)"
+  },
+  {
+   "id": "say_or_write_8",
+   "page": 7,
+   "regex": "(?i)9–12: or write it in the Logbook",
+   "why": "judge B r2 #18 (fx-FL-2-2)"
+  },
+  {
+   "id": "say_or_write_row",
+   "page": 8,
+   "regex": "(?i)Say or write one row for every test",
+   "why": "judge B r2 #18 (fx-FL-2-2)"
+  },
+  {
+   "id": "upside_down_expect",
+   "page": 8,
+   "regex": "(?is)Grown-up only\\..{0,200}floats with the top of the cap",
+   "why": "judges N r2 #26, C r2 #71, M r2 #42 (fx-FL-2-2): results for the adult only, upside down"
+  },
+  {
+   "id": "top_mark_sinks",
+   "page": 8,
+   "regex": "(?i)At the top mark, but it sinks\\?",
+   "why": "judges K r2 #4, N r2 #27 (fx-FL-2-2): grown-up only (rule 2)"
+  },
+  {
+   "id": "all_under_water",
+   "page": 11,
+   "regex": "(?i)When the tube is all under water, that is about 1 g for every ml",
+   "why": "judge M r2 #12 (fx-FL-2-2)"
+  },
+  {
+   "id": "cer_notice",
+   "page": 11,
+   "regex": "(?is)Look at your two change-\\s*over\\s+numbers\\s+and\\s+your\\s+grams\\.\\s+What\\s+do\\s+you\\s+notice\\?",
+   "why": "judge G r2 #23 (fx-FL-2-2)"
+  },
+  {
+   "id": "cer_mira",
+   "page": 11,
+   "regex": "(?i)Mira:.{0,20}It sank cap in and floated at 180",
+   "why": "judge G r2 #24 (fx-FL-2-2)"
+  },
+  {
+   "id": "check_idea",
+   "page": 11,
+   "regex": "(?i)Check your idea:",
+   "why": "judge G r2 #23 (fx-FL-2-2)"
+  },
+  {
+   "id": "map_own_results",
+   "page": 11,
+   "regex": "(?i)Draw one where it went with the cap in\\. Draw one where it went at the top mark",
+   "why": "judge H r2 #22 (fx-FL-2-2)"
+  },
+  {
+   "id": "fountain_drift",
+   "page": 12,
+   "regex": "(?i)Can you find one that drifts in the middle\\?",
+   "why": "judge M r2 #13 (fx-FL-2-2)"
+  },
+  {
+   "id": "fountain_heading",
+   "page": 12,
+   "regex": "(?i)Find and count in the fountain picture",
+   "why": "judges R r2 #55, E r2 #63 (fx-FL-2-2)"
+  },
+  {
+   "id": "fish_bag",
+   "page": 12,
+   "regex": "(?i)More air makes the bag bigger, so the fish rises",
+   "why": "judge E r2 #62 (fx-FL-2-2)"
+  },
+  {
+   "id": "call_key_slowly",
+   "page": 7,
+   "regex": "(?is)At 15, where is it\\?.{0,60}sinks.{0,40}floats.{0,120}slowly",
+   "why": "judge K r3 #1 (fx-FL-2-3): the call is defined so a child can observe it"
+  },
+  {
+   "id": "logbook_slowly",
+   "page": 8,
+   "regex": "(?i)sinks / floats / sinks slowly / floats slowly",
+   "why": "judge K r3 #1 (fx-FL-2-3): Logbook column without 'drifts'"
+  },
+  {
+   "id": "hunt_question",
+   "page": 8,
+   "regex": "(?i)Did it stay in the middle\\?",
+   "why": "judge K r3 #1 (fx-FL-2-3): Try it 3 has an observable answer"
+  },
+  {
+   "id": "water_check_14",
+   "page": 7,
+   "regex": "(?is)Cap\\s+off\\.\\s+Tip\\s+out\\s+any\\s+water\\.\\s+Dry\\s+the\\s+tube\\s+and\\s+the\\s+cap\\s+edge\\s+with\\s+paper\\..{0,10}Cap\\s+back\\s+on\\.\\s*\\(?6–\\s*8:\\s+a\\s+grown-?\\s*up\\s+may\\s+help",
+   "why": "judge K r3 #2 (fx-FL-2-3): water check before the cap moves, with the 6–8 help line"
+  },
+  {
+   "id": "hunt_slow_row",
+   "page": 8,
+   "regex": "(?is)It goes down or up only slowly, then stops at the bottom or the top\\?.{0,10}That is normal near the change-over",
+   "why": "judges M r3 #8, C r3 #18, N r3 #19 (fx-FL-2-3): on page 8 under the Logbook, not on page 7"
+  },
+  {
+   "id": "expect_never_still",
+   "page": 8,
+   "regex": "(?is)sinks or rises slowly \\(a few cm per second\\).{0,120}never stays still in the middle",
+   "why": "judge M r3 #9 (fx-FL-2-3)"
+  },
+  {
+   "id": "check_idea_slow",
+   "page": 11,
+   "regex": "(?is)it\\s+sinks\\s+or\\s+rises\\s+only\\s+slowly:\\s+nearly\\s+hover\\.\\s+To\\s+stay\\s+still,\\s+they\\s+must\\s+match\\s+to\\s+a\\s+tiny\\s+part\\s+of\\s+a\\s+gram",
+   "why": "judge M r3 #10 (fx-FL-2-3)"
+  },
+  {
+   "id": "step20_68",
+   "page": 8,
+   "regex": "(?is)6–\\s*8:\\s+a\\s+grown-?\\s*up\\s+may\\s+set\\s+it",
+   "why": "judge R r3 #12 (fx-FL-2-3)"
+  },
+  {
+   "id": "ask_small_mark",
+   "page": 2,
+   "regex": "(?is)step\\s+in\\s+only\\s+for\\s+a\\s+stiff\\s+cap,\\s+setting\\s+the\\s+cap\\s+on\\s+a\\s+mark\\s+\\(6–\\s*8\\)",
+   "why": "judge R r3 #12 (fx-FL-2-3); wording R r6 #2 (fx-FL-2-6)"
+  },
+  {
+   "id": "fix_gate_p7",
+   "page": 7,
+   "regex": "(?i)Grown-up: read a tip only when it happens",
+   "why": "judge N r3 #19 (fx-FL-2-3)"
+  },
+  {
+   "id": "under3_cracked_pod",
+   "page": 2,
+   "regex": "(?is)Younger children in the house \\(under 3\\).{0,60}A cracked pod can let out its coins.{0,40}closed pot, out of their reach.{0,40}broken bit straight in the bin",
+   "why": "judge F r4 #1 (fx-FL-2-4)"
+  },
+  {
+   "id": "leak_reprint_what",
+   "page": 2,
+   "regex": "(?i)Wet spots\\? Reprint with flow \\+5 %, slower walls",
+   "why": "judge K r4 #5 (fx-FL-2-4), K r5 #2 (fx-FL-2-5): the reprint names the real fix (print_notes Water-tightness), not the settings already used"
+  },
+  {
+   "id": "leak_reprint_p7",
+   "page": 7,
+   "regex": "(?i)Still leaks with good tape\\? A grown-up reprints the tube \\(page 2: flow \\+5 %, slower walls",
+   "why": "judge K r5 #3 (fx-FL-2-5): the p7 recovery points to the real fix"
+  },
+  {
+   "id": "p10_taped_on",
+   "page": 10,
+   "regex": "(?i)Pia's empty bottle is taped on\\. Ines lowers it in",
+   "why": "judge R r5 #10 (fx-FL-2-5): taping stated plainly (comic-5.svg caption)"
+  },
+  {
+   "id": "p10_plastic_fish",
+   "page": 10,
+   "regex": "(?i)holds a plastic fish",
+   "why": "judge R r5 #9, E r5 #13 (fx-FL-2-5): not a live fish (comic-5.svg caption)"
+  },
+  {
+   "id": "step15_adult_set",
+   "page": 7,
+   "regex": "(?s)15\\.\\W*\\s*Slide\\s+the\\s+cap\\s+out\\s+to\\s+the\\s+top\\s+mark,\\s+180\\.\\s+No\\s+further\\.\\s*(?:<span[^>]*>)?\\(6–\\s*8:(?:</span>)?\\s*a\\s+grown-\\s*up\\s+may\\s+set\\s+it\\.\\)",
+   "why": "judge R r6 #2 (fx-FL-2-6): adult alternative on step 15 like 14, 16, 20"
+  },
+  {
+   "id": "p3_cork_bubble",
+   "page": 3,
+   "regex": "(?i)A cork floats\\. A stone sinks\\.",
+   "why": "judge R r6 #3 (fx-FL-2-6): generic statement, comic-1 panel 1 bubble"
+  },
+  {
+   "id": "why_arrow_key",
+   "page": 11,
+   "regex": "(?s)↓.{0,6}same weight.{0,200}↑.{0,6}bigger push up",
+   "why": "judge D r4 #3 (fx-FL-2-4): arrow shape and colour key on the bold words (why.svg: down arrows #b35900, up arrows #0b4f8a)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "choice_set_rule": "Cards A, B, C show the same tube drawn the same size in the same water: A at the top with its cap above the surface (float), B in the middle (hover), C on the bottom (sink); letters and a one-word label only; the cap position is not drawn differently between cards.",
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover picture",
+    "explorers_question",
+    "facts strip",
+    "POE icons"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom tiles",
+    "print_pack",
+    "needed_row",
+    "nice_row",
+    "supervision",
+    "essential_optional",
+    "pause_point",
+    "printer_adult",
+    "clear_prints",
+    "test_fit",
+    "leak_test",
+    "mark_darken",
+    "coins_sealed",
+    "target_weight",
+    "tug_lids",
+    "small_parts",
+    "under3",
+    "inspect",
+    "bin_broken",
+    "water_plastic",
+    "cleanup_keep",
+    "ask_dont_tell",
+    "link_back"
+   ],
+   "optional": [
+    "why 160 g (priority 1)",
+    "S/L cap print time (priority 2)",
+    "decoration note (priority 3)"
+   ]
+  },
+  "3": {
+   "required": [
+    "panels 1-4: barrel, submarine on the bottom, sealed, Pia's little bottle",
+    "names_p3"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "panels 5-8: Hum Room, Ines's question, recall, cap-in baseline sinks like the submarine, same pods"
+   ],
+   "optional": [
+    "Coil reaction (priority 1)"
+   ]
+  },
+  "5": {
+   "required": [
+    "panels 9-12: Guess-then-Go, three guesses held by the guessers, hand-off",
+    "guess_first"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "Build it steps 1-5 with parts strip xN",
+    "If it doesn't work (building): cap rows (fx-FL-2-2)"
+   ],
+   "optional": [
+    "9-12 weigh step (priority 1)"
+   ]
+  },
+  "7": {
+   "required": [
+    "Try it 1 cap in",
+    "Try it 2 cap out (result hidden)",
+    "if_it_doesnt_work"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "try_first_hover",
+    "9-12 Logbook with Mira's first row",
+    "expect",
+    "pointer to the page-7 fix box",
+    "hunt slow row under the Logbook (fx-FL-2-3)"
+   ],
+   "optional": [
+    "9-12 repeat note (priority 1)"
+   ]
+  },
+  "9": {
+   "required": [
+    "panels 13-16: reveal, rub_out, Teo vs hover, the hunt drifts"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "panels 17-20: Teo spots the leak, resolution, submarine comes up, next pull"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "congratulations",
+    "mark_map",
+    "why diagrams (two)",
+    "why <= 2 sentences",
+    "9-12 CER",
+    "try_too_one_pod",
+    "show_someone"
+   ],
+   "optional": [
+    "choose your own mark (priority 1)"
+   ]
+  },
+  "12": {
+   "required": [
+    "everyday life 4 tiles",
+    "activity C find and count, courtyard fountain"
+   ],
+   "optional": []
+  }
+ },
+ "page12": {
+  "type": "C",
+  "scene": "courtyard fountain",
+  "what": "find and count: what floats, what sank, and the one thing that drifts in the middle (three tally rows; fx-FL-2-2, M r2 #13)"
+ },
+ "depends_on": [
+  {
+   "quantity": "V_IN_ML cap-in outside size (CAD 141.9 ml; the cap edge sits on the 142 tick) and the lowest scale number (140)",
+   "used_in": [
+    "p7 Try it 1 figure",
+    "p8 Logbook example row",
+    "p8 What to expect",
+    "cad/oracle.json v_in",
+    "model.py v_in_ml"
+   ]
+  },
+  {
+   "quantity": "V_OUT_ML top-mark outside size (CAD 179.9 ml; the long 180 tick is the top mark, cap travel 22.9 mm, 14.7 mm overlap kept)",
+   "used_in": [
+    "p7 Try it 2 figure",
+    "p8 What to expect",
+    "p11 why diagram",
+    "cad/oracle.json v_out",
+    "model.py"
+   ]
+  },
+  {
+   "quantity": "TARGET_MASS_G (160 g: middle of the scale in grams of water, rounded to 5 g; cad/oracle.json mass_total)",
+   "used_in": [
+    "p2 target_weight",
+    "p8 Logbook example",
+    "p8 What to expect",
+    "switch range",
+    "model.py mass_g"
+   ]
+  },
+  {
+   "quantity": "CUP_OD (ml per mm) and MARK_STEP_ML",
+   "used_in": [
+    "p8 hunt step size",
+    "scale figures p6-p8",
+    "model.py area_mm2"
+   ]
+  },
+  {
+   "quantity": "CAP_BORE_S/M/L",
+   "used_in": [
+    "p2 test_fit",
+    "p7/p8 If it doesn't work",
+    "print_notes.md"
+   ]
+  },
+  {
+   "quantity": "POD_OD, POD_BORE",
+   "used_in": [
+    "p2 small_parts and coins size",
+    "A1MINI_FITS (meets: bought: coins)",
+    "spec §9"
+   ]
+  },
+  {
+   "quantity": "overall height with the cap out",
+   "used_in": [
+    "p2 water depth 'about 15 cm'",
+    "p7 figure"
+   ]
+  },
+  {
+   "quantity": "CAP_TRAVEL (top mark, 13 mm overlap)",
+   "used_in": [
+    "p7 'no further than the top mark'",
+    "scale figures"
+   ]
+  },
+  {
+   "quantity": "pod numbers (cut into the pod bottoms) and the pod_1 / pod_2 split",
+   "used_in": [
+    "p2 bom tiles 'pod 1', 'pod 2'",
+    "p6 Build steps 1-2",
+    "cad/parts.json"
+   ]
+  },
+  {
+   "quantity": "scale marks are cut, not raised (MARK_DEPTH 0.6)",
+   "used_in": [
+    "p2 mark_darken ('marker over the marks')",
+    "scale figures p6-p8",
+    "cad/features.json tick_* / number_*"
+   ]
+  }
+ ],
+ "glossary": {
+  "pod": [
+   "cartridge",
+   "ballast",
+   "capsule",
+   "canister"
+  ],
+  "tube": [
+   "cup",
+   "body"
+  ],
+  "cap": [
+   "sleeve"
+  ],
+  "cap edge": [
+   "rim",
+   "lip",
+   "bottom edge",
+   "read line"
+  ],
+  "mark": [
+   "tick",
+   "line",
+   "notch"
+  ],
+  "size": [
+   "bigness",
+   "capacity",
+   "space inside"
+  ],
+  "weight": [
+   "heaviness",
+   "mass"
+  ],
+  "push up": [
+   "upthrust",
+   "buoyancy",
+   "buoyant force",
+   "lift"
+  ],
+  "hover": [
+   "suspended",
+   "neutral buoyancy",
+   "hang still"
+  ],
+  "change-over": [
+   "switch point",
+   "tipping point",
+   "threshold"
+  ]
+ },
+ "glossary_note": "9-12 blocks may use 'grams' and 'ml' (units); 'volume' and 'mass' are not used in child text (one word per idea: size, weight). 'evidence' only for what was observed. 'lid' is the pod's lid only, never the cap. 'weight' is the term for the weight idea (not banned for pod); 'can' (verb), 'bottle' (Pia's little bottle, the next-pull bottle), 'top' (the top mark) and 'lid' (the pod's lid part) are ordinary words in this booklet and are not banned (s2b-FL-2).",
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "a day or more before the session",
+   "regex": "(?i)Printing is a grown-?\\s?up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit_cap",
+   "when": "right after printing, so a reprint is done before session day (2 min)",
+   "regex": "(?i)Test fit \\(2 min"
+  },
+  {
+   "id": "leak_test",
+   "when": "right after printing (3 min)",
+   "regex": "(?i)Leak test"
+  },
+  {
+   "id": "mark_darken",
+   "when": "the evening before, if the print is one colour (3 min)",
+   "regex": "(?i)marker over the (raised )?marks"
+  },
+  {
+   "id": "pods_fill_glue",
+   "when": "the evening before; the glue dries overnight (10 min)",
+   "regex": "(?i)until the whole tube weighs"
+  },
+  {
+   "id": "pods_wrap",
+   "when": "session day, before the child joins (3 min)",
+   "regex": "(?i)cling film"
+  },
+  {
+   "id": "tug_lids",
+   "when": "session day, before the child joins",
+   "regex": "(?i)Tug every lid"
+  },
+  {
+   "id": "fill_water",
+   "when": "session day, just before the start",
+   "regex": "(?i)about 15 cm deep"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential:"
+  },
+  {
+   "id": "pause_point",
+   "when": "during the session",
+   "regex": "(?i)(Need a pause|Pause)\\?"
+  },
+  {
+   "id": "keep_parts",
+   "when": "after the session",
+   "regex": "(?i)keep the tube, cap and pods"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "same_weight",
+   "text": "Same pods, so the same weight pulls down at every mark.",
+   "true_for": [
+    "cap_in",
+    "cap_out",
+    "change_over"
+   ],
+   "false_for": [
+    "one_pod (Try this too: a different weight)"
+   ]
+  },
+  {
+   "id": "push_size",
+   "text": "The more of the tube is under the water, the harder the water pushes up.",
+   "true_for": [
+    "cap_in",
+    "cap_out",
+    "change_over",
+    "one_pod"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_68",
+   "text": "Same pods, so the same weight pulls down at each mark. The bigger tube pushes more water aside: a bigger push up.",
+   "true_for": [
+    "cap_in vs cap_out with the same pods, both fully under water"
+   ],
+   "false_for": [],
+   "note": "for a floating tube the push equals its weight; the sentence compares the two tubes fully under water (the moment of letting go)"
+  },
+  {
+   "id": "why_912",
+   "text": "The water pushes up as hard as the weight of the water the tube pushes aside. That is about 1 g for every ml of the tube's size. It sinks when its grams are more than its ml and floats when they are fewer.",
+   "true_for": [
+    "cap_in",
+    "cap_out",
+    "change_over",
+    "one_pod"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "hover",
+   "text": "Near the mark where the ml equal the grams, it sinks or rises only slowly: nearly hover. To stay still, they must match to a tiny part of a gram.",
+   "true_for": [
+    "change_over"
+   ],
+   "false_for": [
+    "cap_in",
+    "cap_out"
+   ],
+   "note": "fx-FL-2-3 (judge M r3 #10): the tube does not keep drifting in the middle; near the change-over it sinks or rises slowly and still ends at the bottom or the top"
+  }
+ ],
+ "contract_log": [
+  "s1-FL-2 (2026-11-27): first contract, from the stage-1 spec",
+  "s2b-FL-2 (2026-11-27): glossary: removed 'weight' from pod, 'can' and 'bottle' from tube, 'top' and 'lid' from cap (each collides with a required word: the weight idea, can't in the resolution regex, Pia's little bottle setup, the top mark, the pod's lid part); science_statements.why_68 split into two sentences (14 words > the 6-8 cap of 12); failure_rows.leak_seam recovery 'Lift it out' -> 'Take it out' ('lift' is banned for push up).",
+  "s2a-FL-2 (2026-11-27): parts from the as-built CAD: part 'pod' (qty 2) split into 'pod_1' (name 'pod 1', qty 1) and 'pod_2' ('pod 2', qty 1), the number cut into each pod's bottom (identical pods cannot carry different numbers in one file); the tube's scale is cut 0.6 mm deep, not raised (the cap slides over it); the top mark is the long 180 tick (v_out 179.9 ml, cap-in edge on the 142 tick); bboxes, marks and depends_on updated; lid 36 x 4.0 with a hollow plug.",
+  "fx-FL-2-1 (2026-11-27): try_first_hover regex follows the new page-8 title (a question; 'nearly hover' is an answer token); next_pull text (the bottle and fish named first, R22); home: towel added to Needed (K5), coins 97 g / 20-cent or larger (K6, B25), tape kind (B26); science_statements why_68 (two sentences, E50) and why_912 (exact, M16); measurements v_in/v_out planned from the oracle (142/180); failure row too_light (K6); required_lines added for every blocking fix of round 1 (regression ledger).",
+  "fx-FL-2-2 (2026-11-27): towel -> paper (B r2 #16), water tile = the sink (B #17), clear tape (K #6), coins 91 g / 157-163 g window / heavier coins or washers (A #15, K #5, K #32), pod stop = wet or lid moves (K #3), page-6 build fix box, page-8 rows moved to page 7, page-8 results upside down for the adult (N #26), page 12 drift (M #13); 19 regression lines added",
+  "fx-FL-2-3 (2026-11-27): judge K r3 #1-#2, M r3 #8-#11, R r3 #12, C/N r3 (drift row moved to p8): failure_rows.drifts reworded (fix_regex 'goes down or up only slowly'), science_statements.hover = M r3 #10; ten required_lines added (call_key_slowly ... fix_gate_p7)",
+  "fx-FL-2-4 (2026-11-27): required_lines under3_cracked_pod, leak_reprint_what, why_arrow_key; figure rules: try-14.svg is a 2x2 strip (cap off / tip over sink / paper on rim / cap on), why.svg long tube lifted off the floor, comic-3 panel 9 tube box free of bubbles and tails",
+  "fx-FL-2-5 (2026-11-27): F r5 #1 fountain in the open-water rule (rain_barrel regex); K r5 #2-#3 leak recovery = flow +5 %, slower walls (leak_reprint_what regex, leak_reprint_p7); R r5 #9-#10 p10 captions (p10_taped_on, p10_plastic_fish); next_pull text follows the new caption"
+ ]
+}

@@ -1,0 +1,436 @@
+[
+ {
+  "file": "step-1.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "no_new_parts_reason": "home items only: plastic bottle x1 and about 1 litre of water (strip shows them)",
+  "home_items": [
+   {
+    "item": "plastic bottle",
+    "qty": 1
+   },
+   {
+    "item": "water",
+    "qty": "about 1 litre"
+   }
+  ],
+  "arrows": [
+   {
+    "target": "bottle.mouth",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "hides": "nothing to hide: no swirl, no flow between bottles"
+ },
+ {
+  "file": "step-2.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "no_new_parts_reason": "home item only: tape (strip shows it)",
+  "home_items": [
+   {
+    "item": "tape",
+    "qty": "2 turns"
+   }
+  ],
+  "arrows": [
+   {
+    "target": "bottle.thread (turning arrow round it)",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "hides": "nothing to hide",
+  "note": "small whole bottle with water (full) + zoom circle on the neck; '2 turns' sign, not xN"
+ },
+ {
+  "file": "step-3.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [
+   {
+    "id": "connector_M",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "connector_M.mouth_bottom -> bottle lip",
+    "tip_gap_mm": 1.0
+   },
+   {
+    "target": "connector_M.grip (turning arrow)",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "hides": "nothing to hide",
+  "note": "bottle shown in part (neck); connector front view, letter M"
+ },
+ {
+  "file": "step-4.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "no_new_parts_reason": "home items only: the empty plastic bottle x1 and tape (strip shows them)",
+  "home_items": [
+   {
+    "item": "plastic bottle (empty)",
+    "qty": 1
+   },
+   {
+    "item": "tape",
+    "qty": "2 turns"
+   }
+  ],
+  "arrows": [
+   {
+    "target": "bottle.thread (turning arrow round it)",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "hides": "nothing to hide",
+  "note": "small whole bottle without water (empty) + zoom circle on the neck; '2 turns' sign, not xN"
+ },
+ {
+  "file": "step-5.svg",
+  "page": 6,
+  "kind": "build",
+  "step": "5",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "no_new_parts_reason": "the empty bottle from step 4 (strip shows it); no new printed part",
+  "arrows": [
+   {
+    "target": "connector_M.mouth_top",
+    "tip_gap_mm": 1.0
+   },
+   {
+    "target": "top bottle (turning arrow)",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "hides": "nothing to hide",
+  "note": "both bottles shown in part; bottom bottle is the full one"
+ },
+ {
+  "file": "ready.svg",
+  "page": 6,
+  "kind": "device",
+  "step": "ready",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "hides": "the pair stands as built, full bottle at the bottom: no flip, no flow, no swirl"
+ },
+ {
+  "file": "try-1.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "1",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "arrows": [
+   {
+    "target": "the pair (flip arrow round the joint)",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "before the flip: full bottle at the bottom; nothing flows yet"
+ },
+ {
+  "file": "try-2.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "2",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "arrows": [],
+  "leaders": [
+   {
+    "label": "hole",
+    "target": "connector_M.hole (axial section from figlib.section)"
+   }
+  ],
+  "hides": "no swirl: the top bottle is full, bubbles in the neck; the inset is the axial section with the hole labelled; no air path drawn, no answer state"
+ },
+ {
+  "file": "try-3.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "3",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "arrows": [],
+  "hides": "the top bottle stays full in the picture: no level, no time shown"
+ },
+ {
+  "file": "try-4.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "4",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "arrows": [],
+  "hides": "three tries, each drawn at the start (full on top)"
+ },
+ {
+  "file": "try-5.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "5",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "arrows": [
+   {
+    "target": "the pair (flip arrow round the joint)",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "hides": "before the flip; nothing flows yet"
+ },
+ {
+  "file": "try-6.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "6",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "arrows": [
+   {
+    "target": "top bottle's top end (flat orbit arrow, not a ring round the bottle)",
+    "tip_gap_mm": 0.5
+   }
+  ],
+  "marks": "five small loop marks = 5 circles; two faint ghost positions of the top bottle on a dashed flat orbit; a crossed-out twist icon (no twisting)",
+  "hides": "the top bottle is drawn full and calm, as the circles begin; nothing about the outcome is shown (the '?' cloud is used from step 7)"
+ },
+ {
+  "file": "try-7.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "arrows": [],
+  "hides": "the top bottle's contents after the swirl are under a '?' cloud"
+ },
+ {
+  "file": "try-8.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "arrows": [],
+  "hides": "under the '?' cloud: no level, no time"
+ },
+ {
+  "file": "try-9.svg",
+  "page": 7,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "arrows": [],
+  "hides": "three swirl tries, the top bottle of each under a '?' cloud"
+ },
+ {
+  "file": "guess-a.svg",
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": null,
+  "hides": "every pair is drawn full on top and calm (no tornado, no level change); only the swirl sign and the icon differ: the joined bottles with the swirl sign, a clock with no hands and a hare (quick)"
+ },
+ {
+  "file": "guess-b.svg",
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": null,
+  "hides": "every pair is drawn full on top and calm (no tornado, no level change); only the swirl sign and the icon differ: the joined bottles with the swirl sign, a clock with no hands and a snail (slow)"
+ },
+ {
+  "file": "guess-c.svg",
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": null,
+  "hides": "every pair is drawn full on top and calm (no tornado, no level change); only the swirl sign and the icon differ: the joined bottles without the swirl sign = the joined bottles with it (the same)"
+ },
+ {
+  "file": "mira-log.svg",
+  "page": 8,
+  "kind": "logbook",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.3,
+  "hides": "Mira's swirl row is under her hand (no swirl number)"
+ },
+ {
+  "file": "why-glug.svg",
+  "page": 11,
+  "kind": "science",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "arrows": [],
+  "shows_answer": true,
+  "min_text_pt": 11.3,
+  "note": "connector cut along its axis from the CAD parameters; on the result page side (p11)"
+ },
+ {
+  "file": "why-tornado.svg",
+  "page": 11,
+  "kind": "science",
+  "parts_in_state": [
+   "connector_M"
+  ],
+  "parts_drawn": [
+   "connector_M"
+  ],
+  "omitted_named_in_caption": [],
+  "arrows": [],
+  "shows_answer": true,
+  "min_text_pt": 11.3,
+  "note": "connector cut along its axis from the CAD parameters; on the result page side (p11)"
+ }
+]

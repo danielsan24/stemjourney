@@ -1,0 +1,920 @@
+# AC-3 — translation units for 'it'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init AC-3 it
+meta:
+  exp_id: AC-3
+  lang: it
+  revised: true
+  stage: passed
+  read_aloud: false
+units:
+- id: s.title
+  kind: title
+  src: The Dancing Pendulums
+  tgt: I pendoli che ballano
+  note: pre-filled from locales/it/map.yaml title.AC-3 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 17 · The stairwell · AC-3 Sound</p>
+  tgt: '<p class="adv">Avventura 17 · La Tromba delle Scale · AC-3 Suono</p>'
+- id: s.p01.02
+  kind: para
+  src: The Dancing Pendulums
+  tgt: I pendoli che ballano
+  note: pre-filled from locales/it/map.yaml title.AC-3 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: 'La domanda dell''esploratore'
+- id: s.p01.04
+  kind: para
+  src: What makes one hanging thing swing faster than another?
+  tgt: 'Che cosa fa oscillare una cosa appesa più veloce di un''altra?'
+- id: s.p02.01
+  kind: para
+  src: <p class="bomlist">stand ×2<br>beam half ×2<br>bob ×6<br>heavy bob ×1<br>gauge ×1</p>
+  tgt: '<p class="bomlist">colonna ×2<br>mezza trave ×2<br>peso ×6<br>peso zavorrato ×1<br>sagoma ×1</p>'
+- id: s.p02.02
+  kind: para
+  src: '**Needed:** string: about 3.5 m, thin (at most 1.5 mm), not stretchy · wooden skewers: 2, straight, 3 to 4 mm thick, at least 24 cm long after a grown-up snips off the points · tape: a little (strings, skewer ends, feet) · a ruler, at least 25 cm long (30 cm is best), straight · a clock or phone timer · child-safe scissors (for you only).'
+  tgt: '**Serve:** spago sottile (al massimo 1,5 mm), non elastico, circa 3,5 m · 2 spiedini di legno dritti, da 3 a 4 mm, lunghi almeno 24 cm senza punte (le taglia un grande) · un po'' di nastro adesivo (spaghi, spiedini, piedi) · un righello dritto da almeno 25 cm (meglio 30 cm) · un orologio o un timer · forbici con punte arrotondate (solo per te).'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p02.03
+  kind: para
+  src: '**Nice to have:** pencil (write, or say it) · journey map, A3 or 2 × A4 (mark circle 17) · coloured pencils or markers (map and page 14) · washers: 2 M8 washers, 16 mm across, at most 1.8 mm thick (the heavy bob, Try this too) · yoghurt pots (keep the parts). Every part has one size: no S, M or L.'
+  tgt: '**Utile:** matita (scrivi o dillo) · mappa del viaggio, A3 o 2 × A4 (cerchio 17) · matite colorate o pennarelli (mappa, pagina 14) · 2 rondelle M8, 16 mm, spesse al massimo 1,8 mm (peso zavorrato) · vasetti di yogurt per i pezzi. Una misura per pezzo: niente S, M o L.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p02.04
+  kind: title
+  src: Grown-up check
+  tgt: 'Controllo dei grandi'
+- id: s.p02.05
+  kind: para
+  src: '**Plan.** Essential: up to page 13. Another day: Try this too, page 14. Pause? After step 8: stop the bobs with the ruler; leave the frame taped down only in a room no child under 3 can get into, or unhook the bobs into their pot and put it up high, out of reach; bin any broken bit straight away. To go on, start at step 9. **Times:** your jobs before the day about 32 min; set-up 2 min; session 35 min (6–8) or 50 min (9–12); clean-up 3 min.'
+  tgt: '**Piano.** Essenziale: fino a pagina 13. Un altro giorno: Prova anche questo (pagina 14). Pausa? Dopo il passo 8: ferma i pesi con il righello; lascia il telaio fissato col nastro solo in una stanza dove nessun bambino sotto i 3 anni può entrare, oppure sgancia i pesi nel loro vasetto e mettilo in alto, fuori dalla portata; butta subito ogni pezzo rotto. Si riprende dal passo 9. **Tempi:** per te prima, circa 32 min; preparazione 2 min; sessione 35 min (6–8) o 50 min (9–12); riordino 3 min.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p02.06
+  kind: para
+  src: '**At least a day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: `dist/print/AC-3/`. Bed 220 mm or more: `bed_220mm/`, 2 plates. A1 mini: `bed_180mm/`, 3 plates.'
+  tgt: '**Almeno un giorno prima: stampare è un compito dei grandi.** Stampa in una stanza aerata; i bambini stanno lontani dalla stampante in funzione. File: `dist/print/AC-3/`. Piatto da 220 mm o più: `bed_220mm/`, 2 piatti. A1 mini: `bed_180mm/`, 3 piatti.'
+- id: s.p02.07
+  kind: para
+  src: '**The heavy bob (5 min), only if you have the 2 washers.** In the slicer, add a pause before the 5.6 mm layer. At the pause, drop both M8 washers flat onto the peg in the heavy bob''s pocket, then resume. Keep your fingers away from the hot nozzle and bed. You handle the loose washers, never the child. No washers? Leave the heavy bob out.'
+  tgt: '**Il peso zavorrato (5 min), solo se hai le 2 rondelle.** Nello slicer, pausa prima dello strato a 5,6 mm. Alla pausa, appoggia le due rondelle M8 piatte sul perno nella tasca del peso zavorrato, poi riprendi. Tieni le dita lontane dall''ugello e dal piatto caldi. Le rondelle sciolte le maneggi tu, mai la ragazza o il ragazzo. Senza rondelle, niente peso zavorrato.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p02.08
+  kind: para
+  src: '**Clear the prints** with your fingers only, no blade: peel off any brim or loose strings; every hole must be open, and no washer may show on the heavy bob.'
+  tgt: '**Pulisci le stampe** solo con le dita, senza lama: stacca ogni bordo o filo sciolto; ogni foro deve essere aperto, e nessuna rondella deve vedersi sul peso zavorrato.'
+- id: s.p02.09
+  kind: para
+  src: '**Check the skewers (2 min), right after printing.** Snip the points off both skewers with the child-safe scissors, so the ends are blunt; bin the points straight away; you do this, never the child. Scissors crush the skewer? Use kitchen scissors, never a blade. Each skewer must stay at least 24 cm long and must not slide through the gauge''s small check hole (too thin: it bends).'
+  tgt: '**Controlla gli spiedini (2 min), subito dopo la stampa.** Taglia le punte dei due spiedini con le forbici con punte arrotondate, così le estremità non pungono; butta subito le punte; lo fai tu, mai la ragazza o il ragazzo. Le forbici schiacciano lo spiedino? Usa forbici da cucina, mai una lama. Ogni spiedino deve restare lungo almeno 24 cm e non deve passare nel piccolo foro di controllo della sagoma (troppo sottile: si piega).'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p02.10
+  kind: para
+  src: '**Test fit (2 min), right after printing.** Push a snipped skewer through each hole of the stands and beam halves: it must slide with a gentle push. Loose: one turn of tape round the skewer there. Tight: never force, cut or sand it; try a thinner skewer, or print that part again. Push the string through a beam hole and hook a bob on a loop of it. **A new part is printed before the next session, never during it.**'
+  tgt: '**Prova i pezzi (2 min), subito dopo la stampa.** Uno spiedino tagliato deve scorrere con una spinta leggera in ogni foro di colonne e mezze travi. Largo: un giro di nastro intorno allo spiedino. Stretto: mai forzare, tagliare o carteggiare; prova uno spiedino più sottile, o ristampa il pezzo. Prova lo spago in un foro della trave e un peso su un suo occhiello. **Un pezzo nuovo si stampa prima della sessione seguente, mai durante.**'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p02.11
+  kind: para
+  src: '**Build the frame (3 min), the day before.** Sit where the child will sit. Push both skewers through the head of a stand, its post at the back: this is the left stand. Slide on a beam half, cleats up, dots 1, 2, 3 facing you; then the second, turned round, dots 4, 5, 6 facing you. Push on the right stand, post at the back. Put a small tape flag on each skewer end.'
+  tgt: '**Monta il telaio (3 min), il giorno prima.** Siediti al posto della ragazza o del ragazzo. Infila i due spiedini nella testa di una colonna, paletto dietro: è la sinistra. Poi una mezza trave, fermacorda in su, puntini 1, 2, 3 verso di te; l''altra, girata, puntini 4, 5, 6 verso di te. Poi la colonna destra, paletto dietro. Bandierina di nastro su ogni estremità.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p02.12
+  kind: para
+  src: '**Set the strings (20 min), the day before.** Cut 6 strings, each 45 cm long. For each number, 1 to 6: tie a small loop, about 1 cm, in the middle of a string. From below, push both ends up through the two holes behind that number''s dots.'
+  tgt: '**Spaghi (20 min), il giorno prima.** Taglia 6 spaghi da 45 cm. Per ogni numero da 1 a 6: occhiello di circa 1 cm a metà spago; da sotto, spingi su i due capi nei fori dietro i suoi puntini.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p03.01
+  kind: para
+  src: Both cleats sit on top of the beam, between the two holes. Wrap each end once, loosely, round the cleat next to its hole. Hook a bob on the loop, slot at the top.
+  tgt: 'I due fermacorda stanno sopra la trave, tra i due fori. Avvolgi ogni estremità una volta, lenta, sul fermacorda vicino. Aggancia un peso all''occhiello, fessura in alto.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p03.02
+  kind: para
+  src: Hold the gauge upright in front of the bob, triangle up, numbers facing you, its top edge flat under the beam. Bend down until your eye is level with line N (about 3 to 9 cm above the table), and look straight through the window. Slide both ends the same amount until line N crosses the middle of the bob's hole. Then wrap each end twice, tight, and tape each wrap down. Unhook the bob. Bin the offcuts straight away.
+  tgt: 'Sagoma dritta davanti al peso (triangolo in su, numeri verso di te), bordo superiore piatto sotto la trave. Abbassati: occhio alla linea N (circa da 3 a 9 cm sopra il tavolo), sguardo dritto nella finestra. Fai scorrere le due estremità della stessa misura finché la linea N passa per il centro del foro. Poi avvolgi ogni estremità due volte, stretta, e fissa ogni giro col nastro. Sgancia il peso. Butta subito gli avanzi.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p03.03
+  kind: para
+  src: '**Check before every session:** the six bob hooks, the twelve cleats, the stands'' skewer holes, the skewers (no splinters), the strings (no fraying) and the heavy bob (no crack, no washer showing). A broken bit: bin it straight away.'
+  tgt: '**Controlla prima di ogni sessione:** i sei ganci dei pesi, i dodici fermacorda, i fori per gli spiedini delle colonne, gli spiedini (niente schegge), gli spaghi (non sfilacciati) e il peso zavorrato (niente crepe, nessuna rondella visibile). Un pezzo rotto: buttalo subito.'
+- id: s.p03.04
+  kind: para
+  src: '**Stop if** a hook, a cleat, a stand or a beam half cracks, a skewer splinters, a string frays, or the heavy bob cracks: stop the bobs with the ruler, put the parts away and keep the heavy bob yourself. A new part is printed, or a new skewer or string fitted, before the next session.'
+  tgt: '**Fermati se** un gancio, un fermacorda, una colonna o una mezza trave si crepa, uno spiedino si scheggia, uno spago si sfilaccia, o il peso zavorrato si crepa: ferma i pesi con il righello, metti via i pezzi e tieni tu il peso zavorrato. Un pezzo nuovo si stampa, o si monta uno spiedino o uno spago nuovo, prima della sessione seguente.'
+- id: s.p03.05
+  kind: para
+  src: '**Session day, set-up (2 min).** On a flat table with a chair in front, you carry the frame by its two stands (the skewer ends stick out a little) to the front of the table, posts at the back: the row of bobs about 20 cm from the edge where the child sits. Tape both feet to the table: one strip over each end tab.'
+  tgt: '**Giorno della sessione, preparazione (2 min).** Porti tu il telaio per le colonne (gli spiedini sporgono un po'') sul davanti di un tavolo piano con una sedia davanti, paletti dietro: pesi a circa 20 cm dal bordo della ragazza o del ragazzo. Fissa i piedi al tavolo: una striscia di nastro su ogni linguetta.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p03.06
+  kind: para
+  src: '**While you test: stay with the child for the whole session.** **You do:** print, snip the skewers, test the fit, build the frame, set the strings, tape the feet, run the timer, and stay. **The child does:** guesses, hooks on the bobs, checks them with the gauge, starts the swings, counts, watches and says or writes the results.'
+  tgt: '**Durante la prova: resta con la ragazza o il ragazzo per tutta la sessione.** **Tu:** stampi, tagli le punte degli spiedini, provi i pezzi, monti il telaio, prepari gli spaghi, fissi i piedi, usi il timer, e resti. **La ragazza o il ragazzo:** prevede, aggancia i pesi e li controlla con la sagoma, avvia, conta, guarda e dice o scrive i risultati.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p03.07
+  kind: para
+  src: '**Swinging bobs.** From the moment a bob is let go until the ruler stops them all, hands stay out of the frame and every face stays back one ruler-length (30 cm): everyone watches from in front. Only at step 7 does the child reach in, to let go of the next bob; the hand comes straight out.'
+  tgt: '**Pesi che oscillano.** Dal momento in cui si lascia andare un peso finché il righello non li ferma tutti, le mani restano fuori dal telaio e ogni viso resta indietro di un righello (30 cm): tutti guardano da davanti. Solo al passo 7 la ragazza o il ragazzo mette la mano dentro, per lasciare andare il peso seguente; la mano esce subito.'
+- id: s.p03.08
+  kind: para
+  src: Nobody leans over the frame. Stop the bobs gently with the ruler, flat against their fronts. String never goes round a finger or a neck.
+  tgt: 'Nessuno si sporge sopra il telaio. Ferma i pesi con delicatezza con il righello, piatto contro il loro davanti. Lo spago non va mai intorno a un dito o al collo.'
+- id: s.p03.09
+  kind: para
+  src: '**Younger children in the house (under 3):** keep the loose washers, the heavy bob, the string offcuts, the snipped skewer points and the frame with its strings out of reach, and bin any broken bit, such as a snapped hook, straight away. Every printed part is bigger than 30 mm; the washers are sealed inside the heavy bob.'
+  tgt: '**Bambini più piccoli in casa (sotto i 3 anni):** tieni le rondelle sciolte, il peso zavorrato, gli avanzi di spago, le punte tagliate degli spiedini e il telaio con i suoi spaghi fuori dalla loro portata, e butta subito ogni pezzo rotto, per esempio un gancio spezzato. Ogni pezzo stampato è più grande di 30 mm; le rondelle sono chiuse dentro il peso zavorrato.'
+- id: s.p03.10
+  kind: para
+  src: '**In the story,** the children stand on the landing, away from the stairs; the lamps hang high, and only the caretaker, a grown-up, touches them; Signora Rosa shuts the door with the children well back. At home, never swing or pull a real lamp or its cable; keep fingers away from a closing door.'
+  tgt: '**Nella storia,** i ragazzi restano sul pianerottolo, lontani dalle scale; solo il portinaio, un grande, tocca le lampade appese in alto; la Signora Rosa chiude la porta con i ragazzi ben indietro. A casa, mai far oscillare o tirare una lampada vera o il suo filo; tieni le dita lontane da una porta che si chiude.'
+  note: 'story part condensed; the at-home safety sentence kept in full'
+- id: s.p03.11
+  kind: para
+  src: '**What to expect (model estimates, not a bench test).** In 10 seconds bob 1 makes about 13 to 15 swings and bob 6 about 18 to 20. Ten swings take about 7 s (bob 1) and about 5 s (bob 6). With the ruler start, the six bobs spread into a snake, make a zig-zag at about 5 s and are together again at about 10 s. Started by hand one at a time, they are almost never together at 10 s. The heavy bob keeps the same time as the bob it replaces.'
+  tgt: '**Cosa aspettarsi (stime del modello, non una prova al banco).** In 10 s: peso 1 circa 13–15 oscillazioni, peso 6 circa 18–20 (10 oscillazioni: circa 7 s e 5 s). Partiti col righello, i pesi fanno un serpente, uno zig-zag a circa 5 s e a circa 10 s sono di nuovo insieme; avviati a mano uno alla volta, quasi mai. Il peso zavorrato tiene il tempo del peso che sostituisce.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p03.12
+  kind: para
+  src: '**Clean-up (3 min), straight after the session:** stop the bobs with the ruler, unhook them and put them, the gauge and the heavy bob in a pot. The frame can stay built, strings set: free its feet and put it up high, out of reach of children under 3. Keep the parts for later episodes; broken bits go in the bin.'
+  tgt: '**Riordino (3 min), subito dopo la sessione:** ferma i pesi con il righello, sganciali e mettili, con la sagoma e il peso zavorrato, in un vasetto. Il telaio può restare montato, con gli spaghi a posto: libera i piedi e mettilo in alto, fuori dalla portata dei bambini sotto i 3 anni. Tieni i pezzi per le prossime avventure; i pezzi rotti vanno nella spazzatura.'
+- id: s.p03.13
+  kind: para
+  src: '**Ask, don''t tell.** Let the child build and test; don''t take over, and step in at once for safety. At the guess: "Why do you think so?" Let the first start go messy, then ask: "What was different at the start?" Smallest hint first. Let the child explain first, before you read page 13 together. Link back: "When you timed the water clock, how did you make the turns fair?" Skipped that one? Ask: "How can we make every count start the same way?" Next day: "Where else have you seen something swing?"'
+  tgt: '**Chiedi, non spiegare.** Lascia che costruisca e provi; non prendere il suo posto; per la sicurezza intervieni subito. Alla previsione: «Perché pensi così?» Lascia disordinata la prima partenza, poi: «Che cosa era diverso alla partenza?» Prima l''aiuto più piccolo. Spiega prima lei o lui, poi leggete insieme pagina 13. Collega: «Con l''orologio ad acqua, come avete reso giusti i turni?» Se no: «Come facciamo partire ogni conteggio allo stesso modo?» Il giorno dopo: «Dove hai visto altro oscillare?»'
+  note: 'condensed (page fit): every coaching point kept as a sentence'
+- id: s.p06.01
+  kind: title
+  src: Guess first!
+  tgt: 'Prima indovina!'
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! Bob 1 is long. Bob 6 is short. Which makes more swings in 10 seconds? Point to A, B or C.
+  tgt: '<span class="reader">legge un grande</span> Prima indovina! Il peso 1 è lungo. Il peso 6 è corto. Quale fa più oscillazioni in 10 secondi? Indica A, B o C.'
+- id: s.p06.03
+  kind: para
+  src: '**A** bob 1'
+  tgt: '**A** peso 1'
+- id: s.p06.04
+  kind: para
+  src: '**B** bob 6'
+  tgt: '**B** peso 6'
+- id: s.p06.05
+  kind: para
+  src: '**C** the same'
+  tgt: '**C** uguale'
+- id: s.p06.06
+  kind: para
+  src: 'Grown-up: the child may say it, or write the letter.'
+  tgt: 'Grande: la ragazza o il ragazzo può dirlo, o scrivere la lettera.'
+- id: s.p06.07
+  kind: para
+  src: '**9–12:** "My guess: in 10 seconds bob 1 makes ___ swings and bob 6 ___, because ___." One swing = the bob goes away from you and comes back. Say it or write it.'
+  tgt: '**9–12:** «Secondo me: in 10 secondi il peso 1 fa \_\_\_ oscillazioni e il peso 6 \_\_\_, perché \_\_\_.» Un''oscillazione = il peso si allontana da te e torna. Dillo o scrivilo.'
+- id: s.p06.08
+  kind: para
+  src: <p class="skip">The steps start on the next page.</p>
+  tgt: '<p class="skip">I passi cominciano alla pagina seguente.</p>'
+- id: s.p07.01
+  kind: para
+  src: Build it
+  tgt: 'Costruiscilo'
+- id: s.p07.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> A grown-up stays with you. A grown-up has set the strings and taped the frame''s feet: don''t pull a string or move the frame. String never goes round a finger or a neck.'
+  tgt: '<span class="reader">legge un grande</span> Un grande resta con te. Un grande ha preparato gli spaghi e fissato col nastro i piedi del telaio: non tirare uno spago e non spostare il telaio. Lo spago non va mai intorno a un dito o al collo.'
+- id: s.p07.03
+  kind: para
+  src: 'Each bob hangs on its own string loop, under the dots on the beam: one dot for loop 1, six dots for loop 6. The bob on loop 1 is bob 1, and so on. Every bob hangs face to you, its slot at the top. The gauge always goes upright, triangle up, numbers facing you.'
+  tgt: 'Ogni peso pende dal suo occhiello, sotto i puntini della trave: un puntino per l''occhiello 1, sei per il 6. Il peso sull''occhiello 1 è il peso 1, e così via. Ogni peso guarda verso di te, fessura in alto. La sagoma sempre dritta, triangolo in su, numeri verso di te.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p07.04
+  kind: para
+  src: '**1.** Hook any bob onto loop 1. The loop sits at the top of the slot.'
+  tgt: '**1.** Aggancia un peso qualsiasi all''occhiello 1, in cima alla fessura.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p07.05
+  kind: para
+  src: '**2.** Hook bobs 2 to 6 onto loops 2 to 6 the same way.'
+  tgt: '**2.** Allo stesso modo, i pesi da 2 a 6 negli occhielli da 2 a 6.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p07.06
+  kind: para
+  src: '**3.** Hold the gauge''s top edge flat under the beam, in front of bob 1.'
+  tgt: '**3.** Tieni il bordo superiore della sagoma piatto sotto la trave, davanti al peso 1.'
+- id: s.p07.07
+  kind: para
+  src: '**4.** Bend down, eye level with line 1. Does it cross bob 1''s middle hole?'
+  tgt: '**4.** Abbassati, occhio alla linea 1. Passa per il foro centrale del peso 1?'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p07.08
+  kind: para
+  src: '**5.** Check bobs 2 to 6 the same way. One is off? A grown-up resets it.'
+  tgt: '**5.** Controlla così i pesi da 2 a 6. Uno è storto? Lo sistema un grande.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p07.09
+  kind: para
+  src: '**6.** Sit on the chair in front, one ruler-length (30 cm) from the bobs.'
+  tgt: '**6.** Siediti sulla sedia davanti, a un righello (30 cm) dai pesi.'
+- id: s.p07.10
+  kind: para
+  src: Fiddly? A grown-up holds the gauge while you look, or hooks a bob on.
+  tgt: 'Difficile? Un grande tiene la sagoma mentre guardi, o aggancia un peso.'
+- id: s.p07.11
+  kind: para
+  src: A line is off? A grown-up peels the tape and slides both ends of the string the same amount until the line crosses the middle of the hole. Then the grown-up wraps each end twice round its cleat and tapes it.
+  tgt: 'Una linea è storta? Un grande stacca il nastro e fa scorrere le due estremità dello spago della stessa misura finché la linea passa per il centro del foro. Poi le avvolge due volte sul fermacorda e le fissa col nastro.'
+  note: 'condensed wording only; actor (grown-up) and all actions kept'
+- id: s.p07.12
+  kind: para
+  src: A hook or a cleat cracks, or a string frays? Stop. A grown-up bins the broken bit and prints a new part, or fits a new string, before the next session.
+  tgt: 'Un gancio o un fermacorda si crepa, o uno spago si sfilaccia? Fermati. Un grande butta il pezzo rotto e stampa un pezzo nuovo, o monta uno spago nuovo, prima della sessione seguente.'
+- id: s.p07.13
+  kind: para
+  src: '**Check:** six bobs hang still in a row, each on its own loop, each line on its middle hole.'
+  tgt: '**Controllo:** sei pesi pendono fermi in fila, ognuno sul suo occhiello, ogni linea sul suo foro centrale.'
+- id: s.p08.01
+  kind: para
+  src: 'Try it 1: start the swings'
+  tgt: 'Provalo 1: avvia le oscillazioni'
+- id: s.p08.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you and runs the timer. From the moment you let go of a bob until the ruler stops them all, keep your hands out of the frame and your face back one ruler-length (30 cm). Everyone watching does the same. Only at step 7 does the starter's hand go in, to let go of the next bob; it comes straight out. Don't lean over the frame. String never goes round a finger or a neck. To stop the bobs, hold the ruler gently flat against their fronts.
+  tgt: '<span class="reader">legge un grande</span> Un grande resta con te e usa il timer. Dal momento in cui lasci andare un peso finché il righello non li ferma tutti, tieni le mani fuori dal telaio e il viso indietro di un righello (30 cm). Chi guarda fa lo stesso. Solo al passo 7 la mano di chi avvia entra, per lasciare andare il peso seguente; ed esce subito. Non sporgerti sopra il telaio. Lo spago non va mai intorno a un dito o al collo. Per fermare i pesi, tieni il righello piatto, con delicatezza, contro il loro davanti.'
+- id: s.p08.03
+  kind: para
+  src: '**7. Try it:** start the bobs by hand, one by one, each pulled 6 cm towards you.'
+  tgt: '**7. Provalo:** avvia i pesi a mano, uno alla volta, ognuno tirato 6 cm verso di te.'
+- id: s.p08.04
+  kind: para
+  src: '**8.** Watch until a grown-up says "Ten!". Are all six together? Say what you see.'
+  tgt: '**8.** Guarda finché un grande dice «Dieci!». Sono tutti e sei insieme? Di'' che cosa vedi.'
+- id: s.p08.05
+  kind: para
+  src: '**9.** Find a way to let all six go at the same moment.'
+  tgt: '**9.** Trova un modo per lasciare andare tutti e sei nello stesso momento.'
+- id: s.p08.06
+  kind: para
+  src: Let go of each bob, take your hand out, then reach for the next. A grown-up starts the timer at the last one.
+  tgt: 'Lascia andare ogni peso, togli la mano, poi prendi il seguente. Un grande avvia il timer all''ultimo.'
+- id: s.p08.07
+  kind: para
+  src: Pause here? Stop the bobs with the ruler. Leave the frame taped down where no child under 3 can get to it, or unhook the bobs into their pot. Come back to step 9.
+  tgt: 'Pausa qui? Ferma i pesi con il righello. Lascia il telaio fissato col nastro dove nessun bambino sotto i 3 anni può arrivare, o sgancia i pesi nel loro vasetto. Riprendi dal passo 9.'
+- id: s.p08.08
+  kind: title
+  src: If it doesn't work
+  tgt: 'Se non funziona'
+- id: s.p08.09
+  kind: para
+  src: |-
+    - **Before anyone fixes anything** (a bob, a string, the feet or a skewer): first stop all the bobs with the ruler. Keep your hands out of the frame and your face back.
+    - **The bobs jumble and are never together again?** Stop the bobs with the ruler; wait until all six hang still. Hold the ruler flat against all six fronts, across their middle holes (right end higher). Push them back about 2 cm. Keep the ruler straight, then pull it down and back towards you, fast.
+    - **Still not together after 10 seconds?** Check each bob with the gauge: upright, triangle up, top edge flat under the beam, eye level with the line. Off? A grown-up peels the tape, slides both string ends the same amount until the line crosses the hole's middle, wraps each twice round its cleat and tapes it.
+    - **A bob twists, or swings sideways?** Push back less; keep the ruler flat on all six.
+    - **A bob knocks its neighbour?** Push straight back, not sideways. A grown-up evens the two sides of its string.
+    - **A bob falls off its loop?** Hook it on again, the loop at the top of the slot.
+    - **A string slips?** A grown-up resets it with the gauge, wraps it twice round its cleat and tapes it.
+    - **The frame wobbles, or a skewer is loose?** A grown-up tapes the feet down again, or wraps one turn of tape round the skewer.
+    - **Your counts are different every time?** Count out loud from "Go!". Count three times and keep the middle count.
+    - **A hook, a cleat, a stand or a beam half cracks, a skewer splinters, or a string frays?** Stop. Put the parts away. A grown-up bins any broken bit and prints a new part, or fits a new skewer or string, before the next session.
+  tgt: |-
+    - **Prima che qualcuno sistemi qualcosa** (un peso, uno spago, i piedi o uno spiedino): prima ferma tutti i pesi con il righello. Tieni le mani fuori dal telaio e il viso indietro.
+    - **I pesi si mescolano e non tornano più insieme?** Ferma i pesi con il righello; aspetta che tutti e sei pendano fermi. Righello piatto contro il davanti di tutti e sei, sui fori centrali (lato destro più alto). Spingili indietro di circa 2 cm. Righello dritto, poi tiralo giù e indietro verso di te, veloce.
+    - **Ancora non insieme dopo 10 secondi?** Controlla ogni peso con la sagoma: dritta, triangolo in su, bordo piatto sotto la trave, occhio all'altezza della linea. Storto? Un grande stacca il nastro, fa scorrere le due estremità dello spago della stessa misura finché la linea passa per il centro del foro, le avvolge due volte sul fermacorda e le fissa col nastro.
+    - **Un peso gira, o oscilla di lato?** Spingi meno; righello piatto su tutti e sei.
+    - **Un peso urta il vicino?** Spingi dritto indietro, non di lato. Un grande pareggia i due lati del suo spago.
+    - **Un peso cade dall'occhiello?** Riaggancialo, occhiello in cima alla fessura.
+    - **Uno spago scivola?** Un grande lo risistema con la sagoma, lo avvolge due volte sul fermacorda e lo fissa col nastro.
+    - **Il telaio traballa, o uno spiedino è largo?** Un grande rifissa i piedi col nastro, o avvolge un giro di nastro sullo spiedino.
+    - **Conteggi sempre diversi?** Conta ad alta voce dal «Via!». Conta tre volte e tieni il valore di mezzo.
+    - **Un gancio, un fermacorda, una colonna o una mezza trave si crepa, uno spiedino si scheggia, o uno spago si sfilaccia?** Fermati. Metti via i pezzi. Un grande butta ogni pezzo rotto e stampa un pezzo nuovo, o monta uno spiedino o uno spago nuovo, prima della sessione seguente.
+  note: 'condensed (page fit) only in non-hazard rows; stop/crack row and fix-first row kept in full'
+- id: s.p09.01
+  kind: para
+  src: 'Try it 2: count the swings'
+  tgt: 'Provalo 2: conta le oscillazioni'
+- id: s.p09.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you and runs the timer. From the moment the ruler comes away until it stops the bobs, keep your hands out of the frame and your face back one ruler-length (30 cm). Everyone watching does the same. Don't lean over the frame. String never goes round a finger or a neck.
+  tgt: '<span class="reader">legge un grande</span> Un grande resta con te e usa il timer. Dal momento in cui il righello si stacca finché non ferma i pesi, tieni le mani fuori dal telaio e il viso indietro di un righello (30 cm). Chi guarda fa lo stesso. Non sporgerti sopra il telaio. Lo spago non va mai intorno a un dito o al collo.'
+- id: s.p09.03
+  kind: para
+  src: '**One swing** = the bob goes away from you and comes back.'
+  tgt: '**Un''oscillazione** = il peso si allontana da te e torna.'
+- id: s.p09.04
+  kind: para
+  src: '**Ruler start, every time:** first stop the bobs with the ruler and wait until all six hang still. Hold the ruler flat against the fronts of all six bobs, across their middle holes (right end higher). Push them back about 2 cm. Keep the ruler straight, then pull it down and back towards you, fast. To stop the bobs, hold the ruler gently flat against their fronts.'
+  tgt: '**Partenza col righello, ogni volta:** prima ferma i pesi con il righello e aspetta che tutti e sei pendano fermi. Tieni il righello piatto contro il davanti di tutti e sei i pesi, sui fori centrali (lato destro più alto). Spingili indietro di circa 2 cm. Tieni il righello dritto, poi tiralo giù e indietro verso di te, veloce. Per fermare i pesi, tieni il righello piatto, con delicatezza, contro il loro davanti.'
+- id: s.p09.05
+  kind: para
+  src: Hard to do? A grown-up does the ruler start while you count.
+  tgt: 'Difficile? Un grande fa la partenza col righello mentre tu conti.'
+- id: s.p09.06
+  kind: para
+  src: '**Fair test:** start all six the same way every time, with the ruler. A grown-up says "Go!" and starts the timer as the ruler comes away, and says "Stop!" at 10 seconds. Count each bob three times.'
+  tgt: '**Prova giusta:** avvia tutti e sei nello stesso modo ogni volta, con il righello. Un grande dice «Via!» e avvia il timer quando il righello si stacca, e dice «Stop!» a 10 secondi. Conta ogni peso tre volte.'
+- id: s.p09.07
+  kind: para
+  src: '**10.** Start all six with the ruler.'
+  tgt: '**10.** Avvia tutti e sei con il righello.'
+- id: s.p09.08
+  kind: para
+  src: '**11.** Count bob 1''s swings out loud until "Stop!".'
+  tgt: '**11.** Conta ad alta voce le oscillazioni del peso 1 fino a «Stop!».'
+- id: s.p09.09
+  kind: para
+  src: '**12.** Count bob 1 two more times, each from a new ruler start.'
+  tgt: '**12.** Conta il peso 1 altre due volte, ogni volta da una nuova partenza col righello.'
+- id: s.p09.10
+  kind: para
+  src: '**13.** Count bob 6 three times, each from a new ruler start.'
+  tgt: '**13.** Conta il peso 6 tre volte, ogni volta da una nuova partenza col righello.'
+- id: s.p09.11
+  kind: para
+  src: '**14.** Watch the whole row from a new ruler start. Together at "Ten!"?'
+  tgt: '**14.** Guarda tutta la fila da una nuova partenza col righello. Insieme a «Dieci!»?'
+- id: s.p09.12
+  kind: para
+  src: 'Say each count out loud: a grown-up writes it on the results card on the next page. Count with short words, or a grown-up counts with you.'
+  tgt: 'Di'' ogni conteggio ad alta voce: un grande lo scrive sulla scheda dei risultati alla pagina seguente. Conta con parole corte, o un grande conta con te.'
+- id: s.p09.13
+  kind: para
+  src: '**9–12:** Also time it. A grown-up does the ruler start; you hold the timer. Time 10 swings of bob 1, three times, then of bob 6, three times. Start the timer at "zero" as the bob comes back to you. Stop it at "ten". Write each time in the 9–12 Logbook on the next page.'
+  tgt: '**9–12:** Cronometra anche. Un grande fa la partenza col righello; tu tieni il timer. Cronometra 10 oscillazioni del peso 1, tre volte, poi del peso 6, tre volte. Avvia il timer a «zero» quando il peso torna verso di te. Fermalo a «dieci». Scrivi ogni tempo nel Diario 9–12 alla pagina seguente.'
+- id: s.p09.14
+  kind: para
+  src: '**6–8:** My guess was: bob 1 · bob 6 · the same. Circle it again.'
+  tgt: '**6–8:** La mia previsione era: peso 1 · peso 6 · uguale. Cerchiala di nuovo.'
+- id: s.p10.01
+  kind: para
+  src: 'Try it: what did you find?'
+  tgt: 'Provalo: che cosa hai scoperto?'
+- id: s.p10.02
+  kind: para
+  src: '**My results card.** A grown-up writes each count as the child says it.'
+  tgt: '**La mia scheda dei risultati.** Un grande scrive ogni conteggio mentre la ragazza o il ragazzo lo dice.'
+- id: s.p10.03
+  kind: para
+  src: |-
+    | | try 1 | try 2 | try 3 | middle |
+    |---|---|---|---|---|
+    | **bob 1: swings in 10 s** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+    | **bob 6: swings in 10 s** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+    | **together at 10 s? yes / no** | &nbsp; | | | |
+  tgt: |-
+    | | prova 1 | prova 2 | prova 3 | di mezzo |
+    |---|---|---|---|---|
+    | **peso 1: oscillazioni in 10 s** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+    | **peso 6: oscillazioni in 10 s** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+    | **insieme a 10 s? sì / no** | &nbsp; | | | |
+- id: s.p10.04
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Middle count: put the three in order and take the middle one.'
+  tgt: '<span class="reader">legge un grande</span> Conteggio di mezzo: metti i tre in ordine e prendi quello in mezzo.'
+- id: s.p10.05
+  kind: para
+  src: 'Your guess: A, B or C? Circle it again.'
+  tgt: 'La tua previsione: A, B o C? Cerchiala di nuovo.'
+- id: s.p10.06
+  kind: para
+  src: Look at your middle counts. Which bob made more swings in 10 seconds? Bob 1, bob 6, or the same? Or are you not sure yet? That is a real answer. Count again another day.
+  tgt: 'Guarda i tuoi conteggi di mezzo. Quale peso ha fatto più oscillazioni in 10 secondi? Il peso 1, il peso 6, o uguale? Non sei ancora sicuro? Anche questa è una risposta vera. Conta di nuovo un altro giorno.'
+- id: s.p10.07
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Time left?** You choose any two other bobs. Guess which makes more swings. Count them now, three times each, with the ruler start.
+  tgt: '<span class="reader">legge un grande</span> **Avanza tempo?** Scegli tu altri due pesi. Indovina quale fa più oscillazioni. Contali adesso, tre volte ciascuno, con la partenza col righello.'
+- id: s.p10.08
+  kind: para
+  src: Signora Rosa's three lamps are all the same. They hang on a long, a middle and a short chain. What should the caretaker change to stop the clink? ______________
+  tgt: 'Le tre lampade della Signora Rosa sono tutte uguali. Pendono da una catena lunga, una media e una corta. Che cosa deve cambiare il portinaio per fermare il tintinnio? ______________'
+- id: s.p10.09
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Grown-up: the child may say it while you write.'
+  tgt: '<span class="reader">legge un grande</span> Grande: la ragazza o il ragazzo può dirlo mentre tu scrivi.'
+- id: s.p10.10
+  kind: para
+  src: '**9–12 Logbook.** Your times for 10 swings, three tries each. One swing = the middle time ÷ 10.'
+  tgt: '**Diario 9–12.** I tuoi tempi per 10 oscillazioni, tre prove ciascuno. Un''oscillazione = il tempo di mezzo : 10.'
+- id: s.p10.11
+  kind: para
+  src: |-
+    | | beam to the middle of the bob (mm) | try 1 (s) | try 2 (s) | try 3 (s) | middle (s) | one swing (s) |
+    |---|---|---|---|---|---|---|
+    | **bob 1** | 126 | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+    | **bob 6** | 67 | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+  tgt: |-
+    | | dalla trave al centro del peso (mm) | prova 1 (s) | prova 2 (s) | prova 3 (s) | di mezzo (s) | un'oscillazione (s) |
+    |---|---|---|---|---|---|---|
+    | **peso 1** | 126 | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+    | **peso 6** | 67 | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+- id: s.p10.12
+  kind: para
+  src: Bob 1's middle hangs 126 mm below the beam, bob 6's 67 mm. 126 ÷ 67 = about 1.9. Bob 1's one swing ÷ bob 6's one swing = ___.
+  tgt: 'Il centro del peso 1 pende 126 mm sotto la trave, quello del peso 6 67 mm. 126 : 67 = circa 1,9. Un''oscillazione del peso 1 : un''oscillazione del peso 6 = \_\_\_.'
+- id: s.p10.13
+  kind: para
+  src: |-
+    <p><b>Claim.</b> What did you see?</p><div class="wl"></div>
+    <p><b>Evidence.</b> Your middle times: bob 1 ___ s, bob 6 ___ s.</p><div class="wl">
+  tgt: |-
+    <p><b>Affermazione.</b> Che cosa hai visto?</p><div class="wl"></div>
+    <p><b>Prove.</b> I tuoi tempi di mezzo: peso 1 ___ s, peso 6 ___ s.</p><div class="wl">
+- id: s.p10.14
+  kind: para
+  src: '**Reasoning.** Compare the "beam to the middle" column with the one-swing column. What goes with what?'
+  tgt: '**Ragionamento.** Confronta la colonna «dalla trave al centro» con la colonna «un''oscillazione». Che cosa va con che cosa?'
+- id: s.p13.01
+  kind: para
+  src: Well done, explorer!
+  tgt: 'Ottimo lavoro, esploratore!'
+- id: s.p13.02
+  kind: title
+  src: Mark your map
+  tgt: 'Segna la tua mappa'
+- id: s.p13.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> Well done, explorer! Draw a long bob and a short bob in circle 17. Then colour Coil's trail to circle 18. Or tell a grown-up what to draw. **9–12:** You may add three words.
+  tgt: '<span class="reader">legge un grande</span> Ottimo lavoro, esploratore! Disegna un peso lungo e uno corto nel cerchio 17. Poi colora la scia di Coil fino al cerchio 18. O di'' a un grande cosa disegnare. **9–12:** Puoi aggiungere tre parole.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p13.04
+  kind: para
+  src: The science of swings
+  tgt: 'La scienza delle oscillazioni'
+- id: s.p13.05
+  kind: title
+  src: Why it works
+  tgt: 'Perché funziona'
+- id: s.p13.06
+  kind: para
+  src: Say your idea first. Why did bob 6 make more swings?
+  tgt: 'Prima di'' la tua idea. Perché il peso 6 ha fatto più oscillazioni?'
+- id: s.p13.07
+  kind: para
+  src: 'Bob 1 has a long string. Bob 6 has a short one. A **shorter** pendulum swings there and back **faster** than a longer one. A short string makes a **steeper** curve: the bob comes back sooner.'
+  tgt: 'Il peso 1 ha uno spago lungo. Il peso 6 ne ha uno corto. Un pendolo **più corto** oscilla avanti e indietro **più veloce** di uno più lungo. Uno spago corto fa una curva **più ripida**: il peso torna prima.'
+- id: s.p13.08
+  kind: para
+  src: '**9–12:** Check yours. On a short string, the same push back makes a steeper curve. So the bob is pulled back harder and comes back sooner. The swing time grows more slowly than the length: four times the length gives twice the swing time. In 10 seconds the six bobs make about 14, 15, 16, 17, 18 and 19 swings. So, started together, they are together again after 10 seconds.'
+  tgt: '**9–12:** Controlla la tua. Su uno spago corto, la stessa spinta fa una curva più ripida: il peso è tirato indietro più forte e torna prima. Il tempo di un''oscillazione cresce più lentamente della lunghezza: quattro volte la lunghezza, il doppio del tempo. In 10 secondi i sei pesi fanno circa 14, 15, 16, 17, 18 e 19 oscillazioni. Così, partiti insieme, dopo 10 secondi sono di nuovo insieme.'
+  note: 'condensed (page fit): wording only, every item and number kept'
+- id: s.p13.09
+  kind: para
+  src: Swings in everyday life
+  tgt: 'Oscillazioni nella vita di tutti i giorni'
+- id: s.p13.10
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Park swing.** A swing on long chains goes there and back slowly. Sit in the middle and hold on.
+  tgt: '<span class="reader">legge un grande</span> **Altalena.** Un''altalena con catene lunghe va avanti e indietro piano. Siediti nel mezzo e tieniti forte.'
+- id: s.p13.11
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Clock.** Some old clocks have a pendulum. Its length keeps the clock on time.
+  tgt: '<span class="reader">legge un grande</span> **Orologio.** Alcuni orologi antichi hanno un pendolo. La sua lunghezza tiene l''orologio in orario.'
+- id: s.p13.12
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Walking.** Your legs swing as you walk. Short legs take quick little steps.
+  tgt: '<span class="reader">legge un grande</span> **Camminare.** Le gambe oscillano mentre cammini. Gambe corte fanno passi piccoli e veloci.'
+- id: s.p13.13
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Crane.** A hook on a long cable swings slowly. The driver moves it gently.
+  tgt: '<span class="reader">legge un grande</span> **Gru.** Un gancio su un cavo lungo oscilla piano. Il gruista lo muove con delicatezza.'
+- id: s.p13.14
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Try this too: the heavy bob.** Will it stay together with the others? Guess first.'
+  tgt: '<span class="reader">legge un grande</span> **Prova anche questo: il peso zavorrato.** Resterà insieme agli altri? Prima indovina.'
+- id: s.p13.15
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Try this too: your two bobs.** You choose any two. Which makes more swings? Guess first. How to run both, another day, with a grown-up: page 14.'
+  tgt: '<span class="reader">legge un grande</span> **Prova anche questo: i tuoi due pesi.** Scegline due. Quale fa più oscillazioni? Prima indovina. Un altro giorno, con un grande: pagina 14.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p14.01
+  kind: para
+  src: 'Try it again, another day: Try this too'
+  tgt: 'Un altro giorno: Prova anche questo'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p14.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you and runs the timer. From the moment the ruler comes away until it stops the bobs, keep your hands out of the frame and your face back one ruler-length (30 cm). Everyone watching does the same. Don't lean over the frame. String never goes round a finger or a neck.
+  tgt: '<span class="reader">legge un grande</span> Un grande resta con te e usa il timer. Dal momento in cui il righello si stacca finché non ferma i pesi, tieni le mani fuori dal telaio e il viso indietro di un righello (30 cm). Chi guarda fa lo stesso. Non sporgerti sopra il telaio. Lo spago non va mai intorno a un dito o al collo.'
+- id: s.p14.03
+  kind: para
+  src: '**Set-up:** a grown-up tapes the frame''s feet to the table. Hook on the six bobs. A grown-up checks each with the gauge, eye level with its line. Sit on the chair in front.'
+  tgt: '**Preparazione:** un grande fissa col nastro i piedi del telaio al tavolo. Aggancia i sei pesi. Un grande li controlla con la sagoma, occhio all''altezza della linea. Siediti sulla sedia davanti.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p14.04
+  kind: para
+  src: '**Ruler start:** first wait until all six hang still. Hold the ruler flat against the fronts of all six bobs, across their middle holes (right end higher). Push them back about 2 cm. Keep it straight, then pull it down and back towards you, fast. To stop the bobs, hold the ruler gently flat against their fronts. Hard to do? A grown-up does the ruler start.'
+  tgt: '**Partenza col righello:** prima aspetta che tutti e sei pendano fermi. Righello piatto contro il davanti di tutti e sei, sui fori centrali (lato destro più alto). Spingili indietro di circa 2 cm. Tienilo dritto, poi tiralo giù e indietro verso di te, veloce. Per fermare i pesi, tieni il righello piatto, con delicatezza, contro il loro davanti. Difficile? La fa un grande.'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p14.05
+  kind: para
+  src: '**Stop if** a hook, a cleat, a stand or a beam half cracks, a skewer splinters or a string frays: stop the bobs with the ruler and put the parts away. A grown-up bins any broken bit and prints a new part, or fits a new skewer or string, before the next session.'
+  tgt: '**Fermati se** un gancio, un fermacorda, una colonna o una mezza trave si crepa, uno spiedino si scheggia o uno spago si sfilaccia: ferma i pesi con il righello e metti via i pezzi. Un grande butta ogni pezzo rotto e stampa un pezzo nuovo, o monta uno spiedino o uno spago nuovo, prima della sessione seguente.'
+- id: s.p14.06
+  kind: para
+  src: '**The heavy bob.** It has two washers sealed inside. It takes the place of one bob (6–8: bob 3; 9–12: you choose, from bob 2 to bob 5). Change only that bob; never a string. Unhook that bob. Lift it a little; slide the loop out at the edge. Hook the heavy bob on its loop, slot at the top. Start all six with the ruler. At "Ten!", is the heavy bob in line?'
+  tgt: '**Il peso zavorrato.** Ha due rondelle chiuse dentro. Prende il posto di un peso (6–8: il peso 3; 9–12: scegli tu, dal peso 2 al peso 5). Cambia solo quel peso; mai uno spago. Sgancia quel peso: sollevalo un po'' e fai uscire l''occhiello dal bordo. Aggancia il peso zavorrato al suo occhiello, fessura in alto. Avvia tutti e sei col righello. A «Dieci!», il peso zavorrato è in fila?'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p14.07
+  kind: para
+  src: 'Fiddly? A grown-up hooks it on. If the heavy bob cracks open, stop: give it to a grown-up. No washers, so no heavy bob? Do only Your two bobs.'
+  tgt: 'Difficile? Lo aggancia un grande. Se il peso zavorrato si crepa e si apre, fermati: dallo a un grande. Niente rondelle, quindi niente peso zavorrato? Fai solo I tuoi due pesi.'
+- id: s.p14.08
+  kind: para
+  src: '**Your two bobs.** Count each one three times. Grown-up: bobs next to each other differ by only 1 swing in 10 seconds, too close to count. Bobs far apart show it best.'
+  tgt: '**I tuoi due pesi.** Conta ognuno tre volte. Grande: pesi vicini differiscono di 1 sola oscillazione in 10 secondi, troppo poco per contarla. Pesi lontani lo mostrano meglio.'
+- id: s.p14.09
+  kind: para
+  src: '**Show someone** aged 3 or older. Ask them to guess first: when are all six together again? (9–12: explain why bob 6 makes more swings than bob 1. Your middle times: bob 1 ___ s, bob 6 ___ s.)'
+  tgt: '**Mostralo a qualcuno** di almeno 3 anni. Fagli indovinare prima: quando tornano insieme tutti e sei? (9–12: spiega perché il peso 6 fa più oscillazioni del peso 1. Tempi di mezzo: peso 1 \_\_\_ s, peso 6 \_\_\_ s.)'
+  note: 'condensed (page fit): wording only, every item, step and number kept'
+- id: s.p14.10
+  kind: para
+  src: 'After: stop the bobs with the ruler. The bobs and the heavy bob go back in their pot, up high.'
+  tgt: 'Dopo: ferma i pesi con il righello. I pesi e il peso zavorrato tornano nel loro vasetto, in alto.'
+- id: s.p14.11
+  kind: para
+  src: Join the dots!
+  tgt: 'Unisci i puntini!'
+- id: s.p14.12
+  kind: para
+  src: Join the dots from 1 to 22. What is in the park? Draw who sits on it.
+  tgt: 'Unisci i puntini da 1 a 22. Che cosa c''è al parco? Disegna chi ci sta seduto.'
+- id: s.p14.13
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: '<p class="credit" style="font-size:11pt">StemJourney · opera originale dei contributori di StemJourney · Apache-2.0 · vedi NOTICE.md</p>'
+- id: c.p01.caption
+  kind: caption
+  src: Signora Rosa comes home. Behind her, the stairwell door slams.
+  tgt: 'La Signora Rosa torna a casa. Dietro di lei, la porta delle scale sbatte.'
+- id: c.p01.fx
+  kind: fx
+  src: BANG!
+  tgt: ''
+- id: c.p01.teo
+  kind: bubble
+  src: Hello, Signora Rosa!
+  tgt: 'Ciao, Signora Rosa!'
+- id: c.p02.caption
+  kind: caption
+  src: Three lamps, all the same. On a long, a middle and a short chain.
+  tgt: 'Tre lampade, tutte uguali. Su una catena lunga, una media e una corta.'
+- id: c.p02.mira
+  kind: bubble
+  src: They all swing together.
+  tgt: 'Oscillano tutte insieme.'
+- id: c.p03.fx
+  kind: fx
+  src: Clink!
+  tgt: ''
+- id: c.p03.teo
+  kind: bubble
+  src: Now they swing apart!
+  tgt: 'Ora oscillano sfasate!'
+- id: c.p03.pia
+  kind: bubble
+  src: And the shades bump.
+  tgt: 'E i paralumi sbattono.'
+- id: c.p04.rosa
+  kind: bubble
+  src: Every time the door slams, they clink.
+  tgt: 'Ogni volta che la porta sbatte, tintinnano.'
+- id: c.p04.rosa.2
+  kind: bubble
+  src: One day a shade will crack!
+  tgt: 'Un giorno un paralume si romperà!'
+- id: c.p05.pia
+  kind: bubble
+  src: Mira, the caretaker can change the chains!
+  tgt: 'Mira, il portinaio può cambiare le catene!'
+- id: c.p05.rosa
+  kind: bubble
+  src: Which change stops the clink?
+  tgt: 'Quale cambio ferma il tintinnio?'
+- id: c.p05.mira
+  kind: bubble
+  src: Teo, Pia, let's ask Signora Ines.
+  tgt: 'Teo, Pia, chiediamo alla Signora Ines.'
+- id: c.p06.caption
+  kind: caption
+  src: 'The Hum Room: Signora Ines and Coil the snail.'
+  tgt: 'La Stanza del Ronzio: la Signora Ines e Coil, la chiocciola.'
+- id: c.p06.ines
+  kind: bubble
+  src: How could you find out?
+  tgt: 'Come potreste scoprirlo?'
+- id: c.p07.caption
+  kind: caption
+  src: Ines prints a frame and six bobs.
+  tgt: 'Ines stampa un telaio e sei pesi.'
+- id: c.p07.teo
+  kind: bubble
+  src: Wait! Guess-then-Go first!
+  tgt: 'Aspettate! Prima indovina, poi via!'
+- id: c.p08.ines
+  kind: bubble
+  src: Bob 1 is long. Bob 6 is short.
+  tgt: 'Il peso 1 è lungo. Il peso 6 è corto.'
+- id: c.p08.ines.2
+  kind: bubble
+  src: Hands out of the frame when they swing!
+  tgt: 'Mani fuori dal telaio quando oscillano!'
+- id: c.p09.ines
+  kind: bubble
+  src: Which makes more swings in 10 seconds?
+  tgt: 'Quale fa più oscillazioni in 10 secondi?'
+- id: c.p09.teo
+  kind: bubble
+  src: 'My guess: bob 1. It swings the biggest.'
+  tgt: 'Secondo me: il peso 1. Oscilla più di tutti.'
+- id: c.p10.mira
+  kind: bubble
+  src: 'My guess: the same. They''re all the same.'
+  tgt: 'Secondo me: uguale. Sono tutti uguali.'
+- id: c.p11.pia
+  kind: bubble
+  src: 'My guess: bob 6. It''s nearest the beam.'
+  tgt: 'Secondo me: il peso 6. È il più vicino alla trave.'
+- id: c.p12.fx
+  kind: fx
+  src: Tap!
+  tgt: ''
+- id: c.p12.teo
+  kind: bubble
+  src: Guess-then-Go!
+  tgt: 'Indovina, poi via!'
+- id: c.p12.caption
+  kind: caption
+  src: Your turn!
+  tgt: 'Tocca a te!'
+- id: c.p13.caption
+  kind: caption
+  src: Teo can't wait. He starts the bobs by hand, one at a time.
+  tgt: 'Teo non sa aspettare. Avvia i pesi a mano, uno alla volta.'
+- id: c.p13.teo
+  kind: bubble
+  src: Go, go, go!
+  tgt: 'Via, via, via!'
+- id: c.p14.fx
+  kind: fx
+  src: Wobble, wobble!
+  tgt: ''
+- id: c.p14.ines
+  kind: bubble
+  src: Ten! What was different at the start?
+  tgt: 'Dieci! Che cosa era diverso alla partenza?'
+- id: c.p15.caption
+  kind: caption
+  src: Pia pushes all six back about 2 cm, with the ruler.
+  tgt: 'Pia spinge indietro tutti e sei di circa 2 cm, con il righello.'
+- id: c.p15.fx
+  kind: fx
+  src: Whoosh!
+  tgt: ''
+- id: c.p15.pia
+  kind: bubble
+  src: Now all at once. Go!
+  tgt: 'Ora tutti insieme. Via!'
+- id: c.p16.pia
+  kind: bubble
+  src: Ten! All six together again!
+  tgt: 'Dieci! Tutti e sei di nuovo insieme!'
+- id: c.p16.teo
+  kind: bubble
+  src: 'Bob 6: 19 swings. Bob 1: 14!'
+  tgt: 'Peso 6: 19 oscillazioni. Peso 1: 14!'
+- id: c.p16.mira
+  kind: bubble
+  src: The short one swings faster!
+  tgt: 'Quello corto oscilla più veloce!'
+- id: c.p17.caption
+  kind: caption
+  src: Remember the stretched band? Its shorter part wobbled faster.
+  tgt: 'Ricordi l''elastico teso? Il suo tratto più corto vibrava più veloce.'
+- id: c.p17.pia
+  kind: bubble
+  src: Wait! What did your guess teach you?
+  tgt: 'Aspetta! Che cosa ti ha insegnato la tua previsione?'
+- id: c.p17.mira
+  kind: bubble
+  src: Strings matter! I'll keep it. Best Wrong Guesses!
+  tgt: 'Lo spago conta! La tengo. Errori Migliori!'
+- id: c.p18.caption
+  kind: caption
+  src: The caretaker hangs all three lamps on chains of the same length.
+  tgt: 'Il portinaio appende tutte e tre le lampade a catene della stessa lunghezza.'
+- id: c.p19.fx
+  kind: fx
+  src: BANG!
+  tgt: ''
+- id: c.p19.caption
+  kind: caption
+  src: 'Same length: they swing together. No clink!'
+  tgt: 'Stessa lunghezza: oscillano insieme. Niente tintinnio!'
+- id: c.p20.teo
+  kind: bubble
+  src: Look! A rainbow on the wall!
+  tgt: 'Guarda! Un arcobaleno sul muro!'
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: 'Chi è chi'
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: 'misura'
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: 'nota'
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: 'costruisce'
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: 'la chiocciola'
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: 'custode del laboratorio'
+- id: ww.role.rosa
+  kind: role
+  src: neighbour
+  tgt: 'vicina di casa'
+- id: fig.activity.1
+  kind: label
+  src: Start
+  tgt: 'Via'
+- id: fig.circle-cards.1
+  kind: label
+  src: bob 1
+  tgt: 'peso 1'
+- id: fig.circle-cards.2
+  kind: label
+  src: bob 6
+  tgt: 'peso 6'
+- id: fig.circle-cards.3
+  kind: label
+  src: the same
+  tgt: 'uguale'
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: 'età 6–8 e 9–12'
+- id: fig.facts.2
+  kind: label
+  src: 35 min (6–8) · 50 min (9–12)
+  tgt: '35 min (6–8) · 50 min (9–12)'
+- id: fig.facts.3
+  kind: label
+  src: difficulty 2
+  tgt: 'difficoltà 2'
+- id: fig.facts.4
+  kind: label
+  src: print about 2.3 h, 65 g (model estimate)
+  tgt: 'stampa circa 2,3 h, 65 g (stima del modello)'
+- id: fig.facts.5
+  kind: label
+  src: 'builds on: Stretch a Note (AC-2),'
+  tgt: 'parte da: Elastici che suonano (AC-2),'
+- id: fig.facts.6
+  kind: label
+  src: fair timing with a phone timer (MS-2)
+  tgt: 'tempi giusti col timer del telefono (MS-2)'
+- id: fig.facts.7
+  kind: label
+  src: 'Grown-up: page 2 first'
+  tgt: 'Grandi: prima pagina 2'
+- id: fig.facts.8
+  kind: label
+  src: Guess · Watch · Explain
+  tgt: 'Indovina · Guarda · Spiega'
+- id: fig.heavy.1
+  kind: label
+  src: heavy bob
+  tgt: 'peso zavorrato'
+- id: fig.parts-7.1
+  kind: label
+  src: bob
+  tgt: 'peso'
+- id: fig.parts-7.2
+  kind: label
+  src: heavy bob
+  tgt: 'peso|zavorrato'
+- id: fig.parts-7.3
+  kind: label
+  src: ×1  gauge
+  tgt: '×1  sagoma'
+- id: fig.parts-7.4
+  kind: label
+  src: stand
+  tgt: 'colonna'
+- id: fig.parts-7.5
+  kind: label
+  src: beam half
+  tgt: 'mezza|trave'
+- id: fig.parts-7.6
+  kind: label
+  src: '×1  frame:'
+  tgt: '×1  telaio:'
+- id: fig.parts-7.7
+  kind: label
+  src: a grown-up
+  tgt: 'lo monta'
+- id: fig.parts-7.8
+  kind: label
+  src: builds it
+  tgt: 'un grande'
+- id: fig.step-1.1
+  kind: label
+  src: loop
+  tgt: 'occhiel-|lo'
+  note: 'reviser: hyphenated so the label clears the frame drawing'
+- id: fig.step-1.2
+  kind: label
+  src: ×1 bob
+  tgt: '×1 peso'
+- id: fig.step-2.1
+  kind: label
+  src: ×5 bob
+  tgt: '×5 peso'
+- id: fig.step-3.1
+  kind: label
+  src: ×1 gauge
+  tgt: '×1 sagoma'
+- id: fig.step-4.1
+  kind: label
+  src: line 1
+  tgt: 'linea 1'
+- id: fig.step-5.1
+  kind: label
+  src: bobs 2 to 6
+  tgt: 'pesi da 2 a 6'
+- id: fig.step-6.1
+  kind: label
+  src: 30 cm
+  tgt: '30 cm'
+- id: fig.try-10.1
+  kind: label
+  src: 1 back
+  tgt: '1 dietro'
+- id: fig.try-10.2
+  kind: label
+  src: 2 cm
+  tgt: '2 cm'
+- id: fig.try-10.3
+  kind: label
+  src: 2 down,
+  tgt: '2 giù,'
+- id: fig.try-10.4
+  kind: label
+  src: to you
+  tgt: 'a te'
+- id: fig.try-10.5
+  kind: label
+  src: ruler
+  tgt: 'righello'
+- id: fig.try-11.1
+  kind: label
+  src: bob 1
+  tgt: 'peso 1'
+- id: fig.try-12.1
+  kind: label
+  src: ×2 more
+  tgt: '×2 ancora'
+- id: fig.try-13.1
+  kind: label
+  src: bob 6 ×3
+  tgt: 'peso 6 ×3'
+- id: fig.try-7.1
+  kind: label
+  src: 6 cm
+  tgt: '6 cm'
+- id: fig.try-7.2
+  kind: label
+  src: one by
+  tgt: 'uno a'
+- id: fig.try-7.3
+  kind: label
+  src: one
+  tgt: 'uno'
+- id: fig.why.1
+  kind: label
+  src: bob 1
+  tgt: 'peso 1'
+- id: fig.why.2
+  kind: label
+  src: 14 in 10 s
+  tgt: '14 in 10 s'
+- id: fig.why.3
+  kind: label
+  src: bob 6
+  tgt: 'peso 6'
+- id: fig.why.4
+  kind: label
+  src: 19 in 10 s
+  tgt: '19 in 10 s'

@@ -1,0 +1,156 @@
+{
+ "parts": [
+  {
+   "id": "tube",
+   "name": "tube",
+   "qty": 1,
+   "bbox_mm": [
+    50.0,
+    50.0,
+    63.8
+   ],
+   "min_wall_mm": 1.2,
+   "role": "frame",
+   "load_path": false,
+   "small": false,
+   "marks": [],
+   "print_face": "either end on the bed (both ends are the same)",
+   "est_grams_model": 18.1,
+   "est_hours_model": 0.51,
+   "note": "plain square tube 50 x 50 mm outside, 47.6 inside, 63.8 long, open both ends; reused by OP-3 as its spectroscope body"
+  },
+  {
+   "id": "viewer",
+   "name": "viewer",
+   "qty": 1,
+   "bbox_mm": [
+    60.0,
+    60.0,
+    90.0
+   ],
+   "min_wall_mm": 1.2,
+   "role": "screen holder and eye shade",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "letter 'M' cut 0.6 mm deep, 6 mm tall, outside of the sleeve (+y face)"
+   ],
+   "print_face": "sleeve mouth on the bed, rim up; as in the .stl/.3mf files",
+   "est_grams_model": 32.3,
+   "est_hours_model": 0.9,
+   "note": "sleeve 50.65 inside over the tube's back end and the paper, 45-degree inside step (the stop), viewing tube 46 inside, rounded rim 60 x 60; two inside ribs (light spring fit)"
+  },
+  {
+   "id": "lid_1",
+   "name": "lid 1",
+   "qty": 1,
+   "bbox_mm": [
+    52.85,
+    52.85,
+    9.2
+   ],
+   "min_wall_mm": 1.2,
+   "role": "hole lid (2.5 mm hole)",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "numeral '1' cut 0.6 mm deep, 10 mm tall, outer face, reads from the front",
+    "letter 'M' cut 0.6 mm deep, 4 mm tall, inside on the pad"
+   ],
+   "print_face": "outer face (with the hole and the numeral) on the bed, skirt up; as in the .stl/.3mf files",
+   "est_grams_model": 6.7,
+   "est_hours_model": 0.19,
+   "note": "2.5 mm hole on the axis; skirt 50.45 inside, 8 mm long; two inside ribs"
+  },
+  {
+   "id": "lid_2",
+   "name": "lid 2",
+   "qty": 1,
+   "bbox_mm": [
+    52.85,
+    52.85,
+    9.2
+   ],
+   "min_wall_mm": 1.2,
+   "role": "hole lid (8 mm hole)",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "numeral '2' cut 0.6 mm deep, 10 mm tall, outer face, reads from the front",
+    "letter 'M' cut 0.6 mm deep, 4 mm tall, inside on the pad"
+   ],
+   "print_face": "outer face (with the hole and the numeral) on the bed, skirt up; as in the .stl/.3mf files",
+   "est_grams_model": 6.6,
+   "est_hours_model": 0.19,
+   "note": "8.0 mm hole on the axis; skirt 50.45 inside, 8 mm long; two inside ribs"
+  }
+ ],
+ "variants": [
+  {
+   "id": "viewer_L",
+   "name": "viewer L",
+   "qty": 0,
+   "bbox_mm": [
+    60.0,
+    60.0,
+    90.0
+   ],
+   "min_wall_mm": 1.2,
+   "role": "screen holder and eye shade",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "letter 'L' cut 0.6 mm deep, 6 mm tall, outside of the sleeve"
+   ],
+   "print_face": "sleeve mouth on the bed, rim up; as in the .stl/.3mf files",
+   "est_grams_model": 32.5,
+   "est_hours_model": 0.91,
+   "note": "L set: sleeve 50.85 inside; print only if the viewer will not slide on by hand"
+  },
+  {
+   "id": "lid_1_L",
+   "name": "lid 1 L",
+   "qty": 0,
+   "bbox_mm": [
+    53.05,
+    53.05,
+    9.2
+   ],
+   "min_wall_mm": 1.2,
+   "role": "hole lid (2.5 mm hole)",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "numeral '1' as lid 1",
+    "letter 'L' inside on the pad"
+   ],
+   "print_face": "outer face (with the hole and the numeral) on the bed, skirt up; as in the .stl/.3mf files",
+   "est_grams_model": 6.8,
+   "est_hours_model": 0.19,
+   "note": "L set: skirt 50.65 inside"
+  },
+  {
+   "id": "lid_2_L",
+   "name": "lid 2 L",
+   "qty": 0,
+   "bbox_mm": [
+    53.05,
+    53.05,
+    9.2
+   ],
+   "min_wall_mm": 1.2,
+   "role": "hole lid (8 mm hole)",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "numeral '2' as lid 2",
+    "letter 'L' inside on the pad"
+   ],
+   "print_face": "outer face (with the hole and the numeral) on the bed, skirt up; as in the .stl/.3mf files",
+   "est_grams_model": 6.7,
+   "est_hours_model": 0.19,
+   "note": "L set: skirt 50.65 inside"
+  }
+ ],
+ "_note": "names and counts equal contract.json parts; grams and hours are model estimates (tools/check_mesh.py), not sliced"
+}

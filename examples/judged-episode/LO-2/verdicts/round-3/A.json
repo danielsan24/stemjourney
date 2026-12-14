@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "LO-2",
+ "round": 3,
+ "score": 4,
+ "carried_from_round": 1,
+ "evidence": [
+  "cad/lo_2.py: parametric build123d source; every fit is a named parameter (BORE_FREE 0.40, SLOT_W 5.5 on PIN_D 5.0, LOCK_CLEAR 0.4, LAYER_GAP 0.4, CRANK_BORE2_D = 6.0 + BORE_FREE); no hard-coded fit found",
+  "cad/out/: .stl and .3mf for base, crank, wheel; check_mesh.json: all three watertight, winding consistent, 1 body, ok=true, no problems, overhang_islands empty",
+  "check_mesh.json: bridges max 8.5 mm (wheel, z 3.0) and 6.4 mm (crank bore roof), under 20 mm; wall p05 3.0 / 1.6 / 1.6 mm; largest part 122 x 100 x 30 mm, inside the 170 mm envelope",
+  "check_mesh.json summary: 51.3 g, 1.59 h, print_tier light, under the 72 g / 3.6 h target, so no Shrink pass / Heavy print line is required in spec §8",
+  "print_notes.md Fits table: free fits +0.40 / +0.50 in the +0.35/+0.50 class, shown at -0.15/+0.15 (+0.25..+0.65); adjustable features: tape_pin variant (loose), pencil lead, reprint with BORE_FREE 0.50 (tight); Week 1 fit coupon referenced",
+  "A1 mini: native fit, bed_180mm/plate_1.3mf and plates.json place all 6 pieces on one 180 mm plate with no edge margin, clumping corner x156-180 y152-180 left free; spec_line 'A1 mini: native fit'",
+  "print/compatibility.md lists a verified bed and stock Generic PLA profile for A1, P2S, CORE One+, K3 (profile only) and A1 mini; print_notes.md names each profile",
+  "No LW-PLA parts, so A5.4 does not apply; no bought object goes into a bore (all axles printed-in), so the +0.15 bore rule does not apply"
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/LO-2/cad/print_notes.md part table: per-part hours (base 0.69, crank 0.23, wheel 0.13) disagree with check_mesh.json est_hours (0.79, 0.33, 0.23); state which figure is per-part and how the 1.59 h total is formed",
+  "experiments/LO-2/cad/print_notes.md 'Needs a human': no slicer run yet (sliced=false); the wheel's 8.5 mm slot bridges under the digits and the tape_pin / pencil-lead adjustments are untested; replace model estimates after Q-004 slicing",
+  "experiments/LO-2/cad/print_notes.md Mesh checks: crank wall p01 0.51 mm and min 0.13 mm; name where the thin region is (likely the knob cone tip or bore chamfer) so the grown-up knows it is cosmetic"
+ ],
+ "confidence": "med"
+}

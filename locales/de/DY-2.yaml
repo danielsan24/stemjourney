@@ -1,0 +1,955 @@
+meta:
+  exp_id: DY-2
+  lang: de
+  revised: true
+  stage: passed
+  read_aloud: false
+units:
+- id: s.title
+  kind: title
+  src: The Longest Spin
+  tgt: Wer dreht am längsten?
+  note: pre-filled from locales/de/map.yaml title.DY-2 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 20 · The Courtyard · DY-2 Motion</p>
+  tgt: <p class="adv">Abenteuer 20 · Der Innenhof · DY-2 Bewegung</p>
+- id: s.p01.02
+  kind: para
+  src: The Longest Spin
+  tgt: Wer dreht am längsten?
+  note: pre-filled from locales/de/map.yaml title.DY-2 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: Two tops weigh the same. Which one spins longer?
+  tgt: Zwei Kreisel wiegen gleich viel. Welcher dreht sich länger?
+- id: s.p01.05
+  kind: para
+  src: <p class="poe">Guess · Watch · Explain</p>
+  tgt: <p class="poe">Raten · Beobachten · Erklären</p>
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: '**Needed:** string, about 60 cm, thin and smooth (kitchen or parcel string) · a clock or timer (a phone timer works) · a cardboard box lid, at least 30 cm across, with a rim (card/cardboard; the tops spin only inside it).'
+  tgt: '**Nötig:** Schnur, etwa 60 cm, dünn und glatt (Küchen- oder Paketschnur) · Uhr oder Timer (Handy-Timer geht) · ein Kartondeckel mit Rand, mindestens 30 cm breit (Karton; die Kreisel drehen sich nur darin).'
+- id: s.p02.03
+  kind: para
+  src: '**Nice to have:** pencil (write, or say it) · journey map, A3 or 2 × A4 (mark circle 20) · coloured pencils or markers (map and page 14) · kitchen scale (9–12: weigh the two tops) · tape (a loose spindle) · yoghurt pots (keep the parts) · paper (Try this too).'
+  tgt: '**Schön zu haben:** Bleistift (schreiben oder sagen) · Reisekarte, A3 oder 2 × A4 (Kreis 20) · Bunt- oder Filzstifte (Karte, Seite 14) · Küchenwaage (9–12: Kreisel wiegen) · Klebeband (lockere Achse) · Joghurtbecher (Teile) · Papier (Probier auch das).'
+- id: s.p02.04
+  kind: para
+  src: '**Sizes:** the spindles carry M; the test fit says when to print spindle S.'
+  tgt: '**Größen:** Die Achsen tragen M; die Passprobe sagt, wann du Achse S druckst.'
+- id: s.p02.05
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.06
+  kind: para
+  src: '**Plan.** Essential: up to page 13, without Try this too (optional, 10 min). Another day: page 14. Pause? After step 9 (keep the parts in the pot). Spin the tops indoors, at a flat table. **Times:** print a day ahead, about 1.3 h, 41 g (model estimates); test fit 2 min; string 2 min; set-up 2 min; session 40 min (6–8) or 50 min (9–12); clean-up 3 min.'
+  tgt: '**Plan.** Wichtig: bis Seite 13, ohne „Probier auch das“ (freiwillig, 10 min). Seite 14 an einem anderen Tag. Pause? Nach Schritt 9 (Teile in den Becher). Drinnen an einem ebenen Tisch drehen. **Zeiten:** Druck am Vortag, etwa 1,3 h, 41 g (Modellschätzungen); Passprobe 2 min; Schnur 2 min; Aufbau 2 min; Sitzung 40 min (6–8) oder 50 min (9–12); Aufräumen 3 min.'
+- id: s.p02.07
+  kind: para
+  src: '**The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: `dist/print/DY-2/`. **Set top A and top B to 100 % infill (solid), so they weigh the same:** about 41 g, 1.3 h in all, one plate (model estimate). Bed 220 mm or more: `bed_220mm/`, 1 plate. A1 mini: `bed_180mm/`.'
+  tgt: '**Am Vortag: Drucken ist Sache der Erwachsenen.** In einem gelüfteten Raum drucken; Kinder bleiben weg vom laufenden Drucker. Dateien: `dist/print/DY-2/`. **Kreisel A und B mit 100 % Füllung (massiv) drucken, damit sie gleich viel wiegen:** etwa 41 g, 1,3 h, eine Platte (Modellschätzung). Druckbett ab 220 mm: `bed_220mm/`, 1 Platte. A1 mini: `bed_180mm/`.'
+- id: s.p02.08
+  kind: para
+  src: '**Clear the prints:** peel off any brim or loose strings with your fingers only, never a blade, and never sand them; they go in the bin. Look into the middle hole of each top: no string of plastic inside. The round tip of each spindle must be smooth; if it is rough or chipped, print that spindle again.'
+  tgt: '**Drucke säubern:** Brim und lose Fäden nur mit den Fingern abziehen, nie mit einer Klinge, nie abschleifen; ab in den Müll. Mittleres Loch jedes Kreisels: kein Plastikfaden darin. Die runde Spitze jeder Achse muss glatt sein; rau oder abgesplittert: diese Achse neu drucken.'
+- id: s.p02.09
+  kind: para
+  src: '**Test fit (2 min), right after printing,** so a reprint is done before session day. Push a spindle into each top, round tip first, from the letter side, flat side to the flat of the hole, until the groove on the spindle meets the top. It must go in with a firm push and must not turn in the top when you twist it. Loose: wrap one turn of tape round the spindle at the tape mark (the letter T). Tight: never force, cut or sand it; print spindle S from `fit_variants.3mf` (S near its top end). **A new part is printed before the next session, never during it.**'
+  tgt: '**Passprobe (2 min), gleich nach dem Druck,** damit ein Neudruck vor dem Sitzungstag fertig ist. Je eine Achse in jeden Kreisel drücken, runde Spitze zuerst, von der Buchstabenseite, flach an flach, bis zur Rille. Sie muss fest hineingehen und darf sich beim Verdrehen nicht im Kreisel drehen. Locker: eine Lage Klebeband an der Marke T um die Achse. Zu eng: nie mit Gewalt drücken, schneiden oder schleifen; Achse S (S oben) aus `fit_variants.3mf` drucken. **Ein neues Teil wird vor der nächsten Sitzung gedruckt, nie während der Sitzung.**'
+- id: s.p02.10
+  kind: para
+  src: '**The string (2 min), the day before.** Cut 60 cm of string (you cut, never the child). Tie a fixed loop at one end (a knot that does not slide), big enough for two fingers. Never tie the other end to the spindle: it must slip off when the pull ends.'
+  tgt: '**Schnur (2 min), am Vortag.** 60 cm abschneiden (du schneidest, nie das Kind). An ein Ende eine feste Schlaufe binden (Knoten, der nicht rutscht), groß genug für zwei Finger. Das andere Ende nie an die Achse binden: Es muss abrutschen, wenn der Zug endet.'
+- id: s.p02.11
+  kind: para
+  src: '**9–12, weigh the tops (1 min):** top A and top B each weigh about 14 g on the kitchen scale. If they differ by more than 1 g, check that no brim or string of plastic is left on one of them.'
+  tgt: '**9–12, wiegen (1 min):** Kreisel A und B je etwa 14 g auf der Küchenwaage. Über 1 g Unterschied: Hängt an einem noch Brim oder Plastikfaden?'
+- id: s.p03.01
+  kind: title
+  src: Grown-up check, continued
+  tgt: Check für Erwachsene, Fortsetzung
+- id: s.p03.02
+  kind: para
+  src: '**Session day, set-up (2 min).** Lay the box lid on a smooth table, rim up. Check the table is flat: a round pencil laid on it should not roll. Put out the two tops with their spindles, the starter, the string, a timer and a pencil.'
+  tgt: '**Sitzungstag, Aufbau (2 min).** Leg den Kartondeckel auf einen glatten Tisch, Rand nach oben. Prüf, ob der Tisch eben ist: Ein runder Bleistift darauf sollte nicht rollen. Leg die zwei Kreisel mit ihren Achsen, den Starter, die Schnur, einen Timer und einen Bleistift bereit.'
+- id: s.p03.03
+  kind: para
+  src: '**While you test: stay with your child for the whole session.** **You do:** print, test the fit, cut the string, set up the lid, run the timer when your child asks, hold the starter and lift it for a 6–8 child (a 9–12 child holds it in one hand and pulls with the other), and stay within reach. **The child does:** guesses, pushes in the spindles, flicks, winds, pulls, says "Go!" and "Stop!", records and explains. A stiff push? You push the spindle in while the child holds the top.'
+  tgt: '**Beim Testen: Bleib die ganze Sitzung bei deinem Kind.** **Du machst:** drucken, die Passung prüfen, die Schnur schneiden, den Deckel aufbauen, den Timer bedienen, wenn dein Kind darum bittet, den Starter halten und hochheben bei einem Kind von 6–8 (ein Kind von 9–12 hält ihn in einer Hand und zieht mit der anderen), und in Reichweite bleiben. **Das Kind macht:** raten, die Achsen hineindrücken, schnipsen, aufwickeln, ziehen, „Los!“ und „Stopp!“ sagen, aufschreiben und erklären. Geht es schwer hinein? Du drückst die Achse hinein, während das Kind den Kreisel hält.'
+- id: s.p03.04
+  kind: para
+  src: '**Spinning tops.** A grown-up stays with the child. The tops spin only inside the box lid. Pull the string sideways, along the table, never up towards a face, and never towards a person. Faces stay above the table edge, not over a spinning top. Hands off a spinning top until its edge touches the lid. A top that jumps out: let it stop on its own, then pick it up. The string is never put round a neck or a finger it can tighten on.'
+  tgt: '**Drehende Kreisel.** Ein Erwachsener bleibt beim Kind. Die Kreisel drehen sich nur im Kartondeckel. Zieh die Schnur seitlich, am Tisch entlang, nie nach oben zu einem Gesicht und nie zu einer Person hin. Gesichter bleiben über der Tischkante, nicht über einem drehenden Kreisel. Hände weg von einem drehenden Kreisel, bis sein Rand den Deckel berührt. Ein Kreisel springt heraus: Lass ihn von selbst anhalten, dann heb ihn auf. Die Schnur kommt nie um einen Hals oder einen Finger, an dem sie sich zuziehen kann.'
+- id: s.p03.05
+  kind: para
+  src: '**Check before every session:** the tip of each spindle (round, not chipped), the edges of both tops, and the starter''s two prongs. A broken bit: bin it straight away. **Stop if** a top, a spindle or the starter cracks, a spindle tip breaks, the string frays or the box lid tears: stop spinning, put the parts away, and print a new part before the next session.'
+  tgt: '**Vor jeder Sitzung prüfen:** die Spitze jeder Achse (rund, nicht abgesplittert), die Ränder beider Kreisel und die zwei Zinken des Starters. Ein kaputtes Stück: sofort in den Müll. **Stopp, wenn** ein Kreisel, eine Achse oder der Starter einen Riss bekommt, eine Achsenspitze bricht, die Schnur ausfranst oder der Kartondeckel reißt: nicht mehr drehen, die Teile wegräumen und vor der nächsten Sitzung ein neues Teil drucken.'
+- id: s.p03.06
+  kind: para
+  src: '**Younger children in the house (under 3):** bin any broken bit at once, such as a snapped spindle tip or a starter prong, and keep the string and the pot of parts out of their reach. Every whole part is bigger than 30 mm; the spindle is 60 mm long.'
+  tgt: '**Jüngere Kinder im Haus (unter 3):** Wirf jedes kaputte Stück sofort in den Müll, etwa eine abgebrochene Achsenspitze oder eine Zinke des Starters, und bewahre die Schnur und den Becher mit den Teilen außer ihrer Reichweite auf. Jedes ganze Teil ist größer als 30 mm; die Achse ist 60 mm lang.'
+- id: s.p03.07
+  kind: para
+  src: '**In the story,** the children spin the tops in a box lid on the courtyard table with Signora Ines beside them, and Signor Aldo''s windmill stands on his balcony: at home, spin only in the box lid on a table, and nobody climbs, stands on or leans over a balcony. In the last picture a round magnet holds a note on a door: it stays there, out of reach of small children.'
+  tgt: '**In der Geschichte** drehen die Kinder die Kreisel in einem Kartondeckel auf dem Tisch im Innenhof, Signora Ines ist bei ihnen, und Signor Aldos Windrad steht auf seinem Balkon: Zu Hause nur im Kartondeckel auf einem Tisch drehen, und niemand klettert auf einen Balkon, steht darauf oder lehnt sich darüber. Im letzten Bild hält ein runder Magnet einen Zettel an einer Tür: Er bleibt dort, außer Reichweite kleiner Kinder.'
+- id: s.p03.08
+  kind: para
+  src: '**Clean-up (3 min), straight after the session:** wind the string round the starter''s handle. Pull the spindles out of the tops. Keep the tops, spindles and starter for later episodes, in a pot; broken bits go in the bin.'
+  tgt: '**Aufräumen (3 min), gleich nach der Sitzung:** Wickle die Schnur um den Griff des Starters. Zieh die Achsen aus den Kreiseln. Bewahre die Kreisel, Achsen und den Starter für spätere Abenteuer in einem Becher auf; kaputte Stücke kommen in den Müll.'
+- id: s.p03.09
+  kind: para
+  src: '**Ask, don''t tell.** Let the child build and test; don''t take over. At the guess, ask: "Why do you think so?" After the flicks, ask only: "Was that a fair race?" Let the times surprise them; if they are stuck, start with the smallest hint: "Was every flick the same?" After the string races, ask: "Did the races change your guess? What made you change it?" If top A wins a race, don''t correct it: ask what was different, and race again. Step in only for safety, a stiff push or a pull that will not start; then hand it back. Before you read the science page, let the child explain first. Link back: "With the straw rockets, what did we keep the same?" Next day, ask: "Where else does something keep turning after the push stops?"'
+  tgt: '**Fragen statt erklären.** Lass das Kind bauen und testen; übernimm es nicht. Frag beim Raten: „Warum glaubst du das?“ Frag nach dem Schnipsen nur: „War das ein faires Rennen?“ Lass dein Kind von den Zeiten überraschen; steckt es fest, beginne mit dem kleinsten Tipp: „War jedes Schnipsen gleich?“ Frag nach den Schnur-Rennen: „Haben die Rennen deine Vermutung geändert? Was hat sie geändert?“ Gewinnt Kreisel A ein Rennen, korrigiere es nicht: Frag, was anders war, und lasst noch einmal laufen. Greif nur ein für die Sicherheit, bei schwerem Hineindrücken oder einem Zug, der nicht startet; dann gib es zurück. Bevor du die Wissensseite vorliest, lass zuerst das Kind erklären. Erinnere an früher: „Was haben wir bei den Strohhalm-Raketen gleich gelassen?“ Frag am nächsten Tag: „Wo dreht sich sonst noch etwas weiter, wenn der Schubs aufhört?“'
+- id: s.p06.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! Which top spins longer? Tick a picture. Say it or write it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Erst raten! Welcher Kreisel dreht sich länger? Kreuz ein Bild an. Sag es oder schreib es.
+- id: s.p06.03
+  kind: para
+  src: ☐ **A** top A
+  tgt: ☐ **A** Kreisel A
+- id: s.p06.04
+  kind: para
+  src: ☐ **B** top B
+  tgt: ☐ **B** Kreisel B
+- id: s.p06.05
+  kind: para
+  src: ☐ **C** the same
+  tgt: ☐ **C** gleich lang
+- id: s.p06.06
+  kind: para
+  src: '**9–12:** "I think top ___ will spin longer, because ___." Guess a time for each: top A ___ s, top B ___ s.'
+  tgt: '**9–12:** „Ich glaube, Kreisel ___ dreht sich länger, weil ___.“ Rate eine Zeit für jeden: Kreisel A ___ s, Kreisel B ___ s.'
+- id: s.p07.01
+  kind: para
+  src: Build it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A grown-up stays with you. The tops spin only inside the box lid.** A stiff push, or hard for small hands? A grown-up pushes the spindle in while you hold the top.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Ein Erwachsener bleibt bei dir. Die Kreisel drehen sich nur im Kartondeckel.** Geht es schwer hinein oder ist es hart für kleine Hände? Ein Erwachsener drückt die Achse hinein, während du den Kreisel hältst.
+- id: s.p07.03
+  kind: para
+  src: '**1.** Look at top A and top B from the side: where is each thick?'
+  tgt: '**1.** Schau Kreisel A und Kreisel B von der Seite an: Wo ist jeder dick?'
+- id: s.p07.04
+  kind: para
+  src: '**2.** Push a spindle, round tip first, into top A from the letter side, flat side to the flat of the hole, to its groove.'
+  tgt: '**2.** Drück eine Achse, runde Spitze zuerst, von der Buchstabenseite in Kreisel A, flache Seite an die flache Stelle des Lochs, bis zur Rille.'
+- id: s.p07.05
+  kind: para
+  src: '**3.** Push the other spindle into top B the same way.'
+  tgt: '**3.** Drück die andere Achse genauso in Kreisel B.'
+- id: s.p07.06
+  kind: para
+  src: '**4.** Check: the round tip sticks out 8 mm under each top.'
+  tgt: '**4.** Prüfe: Die runde Spitze ragt unter jedem Kreisel 8 mm heraus.'
+- id: s.p07.07
+  kind: para
+  src: '**Check:** twist each spindle gently. The top must turn with it. Each top stands on its tip for a moment when you let go.'
+  tgt: '**Prüfe:** Dreh jede Achse sanft. Der Kreisel muss sich mitdrehen. Jeder Kreisel steht einen Moment auf seiner Spitze, wenn du loslässt.'
+- id: s.p07.08
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p07.09
+  kind: para
+  src: '- **The top slips round the spindle?** A grown-up wraps one turn of tape round the spindle at the tape mark (the letter T).
+
+    - **A spindle will not go in?** Never force it. Ask a grown-up to print spindle S before the next session.
+
+    - **A part cracks or a tip breaks?** Stop. Put the parts away. A grown-up will print a new part before the next session.'
+  tgt: '- **Der Kreisel rutscht um die Achse?** Ein Erwachsener wickelt eine Lage Klebeband um die Achse an der Klebebandmarke (der Buchstabe T).
+
+    - **Eine Achse geht nicht hinein?** Nie mit Gewalt. Bitte einen Erwachsenen, vor der nächsten Sitzung Achse S zu drucken.
+
+    - **Ein Teil bekommt einen Riss oder eine Spitze bricht?** Stopp. Räum die Teile weg. Ein Erwachsener druckt vor der nächsten Sitzung ein neues Teil.'
+- id: s.p08.01
+  kind: para
+  src: 'Try it 1: a flick race'
+  tgt: 'Probier es aus 1: ein Schnipp-Rennen'
+- id: s.p08.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **A grown-up stays with you. Spin only inside the box lid.** Faces stay above the table edge, not over a spinning top. Hands off a spinning top until its edge touches the lid. A top that jumps out: let it stop on its own, then pick it up.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Ein Erwachsener bleibt bei dir. Dreh nur im Kartondeckel.** Gesichter bleiben über der Tischkante, nicht über einem drehenden Kreisel. Hände weg von einem drehenden Kreisel, bis sein Rand den Deckel berührt. Ein Kreisel springt heraus: Lass ihn von selbst anhalten, dann heb ihn auf.'
+- id: s.p08.03
+  kind: para
+  src: '**Flick:** twist the spindle fast between finger and thumb, and let go. (6–8: you say "Go!" and "Stop!"; the grown-up may press the timer.) Flicking hard for small fingers? The grown-up flicks; you say "Go!" and "Stop!" and write the time.'
+  tgt: '**Schnipsen:** Dreh die Achse schnell zwischen Finger und Daumen und lass los. (6–8: Du sagst „Los!“ und „Stopp!“; der Erwachsene darf den Timer drücken.) Ist Schnipsen schwer für kleine Finger? Der Erwachsene schnipst; du sagst „Los!“ und „Stopp!“ und schreibst die Zeit auf.'
+- id: s.p08.04
+  kind: para
+  src: '**5.** Try it: flick top A in the middle of the lid.'
+  tgt: '**5.** Probier es: Schnips Kreisel A in der Mitte des Deckels.'
+- id: s.p08.05
+  kind: para
+  src: '**6.** Time it, from letting go until its edge touches the lid.'
+  tgt: '**6.** Miss die Zeit, vom Loslassen, bis sein Rand den Deckel berührt.'
+- id: s.p08.06
+  kind: para
+  src: '**7.** Write the time in the flick table.'
+  tgt: '**7.** Schreib die Zeit in die Schnipp-Tabelle.'
+- id: s.p08.07
+  kind: para
+  src: '**8.** Do steps 5 to 7 with top B.'
+  tgt: '**8.** Mach Schritt 5 bis 7 mit Kreisel B.'
+- id: s.p08.08
+  kind: para
+  src: '**9.** Do steps 5 to 8 once more.'
+  tgt: '**9.** Mach Schritt 5 bis 8 noch einmal.'
+- id: s.p08.09
+  kind: para
+  src: '| flick | 1st | 2nd |
+
+    |---|---|---|
+
+    | **top A (s)** | &nbsp; | &nbsp; |
+
+    | **top B (s)** | &nbsp; | &nbsp; |'
+  tgt: '| Schnipsen | 1. | 2. |
+
+    |---|---|---|
+
+    | **Kreisel A (s)** | &nbsp; | &nbsp; |
+
+    | **Kreisel B (s)** | &nbsp; | &nbsp; |'
+- id: s.p08.10
+  kind: para
+  src: Look at your four times. Did the same top get the same time twice? Was that a fair race?
+  tgt: Schau deine vier Zeiten an. Hatte derselbe Kreisel zweimal dieselbe Zeit? War das ein faires Rennen?
+- id: s.p08.11
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p08.12
+  kind: para
+  src: '- **The top falls over at once?** Push the spindle in until its groove meets the top: only the round tip sticks out.
+
+    - **The top runs to the edge of the lid?** Check the table with a round pencil: it should not roll. Spin nearer the middle of the lid.
+
+    - **The top slips round the spindle?** A grown-up wraps one turn of tape round the spindle at the tape mark (the letter T).
+
+    - **A spindle will not go in?** Never force it. Ask a grown-up to print spindle S before the next session.
+
+    - **A part cracks or a tip breaks?** Stop. Put the parts away. A grown-up will print a new part before the next session.'
+  tgt: '- **Der Kreisel fällt sofort um?** Drück die Achse hinein, bis ihre Rille den Kreisel erreicht: Nur die runde Spitze ragt heraus.
+
+    - **Der Kreisel läuft an den Rand des Deckels?** Prüf den Tisch mit einem runden Bleistift: Er sollte nicht rollen. Dreh näher an der Mitte des Deckels.
+
+    - **Der Kreisel rutscht um die Achse?** Ein Erwachsener wickelt eine Lage Klebeband um die Achse an der Klebebandmarke (der Buchstabe T).
+
+    - **Eine Achse geht nicht hinein?** Nie mit Gewalt. Bitte einen Erwachsenen, vor der nächsten Sitzung Achse S zu drucken.
+
+    - **Ein Teil bekommt einen Riss oder eine Spitze bricht?** Stopp. Räum die Teile weg. Ein Erwachsener druckt vor der nächsten Sitzung ein neues Teil.'
+- id: s.p09.01
+  kind: para
+  src: 'Try it 2: the string starter'
+  tgt: 'Probier es aus 2: der Schnurstarter'
+- id: s.p09.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **A grown-up stays with you. Spin only inside the box lid.** Pull the string sideways, along the table, never up towards a face or towards a person. Faces stay above the table edge, not over a spinning top. Hands off a spinning top until its edge touches the lid. A top that jumps out: let it stop on its own, then pick it up. Never put the string round a neck or a finger it can tighten on. (6–8: the grown-up holds and lifts the starter; you pull.) (9–12: hold the starter in one hand and pull with the other.) Winding hard for small fingers? The grown-up winds.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Ein Erwachsener bleibt bei dir. Dreh nur im Kartondeckel.** Zieh die Schnur seitlich am Tisch entlang, nie nach oben zu einem Gesicht oder zu einer Person. Gesichter bleiben über der Tischkante, nicht über einem drehenden Kreisel. Hände weg vom drehenden Kreisel, bis sein Rand den Deckel berührt. Springt ein Kreisel heraus: Lass ihn von selbst anhalten, dann heb ihn auf. Leg die Schnur nie um einen Hals oder Finger, an dem sie sich zuziehen kann. (6–8: Der Erwachsene hält und hebt den Starter; du ziehst.) (9–12: Halte den Starter in einer Hand, zieh mit der anderen.) Wickeln zu schwer? Der Erwachsene wickelt.'
+  note: 'revision: safety box restored uncondensed (verbs, "bleiben", actor per age)'
+- id: s.p09.03
+  kind: para
+  src: '**Fair race:** the same string, wound to the same line, one steady pull, the same place in the lid. Change only the top. **Timer:** start as the string leaves the spindle; stop when the top''s edge touches the lid. (6–8: you say "Go!" and "Stop!"; the grown-up presses.) (9–12: you time it.)'
+  tgt: '**Faires Rennen:** gleiche Schnur, gleiche Linie, ein ruhiger Zug, gleiche Stelle. Nur der Kreisel ändert sich. **Timer:** Start, wenn die Schnur die Achse verlässt; Stopp, wenn der Rand den Deckel berührt. (6–8: Du sagst „Los!“ und „Stopp!“, der Erwachsene drückt. 9–12: Du misst.)'
+  note: 'revision: condensed (coaching, page fit)'
+- id: s.p09.04
+  kind: para
+  src: '**10.** Hold the string''s end against top A''s spindle, just above the top.'
+  tgt: '**10.** Schnurende über Kreisel A an die Achse halten.'
+- id: s.p09.05
+  kind: para
+  src: '**11.** Wind the way the arrow shows: about 18 turns, up to the winding line.'
+  tgt: '**11.** In Pfeilrichtung etwa 18-mal bis zur Wickellinie wickeln.'
+- id: s.p09.06
+  kind: para
+  src: '**12.** Slide the starter''s prongs on, above the winding line, handle flat.'
+  tgt: '**12.** Starter über der Wickellinie aufschieben, Griff flach.'
+- id: s.p09.07
+  kind: para
+  src: '**13.** Stand the tip in the middle of the lid.'
+  tgt: '**13.** Stell die Spitze in die Mitte des Deckels.'
+- id: s.p09.08
+  kind: para
+  src: '**14.** Two fingers in the fixed loop; it must not tighten.'
+  tgt: '**14.** Zwei Finger in die feste Schlaufe; sie darf sich nicht zuziehen.'
+  note: 'revision: reflexive restored'
+- id: s.p09.09
+  kind: para
+  src: '**15.** Pull sideways along the table in one long, steady pull.'
+  tgt: '**15.** Seitlich am Tisch entlang ziehen: ein langer, ruhiger Zug.'
+- id: s.p09.10
+  kind: para
+  src: '**16.** Lift the starter straight up.'
+  tgt: '**16.** Heb den Starter gerade nach oben.'
+- id: s.p09.11
+  kind: para
+  src: '**17.** Write the time on the race card.'
+  tgt: '**17.** Schreib die Zeit auf die Rennkarte.'
+- id: s.p09.12
+  kind: para
+  src: '**18.** Do steps 10 to 17 with top B: race 1 is done.'
+  tgt: '**18.** Schritt 10 bis 17 mit Kreisel B: Rennen 1 ist fertig.'
+- id: s.p09.13
+  kind: para
+  src: '**19.** Do steps 10 to 18 again: race 2. (9–12: race 3 too.)'
+  tgt: '**19.** Schritt 10 bis 18 noch einmal: Rennen 2. (9–12: auch Rennen 3.)'
+- id: s.p09.14
+  kind: para
+  src: '| string start | race 1 (s) | race 2 (s) | race 3 (s), 9–12 | middle value (s), 9–12 |
+
+    |---|---|---|---|---|
+
+    | **top A** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    | **top B** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |'
+  tgt: '| Schnurstart | Rennen 1 (s) | Rennen 2 (s) | Rennen 3 (s), 9–12 | mittlerer Wert (s), 9–12 |
+
+    |---|---|---|---|---|
+
+    | **Kreisel A** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    | **Kreisel B** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |'
+- id: s.p09.15
+  kind: para
+  src: '9–12: the middle value is the middle one of your three times. Put them in order and circle it.'
+  tgt: '9–12: Mittlerer Wert = die mittlere deiner drei Zeiten. Ordne sie, kreis ihn ein.'
+  note: 'revision: condensed (page fit)'
+- id: s.p09.16
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p09.17
+  kind: para
+  src: '- **The top is thrown, or the string snags?** Wind loosely, the way the arrow shows. Never knot the string.
+
+    - **Only a short spin, or a failed start?** Pull all the way out in one steady pull; do not jerk. A failed start does not count: race again.
+
+    - **String race times jump around?** Wind to the same line every time, and pull the same way.
+
+    - **The top falls over at once, or runs to the edge of the lid?** Push the spindle in to its groove. Check the table with a round pencil: it should not roll. Stand the tip in the middle of the lid.
+
+    - **A part cracks, a tip breaks or the string frays?** Stop. Put the parts away. A grown-up will print a new part before the next session.'
+  tgt: '- **Kreisel fliegt weg, Schnur hakt?** Locker in Pfeilrichtung wickeln. Nie die Schnur verknoten.
+
+    - **Kurz gedreht, Fehlstart?** Ganz herausziehen, ohne Ruck. Fehlstart zählt nicht: noch einmal.
+
+    - **Zeiten springen?** Immer bis zur selben Linie wickeln, gleich ziehen.
+
+    - **Fällt um, läuft zum Rand?** Achse bis zur Rille, Spitze in die Mitte. Tisch mit Bleistift prüfen: Er sollte nicht rollen.
+
+    - **Ein Teil bekommt einen Riss, eine Spitze bricht oder die Schnur franst aus?** Stopp. Räum die Teile weg. Ein Erwachsener druckt vor der nächsten Sitzung ein neues Teil.'
+  note: 'revision: "race again" restored; coaching items stay condensed (page fit); stop item full'
+- id: s.p10.01
+  kind: para
+  src: What did you find?
+  tgt: Was hast du herausgefunden?
+- id: s.p10.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Your guess: top A, top B or the same? Tick it again. What happened? Which top spun longer in each string race? Tick it. Every time, or not always? Not sure yet? That is a real answer: race them again another day.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Deine Vermutung: Kreisel A, Kreisel B oder gleich lang? Kreuz sie noch einmal an. Was ist passiert? Welcher Kreisel drehte sich in jedem Schnur-Rennen länger? Kreuz es an. Jedes Mal oder nicht immer? Noch nicht sicher? Das ist eine echte Antwort: Lass sie an einem anderen Tag noch einmal laufen.'
+- id: s.p10.03
+  kind: title
+  src: Signor Aldo's pegs
+  tgt: Signor Aldos Klammern
+- id: s.p10.04
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Signor Aldo''s windmill stops as soon as the wind drops. He has two pegs. Where should he clip them? Tick a windmill: near the middle, or at the tips?'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Signor Aldos Windrad bleibt stehen, sobald der Wind nachlässt. Er hat zwei Klammern. Wo soll er sie anklemmen? Kreuz ein Windrad an: nahe der Mitte oder an den Spitzen?'
+- id: s.p10.05
+  kind: para
+  src: '**9–12 Logbook.** Fill it in now, straight after your races. Both tops weigh about 14 g: the same mass.'
+  tgt: '**9–12 Forscherheft.** Füll es jetzt aus, gleich nach deinen Rennen. Beide Kreisel wiegen etwa 14 g: dieselbe Masse.'
+- id: s.p10.06
+  kind: para
+  src: '**My middle values** (s): top A ___ · top B ___.'
+  tgt: '**Meine mittleren Werte** (s): Kreisel A ___ · Kreisel B ___.'
+- id: s.p10.07
+  kind: para
+  src: '**Claim:** Which top spins longer? ___'
+  tgt: '**Behauptung:** Welcher Kreisel dreht sich länger? ___'
+- id: s.p10.08
+  kind: para
+  src: '**Evidence:** What did you see? Compare your two middle values. ___'
+  tgt: '**Beleg:** Was hast du gesehen? Vergleiche deine zwei mittleren Werte. ___'
+- id: s.p10.09
+  kind: para
+  src: '**Reasoning:** Why, when both weigh the same? ___'
+  tgt: '**Begründung:** Warum, wenn doch beide gleich viel wiegen? ___'
+- id: s.p10.10
+  kind: title
+  src: What to expect
+  tgt: Was dich erwartet
+- id: s.p10.11
+  kind: para
+  src: '**What to expect (grown-up only).** Model estimates, not a bench test. Flick times jump around, often by half or more between two flicks of the same top. With the string, top B (weight out at the edge) spins longer than top A every race, about two to three times as long: top A often 5 to 20 s, top B often 15 to 50 s, depending on the pull and the table. Look at which top spins longer, not at exact numbers. If top B does not spin longer: check both tops were printed solid, the string is wound to the same line and the pull is steady; then race again.'
+  tgt: '**Was dich erwartet (nur für Erwachsene).** Modellschätzungen, kein Labortest. Die Schnipp-Zeiten springen hin und her, oft um die Hälfte oder mehr zwischen zwei Schnipsern desselben Kreisels. Mit der Schnur dreht sich Kreisel B (Gewicht außen am Rand) in jedem Rennen länger als Kreisel A, etwa zwei- bis dreimal so lang: Kreisel A oft 5 bis 20 s, Kreisel B oft 15 bis 50 s, je nach Zug und Tisch. Achte darauf, welcher Kreisel sich länger dreht, nicht auf genaue Zahlen. Dreht sich Kreisel B nicht länger: Prüf, ob beide Kreisel massiv gedruckt wurden, die Schnur bis zur selben Linie aufgewickelt ist und der Zug gleichmäßig ist; dann noch einmal.'
+- id: s.p13.01
+  kind: title
+  src: Well done!
+  tgt: Gut gemacht!
+- id: s.p13.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Well done! Find circle 20 on your map. Draw top B inside it, with dots for weight round its edge. Colour Coil's trail to circle 21.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Gut gemacht! Such Kreis 20 auf deiner Karte. Zeichne Kreisel B hinein, mit Punkten für das Gewicht an seinem Rand. Mal Coils Spur bis Kreis 21 aus.
+- id: s.p13.03
+  kind: title
+  src: The science of spin
+  tgt: Die Wissenschaft vom Drehen
+- id: s.p13.04
+  kind: para
+  src: In **top B** the weight is out at the **edge**. **Weight far from the middle** keeps a top turning **longer**.
+  tgt: Bei **Kreisel B** sitzt das Gewicht außen am **Rand**. **Gewicht weit weg von der Mitte** hält einen Kreisel **länger** in Drehung.
+- id: s.p13.05
+  kind: para
+  src: '**9–12: Claim, Evidence, Reasoning.** Does your reasoning say the same? What would you add? Weight far from the middle makes a top harder to start turning and harder to stop. With the same pull it carries more spin. The small rubbing at the tip takes longer to stop it. Nothing keeps pushing a top once you let go. Rubbing at the tip and the air slow it down until it falls. A flick is not the same every time. That is why the flick race was not fair.'
+  tgt: '**9–12: Behauptung, Beleg, Begründung.** Sagt deine Begründung dasselbe? Was würdest du ergänzen? Gewicht weit weg von der Mitte macht einen Kreisel schwerer anzudrehen und schwerer anzuhalten. Mit demselben Zug bekommt er mehr Schwung. Die kleine Reibung an der Spitze braucht länger, um ihn zu stoppen. Nichts schiebt einen Kreisel weiter, wenn du ihn loslässt. Reibung an der Spitze und die Luft bremsen ihn, bis er umfällt. Ein Schnipser ist nicht jedes Mal gleich. Darum war das Schnipp-Rennen nicht fair.'
+  note: 'revision: "kein Schnipser ist gleich" changed the meaning'
+- id: s.p13.06
+  kind: para
+  src: '**Try this too. 6–8:** <span class="reader">grown-up reads</span> You choose one top. Lay a sheet of paper flat in the lid. Guess: longer or shorter on the paper? Race it three times.'
+  tgt: '**Probier auch das. 6–8:** <span class="reader">Erwachsene lesen vor</span> Du wählst einen Kreisel. Leg ein Blatt Papier flach in den Deckel. Rate: länger oder kürzer auf dem Papier? Lass ihn dreimal laufen.'
+- id: s.p13.07
+  kind: para
+  src: '**Try this too. 9–12:** <span class="reader">grown-up reads</span> Choose one thing to change, and name it yourself. Change only the surface in the lid or how far you wind; never knot the string. Keep everything else the same. Do three races and compare the middle values.'
+  tgt: '**Probier auch das. 9–12:** <span class="reader">Erwachsene lesen vor</span> Wähl eine Sache zum Ändern und benenne sie. Ändere nur den Boden im Deckel oder wie weit du wickelst; nie die Schnur verknoten. Alles andere bleibt gleich. Drei Rennen, dann die mittleren Werte vergleichen.'
+- id: s.p13.08
+  kind: title
+  src: Try this too
+  tgt: Probier auch das
+- id: s.p13.09
+  kind: para
+  src: '**For both:** set up as before: the box lid on a flat table, the two tops with their spindles, the starter, the string and a timer. **A grown-up stays with you. Spin only inside the box lid.** Pull the string sideways, along the table, never up towards a face or towards a person. Faces stay above the table edge, not over a spinning top. Hands off a spinning top until its edge touches the lid. A top that jumps out: let it stop on its own, then pick it up. Never put the string round a neck or a finger it can tighten on; use the fixed loop. 6–8: the grown-up holds the starter and lifts it. 9–12: hold the starter in one hand and pull with the other. A stiff push? A grown-up pushes the spindle in while you hold the top. **Stop if** a top, a spindle or the starter cracks, a spindle tip breaks, the string frays or the box lid tears: stop spinning, put the parts away, and print a new part before the next session.'
+  tgt: '**Für beide:** Aufbau wie vorher: der Kartondeckel auf einem ebenen Tisch, die zwei Kreisel mit ihren Achsen, der Starter, die Schnur und ein Timer. **Ein Erwachsener bleibt bei dir. Dreh nur im Kartondeckel.** Zieh die Schnur seitlich, am Tisch entlang, nie nach oben zu einem Gesicht oder zu einer Person hin. Gesichter bleiben über der Tischkante, nicht über einem drehenden Kreisel. Hände weg von einem drehenden Kreisel, bis sein Rand den Deckel berührt. Ein Kreisel springt heraus: Lass ihn von selbst anhalten, dann heb ihn auf. Leg die Schnur nie um einen Hals oder einen Finger, an dem sie sich zuziehen kann; nimm die feste Schlaufe. 6–8: Der Erwachsene hält den Starter und hebt ihn hoch. 9–12: Halte den Starter in einer Hand und zieh mit der anderen. Geht es schwer hinein? Ein Erwachsener drückt die Achse hinein, während du den Kreisel hältst. **Stopp, wenn** ein Kreisel, eine Achse oder der Starter einen Riss bekommt, eine Achsenspitze bricht, die Schnur ausfranst oder der Kartondeckel reißt: nicht mehr drehen, die Teile wegräumen und vor der nächsten Sitzung ein neues Teil drucken.'
+- id: s.p13.10
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Show someone.** Show someone your two tops. Ask them to guess which spins longer.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Zeig es jemandem.** Zeig deine zwei Kreisel. Lass raten, welcher sich länger dreht.
+- id: s.p14.01
+  kind: para
+  src: Spin in everyday life
+  tgt: Drehen im Alltag
+- id: s.p14.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A yo-yo**. Its weight is out at its edge. At the bottom of its string, it keeps turning a long time.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Ein Jo-Jo**. Sein Gewicht sitzt am Rand. Unten an der Schnur dreht es sich lange.
+  note: condensed
+- id: s.p14.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A potter's turntable**. Its heavy wheel down by the feet keeps it turning between kicks.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Eine Töpferscheibe**. Ihr schweres Rad unten dreht sie zwischen den Tritten weiter.
+  note: 'revision: "down by the feet" -> "unten" (page fit)'
+- id: s.p14.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A playground roundabout**. A full roundabout is hard to start and hard to stop. Sit down and hold on while it turns.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Ein Karussell**. Voll ist es schwer anzuschieben und anzuhalten. Setz dich und halt dich fest, während es sich dreht.
+- id: s.p14.05
+  kind: para
+  src: Design your own top
+  tgt: Entwirf deinen eigenen Kreisel
+- id: s.p14.06
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Where would you put the weight? Draw dots in each top outline. Guess: will it spin longer or shorter than top A? Tick one. Then find the printed top most like it. Race it against the other one.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Wohin kommt das Gewicht? Mal Punkte in die Umrisse. Rate: länger oder kürzer als A? Kreuz an. Such den ähnlichsten Kreisel; lass ihn gegen den anderen laufen.'
+  note: 'revision: "Tick one" restored'
+- id: s.p14.07
+  kind: title
+  src: For the race
+  tgt: Für das Rennen
+- id: s.p14.08
+  kind: para
+  src: '**For the race:** race them with the string starter, the same way as your string races: wind about 18 turns to the winding line, one steady pull, three races each, a timer. The box lid on a flat table. **A grown-up stays with you. Spin only inside the box lid.** Pull the string sideways, along the table, never up towards a face or towards a person. Faces stay above the table edge, not over a spinning top. Hands off a spinning top until its edge touches the lid. A top that jumps out: let it stop on its own, then pick it up. Never put the string round a neck or a finger it can tighten on; use the fixed loop. 6–8: the grown-up holds the starter and lifts it. 9–12: hold the starter in one hand and pull with the other. A stiff push? A grown-up pushes the spindle in while you hold the top. **Stop if** a top, a spindle or the starter cracks, a spindle tip breaks, the string frays or the box lid tears: stop spinning, put the parts away, and print a new part before the next session.'
+  tgt: '**Für das Rennen:** wie die Schnur-Rennen: 18-mal wickeln, je drei Rennen. **Ein Erwachsener bleibt bei dir. Dreh nur im Kartondeckel.** Zieh die Schnur seitlich am Tisch, nie hoch zu einem Gesicht oder zu einer Person. Gesichter bleiben über der Tischkante, nicht über einem drehenden Kreisel. Hände weg vom drehenden Kreisel, bis sein Rand den Deckel berührt. Springt er heraus: von selbst anhalten lassen, dann aufheben. Leg die Schnur nie um einen Hals oder Finger, an dem sie sich zuziehen kann; nimm die feste Schlaufe. 6–8: Der Erwachsene hält und hebt den Starter. 9–12: Halte den Starter in einer Hand, zieh mit der anderen. Geht es schwer? Ein Erwachsener drückt die Achse hinein, während du den Kreisel hältst. **Stopp, wenn** Kreisel, Achse oder Starter einen Riss hat, eine Achsenspitze bricht, die Schnur ausfranst oder der Deckel reißt: nicht mehr drehen, Teile wegräumen, vor der nächsten Sitzung ein neues Teil drucken.'
+  note: 'revision: safety verbs, "bleiben", "while you hold" and named parts restored; race set-up stays condensed (page fit)'
+- id: s.p14.09
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · Originalwerk von The StemJourney contributors · Apache-2.0 · siehe NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: A gust blows on Signor Aldo's balcony at Spindle Street.
+  tgt: Ein Windstoß weht über Signor Aldos Balkon in der Spindelstraße.
+- id: c.p01.fx
+  kind: fx
+  src: Whoosh!
+  tgt: ''
+- id: c.p02.caption
+  kind: caption
+  src: His windmill stops as soon as the wind drops.
+  tgt: Sein Windrad bleibt stehen, sobald der Wind nachlässt.
+- id: c.p02.aldo
+  kind: bubble
+  src: Still again!
+  tgt: Schon wieder still!
+- id: c.p02.teo
+  kind: bubble
+  src: Every time?
+  tgt: Jedes Mal?
+- id: c.p03.aldo
+  kind: bubble
+  src: I have two clothes pegs to clip on.
+  tgt: Ich habe zwei Wäscheklammern zum Anklemmen.
+- id: c.p03.aldo.2
+  kind: bubble
+  src: Near the middle, or at the tips?
+  tgt: Nahe der Mitte oder an den Spitzen?
+- id: c.p04.caption
+  kind: caption
+  src: Mira, Teo and Pia wonder. Coil the snail wonders too.
+  tgt: Mira, Teo und Pia überlegen. Coil, die Schnecke, überlegt auch.
+- id: c.p04.pia
+  kind: bubble
+  src: We need to find out first!
+  tgt: Das müssen wir erst herausfinden!
+- id: c.p05.caption
+  kind: caption
+  src: 'Signora Ines printed two tops: top A and top B.'
+  tgt: 'Signora Ines hat zwei Kreisel gedruckt: Kreisel A und Kreisel B.'
+- id: c.p05.ines
+  kind: bubble
+  src: Same size. Look at them from the side.
+  tgt: Gleich groß. Schaut sie von der Seite an.
+- id: c.p06.caption
+  kind: caption
+  src: Top A is thick in the middle. Top B is thick at the edge.
+  tgt: Kreisel A ist in der Mitte dick. Kreisel B ist am Rand dick.
+- id: c.p07.mira
+  kind: bubble
+  src: 14 g each. The same!
+  tgt: Je 14 g. Gleich schwer!
+- id: c.p07.pia
+  kind: bubble
+  src: Coil wants a turn too!
+  tgt: Coil will auch mal!
+- id: c.p08.mira
+  kind: bubble
+  src: Remember the straw rockets?
+  tgt: Wisst ihr noch, die Strohhalm-Raketen?
+- id: c.p08.mira.2
+  kind: bubble
+  src: We changed only the angle.
+  tgt: Wir haben nur den Winkel geändert.
+- id: c.p08.mira.3
+  kind: bubble
+  src: We kept the puff the same.
+  tgt: Der Puster blieb gleich.
+- id: c.p09.teo
+  kind: bubble
+  src: Wait! Guess first, then Go!
+  tgt: Halt! Erst raten, dann los!
+- id: c.p10.ines
+  kind: bubble
+  src: Which top spins longer?
+  tgt: Welcher Kreisel dreht sich länger?
+- id: c.p10.teo
+  kind: bubble
+  src: 'My guess: top A.'
+  tgt: 'Ich rate: Kreisel A.'
+- id: c.p10.teo.2
+  kind: bubble
+  src: It's fat in the middle. Fat wins!
+  tgt: Er ist in der Mitte dick. Dick gewinnt!
+- id: c.p11.mira
+  kind: bubble
+  src: 'My guess: the same. Same weight!'
+  tgt: 'Ich rate: gleich lang. Gleich schwer!'
+- id: c.p11.pia
+  kind: bubble
+  src: 'My guess: top B.'
+  tgt: 'Ich rate: Kreisel B.'
+- id: c.p11.pia.2
+  kind: bubble
+  src: It looks like a little drum.
+  tgt: Er sieht aus wie eine kleine Trommel.
+- id: c.p12.fx
+  kind: fx
+  src: Go!
+  tgt: ''
+- id: c.p12.caption
+  kind: caption
+  src: Your turn! Guess first, then turn the page.
+  tgt: Du bist dran! Erst raten, dann umblättern.
+- id: c.p13.teo
+  kind: bubble
+  src: Mine won! I won!
+  tgt: Meiner hat gewonnen! Ich!
+- id: c.p13.pia
+  kind: bubble
+  src: Last time mine won!
+  tgt: Letztes Mal hat meiner gewonnen!
+- id: c.p14.ines
+  kind: bubble
+  src: Was that a fair race?
+  tgt: War das ein faires Rennen?
+- id: c.p14.teo
+  kind: bubble
+  src: Oh. I flicked much harder.
+  tgt: Oh. Ich habe viel fester geschnipst.
+- id: c.p15.mira
+  kind: bubble
+  src: 'Change only one thing: the top.'
+  tgt: 'Ändert nur eins: den Kreisel.'
+- id: c.p15.pia
+  kind: bubble
+  src: Same string, same line, one steady pull.
+  tgt: Gleiche Schnur, gleiche Linie, ein ruhiger Zug.
+- id: c.p16.caption
+  kind: caption
+  src: 'Race 1, race 2: top B spun longer, every race!'
+  tgt: 'Rennen 1, Rennen 2: Kreisel B drehte sich länger, jedes Mal!'
+- id: c.p16.pia
+  kind: bubble
+  src: Top A fell first. Twice!
+  tgt: Kreisel A fiel zuerst um. Zweimal!
+- id: c.p17.mira
+  kind: bubble
+  src: Keep it. It is evidence.
+  tgt: Aufheben. Das ist ein Beleg.
+- id: c.p18.pia
+  kind: bubble
+  src: Top B has its weight at the edge.
+  tgt: Kreisel B hat sein Gewicht am Rand.
+- id: c.p18.teo
+  kind: bubble
+  src: Weight far out keeps it turning longer!
+  tgt: Gewicht weit außen hält ihn länger in Drehung!
+- id: c.p19.caption
+  kind: caption
+  src: His windmill keeps turning after the gust.
+  tgt: Sein Windrad dreht sich nach dem Windstoß weiter.
+- id: c.p19.mira
+  kind: bubble
+  src: 'Top B won: weight at the edge.'
+  tgt: 'Kreisel B hat gewonnen: Gewicht am Rand.'
+- id: c.p19.pia
+  kind: bubble
+  src: So clip the pegs at the tips!
+  tgt: Also die Klammern an die Spitzen!
+- id: c.p20.fx
+  kind: fx
+  src: Clack!
+  tgt: ''
+- id: c.p20.caption
+  kind: caption
+  src: 'Card under the magnet. A finger away: no pull. Back on: Clack!'
+  tgt: 'Karte unter dem Magneten. Einen Finger weit weg: kein Zug. Wieder dran: Clack!'
+- id: c.p20.teo
+  kind: bubble
+  src: How can a magnet pull through card?
+  tgt: Wie zieht ein Magnet durch Karton?
+- id: c.p20.teo.2
+  kind: bubble
+  src: Why is a magnet's pull so short?
+  tgt: Warum reicht sein Zug nicht weit?
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: fig.activity.1
+  kind: label
+  src: 'My top spins:'
+  tgt: 'Mein Kreisel:'
+- id: fig.activity.2
+  kind: label
+  src: longer
+  tgt: länger
+- id: fig.activity.3
+  kind: label
+  src: shorter
+  tgt: kürzer
+- id: fig.bom.1
+  kind: label
+  src: side
+  tgt: Seite
+- id: fig.bom.2
+  kind: label
+  src: ×1 top A
+  tgt: ×1 Kreisel A
+- id: fig.bom.3
+  kind: label
+  src: ×1 top B
+  tgt: ×1 Kreisel B
+- id: fig.bom.4
+  kind: label
+  src: tip
+  tgt: Spitze
+- id: fig.bom.5
+  kind: label
+  src: groove
+  tgt: Rille
+- id: fig.bom.6
+  kind: label
+  src: winding line
+  tgt: Wickellinie
+- id: fig.bom.7
+  kind: label
+  src: arrow
+  tgt: Pfeil
+- id: fig.bom.8
+  kind: label
+  src: ×2 spindle
+  tgt: ×2 Achse
+- id: fig.bom.9
+  kind: label
+  src: ×1 starter
+  tgt: ×1 Starter
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: difficulty 2
+  tgt: Schwierigkeit 2
+- id: fig.facts.3
+  kind: label
+  src: 40 min (6–8), 50 min (9–12)
+  tgt: 40 min (6–8), 50 min (9–12)
+- id: fig.facts.4
+  kind: label
+  src: print about 1.3 h, 41 g (model estimate)
+  tgt: Druck etwa 1,3 h, 41 g (Modellschätzung)
+- id: fig.facts.5
+  kind: label
+  src: 'grown-up: page 2 first'
+  tgt: ''
+- id: fig.facts.6
+  kind: label
+  src: 'indoors, at a table; builds on: a fair test changes one thing'
+  tgt: 'drinnen, am Tisch; baut auf: ein fairer Test ändert eine Sache'
+- id: fig.find-rows.1
+  kind: label
+  src: top A
+  tgt: Kreisel A
+- id: fig.find-rows.2
+  kind: label
+  src: top B
+  tgt: Kreisel B
+- id: fig.find-rows.3
+  kind: label
+  src: the same
+  tgt: gleich lang
+- id: fig.find-rows.4
+  kind: label
+  src: race 1
+  tgt: Rennen 1
+  note: 'revision: same term as table'
+- id: fig.find-rows.5
+  kind: label
+  src: race 2
+  tgt: Rennen 2
+  note: 'revision: same term as table'
+- id: fig.find-rows.6
+  kind: label
+  src: race 3 (9–12)
+  tgt: Rennen 3 (9–12)
+  note: 'revision: same term as table'
+- id: fig.find-rows.7
+  kind: label
+  src: not sure yet
+  tgt: noch nicht sicher
+- id: fig.find-rows.my
+  kind: label
+  src: 'My guess:'
+  tgt: 'Ich rate:'
+  note: find-rows.svg label that is also a comic line, so it has no catalog unit; l10n.py gives it this text through by_src and the L10N_LABELS map (worker l10n-fig-r7dy2)
+- id: fig.guess-a.1
+  kind: label
+  src: top A
+  tgt: Kreisel A
+- id: fig.guess-b.1
+  kind: label
+  src: top B
+  tgt: Kreisel B
+- id: fig.guess-same.1
+  kind: label
+  src: top A
+  tgt: Kreisel A
+- id: fig.guess-same.2
+  kind: label
+  src: top B
+  tgt: Kreisel B
+- id: fig.parts-7.1
+  kind: label
+  src: ×1 top A
+  tgt: ×1|Kreisel A
+- id: fig.parts-7.2
+  kind: label
+  src: ×1 top B
+  tgt: ×1|Kreisel B
+- id: fig.parts-7.3
+  kind: label
+  src: ×2 spindle
+  tgt: ×2 Achse
+- id: fig.parts-7.4
+  kind: label
+  src: ×1 box lid
+  tgt: ×1 Deckel
+- id: fig.pegs.1
+  kind: label
+  src: near the middle
+  tgt: nahe der Mitte
+- id: fig.pegs.2
+  kind: label
+  src: at the tips
+  tgt: an den Spitzen
+- id: fig.step-1.1
+  kind: label
+  src: top A
+  tgt: Kreisel A
+- id: fig.step-1.2
+  kind: label
+  src: top B
+  tgt: Kreisel B
+- id: fig.step-1.3
+  kind: label
+  src: ×1 top A
+  tgt: ×1 Kreisel A
+- id: fig.step-1.4
+  kind: label
+  src: ×1 top B
+  tgt: ×1 Kreisel B
+- id: fig.step-11.1
+  kind: label
+  src: winding line
+  tgt: Wickellinie
+- id: fig.step-2.1
+  kind: label
+  src: flat
+  tgt: flach
+- id: fig.step-2.2
+  kind: label
+  src: to flat
+  tgt: an flach
+- id: fig.step-2.3
+  kind: label
+  src: ×1 spindle
+  tgt: ×1 Achse
+- id: fig.step-3.1
+  kind: label
+  src: flat
+  tgt: flach
+- id: fig.step-3.2
+  kind: label
+  src: to flat
+  tgt: an flach
+- id: fig.step-3.3
+  kind: label
+  src: ×1 spindle
+  tgt: ×1 Achse
+- id: fig.step-4.1
+  kind: label
+  src: 8 mm
+  tgt: 8 mm
+- id: fig.step-5.1
+  kind: label
+  src: middle of the lid
+  tgt: Mitte des Deckels
+- id: fig.step-6.1
+  kind: label
+  src: edge touches the lid
+  tgt: Rand berührt|den Deckel
+- id: fig.step-7.1
+  kind: label
+  src: flick
+  tgt: Schnipsen
+- id: fig.step-7.2
+  kind: label
+  src: 1st
+  tgt: '1.'
+- id: fig.step-7.3
+  kind: label
+  src: 2nd
+  tgt: '2.'
+- id: fig.step-7.4
+  kind: label
+  src: top A
+  tgt: Kreisel A
+- id: fig.step-7.5
+  kind: label
+  src: top B
+  tgt: Kreisel B
+- id: fig.step-8.1
+  kind: label
+  src: top B
+  tgt: Kreisel B
+- id: fig.whoswho.1
+  kind: label
+  src: Signor Aldo
+  tgt: Signor Aldo
+- id: fig.whoswho.2
+  kind: label
+  src: neighbour on
+  tgt: Nachbar im
+- id: fig.whoswho.3
+  kind: label
+  src: the first floor
+  tgt: ersten Stock
+- id: fig.why-bars.1
+  kind: label
+  src: top A
+  tgt: Kreisel A
+- id: fig.why-bars.2
+  kind: label
+  src: top B
+  tgt: Kreisel B
+- id: fig.why-bars.3
+  kind: label
+  src: the same pull, then the spin time
+  tgt: gleicher Zug, dann die Drehzeit
+- id: fig.why-weight.1
+  kind: label
+  src: top A
+  tgt: Kreisel A
+- id: fig.why-weight.2
+  kind: label
+  src: top B
+  tgt: Kreisel B
+- id: art.same20
+  kind: label
+  src: "the same,|20 s each"
+  tgt: "gleich,|je 20 s"
+- id: art.bwg
+  kind: label
+  src: "Best Wrong|Guesses:"
+  tgt: "Beste|Irrtümer:"
+- id: art.same
+  kind: label
+  src: "the same"
+  tgt: "gleich"

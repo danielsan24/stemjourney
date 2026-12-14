@@ -1,0 +1,126 @@
+/* Shared booklet visual grammar (format-independent styling).
+   Paper size and margins live in booklet-a4.css / booklet-letter.css. */
+:root{
+  --ink:#1f2328; --paper:#ffffff; --muted:#59636e;
+  --sky:#2f6fb0; --leaf:#2e8b57; --sun:#e0a100; --coral:#d4553a; --plum:#7a4fa3;
+  --box-bg:#f4f1ea; --gc-bg:#fff7e0; --gc-border:#b07d00;
+}
+html{font-family:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);
+  font-size:12pt;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0}
+h1{font-size:22pt;line-height:1.1;margin:0 0 3mm;letter-spacing:-.01em}
+h2{font-size:15pt;margin:5mm 0 2mm;break-after:avoid;border-bottom:.6mm solid var(--ink);padding-bottom:1mm}
+h3{font-size:13pt;margin:4mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.2mm}
+.meta{font-size:11pt;color:var(--muted);margin-bottom:3mm}
+.reader{display:inline-block;font-size:11pt;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border:.35mm solid var(--ink);border-radius:2mm;padding:.3mm 1.6mm;margin-right:1.5mm;vertical-align:middle}
+figure.fig{margin:2mm 0 3mm;break-inside:avoid;text-align:center}
+figure.fig svg{width:100%;height:auto;max-height:95mm}
+figure.half svg{max-height:62mm}
+figure.small svg{max-height:45mm}
+figcaption{font-size:11pt;color:var(--muted);margin-top:1mm}
+.box{border:.6mm solid var(--ink);border-radius:3mm;padding:2.5mm 3.5mm;margin:3mm 0;background:var(--box-bg);break-inside:avoid}
+.box-title{font-weight:800;font-size:12.5pt;margin-bottom:1.5mm}
+.box.grown-up{background:var(--gc-bg);border-color:var(--gc-border);border-width:.9mm}
+.box.grown-up .box-title::before{content:"\25B2  ";color:var(--gc-border)}
+.box.predict{border-style:dashed}
+.box.bom table{width:100%}
+.box.why{background:#eef4fb}
+.box.stamp{text-align:left}.box.stamp>h3,.box.stamp>.box-title,.box.stamp figure,.box.stamp p:has(>img),.box.stamp p:has(>svg){text-align:center}
+ol.steps, .steps ol{padding-left:7mm}
+ol li{margin-bottom:1.6mm}
+table{border-collapse:collapse;font-size:11pt;margin:2mm 0}
+th,td{border:.3mm solid #8c959f;padding:1mm 2mm;text-align:left;vertical-align:top}
+th{background:#eaeef2}
+.step-grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.page-break{break-before:page}
+.keep{break-inside:avoid}
+/* Explorer's Question: magnifier-shaped frame (bible §5; GUIDANCE §3.1) */
+.box.question{position:relative;background:#fff;border:1.1mm solid var(--sky);border-radius:14mm;
+  padding:3.5mm 22mm 3.5mm 8mm;margin:5mm 18mm 5mm 0;font-size:14pt;font-weight:700;box-shadow:0 0 0 .5mm var(--ink)}
+.box.question .box-title{font-size:11pt;text-transform:uppercase;letter-spacing:.06em;color:var(--sky);margin-bottom:.5mm}
+.box.question::after{content:"";position:absolute;right:-17mm;top:50%;width:18mm;height:6mm;margin-top:-3mm;
+  background:var(--sun);border:.5mm solid var(--ink);border-radius:2mm;transform:rotate(18deg)}
+.box.predict{background:#f6f1fb;border-color:var(--plum)}
+.box.predict .box-title::before{content:"? ";color:var(--plum)}
+.box.record table{width:100%;font-size:11pt}
+.box.record td{height:8mm}
+.box.more{background:#eef7f1;border-color:var(--leaf)}
+.box.stamp{background:#fffaf0}
+.box.bom{background:#f7f7f7}
+.pips{letter-spacing:.08em}
+.step-grid figure.fig svg{max-height:52mm}
+.step-grid p{margin-top:0}
+.choice-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm;text-align:center}
+.choice-grid figure.fig{margin:0}
+.choice-grid figure.fig svg{max-height:30mm}
+.choice-grid.two{grid-template-columns:1fr 1fr}
+.nine-twelve{border-left:1.2mm solid var(--plum);padding-left:3mm;margin:3mm 0}
+.nine-twelve table{width:100%}
+.nine-twelve td{height:7mm}
+.box.fix{background:#f2f4f7;border-color:var(--mist)}
+.box.fix ul{margin:0;padding-left:5mm}
+.box.fix li{margin-bottom:.6mm;font-size:11pt}
+.box.grown-up{column-count:2;column-gap:6mm;break-inside:auto}
+.box.grown-up .box-title{column-span:all}
+.box.grown-up p,.box.grown-up li{break-inside:avoid}
+.side-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:4mm;align-items:center}
+.side-grid figure.fig svg{max-height:62mm}
+.side-grid ol{margin-top:0}
+.credit{font-size:10pt;color:var(--muted);margin-top:3mm;text-align:center}
+.box.fix{break-inside:auto}
+.box.fix li{break-inside:avoid}
+.box.bom p{margin-bottom:1.2mm}
+figure.tiny svg{max-height:36mm}
+.choice-grid figure.fig svg{max-height:26mm}
+.step-grid figure.fig svg{max-height:46mm}
+.side-grid.tight figure.fig svg{max-height:40mm}
+/* ---- comic booklet, 12 or 14 pages (design/BOOKLET_TEMPLATE.md; render.py '+++ page' markers) ---- */
+section.page{break-before:page;position:relative}
+section.page:first-child{break-before:auto}
+figure.comic{margin:0;break-inside:avoid}
+figure.comic svg{width:100%;height:auto;max-height:none;display:block}
+figure.comic figcaption{display:none}
+figure.wide svg{max-height:none}
+.cover h1{font-size:30pt;margin:0 0 1mm;text-align:center}
+.cover .adv{text-align:center;font-size:12pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--plum);margin:0 0 2mm}
+.cover .box.question{margin:4mm 18mm 3mm 0}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm 4mm;font-size:11pt;margin-top:2mm}
+.facts div{display:flex;align-items:center;gap:2mm;border:.35mm solid #c9ced4;border-radius:2mm;padding:1mm 2mm}
+.facts svg{width:9mm;height:9mm;flex:none}
+.parts-tray figure.fig svg{max-height:none}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;text-align:center;font-size:11pt}
+.kit figure.fig{margin:0}.kit figure.fig svg{max-height:16mm}
+.box.grown-up.compact{font-size:11pt;line-height:1.28;padding:2mm 3mm}
+.box.grown-up.compact p{margin:0 0 1.2mm}.box.grown-up.compact ul{margin:0 0 1mm;padding-left:4.5mm}
+.box.grown-up.compact li{margin-bottom:.5mm}
+.box.grown-up.compact{break-before:auto}
+.half-title{font-size:15pt;font-weight:800;margin:0 0 2mm;border-bottom:.6mm solid var(--ink)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.tile{border:.5mm solid var(--ink);border-radius:3mm;padding:2mm 3mm;background:#fffaf0;break-inside:avoid}
+.tile figure.fig{margin:0 0 1mm}.tile figure.fig svg{max-height:34mm}
+.tile p{margin:0;font-size:11.5pt;line-height:1.3}
+.bubbles{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:2mm}
+.tbubble{border:.6mm solid var(--ink);border-radius:6mm;padding:2mm 4mm;background:#eef7f1;position:relative;font-size:11.5pt}
+.tbubble b:first-child{color:var(--leaf)}
+.step-grid.tall figure.fig svg{max-height:58mm}.step-grid.tall{row-gap:1mm}
+.box.grown-up.compact,.page.bom .box.grown-up{font-size:11pt;line-height:1.25;padding:2mm 3.2mm;margin-top:2mm}
+.page.bom .box.grown-up p{margin:0 0 1mm}.page.bom .box.grown-up ul{margin:0 0 1mm;padding-left:4.5mm}
+.page.bom .box.grown-up li{margin-bottom:.3mm}
+.page.bom h2{margin-top:0}.page.bom p{margin-bottom:1.2mm}
+.page.finish .box{margin:2mm 0}.page.finish figure.fig{margin:1mm 0}
+.page.finish .box.why figure.fig svg{max-height:52mm}
+.page.comic .box.predict{margin-top:3mm;padding:2mm 3mm}
+.page.comic .box.predict .choice-grid figure.fig svg{max-height:22mm}
+.page.comic .box.predict p{margin-bottom:1.4mm}
+figure.tryfig svg{max-height:88mm}
+.write-lines{height:30mm;margin-top:2mm;background:repeating-linear-gradient(to bottom,transparent 0,transparent 9.2mm,#8c959f 9.2mm,#8c959f 9.5mm)}
+.two-col{column-count:2;column-gap:7mm}.two-col ol{margin:0}.two-col li{break-inside:avoid}
+figure.tryfig svg{max-height:92mm}
+.page.life .half-title{margin-top:3mm}
+/* 14-page booklets (HUMAN_DIRECTIVES 24): the Grown-up check runs on from page 2 ('+++ page bom adult') to page 3
+   ('+++ page bom adult adult2'). The adult pages keep the line-height rule (1.35 or more). No 12-page booklet uses
+   these classes. :where() adds no weight, so an item's own style hook still wins. */
+.page.bom:where(.adult) .box.grown-up{line-height:1.36}
+.page.bom:where(.adult2) .box.grown-up{margin-top:0}

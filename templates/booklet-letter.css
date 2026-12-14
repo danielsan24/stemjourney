@@ -1,0 +1,29 @@
+/* US Letter booklet (8.5 x 11 in) for en-US, human decision 2026-11-26 (HUMAN_DIRECTIVES 20):
+   "On US Letter keep the A4 layout, use 6.4 mm top and bottom margins and scale the page by 1 percent.
+    Body text at 10.9 pt is accepted for en-US only. Move the page number inside the text block."
+   - A4 layout: the text column is the A4 one, 182 mm, before the 0.99 scale (180.18 mm on paper), so every line
+     breaks as on A4; left/right margins (215.9 - 180.18) / 2 = 17.86 mm.
+   - Top and bottom margins 6.4 mm (0.25 in). Page content scaled to 0.99 (html zoom): 11 pt prints at 10.9 pt.
+   - Page number: not in the page margin (it would sit about 1 mm from the sheet edge, which printers clip) but
+     inside the text block, at the bottom of each one-page section, so it prints at least 6.4 mm from every edge. */
+@page{size:8.5in 11in;margin:6.4mm 17.86mm 6.4mm 17.86mm}
+html{zoom:.99}
+body.booklet{counter-reset:pg}
+/* Each '+++ page' section is one printed page and starts at the top of the text block (break-before: page); its
+   height is left alone, so a page that overflows still adds a page and the pre-check still catches it. The number is
+   placed at the section's top and moved down with a transform, which takes no part in pagination, to the foot of the
+   text block, at its right. padding-top: .01mm keeps a first heading's top margin inside the section, so the
+   section's top is the top of the text block on every page.
+   Size: the A4 layout fills some pages to within 1.6 mm of the foot of the text block (MC-3 p. 11, MS-1 p. 5, page 2
+   of MS-1 and MA-1). The only band free of ink on all 60 pages of the five booklets is 1.69 mm high (6.43-8.12 mm from
+   the sheet edge), so the number is set at 6 pt: its digits are about 1.5 mm tall and print 6.5 mm or more from every
+   sheet edge without touching anything (measured with scratch/letter/inkcheck.py; release/REPORT_CLOSING_GAPS.md,
+   QUESTIONS.md Q-026). */
+section.page{counter-increment:pg;padding-top:.01mm}
+section.page::after{content:counter(pg);position:absolute;left:0;right:0;top:0;height:2.2mm;line-height:2.2mm;
+  text-align:right;font-size:6pt;color:var(--ink);transform:translateY(267.0mm)}
+/* Page 2 (What you need) is filled to the foot of the text block in en-US: its number sits at the top right of the
+   text block instead, beside the "What you need" heading, where all five booklets leave 8 mm free. */
+section.page.bom::after{transform:translateY(.6mm)}
+/* Page 3 of a 14-page booklet (adult2) starts with text, not with that heading: its number stays at the foot. */
+section.page.bom.adult2::after{transform:translateY(267.0mm)}

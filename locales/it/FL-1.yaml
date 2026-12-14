@@ -1,0 +1,825 @@
+# FL-1 — translation units for 'it'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init FL-1 it
+meta:
+  exp_id: FL-1
+  lang: it
+  revised: true
+  read_aloud: false
+  stage: passed
+units:
+- id: s.title
+  kind: title
+  src: A Tornado in a Bottle
+  tgt: Un tornado in bottiglia
+  note: pre-filled from locales/it/map.yaml title.FL-1 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 7 · Water Upstairs · FL-1 Water and fluids</p>
+  tgt: <p class="adv">Avventura 7 · L'Acqua di Sopra · FL-1 Acqua e fluidi</p>
+- id: s.p01.02
+  kind: para
+  src: A Tornado in a Bottle
+  tgt: Un tornado in bottiglia
+  note: pre-filled from locales/it/map.yaml title.FL-1 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: Does a swirl change how fast a bottle empties?
+  tgt: Un vortice cambia la velocità con cui si svuota una bottiglia?
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: |-
+    <p class="kitline"><b>Printed:</b> connector ×1 (size M), about 13 g, about half an hour (model estimate); it fits the common 28 mm fizzy-drink neck. S or L, only if the test fit asks: about 13 g, about 0.5 h each.</p>
+    <p class="kitline"><b>Needed:</b> 2 clear plastic fizzy-drink bottles, 1.5–2 L, same 28 mm neck · 1 L of tap water · stretchy plastic electrical tape (not paper tape), 60 cm (top-up, about EUR 1.20) · 9–12: a phone timer</p>
+    <p class="kitline"><b>Top-up:</b> 1 roll of stretchy PVC electrical tape, 19 mm × 10 m, about EUR 1.20 (a grown-up tears it).</p>
+    <p class="kitline"><b>Nice to have:</b> measuring jug (exactly 1 litre; no jug? fill a 1.5 L bottle about two-thirds, a 2 L bottle about half) · food colouring, 2 drops (see it better) · pencil (or say the times) · journey map, A3 or 2 × A4 (circle 7) · coloured pencils (map, page 12) · yoghurt pot or bag (keep the connector)</p>
+  tgt: |-
+    <p class="kitline"><b>Da stampare:</b> raccordo ×1 (M), ≈13 g, ≈½ h (stima), collo 28 mm; S o L solo se serve.</p>
+    <p class="kitline"><b>Serve:</b> 2 bottiglie di plastica trasparente da bibita (1,5–2 L, collo 28 mm) · 1 L d'acqua del rubinetto · 9–12: timer</p>
+    <p class="kitline"><b>Da comprare:</b> nastro isolante elastico in PVC (non di carta), 19 mm × 10 m, EUR 1,20 circa: un grande ne strappa 60 cm.</p>
+    <p class="kitline"><b>Facoltativo:</b> caraffa da 1 L (se no: bottiglia da 1,5 L per due terzi, da 2 L a metà) · colorante, 2 gocce · matita · mappa A3 o 2 × A4 (cerchio 7) · matite colorate (p. 12) · vasetto</p>
+  note: 'condensed (non-safety) to fit 12 pages: kit lines shortened, Top-up merged; reviser: "about" restored as ≈ on 13 g / 0.5 h; S/L per-size estimates, phone, same-neck, exactly 1 L kept cut (no room, non-safety)'
+- id: s.p02.03
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.04
+  kind: para
+  src: '**Stay for the whole session:** 30 min (6–8), 42 min (9–12); prep 8 min, clean-up 5 min. Essential: pages 3–11. Optional, another day: Try this too and page 12. Need a pause? After Build it.'
+  tgt: '**Resta per tutta la sessione:** 30 min (6–8), 42 min (9–12); preparazione 8, pulizia 5 min. Essenziale: p. 3–11. Altro giorno: Prova anche questo e p. 12. Pausa? Dopo Costruisci.'
+  note: condensed (non-safety) to fit 12 pages; "optional" left implicit in "altro giorno" (no room)
+- id: s.p02.05
+  kind: para
+  src: '**Printing is a grown-up job:** in a ventilated room, children away. Files: `dist/print/FL-1/` (`bed_220mm/`; A1 mini: `bed_180mm/`). **Clear the prints:** pull off strings by hand.'
+  tgt: '**Stampare è un compito dei grandi:** stanza aerata, bambini lontani. File: `dist/print/FL-1/` (`bed_220mm/`; A1 mini: `bed_180mm/`). **Pulisci le stampe:** fili via a mano.'
+- id: s.p02.06
+  kind: para
+  src: '**Test fit (2 min, right after printing):** screw connector M onto a bottle. Stuck? An older, taller neck does not fit: compare both necks, or try another brand; print connector L only if M sticks there too. Join both bottles with a little water; flip once over the sink. Drips despite 2 new turns of tape: print connector S. On S, wrap one turn of tape if two will not screw on.'
+  tgt: '**Prova di montaggio (2 min, subito dopo la stampa):** avvita il raccordo M su una bottiglia. Si blocca? Un collo più vecchio e alto non va: confronta i colli o cambia marca; stampa il raccordo L solo se M si blocca anche lì. Unisci le bottiglie con un po'' d''acqua; capovolgi una volta sopra il lavandino. Gocciola anche con 2 giri nuovi di nastro: stampa il raccordo S. Su S, un giro solo se due non si avvitano.'
+  note: 'reviser: named object (connector L) restored'
+- id: s.p02.07
+  kind: para
+  src: '**Any day before (5 min):** Rinse two plastic bottles; peel the labels. Tethered cap? A grown-up removes it, flush with the neck ring. Put both caps away, out of reach. Plastic, never glass.'
+  tgt: '**Prima, un giorno qualsiasi (5 min):** sciacqua due bottiglie di plastica; via le etichette. Tappo attaccato? Lo toglie un grande, a filo dell''anello del collo. Metti via i due tappi, fuori portata. Plastica, mai vetro.'
+- id: s.p02.08
+  kind: para
+  src: '**Hazards:** no flame, heat, mains, magnets, batteries, or chemicals except optional food colouring (2 drops). Nothing is drunk: the water goes down the sink after use. Nothing is pumped, squeezed or heated: sealed, not pressurised. Over the sink, always; wipe spills at once: a wet floor is slippery. A full bottle weighs 1 kg: hold the joined necks with both hands. **Story world:** balcony (pages 3, 10): keep away from railings; rain barrel (page 10): never alone near it.'
+  tgt: '**Pericoli:** niente fiamme, calore, rete elettrica, magneti, batterie o prodotti chimici, salvo il colorante alimentare facoltativo (2 gocce). Non si beve niente: dopo, l''acqua va nel lavandino. Niente si pompa, schiaccia o scalda: chiuso, non in pressione. Sempre sopra il lavandino; asciuga subito gli schizzi: il pavimento bagnato fa scivolare. Una bottiglia piena pesa 1 kg: tieni i colli uniti con entrambe le mani. **Mondo della storia:** balcone (p. 3, 10): lontano dalla ringhiera; bidone dell''acqua piovana (p. 10): mai vicino da soli.'
+  note: 'wording tightened, every hazard, actor and order kept; reviser: "both hands" made explicit'
+- id: s.p02.09
+  kind: para
+  src: '**Every part is bigger than 30 mm.** Each session: check the connector threads and bottles for cracks. Bin a cracked connector at once. Under-3s in the house: connector and bottle caps in a bag, out of reach; bin any broken bit (snapped ridge, cracked piece). **Stop if** a neck slips, anything cracks, or it still leaks: empty it into the sink; reprint or swap bottles.'
+  tgt: '**Ogni pezzo supera i 30 mm.** A ogni sessione: cerca crepe nei filetti del raccordo e nelle bottiglie. Raccordo crepato: subito nel cestino. Bambini sotto i 3 anni in casa: raccordo e tappi in un sacchetto, fuori portata; butta ogni pezzetto rotto (nervatura spezzata, pezzo crepato). **Fermati se** un collo scivola, qualcosa si crepa o perde ancora: svuota nel lavandino; ristampa o cambia bottiglie.'
+  note: wording tightened, every check and stop condition kept
+- id: s.p02.10
+  kind: para
+  src: '**You do:** print, test fit, tear tape, stay, wipe spills. **The child does:** pours, wraps, screws, flips, swirls, counts or times.'
+  tgt: '**Tu:** stampi, provi il montaggio, strappi il nastro, resti, asciughi. **La ragazza o il ragazzo:** versa, avvolge, avvita, capovolge, fa il vortice, conta o cronometra.'
+- id: s.p02.11
+  kind: para
+  src: '**What to expect:** with a swirl, about 15 to 25 s; without a swirl, about 35 s to 2 minutes, or it stops (model estimate). No glug without a swirl? Air may leak in at the thread: re-tape. Water that runs out during the 5 circles (about 5 s) is not counted, so swirl times are a little short; the gap is far bigger. Try this too, 9–12: the way round does not matter. 1 or 3 circles may give no tornado. Half a litre empties sooner either way.'
+  tgt: '**Che cosa aspettarsi:** vortice ≈15–25 s; senza, ≈35 s–2 min, o si ferma (stima). Niente glu-glu senza vortice? Entra aria dal filetto: rifai il nastro. L''acqua dei 5 cerchi (≈5 s) non si conta: tempi col vortice un po'' corti, ma la differenza è ben maggiore. Prova anche questo (9–12): il verso non conta; 1 o 3 cerchi: forse niente tornado; mezzo litro, più presto.'
+  note: 'condensed (non-safety) to fit 12 pages; reviser: "about" restored as ≈ on every estimate'
+- id: s.p02.12
+  kind: para
+  src: '**Clean-up and keep:** empty, unscrew, bin tape, rinse, dry; keep the connector with the bottles.'
+  tgt: '**Pulizia:** svuota, svita, via il nastro, sciacqua, asciuga; tieni il raccordo.'
+  note: condensed (non-safety) to fit 12 pages; "with the bottles" dropped (no room)
+- id: s.p02.13
+  kind: para
+  src: '**Ask, don''t tell.** Let the child build and test, even if slow or messy; help only with safety, the stiff thread or the jug. Keep What to expect to yourself until page 9. Helper prompts: "Why do you think so?" The child explains first. Link back: "When was the balance fair?" Next week: "What did the swirl do?"'
+  tgt: '**Chiedi, non spiegare.** Lascia fare, anche se lento o sporco; aiuta solo per sicurezza, filetto o caraffa. Che cosa aspettarsi: taci fino a p. 9. «Perché?» Prima parla lei o lui. «Quando era giusta la bilancia?» Una settimana dopo: «E il vortice?»'
+  note: condensed (non-safety) to fit 12 pages; safety help and page-9 hold kept
+- id: s.p05.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p05.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! Does a swirl change how fast the top bottle empties? Point to A, B or C. Say it, or circle it.
+  tgt: <span class="reader">legge un grande</span> Prima indovina! Un vortice cambia la velocità con cui si svuota la bottiglia di sopra? Indica A, B o C. Dillo o cerchialo.
+- id: s.p05.03
+  kind: para
+  src: '**A:** swirl, quicker.'
+  tgt: '**A:** vortice, più veloce.'
+- id: s.p05.04
+  kind: para
+  src: '**B:** swirl, slower.'
+  tgt: '**B:** vortice, più lenta.'
+- id: s.p05.05
+  kind: para
+  src: '**C:** the same.'
+  tgt: '**C:** uguale.'
+- id: s.p05.06
+  kind: para
+  src: '**Ages 9–12:** before you start, write your guess on page 8, or say it. "My guess: no swirl __ s, swirl __ s, because …"'
+  tgt: '**9–12 anni:** prima di cominciare, scrivi la tua previsione a pagina 8, o dilla. «La mia previsione: senza vortice __ s, con vortice __ s, perché …»'
+- id: s.p06.01
+  kind: para
+  src: Build it
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Parts:** connector ×1 · plastic bottle ×2 · water, about 1 litre · stretchy plastic electrical tape (top-up, page 2).
+  tgt: <span class="reader">legge un grande</span> **Pezzi:** raccordo ×1 · bottiglia di plastica ×2 · acqua, circa 1 litro · nastro isolante elastico (pagina 2).
+- id: s.p06.03
+  kind: para
+  src: '**1.** Pour about 1 litre of water into one plastic bottle.'
+  tgt: '**1.** Versa circa 1 litro d''acqua in una bottiglia di plastica.'
+- id: s.p06.04
+  kind: para
+  src: <span class="gu">Heavy jug? A grown-up holds it with you. No jug? Fill a 1.5 L bottle about two-thirds, a 2 L bottle about half.</span>
+  tgt: <span class="gu">Caraffa pesante? Un grande la tiene con te. Niente caraffa? Riempi una bottiglia da 1,5 L per circa due terzi, una da 2 L circa a metà.</span>
+- id: s.p06.05
+  kind: para
+  src: '**2.** Wrap stretchy plastic tape twice round the full bottle''s thread, clockwise, tight. Start just below the rim, never over it.'
+  tgt: '**2.** Avvolgi il nastro due volte intorno alla filettatura della bottiglia piena, in senso orario, stretto. Parti appena sotto il bordo, mai sopra.'
+- id: s.p06.06
+  kind: para
+  src: <span class="gu">Fiddly? The grown-up wraps while you hold the bottle and count the turns.</span>
+  tgt: <span class="gu">Difficile? Il grande avvolge mentre tu tieni la bottiglia e conti i giri.</span>
+- id: s.p06.07
+  kind: para
+  src: '**3.** Screw the connector onto the full bottle, firmly by hand.'
+  tgt: '**3.** Avvita il raccordo sulla bottiglia piena, forte, a mano.'
+- id: s.p06.08
+  kind: para
+  src: <span class="gu">Stiff? Ask a grown-up to help.</span>
+  tgt: <span class="gu">Duro? Chiedi aiuto a un grande.</span>
+- id: s.p06.09
+  kind: para
+  src: '**4.** Wrap stretchy plastic tape twice round the empty bottle''s thread, clockwise, tight. Start just below the rim, never over it.'
+  tgt: '**4.** Avvolgi il nastro due volte intorno alla filettatura della bottiglia vuota, in senso orario, stretto. Parti appena sotto il bordo, mai sopra.'
+- id: s.p06.10
+  kind: para
+  src: <span class="gu">Fiddly? The grown-up wraps while you hold the bottle and count the turns.</span>
+  tgt: <span class="gu">Difficile? Il grande avvolge mentre tu tieni la bottiglia e conti i giri.</span>
+- id: s.p06.11
+  kind: para
+  src: '**5.** Screw the empty bottle, neck down, into the connector.'
+  tgt: '**5.** Avvita la bottiglia vuota, a collo in giù, nel raccordo.'
+- id: s.p06.12
+  kind: para
+  src: <span class="gu">Stiff? A grown-up screws while you hold the bottom bottle.</span>
+  tgt: <span class="gu">Duro? Un grande avvita mentre tu tieni la bottiglia di sotto.</span>
+- id: s.p06.13
+  kind: para
+  src: '**Ready!** The full bottle is at the bottom. Keep it in the sink.'
+  tgt: '**Pronto!** La bottiglia piena è sotto. Tienila nel lavandino.'
+- id: s.p07.01
+  kind: para
+  src: Try it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Watch the hole each time. (Ages 9–12: write a guess first, page 8.)'
+  tgt: '<span class="reader">legge un grande</span> Guarda il foro ogni volta. (9–12 anni: prima una previsione, p. 8.)'
+- id: s.p07.03
+  kind: para
+  src: No swirl
+  tgt: Senza vortice
+- id: s.p07.04
+  kind: para
+  src: '**1.** Try it: no swirl. Flip the bottles over the sink.'
+  tgt: '**1.** Senza vortice. Capovolgi le bottiglie sopra il lavandino.'
+- id: s.p07.05
+  kind: para
+  src: '**2.** Hold the joined necks still and upright.'
+  tgt: '**2.** Tieni i colli uniti fermi e dritti.'
+- id: s.p07.06
+  kind: para
+  src: '**3.** Count out loud, slowly, until the top bottle is empty.'
+  tgt: '**3.** Conta ad alta voce, piano, finché sopra è vuota.'
+- id: s.p07.07
+  kind: para
+  src: '**4.** Do steps 1 to 3 again for try 2 and try 3.'
+  tgt: '**4.** Rifai i passi da 1 a 3 per la prova 2 e la prova 3.'
+- id: s.p07.08
+  kind: para
+  src: <p class="gul"><span class="gu">Heavy? A grown-up flips the bottles with you (steps 1 and 5).</span></p>
+  tgt: <p class="gul"><span class="gu">Pesante? Un grande capovolge le bottiglie con te (passi 1 e 5).</span></p>
+- id: s.p07.09
+  kind: para
+  src: Now with a swirl. <span class="key"><svg class="qkey" viewBox="0 0 12 9" width="9.6mm" height="7.2mm" role="img" aria-label="cloud with a question mark"><g fill="#ffffff" stroke="#1f2328" stroke-width="0.45"><ellipse cx="3.2" cy="5" rx="2.6" ry="2.4"/><ellipse cx="6" cy="3.2" rx="3" ry="2.6"/><ellipse cx="8.8" cy="5" rx="2.6" ry="2.4"/><ellipse cx="6" cy="6.2" rx="3.4" ry="2.3"/></g><ellipse cx="6" cy="4.9" rx="4.6" ry="2.6" fill="#ffffff"/><text x="6" y="6.6" font-size="5" font-weight="900" text-anchor="middle" fill="#7a4fa3" font-family="Avenir Next, Avenir, Helvetica, Arial, sans-serif">?</text></svg> = you find out yourself (steps 7 to 9).</span>
+  tgt: Ora con il vortice. <span class="key"><svg class="qkey" viewBox="0 0 12 9" width="9.6mm" height="7.2mm" role="img" aria-label="cloud with a question mark"><g fill="#ffffff" stroke="#1f2328" stroke-width="0.45"><ellipse cx="3.2" cy="5" rx="2.6" ry="2.4"/><ellipse cx="6" cy="3.2" rx="3" ry="2.6"/><ellipse cx="8.8" cy="5" rx="2.6" ry="2.4"/><ellipse cx="6" cy="6.2" rx="3.4" ry="2.3"/></g><ellipse cx="6" cy="4.9" rx="4.6" ry="2.6" fill="#ffffff"/><text x="6" y="6.6" font-size="5" font-weight="900" text-anchor="middle" fill="#7a4fa3" font-family="Avenir Next, Avenir, Helvetica, Arial, sans-serif">?</text></svg> = lo scopri da solo (passi da 7 a 9).</span>
+- id: s.p07.10
+  kind: para
+  src: '**5.** Flip the bottles over the sink.'
+  tgt: '**5.** Capovolgi le bottiglie sopra il lavandino.'
+- id: s.p07.11
+  kind: para
+  src: '**6.** Move the top bottle round in 5 small flat circles, without twisting.'
+  tgt: '**6.** Fai 5 piccoli cerchi piatti con la bottiglia di sopra, senza ruotarla.'
+- id: s.p07.12
+  kind: para
+  src: '**7.** Hold still and upright. Start counting now.'
+  tgt: '**7.** Tieni fermo e dritto. Comincia a contare adesso.'
+- id: s.p07.13
+  kind: para
+  src: '**8.** Count out loud until the top bottle is empty.'
+  tgt: '**8.** Conta ad alta voce finché sopra è vuota.'
+- id: s.p07.14
+  kind: para
+  src: '**9.** Do steps 5 to 8 again for try 2 and try 3.'
+  tgt: '**9.** Rifai i passi da 5 a 8 per la prova 2 e la prova 3.'
+- id: s.p07.15
+  kind: para
+  src: <p class="gul"><span class="gu">Small hands? A grown-up holds the bottom bottle on the sink floor while you swirl (step 6). Swirl over the sink, not near anyone.</span></p>
+  tgt: <p class="gul"><span class="gu">Mani piccole? Un grande tiene la bottiglia di sotto sul fondo del lavandino mentre fai il vortice (passo 6). Vortice sopra il lavandino, non vicino a nessuno.</span></p>
+- id: s.p07.16
+  kind: para
+  src: '**My counts.** Say it or write it. Which row has the smaller numbers?'
+  tgt: '**I miei conteggi.** Dillo o scrivilo. Quale riga ha i numeri più piccoli?'
+- id: s.p07.17
+  kind: para
+  src: <table class="counts"><tr><th>No swirl</th><td>try 1:</td><td>try 2:</td><td>try 3:</td></tr><tr><th>Swirl</th><td>try 1:</td><td>try 2:</td><td>try 3:</td></tr></table>
+  tgt: <table class="counts"><tr><th>Senza vortice</th><td>prova 1:</td><td>prova 2:</td><td>prova 3:</td></tr><tr><th>Vortice</th><td>prova 1:</td><td>prova 2:</td><td>prova 3:</td></tr></table>
+- id: s.p07.18
+  kind: para
+  src: '**Ages 9–12:** see Mira''s example on page 8; write your times there. A grown-up or a brother or sister times each try with a phone. They say the time; you hold the bottles. Start when upright and still; stop when no water is above the connector.'
+  tgt: '**9–12 anni:** esempio di Mira a p. 8; scrivi lì i tempi. Un grande, un fratello o una sorella cronometra col telefono e dice il tempo; tu tieni le bottiglie. Via: dritte e ferme. Stop: sopra il raccordo non c''è più acqua.'
+- id: s.p07.19
+  kind: para
+  src: Not empty after 2 minutes? Stop at 120 (clock or count), write 120+. Flip back and wait until all the water is back in one bottle, then start the next try. Stuck? Tip them a little until it glugs.
+  tgt: Non vuota dopo 2 minuti? Fermati a 120, scrivi 120+. Capovolgi, aspetta che l'acqua torni tutta in una bottiglia, poi la prova dopo. Bloccata? Inclinale un po' finché fa glu-glu.
+  note: condensed (non-safety) to fit 12 pages; "clock or count" dropped (no room)
+- id: s.p08.01
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p08.02
+  kind: para
+  src: |-
+    - **It stopped?** That counts. Write "stopped" (or 120+). Flip back and wait until all the water is back in one bottle, then start the next try. Stuck? Tip them a little until it glugs.
+    - **No tornado?** Hold the necks. Move the top bottle round in small flat circles; do not twist. No spin? 5 more circles, a bit faster. Then hold still and upright.
+    - **Drips, or bubbles coming in at a neck?** Unscrew, dry the thread, wrap 2 new turns of tape, pulled tight, not over the rim. Screw on firmly. Still drips? A grown-up prints connector S. On S, wrap one turn of tape if two will not screw on.
+    - **Won't screw on?** Cap strip left on? A grown-up removes it. Compare both necks: an older, taller neck does not fit. Try another brand. Still stuck? A grown-up prints connector L.
+    - **Times very different?** (9–12) Same 5 circles each time. The middle value skips one strange try.
+    - **Bottle squashes?** Hold the joined necks, never squeeze.
+    - **Spills?** Flip over the sink. A grown-up wipes up at once.
+  tgt: |-
+    - **Si è fermata?** Vale. Scrivi «ferma» (o 120+). Capovolgi, aspetta che l'acqua torni in una bottiglia, poi la prova dopo. Bloccata? Inclinale un po'.
+    - **Niente tornado?** Tieni i colli. Piccoli cerchi piatti, senza ruotare. Non gira? Altri 5 cerchi, più veloci. Poi fermo e dritto.
+    - **Gocce, o bolle da un collo?** Svita, asciuga il filetto, 2 giri nuovi di nastro tirato, non sul bordo. Avvita forte. Gocciola? Un grande stampa S (un giro di nastro se due non si avvitano).
+    - **Non si avvita?** Resta l'anello del tappo? Lo toglie un grande. Collo più vecchio e alto: non va; cambia marca. Ancora bloccato? Un grande stampa il raccordo L.
+    - **Tempi molto diversi?** (9–12) Sempre 5 cerchi. Il valore di mezzo salta una prova strana.
+    - **La bottiglia si schiaccia?** Tieni i colli uniti, non stringere mai.
+    - **Schizzi?** Capovolgi sopra il lavandino. Un grande asciuga subito.
+  note: condensed (non-safety wording) to fit 12 pages; grown-up actions kept; "all the water", "until it glugs", "top bottle", connector S/compare-both-necks wording left short (no room on page 8)
+- id: s.p08.03
+  kind: para
+  src: Logbook
+  tgt: Diario
+- id: s.p08.04
+  kind: para
+  src: '**Ages 6–8:** look at your counts on page 7. Which way was quicker? Was it your guess on page 5 (A, B or C)? What did you see at the hole? Say it, then turn to page 9.'
+  tgt: '**6–8 anni:** conteggi a p. 7: quale modo era più veloce? Era la tua previsione a p. 5 (A, B o C)? Che cosa hai visto al foro? Dillo, poi p. 9.'
+- id: s.p08.05
+  kind: para
+  src: '**Ages 9–12:** My guess: no swirl __ s, swirl __ s, because …'
+  tgt: '**9–12 anni:** La mia previsione: senza vortice __ s, con vortice __ s, perché …'
+- id: s.p08.06
+  kind: para
+  src: 'A fair test changes only one thing: the swirl. Same bottles, same water, same start: upright and still (with a swirl, after the circles).'
+  tgt: 'Una prova giusta cambia solo il vortice. Stesse bottiglie e acqua, stessa partenza: dritte e ferme (col vortice, dopo i cerchi).'
+- id: s.p08.07
+  kind: para
+  src: 'Mira shows how. Her no-swirl tries: 41 s, 38 s, 44 s. In order: 38, 41, 44. The middle value is 41 s.'
+  tgt: 'Mira ti mostra come. Senza vortice: 41 s, 38 s, 44 s. In ordine: 38, 41, 44. Mezzo: 41 s.'
+- id: s.p08.08
+  kind: para
+  src: Fill in the table; put each three in order and circle the middle value. Not empty after 2 minutes? Write 120+. A 120+ or stopped try counts as the slowest.
+  tgt: Compila la tabella; ordina ogni terna, cerchia il valore di mezzo. Non vuota dopo 2 minuti? Scrivi 120+. Una prova 120+ o ferma conta come la più lenta.
+- id: s.p08.09
+  kind: para
+  src: |-
+    | try | no swirl or swirl | time (s) | middle value |
+    |---|---|---|---|
+    | 1 | no swirl | | |
+    | 2 | no swirl | | |
+    | 3 | no swirl | | |
+    | 1 | swirl | | |
+    | 2 | swirl | | |
+    | 3 | swirl | | |
+  tgt: |-
+    | prova | senza o con vortice | tempo (s) | valore di mezzo |
+    |---|---|---|---|
+    | 1 | senza vortice | | |
+    | 2 | senza vortice | | |
+    | 3 | senza vortice | | |
+    | 1 | vortice | | |
+    | 2 | vortice | | |
+    | 3 | vortice | | |
+- id: s.p08.10
+  kind: para
+  src: 'After page 10: Claim, Evidence (your two middle values), Reasoning.'
+  tgt: 'Dopo p. 10: Affermazione, Prove (valori di mezzo), Ragionamento.'
+- id: s.p08.11
+  kind: para
+  src: 'Her note: "The middle of three skips one strange try." Her swirl row is under her hand: you test it first.'
+  tgt: 'Il suo appunto: «Il mezzo di tre salta una prova strana.» La riga col vortice è sotto la sua mano: provala prima tu.'
+- id: s.p08.12
+  kind: para
+  src: <b>Claim:</b></div><div></div><div><b>Evidence:</b></div><div></div><div><b>Reasoning:</b></div><div>
+  tgt: <b>Affermazione:</b></div><div></div><div><b>Prove:</b></div><div></div><div><b>Ragionamento:</b></div><div>
+- id: s.p08.13
+  kind: title
+  src: Grown-up
+  tgt: Per i grandi
+- id: s.p08.14
+  kind: para
+  src: '**One question at a time, not a quiz.** Step in at once for safety and for the stiff thread or heavy jug. **Before you read page 9:** ask one of these: "Which way was quicker? Was it your guess? What did you see at the hole?" Let the child answer first, then read on.'
+  tgt: '**Una domanda alla volta, non un''interrogazione.** Intervieni subito per sicurezza, filetto duro o caraffa pesante. **Prima di p. 9** chiedi: «Quale modo era più veloce? Era la tua previsione? Che cosa hai visto al foro?»'
+  note: condensed (non-safety) to fit 12 pages; "one of these" and "let the child answer first" dropped (no room on page 8)
+- id: s.p08.15
+  kind: para
+  src: '**Clean-up (5 min), after page 11 (or after Try this too):** empty into the sink (do not drink it), unscrew, peel off the tape, rinse, leave to dry.'
+  tgt: '**Pulizia (5 min), dopo p. 11 (o Prova anche questo):** svuota nel lavandino (non berla), svita, togli il nastro, sciacqua, fai asciugare.'
+- id: s.p11.01
+  kind: para
+  src: 'Adventure 7: what you found'
+  tgt: 'Avventura 7: che cosa hai scoperto'
+- id: s.p11.02
+  kind: title
+  src: Mark your map
+  tgt: ''
+- id: s.p11.03
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Mark your map: draw a tornado in a bottle in circle 7. Add an arrow up the middle. Say what you found, in your own words. Ages 9–12: add up to three words of your own, or your two middle values. Then colour Coil''s trail to circle 8. No big map yet? See page 2.'
+  tgt: '<span class="reader">legge un grande</span> Segna la mappa: nel cerchio 7 disegna un tornado in bottiglia, con una freccia su nel mezzo. Di'' con parole tue che cosa hai scoperto. 9–12 anni: fino a tre parole tue, o i due valori di mezzo. Colora la scia di Coil fino al cerchio 8. Niente mappa? Vedi p. 2.'
+- id: s.p11.04
+  kind: para
+  src: The science of a bottle tornado
+  tgt: La scienza del tornado in bottiglia
+- id: s.p11.05
+  kind: para
+  src: '**Grown-up, before this box:** ask "What did you see that changed your guess, or kept it?" Let the child say it first. 9–12: "Which two numbers show it?"'
+  tgt: '**Per i grandi, prima del riquadro:** chiedi «Che cosa hai visto che ha cambiato la tua previsione, o no?» Prima risponde lei o lui. 9–12: «Quali due numeri lo mostrano?»'
+- id: s.p11.06
+  kind: para
+  src: '**No swirl:** glug, glug. **Swirl:** an air tunnel.'
+  tgt: '**Senza vortice:** glu, glu. **Vortice:** tunnel d''aria.'
+- id: s.p11.07
+  kind: para
+  src: '**Without a swirl**, water and air **take turns** at the hole.'
+  tgt: '**Senza vortice**, acqua e aria **si danno il turno** al foro.'
+- id: s.p11.08
+  kind: para
+  src: '**With a tornado**, water goes down while **air comes up the middle**.'
+  tgt: '**Con un tornado**, l''acqua scende mentre **l''aria sale nel mezzo**.'
+- id: s.p11.09
+  kind: para
+  src: '**Ages 9–12:** Claim, Evidence, Reasoning: your claim answers the Explorer''s Question. Your evidence is your two middle values (last column of your table). Compare them with your guess on page 8.'
+  tgt: '**9–12 anni:** l''Affermazione risponde alla Domanda da esploratori. Le Prove sono i tuoi due valori di mezzo (ultima colonna). Confrontali con la previsione a p. 8.'
+- id: s.p11.10
+  kind: para
+  src: 'Reasoning: what did you see at the hole without a swirl, and with one? Then use this: water can only leave the top bottle as fast as air gets in. The tornado gives the air its own path, up the air tunnel.'
+  tgt: 'Ragionamento: che cosa hai visto al foro senza e con il vortice? L''acqua lascia la bottiglia solo alla velocità con cui entra l''aria. Il tornado dà all''aria una strada sua: il tunnel d''aria.'
+  note: 'reviewed: "top bottle" left implicit (no room)'
+- id: s.p11.11
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Try this too:** pick 1, 3 or 5 circles. Will a tornado start? Guess, then try.
+  tgt: <span class="reader">legge un grande</span> **Prova anche questo:** 1, 3 o 5 cerchi. Parte un tornado? Indovina, poi prova.
+- id: s.p11.12
+  kind: para
+  src: '**Ages 9–12: try this too.** Change ONE thing: the way round, 1, 3 or 5 circles, or half a litre. Keep the rest the same. Predict the middle value, then time three tries. Compare it with your swirl middle value.'
+  tgt: '**9–12 anni: prova anche questo.** Cambia UNA cosa: il verso, 1, 3 o 5 cerchi, o mezzo litro; il resto uguale. Prevedi il valore di mezzo, cronometra tre prove, confrontalo col valore di mezzo col vortice.'
+- id: s.p11.13
+  kind: para
+  src: '**Show someone** you choose. They guess first. Then swirl! **Ages 9–12:** show them your table and explain why you use the middle of three.'
+  tgt: '**Fallo vedere** a chi vuoi: prima indovina chi guarda, poi vortice! **9–12 anni:** mostra la tabella, spiega perché il mezzo di tre.'
+  note: 'reviser: pronoun made clear'
+- id: s.p12.01
+  kind: para
+  src: Tornadoes and air holes in everyday life
+  tgt: Tornado e prese d'aria nella vita di tutti i giorni
+- id: s.p12.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **The tornado at the plughole.** Sink water can spin into a tornado.
+  tgt: <span class="reader">legge un grande</span> **Il tornado nello scarico.** L'acqua del lavandino può girare a tornado.
+- id: s.p12.03
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **A big camping jug with an air hole.** Open its air hole: air gets in, no glug.'
+  tgt: '<span class="reader">legge un grande</span> **Una grande tanica da campeggio con la presa d''aria.** Apri la presa d''aria: entra aria, niente glu-glu.'
+- id: s.p12.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A weather tornado.** It is spinning air, not water. Watch real ones only on film.
+  tgt: <span class="reader">legge un grande</span> **Un tornado vero.** È aria che gira, non acqua. Guarda quelli veri solo nei video.
+- id: s.p12.05
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Emptying a big bottle.** Swirl it first, over a sink. It pours in one smooth stream.
+  tgt: <span class="reader">legge un grande</span> **Svuotare una bottiglia grande.** Prima falle fare il vortice, sopra un lavandino. Esce in un unico getto liscio.
+- id: s.p12.06
+  kind: para
+  src: Colour the kitchen scene!
+  tgt: Colora la scena in cucina!
+- id: s.p12.07
+  kind: para
+  src: 'Find two tornadoes: in the bottle and at the plughole.'
+  tgt: 'Trova due tornado: nella bottiglia e nello scarico.'
+- id: s.p12.08
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · opera originale dei contributori di StemJourney · Apache-2.0 · vedi NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: Upstairs, on the fourth floor, Signora Rosa waters her tomatoes.
+  tgt: Di sopra, al quarto piano, la Signora Rosa annaffia i pomodori.
+- id: c.p01.rosa
+  kind: bubble
+  src: Teo, Pia, Mira! Come and see.
+  tgt: Teo, Pia, Mira! Venite a vedere.
+- id: c.p02.fx
+  kind: fx
+  src: Glug … glug … glug.
+  tgt: ''
+- id: c.p02.rosa
+  kind: bubble
+  src: This big plastic bottle is so slow!
+  tgt: Questa grande bottiglia di plastica è così lenta!
+- id: c.p03.rosa
+  kind: bubble
+  src: My arms get tired before it is empty.
+  tgt: Mi stancano le braccia prima che sia vuota.
+- id: c.p03.mira
+  kind: bubble
+  src: How long does it take?
+  tgt: Quanto ci mette?
+- id: c.p04.caption
+  kind: caption
+  src: Would a swirl help? Nobody knows yet.
+  tgt: Un vortice aiuterebbe? Ancora nessuno lo sa.
+- id: c.p04.teo
+  kind: bubble
+  src: Swirl it! Right now!
+  tgt: Fai il vortice! Subito!
+- id: c.p04.rosa
+  kind: bubble
+  src: Not here! It may spill on my tomatoes.
+  tgt: Non qui! Potrebbe bagnare i miei pomodori.
+- id: c.p05.caption
+  kind: caption
+  src: 'Down in the Hum Room: Signora Ines and Coil the snail.'
+  tgt: 'Giù nella Stanza del Ronzio: la Signora Ines e Coil la lumaca.'
+- id: c.p05.teo
+  kind: bubble
+  src: Ines! Can we swirl a bottle now?
+  tgt: Ines! Possiamo far girare una bottiglia adesso?
+- id: c.p05.ines
+  kind: bubble
+  src: What do you think a swirl would do?
+  tgt: Secondo te, che cosa farebbe un vortice?
+- id: c.p06.teo
+  kind: bubble
+  src: Faster? Slower? I don't know!
+  tgt: Più veloce? Più lenta? Non lo so!
+- id: c.p07.mira
+  kind: bubble
+  src: Fair needs a level start, like a balance.
+  tgt: Per essere giusta serve una partenza in pari, come una bilancia.
+- id: c.p07.mira.2
+  kind: bubble
+  src: Change only the swirl. Each way three times.
+  tgt: Cambiamo solo il vortice. Tre volte per modo.
+- id: c.p08.pia
+  kind: bubble
+  src: I printed a connector for two bottles.
+  tgt: Ho stampato un raccordo per due bottiglie.
+- id: c.p09.teo
+  kind: bubble
+  src: Wait! Guess first, then go!
+  tgt: Aspettate! Prima indovinate!
+  note: condensed for the bilingual layout (k >= 0.78)
+- id: c.p09.teo.2
+  kind: bubble
+  src: 'Guess-then-Go: say a guess, tap fists!'
+  tgt: 'Indovina-e-Via: previsione, pugni!'
+  note: condensed for the bilingual layout (k >= 0.78)
+- id: c.p10.ines
+  kind: bubble
+  src: Your guesses?
+  tgt: Previsioni?
+  note: condensed for the bilingual layout (k >= 0.78)
+- id: c.p10.teo
+  kind: bubble
+  src: 'My guess: swirl is slower.'
+  tgt: Col vortice è più lenta.
+  note: condensed for the bilingual layout (k >= 0.78)
+- id: c.p10.teo.2
+  kind: bubble
+  src: It goes the long way round.
+  tgt: Fa il giro lungo.
+  note: condensed for the bilingual layout (k >= 0.78)
+- id: c.p11.caption
+  kind: caption
+  src: 'Mira writes: My guess: no swirl 20 s, swirl 15 s. Spins look fast.'
+  tgt: 'Previsione di Mira: senza vortice 20 s, vortice 15 s. Girare sembra veloce.'
+  note: condensed for the bilingual layout (k >= 0.78)
+- id: c.p11.pia
+  kind: bubble
+  src: 'My guess: the same. Same water, same hole.'
+  tgt: Uguale. Stessa acqua, stesso foro.
+  note: condensed for the bilingual layout (k >= 0.78)
+- id: c.p12.fx
+  kind: fx
+  src: Tap! Go!
+  tgt: ''
+- id: c.p12.pia
+  kind: bubble
+  src: Your turn! Guess first.
+  tgt: Tocca a te! Prima indovina.
+- id: c.p13.fx
+  kind: fx
+  src: Glug … glug …
+  tgt: ''
+- id: c.p13.pia
+  kind: bubble
+  src: It stopped!
+  tgt: Si è fermata!
+- id: c.p13.teo
+  kind: bubble
+  src: It's blocked!
+  tgt: È tappata!
+- id: c.p14.caption
+  kind: caption
+  src: Pia flips back and unscrews the top bottle.
+  tgt: Pia capovolge di nuovo e svita la bottiglia di sopra.
+- id: c.p14.pia
+  kind: bubble
+  src: No. The hole is clear.
+  tgt: No. Il foro è libero.
+- id: c.p15.caption
+  kind: caption
+  src: Without a swirl, water and air take turns at the hole.
+  tgt: Senza vortice, acqua e aria si danno il turno al foro.
+- id: c.p15.teo
+  kind: bubble
+  src: Air is coming UP! The water stops.
+  tgt: L'aria SALE! L'acqua si ferma.
+- id: c.p16.fx
+  kind: fx
+  src: Whoosh!
+  tgt: ''
+- id: c.p16.caption
+  kind: caption
+  src: With a tornado, water goes down while air comes up the middle.
+  tgt: Con un tornado, l'acqua scende mentre l'aria sale nel mezzo.
+- id: c.p16.mira
+  kind: bubble
+  src: Again, with a swirl!
+  tgt: Di nuovo, con il vortice!
+- id: c.p16.teo
+  kind: bubble
+  src: A tornado, with an air tunnel!
+  tgt: Un tornado, con un tunnel d'aria!
+- id: c.p17.mira
+  kind: bubble
+  src: 'No swirl: 41 s. Swirl: 17 s.'
+  tgt: 'Senza vortice: 41 s. Vortice: 17 s.'
+- id: c.p17.teo
+  kind: bubble
+  src: Not slower!
+  tgt: Non più lenta!
+- id: c.p17.pia
+  kind: bubble
+  src: Not the same!
+  tgt: Non uguale!
+- id: c.p18.mira
+  kind: bubble
+  src: My 20 s was far too short.
+  tgt: Il mio 20 s era troppo corto.
+- id: c.p18.ines
+  kind: bubble
+  src: What did it teach you?
+  tgt: Che cosa ti ha insegnato?
+- id: c.p18.mira.2
+  kind: bubble
+  src: It kept stopping! I won't erase my guess.
+  tgt: Continuava a fermarsi! Non cancello la mia previsione.
+- id: c.p19.pia
+  kind: bubble
+  src: Swirl it first, Signora Rosa!
+  tgt: Prima la faccia girare, Signora Rosa!
+- id: c.p19.rosa
+  kind: bubble
+  src: Empty already! My arms are not tired.
+  tgt: Già vuota! E le braccia non sono stanche.
+- id: c.p20.caption
+  kind: caption
+  src: 'Next time: the rain barrel.'
+  tgt: 'La prossima volta: il bidone dell''acqua piovana.'
+- id: c.p20.teo
+  kind: bubble
+  src: Float, sink … or in the middle?
+  tgt: Galleggia, affonda … o resta a metà?
+- id: mark-the-map.teo
+  kind: bubble
+  src: Circle 7 is yours!
+  tgt: Il cerchio 7 è tuo!
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.rosa
+  kind: role
+  src: a neighbour
+  tgt: una vicina
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: a snail
+  tgt: una lumaca
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: runs the Hum Room
+  tgt: cura la Stanza del Ronzio
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: difficulty 2
+  tgt: difficoltà 2
+- id: fig.facts.3
+  kind: label
+  src: 30 min (6–8)
+  tgt: 30 min (6–8)
+- id: fig.facts.4
+  kind: label
+  src: 42 min (9–12)
+  tgt: 42 min (9–12)
+- id: fig.facts.5
+  kind: label
+  src: print about 0.5 h,
+  tgt: stampa circa 0,5 h,
+- id: fig.facts.6
+  kind: label
+  src: about 13 g
+  tgt: circa 13 g
+- id: fig.facts.7
+  kind: label
+  src: 'builds on: the balance'
+  tgt: 'si basa su: la bilancia'
+- id: fig.facts.8
+  kind: label
+  src: (a fair start)
+  tgt: (una partenza giusta)
+- id: fig.facts.9
+  kind: label
+  src: 'Grown-up: page 2 first'
+  tgt: 'Adulti: prima pagina 2'
+- id: fig.kit.1
+  kind: label
+  src: connector
+  tgt: raccordo
+- id: fig.kit.2
+  kind: label
+  src: plastic bottle
+  tgt: bottiglia di plastica
+- id: fig.kit.3
+  kind: label
+  src: water, 1 L
+  tgt: acqua, 1 L
+- id: fig.kit.4
+  kind: label
+  src: tape, 60 cm
+  tgt: nastro, 60 cm
+- id: fig.kit.5
+  kind: label
+  src: timer, 9–12
+  tgt: timer, 9–12
+- id: fig.mira-log.1
+  kind: label
+  src: 'no swirl: 41 s, 38 s, 44 s'
+  tgt: 'senza vortice: 41 s, 38 s, 44 s'
+- id: fig.mira-log.2
+  kind: label
+  src: 'in order: 38,'
+  tgt: 'in ordine: 38,'
+- id: fig.mira-log.3
+  kind: label
+  src: 'swirl:'
+  tgt: 'vortice:'
+- id: fig.mira-log.4
+  kind: label
+  src: next!
+  tgt: avanti!
+- id: fig.ready.1
+  kind: label
+  src: connector
+  tgt: raccordo
+- id: fig.ready.2
+  kind: label
+  src: full
+  tgt: piena
+- id: fig.step-1.1
+  kind: label
+  src: plastic
+  tgt: bottiglia
+- id: fig.step-1.2
+  kind: label
+  src: bottle
+  tgt: di plastica
+- id: fig.step-1.3
+  kind: label
+  src: water
+  tgt: acqua
+- id: fig.step-1.4
+  kind: label
+  src: about 1 L
+  tgt: circa 1 L
+- id: fig.step-2.1
+  kind: label
+  src: full bottle
+  tgt: bottiglia piena
+- id: fig.step-2.2
+  kind: label
+  src: 2 turns
+  tgt: 2 giri
+- id: fig.step-2.3
+  kind: label
+  src: tape
+  tgt: nastro
+- id: fig.step-3.1
+  kind: label
+  src: full
+  tgt: piena
+- id: fig.step-3.2
+  kind: label
+  src: connector
+  tgt: raccordo
+- id: fig.step-4.1
+  kind: label
+  src: empty bottle
+  tgt: bottiglia vuota
+- id: fig.step-4.2
+  kind: label
+  src: 2 turns
+  tgt: 2 giri
+- id: fig.step-4.3
+  kind: label
+  src: plastic
+  tgt: bottiglia
+- id: fig.step-4.4
+  kind: label
+  src: bottle
+  tgt: di plastica
+- id: fig.step-4.5
+  kind: label
+  src: tape
+  tgt: nastro
+- id: fig.step-5.1
+  kind: label
+  src: full
+  tgt: piena
+- id: fig.step-5.2
+  kind: label
+  src: empty
+  tgt: vuota
+- id: fig.step-5.3
+  kind: label
+  src: bottle,
+  tgt: bottiglia,
+- id: fig.step-5.4
+  kind: label
+  src: from step 4
+  tgt: dal passo 4
+- id: fig.try-2.1
+  kind: label
+  src: hole
+  tgt: foro
+- id: fig.why-glug.1
+  kind: label
+  src: glug, glug
+  tgt: glu, glu
+- id: fig.why-glug.2
+  kind: label
+  src: no swirl
+  tgt: senza vortice
+- id: fig.why-tornado.1
+  kind: label
+  src: air tunnel
+  tgt: tunnel d'aria
+- id: fig.why-tornado.2
+  kind: label
+  src: swirl
+  tgt: vortice

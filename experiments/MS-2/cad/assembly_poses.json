@@ -1,0 +1,108 @@
+{
+ "frame": "assembly coordinates, mm: tank axis at x = y = 0, z = 0 at the middle of the holes, holes towards -x, big bottle at +x, reader at -y",
+ "tank": {
+  "at": [
+   0,
+   0,
+   0
+  ]
+ },
+ "scale": {
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "note": "scale built in place: its two feet in the collar notches"
+ },
+ "stopper": {
+  "in_hole_1": {
+   "at": [
+    -20.56,
+    -11.87,
+    0
+   ],
+   "turn_deg": 210.0,
+   "lean_out_deg": 7.0
+  },
+  "in_hole_2": {
+   "at": [
+    -20.56,
+    11.87,
+    0
+   ],
+   "turn_deg": 150.0,
+   "lean_out_deg": 7.0
+  }
+ },
+ "float_and_pointer": {
+  "empty (float on the inside ribs)": {
+   "float_bottom_z": 46.0,
+   "pointer_foot_z": 53.0,
+   "pointer_top_z": 168.83
+  },
+  "L end (60)": {
+   "float_bottom_z": 49.17,
+   "pointer_foot_z": 56.17,
+   "pointer_top_z": 172.0
+  },
+  "L start (80)": {
+   "float_bottom_z": 69.17,
+   "pointer_foot_z": 76.17,
+   "pointer_top_z": 192.0
+  },
+  "T end (130)": {
+   "float_bottom_z": 119.17,
+   "pointer_foot_z": 126.17,
+   "pointer_top_z": 242.0
+  },
+  "T start (150)": {
+   "float_bottom_z": 139.17,
+   "pointer_foot_z": 146.17,
+   "pointer_top_z": 262.0
+  },
+  "Fill line (157)": {
+   "float_bottom_z": 146.17,
+   "pointer_foot_z": 153.17,
+   "pointer_top_z": 269.0
+  },
+  "overfilled to the notch floor (158)": {
+   "float_bottom_z": 147.17,
+   "pointer_foot_z": 154.17,
+   "pointer_top_z": 270.0
+  }
+ },
+ "big_bottle": {
+  "80_mm": {
+   "axis": "y",
+   "middle": [
+    78.6,
+    0,
+    40.4
+   ]
+  },
+  "110_mm": {
+   "axis": "y",
+   "middle": [
+    78.6,
+    0,
+    57.7
+   ]
+  },
+  "90_mm": {
+   "axis": "y",
+   "middle": [
+    78.6,
+    0,
+    46.4
+   ]
+  }
+ },
+ "print_from_assembly": {
+  "tank": "as built",
+  "float": "as built",
+  "scale": "Pos(0,0,BACK_Y) * Rot(-90,0,0)",
+  "pointer": "Pos(0,0,PTR_T/2) * Rot(90,0,0)",
+  "stopper": "Pos(0,0,S_TOP+STOP_TAB_T) * Rot(180,0,0)"
+ }
+}

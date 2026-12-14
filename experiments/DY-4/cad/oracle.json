@@ -1,0 +1,40 @@
+{
+ "turns_back": 3,
+ "turns_back_model": 3.36,
+ "turns_back_right": 0,
+ "turns_back_spinner_1": 0,
+ "hull": 85.0,
+ "skew_deg_spinner_2": 10.48,
+ "skew_direction": "turns back when spun to the left (anticlockwise seen from above)",
+ "mass_spinner_1_g": 17.49,
+ "mass_spinner_2_g": 17.5,
+ "sim_gentle_spin_turns_per_s": 0.8,
+ "sim_reversal_after_s": 1.0,
+ "sim_backspin_over_start": 0.66,
+ "tap_sim_final_spin_rad_s": -0.13,
+ "tap_an_end": "simulated (rolling rigid body, tap = end pushed down, no spin): spinner 2 starts turning to the right (clockwise seen from above); spinner 1 does not turn",
+ "profile_spinner_2_left": [
+  "spin left",
+  "slows",
+  "rocks end to end",
+  "stops turning",
+  "turns back to the right (slower)"
+ ],
+ "profile_spinner_2_right": [
+  "spin right",
+  "slows",
+  "stops"
+ ],
+ "profile_spinner_1": [
+  "spin",
+  "slows",
+  "stops"
+ ],
+ "evidence_912": {
+  "same_mass_g": 17.5,
+  "bumps_spinner_1": "straight across from each other at the middle",
+  "bumps_spinner_2": "at opposite diagonal corners",
+  "back_spin_slower": true
+ },
+ "note": "turns_back: model.py with the CAD skew (nominal, of 4 gentle left spins); direction, tap and back-spin ratio from the rolling rigid-body simulation in dy_4.py (damping assumed). Model estimates, not spun."
+}

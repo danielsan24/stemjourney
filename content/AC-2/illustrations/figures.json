@@ -1,0 +1,650 @@
+[
+ {
+  "file": "bom.svg",
+  "page": 2,
+  "kind": "bom",
+  "step": "parts",
+  "parts_in_state": [
+   "board",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "board",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing: the two printed parts on their own"
+ },
+ {
+  "file": "guess-higher.svg",
+  "page": 6,
+  "kind": "guess",
+  "step": "guess higher",
+  "parts_in_state": [
+   "board",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "board",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "no note sign, no wiggle: the board with the bridge moving from slot 90 to slot 30 (dashed arrow) above one sign (up)"
+ },
+ {
+  "file": "guess-lower.svg",
+  "page": 6,
+  "kind": "guess",
+  "step": "guess lower",
+  "parts_in_state": [
+   "board",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "board",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "no note sign, no wiggle: the board with the bridge moving from slot 90 to slot 30 (dashed arrow) above one sign (down)"
+ },
+ {
+  "file": "guess-same.svg",
+  "page": 6,
+  "kind": "guess",
+  "step": "guess same",
+  "parts_in_state": [
+   "board",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "board",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "no note sign, no wiggle: the board with the bridge moving from slot 90 to slot 30 (dashed arrow) above one sign (same)"
+ },
+ {
+  "file": "parts-strip.svg",
+  "page": 7,
+  "kind": "bom",
+  "step": "parts",
+  "parts_in_state": [
+   "board",
+   "bridge",
+   "rubber_band",
+   "empty_box"
+  ],
+  "parts_drawn": [
+   "board",
+   "bridge",
+   "rubber_band",
+   "empty_box"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing: the parts for the build on their own"
+ },
+ {
+  "file": "step-1.svg",
+  "page": 7,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [
+   "empty_box"
+  ],
+  "parts_drawn": [
+   "empty_box"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [
+   {
+    "id": "empty_box",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "empty_box.bottom -> table",
+    "tip_gap_mm": 0.2
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing: the empty box comes down onto the table on its biggest side"
+ },
+ {
+  "file": "step-2.svg",
+  "page": 7,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "empty_box",
+   "board"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [
+   {
+    "id": "board",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "board.corner_far_child -> empty_box top",
+    "tip_gap_mm": 0.3
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing: the board comes down onto the box, posts up, the cut numbers on your side, the start post on the left"
+ },
+ {
+  "file": "step-3.svg",
+  "page": 7,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [
+   {
+    "id": "rubber_band",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "board.start_post_foot (zoom)",
+    "tip_gap_mm": 2.0
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing: the slack band loops round the start post at its foot, under the wide top (zoom); the root rib is on the front, between the band's two sides"
+ },
+ {
+  "file": "step-4.svg",
+  "page": 7,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "rubber_band end -> post_A (pull along the board)",
+    "tip_gap_mm": 2.12
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing: a grown-up's hand (cut at the wrist) pulls the band end along the board towards post A, the other hand flat on the board",
+  "no_new_parts_reason": "no new part: the band hooked on the start post in step 3 is stretched"
+ },
+ {
+  "file": "step-5.svg",
+  "page": 7,
+  "kind": "build",
+  "step": "5",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "board.post_A_foot (zoom)",
+    "tip_gap_mm": 2.16
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "the band is drawn still (no wiggle, no note sign); it sits at post A's foot, under the wide top (zoom), the root rib between its two sides",
+  "no_new_parts_reason": "no new part: the stretched band is hooked round post A"
+ },
+ {
+  "file": "try-6.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "6",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "rubber_band middle (x 60, no bridge)",
+    "tip_gap_mm": 0.4
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "what is heard: an ear with a question cloud; the band is drawn still, lying on the board",
+  "no_new_parts_reason": "no new part: the first pluck, before the bridge is in"
+ },
+ {
+  "file": "try-7.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "rubber_band at slot_90 (lifted higher than the bridge's top edge)",
+    "tip_gap_mm": 0.5
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing is heard here: a fingertip lifts the band near slot 90, higher than the bridge will stand",
+  "no_new_parts_reason": "no new part: the band is lifted near slot 90"
+ },
+ {
+  "file": "try-8.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [
+   {
+    "id": "bridge",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "board.slot_90",
+    "tip_gap_mm": 0.4
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing is heard: the bridge goes straight down into slot 90 under the lifted band, foot down, groove up, across the board"
+ },
+ {
+  "file": "try-9.svg",
+  "page": 8,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "board.pluck_point_90",
+    "tip_gap_mm": 0.4
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "what is heard: an ear with a question cloud; the plucked part (start post to bridge) is shaded and ringed; the band is drawn still",
+  "no_new_parts_reason": "no new part: the first pluck with the bridge in slot 90"
+ },
+ {
+  "file": "try-10.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "10",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "board.pluck_point_90",
+    "tip_gap_mm": 0.4
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "what is heard: an ear with a question cloud; the plucked part with the bridge in slot 90 is shaded and ringed",
+  "no_new_parts_reason": "no new part: pluck with the bridge in slot 90"
+ },
+ {
+  "file": "try-11.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "11",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "board.slot_60 (slide along the board)",
+    "tip_gap_mm": 0.3
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing is heard: the bridge, just out of slot 90, slides along to slot 60 with the band riding in its groove; a hand flat on the board",
+  "no_new_parts_reason": "no new part: the bridge moves from slot 90 to slot 60"
+ },
+ {
+  "file": "try-12.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "12",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "board.pluck_point_60",
+    "tip_gap_mm": 0.4
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "what is heard: an ear with a question cloud; the plucked part with the bridge in slot 60 is shaded and ringed",
+  "no_new_parts_reason": "no new part: pluck with the bridge in slot 60"
+ },
+ {
+  "file": "try-13.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "13",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "no note is drawn: slots 90 and 60 with a loop between them, two more times; the last slot (60) boxed",
+  "no_new_parts_reason": "no new part: the pair is played again"
+ },
+ {
+  "file": "try-14.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "14",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "the card's slot 60 cell with its three signs, none circled"
+ },
+ {
+  "file": "try-15.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "15",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "the 9-12 guess for slot 30: a question cloud, nothing written"
+ },
+ {
+  "file": "try-16.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "16",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "board.slot_30 (slide along the board)",
+    "tip_gap_mm": 0.3
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "nothing is heard: the bridge, just out of slot 60, slides along to slot 30 with the band riding in its groove; a hand flat on the board",
+  "no_new_parts_reason": "no new part: the bridge moves from slot 60 to slot 30"
+ },
+ {
+  "file": "try-17.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "17",
+  "parts_in_state": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "empty_box",
+   "board",
+   "rubber_band",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "board.pluck_point_30",
+    "tip_gap_mm": 0.4
+   }
+  ],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "what is heard: an ear with a question cloud; the plucked part with the bridge in slot 30 is shaded and ringed",
+  "no_new_parts_reason": "no new part: pluck with the bridge in slot 30"
+ },
+ {
+  "file": "try-18.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "18",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "no note is drawn: slots 60 and 30 with a loop between them, two more times; the last slot (30) boxed",
+  "no_new_parts_reason": "no new part: the pair is played again"
+ },
+ {
+  "file": "try-19.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "19",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "the card's slot 30 cell with its three signs, none circled"
+ },
+ {
+  "file": "try-20.svg",
+  "page": 9,
+  "kind": "try",
+  "step": "20",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "the three slots with an empty circle under each: the child chooses the order"
+ },
+ {
+  "file": "tick-cards.svg",
+  "page": 10,
+  "kind": "guess",
+  "step": "tick it again",
+  "parts_in_state": [
+   "board",
+   "bridge"
+  ],
+  "parts_drawn": [
+   "board",
+   "bridge"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "min_text_pt": 11.2,
+  "hides": "the three guess cards again with an empty tick box each; no note sign, no answer marked"
+ },
+ {
+  "file": "why.svg",
+  "page": 13,
+  "kind": "science",
+  "step": "why",
+  "parts_in_state": [
+   "board",
+   "bridge",
+   "rubber_band"
+  ],
+  "parts_drawn": [
+   "board",
+   "bridge",
+   "rubber_band"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": true,
+  "min_text_pt": 11.2,
+  "hides": "after the reveal (page 13): the bridge in slot 90 (long plucked part, one ghost line, slow) and in slot 30 (short part, three ghost lines, fast), the same swing size"
+ }
+]

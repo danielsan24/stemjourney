@@ -1,0 +1,45 @@
+{
+ "gap": 2,
+ "strip_w": 50.0,
+ "coins": 50,
+ "string": 50,
+ "fast_rate": 3.0,
+ "fast_lo": 10,
+ "fast_hi": 30,
+ "slow_hi": 3,
+ "swings10": 14,
+ "evidence": {
+  "fast_mm_nominal": 20.4,
+  "slow_mm_nominal": 0.8,
+  "fast_mm_p05_p95": [
+   12.3,
+   25.7
+  ],
+  "slow_mm_p05_p95": [
+   0.3,
+   2.4
+  ],
+  "own_swing_s": 0.69,
+  "own_swings_per_s": 1.44,
+  "swings10_p05_p95": [
+   13.6,
+   15.3
+  ],
+  "fast_start_mm_nominal": 28.1
+ },
+ "string_L_mm": 120.0,
+ "string_L_from": "top of the ear hole to the top of the beam hole (two parallel strings)",
+ "profile_fast": [
+  "rest",
+  "base shakes",
+  "bob nearly still",
+  "zigzag across the strip"
+ ],
+ "profile_slow": [
+  "rest",
+  "base moves one way",
+  "bob goes along",
+  "almost straight line"
+ ],
+ "note": "model estimate, not bench-tested (experiments/PL-1/model.py run with the CAD string length)"
+}

@@ -1,0 +1,608 @@
+[
+ {
+  "file": "bom.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "bom",
+  "parts_in_state": [
+   "rim_frame",
+   "tile",
+   "wand",
+   "capsule_R",
+   "capsule_P",
+   "capsule_C",
+   "capsule_F",
+   "capsule_K"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "tile",
+   "wand",
+   "capsule_R",
+   "capsule_P",
+   "capsule_C",
+   "capsule_F",
+   "capsule_K"
+  ],
+  "new_parts": [
+   {
+    "id": "rim_frame",
+    "qty": 1
+   },
+   {
+    "id": "tile",
+    "qty": 4
+   },
+   {
+    "id": "wand",
+    "qty": 1
+   },
+   {
+    "id": "capsule_R",
+    "qty": 1
+   },
+   {
+    "id": "capsule_P",
+    "qty": 1
+   },
+   {
+    "id": "capsule_C",
+    "qty": 1
+   },
+   {
+    "id": "capsule_F",
+    "qty": 1
+   },
+   {
+    "id": "capsule_K",
+    "qty": 1
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "nothing to hide: the parts alone"
+ },
+ {
+  "file": "parts-7.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "inset",
+  "parts_in_state": [
+   "rim_frame"
+  ],
+  "parts_drawn": [
+   "rim_frame"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "nothing"
+ },
+ {
+  "file": "step-1.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [
+   "rim_frame"
+  ],
+  "parts_drawn": [
+   "rim_frame"
+  ],
+  "new_parts": [
+   {
+    "id": "rim_frame",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "rim_frame.leg",
+    "tip_gap_mm": 1.38
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no capsule, no wand"
+ },
+ {
+  "file": "step-2.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "rim_frame"
+  ],
+  "parts_drawn": [
+   "rim_frame"
+  ],
+  "new_parts": [
+   {
+    "id": "card square",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "rim_frame.rim top (card edge on the rim, front side)",
+    "tip_gap_mm": 0.4
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no capsule, no wand"
+ },
+ {
+  "file": "step-3.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "rim_frame"
+  ],
+  "parts_drawn": [
+   "rim_frame"
+  ],
+  "new_parts": [
+   {
+    "id": "pencil",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "the path line on the card",
+    "tip_gap_mm": 0.5
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing"
+ },
+ {
+  "file": "step-4.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [
+   "rim_frame"
+  ],
+  "parts_drawn": [
+   "rim_frame"
+  ],
+  "new_parts": [
+   {
+    "id": "card walls",
+    "qty": 6
+   }
+  ],
+  "arrows": [
+   {
+    "target": "the line on the card (wall foot)",
+    "tip_gap_mm": 0.3
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no capsule, no wand"
+ },
+ {
+  "file": "check.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "inset",
+  "parts_in_state": [
+   "rim_frame",
+   "wand"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "wand"
+  ],
+  "omitted_named_in_caption": [],
+  "arrows": [
+   {
+    "target": "wand.orientation mark (three dots, top face)",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no capsule and no tile on the card"
+ },
+ {
+  "file": "step-5.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "5",
+  "parts_in_state": [
+   "rim_frame",
+   "capsule_C"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "capsule_C"
+  ],
+  "new_parts": [
+   {
+    "id": "capsule_C",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "card at the path start",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the capsule is not shown moving or staying"
+ },
+ {
+  "file": "step-6.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "6",
+  "parts_in_state": [
+   "rim_frame",
+   "wand",
+   "capsule_C"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "wand",
+   "capsule_C"
+  ],
+  "new_parts": [
+   {
+    "id": "wand",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "wand (slide along under the card)",
+    "tip_gap_mm": 2.5
+   }
+  ],
+  "shows_answer": false,
+  "hides": "whether C follows: a question mark",
+  "note": "front of the rim frame drawn see-through"
+ },
+ {
+  "file": "step-7.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [
+   "capsule_C",
+   "capsule_P",
+   "capsule_F",
+   "capsule_K",
+   "capsule_R"
+  ],
+  "parts_drawn": [
+   "capsule_C",
+   "capsule_P",
+   "capsule_F",
+   "capsule_K",
+   "capsule_R"
+  ],
+  "new_parts": [
+   {
+    "id": "capsule_C",
+    "qty": 1
+   },
+   {
+    "id": "capsule_P",
+    "qty": 1
+   },
+   {
+    "id": "capsule_F",
+    "qty": 1
+   },
+   {
+    "id": "capsule_K",
+    "qty": 1
+   },
+   {
+    "id": "capsule_R",
+    "qty": 1
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "every box is empty"
+ },
+ {
+  "file": "step-8.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "rim_frame",
+   "capsule_P",
+   "capsule_F",
+   "capsule_K",
+   "capsule_R"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "capsule_P",
+   "capsule_F",
+   "capsule_K",
+   "capsule_R"
+  ],
+  "new_parts": [
+   {
+    "id": "capsule_P",
+    "qty": 1
+   },
+   {
+    "id": "capsule_F",
+    "qty": 1
+   },
+   {
+    "id": "capsule_K",
+    "qty": 1
+   },
+   {
+    "id": "capsule_R",
+    "qty": 1
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no capsule is shown moving or left behind"
+ },
+ {
+  "file": "guess-a.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [
+   "tile"
+  ],
+  "parts_drawn": [
+   "tile"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no runner and no wand: the options only"
+ },
+ {
+  "file": "guess-b.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [
+   "tile"
+  ],
+  "parts_drawn": [
+   "tile"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no runner and no wand: the options only"
+ },
+ {
+  "file": "guess-c.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [
+   "tile"
+  ],
+  "parts_drawn": [
+   "tile"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no runner and no wand: the options only"
+ },
+ {
+  "file": "tick-cards.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the cards only, no result"
+ },
+ {
+  "file": "step-9.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "tile"
+  ],
+  "parts_drawn": [
+   "tile"
+  ],
+  "new_parts": [
+   {
+    "id": "tile",
+    "qty": 4
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "every box is empty"
+ },
+ {
+  "file": "step-10.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "10",
+  "parts_in_state": [
+   "rim_frame",
+   "tile"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "tile"
+  ],
+  "new_parts": [
+   {
+    "id": "tile",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "card (open part)",
+    "tip_gap_mm": 0.3
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no runner yet"
+ },
+ {
+  "file": "step-11.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "11",
+  "parts_in_state": [
+   "rim_frame",
+   "tile",
+   "capsule_R"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "tile",
+   "capsule_R"
+  ],
+  "new_parts": [
+   {
+    "id": "capsule_R",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "tile.top (one edge)",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "R is not shown moving"
+ },
+ {
+  "file": "step-12.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "12",
+  "parts_in_state": [
+   "rim_frame",
+   "wand",
+   "tile",
+   "capsule_R"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "wand",
+   "tile",
+   "capsule_R"
+  ],
+  "new_parts": [
+   {
+    "id": "wand",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "wand (slide along under the card)",
+    "tip_gap_mm": 2.5
+   }
+  ],
+  "shows_answer": false,
+  "hides": "whether R crosses: a question mark",
+  "note": "front of the rim frame drawn see-through"
+ },
+ {
+  "file": "step-13.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "13",
+  "parts_in_state": [
+   "rim_frame",
+   "tile",
+   "capsule_R"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "tile",
+   "capsule_R"
+  ],
+  "new_parts": [
+   {
+    "id": "tile",
+    "qty": 1
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "whether R crosses: a question mark"
+ },
+ {
+  "file": "step-14.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "14",
+  "parts_in_state": [
+   "rim_frame",
+   "tile",
+   "capsule_R"
+  ],
+  "parts_drawn": [
+   "rim_frame",
+   "tile",
+   "capsule_R"
+  ],
+  "new_parts": [
+   {
+    "id": "tile",
+    "qty": 2
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "whether R crosses: a question mark"
+ },
+ {
+  "file": "why.svg",
+  "min_text_pt": 11.06,
+  "page": 13,
+  "kind": "science",
+  "parts_in_state": [
+   "wand",
+   "tile",
+   "capsule_R"
+  ],
+  "parts_drawn": [
+   "wand",
+   "tile",
+   "capsule_R"
+  ],
+  "arrows": [
+   {
+    "target": "gap: wand top to runner floor",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": true,
+  "hides": "after the reveal page: it shows the result"
+ }
+]

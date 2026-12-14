@@ -1,0 +1,99 @@
+name: I built it
+description: You printed and built an episode with your child. Tell us how it went, in your own words.
+title: "I built it: "
+labels: ["built-it", "report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Nobody has reported a build yet, so yours matters a lot. You do not need to answer everything.
+
+        **Please do not write the names of children, and no email address or address. Age only.**
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Which language did you use?
+      options:
+        - Italian (it-IT)
+        - English (US, Letter)
+        - English (British, A4)
+        - French (fr-FR)
+        - Spanish (es-ES)
+        - German (de-DE)
+    validations:
+      required: true
+  - type: input
+    id: episode
+    attributes:
+      label: Which episode?
+      description: The code on the cover, for example MS-1.
+    validations:
+      required: true
+  - type: input
+    id: printer
+    attributes:
+      label: Printer make and model
+      description: For example "Bambu Lab A1 mini". Write "not sure" if you do not know.
+  - type: dropdown
+    id: bed
+    attributes:
+      label: Size of the printer's plate
+      options:
+        - 220 mm or larger
+        - 180 mm
+        - Other
+        - Not sure
+  - type: dropdown
+    id: filament
+    attributes:
+      label: Plastic (filament)
+      options:
+        - PLA
+        - PETG
+        - Other
+        - Not sure
+  - type: input
+    id: print_time
+    attributes:
+      label: How long did the printing take for all the parts?
+      description: For example "5 hours in two evenings".
+  - type: input
+    id: failed_parts
+    attributes:
+      label: Did any part fail to print? Which one?
+      description: Write "none" if all went well.
+  - type: dropdown
+    id: fit
+    attributes:
+      label: Did the parts fit together?
+      options:
+        - Yes
+        - Yes, with fixes (sanding, filing, another print)
+        - No
+    validations:
+      required: true
+  - type: input
+    id: session
+    attributes:
+      label: How long was the session with your child?
+      description: For example "50 minutes".
+  - type: input
+    id: age
+    attributes:
+      label: How old was your child, or how old were your children?
+      description: Age only, for example "6 and 9". Do not write names.
+  - type: textarea
+    id: confused
+    attributes:
+      label: What failed or confused you or your child?
+      description: A step, a word, a picture, a part. As much or as little as you like.
+  - type: textarea
+    id: liked
+    attributes:
+      label: What did your child like?
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos (optional)
+      description: |
+        Drag photos here, of the parts or of the finished thing. **No faces of children, please.**

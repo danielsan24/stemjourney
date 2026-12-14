@@ -1,0 +1,117 @@
+{
+ "fits": {
+  "straw_in_clip_S": {
+   "bore": 6.15,
+   "ladder_hole": 6.0,
+   "nominal": 0.15,
+   "-0.15": 0.0,
+   "+0.15": 0.3,
+   "mouth": 5.15
+  },
+  "straw_in_clip_M": {
+   "bore": 6.9,
+   "ladder_hole": 6.75,
+   "nominal": 0.15,
+   "-0.15": 0.0,
+   "+0.15": 0.3,
+   "mouth": 5.9
+  },
+  "straw_in_clip_L": {
+   "bore": 7.65,
+   "ladder_hole": 7.5,
+   "nominal": 0.15,
+   "-0.15": 0.0,
+   "+0.15": 0.3,
+   "mouth": 6.65
+  },
+  "skewer_3_in_hub": {
+   "nominal": 0.15,
+   "-0.15": -0.0,
+   "+0.15": 0.3,
+   "with_tape": -0.0
+  },
+  "skewer_4_in_hub": {
+   "nominal": -0.85,
+   "-0.15": -1.0,
+   "+0.15": -0.7,
+   "with_tape": -1.0
+  },
+  "skewer_in_straw": "free: straw bore >= 4.4 (5 mm straw) against a skewer <= 4.0"
+ },
+ "snap_strain": {
+  "clip_S": {
+   "t": 1.6,
+   "y": 0.575,
+   "L": 10.58,
+   "strain_pct": 1.23,
+   "direction": "across layers (vertical arm)"
+  },
+  "clip_M": {
+   "t": 1.6,
+   "y": 0.575,
+   "L": 10.95,
+   "strain_pct": 1.15,
+   "direction": "across layers (vertical arm)"
+  },
+  "clip_L": {
+   "t": 1.6,
+   "y": 0.575,
+   "L": 11.33,
+   "strain_pct": 1.08,
+   "direction": "across layers (vertical arm)"
+  },
+  "wheel_hub": {
+   "t": 1.6,
+   "y": 0.5,
+   "L": 9.5,
+   "strain_pct": 1.33,
+   "skewer": "4.0 mm in a bore printed 0.15 tight"
+  },
+  "collar_hub": {
+   "t": 1.6,
+   "y": 0.5,
+   "L": 9.5,
+   "strain_pct": 1.33,
+   "skewer": "4.0 mm in a bore printed 0.15 tight"
+  }
+ },
+ "undo_by_fingers": "straw: lift it out of the clip between the lips with a fingernail; wheel/collar: twist and pull off the skewer; nothing is glued",
+ "posed": {
+  "S": {
+   "worst_overlap_mm3": 0.0,
+   "collar_vs_chassis_mm3_per_30deg_max": 0,
+   "axle_height_above_chassis_underside": 11.48,
+   "ground_clearance_mm": 18.52,
+   "printed": 6
+  },
+  "M": {
+   "worst_overlap_mm3": 0.0,
+   "collar_vs_chassis_mm3_per_30deg_max": 0,
+   "axle_height_above_chassis_underside": 11.85,
+   "ground_clearance_mm": 18.15,
+   "printed": 6
+  },
+  "L": {
+   "worst_overlap_mm3": 0.0,
+   "collar_vs_chassis_mm3_per_30deg_max": 0,
+   "axle_height_above_chassis_underside": 12.23,
+   "ground_clearance_mm": 17.77,
+   "printed": 6
+  }
+ },
+ "household": {
+  "skewer_3_in_hub": "loose +0.15: one turn of tape (+0.15 diametral) gives a 0.00 press",
+  "skewer_4_in_hub": "fingers open 0.425 mm each (strain above)",
+  "straw_5_to_7": "5-6 mm straw: clip S; 6-6.75: M; 6.75-7.5: L (fit coupon straw ladder #3/#4/#5)",
+  "skewer_len_check": "110 mm skewer reaches y = +-55; wheel hubs end at +-45.5"
+ },
+ "band_on_collar": {
+  "band_winds_on": "hub (6.35) + hook post, z 6-12 above the ring plane; never on the 32 mm ring",
+  "wrap_radius_max_mm": 6.97,
+  "ring_radius_mm": 16.0,
+  "winding_zone_mm": 6.0,
+  "one_wind": "one turn of the rear axle = the racer rolled back one wheel turn = pi x 60 mm = 188 mm (about 19 cm)"
+ },
+ "raised_loads": "none: the racer runs on the floor",
+ "retention": "straw bushings: snap lips (mouth 0.85 mm narrower than the ladder straw); wheels and collar: collet press on the skewer (+ tape); skewer kept in the straws by the wheel hubs on both sides. No part relies on gravity."
+}

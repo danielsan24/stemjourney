@@ -1,0 +1,62 @@
+{
+ "parts": [
+  {
+   "id": "stand",
+   "name": "stand",
+   "qty": 1,
+   "bbox_mm": [
+    52.0,
+    52.0,
+    26.0
+   ],
+   "min_wall_mm": 1.6,
+   "role": "frame",
+   "load_path": true,
+   "small": false,
+   "marks": [
+    "none (the boss is the strip's reference; tape goes across the foot edge on the sunny side)"
+   ],
+   "print_face": "foot on the bed, collet up"
+  },
+  {
+   "id": "cap",
+   "name": "cap",
+   "qty": 1,
+   "bbox_mm": [
+    30.0,
+    30.0,
+    14.0
+   ],
+   "min_wall_mm": 1.6,
+   "role": "marker",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "none"
+   ],
+   "print_face": "disc on the bed, collet up"
+  },
+  {
+   "id": "scale_strip",
+   "name": "scale strip",
+   "qty": 1,
+   "bbox_mm": [
+    168.0,
+    30.0,
+    3.0
+   ],
+   "min_wall_mm": 3.8000000000000007,
+   "role": "measure",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "ticks every 5 mm from 15 to 165 mm (cut 0.6 mm, 10 mm ticks longer)",
+    "numbers 20 to 160 every 10 mm, 3.5 mm tall, cut 0.6 mm",
+    "straight groove along the strip, 1 mm wide, cut 0.6 mm (upright check, with the square end)",
+    "half-round notch Ø 22.4 at the 0 end (fits round the boss: 0 = stick axis)"
+   ],
+   "print_face": "flat, marks up"
+  }
+ ],
+ "_note": "names and counts equal contract.json parts; grams and hours are model estimates (tools/check_mesh.py)"
+}

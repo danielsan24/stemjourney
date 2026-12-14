@@ -1,0 +1,505 @@
+[
+ {
+  "file": "bom.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "bom",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [
+   {
+    "id": "outer_disc",
+    "qty": 1
+   },
+   {
+    "id": "inner_disc",
+    "qty": 1
+   },
+   {
+    "id": "pin",
+    "qty": 1
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "parts apart: no letter is next to another"
+ },
+ {
+  "file": "card-star.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "one option of three, all offered; no wheel, no letters"
+ },
+ {
+  "file": "card-ring.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "one option of three, all offered; no wheel, no letters"
+ },
+ {
+  "file": "card-either.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "one option of three, all offered; no wheel, no letters"
+ },
+ {
+  "file": "cards.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "all three options offered, none marked"
+ },
+ {
+  "file": "step-1.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [
+   "outer_disc"
+  ],
+  "parts_drawn": [
+   "outer_disc"
+  ],
+  "new_parts": [
+   {
+    "id": "outer_disc",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "outer_disc.frame",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "one disc only: no letter next to another"
+ },
+ {
+  "file": "step-2.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc"
+  ],
+  "new_parts": [
+   {
+    "id": "inner_disc",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "outer_disc.hub_notches",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the start state (both A's together): no word can be read"
+ },
+ {
+  "file": "step-3.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [
+   {
+    "id": "pin",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "outer_disc.pin_hole",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the start state (both A's together): no word can be read"
+ },
+ {
+  "file": "step-4.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "no_new_parts_reason": "the inner disc turns to the start: nothing new is fitted",
+  "arrows": [
+   {
+    "target": "outer_disc.start_dot",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "inner_disc.start_dot",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the start state: every letter is next to the same letter, no word can be read"
+ },
+ {
+  "file": "step-5.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "5",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "no_new_parts_reason": "one click: nothing new is fitted",
+  "arrows": [
+   {
+    "target": "inner_disc.finger_hole",
+    "tip_gap_mm": 2.5
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the inner letter ring is covered by a question-mark band: which letter sits next to which is the child's result"
+ },
+ {
+  "file": "step-6.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "6",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "no_new_parts_reason": "a full turn: nothing new is fitted",
+  "arrows": [
+   {
+    "target": "outer_disc.start_dot",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the number of clicks is not printed (the child counts it); the end state is the start"
+ },
+ {
+  "file": "step-7.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "outer_disc.start_dot",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the start state: every letter is next to the same letter, no word can be read"
+ },
+ {
+  "file": "step-8.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "inner_disc.finger_hole",
+    "tip_gap_mm": 2.5
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the inner letter ring is covered by a question-mark band: which letter sits next to which is the child's result"
+ },
+ {
+  "file": "step-9.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "outer_disc.letter_E",
+    "tip_gap_mm": 3.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the inner letter ring is covered by a question-mark band: the inner letter is the child's result"
+ },
+ {
+  "file": "step-10.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "10",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [],
+  "arrows": [],
+  "no_parts_reason": "writing in the table: the wheel lies on the table as in the step before",
+  "shows_answer": false,
+  "hides": "the boxes are empty: no letter is written"
+ },
+ {
+  "file": "step-11.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "11",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "inner_disc.finger_hole",
+    "tip_gap_mm": 2.5
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the inner letter ring is covered by a question-mark band: which letter sits next to which is the child's result"
+ },
+ {
+  "file": "step-12.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "12",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "outer_disc.letter_S",
+    "tip_gap_mm": 3.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the inner letter ring is covered by a question-mark band: the inner letter is the child's result"
+ },
+ {
+  "file": "step-13.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "13",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "inner_disc.finger_hole",
+    "tip_gap_mm": 2.5
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the inner letter ring is covered by a question-mark band: which letter sits next to which is the child's result"
+ },
+ {
+  "file": "step-14.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "14",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "outer_disc.letter_S",
+    "tip_gap_mm": 3.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the inner letter ring is covered by a question-mark band: the inner letter is the child's result"
+ },
+ {
+  "file": "why-star.svg",
+  "min_text_pt": 11.06,
+  "page": 13,
+  "kind": "science",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "outer_disc.letter_P",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "inner_disc.letter_S",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": true,
+  "hides": "after the reveal (page 13)"
+ },
+ {
+  "file": "why-ring.svg",
+  "min_text_pt": 11.06,
+  "page": 13,
+  "kind": "science",
+  "parts_in_state": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "parts_drawn": [
+   "outer_disc",
+   "inner_disc",
+   "pin"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "outer_disc.letter_S",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "inner_disc.letter_P",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": true,
+  "hides": "after the reveal (page 13)"
+ }
+]

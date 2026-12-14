@@ -1,0 +1,1415 @@
+{
+ "item": "DY-1",
+ "title": "Straw Rocket Range",
+ "station": 19,
+ "next_station": 20,
+ "panels": 22,
+ "contract_note": "Stage 1, run 7 (s1-r7-DY-1, 2026-12-10), redesign after Q-043 (c) / HUMAN_DIRECTIVES 29: no squeezed bottle. The child blows one short, hard puff through their own bendy drinking straw (one per child, never shared); its long arm lies in one of three holes of one printed launcher (5, 45, 80 degrees). Planned values only: no CAD, nothing sliced, printed or bench-tested. Station numbers from tools/ids.py. Pages: 14 (tools/page_ladder.py, run 7). Run-5 contract in experiments/DY-1/superseded_run5/. Figures: make_figs.py sets L10N_LABELS = True.",
+ "concept": "A puff of breath pushes air down a straw into a paper rocket with a closed nose, and the direction of the straw (the angle) decides how far the rocket goes.",
+ "variable": "the hole of the launcher the straw lies in: hole 5, hole 45 or hole 80 (the straw's angle above the ground). Kept the same: the rocket, the person blowing, one short, hard puff, and the launch line.",
+ "explorers_question": "Which hole sends the paper rocket farthest: 5, 45 or 80?",
+ "answer": {
+  "statement": "Hole 45 sends the rocket farthest; hole 5 and hole 80 both land shorter.",
+  "tokens": [
+   "(?i)\\bhole 45\\b[^.]{0,40}\\b(farthest|wins|won|far circle|goes far|went far)\\b",
+   "(?i)\\b(farthest|far circle)\\b[^.]{0,30}\\bhole 45\\b",
+   "(?i)\\bmiddle (hole|one|marker) (goes|went|lands|landed|flies|flew|is) (the )?farthest\\b",
+   "(?i)\\bhole (5|80)\\b[^.]{0,30}\\b(lands?|landed|comes? down|came down) (short|soon|near)\\b",
+   "(?i)\\b45 (wins|won)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bstays? up (longer|long)\\b",
+   "(?i)\\bin the air longer\\b",
+   "(?i)\\bup and forward\\b",
+   "(?i)\\blands? (too|very) soon\\b",
+   "(?i)\\bup,? not (forward|along)\\b",
+   "(?i)\\bshares? the push\\b"
+  ],
+  "symbols": [
+   "markers-result",
+   "paths-three",
+   "guess-card-ticked",
+   "far-circle-landing"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the launcher with its three holes, the bendy straw with its name tape, the former, the paper strip, the rocket, tape fins, the launcher on the tape launch line, hands cut at the wrist, an empty lane, one marker at one rocket's nose (hole 45, step 12) with no other marker in view, empty tables and an empty chart. Never two or three holes' markers together, never a flight path, never a filled table or chart."
+ },
+ "story_need": {
+  "problem": "Signora Rosa's landing game: one puff to land a rocket in the far circle, and every player must name their hole before the game (no swapping); Ines printed a launcher with three holes (5, 45, 80), and nobody knows which goes farthest.",
+  "resolved_by": "the child's result: hole 45's middle marker is the farthest, so the children name hole 45 and Teo's rocket lands in the far circle",
+  "resolution_page": 12,
+  "resolution_regex": "(?is)hole 45.{0,200}far circle|far circle.{0,200}hole 45",
+  "setups": [
+   {
+    "id": "far_circle",
+    "regex": "(?i)far circle",
+    "page": 4
+   },
+   {
+    "id": "three_holes",
+    "regex": "(?i)hole 5[^.]*hole 45[^.]*hole 80|5, 45 (and|or) 80",
+    "page": 5
+   },
+   {
+    "id": "name_first",
+    "regex": "(?i)Name your hole first",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "mira",
+   "guess": "hole 5",
+   "reason": "It points right at the far circle.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: hole 5\\b"
+  },
+  {
+   "who": "teo",
+   "guess": "hole 80",
+   "reason": "Real rockets point at the sky!",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: hole 80"
+  },
+  {
+   "who": "pia",
+   "guess": "hole 45",
+   "reason": "It's the middle one of the three.",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)My guess: hole 45"
+  }
+ ],
+ "recall": {
+  "sentence": "A push on a syringe went through water and lifted a box.",
+  "regex": "(?i)A push on a syringe went through water",
+  "page": 5,
+  "who": "teo",
+  "rests_on": "FL-4 (a push travels through water in a tube); the sentence restates it, so a family that skipped FL-4 still has it"
+ },
+ "next_pull": {
+  "page": 12,
+  "text": "A toy windmill stuck in Signora Rosa's flowerpot on the courtyard bench spins in the breeze, slows and stops; Coil's antennae make dots; Teo: 'How could it spin for longer?' (stage 2B: on the bench, not a balcony rail, so the scene shows no height)",
+  "regex": "(?i)windmill"
+ },
+ "parts": [
+  {
+   "id": "launcher",
+   "name": "launcher",
+   "qty": 1,
+   "role": "foot on the launch line; three holes hold the long arm of a bendy straw at 5, 45 or 80 degrees",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    90,
+    75,
+    135
+   ],
+   "grams_planned": 32.0,
+   "marks": "numbers 5, 45 and 80 cut in the foot's top behind the back end of each hole (8 mm tall, read from behind; left to right 5, 45, 80, 30 mm apart); an arrow cut in the foot pointing down the lane; no words",
+   "fit": "holes 7.4 mm bore, 30 mm long, back end 100 mm above the ground (takes straws 5 to 7 mm; a loose straw gets one layer of tape)",
+   "print_face": "foot on the bed, holes up; no supports, no brim (hole bodies stand on webs; teardrop bores)",
+   "placement": "foot's front edge on the launch line, arrow down the lane; the child lies behind it",
+   "bbox_mm": [
+    75.0,
+    90.0,
+    131.1
+   ],
+   "grams_model": 48.0
+  },
+  {
+   "id": "former",
+   "name": "former",
+   "qty": 1,
+   "role": "the paper is rolled round it",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    20,
+    20,
+    130
+   ],
+   "grams_planned": 5.0,
+   "fit": "rod 7.5 mm (the rocket then slides over any straw of 5 to 7 mm)",
+   "print_face": "knob on the bed, rod up, standing; 5 mm brim",
+   "bbox_mm": [
+    20.0,
+    20.0,
+    130.0
+   ],
+   "grams_model": 6.5
+  }
+ ],
+ "variants": [],
+ "variants_note": "No printed size variants (Judgement call in spec.md): the straw is bought and its width varies, so the adjustments are on the straw side: a straw loose in its hole gets one layer of tape where it sits in the hole (help row straw_fit); a straw too fat for the holes (over 7 mm) is swapped for a thinner one. Rocket on straw: former 7.5 mm over a 5-7 mm straw, 0.5-2.5 mm clearance plus the paper's slack (help row tight_roll). Stage 2A may add a variant if the CAD shows a need. Stage 2A (run 7): no variant added; bare-straw play in the 30 mm bore is 4.6 deg (5 mm straw) to 0.8 deg (7 mm), one tape layer brings a 5 mm straw to about 3.7 deg.",
+ "home": {
+  "needed": [
+   {
+    "item": "straws",
+    "qty": "one bendy drinking straw for each child who blows, their own, never shared, plus one spare; an ordinary thin one (5 to 7 mm across), not a wide one for thick drinks; check (test fit): its long arm slides into a hole up to the bend and stays at the angle"
+   },
+   {
+    "item": "paper",
+    "qty": "printer paper: 3 strips of 100 x 60 mm (cut by the grown-up the day before: 1 for the rocket, 2 spares; Try this too 9-12: one more) and 5 sheets cut in half for 9 markers (1 half spare)"
+   },
+   {
+    "item": "tape",
+    "qty": "12 to 25 mm wide, about 2 m in all: about 25 cm for each rocket (seam, two fins, the nose), a name tape for each straw and about 1 m for the launch line"
+   },
+   {
+    "item": "pencil",
+    "qty": "1, to write 5, 45 or 80 on the markers (the three middle markers must be told apart) and the initial on each name tape"
+   }
+  ],
+  "nice": [
+   {
+    "item": "journey map (A3 or 2 x A4)",
+    "why": "mark circle 19"
+   },
+   {
+    "item": "coloured pencils or felt pens",
+    "why": "map and last page"
+   },
+   {
+    "item": "a yoghurt pot",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "zero",
+   "what": "the zero: the launch line (tape across the ground); the front edge of the launcher's foot touches it; 9-12 heels start on it; distances to the rocket's nose (the marker's front edge)",
+   "unit": "m",
+   "booklet_regex": "(?i)heels on the launch line",
+   "page": 8,
+   "value_regex_note": "not a number: the named zero"
+  },
+  {
+   "id": "d45_lo",
+   "what": "hole 45 lower end, p05 of d45 (1.47)",
+   "unit": "m",
+   "planned": 1.5,
+   "tolerance": 0.3,
+   "booklet_regex": "(?i)Hole 45 lands farthest: about (\\d+(?:\\.\\d+)?) to",
+   "page": 10
+  },
+  {
+   "id": "d45_hi",
+   "what": "hole 45 upper end, p95 of d45 (4.55)",
+   "unit": "m",
+   "planned": 4.5,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)Hole 45 lands farthest: about \\d+(?:\\.\\d+)? to (\\d+(?:\\.\\d+)?) m",
+   "page": 10
+  },
+  {
+   "id": "d_other_lo",
+   "what": "holes 5 and 80 lower end (p05 of d80, 0.44)",
+   "unit": "m",
+   "planned": 0.4,
+   "tolerance": 0.2,
+   "booklet_regex": "(?i)both land shorter, about (\\d+(?:\\.\\d+)?) to",
+   "page": 10
+  },
+  {
+   "id": "d_other_hi",
+   "what": "holes 5 and 80 upper end (p95 of d5, 1.82)",
+   "unit": "m",
+   "planned": 2,
+   "tolerance": 0.3,
+   "booklet_regex": "(?i)both land shorter, about \\d+(?:\\.\\d+)? to (\\d+(?:\\.\\d+)?) m",
+   "page": 10
+  },
+  {
+   "id": "ratio_45_80",
+   "what": "d45 / d80 (3.16 nominal)",
+   "unit": "x",
+   "planned": 3,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)about (three) times as far as hole 80",
+   "page": 10,
+   "note": "'three' = 3"
+  },
+  {
+   "id": "open_nose_max",
+   "what": "open nose, hole 45, farthest landing (0.56)",
+   "unit": "m",
+   "planned": 0.5,
+   "tolerance": 0.2,
+   "booklet_regex": "(?i)drops within about (half) a metre of the launcher",
+   "page": 10,
+   "note": "'half' = 0.5"
+  },
+  {
+   "id": "lane_len",
+   "what": "lane length (>= farthest landing at the most powerful corner, 8.7 m)",
+   "unit": "m",
+   "planned": 10,
+   "tolerance": 1,
+   "booklet_regex": "(?i)lane about (\\d+) m long",
+   "page": 3
+  },
+  {
+   "id": "strip",
+   "what": "paper strip for the rocket, long side",
+   "unit": "mm",
+   "planned": 100,
+   "tolerance": 5,
+   "booklet_regex": "(?i)strips of printer paper, (\\d+) . 60 mm|strips of (\\d+) . 60 mm",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "open_nose",
+   "symptom": "Rocket drops by the launcher (the designed failure)",
+   "recovery": "fold the tip over twice and tape it closed: blunt, never pointed",
+   "fix_regex": "(?i)Rocket drops by the launcher",
+   "designed_failure": true
+  },
+  {
+   "id": "straw_fit",
+   "symptom": "Straw slips in its hole, or the rocket goes off crooked",
+   "recovery": "wrap tape round the straw where it sits in the hole, turn after turn, until it is snug",
+   "fix_regex": "(?i)Straw slips in its hole",
+   "designed_failure": false
+  },
+  {
+   "id": "tight_roll",
+   "symptom": "Rocket won't slide onto the straw",
+   "recovery": "roll a new one round the former, a little looser",
+   "fix_regex": "(?i)won't slide onto the straw",
+   "designed_failure": false
+  },
+  {
+   "id": "tumble",
+   "symptom": "Rocket tumbles or flies off sideways",
+   "recovery": "press the fins flat, one on each side, straight along the rocket",
+   "fix_regex": "(?i)tumbles or flies off sideways",
+   "designed_failure": false
+  },
+  {
+   "id": "spread",
+   "symptom": "Markers far apart for one hole",
+   "recovery": "the same person blows, the same way each time: one short, hard puff; keep the middle marker",
+   "fix_regex": "(?i)Markers far apart",
+   "designed_failure": false
+  },
+  {
+   "id": "roof",
+   "symptom": "Rocket lands on a roof or in a tree",
+   "recovery": "leave it there; never climb; roll a new rocket from a spare strip",
+   "fix_regex": "(?i)never climb",
+   "designed_failure": false
+  },
+  {
+   "id": "dizzy",
+   "symptom": "Feel dizzy",
+   "recovery": "stop, sit up and breathe normally; take a few calm breaths between puffs",
+   "fix_regex": "(?i)Feel dizzy",
+   "designed_failure": false
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12 (in the who's-who picture)"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B"
+  },
+  {
+   "id": "own_straw_needed",
+   "page": 2,
+   "regex": "(?i)their own, never shared",
+   "why": "HUMAN_DIRECTIVES 29 hygiene (orchestrator's limit, not GUIDANCE)"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential: up to page 13",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)Pause\\? After step 8",
+   "why": "judges N and F"
+  },
+  {
+   "id": "outdoors",
+   "page": 2,
+   "regex": "(?i)Do it outdoors, on a dry day with little wind",
+   "why": "judge K (model: apex, lane), stage 1 Judgement call"
+  },
+  {
+   "id": "times",
+   "page": 2,
+   "regex": "(?i)Times:",
+   "why": "judges K and N"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-?\\s?up job",
+   "why": "GUIDANCE 7.1, judge F"
+  },
+  {
+   "id": "printer_away",
+   "page": 2,
+   "regex": "(?i)children stay away from the running printer",
+   "why": "GUIDANCE 7.1, judge F"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/DY-1/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "judge F (no blades)"
+  },
+  {
+   "id": "holes_smooth",
+   "page": 2,
+   "regex": "(?i)inside of each hole must be smooth",
+   "why": "judge F"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)Test fit \\(3 min\\), right after printing",
+   "why": "BUILDER 1.3, rule 17"
+  },
+  {
+   "id": "no_force",
+   "page": 2,
+   "regex": "(?i)never force, cut or sand",
+   "why": "judge F"
+  },
+  {
+   "id": "straw_thin",
+   "page": 2,
+   "regex": "(?i)use a thinner straw",
+   "why": "bought straw too fat (no print variant)"
+  },
+  {
+   "id": "fit_tape_straw",
+   "page": 2,
+   "regex": "(?i)wrap one layer of tape round the straw where it sits in the hole",
+   "why": "adjustable feature (straw in hole)"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)A new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "paper_prep",
+   "page": [
+    2,
+    3
+   ],
+   "regex": "(?i)Paper \\(3 min\\), the day before",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "scissors_adult",
+   "page": [
+    2,
+    3
+   ],
+   "regex": "(?i)scissors stay with you",
+   "why": "GUIDANCE 7.1 (sharp tools stay with the adult)"
+  },
+  {
+   "id": "session_setup",
+   "page": 3,
+   "regex": "(?i)Session day, set-up \\(5 min\\)",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "lane",
+   "page": 3,
+   "regex": "(?i)lane about 10 m long and 3 m wide, with nobody in it",
+   "why": "orchestrator's limit, not GUIDANCE (launch area); model farthest 8.7 m"
+  },
+  {
+   "id": "launch_line",
+   "page": 3,
+   "regex": "(?i)the launch line",
+   "why": "the zero"
+  },
+  {
+   "id": "never_aimed",
+   "page": 3,
+   "regex": "(?i)Anything that spins or flies is guarded and never aimed at a person",
+   "why": "GUIDANCE 7.1, word for word"
+  },
+  {
+   "id": "one_launcher",
+   "page": 3,
+   "regex": "(?i)One launcher at a time",
+   "why": "orchestrator's limit, not GUIDANCE (who launches)"
+  },
+  {
+   "id": "lane_clear",
+   "page": 3,
+   "regex": "(?i)\"?Lane clear\\?\"?[^.]*\"?Clear!",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "behind_line",
+   "page": 3,
+   "regex": "(?i)Everyone else stays behind the launch line",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "hands_off",
+   "page": 3,
+   "regex": "(?i)Nobody goes into the lane until the child's mouth is off the straw",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "face_behind",
+   "page": 3,
+   "regex": "(?i)face behind the holes[^.]*never looks? down the front of a straw",
+   "why": "orchestrator's limit, not GUIDANCE (eye safety)"
+  },
+  {
+   "id": "nose_blunt",
+   "page": 3,
+   "regex": "(?i)never add a point, a pin, clay or coins",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "blow_out",
+   "page": 3,
+   "regex": "(?i)Blow out, never suck in",
+   "why": "orchestrator's limit, not GUIDANCE (breath launch)"
+  },
+  {
+   "id": "own_straw",
+   "page": 3,
+   "regex": "(?i)Straws: one for each child, never shared",
+   "why": "HUMAN_DIRECTIVES 29 hygiene (orchestrator's limit, not GUIDANCE)"
+  },
+  {
+   "id": "dizzy",
+   "page": 3,
+   "regex": "(?i)feels dizzy stops",
+   "why": "orchestrator's limit, not GUIDANCE (repeated hard puffs)"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)Stay with the child for the whole session",
+   "why": "judge F"
+  },
+  {
+   "id": "you_do",
+   "page": 3,
+   "regex": "(?i)You do:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "child_does",
+   "page": 3,
+   "regex": "(?i)The child does:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)Check before every session",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*\\blauncher\\b)(?=[^.]*\\bformer\\b)(?=[^.]*\\bstraw\\b)(?=[^.]*\\bdizzy\\b)(?=[^.]*\\blane\\b)",
+   "why": "GUIDANCE 7.3, LESSONS 54 (no part holds pressure; every part that carries the puff or the straw: launcher, former, straw; a dizzy child; the lane)"
+  },
+  {
+   "id": "under3",
+   "page": 3,
+   "regex": "(?i)Younger children in the house \\(under 3\\)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)bigger than 30 mm",
+   "why": "GUIDANCE 7.1, 7.3"
+  },
+  {
+   "id": "story_hazards",
+   "page": 3,
+   "regex": "(?i)In the story,[^.]*roof",
+   "why": "GUIDANCE 7.3 (a height)"
+  },
+  {
+   "id": "never_climb",
+   "page": 3,
+   "regex": "(?i)never climb",
+   "why": "GUIDANCE 7.3 story-world height"
+  },
+  {
+   "id": "story_printer",
+   "page": 3,
+   "regex": "(?i)story's printer",
+   "why": "judge F"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)Clean-up \\(3 min\\)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "keep_parts",
+   "page": 3,
+   "regex": "(?i)Keep the parts together in a pot",
+   "why": "clean-up"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "let_fail",
+   "page": 3,
+   "regex": "(?i)let it fail, then ask: \"?Where did the air go\\?",
+   "why": "productive failure helper line"
+  },
+  {
+   "id": "explain_first",
+   "page": 3,
+   "regex": "(?i)let the child explain first",
+   "why": "judge N"
+  },
+  {
+   "id": "link_back",
+   "page": 3,
+   "regex": "(?i)Link back",
+   "why": "judge N"
+  },
+  {
+   "id": "later_recall",
+   "page": 3,
+   "regex": "(?i)Next day, ask",
+   "why": "judge N"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)A push on a syringe went through water",
+   "why": "judge H"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)Guess first",
+   "why": "judges C and G"
+  },
+  {
+   "id": "point_build",
+   "page": 7,
+   "regex": "(?i)Never point a straw at anyone",
+   "why": "repeat, never point (12a); orchestrator's limit"
+  },
+  {
+   "id": "own_straw_build",
+   "page": 7,
+   "regex": "(?i)Your straw is only yours: never share it",
+   "why": "repeat, never point (12a); HUMAN_DIRECTIVES 29"
+  },
+  {
+   "id": "fair_test",
+   "page": 7,
+   "regex": "(?i)Fair test:?\\*{0,2}\\s*the same rocket, the same person blowing, one short, hard puff",
+   "why": "judge M"
+  },
+  {
+   "id": "never_aimed_try",
+   "page": 8,
+   "regex": "(?i)Anything that spins or flies is guarded and never aimed at a person",
+   "why": "repeat, never point (12a); GUIDANCE 7.1"
+  },
+  {
+   "id": "lane_clear_try",
+   "page": 8,
+   "regex": "(?i)Lane clear\\?[^.]*Clear!",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "one_launcher_try",
+   "page": 8,
+   "regex": "(?i)One launcher at a time",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "face_behind_try",
+   "page": 8,
+   "regex": "(?i)face behind the holes",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "hands_off_try",
+   "page": 8,
+   "regex": "(?i)Nobody goes into the lane until your mouth is off the straw",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "blow_out_try",
+   "page": 8,
+   "regex": "(?i)Blow out, never suck in",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "own_straw_try",
+   "page": 8,
+   "regex": "(?i)Only your own straw",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "dizzy_try",
+   "page": 8,
+   "regex": "(?i)Dizzy\\? Stop and breathe normally",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "try_it_first",
+   "page": 8,
+   "regex": "(?i)Try it:",
+   "why": "productive failure: the reader's open-nose try comes before the characters' panel"
+  },
+  {
+   "id": "heels_line",
+   "page": 8,
+   "regex": "(?i)heels on the launch line",
+   "why": "measurement zero (where the child stands)"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)If it doesn't work",
+   "why": "judges K and N"
+  },
+  {
+   "id": "not_sure",
+   "page": 9,
+   "regex": "(?i)Not sure yet",
+   "why": "judge G"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)Show someone",
+   "why": "judge C"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 19",
+   "why": "Stamp Moment (station from tools/ids.py)"
+  },
+  {
+   "id": "try_more_safety",
+   "page": 13,
+   "regex": "(?i)Lane clear\\?[^.]*Clear!",
+   "why": "Try this too repeats its own launch safety lines"
+  },
+  {
+   "id": "try_more_never_aimed",
+   "page": 13,
+   "regex": "(?i)Anything that spins or flies is guarded and never aimed at a person",
+   "why": "Try this too repeats its own launch safety lines"
+  },
+  {
+   "id": "fix_r1_weather",
+   "page": 2,
+   "regex": "(?i)Wet or windy this week",
+   "why": "judge H r1 (fix-r8-DY-1-r1)"
+  },
+  {
+   "id": "fix_r1_straw_topup",
+   "page": 2,
+   "regex": "(?i)a straight straw does not work",
+   "why": "judge B r1: no home fallback, top-up pack"
+  },
+  {
+   "id": "fix_r1_dont",
+   "page": 3,
+   "regex": "(?i)Don't roll, tape or launch for the child",
+   "why": "judge N r1"
+  },
+  {
+   "id": "fix_r1_blower",
+   "page": 7,
+   "regex": "(?i)Choose together who blows all nine tries",
+   "why": "judge C r1"
+  },
+  {
+   "id": "fix_r1_wrong_guess",
+   "page": 10,
+   "regex": "(?i)A wrong guess is a good result",
+   "why": "judge N r1"
+  },
+  {
+   "id": "fix_r1_cer_gloss",
+   "page": 10,
+   "regex": "(?i)Claim = which hole went farthest",
+   "why": "judge N r1"
+  },
+  {
+   "id": "fix_r1_push_air",
+   "page": 13,
+   "regex": "(?i)here a breath's push travels through air",
+   "why": "judge H r1"
+  },
+  {
+   "id": "fix_r1_choice_68",
+   "page": 13,
+   "regex": "(?i)Choose a puff to test: soft or hard",
+   "why": "judges P, C r1 (matches spec §2)"
+  },
+  {
+   "id": "fix_r2_straw_material",
+   "page": 2,
+   "regex": "(?i)plastic or PLA, not paper",
+   "why": "judge B r2 (fix-r8-DY-1-r2)"
+  },
+  {
+   "id": "fix_r2_straw_pack",
+   "page": 2,
+   "regex": "(?i)Buy a pack of bendy straws",
+   "why": "judge B r2 (fix-r8-DY-1-r2)"
+  },
+  {
+   "id": "indoor_hall",
+   "page": 3,
+   "regex": "(?i)No outdoor space\\? A large indoor hall \\(a gym or community hall\\) with a ceiling at least 3 m high over the whole lane",
+   "why": "Q-054 human answer (judge R)"
+  },
+  {
+   "id": "nose_first_open",
+   "page": 3,
+   "regex": "(?i)The first try has an open nose on purpose: let it drop\\. From the second try on, the nose is folded and taped blunt: never add a point, a pin, clay or coins\\.",
+   "why": "Q-054 item 2 (judge N/F)"
+  },
+  {
+   "id": "try_more_hall",
+   "page": 13,
+   "regex": "(?i)or in a large hall with a ceiling at least 3 m high over the whole lane and nothing breakable",
+   "why": "Q-054 human answer (judge R)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-hole5.svg",
+   "illustrations/guess-hole45.svg",
+   "illustrations/guess-hole80.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover without the answer (courtyard, three circles, the launcher with its holes empty, a straw and a rocket held by the children; no hole loaded, no landing shown)",
+    "explorers_question",
+    "facts"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed_row",
+    "nice_row",
+    "essential_optional",
+    "pause_point",
+    "outdoors",
+    "times",
+    "printer_adult",
+    "printer_away",
+    "print_pack",
+    "clear_prints",
+    "test_fit",
+    "no_force",
+    "fit_tape_straw",
+    "reprint_before_next",
+    "paper_prep",
+    "scissors_adult",
+    "own_straw_needed",
+    "holes_smooth",
+    "straw_thin"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "session_setup",
+    "lane",
+    "launch_line",
+    "never_aimed",
+    "one_launcher",
+    "lane_clear",
+    "behind_line",
+    "hands_off",
+    "face_behind",
+    "nose_blunt",
+    "supervision",
+    "you_do",
+    "child_does",
+    "inspect",
+    "bin_broken",
+    "stop_condition",
+    "under3",
+    "small_parts",
+    "story_hazards",
+    "never_climb",
+    "story_printer",
+    "clean_up",
+    "keep_parts",
+    "ask_dont_tell",
+    "let_fail",
+    "explain_first",
+    "link_back",
+    "later_recall",
+    "blow_out",
+    "own_straw",
+    "dizzy"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "panels 1-4: courtyard, Rosa chalks near, middle and far circles, 'Land a rocket in the far circle!'"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "panels 5-8: Ines's launcher with holes 5, 45, 80; Rosa: 'Name your hole first. No swapping!'; names spoken; recall"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "panels 9-12: three guesses held by their guessers, Guess-then-Go",
+    "guess_first",
+    "hand-off"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "point_build",
+    "own_straw_build",
+    "parts strip",
+    "steps 1-8 (name tape on the straw's short end; roll; tape; slide off; fin; fin; bend the straw; long arm into hole 45 from the back)",
+    "fair_test",
+    "straw loose / won't go in rows"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "never_aimed_try",
+    "lane_clear_try",
+    "one_launcher_try",
+    "face_behind_try",
+    "hands_off_try",
+    "blow_out_try",
+    "own_straw_try",
+    "dizzy_try",
+    "steps 9-18 (9 launcher on the launch line; 10 rocket on; 11 Try it: lie behind, Lane clear?, one puff (open nose); 12 mouth off, marker at the nose; 13 rocket back; 14 two more times; 15 9-12 heel-to-toe steps; 16 middle marker; 17 hole 5; 18 hole 80) - stage 2B splits any step with two actions",
+    "try_it_first",
+    "heels_line"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "fair test line and the round order (facing the Try-it steps)",
+    "9-12 table 3 holes x 3 tries with the middle value (faces page 8)",
+    "if_it_doesnt_work",
+    "the guess repeated (tick it again)",
+    "the three middle markers to tick",
+    "not_sure"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "My choice for the landing game",
+    "9-12 Logbook: the three middle values in their own spaces, dot chart, CER (prompts and empty lines only)",
+    "What to expect (grown-up only, upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "panels 13-17: Teo's open-nose flop, 'Where did the air go?', the nose folded and taped blunt, the fair test with 'Lane clear?' 'Clear!', the rocket on the shed roof ('Leave it. We never climb.')"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "panels 18-22: the middle markers (hole 45 farthest), Mira keeps her guess (Best Wrong Guesses), Teo's why, the game: hole 45 lands in the far circle, Next Pull (windmill)"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "congratulations",
+    "mark_map",
+    "trail to 20",
+    "science: two diagrams and <= 2 sentences",
+    "Try this too x2 (one 6-8 choice) with the launch safety lines repeated",
+    "try_more_safety",
+    "try_more_never_aimed",
+    "show_someone"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "everyday life, 4 tiles",
+    "activity S: spot the differences between two launches"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "hole angles 5, 45, 80 degrees above the ground",
+   "used_in": [
+    "model.py",
+    "part marks",
+    "guess cards",
+    "cover",
+    "steps 8, 17, 18",
+    "story circles",
+    "science diagrams"
+   ]
+  },
+  {
+   "quantity": "hole back end 100 mm high, 40 mm behind the launch line; hole 30 mm long, 7.4 mm bore; holes 30 mm apart, left to right from behind 5, 45, 80 (cad/dy_1.py)",
+   "used_in": [
+    "model.py launch point",
+    "test fit",
+    "straw range 5-7 mm"
+   ]
+  },
+  {
+   "quantity": "straw in front of the hole about 100 mm (bendy straw long arm about 150 mm)",
+   "used_in": [
+    "model.py front_m",
+    "rocket length",
+    "Needed row"
+   ]
+  },
+  {
+   "quantity": "former 7.5 mm",
+   "used_in": [
+    "rocket fit",
+    "model diam_mm 7.9"
+   ]
+  },
+  {
+   "quantity": "paper strip 100 x 60 mm",
+   "used_in": [
+    "Needed row",
+    "paper prep",
+    "model mass"
+   ]
+  },
+  {
+   "quantity": "the launch line (zero)",
+   "used_in": [
+    "steps 9, 12, 15",
+    "What to expect",
+    "story circles"
+   ]
+  },
+  {
+   "quantity": "lane 10 x 3 m",
+   "used_in": [
+    "page 3"
+   ]
+  },
+  {
+   "quantity": "mass about 53 g, print about 1.6 h, one plate (model estimate, experiments/DY-1/cad/check_mesh.json, stage 2A run 7)",
+   "used_in": [
+    "page 1",
+    "page 2 Times"
+   ]
+  },
+  {
+   "quantity": "session 35 / 48 min, set-up 5, clean-up 3",
+   "used_in": [
+    "page 1",
+    "page 2 Times"
+   ]
+  },
+  {
+   "quantity": "print pack dist/print/DY-1/: 1 plate on a 220 mm bed, plates for a 180 mm bed",
+   "used_in": [
+    "page 2"
+   ]
+  },
+  {
+   "quantity": "face zone: behind the holes (the child lies behind the launcher)",
+   "used_in": [
+    "page 3",
+    "page 8",
+    "page 13",
+    "figures"
+   ]
+  },
+  {
+   "quantity": "launcher tips under about 0.15 N forward / 0.2 N sideways at hole height (model estimate, cad/assembly_checks.json)",
+   "used_in": [
+    "load_steps (one hand on the foot)",
+    "page 8 steps"
+   ]
+  }
+ ],
+ "glossary": {
+  "rocket": [
+   "missile",
+   "projectile",
+   "dart"
+  ],
+  "launcher": [
+   "holder",
+   "base"
+  ],
+  "hole": [
+   "slot",
+   "socket"
+  ],
+  "straw": [
+   "launch tube",
+   "pipe",
+   "barrel"
+  ],
+  "former": [
+   "mandrel",
+   "rod"
+  ],
+  "marker": [
+   "flag",
+   "sock"
+  ],
+  "name tape": [
+   "label",
+   "sticker",
+   "name flag"
+  ],
+  "launch line": [
+   "start line",
+   "starting line"
+  ],
+  "farthest": [
+   "furthest",
+   "longest"
+  ],
+  "heel-to-toe step": [
+   "pace",
+   "stride",
+   "foot-length"
+  ],
+  "puff": [
+   "squeeze",
+   "blast",
+   "huff"
+  ],
+  "middle value": [
+   "average",
+   "mean"
+  ],
+  "angle": [
+   "slope",
+   "elevation"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before (about 1.6 h, one plate, model estimate)",
+   "regex": "(?i)The day before: printing is a grown-?\\s?up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing (3 min): a straw's long arm into each hole up to the bend (loose: tape round the straw; too fat: a thinner straw), a rocket rolled on the former onto the straw",
+   "regex": "(?i)Test fit \\(3 min\\), right after printing"
+  },
+  {
+   "id": "paper_prep",
+   "when": "the day before (3 min)",
+   "regex": "(?i)Paper \\(3 min\\), the day before"
+  },
+  {
+   "id": "setup",
+   "when": "session day, before the start (5 min)",
+   "regex": "(?i)Session day, set-up \\(5 min\\)"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential: up to page 13"
+  },
+  {
+   "id": "pause_point",
+   "when": "after step 8 (rocket and straws in the pot)",
+   "regex": "(?i)Pause\\? After step 8"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up, straight after the session (3 min)",
+   "regex": "(?i)Clean-up \\(3 min\\)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)Keep the parts together in a pot"
+  },
+  {
+   "id": "straw_hygiene",
+   "when": "clean-up",
+   "regex": "(?i)Each child's straw goes in the bin or is washed and kept for that child only"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_push",
+   "text": "Blowing pushes air along the straw. The closed nose stops the air, so the air pushes the rocket off.",
+   "true_for": [
+    "hole_5",
+    "hole_45",
+    "hole_80"
+   ],
+   "false_for": [
+    "open_nose"
+   ]
+  },
+  {
+   "id": "why_5",
+   "text": "Hole 5 sends the rocket mostly forward, but it lands very soon.",
+   "true_for": [
+    "hole_5"
+   ],
+   "false_for": [],
+   "note": "flight 0.20 s against 0.74 s (45) and 1.00 s (80)"
+  },
+  {
+   "id": "why_80",
+   "text": "Hole 80 sends it mostly up. It stays up for a long time but moves forward slowly.",
+   "true_for": [
+    "hole_80"
+   ],
+   "false_for": [],
+   "note": "flight 1.00 s; forward launch speed 0.8 m/s against 4.8 (5) and 3.4 (45)"
+  },
+  {
+   "id": "why_45",
+   "text": "Hole 45 shares the push between up and forward, so it goes farthest of the three.",
+   "true_for": [
+    "hole_45"
+   ],
+   "false_for": [],
+   "note": "of the three holes only; the model's best angle is about 35-45 degrees"
+  },
+  {
+   "id": "why_68",
+   "text": "Hole 45 sends the rocket up and forward. It stays up and keeps going.",
+   "true_for": [
+    "hole_45"
+   ],
+   "false_for": [],
+   "note": "6-8 page 13 and Teo page 12"
+  },
+  {
+   "id": "same_puff",
+   "text": "The puff is the same for every hole. Only the straw's direction changes.",
+   "true_for": [
+    "hole_5",
+    "hole_45",
+    "hole_80",
+    "open_nose"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 steps 1-6 (name tape, rolling and taping the rocket)",
+   "part": "paper and tape (no load)",
+   "load_off_by": "none",
+   "hands_away": "no hands need to stay away",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "adult_alternative": {
+    "grown-up": 1,
+    "child": 2,
+    "how": "the grown-up holds the paper's end while the child rolls"
+   }
+  },
+  {
+   "where": "page 7 steps 7-8, page 9 steps 20 and 22, help row 'Straw slips'",
+   "part": "the bendy straw bent and pushed into or pulled out of a hole (no load stored)",
+   "load_off_by": "the child lets go; nothing springs back",
+   "hands_away": "no hands need to stay away",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "note": "one hand holds the launcher's foot, the other pushes the straw"
+  },
+  {
+   "where": "page 8 steps 10 and 16 (rocket onto the straw)",
+   "part": "rocket slid onto the straw (no load)",
+   "load_off_by": "none",
+   "hands_away": "nobody blows while a hand is at the rocket",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 8 steps 11-14 and every launch (steps 17, 21, 23)",
+   "part": "the child's puff (no stored pressure; it ends when the child stops blowing); the rocket flies",
+   "load_off_by": "the child stops blowing and takes the mouth off the straw",
+   "hands_away": "nobody in the lane; the child's face behind the holes; nobody goes into the lane until the child's mouth is off the straw",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "note": "one hand on the launcher's foot, one on the straw's short arm; the grown-up kneels beside the child behind the launch line and calls 'Clear!'"
+  },
+  {
+   "where": "page 9 help row 'Rocket drops by the launcher' (fold and tape the nose)",
+   "part": "paper and tape (no load)",
+   "load_off_by": "none",
+   "hands_away": "the rocket is off the straw while it is folded",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "p4 hook and p12 return (circles drawn: near about 1 m, middle about 1.7 m, far about 2.5 m from the launch line)",
+   "text": "holes 5 and 80 reach about the near circle; hole 45 the far circle",
+   "model_output": "d5 = 1.09 m, d80 = 0.79 m, d45 = 2.49 m nominal",
+   "result": "ok"
+  },
+  {
+   "where": "p10 What to expect",
+   "text": "Hole 45 lands farthest: about 1.5 to 4.5 m from the launch line",
+   "model_output": "d45 p05-p95 1.47-4.55 m",
+   "result": "ok"
+  },
+  {
+   "where": "p10 What to expect",
+   "text": "Hole 5 and hole 80 both land shorter, about 0.4 to 2 m",
+   "model_output": "d5 p05-p95 0.78-1.82 m; d80 0.44-1.46 m",
+   "result": "ok"
+  },
+  {
+   "where": "p10 What to expect",
+   "text": "often about three times as far as hole 80",
+   "model_output": "d45/d80 = 3.16 nominal",
+   "result": "ok"
+  },
+  {
+   "where": "p8 step 13, p8 step 15, p9 help row, p11 Teo's flop, p10 What to expect",
+   "text": "with the nose open the rocket drops within about half a metre of the launcher",
+   "model_output": "open nose 0.10-0.56 m; clear against a taped try in 100 % of 200 simulated homes",
+   "result": "ok (open-nose push share 1-6 %, assumed, not measured)"
+  },
+  {
+   "where": "p10 What to expect",
+   "text": "the three tries of one hole can differ by about a metre; the middle marker settles it",
+   "model_output": "puff sd 25 % of the energy: about 0.6 m per try at 2.5 m; hole 45 seen farthest (middle of three) in 100 % of simulated sessions",
+   "result": "ok (assumed, not measured)"
+  },
+  {
+   "where": "p12 Teo's why, p13 science",
+   "text": "hole 5 lands very soon; hole 80 stays up for a long time but moves forward slowly; hole 45 up and forward",
+   "model_output": "flight 0.20 / 0.74 / 1.00 s; forward launch speed 4.8 / 3.4 / 0.8 m/s",
+   "result": "ok"
+  },
+  {
+   "where": "p3 lane 10 m",
+   "text": "a lane about 10 m long",
+   "model_output": "farthest landing at the most powerful corner (0.030 J and a puff 50 % harder, 1.0 g, cd 0.8, long slide) = 8.7 m",
+   "result": "ok"
+  },
+  {
+   "where": "p2 outdoors (Judgement call)",
+   "text": "do it outdoors",
+   "model_output": "apex hole 80 = 1.33 m nominal, 0.85-2.38 m (p05-p95), 4.4 m at the most powerful corner",
+   "result": "ok (indoors it would hit lamps and ceilings)"
+  },
+  {
+   "where": "p11 the rocket on the low shed roof",
+   "text": "a rocket from hole 80 lands on a low roof",
+   "model_output": "apex hole 80 up to 2.4 m (p95): a low shed roof (about 2 m) next to the lane can be reached",
+   "result": "ok (story; a strong puff)"
+  }
+ ],
+ "kept_the_same": {
+  "text": "Kept the same: the rocket, the person blowing, one short, hard puff, and the launch line.",
+  "short": "the puff",
+  "recalled_by": "DY-2 booklet page 5 (content/DY-2/script.md comic-2), today 'kept the squeeze the same'; to become 'kept the puff the same'"
+ },
+ "l10n": {
+  "make_figs_L10N_LABELS": true
+ }
+}

@@ -1,0 +1,24 @@
+# Allow-list of tools/linkcheck.py. One rule per line: file-glob | target-glob | reason   (reason required; globs are fnmatch)
+# Use it for a path that a page names on purpose and that is not in this repository. A link a reader can click and that is
+# broken is NOT a case for this file: fix the page.
+* | judges/logs/* | left out of the public repository, see docs/how-this-was-made.md
+* | traces/events.jsonl | left out of the public repository, see docs/how-this-was-made.md
+* | release/COST_LEDGER.md | left out of the public repository, see docs/how-this-was-made.md
+* | locales/RUN_*.md | left out of the public repository, see docs/how-this-was-made.md
+* | docs/preview* | left out of the public repository, see docs/how-this-was-made.md
+* | judges/verdicts/* | left out of the public repository, see docs/how-this-was-made.md
+* | judges/experiments/* | left out of the public repository, see docs/how-this-was-made.md
+* | judges/PERPLEXITY_PROMPT.md | left out of the public repository, see docs/how-this-was-made.md
+* | judges/JUDGE_PANEL_DRAFT.md | left out of the public repository, see docs/how-this-was-made.md
+* | tools/build_readme.py | left out of the public repository, see docs/how-this-was-made.md
+* | tools/triage_table.py | left out of the public repository, see docs/how-this-was-made.md
+* | tools/merge_research.py | left out of the public repository, see docs/how-this-was-made.md
+* | tools/scrub_paths.py | left out of the public repository, see docs/how-this-was-made.md
+* | research/RESEARCH_REPORT_v2.md | left out of the public repository, see docs/how-this-was-made.md
+* | .github/copilot-instructions.md | left out of the public repository, see docs/how-this-was-made.md
+* | experiments/PL-?/topups.csv | left out of the public repository, see docs/how-this-was-made.md
+* | locales/pt/* | left out of the public repository, see docs/how-this-was-made.md
+* | research/workers/* | left out of the public repository, see docs/how-this-was-made.md
+examples/judged-episode/LO-2/logs/*.md | ../dist/* | historical record of the worked example
+* | design/MEL_STORY_ANALYSIS.md | analysis of a commercial example, not published
+* | design/JOURNEY_MAP_ANALYSIS.md | analysis of a commercial example, not published

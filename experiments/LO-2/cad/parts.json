@@ -1,0 +1,58 @@
+[
+ {
+  "id": "base",
+  "name": "base",
+  "qty": 1,
+  "bbox_mm": [
+   122.0,
+   100.0,
+   30.0
+  ],
+  "min_wall_mm": 3.0,
+  "role": "frame: open plate with five printed-in axles (crank \u00d8 8/6, wheels \u00d8 8 on columns \u00d8 10), steps 6/11/16/21 mm",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "numbers 1-4 cut 0.6 mm on the rim beside each wheel",
+   "crank dot \u00d8 5 cut 0.6 mm on the front rim",
+   "reading arrow cut 0.6 mm in the top of each wheel axle (points at the child)"
+  ],
+  "print_face": "underside on the bed, axles up; no supports"
+ },
+ {
+  "id": "crank",
+  "name": "crank",
+  "qty": 1,
+  "bbox_mm": [
+   39.42,
+   30.0,
+   32.45
+  ],
+  "min_wall_mm": 1.6,
+  "role": "moving: one drive pin, locking disc, stem, knob \u00d8 30",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "arrow cut 0.6 mm in the knob top (points at the dot at rest)"
+  ],
+  "print_face": "pin layer on the bed, knob up; no supports (45-degree cone under the knob)"
+ },
+ {
+  "id": "wheel",
+  "name": "wheel",
+  "qty": 4,
+  "bbox_mm": [
+   42.58,
+   42.58,
+   7.6
+  ],
+  "min_wall_mm": 1.6,
+  "role": "moving: slotted plate (4 slots) below, two drive pins and a locking disc on top; digits 1 0 1 0 round the top",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "digits 0 and 1 (twice each) cut 0.6 mm in the top face, 5.5 mm tall"
+  ],
+  "print_face": "slotted plate on the bed, digits up; no supports"
+ }
+]

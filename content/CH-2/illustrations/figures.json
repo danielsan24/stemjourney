@@ -1,0 +1,658 @@
+[
+ {
+  "file": "bom.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "bom",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "new_parts": [
+   {
+    "id": "trough",
+    "qty": 1
+   },
+   {
+    "id": "upright",
+    "qty": 2
+   },
+   {
+    "id": "top_bar",
+    "qty": 1
+   },
+   {
+    "id": "strip_clip",
+    "qty": 5
+   }
+  ],
+  "arrows": [
+   {
+    "target": "trough.fill_line_rib",
+    "tip_gap_mm": 0.18
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no strip, no water"
+ },
+ {
+  "file": "guess-stays.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "one option of three, all offered; black line only, no colour"
+ },
+ {
+  "file": "guess-brown.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "one option of three, all offered; black line only, no colour"
+ },
+ {
+  "file": "guess-hides.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "one option of three, all offered; black line only, no colour"
+ },
+ {
+  "file": "step-1.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [
+   "trough"
+  ],
+  "parts_drawn": [
+   "trough"
+  ],
+  "new_parts": [
+   {
+    "id": "trough",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "trough.fill_line_rib",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "trough empty"
+ },
+ {
+  "file": "step-2.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "trough",
+   "upright"
+  ],
+  "parts_drawn": [
+   "trough",
+   "upright"
+  ],
+  "new_parts": [
+   {
+    "id": "upright",
+    "qty": 2
+   }
+  ],
+  "arrows": [
+   {
+    "target": "trough.socket_left",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "trough.socket_right",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no strip, no water"
+ },
+ {
+  "file": "step-3.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar"
+  ],
+  "parts_drawn": [
+   "top_bar"
+  ],
+  "omitted_named_in_caption": [
+   "trough",
+   "upright"
+  ],
+  "new_parts": [
+   {
+    "id": "top_bar",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "top_bar.place_number_1",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "top_bar.place_number_2",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "top_bar.place_number_3",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "top_bar.place_number_4",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "top_bar.place_number_5",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the trough and uprights stand as in step 2 (not drawn)"
+ },
+ {
+  "file": "step-4.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "try",
+  "step": "4",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar"
+  ],
+  "parts_drawn": [],
+  "omitted_named_in_caption": [
+   "trough",
+   "upright",
+   "top_bar"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "a plain paper strip; the printed parts wait (not drawn)"
+ },
+ {
+  "file": "step-5.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "try",
+  "step": "5",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar"
+  ],
+  "parts_drawn": [
+   "upright"
+  ],
+  "omitted_named_in_caption": [
+   "trough",
+   "top_bar"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "upright.scale_0_left",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "close-up: the rest of the frame is not drawn"
+ },
+ {
+  "file": "step-6.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "try",
+  "step": "6",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar"
+  ],
+  "parts_drawn": [
+   "upright"
+  ],
+  "omitted_named_in_caption": [
+   "trough",
+   "top_bar"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "upright.scale_0_left",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the strip is plain white"
+ },
+ {
+  "file": "step-7.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the dot is plain grey"
+ },
+ {
+  "file": "step-8.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "strip_clip"
+  ],
+  "new_parts": [
+   {
+    "id": "strip_clip",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "strip_clip.jaws",
+    "tip_gap_mm": 1.65
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the dot at the end is plain grey"
+ },
+ {
+  "file": "step-9.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "top_bar",
+   "strip_clip"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "strip_clip.notch_normal",
+    "tip_gap_mm": 0.4
+   },
+   {
+    "target": "strip_clip.notch_lower_arrow",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the dot is below the crop"
+ },
+ {
+  "file": "step-10.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "10",
+  "parts_in_state": [
+   "trough",
+   "upright"
+  ],
+  "parts_drawn": [
+   "trough",
+   "upright"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "trough.fill_line_rib",
+    "tip_gap_mm": 0.1
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the top bar with the strip waits in the hand (not drawn)"
+ },
+ {
+  "file": "step-11.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "11",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "top_bar.place_1",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the end dot is plain grey"
+ },
+ {
+  "file": "step-12.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "12",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "trough"
+  ],
+  "omitted_named_in_caption": [
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "strip.strip_1_end",
+    "tip_gap_mm": 1.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "what the dot does is not drawn: a plain dot and a question mark"
+ },
+ {
+  "file": "step-13.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "13",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "top_bar.place_3",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the strips are plain white with grey dots"
+ },
+ {
+  "file": "step-14.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "14",
+  "parts_in_state": [
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "top_bar",
+   "strip_clip"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "only the top of the practice strip is drawn"
+ },
+ {
+  "file": "step-15.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "15",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "dots plain grey"
+ },
+ {
+  "file": "step-16.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "16",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "dots plain grey"
+ },
+ {
+  "file": "step-17.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "17",
+  "parts_in_state": [
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "strip_clip"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "strip_clip.jaws",
+    "tip_gap_mm": 0.2
+   }
+  ],
+  "shows_answer": false,
+  "hides": "dots plain grey"
+ },
+ {
+  "file": "step-18.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "18",
+  "parts_in_state": [
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "top_bar",
+   "strip_clip"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "dots plain grey"
+ },
+ {
+  "file": "step-19.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "19",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "top_bar.place_1",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "dots plain grey"
+ },
+ {
+  "file": "step-20.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "20",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no wet part and no colour drawn: what the water does is the child's own look"
+ },
+ {
+  "file": "step-21.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "21",
+  "parts_in_state": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "parts_drawn": [
+   "trough",
+   "upright",
+   "top_bar",
+   "strip_clip"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "top_bar.place_3",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the strips are plain white with grey dots"
+ },
+ {
+  "file": "step-22.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "22",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the wet part is light grey; no colours drawn before page 11"
+ },
+ {
+  "file": "step-22.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "22",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the wet part is light grey; no colours drawn before page 11"
+ },
+ {
+  "file": "find-rows.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "guess",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the same three drawings as the guess cards; all results offered, none marked"
+ },
+ {
+  "file": "contrast-strip.svg",
+  "min_text_pt": 11.06,
+  "page": 11,
+  "kind": "science",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": true,
+  "hides": "after the reveal page"
+ }
+]

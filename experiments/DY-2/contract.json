@@ -1,0 +1,1066 @@
+{
+ "item": "DY-2",
+ "title": "The Longest Spin",
+ "station": 20,
+ "next_station": 21,
+ "panels": 20,
+ "contract_note": "stage 1 run 6 (s1-r6-DY-2, 2026-12-05). Two tops of the same mass (A: weight in a middle hub; B: weight in an edge ring), two spindles, one string starter. The plain disc and the 9-12 spindle-height test of the prepared spec were dropped (judgement calls, spec section 0). Estimates only: no CAD, nothing printed or timed. Stage 2B (s2b-r6-DY-2): steps renumbered 1-19 (one action each; pause after step 9); recall regex shortened to fit split bubbles; science statements split into sentences of <= 12 (6-8) / <= 18 (9-12) words; Pia's reason 'a little drum' (glossary bans 'wheel'); page_plan 8-13 updated. Stage 2A (s2a-r6-DY-2): CAD built; spindle 60 mm (was 70), press fit 7.05 D-bore; I_A 3647, I_B 9334 g mm2 in model.py. Stage 2C fixer (s2c-fix-r6-DY-2): tea towel removed (not in HOME_KIT; Try this too uses a sheet of paper); load_steps page 9 split by band (6-8 grown-up 1 + child 1; 9-12 child 2); hands-off line added to every spinning block.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 351.2 mm, instructions 662.3 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "Two tops of the same weight, started the same way, spin for different times: the one with its weight out at the edge keeps turning longer.",
+ "variable": "where the weight sits in the top (top A: in a thick middle hub; top B: in a thick edge ring); kept the same: weight (14 g), diameter (64 mm), spindle and tip, string, winding line, pull, place in the lid",
+ "explorers_question": "Two tops weigh the same. Which one spins longer?",
+ "answer": {
+  "statement": "With the string starter, top B (its weight out at the edge) spins longer than top A (its weight in the middle) every race, about two to three times as long, although both weigh the same.",
+  "tokens": [
+   "(?i)\\btop B\\b[^.]{0,40}\\b(spins?|spun|kept|keeps|turn\\w*)\\b[^.]{0,20}\\blong(er|est)\\b",
+   "(?i)\\btop B\\b[^.]{0,30}\\b(wins|won|is the winner)\\b",
+   "(?i)\\btop A\\b[^.]{0,40}\\b(falls?|fell|stops?|stopped)\\b[^.]{0,10}\\bfirst\\b",
+   "(?i)\\bweight\\b[^.]{0,30}\\b(at|out at|near|round) the (edge|rim|tips?)\\b[^.]{0,40}\\b(longer|keeps?|wins)\\b",
+   "(?i)\\b(edge|rim)[- ]heavy\\b[^.]{0,40}\\blonger\\b",
+   "(?i)\\bat the tips\\b[^.]{0,30}\\b(pegs?|clip)\\b|\\b(pegs?|clip \\w+)\\b[^.]{0,30}\\bat the tips\\b(?!\\?)"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\binertia\\b",
+   "(?i)\\bmomentum\\b",
+   "(?i)\\bharder to (speed up|slow down|stop|start)\\b",
+   "(?i)\\b(weight|mass)\\b[^.]{0,30}\\bfar (out|from the (middle|axis|centre|center))\\b[^.]{0,40}\\b(keeps?|harder|longer)\\b",
+   "(?i)\\bflywheel\\b",
+   "(?i)\\bstores? more (spin|energy)\\b"
+  ],
+  "symbols": [
+   "result-",
+   "why-",
+   "contrast-",
+   "card-filled",
+   "winner"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "both tops from the side (A thick in the middle, B thick at the edge, same diameter), spindles going in, the starter on a spindle, a hand pulling the string sideways along the table, a timer, empty flick and race tables. Never a long spiral, motion lines or a timer reading that favours one top; both tops drawn spinning the same way. The 'What to expect' box is upside down and grown-up only."
+ },
+ "story_need": {
+  "problem": "Signor Aldo's balcony windmill stops as soon as the wind drops. He has two clothes pegs to clip on its blades so it keeps turning longer, and asks the children: near the middle, or at the tips?",
+  "resolved_by": "the child's result that top B (weight out at the edge) spins longer than top A at the same weight: the pegs go at the tips",
+  "resolution_page": 12,
+  "resolution_regex": "(?is)\\btop B\\b.{0,200}\\bat the tips\\b|\\bat the tips\\b.{0,200}\\btop B\\b",
+  "setups": [
+   {
+    "id": "stops_when_wind_drops",
+    "regex": "(?i)\\bstops as soon as the wind drops\\b",
+    "page": 4
+   },
+   {
+    "id": "two_pegs",
+    "regex": "(?i)\\btwo (clothes )?pegs\\b",
+    "page": 4
+   },
+   {
+    "id": "middle_or_tips",
+    "regex": "(?i)\\bnear the middle,? or at the tips\\?",
+    "page": 4
+   },
+   {
+    "id": "same_weight",
+    "regex": "(?i)\\b14 g\\b[^.]{0,30}\\b(each|the same)\\b",
+    "page": 5
+   },
+   {
+    "id": "thick_where",
+    "regex": "(?i)\\btop A is thick in the middle\\b[^.]*\\.\\s*top B is thick at the edge\\b",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "top A spins longer",
+   "reason": "it is fat in the middle, and fat and strong wins",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: top A\\b"
+  },
+  {
+   "who": "mira",
+   "guess": "they spin the same time",
+   "reason": "they weigh the same",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: the same\\b"
+  },
+  {
+   "who": "pia",
+   "guess": "top B spins longer",
+   "reason": "it looks like a little drum (surface feature)",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)My guess: top B\\b"
+  }
+ ],
+ "recall": {
+  "sentence": "With the straw rockets, we changed only the angle and kept the puff the same.",
+  "regex": "(?i)we changed only the angle",
+  "page": 5,
+  "who": "mira",
+  "rests_on": "DY-1 (fair test: one thing changed, the puff kept the same)"
+ },
+ "next_pull": {
+  "question": "How can a pull work through card, and why does it give up so fast?",
+  "page": 12,
+  "towards": "EM-1",
+  "panel": "Bin-store door: one round magnet holds the rota through thick card; lifted a finger's width away, it lets go with a clack. Coil antennae '?'."
+ },
+ "parts": [
+  {
+   "id": "top_a",
+   "name": "top A",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note": "64 mm across: 1.2 mm web + middle hub 31.2 mm across, 12 mm tall; letter A cut on the hub; D-bore 7.05 (press fit on spindle M); 100 % infill: 14.41 g (CAD), I 3647 g mm2; edges chamfered 0.6 mm. About 0.4 h."
+  },
+  {
+   "id": "top_b",
+   "name": "top B",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note": "64 mm across: 1.6 mm web + edge ring 64/48 mm, 6 mm tall, 13 mm boss round the bore; letter B cut on the ring; D-bore 7.05; 100 % infill: 14.39 g (CAD; equal to top A within 0.02 g), I 9334 g mm2. About 0.4 h."
+  },
+  {
+   "id": "spindle",
+   "name": "spindle",
+   "qty": 2,
+   "role": "pin",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note": "7 mm across, 60 mm long, D-flat; 1.5 mm rounded tip; depth groove (its upper edge meets the top when the tip sticks out 8 mm), letter T (tape mark) on the flat, winding line 38 mm from the tip, winding arrow and size letter on the flat. Variants M (default) and S. About 1.6 g, 0.05 h each."
+  },
+  {
+   "id": "starter",
+   "name": "starter",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note": "windowed handle 95 x 30 x 6 mm with a two-prong fork (slot 8 mm wide, 18 mm deep, free fit) that holds the spindle upright just above the winding line while the string is pulled. About 8.5 g, 0.24 h."
+  }
+ ],
+ "variants": [
+  {
+   "id": "spindle_m",
+   "name": "spindle M",
+   "for": "default: press fit (+0.05) in the 7.05 mm D-bore",
+   "fix_regex": "(?i)\\bspindle\\b"
+  },
+  {
+   "id": "spindle_s",
+   "name": "spindle S",
+   "for": "too tight: 6.85 mm, one coupon-ladder step thinner (0.15 mm); print two",
+   "fix_regex": "(?i)print spindle S"
+  },
+  {
+   "id": "tape",
+   "name": "one turn of tape",
+   "for": "too loose (adjustable feature)",
+   "fix_regex": "(?i)one turn of tape round the spindle at the tape mark"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "string",
+    "qty": "about 60 cm, thin and smooth; the grown-up cuts it and ties a two-finger loop at one end"
+   },
+   {
+    "item": "a clock or timer",
+    "qty": "1 (a phone timer works)"
+   },
+   {
+    "item": "card/cardboard",
+    "qty": "a cardboard box lid at least 30 cm across, with a rim: the spinning arena"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "write (or say)"
+   },
+   {
+    "item": "journey map (A3 or 2 x A4)",
+    "why": "mark circle 20"
+   },
+   {
+    "item": "markers",
+    "why": "coloured pencils or markers: map and page 14"
+   },
+   {
+    "item": "kitchen scale",
+    "why": "9-12: weigh the two tops (about 14 g each)"
+   },
+   {
+    "item": "tape",
+    "why": "a loose spindle"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   },
+   {
+    "item": "paper",
+    "why": "Try this too: a sheet of paper laid flat in the lid (a different surface)"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "mass_tops",
+   "what": "each top's mass (A and B equal)",
+   "unit": "g",
+   "planned": 14,
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)each weigh about (\\d+) g",
+   "page": 2
+  },
+  {
+   "id": "mass_logbook",
+   "what": "each top's mass in the 9-12 Logbook",
+   "unit": "g",
+   "planned": 14,
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)Both tops weigh about (\\d+) g",
+   "page": 10
+  },
+  {
+   "id": "tA_low",
+   "what": "top A string-start time, low end of the expected range (model p05 3.7 s, nominal 11.4 s)",
+   "unit": "s",
+   "planned": 5,
+   "tolerance": 3.0,
+   "booklet_regex": "(?i)top A often (\\d+) to \\d+ s",
+   "page": 10
+  },
+  {
+   "id": "tB_high",
+   "what": "top B string-start time, high end (model p95 54.6 s, nominal 30.1 s)",
+   "unit": "s",
+   "planned": 50,
+   "tolerance": 8.0,
+   "booklet_regex": "(?i)top B often \\d+ to (\\d+) s",
+   "page": 10
+  },
+  {
+   "id": "tip_depth",
+   "what": "tip below the top's body (depth groove)",
+   "unit": "mm",
+   "planned": 8,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)tip sticks out (\\d+) mm",
+   "page": 7
+  },
+  {
+   "id": "string_len",
+   "what": "string length",
+   "unit": "cm",
+   "planned": 60,
+   "tolerance": 5,
+   "booklet_regex": "(?i)string, about (\\d+) cm",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "flick times jump around; no fair winner (designed productive failure)",
+   "recovery": "ask 'Was that a fair race?'; use the string starter: same string, same line, one steady pull",
+   "fix_regex": "(?i)Was that a fair race\\?"
+  },
+  {
+   "symptom": "the top falls over at once",
+   "recovery": "push the spindle in until its groove meets the top: only the round tip sticks out",
+   "fix_regex": "(?i)until its groove meets the top"
+  },
+  {
+   "symptom": "the top runs to the edge of the lid",
+   "recovery": "check the table with a round pencil (it should not roll); spin nearer the middle of the lid",
+   "fix_regex": "(?i)round pencil"
+  },
+  {
+   "symptom": "the top slips round the spindle (fit too loose)",
+   "recovery": "a grown-up wraps one turn of tape round the spindle at the tape mark",
+   "fix_regex": "(?i)one turn of tape round the spindle at the tape mark"
+  },
+  {
+   "symptom": "a spindle will not go in (fit too tight)",
+   "recovery": "never force it; a grown-up prints spindle S before the next session",
+   "fix_regex": "(?i)print spindle S"
+  },
+  {
+   "symptom": "the top is thrown or the string snags",
+   "recovery": "wind loosely the way the arrow shows; never knot the string",
+   "fix_regex": "(?i)Never knot the string"
+  },
+  {
+   "symptom": "times jump around with the string",
+   "recovery": "wind to the same line every time, and pull the same way",
+   "fix_regex": "(?i)Wind to the same line every time"
+  },
+  {
+   "symptom": "a part cracks or a tip breaks",
+   "recovery": "stop; put the parts away; a new part is printed before the next session",
+   "fix_regex": "(?i)print a new part before the next session"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B"
+  },
+  {
+   "id": "string_needed",
+   "page": 2,
+   "regex": "(?i)string, about 60 cm",
+   "why": "judge B"
+  },
+  {
+   "id": "timer_needed",
+   "page": 2,
+   "regex": "(?i)a clock or timer",
+   "why": "judge B"
+  },
+  {
+   "id": "lid_needed",
+   "page": 2,
+   "regex": "(?i)cardboard box lid, at least 30 cm across, with a rim",
+   "why": "judge B, F (the guard round the spinning top, GUIDANCE 7.1)"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential: up to page 13",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)Pause\\? After step 9",
+   "why": "judge N"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-?\\s?up job",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "printer_away",
+   "page": 2,
+   "regex": "(?i)children stay away from the running printer",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/DY-2/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?is)Test fit \\(2 min\\), right after printing.{0,200}spindle into each top",
+   "why": "judge N/K; BUILDER 1.3"
+  },
+  {
+   "id": "no_force",
+   "page": 2,
+   "regex": "(?i)never force, cut or sand it",
+   "why": "judge F"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "string_adult",
+   "page": 2,
+   "regex": "(?i)Cut 60 cm of string \\(you cut, never the child\\)",
+   "why": "GUIDANCE 7.1: sharp tools stay with the adult"
+  },
+  {
+   "id": "no_knot_spindle",
+   "page": 2,
+   "regex": "(?i)Never tie the other end to the spindle",
+   "why": "judge F (string snag)"
+  },
+  {
+   "id": "weigh_tops",
+   "page": 2,
+   "regex": "(?i)weigh the tops",
+   "why": "BUILDER rule 17; equal mass is the kept-same variable"
+  },
+  {
+   "id": "session_setup",
+   "page": 3,
+   "regex": "(?i)Session day, set-up",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "table_flat",
+   "page": 3,
+   "regex": "(?i)a round pencil laid on it should not roll",
+   "why": "failure row"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "judge F"
+  },
+  {
+   "id": "you_do",
+   "page": 3,
+   "regex": "You do:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "child_does",
+   "page": 3,
+   "regex": "The child does:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "spin_guarded",
+   "page": 3,
+   "regex": "(?i)The tops spin only inside the box lid",
+   "why": "GUIDANCE 7.1: anything that spins or flies is guarded"
+  },
+  {
+   "id": "pull_away",
+   "page": 3,
+   "regex": "(?i)never up towards a face,? and never towards a person",
+   "why": "GUIDANCE 7.1: never aimed at a person"
+  },
+  {
+   "id": "faces_away",
+   "page": 3,
+   "regex": "(?i)Faces stay above the table edge",
+   "why": "judge F (rotating part)"
+  },
+  {
+   "id": "string_neck",
+   "page": 3,
+   "regex": "(?i)never put round a neck",
+   "why": "judge F (string)"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)Check before every session:(?=[^.]*tip)(?=[^.]*tops)(?=[^.]*starter)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)A broken bit: bin it straight away",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*top)(?=[^.]*spindle)(?=[^.]*starter)",
+   "why": "GUIDANCE 7.3, LESSONS 54 (no part holds pressure; the string pull loads spindle and starter)"
+  },
+  {
+   "id": "under3",
+   "page": 3,
+   "regex": "(?i)Younger children in the house \\(under 3\\)(?=[^.]*spindle tip)(?=[^.]*string)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)Every whole part is bigger than 30 mm",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "story_hazards",
+   "page": 3,
+   "regex": "(?i)In the story,(?=[^.]*box lid)(?=[^.]*balcony)",
+   "why": "GUIDANCE 7.3 story-world hazards"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)Clean-up \\(3 min\\)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "keep_parts",
+   "page": 3,
+   "regex": "(?i)Keep the tops, spindles and starter for later episodes",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "fair_race_q",
+   "page": 3,
+   "regex": "(?i)ask only: \"Was that a fair race\\?\"",
+   "why": "productive failure (helper tip)"
+  },
+  {
+   "id": "explain_first",
+   "page": 3,
+   "regex": "(?i)let the child explain first",
+   "why": "judge N"
+  },
+  {
+   "id": "link_back",
+   "page": 3,
+   "regex": "(?i)Link back:",
+   "why": "judge N, H"
+  },
+  {
+   "id": "supervision_7",
+   "page": 7,
+   "regex": "(?i)A grown-up stays with you",
+   "why": "repeat, never point"
+  },
+  {
+   "id": "spin_guarded_7",
+   "page": 7,
+   "regex": "(?i)The tops spin only inside the box lid",
+   "why": "repeat, never point"
+  },
+  {
+   "id": "guard_8",
+   "page": 8,
+   "regex": "(?i)Spin only inside the box lid",
+   "why": "repeat, never point"
+  },
+  {
+   "id": "faces_8",
+   "page": 8,
+   "regex": "(?i)Faces stay above the table edge",
+   "why": "repeat, never point"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 8,
+   "regex": "(?i)If it doesn't work",
+   "why": "judge K"
+  },
+  {
+   "id": "guard_9",
+   "page": 9,
+   "regex": "(?i)Spin only inside the box lid",
+   "why": "repeat, never point"
+  },
+  {
+   "id": "pull_away_9",
+   "page": 9,
+   "regex": "(?i)never up towards a face or towards a person",
+   "why": "repeat, never point; GUIDANCE 7.1"
+  },
+  {
+   "id": "fair_race_9",
+   "page": 9,
+   "regex": "(?i)Fair race:",
+   "why": "fair test"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)Guess first",
+   "why": "judge N"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)Show someone",
+   "why": "BOOKLET_TEMPLATE"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 20",
+   "why": "station 20"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)we changed only the angle",
+   "why": "recall"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-same.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover: two tops on a box lid in the courtyard, both spinning the same way; no motion lines that favour one",
+    "explorers_question",
+    "facts"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed_row",
+    "string_needed",
+    "timer_needed",
+    "lid_needed",
+    "nice_row",
+    "essential_optional",
+    "pause_point",
+    "printer_adult",
+    "printer_away",
+    "print_pack",
+    "clear_prints",
+    "test_fit",
+    "no_force",
+    "reprint_before_next",
+    "string_adult",
+    "no_knot_spindle",
+    "weigh_tops"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "session_setup",
+    "table_flat",
+    "supervision",
+    "you_do",
+    "child_does",
+    "spin_guarded",
+    "pull_away",
+    "faces_away",
+    "string_neck",
+    "inspect",
+    "bin_broken",
+    "stop_condition",
+    "under3",
+    "small_parts",
+    "story_hazards",
+    "clean_up",
+    "keep_parts",
+    "ask_dont_tell",
+    "fair_race_q",
+    "explain_first",
+    "link_back"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "comic: hook (windmill stops as soon as the wind drops; two pegs; near the middle, or at the tips?)"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "comic: Ines's tops A and B; thick in the middle / at the edge; 14 g each on the scale; Coil on the scale; recall (Mira)"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "comic: Guess first, then Go! three guesses",
+    "reader's guess (pick a picture / 9-12 time and reason)"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "Build it steps 1-4",
+    "supervision_7",
+    "spin_guarded_7",
+    "check line"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "Try it 1: flick race steps 5-9 (try-it line before any failure panel)",
+    "guard_8",
+    "faces_8",
+    "flick table",
+    "fair-race question",
+    "If it doesn't work (build rows)"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "Try it 2: string starter steps 10-19",
+    "guard_9",
+    "pull_away_9",
+    "fair_race_9",
+    "timer line",
+    "race card (with 9-12 race 3 and middle value)",
+    "If it doesn't work (string rows)"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find (guess repeated, winner per race, not sure yet)",
+    "Signor Aldo's pegs choice",
+    "9-12 Logbook (CER, own spaces for middle values)",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "comic panels 13-16: flick argument, 'Was that a fair race?', string starter races, top B spun longer every race"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "comic panels 17-20: Mira keeps her guess (Best Wrong Guesses), the why in the children's words, pegs at the tips (resolution), next pull (magnet through card)"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "stamp",
+    "show_someone",
+    "mark_map",
+    "why-it-works contrast picture + science statements (why_68, why_912, no_push)",
+    "Try this too (two bubbles, safety block)"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "PAGE12_ROTATION row 20, activity D: design your own top (where would you put the weight?), predict, test"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "top masses (CAD 14.41 and 14.39 g at 100 % infill, equal within 0.5 g)",
+   "used_in": [
+    "page 2 weigh the tops",
+    "page 5 comic scale",
+    "page 10 Logbook",
+    "model.py m_top_g"
+   ]
+  },
+  {
+   "quantity": "spin inertias I_A 3647, I_B 9334 g mm2 (CAD; planned 3520 and 9390)",
+   "used_in": [
+    "model.py",
+    "page 10 expect times",
+    "page 11 why-it-works"
+   ]
+  },
+  {
+   "quantity": "spindle bore and S/M diameters, tape mark",
+   "used_in": [
+    "page 2 test fit",
+    "page 8 help rows"
+   ]
+  },
+  {
+   "quantity": "depth groove (tip 8 mm below the top)",
+   "used_in": [
+    "page 7 steps 2-3",
+    "page 8 help row 'falls over'",
+    "model.py h_A_mm, h_B_mm"
+   ]
+  },
+  {
+   "quantity": "winding line, winding arrow and groove on the spindle; starter fork slot",
+   "used_in": [
+    "page 9 steps 8-10",
+    "page 9 help rows"
+   ]
+  }
+ ],
+ "glossary": {
+  "top": [
+   "spinner",
+   "wheel (for the tops)",
+   "disc"
+  ],
+  "top A / top B": [
+   "rim top",
+   "hub top",
+   "heavy top",
+   "edge top",
+   "middle top"
+  ],
+  "spindle": [
+   "stick",
+   "axle",
+   "peg",
+   "pin"
+  ],
+  "tip": [
+   "point",
+   "foot"
+  ],
+  "starter": [
+   "launcher",
+   "ripcord",
+   "fork"
+  ],
+  "spin (spin time)": [
+   "twirl",
+   "whirl",
+   "rotate (6-8)"
+  ],
+  "weight (6-8) / mass (9-12 Logbook only)": [
+   "heaviness",
+   "load"
+  ],
+  "edge": [
+   "rim",
+   "outside",
+   "border"
+  ],
+  "middle": [
+   "centre (6-8)",
+   "hub",
+   "core"
+  ],
+  "pegs (Aldo's clothes pegs)": [
+   "clips",
+   "weights"
+  ],
+  "box lid": [
+   "tray",
+   "arena (in child text)"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before",
+   "regex": "(?i)printing is a grown-?\\s?up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing (2 min)",
+   "regex": "(?i)Test fit \\(2 min\\), right after printing"
+  },
+  {
+   "id": "string",
+   "when": "the day before (2 min)",
+   "regex": "(?i)The string \\(2 min\\), the day before"
+  },
+  {
+   "id": "weigh",
+   "when": "the day before, 9-12 (1 min)",
+   "regex": "(?i)9.12, weigh the tops \\(1 min\\)"
+  },
+  {
+   "id": "setup",
+   "when": "session day (2 min)",
+   "regex": "(?i)Session day, set-up \\(2 min\\)"
+  },
+  {
+   "id": "pause",
+   "when": "planning",
+   "regex": "(?i)Pause\\? After step 9"
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session (3 min)",
+   "regex": "(?i)Clean-up \\(3 min\\), straight after the session"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)Keep the tops, spindles and starter for later episodes"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "In top B the weight is out at the edge. Weight far from the middle keeps a top turning longer.",
+   "true_for": [
+    "string start, spindle M or S or taped"
+   ],
+   "false_for": [
+    "flick starts (the flick's strength hides the difference)"
+   ]
+  },
+  {
+   "id": "why_912",
+   "text": "Weight far from the middle makes a top harder to start turning and harder to stop. With the same pull it carries more spin. The small rubbing at the tip takes longer to stop it.",
+   "true_for": [
+    "string start"
+   ],
+   "false_for": [
+    "flick starts"
+   ]
+  },
+  {
+   "id": "no_push",
+   "text": "Nothing keeps pushing a top once you let go. Rubbing at the tip and the air slow it down until it falls.",
+   "true_for": [
+    "every top, every start"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 2 test fit",
+   "part": "spindle pushed into a top",
+   "load_off_by": "grown-up lets go",
+   "hands_away": "none needed (nothing stores load)",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 7 steps 2-3",
+   "part": "spindle into a top (push)",
+   "load_off_by": "child lets go",
+   "hands_away": "none needed",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 8 steps 5-9",
+   "part": "top spinning after a flick (rotating)",
+   "load_off_by": "nobody: it slows by itself inside the lid",
+   "hands_away": "from letting go until its edge touches; a top that jumps out is picked up only when stopped",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 9 steps 12-16 (6-8)",
+   "part": "starter held over the spindle, string pulled (pull load on spindle and fork)",
+   "load_off_by": "the child's pull ends when the string leaves the spindle; the starter is lifted straight up",
+   "hands_away": "from lifting the starter until the top's edge touches",
+   "hands": {
+    "grown-up": 1,
+    "child": 1
+   },
+   "note": "6-8: grown-up holds and lifts the starter (steps 12, 13, 16), child pulls"
+  },
+  {
+   "where": "page 9 steps 12-16 (9-12)",
+   "part": "starter held over the spindle, string pulled (pull load on spindle and fork)",
+   "load_off_by": "the child's pull ends when the string leaves the spindle; the starter is lifted straight up",
+   "hands_away": "from lifting the starter until the top's edge touches",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "note": "9-12: child holds the starter in either hand and pulls with the other"
+  },
+  {
+   "where": "page 9 steps 15-17",
+   "part": "spinning top (rotating), timer",
+   "load_off_by": "nobody",
+   "hands_away": "until it stops",
+   "hands": {
+    "grown-up": 1,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 10 expect, page 11 result, page 12 resolution",
+   "text": "with the string, top B spins longer than top A every race",
+   "model_output": "CAD inertias: t_B - t_A nominal 17.4 s (p05-p95 6.0-33.2 s); B wins one race and both races in 100.0 % of 2000 simulated homes; clear (one try) in 68.2 % of homes, not visible in 3.1 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 expect",
+   "text": "about two to three times as long",
+   "model_output": "B/A nominal 2.84 (p05-p95 2.06-4.54), CAD inertias",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 expect",
+   "text": "top A often 5 to 20 s, top B often 15 to 50 s",
+   "model_output": "t_A 9.5 s (p05-p95 2.5-17.8); t_B 26.9 s (9.9-49.6), CAD inertias",
+   "result": "ok (ranges are rounded inside the model spread)"
+  },
+  {
+   "where": "page 10 expect, page 8 step 7",
+   "text": "flick times jump around, often by half or more between two flicks of the same top",
+   "model_output": "median gap between two flicks of top A: 76-81 % of the time (both flick models), CAD inertias",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 comic",
+   "text": "flick races: no fair winner (story event; the reader is never told to expect a changed winner)",
+   "model_output": "P(B wins a flick race) 49 % (impulse flick) to 93 % (twist flick)",
+   "result": "ok as a story event only; demoted to supporting (LESSONS 58)"
+  },
+  {
+   "where": "page 5 comic, page 2, page 10",
+   "text": "both tops weigh 14 g",
+   "model_output": "m_top_g = 14 g (planned; CAD must confirm)",
+   "result": "pending CAD (stage 2A)"
+  }
+ ]
+}

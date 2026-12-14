@@ -1,0 +1,76 @@
+# Known gaps and limits
+
+State of 2026-12-14. Each line names the file where you can check it. Keys such as `Q-027` are explained in
+[docs/how-this-was-made.md](../docs/how-this-was-made.md).
+
+## 1. Nothing is built or tested yet
+
+- No adult has built any episode, and no family has tried one. "Passed" means passed by the review panel
+  (section 6), not tested in a home.
+- Nothing has been sliced or printed. Every print time and gram figure in the booklets and in
+  [YEAR_BOM.md](YEAR_BOM.md) is an estimate from a volume model (`Q-004`, `Q-007`). No plate file has been opened in
+  a slicer.
+- No model value has been bench-tested: friction values, noise figures and effect sizes are assumptions (`Q-005`).
+  Each episode lists its bench checks under "Needs a human" in `experiments/<id>/cad/print_notes.md`.
+
+## 2. Open notes per episode (journey order)
+
+None of these is a safety finding; each was left open as non-blocking by the judges.
+
+- **MS-1:** the en-US page 2 names the English map file, because the longer path does not fit (`Q-027`).
+- **MC-1:** translators read "it does not snap" in two ways (`Q-016`).
+- **MA-2, FL-1, FL-2** (and the five booklets before them): page 2 has no "children stay away from the running
+  printer" line, which later booklets carry (`content/<id>/story.md`).
+- **MS-2:** the pencil is listed under "Nice to have" although pages 9, 11 and 12 need it (`content/MS-2/story.md`).
+- **AC-1:** the Luca symbols in `design/style/assets.svg` were drawn by hand; `design/style/build_assets.py` does not
+  make them, so a rerun of that script would drop them.
+- **EM-1:** `experiments/EM-1/cad/print_notes.md` still names a cork slice for capsule K, while
+  `experiments/EM-1/spec.md` replaced it with a card pad.
+- **FL-5:** `experiments/FL-5/spec.md` cites a source (`CAND-147`) that has no row in `research/url_ledger.csv`.
+- **MA-3, LO-2:** after the English pass, one figure label in each (MA-3 page 7, LO-2 page 8) was moved so the Italian
+  label fits. Positions only, no words; not judged again in English.
+- **LO-1:** the coded note in a page-2 comic panel runs past the panel edge.
+- **PL-2 (it-IT):** a figure label says "mezzodì" while the text says "mezzogiorno solare" (`locales/it/PL-2.yaml`).
+- **DY-1 (en-US):** "round the former" on pages 2, 7 and 9 is left in British English (`locales/en-US/DY-1.yaml`).
+
+## 3. Languages
+
+- English, it-IT and en-US have all 36 episodes. fr-FR, es-ES and de-DE have 25 of the 36. DY-1, CH-2, BI-3, BI-4,
+  EM-2, PL-1, LO-1, MA-3, LO-2 and PL-2 have no edition in those three languages ([STATUS.md](../locales/STATUS.md)).
+- BI-2 in fr-FR, es-ES and de-DE are drafts that were never judged. They are not offered.
+- FL-4 in fr-FR, es-ES and de-DE still describes the earlier tube: 1 m of silicone tube about 3 mm inside, cut to
+  50 cm. English and it-IT use 4 mm aquarium air tube, cut to 35 cm (`locales/fr/FL-4.yaml`,
+  `content/FL-4/story.md`).
+- No native speaker has read any translation aloud: `meta.read_aloud` is false in every language file.
+- The alt text of pictures (the `<title>` of each figure) is still English in every localized edition, and so are
+  the map's hover titles. Words drawn into the comic art stay English too (`Q-017`).
+- Long translated part names do not fit the page-2 parts tray in older booklets (`Q-015`). The en-US page number is
+  6 pt (`Q-026`).
+- [content/map/stations.yaml](../content/map/stations.yaml) still lists DY-1 (week 24) as `status: held`, although
+  DY-1 is passed in English, it-IT and en-US.
+
+## 4. Fonts
+
+The rendered PDFs embed subsets of macOS system fonts (Avenir Next, Helvetica Neue, Arial, Menlo, Apple Symbols).
+No font file is in the repository. A build on another system uses other fonts, so lines and pages can break
+differently. Whether the embedded subsets may be published under those fonts' licences has not been settled
+([NOTICE.md](../NOTICE.md#open-point-fonts), `Q-002`).
+
+## 5. Tooling
+
+From [CONTRIBUTING.md, Known limits](../CONTRIBUTING.md#known-limits):
+
+- In the eight episodes with `story_src.md`, `fill_story.py` needs a built file that a fresh checkout does not have,
+  so it stops with `FileNotFoundError`.
+- The `.gitignore` entry `cad/out/` matches only at the root, so built meshes in `experiments/<id>/cad/out/` show up
+  in `git status`.
+- Running `make cad-check` without the episode's options, or regenerating figures in another folder, changes
+  checked files and makes the gate ask for judges.
+
+## 6. Limits of the evidence
+
+- The judges are AI models that follow the written rubrics in [judges/JUDGES.md](../judges/JUDGES.md) and
+  [judges/JUDGES_L10N.md](../judges/JUDGES_L10N.md). No teacher, parent or child has judged a booklet.
+- Most numbers in the rubrics (minutes, word counts, clearances, part sizes) are project parameters, not research
+  results. The rubric says so itself: "almost every number here is a project parameter, and it is labelled as one"
+  ([JUDGES.md](../judges/JUDGES.md), section on numbers).

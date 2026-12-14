@@ -1,0 +1,218 @@
+{
+ "checks": {
+  "board_mm": [
+   110.0,
+   168.9,
+   18.7
+  ],
+  "heights_mm": {
+   "bins": [
+    15.0,
+    45.0
+   ],
+   "row7": 51.0,
+   "row1": 111.0,
+   "gate": 119.0,
+   "arm_end": 144.21,
+   "fence_top": 148.21,
+   "roof_flat": 166.9,
+   "roof_at_wall": 151.49,
+   "board_L": 168.9,
+   "peg": 163.9
+  },
+  "fits": {
+   "foot_slot_on_board": {
+    "opening": 9.4,
+    "mating": 9.2,
+    "clearance_at_-0.15/0/+0.15": [
+     0.05,
+     0.2,
+     0.35
+    ]
+   },
+   "foot_L_slot_on_board": {
+    "opening": 9.55,
+    "mating": 9.2,
+    "clearance_at_-0.15/0/+0.15": [
+     0.2,
+     0.35,
+     0.5
+    ]
+   },
+   "pointer_slot_on_neck": {
+    "opening": 4.45,
+    "mating": 4.0,
+    "clearance_at_-0.15/0/+0.15": [
+     0.3,
+     0.45,
+     0.6
+    ]
+   },
+   "pointer_L_slot_on_neck": {
+    "opening": 4.6,
+    "mating": 4.0,
+    "clearance_at_-0.15/0/+0.15": [
+     0.45,
+     0.6,
+     0.75
+    ]
+   },
+   "keyhole_on_head": {
+    "opening": 7.8,
+    "mating": 7.0,
+    "clearance_at_-0.15/0/+0.15": [
+     0.65,
+     0.8,
+     0.95
+    ]
+   },
+   "gate_on_lentil": {
+    "opening": 10.0,
+    "mating": 7.0,
+    "clearance_at_-0.15/0/+0.15": [
+     2.85,
+     3.0,
+     3.15
+    ]
+   },
+   "pin_gap_on_lentil": {
+    "opening": 10.0,
+    "mating": 7.0,
+    "clearance_at_-0.15/0/+0.15": [
+     2.85,
+     3.0,
+     3.15
+    ]
+   },
+   "diagonal_pin_gap_on_lentil": {
+    "opening": 8.93,
+    "mating": 7.0,
+    "clearance_at_-0.15/0/+0.15": [
+     1.78,
+     1.93,
+     2.08
+    ]
+   },
+   "chute_on_lentil": {
+    "opening": 11.0,
+    "mating": 7.0,
+    "clearance_at_-0.15/0/+0.15": [
+     3.85,
+     4.0,
+     4.15
+    ]
+   },
+   "exit_gap_on_lentil": {
+    "opening": 9.0,
+    "mating": 7.0,
+    "clearance_at_-0.15/0/+0.15": [
+     1.85,
+     2.0,
+     2.15
+    ]
+   },
+   "channel_depth_on_lentil_on_edge": {
+    "opening": 8.0,
+    "mating": 7.0,
+    "clearance_at_-0.15/0/+0.15": [
+     0.85,
+     1.0,
+     1.15
+    ]
+   },
+   "bin_width_on_lentil": {
+    "opening": 11.4,
+    "mating": 7.0,
+    "clearance_at_-0.15/0/+0.15": [
+     4.25,
+     4.4,
+     4.55
+    ]
+   },
+   "guard_snap_engagement_radial": {
+    "M": [
+     0.5,
+     0.35,
+     0.2
+    ],
+    "L": [
+     0.35,
+     0.2,
+     0.05
+    ],
+    "order": "at -0.15 / nominal / +0.15 clearance"
+   }
+  },
+  "posed_max_overlap_mm3": 0,
+  "pointer_above_guard_mm": 1.0,
+  "panel_overlap_at_notch_mm": 2.0,
+  "panel_mm": {
+   "w": 110.0,
+   "h": 155.9,
+   "notch": [
+    10.0,
+    10.5
+   ],
+   "from": "trace round the guard (not the tabs)"
+  },
+  "strain_guard_tab_pct": {
+   "M": 1.48,
+   "L": 1.04,
+   "arm_mm": 7.8,
+   "note": "tabs stand up in print: bending across layers, limit 1.5 %"
+  },
+  "undo": "guard: peel the tape, a thumbnail under each tab in turn, lift; feet: pull straight down off the board's end; pointer: lift it until the head lines up with the big hole, pull it off; panel: under the guard and tape only",
+  "rows": 7,
+  "bins": 8,
+  "pins": 28,
+  "ways_down": [
+   1,
+   7,
+   21,
+   35,
+   35,
+   21,
+   7,
+   1
+  ],
+  "bin_space_cm3": 2.74,
+  "bin_capacity_lentils": {
+   "largest_lentils": 36,
+   "smallest_lentils": 82
+  },
+  "pile_height_25_lentils_mm": [
+   9.1,
+   20.6
+  ],
+  "hopper_heap_above_gate_mm": 19.7,
+  "hopper_fence_top_above_gate_mm": 29.2,
+  "roof_heap_mm": 12.5,
+  "foot_span_mm": 86.6,
+  "book_tilt_deg": [
+   13.0,
+   19.1
+  ],
+  "book_tip_offset_mm": [
+   12.6,
+   18.3
+  ],
+  "paper_fold_tip_offset_mm": 0.13,
+  "side_line_tilt_deg": 4.1,
+  "side_line_lift_mm": 6.2,
+  "solid_g": {
+   "board": 55.8,
+   "guard": 10.4,
+   "foot": 7.2,
+   "pointer": 1.7
+  },
+  "tip_push_N": {
+   "front_back_at_cg": 0.19,
+   "front_back_at_top": 0.1,
+   "sideways_at_top": 0.17,
+   "cg_height_mm": 89.4,
+   "mass_g": 54.0,
+   "note": "model estimate, not bench-tested; printed parts at 0.6 x solid mass"
+  },
+  "retention": "pointer: keyhole on a headed peg (it comes off only when lifted until the head lines up with the big hole); guard: 6 snap tabs + tape; panel: under the guard and tape; feet: 7 mm slot (location fit) + end wall, one turn of tape if loose; lentils: sealed under the panel"
+ }
+}

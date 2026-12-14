@@ -1,0 +1,91 @@
+{
+ "parts": [
+  {
+   "id": "bowl",
+   "name": "bowl",
+   "qty": 1,
+   "bbox_mm": [
+    138.0,
+    138.0,
+    22.9
+   ],
+   "min_wall_mm": 1.4,
+   "role": "frame",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "rim rose: ticks every 10 deg cut 0.6 mm into the flange top (N E S W ticks wider), letters N E S W 4.5 mm cut 0.6 mm",
+    "fill ring inside, 1.2 mm, flat top = water line (about 200 ml)",
+    "raised centre ring Ø 20 on the floor",
+    "NOT FOR FOOD cut 0.6 mm into the base, 6 mm tall"
+   ],
+   "print_face": "floor on the bed, open side up",
+   "infill": "15 % (stock)"
+  },
+  {
+   "id": "float_a",
+   "name": "float A",
+   "qty": 1,
+   "bbox_mm": [
+    66.0,
+    66.0,
+    6.0
+   ],
+   "min_wall_mm": 1.4,
+   "role": "moving",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "raised arrow 30 mm towards the dot end",
+    "dot Ø 3 cut 0.6 mm into the top of the dot-end block, on the clip axis",
+    "raised letter A, 9 mm",
+    "channel: 2 rails and 2 end stops, 1.6 mm high"
+   ],
+   "print_face": "floor on the bed, open side up",
+   "infill": "15 % (stock)"
+  },
+  {
+   "id": "float_b",
+   "name": "float B",
+   "qty": 1,
+   "bbox_mm": [
+    66.0,
+    66.0,
+    6.0
+   ],
+   "min_wall_mm": 1.4,
+   "role": "moving",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "raised arrow 30 mm towards the dot end",
+    "dot Ø 3 cut 0.6 mm into the top of the dot-end block, on the clip axis",
+    "raised letter B, 9 mm",
+    "channel: 2 rails and 2 end stops, 1.6 mm high"
+   ],
+   "print_face": "floor on the bed, open side up",
+   "infill": "15 % (stock)"
+  },
+  {
+   "id": "wand",
+   "name": "wand",
+   "qty": 1,
+   "bbox_mm": [
+    120.0,
+    32.0,
+    10.54
+   ],
+   "min_wall_mm": 1.0,
+   "role": "magnet holder",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "three dots on the skin face (EM-1)"
+   ],
+   "print_face": "skin face (3 dots) on the bed (EM-1 file experiments/EM-1/cad/out/wand; print pack dist/print/EM-1/)",
+   "reused_from": "EM-1",
+   "note": "EM-1 wand unchanged; not printed in EM-2"
+  }
+ ],
+ "_note": "names and counts equal contract.json parts; grams and hours are model estimates (tools/check_mesh.py), not sliced; the wand is reused from EM-1 and not printed here"
+}

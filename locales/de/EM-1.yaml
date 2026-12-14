@@ -1,0 +1,906 @@
+# EM-1 — translation units for 'de'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init EM-1 de
+meta:
+  exp_id: EM-1
+  lang: de
+  revised: true
+  stage: passed
+  read_aloud: false
+units:
+- id: s.title
+  kind: title
+  src: The Invisible Pull Maze
+  tgt: Das Magnet-Labyrinth
+  note: pre-filled from locales/de/map.yaml title.EM-1 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 21 · The Courtyard · EM-1 Magnets</p>
+  tgt: <p class="adv">Abenteuer 21 · Der Innenhof · EM-1 Magnete</p>
+- id: s.p01.02
+  kind: para
+  src: The Invisible Pull Maze
+  tgt: Das Magnet-Labyrinth
+  note: pre-filled from locales/de/map.yaml title.EM-1 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: How far can a magnet's pull reach through card?
+  tgt: Wie weit reicht der Zug eines Magneten durch Karton?
+- id: s.p01.05
+  kind: para
+  src: <p class="poe">Guess · Watch · Explain</p>
+  tgt: <p class="poe">Raten · Beobachten · Erklären</p>
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: '**Needed:** card/cardboard, 1 to 2 mm thick (cereal box): two 140 × 140 mm squares (one spare), six 20 × 80 mm strips and six 60 × 60 mm squares · scissors (grown-up only) · tape: about 1 m · coins: one 1, 2 or 5 cent coin (the runner; or a steel washer at most 21 mm wide and 5 mm thick, tested on the magnet) and one 10 cent coin (capsule C) · paper clips: 1, at most 32 mm (capsule P) · aluminium foil: a flat disc, at most 24 mm across, 5 mm thick (capsule F) · card pad: 17 mm squares taped, at most 5 mm thick (capsule K) · a ruler (9–12 only: measure the stack).'
+  tgt: '**Benötigt:** Karton, 1–2 mm (Müslischachtel): 2 Quadrate 140 × 140 mm (1 Ersatz), 6 Streifen 20 × 80 mm, 6 Quadrate 60 × 60 mm · Schere (nur Erwachsene) · Klebeband, etwa 1 m · Münzen: 1, 2 oder 5 Cent (Läufer; oder Stahl-Unterlegscheibe, max. 21 mm breit, 5 mm dick, am Magneten getestet) und 10 Cent (Kapsel C) · 1 Büroklammer, max. 32 mm (P) · Alufolie: flache Scheibe, max. 24 mm breit, 5 mm dick (F) · Kartonpolster: 17-mm-Quadrate, geklebt, max. 5 mm dick (K) · Lineal (nur 9–12: Stapel messen).'
+- id: s.p02.03
+  kind: para
+  src: '**Top-up:** 1 disc magnet, Ø 25 × 5 mm, about 3.02 EUR. It stays sealed in the wand and is kept for later episodes. Every part has one size: no S, M or L.'
+  tgt: '**Zukauf:** 1 Scheibenmagnet, Ø 25 × 5 mm, etwa 3,02 EUR; bleibt im Stab eingeschlossen, für spätere Folgen. Jedes Teil hat eine Größe: kein S, M oder L.'
+- id: s.p02.04
+  kind: para
+  src: '**Nice to have:** pencils (write, or say it) · journey map, A3 or 2 × A4 (mark circle 21) · markers (map and page 14) · yoghurt pots (keep the parts).'
+  tgt: '**Optional:** Stifte (schreiben oder sagen) · Reisekarte, A3 oder 2 × A4 (Kreis 21 markieren) · Filzstifte (Karte, S. 14) · Joghurtbecher (Teile).'
+- id: s.p02.05
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.06
+  kind: para
+  src: '**Plan.** Essential: up to page 13, except Try this too. Another day: Try this too and page 14. Pause? After step 8: wand and capsules in their closed box, out of reach of small children; go on at step 9. **Times:** print a day ahead, about 2.79 h, 88.9 g (model estimates); card pad, foil and sealing at the print pause 10 min; test fit 2 min; card 10 min; set-up 5 min; session 40 min (6–8) or 50 min (9–12); clean-up 3 min. Try this too is not in these times.'
+  tgt: '**Plan.** Kern: bis S. 13 ohne „Probier auch das“ (das und S. 14 an einem anderen Tag). Pause? Nach Schritt 8: Stab und Kapseln in die geschlossene Schachtel, außer Reichweite kleiner Kinder; weiter bei Schritt 9. **Zeiten:** Druck am Vortag, etwa 2,79 h, 88,9 g (Modellschätzungen); Polster, Folie, Einschließen in der Druckpause 10 min; Passprobe 2 min; Karton 10 min; Aufbau 5 min; Sitzung 40 min (6–8) oder 50 min (9–12); Aufräumen 3 min; ohne „Probier auch das“.'
+  note: 'rev: "Essential" is the core plan, not "important"'
+- id: s.p02.07
+  kind: para
+  src: '**The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: `dist/print/EM-1/`: `bed_220mm/` (2 plates) for a bed of 220 mm or more, `bed_180mm/` (3 plates) for an A1 mini.'
+  tgt: '**Am Tag davor: Drucken ist Erwachsenensache.** In gelüftetem Raum drucken; Kinder bleiben dem laufenden Drucker fern. Dateien: `dist/print/EM-1/`: `bed_220mm/` (2 Platten) ab 220 mm Druckbett, `bed_180mm/` (3 Platten) für A1 mini.'
+  note: 'rev: safety verb "print in a ventilated room" restored; "Print files", "bed" restored'
+- id: s.p02.08
+  kind: para
+  src: '**Test the runner coin first,** before you print: hold it near the magnet: it must jump to it. If not, try another coin or a steel washer.'
+  tgt: '**Teste zuerst die Läufer-Münze,** vor dem Druck: nahe an den Magneten halten: Sie muss zu ihm springen. Sonst: andere Münze oder Stahl-Unterlegscheibe.'
+- id: s.p02.09
+  kind: para
+  src: '**Before you print (5 min):** cut 17 mm card squares and tape them into a pad at most 5 mm thick. Press foil into a flat disc, at most 24 mm across and 5 mm thick.'
+  tgt: '**Vor dem Druck (5 min):** Kartonquadrate (17 mm) schneiden, zum Polster kleben, höchstens 5 mm dick. Folie zur flachen Scheibe drücken, höchstens 24 mm breit, 5 mm dick.'
+  note: 'rev: "cut" restored'
+- id: s.p02.10
+  kind: para
+  src: '**Seal the magnet and the capsules at the print pause (you only).** In the slicer preview of the plate with the wand and capsules, move the layer slider to 6.2 mm, right-click and choose Add pause. Paused, nozzle parked: lay each item flat in its capsule: tested coin R, clip P, 10 cent coin C, foil F, card pad K. Last, the magnet goes in the wand''s pocket. Keep it away from the capsules (it pulls coin R and the clip) and from the printer''s steel parts, and your fingers out of its way: it can pinch. Nothing may stick up above the pocket rim. The nozzle and bed stay hot: touch only the parts. Resume: the printer closes the pockets. Children never handle the magnet, the coins or the clip loose. The magnet stays inside the wand from then on.'
+  tgt: '**Magnet und Kapseln bei der Druckpause einschließen (nur du).** Slicer-Vorschau der Platte mit Stab und Kapseln: Ebene 6,2 mm, Rechtsklick, „Pause hinzufügen“. In der Pause (Düse geparkt) jedes Teil flach in seine Kapsel: getestete Münze R, Klammer P, 10-Cent-Münze C, Folie F, Polster K. Zuletzt der Magnet in die Stabtasche. Halte ihn fern von den Kapseln (er zieht Münze R und Klammer an) und den Stahlteilen des Druckers, Finger aus seinem Weg: Er kann klemmen. Nichts darf über den Taschenrand ragen. Düse und Bett bleiben heiß: nur die Teile berühren. Fortsetzen: Der Drucker schließt die Taschen. Kinder fassen Magnet, Münzen oder Klammer nie lose an. Der Magnet bleibt ab dann im Stab.'
+- id: s.p03.01
+  kind: title
+  src: Grown-up check, continued
+  tgt: Erwachsenen-Check, Fortsetzung
+- id: s.p03.02
+  kind: para
+  src: '**Clear the prints:** peel off any brim or loose strings with your fingers only, no blade. The wand holds to a steel print sheet: flex the sheet to free it; never pry at its head.'
+  tgt: '**Drucke säubern:** Brim und lose Fäden nur mit den Fingern abziehen, keine Klinge. Der Stab haftet an einer Stahl-Druckplatte: Platte biegen, um ihn zu lösen; nie an seinem Kopf hebeln.'
+- id: s.p03.03
+  kind: para
+  src: '**Test fit (2 min), right after printing,** so a reprint is done before session day. Lay any 140 × 140 mm piece of card (or the card square, if cut) on the rim frame: it must rest flat on the rim on all four sides. Shake each capsule: nothing rattles out and no pocket is open. Slide the wand under the card, three dots up: it must pass under the frame''s sides. Set capsule R on the card above the wand: it must follow. If not, the pause was missed or the coin is not steel: print a new R and wand. A new part is printed before the next session, never during it.'
+  tgt: '**Passprobe (2 min), gleich nach dem Druck,** damit ein Nachdruck vor dem Sitzungstag fertig ist. Ein Stück Karton 140 × 140 mm (oder das Kartonquadrat) auf den Randrahmen legen: Es muss an allen vier Seiten flach auf dem Rand liegen. Jede Kapsel schütteln: Nichts klappert heraus, keine Tasche offen. Stab unter den Karton schieben, drei Punkte oben: Er muss unter den Rahmenseiten durchpassen. Kapsel R auf den Karton über den Stab: Sie muss folgen. Wenn nicht, fehlte die Pause oder die Münze ist kein Stahl: R und Stab neu drucken. Ein neues Teil vor der nächsten Sitzung drucken, nie währenddessen.'
+- id: s.p03.04
+  kind: para
+  src: '**The card (10 min), the day before.** You cut, never the child (9–12 may use child-safe scissors with you present). Cut the two big squares, the six strips and the six small squares. Fold each strip along its length into an L: that is a card wall with a foot. Bin the offcuts.'
+  tgt: '**Der Karton (10 min), am Tag davor.** Du schneidest, nie das Kind (9–12 darf unter deiner Aufsicht eine Kinderschere benutzen). Zwei große Quadrate, sechs Streifen, sechs kleine Quadrate schneiden. Jeden Streifen längs zu einem L falten: eine Kartonwand mit Fuß. Reste in den Müll.'
+- id: s.p03.05
+  kind: para
+  src: '**Session day, set-up (5 min).** Put the rim frame on a clear table, away from the printer, phones and bank cards. Lay out the card, the card walls, the card squares, the tape, the four tiles, the five capsules, the wand and a pencil; for 9–12 also a ruler. Tear ten 5 cm tape strips.'
+  tgt: '**Sitzungstag, Aufbau (5 min).** Randrahmen auf einen freien Tisch, weg von Drucker, Handys und Bankkarten. Bereitlegen: Karton, Kartonwände, Kartonquadrate, Klebeband, vier Platten, fünf Kapseln, Stab, Bleistift; für 9–12 ein Lineal. Zehn Klebestreifen à 5 cm abreißen.'
+- id: s.p03.06
+  kind: para
+  src: '**While you test: stay with your child for the whole session.** **You do:** print, test the coin, seal, cut the card and the card pad, tear the tape, test the fit, set up, and stay with the child. **The child does:** builds the maze and presses the tape down, guesses, steers, tests the capsules and the stacks, records and explains (or says it while you write).'
+  tgt: '**Beim Testen: Bleib die ganze Sitzung bei deinem Kind.** **Du:** druckst, testest die Münze, schließt ein, schneidest Karton und Polster, reißt Klebeband ab, machst die Passprobe, baust auf, bleibst beim Kind. **Das Kind:** baut das Labyrinth, drückt Klebeband an, rät, lenkt, testet Kapseln und Stapel, notiert und erklärt (oder sagt es, du schreibst).'
+- id: s.p03.07
+  kind: para
+  src: '**The magnet.** One magnet only, Ø 25 mm, sealed inside the wand. No other magnet is out during the session. It can pinch skin against steel: no finger between the wand and any steel. Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant.'
+  tgt: '**Der Magnet.** Nur ein Magnet, Ø 25 mm, im Stab eingeschlossen. Kein anderer Magnet ist während der Sitzung draußen. Er kann Haut an Stahl einklemmen: kein Finger zwischen Stab und irgendeinem Stahl. Halte den Stab mindestens 10 cm von Handys, Bankkarten und allen Menschen mit Herzschrittmacher oder anderem Implantat fern.'
+- id: s.p03.08
+  kind: para
+  src: '**Check before every session:** look over each capsule''s lid, the wand''s head and the rim frame''s legs for cracks. A broken bit: bin it straight away. **Stop if** a capsule or the wand cracks or opens, or a leg of the rim frame snaps: put everything away, and keep loose coins, the clip and the magnet from the child. A capsule that opens is never used again; print a new one before the next session.'
+  tgt: '**Vor jeder Sitzung prüfen:** Kapseldeckel, Stabkopf und Rahmenbeine auf Risse ansehen. Ein kaputtes Stück: sofort in den Müll. **Hör auf, wenn** eine Kapsel oder der Stab reißt oder aufgeht oder ein Rahmenbein abbricht: alles wegräumen, lose Münzen, Klammer und Magnet vom Kind fernhalten. Eine Kapsel, die aufging, nie wieder benutzen; vor der nächsten Sitzung eine neue drucken.'
+- id: s.p03.09
+  kind: para
+  src: '**Younger children in the house (under 3):** bin any broken bit, such as a snapped leg or a cracked lid, and keep the capsules and the wand in a closed box out of reach; the capsules hold coins, a paper clip and foil. Every whole part is bigger than 30 mm; the coins, the clip, the foil and the card pad stay sealed inside the capsules. Capsules never go in a mouth.'
+  tgt: '**Jüngere Kinder im Haus (unter 3):** Jedes kaputte Stück in den Müll, etwa ein abgebrochenes Bein oder einen gerissenen Deckel; Kapseln und Stab in einer geschlossenen Schachtel außer Reichweite; die Kapseln enthalten Münzen, eine Büroklammer und Folie. Jedes ganze Teil ist größer als 30 mm; Münzen, Klammer, Folie und Kartonpolster bleiben in den Kapseln eingeschlossen. Kapseln nie in den Mund.'
+- id: s.p03.10
+  kind: para
+  src: '**In the story,** Signora Rosa hangs her rota on a steel door with her own magnet, and the printer runs with the children away from it. At home, the magnet stays in the wand, and the children stay away from the running printer.'
+  tgt: '**In der Geschichte** hängt Signora Rosa ihren Plan mit eigenem Magneten an eine Stahltür; der Drucker läuft fern von den Kindern. Zu Hause bleibt der Magnet im Stab, die Kinder bleiben dem laufenden Drucker fern.'
+- id: s.p03.11
+  kind: para
+  src: '**What to expect (only for you).** Capsules P and R follow the wand; C, F and K never move. On the card and on 1 tile, runner R follows; on 4 tiles it stays put. The pull lets go at a stack of about 11 to 16 mm (model estimate); the 2-tile stack is near that edge and can go either way. Step 5: if the child picks capsule C, it does not move: let it surprise.'
+  tgt: '**Was zu erwarten ist (nur für dich).** P und R folgen dem Stab; C, F und K bewegen sich nie. Auf dem Karton und auf 1 Platte folgt R; auf 4 Platten bleibt er. Der Zug lässt bei etwa 11 bis 16 mm Stapel los (Modellschätzung); 2 Platten liegen nahe der Grenze, beides geht. Schritt 5: Nimmt das Kind C, bewegt sie sich nicht: Lass es überraschen.'
+- id: s.p03.12
+  kind: para
+  src: '**Clean-up (3 min), straight after the session:** count the five capsules back into the box. Keep the wand, the tiles and the capsules for later episodes, in a closed box away from phones and out of reach of children under 3. Broken bits go in the bin. The card goes in the recycling.'
+  tgt: '**Aufräumen (3 min), gleich nach der Sitzung:** Die fünf Kapseln zurück in die Schachtel zählen. Stab, Platten, Kapseln für spätere Folgen aufheben: geschlossene Schachtel, weg von Handys, außer Reichweite von Kindern unter 3. Kaputte Teile in den Müll, Karton ins Altpapier.'
+  note: 'rev: named object "broken bits" restored, clean-up order kept'
+- id: s.p03.13
+  kind: para
+  src: '**Ask, don''t tell.** Let the child steer and test; don''t take over. At the guess, ask: "Which stacks will it cross? Why do you think so?" When capsule C does not move, let it surprise, then give the smallest hint: "Is the wand still pulling? Try another capsule." Let the child explain first, before you read page 13 together. Link back: "When we weighed things, how did we make it fair?" Next day, ask: "Where else does a magnet hold something?"'
+  tgt: '**Fragen statt sagen.** Lass das Kind lenken und testen; übernimm nicht. Beim Raten: „Welche Stapel schafft er? Warum glaubst du das?“ Bewegt sich C nicht: Lass es überraschen, dann der kleinste Hinweis: „Zieht der Stab noch? Probier eine andere Kapsel.“ Erst erklärt das Kind, dann lest ihr Seite 13. „Beim Wiegen: Wie haben wir fair getestet?“ Am nächsten Tag: „Wo hält ein Magnet noch etwas fest?“'
+  note: 'rev: fair-test link-back as full question'
+- id: s.p06.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! Which stacks can the runner cross? Point to A, B or C. Say it or write it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Erst raten! Welche Stapel kann der Läufer schaffen? Zeig auf A, B oder C. Sag es oder schreib es.
+- id: s.p06.03
+  kind: para
+  src: '**9–12:** "My guess: R lets go at ___ mm, because ___." Say it or write it.'
+  tgt: '**9–12:** „Meine Vermutung: R lässt bei \_\_\_ mm los, weil \_\_\_.“ Sag es oder schreib es.'
+- id: s.p07.01
+  kind: para
+  src: Build it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> A grown-up stays with you. The magnet stays inside the wand. Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant. The capsules stay shut: never open one. No finger between the wand and any steel.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir. Der Magnet bleibt im Stab. Halte den Stab mindestens 10 cm von Handys, Bankkarten und allen Menschen mit Herzschrittmacher oder anderem Implantat fern. Die Kapseln bleiben zu: Öffne nie eine. Kein Finger zwischen den Stab und irgendeinen Stahl.'
+- id: s.p07.03
+  kind: para
+  src: '**1.** Stand the rim frame on the table, legs down.'
+  tgt: '**1.** Stell den Randrahmen auf den Tisch, Beine nach unten.'
+- id: s.p07.04
+  kind: para
+  src: '**2.** Lay the card square on the frame, resting on the rim all round. Tape two corners.'
+  tgt: '**2.** Leg das Kartonquadrat auf den Rahmen, rundum auf dem Rand. Klebe zwei Ecken fest.'
+- id: s.p07.05
+  kind: para
+  src: '**3.** Draw your maze path on the card. Use a pencil or a marker.'
+  tgt: '**3.** Zeichne deinen Labyrinthweg auf den Karton. Nimm einen Bleistift oder Filzstift.'
+- id: s.p07.06
+  kind: para
+  src: '**4.** Tape the six card walls along your path. Their feet lie flat on the card. A grown-up tears the tape; you press it down.'
+  tgt: '**4.** Klebe die sechs Kartonwände entlang deines Wegs. Ihre Füße liegen flach auf dem Karton. Ein Erwachsener reißt das Klebeband ab; du drückst es an.'
+- id: s.p07.07
+  kind: para
+  src: '**Check:** the card lies flat. Hold the wand three dots up, touching the card. It slides under, from one side to the other.'
+  tgt: '**Check:** Der Karton liegt flach. Halte den Stab mit drei Punkten nach oben, er berührt den Karton. Er gleitet darunter von einer Seite zur anderen.'
+- id: s.p08.01
+  kind: para
+  src: 'Try it 1: the capsules'
+  tgt: 'Probier es 1: die Kapseln'
+- id: s.p08.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> A grown-up stays with you. The magnet stays inside the wand. Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant. The capsules stay shut: never open one. No finger between the wand and any steel.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir. Der Magnet bleibt im Stab. Halte den Stab mindestens 10 cm von Handys, Bankkarten und allen Menschen mit Herzschrittmacher oder anderem Implantat fern. Die Kapseln bleiben zu: Öffne nie eine. Kein Finger zwischen den Stab und irgendeinen Stahl.'
+- id: s.p08.03
+  kind: para
+  src: '**5. Try it:** pick a capsule to try first. Pia picked C. Set yours on the card.'
+  tgt: '**5. Probier es:** Wähl eine Kapsel, die du zuerst testest. Pia nahm C. Stell deine auf den Karton.'
+- id: s.p08.04
+  kind: para
+  src: '**6.** Hold the wand three dots up, flat on the card. Slide it slowly under your capsule. Does it follow?'
+  tgt: '**6.** Halte den Stab mit drei Punkten nach oben, flach am Karton. Schieb ihn langsam unter deine Kapsel. Folgt sie?'
+- id: s.p08.05
+  kind: para
+  src: '**7.** Guess for every capsule: capsule C, capsule P, capsule F, capsule K, capsule R. Pulled or not? Tick.'
+  tgt: '**7.** Rate für jede Kapsel: Kapsel C, Kapsel P, Kapsel F, Kapsel K, Kapsel R. Angezogen oder nicht? Kreuz an.'
+- id: s.p08.06
+  kind: para
+  src: '**8.** Test the others, one at a time, the same way.'
+  tgt: '**8.** Teste die anderen, eine nach der anderen, genauso.'
+- id: s.p08.07
+  kind: para
+  src: '| capsule | C | P | F | K | R |
+
+    |---|---|---|---|---|---|
+
+    | **my guess** |  |  |  |  |  |
+
+    | **pulled?** |  |  |  |  |  |'
+  tgt: '| Kapsel | C | P | F | K | R |
+
+    |---|---|---|---|---|---|
+
+    | **meine Vermutung** |  |  |  |  |  |
+
+    | **angezogen?** |  |  |  |  |  |'
+- id: s.p08.08
+  kind: para
+  src: Circle the capsule you tried first. Tick it, or say it and a grown-up writes.
+  tgt: Kreis die Kapsel ein, die du zuerst getestet hast. Kreuz an, oder sag es und ein Erwachsener schreibt.
+- id: s.p08.09
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p08.10
+  kind: para
+  src: '- **A capsule never follows?** Try every capsule. Use one that follows as your runner.
+
+    - **The runner follows, then stops at a wall?** Tape the wall''s feet flat along their whole length.
+
+    - **The runner sticks, then jumps?** The card sags. Add a second card layer, resting on the rim.
+
+    - **The wand drags the card along?** Hold the wand lightly, flat under the card.
+
+    - **Answers change each time?** Keep the wand flat and touching the card, three dots up. Try three times.
+
+    - **Hard to reach under?** A grown-up holds the frame. Use either hand.
+
+    - **A capsule or the wand cracks or opens?** Stop. Put everything away. A grown-up keeps the loose bits. Ask a grown-up to print a new one before the next session.'
+  tgt: '- **Eine Kapsel folgt nie?** Probier jede Kapsel. Nimm eine, die folgt, als Läufer.
+
+    - **Der Läufer folgt, dann stoppt er an einer Wand?** Klebe die Füße der Wand auf ganzer Länge flach.
+
+    - **Der Läufer klebt, dann springt er?** Der Karton hängt durch. Leg eine zweite Kartonlage dazu, auf dem Rand.
+
+    - **Der Stab zieht den Karton mit?** Halte den Stab locker, flach unter dem Karton.
+
+    - **Jedes Mal andere Antworten?** Halte den Stab flach am Karton, drei Punkte oben. Drei Versuche.
+
+    - **Schwer drunterzukommen?** Ein Erwachsener hält den Rahmen. Jede Hand geht.
+
+    - **Eine Kapsel oder der Stab reißt oder geht auf?** Hör auf. Räum alles weg. Ein Erwachsener bewahrt die losen Teile auf. Bitte einen Erwachsenen, vor der nächsten Sitzung ein neues Teil zu drucken.'
+  note: 'rev: stiff wording; "ein neues" -> "ein neues Teil" (gender)'
+- id: s.p09.01
+  kind: para
+  src: 'Try it 2: the stacks'
+  tgt: 'Probier es 2: die Stapel'
+- id: s.p09.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> A grown-up stays with you. The magnet stays inside the wand. Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant. The capsules stay shut: never open one. No finger between the wand and any steel.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir. Der Magnet bleibt im Stab. Halte den Stab mindestens 10 cm von Handys, Bankkarten und allen Menschen mit Herzschrittmacher oder anderem Implantat fern. Die Kapseln bleiben zu: Öffne nie eine. Kein Finger zwischen den Stab und irgendeinen Stahl.'
+- id: s.p09.03
+  kind: para
+  src: '**9.** Guess first: which stacks will runner R cross? Tick your guess in the table.'
+  tgt: '**9.** Erst raten: Welche Stapel schafft Läufer R? Kreuz es in der Tabelle an.'
+- id: s.p09.04
+  kind: para
+  src: '**10.** Put 1 tile on your path where you want a hill. Open side down, away from the walls.'
+  tgt: '**10.** Leg 1 Platte auf deinen Weg, wo ein Hügel sein soll. Offene Seite nach unten, weg von den Wänden.'
+- id: s.p09.05
+  kind: para
+  src: '**11.** Set R at one edge of the tile top.'
+  tgt: '**11.** Stell R oben auf der Platte an einen Rand.'
+- id: s.p09.06
+  kind: para
+  src: '**12.** Hold the wand three dots up. Slide it under the stack, from R''s edge to the other edge. R reaches the other edge? It crossed. Three tries.'
+  tgt: '**12.** Stab mit drei Punkten nach oben unter dem Stapel von R zum anderen Rand schieben. Kommt R dort an? Geschafft. Drei Versuche.'
+- id: s.p09.07
+  kind: para
+  src: '**13.** Take R off. Add 1 more tile: 2 tiles. Do steps 11 and 12 again.'
+  tgt: '**13.** Nimm R herunter. 1 Platte dazu: 2 Platten. Schritt 11 und 12 noch einmal.'
+- id: s.p09.08
+  kind: para
+  src: '**14.** Take R off. Add 2 more tiles: 4 tiles. Do steps 11 and 12 again.'
+  tgt: '**14.** Nimm R herunter. 2 Platten dazu: 4 Platten. Schritt 11 und 12 noch einmal.'
+- id: s.p09.09
+  kind: para
+  src: '| stack | 1 tile | 2 tiles | 4 tiles |
+
+    |---|---|---|---|
+
+    | **my guess** |  |  |  |
+
+    | **crossed: how many of 3?** |  |  |  |'
+  tgt: '| Stapel | 1 Platte | 2 Platten | 4 Platten |
+
+    |---|---|---|---|
+
+    | **meine Vermutung** |  |  |  |
+
+    | **geschafft: wie oft von 3?** |  |  |  |'
+- id: s.p09.10
+  kind: para
+  src: '9–12: where does it let go?'
+  tgt: '9–12: Wo lässt er los?'
+- id: s.p09.11
+  kind: para
+  src: '**Fair test:** the same runner, the wand flat on the card, the same slow slide, three tries.'
+  tgt: '**Fairer Test:** derselbe Läufer, Stab flach am Karton, gleich langsam schieben, drei Versuche.'
+- id: s.p09.12
+  kind: para
+  src: '**15.** Guess first: at how many mm will R let go? Write it in the Logbook on the next page.'
+  tgt: '**15.** Erst raten: Bei wie vielen mm lässt R los? Schreib es ins Forscherheft (nächste Seite).'
+- id: s.p09.13
+  kind: para
+  src: '**16.** Take R and 2 tiles off. 2 tiles are left.'
+  tgt: '**16.** Nimm R und 2 Platten herunter. 2 Platten bleiben.'
+- id: s.p09.14
+  kind: para
+  src: '**17.** Lay 1 card square on top.'
+  tgt: '**17.** Leg 1 Kartonquadrat oben drauf.'
+- id: s.p09.15
+  kind: para
+  src: '**18.** Do steps 11 and 12 again.'
+  tgt: '**18.** Mach Schritt 11 und 12 noch einmal.'
+- id: s.p09.16
+  kind: para
+  src: '**19.** R crosses? Do steps 17 and 18 again.'
+  tgt: '**19.** R schafft es? Mach Schritt 17 und 18 noch einmal.'
+- id: s.p09.17
+  kind: para
+  src: '**20.** R stays? Measure the stack, from the card to the top, in mm. Write it in the Logbook on the next page.'
+  tgt: '**20.** R bleibt liegen? Miss den Stapel vom Karton bis oben (mm). Ins Forscherheft (nächste Seite).'
+- id: s.p09.18
+  kind: para
+  src: 'R stayed on 2 tiles in step 13? Your stack is the 2 tiles: measure them. All six squares on and R still crosses? Measure that stack and write "more than". Do it three times.'
+  tgt: R blieb in Schritt 13 auf 2 Platten? Miss die 2 Platten. Alle sechs Quadrate drauf, R schafft es noch? Miss den Stapel, schreib „mehr als“. Mach es dreimal.
+- id: s.p09.19
+  kind: para
+  src: Hard to read the ruler? A grown-up holds it; you read together.
+  tgt: Lineal schwer lesbar? Ein Erwachsener hält es; ihr lest zusammen.
+- id: s.p10.01
+  kind: para
+  src: What did you find?
+  tgt: Was hast du herausgefunden?
+- id: s.p10.02
+  kind: para
+  src: My pull card
+  tgt: Meine Zugkarte
+- id: s.p10.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> Tick the guess card you picked.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Kreuz die Vermutungskarte an, die du gewählt hast.
+- id: s.p10.04
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Which capsules were pulled? Circle them: C · P · F · K · R.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Welche Kapseln wurden angezogen? Kreis sie ein: C · P · F · K · R.'
+- id: s.p10.05
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Which stacks did R cross 2 or 3 times? Tick them: 1 tile · 2 tiles · 4 tiles. Only once? Write "sometimes".'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Welche Stapel hat R 2- oder 3-mal geschafft? Kreuz sie an: 1 Platte · 2 Platten · 4 Platten. Nur einmal? Schreib „manchmal“.'
+- id: s.p10.06
+  kind: para
+  src: <span class="reader">grown-up reads</span> Was your guess right? Or "not sure yet"? That is a real answer.
+  tgt: <span class="reader">Erwachsene lesen vor</span> War deine Vermutung richtig? Oder „noch nicht sicher“? Das ist eine echte Antwort.
+- id: s.p10.07
+  kind: para
+  src: <span class="reader">grown-up asks</span> What did you see? Did it change your mind?
+  tgt: <span class="reader">Erwachsene fragen</span> Was hast du gesehen? Hast du deine Meinung geändert?
+- id: s.p10.08
+  kind: title
+  src: Signora Rosa's rota
+  tgt: Signora Rosas Plan
+- id: s.p10.09
+  kind: para
+  src: <span class="reader">grown-up reads</span> Her magnet must hold the rota on the steel door. Thin sheet alone, or the thick holder? Circle one.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Ihr Magnet muss den Plan an der Stahltür halten. Nur das dünne Blatt oder die dicke Hülle? Kreis eins ein.
+- id: s.p10.10
+  kind: para
+  src: 9–12 Logbook
+  tgt: 9–12 Forscherheft
+- id: s.p10.11
+  kind: para
+  src: 'Your guess (step 15): R lets go at ___ mm.'
+  tgt: 'Deine Vermutung (Schritt 15): R lässt bei \_\_\_ mm los.'
+- id: s.p10.12
+  kind: para
+  src: 'Your three stacks (step 20): ___ mm, ___ mm, ___ mm. The middle one: ___ mm.'
+  tgt: 'Deine drei Stapel (Schritt 20): \_\_\_ mm, \_\_\_ mm, \_\_\_ mm. Der mittlere Wert: \_\_\_ mm.'
+- id: s.p10.13
+  kind: para
+  src: '**Claim:** What did you see happen as the stack grew? ___'
+  tgt: '**Behauptung:** Was ist passiert, als der Stapel wuchs? ___'
+- id: s.p10.14
+  kind: para
+  src: '**Evidence:** Compare your middle stack with your guess. ___'
+  tgt: '**Beleg:** Vergleiche deinen mittleren Stapel mit deiner Vermutung. ___'
+- id: s.p10.15
+  kind: para
+  src: '**Reasoning:** Why did R let go on the taller stack? Use the gap and your middle stack in mm. ___'
+  tgt: '**Begründung:** Warum ließ R beim höheren Stapel los? Nutze den Abstand und deinen mittleren Stapel in mm. ___'
+- id: s.p10.16
+  kind: para
+  src: 'Mira''s example, from a ramp test: "Claim: the car went farther on the steep ramp. Evidence: 3 of 3 tries. Reasoning: steeper ramp, more speed."'
+  tgt: 'Miras Beispiel, aus einem Rampentest: „Behauptung: Das Auto fuhr auf der steilen Rampe weiter. Beleg: 3 von 3 Versuchen. Begründung: steilere Rampe, mehr Tempo.“'
+- id: s.p10.17
+  kind: para
+  src: Write it, or say it and a grown-up writes.
+  tgt: Schreib es, oder sag es und ein Erwachsener schreibt.
+- id: s.p10.18
+  kind: title
+  src: What to expect
+  tgt: Was zu erwarten ist
+- id: s.p10.19
+  kind: para
+  src: '**What to expect (grown-up only, printed upside down).** Model estimates. R and P follow; C, F and K never move. R crosses 1 tile almost every time and never 4 tiles. The stack where R lets go is about 11 to 16 mm; the 2-tile stack can go either way.'
+  tgt: '**Was zu erwarten ist (nur für Erwachsene, kopfüber gedruckt).** Modellschätzungen. R und P folgen; C, F und K bewegen sich nie. R schafft 1 Platte fast immer und 4 Platten nie. Der Stapel, bei dem R loslässt, ist etwa 11 bis 16 mm hoch; der Stapel aus 2 Platten kann so oder so ausgehen.'
+- id: s.p13.01
+  kind: title
+  src: Well done!
+  tgt: Gut gemacht!
+- id: s.p13.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Well done, explorer! In circle 21, draw what you found. Then colour Coil's trail to circle 22. **9–12:** add "lets go at __ mm".
+  tgt: <span class="reader">Erwachsene lesen vor</span> Gut gemacht, Forscherin oder Forscher! Zeichne in Kreis 21, was du herausgefunden hast. Dann mal Coils Spur bis zu Kreis 22 aus. **9–12:** Schreib dazu „lässt bei \_\_ mm los“.
+- id: s.p13.03
+  kind: title
+  src: The science of the pull
+  tgt: Die Wissenschaft vom Zug
+- id: s.p13.04
+  kind: para
+  src: <span class="reader">grown-up asks first</span> Why did R stay on 4 tiles?
+  tgt: <span class="reader">Erwachsene fragen zuerst</span> Warum blieb R auf 4 Platten liegen?
+- id: s.p13.05
+  kind: para
+  src: <span class="reader">grown-up reads</span> The magnet pulls the **steel** coin through the card. It does **not touch** it. A few more **millimetres of gap** make the pull **much weaker**.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Der Magnet zieht die **Stahl**-Münze durch den Karton. Er **berührt** sie **nicht**. Ein paar **Millimeter mehr Abstand** machen den Zug **viel schwächer**.
+- id: s.p13.06
+  kind: para
+  src: '**9–12:** The magnet pulls iron and steel. It does not pull the gold-coloured 10 cent coin, foil or card. Say your stacks and your capsules out loud: they are your evidence.'
+  tgt: '**9–12:** Der Magnet zieht Eisen und Stahl an, nicht die goldfarbene 10-Cent-Münze, Folie oder Karton. Sag deine Stapel und Kapseln laut: Sie sind deine Belege.'
+- id: s.p13.07
+  kind: title
+  src: Try this too (another day)
+  tgt: Probier auch das (an einem anderen Tag)
+- id: s.p13.08
+  kind: para
+  src: 'Another day, with a grown-up. The magnet stays inside the wand. Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant. The capsules stay shut: never open one. No finger between the wand and any steel. A capsule or the wand cracks or opens? Stop. Put everything away. A grown-up keeps the loose bits.'
+  tgt: 'An einem anderen Tag, mit einem Erwachsenen. Der Magnet bleibt im Stab. Halte den Stab mindestens 10 cm von Handys, Bankkarten und allen Menschen mit Herzschrittmacher oder anderem Implantat fern. Die Kapseln bleiben zu: Öffne nie eine. Kein Finger zwischen den Stab und irgendeinen Stahl. Eine Kapsel oder der Stab reißt oder geht auf? Hör auf. Räum alles weg. Ein Erwachsener bewahrt die losen Teile auf.'
+- id: s.p13.09
+  kind: para
+  src: '**Try this too. 6–8:** <span class="reader">grown-up reads</span> Make a stack: 1 tile and card squares. You choose how many! Guess: will R cross? Find the tallest stack R crosses.'
+  tgt: '**Probier auch das. 6–8:** <span class="reader">Erwachsene lesen vor</span> Bau einen Stapel: 1 Platte und Kartonquadrate. Du bestimmst, wie viele! Rate: Schafft R es? Finde den höchsten Stapel, den R schafft.'
+- id: s.p13.10
+  kind: para
+  src: '**Try this too. 9–12:** Change one thing in the stack test. 2 tiles on the card, R on top at one edge. Add one card square at a time; slide the wand under, three dots up, three tries. R stays? Measure the stack in mm. Change only one thing you name, such as the slide speed. Never another magnet; never open a capsule. Write your three new stacks here: ___ ___ ___. Was the middle one bigger or smaller than before?'
+  tgt: '**Probier auch das. 9–12:** Ändere eine Sache beim Stapeltest. 2 Platten auf den Karton, R oben an einen Rand. Je ein Kartonquadrat dazu; Stab darunter, drei Punkte oben, drei Versuche. R bleibt liegen? Stapel in mm messen. Ändere nur eine benannte Sache, etwa das Tempo. Nie ein anderer Magnet; öffne nie eine Kapsel. Drei neue Stapel: \_\_\_ \_\_\_ \_\_\_. Der mittlere größer oder kleiner als vorher?'
+- id: s.p13.11
+  kind: title
+  src: Show someone
+  tgt: Zeig es jemandem
+- id: s.p13.12
+  kind: para
+  src: <span class="reader">grown-up reads</span> Ask someone to guess which capsules are pulled. Then show them. **9–12:** Explain to someone why a brown 1, 2 or 5 cent coin is pulled. It is steel inside, with copper outside.
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Lass jemanden raten, welche Kapseln angezogen werden. Dann zeig es. **9–12:** Erklär jemandem, warum eine braune 1-, 2- oder 5-Cent-Münze angezogen wird: innen Stahl, außen Kupfer.'
+  note: 'rev: "to someone" restored'
+- id: s.p14.01
+  kind: para
+  src: Magnets in everyday life
+  tgt: Magnete im Alltag
+- id: s.p14.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Fridge door.** A magnet holds a drawing on the fridge. One sheet holds; a thick pile slides down.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Kühlschranktür.** Ein Magnet hält ein Bild am Kühlschrank. Ein Blatt hält; ein dicker Stapel rutscht herunter.
+- id: s.p14.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Cupboard door.** Some cupboard doors shut with a magnet. A steel plate sits on the door.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Schranktür.** Manche Schranktüren schließen mit einem Magneten. An der Tür sitzt ein Stahlplättchen.
+- id: s.p14.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Recycling.** A big magnet lifts steel cans from the rubbish. Aluminium cans stay.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Recycling.** Ein großer Magnet hebt Stahldosen aus dem Müll. Aludosen bleiben liegen.
+- id: s.p14.05
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Pencil case.** Some pencil cases close with magnets inside. They pull through cloth.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Federmäppchen.** Manche Federmäppchen schließen mit Magneten im Inneren. Sie ziehen durch Stoff.
+- id: s.p14.06
+  kind: para
+  src: The maze puzzle
+  tgt: Das Labyrinth-Rätsel
+- id: s.p14.07
+  kind: para
+  src: <span class="reader">grown-up reads</span> Help Teo steer the paper-clip boat to the harbour. Draw its path with your finger or a pencil.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Hilf Teo, das Büroklammer-Boot zum Hafen zu lenken. Zeichne seinen Weg mit dem Finger oder einem Bleistift.
+- id: s.p14.08
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · Originalwerk von The StemJourney contributors · Apache-2.0 · siehe NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: Signora Rosa's bin-day rota slides down the door. Again!
+  tgt: Signora Rosas Müllplan rutscht die Tür herunter. Schon wieder!
+- id: c.p01.fx
+  kind: fx
+  src: Shhhh… flap!
+  tgt: ''
+- id: c.p02.rosa
+  kind: bubble
+  src: It held before. Now it falls.
+  tgt: Früher hielt er. Jetzt fällt er.
+- id: c.p02.teo
+  kind: bubble
+  src: Is your magnet broken?
+  tgt: Ist dein Magnet kaputt?
+- id: c.p03.rosa
+  kind: bubble
+  src: I put it in a thick holder.
+  tgt: Ich hab ihn in eine dicke Hülle gesteckt.
+- id: c.p03.teo
+  kind: bubble
+  src: Thick holder, or just the thin sheet?
+  tgt: Dicke Hülle oder nur das dünne Blatt?
+- id: c.p04.caption
+  kind: caption
+  src: Teo points the way.
+  tgt: Teo zeigt den Weg.
+- id: c.p04.teo
+  kind: bubble
+  src: Let's ask in the Hum Room!
+  tgt: Fragen wir im Summraum!
+- id: c.p05.caption
+  kind: caption
+  src: 'In the Hum Room: Mira, Pia, Signora Ines and Coil the snail.'
+  tgt: 'Im Summraum: Mira, Pia, Signora Ines und Coil, die Schnecke.'
+- id: c.p05.ines
+  kind: bubble
+  src: One magnet. The only one all year.
+  tgt: Ein Magnet. Der einzige im ganzen Jahr.
+- id: c.p06.ines
+  kind: bubble
+  src: It is sealed inside this wand.
+  tgt: Er ist in diesem Stab eingeschlossen.
+- id: c.p06.pia
+  kind: bubble
+  src: What if we build a maze?
+  tgt: Und wenn wir ein Labyrinth bauen?
+- id: c.p07.ines
+  kind: bubble
+  src: A capsule on top. The wand under.
+  tgt: Eine Kapsel oben. Der Stab darunter.
+- id: c.p07.teo
+  kind: bubble
+  src: Wait! Guess first!
+  tgt: Halt! Erst raten!
+- id: c.p08.caption
+  kind: caption
+  src: Rosa's magnet sits on a steel door, through a thick holder.
+  tgt: Rosas Magnet sitzt an einer Stahltür, durch eine dicke Hülle.
+- id: c.p09.ines
+  kind: bubble
+  src: Which stacks can the runner cross?
+  tgt: Welche Stapel schafft der Läufer?
+- id: c.p10.teo
+  kind: bubble
+  src: 'My guess: all three.'
+  tgt: 'Ich rate: alle drei.'
+- id: c.p10.teo.2
+  kind: bubble
+  src: Magnets are super strong.
+  tgt: Magnete sind superstark.
+- id: c.p11.mira
+  kind: bubble
+  src: 'My guess: 1 and 2 tiles.'
+  tgt: 'Ich rate: 1 und 2 Platten.'
+- id: c.p11.mira.2
+  kind: bubble
+  src: Up to 20 mm. The tiles are thin.
+  tgt: Bis 20 mm. Die Platten sind dünn.
+- id: c.p12.fx
+  kind: fx
+  src: Tap!
+  tgt: ''
+- id: c.p12.caption
+  kind: caption
+  src: Your turn!
+  tgt: Du bist dran!
+- id: c.p12.pia
+  kind: bubble
+  src: 'My guess: only 1 tile.'
+  tgt: 'Ich rate: nur 1 Platte.'
+- id: c.p12.pia.2
+  kind: bubble
+  src: The tall stack wobbles.
+  tgt: Der hohe Stapel wackelt.
+- id: c.p12.teo
+  kind: bubble
+  src: Go!
+  tgt: Los!
+- id: c.p13.fx
+  kind: fx
+  src: …
+  tgt: ''
+- id: c.p13.pia
+  kind: bubble
+  src: C has the gold coin. Best runner!
+  tgt: C hat die Goldmünze. Bester Läufer!
+- id: c.p13.teo
+  kind: bubble
+  src: It won't move!
+  tgt: Sie bewegt sich nicht!
+- id: c.p14.mira
+  kind: bubble
+  src: The wand still pulls P.
+  tgt: Der Stab zieht P noch an.
+- id: c.p14.mira.2
+  kind: bubble
+  src: C, F and K stay. Not every metal!
+  tgt: C, F und K bleiben. Nicht jedes Metall!
+- id: c.p15.teo
+  kind: bubble
+  src: R follows! Even over 1 tile!
+  tgt: R folgt! Sogar über 1 Platte!
+- id: c.p16.teo
+  kind: bubble
+  src: On 4 tiles it stays put!
+  tgt: Auf 4 Platten bleibt sie liegen!
+- id: c.p16.mira
+  kind: bubble
+  src: 'A few more millimetres: the pull lets go.'
+  tgt: 'Ein paar Millimeter mehr: Der Zug lässt los.'
+- id: c.p17.pia
+  kind: bubble
+  src: Wait! What did your wrong guess teach you?
+  tgt: Halt! Was hat dir dein falscher Tipp gezeigt?
+- id: c.p17.mira
+  kind: bubble
+  src: That a few millimetres matter.
+  tgt: Dass ein paar Millimeter zählen.
+- id: c.p18.mira
+  kind: bubble
+  src: My guess was wrong. Wrong guesses help too!
+  tgt: Mein Tipp war falsch. Falsche Tipps helfen auch!
+- id: c.p18.teo
+  kind: bubble
+  src: We tested it. Now we know.
+  tgt: Wir haben es getestet. Jetzt wissen wir es.
+- id: c.p19.teo
+  kind: bubble
+  src: Your holder made the gap too big.
+  tgt: Deine Hülle machte den Abstand zu groß.
+- id: c.p19.rosa
+  kind: bubble
+  src: Thin sheet alone, and it holds!
+  tgt: Nur das dünne Blatt, und es hält!
+- id: c.p20.caption
+  kind: caption
+  src: 'Next time: Rosa needs her note carried down the long hall.'
+  tgt: 'Nächstes Mal: Rosas Zettel muss den langen Flur hinunter.'
+- id: c.p20.pia
+  kind: bubble
+  src: What if a rubber band…
+  tgt: Und wenn ein Gummiband …
+- id: c.p20.pia.2
+  kind: bubble
+  src: …could make something roll by itself?
+  tgt: … etwas von allein rollen lässt?
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: ww.role.rosa
+  kind: role
+  src: neighbour
+  tgt: ''
+- id: maze-puzzle-story.caption
+  kind: caption
+  src: Pia drew a maze for Teo.
+  tgt: Pia hat Teo ein Labyrinth gezeichnet.
+- id: fig.activity.1
+  kind: label
+  src: Boat
+  tgt: Boot
+- id: fig.activity.2
+  kind: label
+  src: Harbour
+  tgt: Hafen
+- id: fig.bom.1
+  kind: label
+  src: ×1 rim frame
+  tgt: ×1 Rahmen
+- id: fig.bom.2
+  kind: label
+  src: ×4 tile
+  tgt: ×4 Platten
+- id: fig.bom.3
+  kind: label
+  src: ×1 wand
+  tgt: ×1 Stab
+- id: fig.bom.4
+  kind: label
+  src: ×1 capsule R
+  tgt: ×1 Kapsel R
+- id: fig.bom.5
+  kind: label
+  src: ×1 capsule P
+  tgt: ×1 Kapsel P
+- id: fig.bom.6
+  kind: label
+  src: ×1 capsule C
+  tgt: ×1 Kapsel C
+- id: fig.bom.7
+  kind: label
+  src: ×1 capsule F
+  tgt: ×1 Kapsel F
+- id: fig.bom.8
+  kind: label
+  src: ×1 capsule K
+  tgt: ×1 Kapsel K
+- id: fig.check.1
+  kind: label
+  src: three dots up
+  tgt: drei Punkte oben
+- id: fig.check.2
+  kind: label
+  src: rim frame drawn see-through
+  tgt: Rahmen durchsichtig gezeichnet
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: difficulty 1
+  tgt: Schwierigkeit 1
+- id: fig.facts.3
+  kind: label
+  src: 40 min (6–8), 50 min (9–12)
+  tgt: 40 min (6–8), 50 min (9–12)
+- id: fig.facts.4
+  kind: label
+  src: print about 2.79 h, 88.9 g (model estimate)
+  tgt: Druck etwa 2,79 h, 88,9 g (Modellschätzung)
+- id: fig.facts.5
+  kind: label
+  src: 'grown-up: page 2 first'
+  tgt: ''
+- id: fig.facts.6
+  kind: label
+  src: 'top-up: one disc magnet; builds on: measure and compare'
+  tgt: 'Zukauf: ein Scheibenmagnet; baut auf: messen und vergleichen'
+- id: fig.guess-a.1
+  kind: label
+  src: 1 tile
+  tgt: 1 Platte
+- id: fig.guess-a.2
+  kind: label
+  src: 2 tiles
+  tgt: 2 Platten
+- id: fig.guess-a.3
+  kind: label
+  src: 4 tiles
+  tgt: 4 Platten
+- id: fig.guess-b.1
+  kind: label
+  src: 1 tile
+  tgt: 1 Platte
+- id: fig.guess-b.2
+  kind: label
+  src: 2 tiles
+  tgt: 2 Platten
+- id: fig.guess-b.3
+  kind: label
+  src: 4 tiles
+  tgt: 4 Platten
+- id: fig.guess-c.1
+  kind: label
+  src: 1 tile
+  tgt: 1 Platte
+- id: fig.guess-c.2
+  kind: label
+  src: 2 tiles
+  tgt: 2 Platten
+- id: fig.guess-c.3
+  kind: label
+  src: 4 tiles
+  tgt: 4 Platten
+- id: fig.parts-7.1
+  kind: label
+  src: ×1 rim frame
+  tgt: ×1 Rahmen
+- id: fig.parts-7.2
+  kind: label
+  src: ×1 card square
+  tgt: ×1 Kartonquadrat
+- id: fig.parts-7.3
+  kind: label
+  src: ×6 card walls
+  tgt: ×6 Kartonwände
+- id: fig.parts-7.4
+  kind: label
+  src: tape
+  tgt: Klebeband
+- id: fig.parts-7.5
+  kind: label
+  src: a pencil
+  tgt: ein Bleistift
+- id: fig.step-1.1
+  kind: label
+  src: ×1 rim frame
+  tgt: ×1 Rahmen
+- id: fig.step-10.1
+  kind: label
+  src: ×1 tile
+  tgt: ×1 Platte
+- id: fig.step-11.1
+  kind: label
+  src: runner R
+  tgt: Läufer R
+- id: fig.step-12.1
+  kind: label
+  src: dots up
+  tgt: Punkte oben
+- id: fig.step-12.2
+  kind: label
+  src: see-through frame
+  tgt: Rahmen durchsichtig
+- id: fig.step-13.1
+  kind: label
+  src: 2 tiles
+  tgt: 2 Platten
+- id: fig.step-14.1
+  kind: label
+  src: 4 tiles
+  tgt: 4 Platten
+- id: fig.step-2.1
+  kind: label
+  src: ×1 card square
+  tgt: ×1 Kartonquadrat
+- id: fig.step-3.1
+  kind: label
+  src: a pencil
+  tgt: ein Bleistift
+- id: fig.step-4.1
+  kind: label
+  src: ×6 card walls · tape
+  tgt: ×6 Wände · Band
+- id: fig.step-5.1
+  kind: label
+  src: capsule C
+  tgt: Kapsel C
+- id: fig.step-6.1
+  kind: label
+  src: dots up
+  tgt: Punkte oben
+- id: fig.step-6.2
+  kind: label
+  src: see-through frame
+  tgt: Rahmen durchsichtig
+- id: fig.step-7.1
+  kind: label
+  src: my guess
+  tgt: meine Vermutung
+- id: fig.step-8.1
+  kind: label
+  src: one at a time
+  tgt: einzeln
+- id: fig.step-9.1
+  kind: label
+  src: 1 tile
+  tgt: 1 Platte
+- id: fig.step-9.2
+  kind: label
+  src: 2 tiles
+  tgt: 2 Platten
+- id: fig.step-9.3
+  kind: label
+  src: 4 tiles
+  tgt: 4 Platten
+- id: fig.step-9.4
+  kind: label
+  src: my guess
+  tgt: meine Vermutung
+- id: fig.why.1
+  kind: label
+  src: 'short gap: it follows'
+  tgt: 'kurzer Abstand: folgt'
+- id: fig.why.2
+  kind: label
+  src: 'long gap: it stays'
+  tgt: 'langer Abstand: bleibt'

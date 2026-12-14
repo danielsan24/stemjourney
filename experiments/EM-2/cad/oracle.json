@@ -1,0 +1,41 @@
+{
+ "water_fill": 200,
+ "wand_far": 2.0,
+ "tick": 10,
+ "_note": "physics numbers from experiments/EM-2/model.py at nominal (expected.md for the ranges); model estimates, not bench-tested",
+ "fill_depth_mm": 17.7,
+ "r_wand_equal_cm": 28.1,
+ "defl_far_deg": 0.16,
+ "defl_near_deg": 81.3,
+ "spread_3_nominal_deg": 4.2,
+ "return_margin_nominal_x": 27.2,
+ "reading": "the rim tick next to the dot end of the float, read from straight above the dot, to the nearest 10 deg tick",
+ "eye_position": "straight above the dot end, looking down (named point 'eye' in features.json)",
+ "profile_float_A_far": [
+  "half-turn nudge",
+  "swings back",
+  "rests on the same tick (+-1 tick)"
+ ],
+ "profile_float_B": [
+  "half-turn nudge",
+  "stays turned round"
+ ],
+ "profile_float_A_wand_near": [
+  "turns towards the wand",
+  "rests pointing at the wand"
+ ],
+ "cer_evidence": {
+  "float_A_return": "same tick +-1 after each of 3 nudges",
+  "float_B_return": "stays where turned",
+  "wand_equal_pull_cm": 28.1,
+  "wand_shelf_pull_off_deg": 0.16
+ },
+ "clip_range_mm": [
+  30.0,
+  55.0
+ ],
+ "channel_mm": {
+  "length": 58.0,
+  "width": 12.5
+ }
+}

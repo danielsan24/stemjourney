@@ -1,0 +1,119 @@
+[
+ {
+  "id": "trough",
+  "name": "trough",
+  "qty": 1,
+  "bbox_mm": [
+   157.4,
+   110.0,
+   18.0
+  ],
+  "min_wall_mm": 1.2,
+  "role": "frame: holds about 50 ml water to the fill line; sockets for the uprights",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "fill-line rib inside both long walls (flat top at 12 mm of water)",
+   "crossed-out cup and fork (not for food), 10.8 mm, cut 0.6 mm in the top of the left foot"
+  ],
+  "print_face": "bottom (with feet) on the bed, open top up; no supports, no brim",
+  "watertight": "must hold water: 1.2 mm walls and floor with no hole; wall loops 3 (about 1.3 mm of perimeters, so the wall is all perimeter), 6 bottom shell layers (floor all solid); leak test after printing",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 6,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "white PLA"
+  }
+ },
+ {
+  "id": "upright",
+  "name": "upright",
+  "qty": 2,
+  "bbox_mm": [
+   14.0,
+   129.2,
+   3.0
+  ],
+  "min_wall_mm": 3.0,
+  "role": "frame: carries the top bar; mm scale 0-100 on its front face",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "mm scale: 0.5 mm ticks every 1 mm from both edges (1.5 / 2.5 / 3 mm long), numbers 0-100 every 10, 3 mm tall, cut 0.6 mm"
+  ],
+  "print_face": "back face on the bed, scale up; no supports",
+  "watertight": "no (never in the water)",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 6,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "white PLA"
+  }
+ },
+ {
+  "id": "top_bar",
+  "name": "top bar",
+  "qty": 1,
+  "bbox_mm": [
+   160.0,
+   10.0,
+   3.0
+  ],
+  "min_wall_mm": 3.4,
+  "role": "frame: five clip places on two tenons",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "place numbers 1-5, 4 mm tall, cut 0.6 mm, right of each place"
+  ],
+  "print_face": "underside on the bed, numbers up",
+  "watertight": "no",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 6,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "white PLA"
+  }
+ },
+ {
+  "id": "strip_clip",
+  "name": "clip",
+  "qty": 5,
+  "bbox_mm": [
+   32.0,
+   16.15,
+   12.0
+  ],
+  "min_wall_mm": 1.75,
+  "role": "clip: holds a paper strip; two notches on the bar (normal / 5 mm lower)",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "down-arrow, 3.2 mm, cut 0.6 mm by the notch that hangs the clip 5 mm lower"
+  ],
+  "print_face": "side on the bed (E profile flat), arrow up; no supports",
+  "watertight": "no (above the water)",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 6,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "white PLA"
+  }
+ }
+]

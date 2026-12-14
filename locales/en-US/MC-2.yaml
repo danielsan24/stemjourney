@@ -1,0 +1,41 @@
+meta:
+  lang: en-US
+  locale: en-US
+  note: single-unit overrides of the word table (locales/en-US/shared.yaml) for words with two meanings and for labels that need a line break; the rest of the booklet uses the table
+  stage: passed
+  revised: true
+  read_aloud: false
+  judged: 'T, R, F (judges/JUDGES_L10N.md, Variant editions); verdicts judges/verdicts/en-US/MC-2/; rounds: T 3, R 3, F 3'
+units:
+- id: c.p19.caption
+  kind: caption
+  src: 'Back at Rosa''s flat. Pia fits an egg cam: it waits, then lifts.'
+  tgt: 'Back at Rosa''s apartment. Pia fits an egg cam: it waits, then lifts.'
+  note: 'en-US override: ''flat'' means an apartment here; elsewhere ''flat'' means not bumpy, so it is not in the word table'
+- id: signora-rosa-s-flat-the-wind.caption
+  kind: caption
+  src: Rosa's flat
+  tgt: Rosa's apartment
+  note: 'en-US override: as c.p19.caption'
+- id: s.p02.11
+  kind: para
+  src: '**Clean-up (5 min):** all in the pot; broken bits: bin.'
+  tgt: '**Clean-up (5 min):** all in the cup; broken bits: toss.'
+  note: 'en-US override: ''bin'' as a verb with no object'
+- id: fig.kit.11
+  kind: label
+  src: A3 journey
+  tgt: 11 x 17 in
+  note: 'en-US override: kit tile label: ''A3 journey'' becomes ''11 x 17 in'' (+ ''map'' on the next line); the table''s ''11 x 17 in (Tabloid) journey'' does not fit the tile'
+- id: fig.kit.9
+  kind: label
+  src: + lid or film
+  tgt: + lid or wrap
+  note: 'en-US override: ''film'' alone (cling film) on a kit label: ''wrap'' (plastic wrap; page 2''s text says ''a lid or plastic wrap''); ''plastic wrap'' runs into the next tile'
+- id: s.p02.02
+  kind: para
+  src: '**Printed (size M):** 12 parts, about 69 g; spares only if page 8 asks. **From home, needed:** nothing. **Nice to have** (see the pictures): paper dancer, yoghurt pot with a lid or cling film, journey
+    map (`dist/pdf-a3/journey_map.pdf`, once for the year: A3 or 2 × A4 taped). **Top-up:** none.'
+  tgt: '**Printed (size M):** 12 parts, about 69 g; spares only if page 8 asks. **From home, needed:** nothing. **Nice to have** (see the pictures): paper dancer, yogurt cup with a lid or plastic wrap,
+    journey map (`dist/en-US/pdf-tabloid/journey_map.pdf`, once for the year: 11 x 17 in (Tabloid) or 2 × Letter taped). **Top-up:** none.'
+  note: 'en-US override (closing-gaps Task 4 step 6): the journey-map path points to the en-US map (11 x 17 in); every other word is the word table''s'

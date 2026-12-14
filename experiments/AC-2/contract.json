@@ -1,0 +1,1254 @@
+{
+ "item": "AC-2",
+ "title": "Stretch a Note",
+ "station": 16,
+ "next_station": 17,
+ "panels": 20,
+ "contract_note": "stage 1 run 5 (s1r5-AC-2, 2026-12-04). One board (start post, slots 90/60/30, post A and post B) and one bridge; a household rubber band and an empty cardboard box. Zero for every length: the middle of the start post. Estimates only: no CAD, nothing bench-tested. Stage 2B (s2b-r5-AC-2): grown-up stretches the band on and takes it off (orchestrator's limit, not GUIDANCE); steps renumbered (Try it 1: 6-9, Try it 2: 10-20); glossary, recall and science sentences fitted to the reading caps.",
+ "concept": "A plucked, stretched rubber band makes a note, and the shorter the part that wobbles, the higher the note.",
+ "variable": "the length of the plucked part: the bridge in slot 90, 60 or 30 (mm from the start post to the bridge's top edge)",
+ "explorers_question": "What sets the note of a stretched rubber band?",
+ "answer": {
+  "statement": "The shorter the plucked part, the higher the note: slot 90, then 60, then 30 goes up, and slot 30 (half of 60) sounds about the same note as 60, only higher.",
+  "tokens": [
+   "(?i)\\bshorter\\b[^.]{0,40}\\bhigher\\b",
+   "(?i)\\bhigher\\b[^.]{0,40}\\bshorter\\b",
+   "(?i)\\blonger\\b[^.]{0,40}\\blower\\b",
+   "(?i)\\blower\\b[^.]{0,40}\\blonger\\b",
+   "(?i)\\b(slot )?30\\b[^.]{0,30}\\b(is|was|sounds?|sounded|gives|gave|plays|played) (the )?highest\\b",
+   "(?i)\\b(slot )?90\\b[^.]{0,30}\\b(is|was|sounds?|sounded|gives|gave|plays|played) (the )?lowest\\b",
+   "(?i)\\b90, (then )?60, (then )?30\\b[^.]{0,30}\\b(goes|go|went) up\\b",
+   "(?i)\\bhighest (note )?(at|in|with) (slot )?30\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bwobbles? faster\\b",
+   "(?i)\\bfaster wobbl",
+   "(?i)\\bvibrat\\w* faster\\b",
+   "(?i)\\bfrequency\\b",
+   "(?i)\\bhalf the length\\b[^.]{0,40}\\b(twice|double)",
+   "(?i)\\boctave\\b",
+   "(?i)\\bwobbles per second\\b"
+  ],
+  "symbols": [
+   "notes-going-up",
+   "card-filled",
+   "wiggle-fast",
+   "wiggle-slow"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the board on the box, the band hooked on the start post and post A, the bridge going into slot 90, 60 and 30, a finger plucking the part between the start post and the bridge, an empty results card. No note signs that say higher or lower, no wiggle sizes, except in the upside-down What to expect box"
+ },
+ "story_need": {
+  "problem": "Signora Rosa sings the Going-up song to the little ones every time the lift goes up: three notes that go up. Her voice is tired, and she wants to play the three notes on one rubber band. Which slot plays the first note, which the second and which the third?",
+  "resolved_by": "the child's results card: slot 90, then 60, then 30 goes up",
+  "resolution_page": 12,
+  "resolution_regex": "(?is)\\b90\\b.{0,60}\\b60\\b.{0,60}\\b30\\b.{0,200}\\bGoing-up song\\b|\\bGoing-up song\\b.{0,200}\\b90\\b.{0,60}\\b60\\b.{0,60}\\b30\\b",
+  "setups": [
+   {
+    "id": "three_notes",
+    "regex": "(?i)\\bthree notes\\b",
+    "page": 4
+   },
+   {
+    "id": "going_up_song",
+    "regex": "(?i)\\bGoing-up song\\b",
+    "page": 4
+   },
+   {
+    "id": "slots",
+    "regex": "(?i)\\b90, 60 and 30\\b",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "mira",
+   "guess": "lower",
+   "reason": "30 is a smaller number",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: lower"
+  },
+  {
+   "who": "pia",
+   "guess": "the same",
+   "reason": "it is the same band",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: the same"
+  },
+  {
+   "who": "teo",
+   "guess": "higher",
+   "reason": "little things squeak",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)My guess: higher"
+  }
+ ],
+ "guess_question": {
+  "text": "Move the bridge from slot 90 to slot 30. Will the note be higher, lower or the same?",
+  "page": 6
+ },
+ "recall": {
+  "sentence": "Air inside a straw shook back and forth to make its note.",
+  "regex": "(?i)Air inside a straw shook back and forth to make its note",
+  "page": 5,
+  "who": "mira",
+  "rests_on": "AC-1 (straws that sing)"
+ },
+ "next_pull": {
+  "question": "What sets how fast a swing goes back and forth?",
+  "page": 12,
+  "towards": "AC-3"
+ },
+ "parts": [
+  {
+   "id": "board",
+   "name": "board",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note": "flat plate 168 x 58 x 5 mm (posts 12.7 mm high), lies on the box, top face up, start post on the child's left; start post (its middle is the zero), three through slots at 30, 60 and 90 mm from the zero (the bridge's top edge stands over each slot's middle line); post A at 120 mm (10 mm towards the far side) and post B at 150 mm (10 mm towards the child) from the zero, along the board; each post an 8 mm neck, 9 mm high, for the band, under a 12 mm cap with a 42 degree lip that keeps the band from riding up; a root rib on the front of each post, towards the bridge (posts A and B 3.2 x 5 x 5 mm, start post 2.4 x 3 x 3 mm), between the band's two strands, never under the band; numbers 0, 30, 60, 90 and letter B cut in a row on the child's side, letter A beside post A; marks 60 and 90 for the band check are the slot numbers. As built: cad/parts.json, cad/features.json"
+  },
+  {
+   "id": "bridge",
+   "name": "bridge",
+   "qty": 1,
+   "role": "moving (sets the plucked length)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note": "upright fin 44 x 3.6 mm, standing 21.5 mm above the board, with a foot (28 x 4.5 mm) that drops into a slot; its two ends rest on the board; top edge 20 mm above the board: a groove 34 mm wide and 1.5 mm deep for both sides of the band; letter M on one face; goes in either way round. As built: cad/parts.json"
+  }
+ ],
+ "variants": [
+  {
+   "id": "bridge_s",
+   "name": "bridge S",
+   "for": "the bridge is tight in a slot",
+   "fix_regex": "(?i)bridge S",
+   "file": "bridge_S",
+   "note": "foot 0.15 mm thinner (3.45 mm in a 3.80 mm slot); letter S on its face; on fit_variants.3mf; help row: the bridge won't go in (fit: tight)"
+  }
+ ],
+ "variants_note": "A loose slot is fixed with a folded strip of paper (no variant; help row: the bridge leans or falls over). The board has no variant. As built: cad/variants.json",
+ "home": {
+  "needed": [
+   {
+    "item": "rubber bands",
+    "qty": "1, about 6 to 9 cm long laid flat (most office bands), at most 8 mm wide, with no nicks or cracks; laid flat, not stretched, with one end touching the start post, its other end lies between mark 60 and mark 90 (band check)"
+   },
+   {
+    "item": "cardboard",
+    "qty": "1 empty box (tissue, cereal or shoe box), at least as long as the board, on its biggest side: it makes the note loud enough to compare"
+   }
+  ],
+  "nice": [
+   {
+    "item": "rubber bands",
+    "why": "1 spare (if one snaps)"
+   },
+   {
+    "item": "paper",
+    "why": "a scrap (a strip for a loose slot)"
+   },
+   {
+    "item": "pencil",
+    "why": "write (or say)"
+   },
+   {
+    "item": "journey map, A3 or 2 × A4",
+    "why": "mark circle 16"
+   },
+   {
+    "item": "coloured pencils or markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "slot_90",
+   "what": "start post middle (zero) to the bridge's top edge, slot 90",
+   "unit": "mm",
+   "planned": 90,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)three slots: (\\d+), 60 and 30",
+   "page": 7
+  },
+  {
+   "id": "slot_60",
+   "what": "zero to the bridge's top edge, slot 60",
+   "unit": "mm",
+   "planned": 60,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)three slots: 90, (\\d+) and 30",
+   "page": 7
+  },
+  {
+   "id": "slot_30",
+   "what": "zero to the bridge's top edge, slot 30 (half of slot 60)",
+   "unit": "mm",
+   "planned": 30,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)three slots: 90, 60 and (\\d+)",
+   "page": 7
+  },
+  {
+   "id": "band_short",
+   "what": "band check, shortest allowed flat length (zero to the band's far end, laid flat): mark 60 on the board",
+   "unit": "mm",
+   "planned": 60,
+   "tolerance": 2,
+   "booklet_regex": "(?i)between mark (\\d+) and mark 90",
+   "page": 2
+  },
+  {
+   "id": "band_long",
+   "what": "band check, longest allowed flat length: mark 90",
+   "unit": "mm",
+   "planned": 90,
+   "tolerance": 2,
+   "booklet_regex": "(?i)between mark 60 and mark (\\d+)",
+   "page": 2
+  },
+  {
+   "id": "band_width",
+   "what": "widest band the post neck takes (neck 9 mm)",
+   "unit": "mm",
+   "planned": 8,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)at most (\\d+) mm wide",
+   "page": 2
+  },
+  {
+   "id": "ear_distance",
+   "what": "listening position: the child's ear from the board, face above the board, never in line with the band's ends",
+   "unit": "cm",
+   "planned": 30,
+   "tolerance": 10,
+   "booklet_regex": "(?i)ear about (\\d+) cm from the board",
+   "page": 9
+  },
+  {
+   "id": "mass",
+   "what": "printed mass, all parts",
+   "unit": "g",
+   "planned": 35,
+   "tolerance": 8,
+   "booklet_regex": "(?i)about [\\d.]+ h, (\\d+) g",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "a dull thup, no note (designed productive failure: plucked before the bridge is in)",
+   "recovery": "keep that result; the band is lying on the board and needs room to wobble; check it sits on top of the bridge",
+   "fix_regex": "(?i)It needs room to wobble\\. Check it sits on top of the bridge"
+  },
+  {
+   "symptom": "a buzz",
+   "recovery": "both sides of the band in the groove on top of the bridge; a loose bridge: fold a strip of paper into the slot",
+   "fix_regex": "(?i)Put both sides of the band in the groove on top of the bridge"
+  },
+  {
+   "symptom": "a floppy, low note at every slot",
+   "recovery": "the band is too long: a grown-up (one hand on the board, the child's face and eyes away) takes it off post A, holding its end, and puts on a checked band: laid flat, not stretched, one end touching the start post, its other end between mark 60 and mark 90",
+   "fix_regex": "(?i)its other end between mark 60 and mark 90"
+  },
+  {
+   "symptom": "the bridge falls over or wobbles (loose fit; a slight lean is fine)",
+   "recovery": "fold a strip of paper into the slot",
+   "fix_regex": "(?i)Fold a strip of paper into the slot"
+  },
+  {
+   "symptom": "the bridge will not go in (tight fit)",
+   "recovery": "never force it; a grown-up prints the bridge S before the next session",
+   "fix_regex": "(?i)print the bridge S"
+  },
+  {
+   "symptom": "the band slips up a post",
+   "recovery": "stop plucking; a grown-up (one hand on the board, the child's face and eyes away) pushes it back down to the foot of the post, under its wide top",
+   "fix_regex": "(?i)A grown-up pushes it back down to the foot of the post"
+  },
+  {
+   "symptom": "cannot tell which note is higher",
+   "recovery": "same small pull, one note right after the other, three times; a second listener; louder is not higher",
+   "fix_regex": "(?i)Louder is not the same as higher"
+  },
+  {
+   "symptom": "a band has a nick or a crack, or snaps",
+   "recovery": "stop; hands back, face and eyes away, an arm's length back; a grown-up takes the band off post A first, holding its end, or picks up the pieces; bin it; the grown-up gives the checked spare (no checked spare: stop for today) and stretches it on, one hand on the board",
+   "fix_regex": "(?i)Put it in the bin\\. Ask a grown-up for the checked spare"
+  },
+  {
+   "symptom": "a post or the bridge cracks, bends or breaks off",
+   "recovery": "stop; a grown-up takes the band off post A first, holding its end; band already off: the grown-up picks up the band and every broken bit and bins the broken bits; put the parts away; a new part is printed before the next session",
+   "fix_regex": "(?i)A grown-up takes the band off post A first, holding its end"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12 (in the who's-who picture, not drawn yet)"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential: up to page 13",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)Pause\\? After the first note at slot 90",
+   "why": "judge N"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-?\\s?up job",
+   "why": "judge F, GUIDANCE 7.1"
+  },
+  {
+   "id": "printer_away",
+   "page": 2,
+   "regex": "(?i)children stay away from the running printer",
+   "why": "judge F, GUIDANCE 7.1"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/AC-2/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?is)Test fit \\(2 min\\), right after printing.{0,200}slot 90(?=.{0,120}\\b60\\b)(?=.{0,120}\\b30\\b)",
+   "why": "judge N/K: every slot the bridge uses"
+  },
+  {
+   "id": "no_force",
+   "page": 2,
+   "regex": "(?i)never force, cut or sand it",
+   "why": "judge F: no blade, no sanding"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "band_check",
+   "page": 2,
+   "regex": "(?is)Band check \\(2 min\\), the day before.{0,200}no nicks, cracks or sticky patches.{0,200}between mark 60 and mark 90",
+   "why": "LESSONS 57: the household item that sets the stretch; judge F: an old band snaps"
+  },
+  {
+   "id": "spare_band",
+   "page": 2,
+   "regex": "(?i)Keep one spare band, checked the same way",
+   "why": "judge B/K: spares are Nice to have, checked like the first"
+  },
+  {
+   "id": "session_setup",
+   "page": 3,
+   "regex": "(?i)Session day, set-up",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "judge F, GUIDANCE 7.3"
+  },
+  {
+   "id": "you_do",
+   "page": 3,
+   "regex": "You do:",
+   "why": "GUIDANCE 7.3 who does what"
+  },
+  {
+   "id": "child_does",
+   "page": 3,
+   "regex": "The child does:",
+   "why": "GUIDANCE 7.3 who does what"
+  },
+  {
+   "id": "band_snap",
+   "page": 3,
+   "regex": "(?i)A stretched band can snap or fly off",
+   "why": "GUIDANCE 7.1: anything that spins or flies is guarded and never aimed at a person"
+  },
+  {
+   "id": "faces_above",
+   "page": 3,
+   "regex": "(?i)Faces stay above the board, never in line with the band's ends",
+   "why": "judge F: a snapping band"
+  },
+  {
+   "id": "small_pull",
+   "page": 3,
+   "regex": "(?i)Pluck with a small sideways pull; never pull the band back and let it go",
+   "why": "judge F: no catapult"
+  },
+  {
+   "id": "never_aim",
+   "page": 3,
+   "regex": "(?i)Never aim a band at anyone",
+   "why": "GUIDANCE 7.1: never aimed at a person"
+  },
+  {
+   "id": "hook_hands",
+   "page": 3,
+   "regex": "(?i)You stretch the band on and take it off: one hand holds the board and the other hand holds the band end until it sits at the foot of the post",
+   "why": "LESSONS 53 who holds what; orchestrator's limit (s2b-r5-AC-2 prompt, not GUIDANCE): the grown-up stretches the band on and takes it off"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)Check before every session:(?=[^.]*posts)(?=[^.]*bridge)(?=[^.]*band)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)A broken bit: bin it straight away",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*band)(?=[^.]*post)(?=[^.]*bridge)",
+   "why": "GUIDANCE 7.3; LESSONS 54: every part that holds load (band, posts, bridge)"
+  },
+  {
+   "id": "under3",
+   "page": 3,
+   "regex": "(?i)Younger children in the house \\(under 3\\):(?=[^.]*rubber bands are a choking hazard)",
+   "why": "GUIDANCE 7.3; judge F13"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)Every printed part is bigger than 30 mm; there are no small printed parts",
+   "why": "GUIDANCE 7.1 small parts"
+  },
+  {
+   "id": "story_hazards",
+   "page": 3,
+   "regex": "(?i)In the story,(?=[^.]*printer)(?=[^.]*face above the board)",
+   "why": "GUIDANCE 7.3 story-world hazards"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)Clean-up \\(2 min\\), straight after the session:(?=[^.]*post A first)",
+   "why": "BUILDER rule 17; take the stretch off first"
+  },
+  {
+   "id": "keep_parts",
+   "page": 3,
+   "regex": "(?i)Keep the board, the bridge and the band together",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "explain_first",
+   "page": 3,
+   "regex": "(?i)let the child explain first",
+   "why": "judge N"
+  },
+  {
+   "id": "link_back",
+   "page": 3,
+   "regex": "(?i)Link back:",
+   "why": "judge N/H"
+  },
+  {
+   "id": "supervision_7",
+   "page": 7,
+   "regex": "(?i)A grown-up stays with you",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "snap_7",
+   "page": 7,
+   "regex": "(?i)A stretched band can snap or fly off",
+   "why": "12a repeat"
+  },
+  {
+   "id": "faces_7",
+   "page": 7,
+   "regex": "(?i)Keep your face above the board, never in line with the band's ends",
+   "why": "12a repeat"
+  },
+  {
+   "id": "pluck_7",
+   "page": 7,
+   "regex": "(?i)Pluck with a small sideways pull; never pull the band back and let it go",
+   "why": "12a repeat"
+  },
+  {
+   "id": "aim_7",
+   "page": 7,
+   "regex": "(?i)Never aim a band at anyone",
+   "why": "12a repeat"
+  },
+  {
+   "id": "hold_board_7",
+   "page": 7,
+   "regex": "(?i)A grown-up stretches the band to post A, one hand on the board",
+   "why": "LESSONS 53; orchestrator's limit: the grown-up stretches the band on"
+  },
+  {
+   "id": "try_first",
+   "page": 8,
+   "regex": "(?i)Try it:",
+   "why": "GUIDANCE 3.1 designed failure met first"
+  },
+  {
+   "id": "say_or_write",
+   "page": 8,
+   "regex": "(?i)Say what you hear, or write it",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "faces_8",
+   "page": 8,
+   "regex": "(?i)Keep your face above the board",
+   "why": "12a repeat"
+  },
+  {
+   "id": "pluck_8",
+   "page": 8,
+   "regex": "(?i)Pluck with a small sideways pull; never pull the band back and let it go",
+   "why": "12a repeat"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 8,
+   "regex": "(?i)If it doesn't work",
+   "why": "judge K"
+  },
+  {
+   "id": "stop_8",
+   "page": 8,
+   "regex": "(?i)A post or the bridge cracks, bends or breaks off\\?\\W{0,4}Stop",
+   "why": "GUIDANCE 7.3 stop condition, repeated where the family needs it"
+  },
+  {
+   "id": "snapped_8",
+   "page": 8,
+   "regex": "(?i)A band has a nick or a crack, or snaps\\?\\W{0,4}Stop",
+   "why": "judge F"
+  },
+  {
+   "id": "faces_9",
+   "page": 9,
+   "regex": "(?i)Keep your face above the board, never in line with the band's ends",
+   "why": "12a repeat"
+  },
+  {
+   "id": "pluck_9",
+   "page": 9,
+   "regex": "(?i)Pluck with a small sideways pull; never pull the band back and let it go",
+   "why": "12a repeat"
+  },
+  {
+   "id": "how_to_listen",
+   "page": 9,
+   "regex": "(?i)How to listen:(?=[^.]*between the start post and the bridge)",
+   "why": "the plucked part, from the zero"
+  },
+  {
+   "id": "ear_distance",
+   "page": 9,
+   "regex": "(?i)ear about 30 cm from the board",
+   "why": "listening position is a contract measurement"
+  },
+  {
+   "id": "fair_test",
+   "page": 9,
+   "regex": "(?i)Fair test:",
+   "why": "GUIDANCE 4, since FL-1"
+  },
+  {
+   "id": "three_times",
+   "page": 9,
+   "regex": "(?i)Play each pair three times, one note right after the other",
+   "why": "fair test, repeated trials; model: best of three"
+  },
+  {
+   "id": "hold_board_9",
+   "page": 9,
+   "regex": "(?i)Holding the board, move the bridge to slot 60",
+   "why": "LESSONS 53"
+  },
+  {
+   "id": "expect",
+   "page": 10,
+   "regex": "(?i)What to expect \\(grown-up only",
+   "why": "judge K; answer only in the adult box"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)Guess first",
+   "why": "BUILDER rule 3"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)Air inside a straw shook back and forth to make its note",
+   "why": "BUILDER rule 9; judge H"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)Show someone",
+   "why": "judge C"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 16",
+   "why": "station 16 (tools/ids.py)"
+  },
+  {
+   "id": "try_too_safety",
+   "page": 13,
+   "regex": "(?is)Try this too.{0,400}Keep your face above the board, never in line with the band's ends(?=.{0,300}small sideways pull; never pull the band back and let it go)",
+   "why": "Try this too repeats its own safety lines (run 5 script-review lesson)"
+  },
+  {
+   "id": "try_too_hold",
+   "page": 13,
+   "regex": "(?i)A grown-up holds the board with one hand\\. With the other, the grown-up moves the band end from post A to post B",
+   "why": "LESSONS 53; orchestrator's limit: the grown-up stretches the band on"
+  },
+  {
+   "id": "eyes_away_7",
+   "page": 7,
+   "regex": "(?i)keep your face and eyes away, an arm's length back",
+   "why": "orchestrator's limit (s2b-r5-AC-2 prompt): faces and eyes stay away from the band while it is stretched"
+  },
+  {
+   "id": "eyes_away_13",
+   "page": 13,
+   "regex": "(?i)keep your face and eyes away, an arm's length back",
+   "why": "orchestrator's limit: Try this too moves the band to post B"
+  },
+  {
+   "id": "sit_long_side",
+   "page": 9,
+   "regex": "(?i)Sit at the long side of the board",
+   "why": "judge F: the band's ends never point at a face"
+  },
+  {
+   "id": "resume_9",
+   "page": 9,
+   "regex": "(?i)Back after a pause\\?",
+   "why": "retro R6 class H: the restart is written where the reader resumes"
+  },
+  {
+   "id": "stop_13",
+   "page": 13,
+   "regex": "(?i)Stop if(?=[^.]*band)(?=[^.]*post)",
+   "why": "retro R6 class A: Try this too is its own session with its own Stop line"
+  },
+  {
+   "id": "handoff_8",
+   "page": 8,
+   "regex": "(?i)Each time a grown-up takes the band off, puts one on or pushes it down:\\W{0,4}keep your hands back and your face and eyes away, an arm's length back\\. The grown-up keeps one hand on the board",
+   "why": "2C safety rows 4-5, LESSONS 53: the take-off / stretch-on line in full at the head of the page 8 help box"
+  },
+  {
+   "id": "pause_8",
+   "page": 8,
+   "regex": "(?i)Pause here\\? Keep your face and eyes away, an arm's length back: a grown-up, one hand on the board, takes the band off post A",
+   "why": "2C procedure row 5"
+  },
+  {
+   "id": "broken_off",
+   "page": 3,
+   "regex": "(?i)If the band has already come off, pick up the band and every broken bit",
+   "why": "2C safety row 1: a post that breaks off frees the band (CAD worst case about 49 N on post B)"
+  },
+  {
+   "id": "post_b_limit",
+   "page": 13,
+   "regex": "(?i)If the band is very hard to stretch to post B, or post B bends, leave it on post A",
+   "why": "2C safety row 3: post B with a short band is the CAD worst case"
+  },
+  {
+   "id": "try_too_setup",
+   "page": 13,
+   "regex": "(?i)A grown-up stretches a checked band from the start post to post A(?=[^.]*one hand on the board)",
+   "why": "2C procedure row 8, safety row 5"
+  },
+  {
+   "id": "try_too_cleanup",
+   "page": 13,
+   "regex": "(?i)When you finish, a grown-up takes the band off post A or post B first, holding its end",
+   "why": "2C safety row 5"
+  },
+  {
+   "id": "watcher",
+   "page": 13,
+   "regex": "(?i)They stand beside you, never at the ends of the board",
+   "why": "2C safety row 6"
+  },
+  {
+   "id": "fair_test_place",
+   "page": 9,
+   "regex": "(?i)Fair test:[^.]*always in the middle of the part between the start post and the bridge",
+   "why": "2C procedure rows 1-2: the pluck place moves with the bridge"
+  },
+  {
+   "id": "move_bridge",
+   "page": 9,
+   "regex": "(?i)How to move the bridge:",
+   "why": "2C procedure row 3"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-higher.svg",
+   "illustrations/guess-same.svg",
+   "illustrations/guess-lower.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover: the board on a box at the Hum Room table, a hand plucking, no note signs",
+    "explorers_question",
+    "facts: bands, difficulty 1, 40/50 min, about 1.1 h and 35 g, builds on AC-1"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed_row",
+    "nice_row",
+    "essential_optional",
+    "pause_point",
+    "printer_adult",
+    "printer_away",
+    "print_pack",
+    "clear_prints",
+    "test_fit",
+    "no_force",
+    "reprint_before_next",
+    "band_check",
+    "spare_band"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "session_setup",
+    "supervision",
+    "you_do",
+    "child_does",
+    "band_snap",
+    "faces_above",
+    "small_pull",
+    "never_aim",
+    "hook_hands",
+    "inspect",
+    "bin_broken",
+    "stop_condition",
+    "under3",
+    "small_parts",
+    "story_hazards",
+    "clean_up",
+    "keep_parts",
+    "ask_dont_tell",
+    "explain_first",
+    "link_back"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "panels 1-4: the lift goes up, Rosa sings the Going-up song (three notes that go up), her voice is tired; she asks for three notes on one rubber band"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "recall",
+    "panels 5-8: Hum Room, everyone named, Ines prints the board and the bridge, slots 90, 60 and 30"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "guess_first",
+    "panels 9-12: the guess question, three guesses, Guess-then-Go, hand-off"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "supervision_7",
+    "snap_7",
+    "faces_7",
+    "pluck_7",
+    "aim_7",
+    "parts strip (board x1, bridge x1, rubber band x1, box)",
+    "build steps 1-5 (steps 4-5 by a grown-up)",
+    "hold_board_7",
+    "three slots note",
+    "eyes_away_7"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "faces_8",
+    "pluck_8",
+    "try_first",
+    "Try it 1, steps 6-9",
+    "say_or_write",
+    "if_it_doesnt_work",
+    "9 help rows",
+    "stop_8",
+    "snapped_8"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "faces_9",
+    "pluck_9",
+    "how_to_listen",
+    "ear_distance",
+    "fair_test",
+    "three_times",
+    "Try it 2, steps 10-20",
+    "hold_board_9",
+    "results card",
+    "sit_long_side",
+    "resume_9"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "which slot gave the highest note",
+    "not sure yet",
+    "Rosa's Going-up song order",
+    "9-12 Logbook (half of 60, CER)",
+    "expect"
+   ],
+   "optional": [
+    "contrast picture: long part, slow wide wiggle; short part, fast tight wiggle (priority 1)"
+   ]
+  },
+  "11": {
+   "required": [
+    "panels 13-16: Teo's thup (band on the board), Pia lifts it onto the bridge, 90 then 60 then 30, Mira keeps her wrong guess (Best Wrong Guesses)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "panels 17-20: the Going-up song for Rosa (90, 60, 30), Teo's and Mira's why, the box makes it louder, not higher; Next Pull: a swing"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "mark_map",
+    "show_someone",
+    "science: two diagrams, why (6-8 and 9-12)",
+    "Try this too: choose your own tune (6-8 choice); post B, the same slot (both bands)",
+    "try_too_safety",
+    "try_too_hold",
+    "eyes_away_13",
+    "stop_13"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "everyday life: 4 tiles",
+    "activity S (PAGE12_ROTATION row 16): spot the differences between two concerts"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "slot positions 90, 60, 30 mm from the start post's middle to the bridge's top edge",
+   "used_in": [
+    "page 2 test fit",
+    "page 5 panel",
+    "page 7 three slots note",
+    "page 8 steps 7-9",
+    "page 9 steps 10-20 and card",
+    "page 10 Rosa's order, Logbook (half of 60), expect",
+    "page 12 resolution",
+    "page 13 Try this too",
+    "model.py INPUTS L90, L60, L30"
+   ]
+  },
+  {
+   "quantity": "slot numbers 60 and 90 as the band-check marks; post A at 120 and post B at 150 from the zero (along the board; A 10 mm to the far side, B 10 mm to the child's side); post neck 8 mm across and 9 mm high under a 12 mm lipped cap",
+   "used_in": [
+    "page 2 Needed row and band check",
+    "page 8 help row (floppy note)",
+    "model.py INPUTS xA, xB, post_d; band range table",
+    "page 8 help row (the band slips up a post: back to the foot, under the post's top)"
+   ]
+  },
+  {
+   "quantity": "bridge top edge (groove floor) 20 mm above the board; band seat at the post foot (it can climb at most to the lip, 8.7 mm)",
+   "used_in": [
+    "page 8 Try it 1 (thup without the bridge, note with it)",
+    "model.py INPUTS crest, seat"
+   ]
+  },
+  {
+   "quantity": "bridge foot 3.6 mm in a 3.80 mm slot (location fit), bridge S foot 3.45 mm; letters M / S on the bridges; the bridge's ends rest on the board",
+   "used_in": [
+    "page 2 test fit",
+    "page 8 help rows (paper strip, bridge S)"
+   ]
+  },
+  {
+   "quantity": "mass and print time (CAD model estimate 34.9 g, 1.12 h: cad/oracle.json mass_g, print_h)",
+   "used_in": [
+    "page 1 facts",
+    "page 2 Times"
+   ]
+  },
+  {
+   "quantity": "plates: 1 on a 220 mm bed, 1 on a 180 mm bed (dist/print/AC-2/)",
+   "used_in": [
+    "page 2 print_pack"
+   ]
+  }
+ ],
+ "glossary": {
+  "rubber band (band)": [
+   "elastic",
+   "elastic band"
+  ],
+  "bridge": [
+   "fret",
+   "stopper",
+   "block",
+   "saddle"
+  ],
+  "start post": [
+   "peg",
+   "nut",
+   "anchor"
+  ],
+  "post A / post B": [
+   "peg",
+   "tuning peg"
+  ],
+  "slot": [
+   "notch",
+   "hole"
+  ],
+  "pluck": [
+   "twang",
+   "flick",
+   "ping"
+  ],
+  "note": [
+   "tone",
+   "pitch (6-8 text)",
+   "sound (for how high)"
+  ],
+  "higher / lower (how high the note is)": [
+   "squeakier",
+   "deeper"
+  ],
+  "the plucked part (the band between the start post and the bridge)": [
+   "the string length",
+   "the vibrating length (6-8)"
+  ],
+  "wobble (6-8) / vibrate (9-12)": [
+   "shake (except in the AC-1 recall)",
+   "jiggle",
+   "buzz (a buzz is a fault)"
+  ],
+  "box": [
+   "sound box",
+   "resonator",
+   "guitar"
+  ],
+  "board": [
+   "base",
+   "neck",
+   "plank"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before",
+   "regex": "(?i)printing is a grown-?\\s?up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing (2 min): the bridge into slot 90, 60 and 30",
+   "regex": "(?i)Test fit \\(2 min\\), right after printing"
+  },
+  {
+   "id": "band_check",
+   "when": "the day before (2 min): no nicks, cracks or sticky patches; flat length between mark 60 and mark 90; a checked spare",
+   "regex": "(?i)Band check \\(2 min\\), the day before"
+  },
+  {
+   "id": "setup",
+   "when": "session day, before the start (2 min)",
+   "regex": "(?i)Session day, set-up"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential: up to page 13"
+  },
+  {
+   "id": "pause_point",
+   "when": "after the first note at slot 90",
+   "regex": "(?i)Pause\\?"
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session (2 min): the band off post A first",
+   "regex": "(?i)Clean-up \\(2 min\\), straight after the session"
+  },
+  {
+   "id": "keep_parts",
+   "when": "after the session",
+   "regex": "(?i)Keep the board, the bridge and the band together"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "The band wobbles between the start post and the bridge. A shorter part wobbles faster, and faster wobbling sounds higher.",
+   "true_for": [
+    "slot 90",
+    "slot 60",
+    "slot 30"
+   ],
+   "false_for": [
+    "band lying on the board, no bridge (it rubs and does not wobble freely)"
+   ]
+  },
+  {
+   "id": "why_912",
+   "text": "A note is set by how many times each second the plucked part vibrates. With the same band at the same stretch, half the length vibrates about twice as often. That gives about the same note, one octave higher.",
+   "true_for": [
+    "slot 60 against slot 30"
+   ],
+   "false_for": [
+    "slot 90 against slot 60 (not half: higher, but not an octave)"
+   ]
+  },
+  {
+   "id": "louder",
+   "text": "The box makes the note louder, not higher. It wobbles along with the band and moves more air.",
+   "true_for": [
+    "every slot"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "tighter",
+   "text": "Stretching the band more, on post B, makes the same plucked part vibrate a little faster. So the note goes a little higher.",
+   "true_for": [
+    "every slot (about 3 to 5 semitones, model)"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "thup",
+   "text": "Lying on the board, the band rubs on it. It cannot wobble freely, so you hear a thup, not a note.",
+   "true_for": [
+    "no bridge"
+   ],
+   "false_for": [
+    "bridge in any slot"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 steps 4-5; page 9 'Back after a pause?'; page 13 Try this too set-up (stretch on) and its end (take off); page 3 clean-up and page 8 'Pause here?' (take off)",
+   "part": "rubber band stretched to post A (or B): about 2 N per side nominal, up to about 24 N per side and 49 N on a post with a short, wide band on post B (model estimate, cad/oracle.json loads_model_estimate)",
+   "load_off_by": "the grown-up (orchestrator's limit, not GUIDANCE): stretches the band on, holds its end until it sits at the foot of the post, and lets it go slack slowly when taking it off",
+   "hands_away": "the child's face and eyes stay away, an arm's length back, while the band is stretched on or taken off; faces above the board, never in line with the band's ends, while it is plucked",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 8 steps 7-8",
+   "part": "bridge pushed under the stretched band (the band presses down on the bridge, about 3.5 N nominal, model estimate)",
+   "load_off_by": "nobody: the band rests on the bridge; the finger lifts the band only while the bridge goes in",
+   "hands_away": "face above the board",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "alternative": {
+    "grown-up": 1,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 9 steps 11, 13, 16 and 18 (bridge moves; 'How to move the bridge') and page 13 Try this too (slot change)",
+   "part": "bridge lifted just out of one slot and slid along under the band into another (up to 36 N down on it, worst case; 3.5 N nominal)",
+   "load_off_by": "nobody",
+   "hands_away": "face above the board; the other hand holds the board",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "alternative": {
+    "grown-up": 1,
+    "child": 1
+   }
+  },
+  {
+   "where": "pages 8-9 every pluck; page 13 Try this too and Show someone",
+   "part": "band plucked with a small sideways pull",
+   "load_off_by": "the finger lets go after a small sideways pull, never pulled back like a catapult",
+   "hands_away": "the other hand on the board, face above it; a watcher beside the child, never at the board's ends",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 8 help rows: floppy band (band swap), band slips up a post (pushed down), nick or snap (band off, spare stretched on), post or bridge cracks, bends or breaks off (band off)",
+   "part": "band taken off post A first, put on, or pushed down while stretched",
+   "load_off_by": "the grown-up, one hand on the board, holds the band end and lets it go slack slowly (the rule at the head of the help box)",
+   "hands_away": "the child's hands back, face and eyes away, an arm's length back",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 13 Try this too: post A to post B",
+   "part": "band end moved from post A to post B (the CAD worst case with a short band: about 49 N on post B)",
+   "load_off_by": "the grown-up, one hand on the board; leaves it on post A if it is very hard to stretch or post B bends",
+   "hands_away": "the child's face and eyes away, an arm's length back",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 10 expect; page 12 resolution",
+   "text": "each shorter setting sounds higher: 90, then 60, then 30 goes up",
+   "model_output": "s90_60 = +6.8 semitones (5.9-7.5), s60_30 = +12.3 (11.3-13.1); 90 against 60 clear in 67.2 % of simulated homes on one try (0 % not visible), right way 99.6 % on one try and 100 % best of three",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 expect and Logbook; page 13 why (9-12)",
+   "text": "30 is about the same note as 60, only higher (one octave)",
+   "model_output": "s60_30 = 12.26 semitones at nominal; within 1 semitone of an octave in 94.3 % of homes, within 0.5 in 55.7 %: 'about'",
+   "result": "ok"
+  },
+  {
+   "where": "page 8 Try it 1, page 11 failure panels",
+   "text": "plucked before the bridge is in: a dull thup, no note; with the bridge: a note",
+   "model_output": "band on the board (height 1 mm) against a pluck swing of 2-8 mm: contact in every home; bridge in: middle 10.5 mm up, clears by 2.5 mm at the biggest swing",
+   "result": "ok"
+  },
+  {
+   "where": "page 13 Try this too",
+   "text": "post B, the same slot: a little higher; some children hear it as the same",
+   "model_output": "sAB = +4.0 semitones (3.1-4.9); clear 28 %, marginal 56 %, not visible 16 % of homes on one try; right way 95 % one try, 99 % best of three",
+   "result": "ok (marginal, said so)"
+  },
+  {
+   "where": "page 2 Needed row and band check",
+   "text": "band between mark 60 and mark 90 gives a ringing note and is not stretched too far",
+   "model_output": "stretch at post A, slot 90: 2.33 (F 60) to 1.56 (F 90); most stretch anywhere 2.79 (F 60, post B); every step the same at both edges (+6.8 / +12.2 st and +6.7 / +12.3 st)",
+   "result": "ok"
+  },
+  {
+   "where": "page 13 why (6-8), page 12 Teo's why",
+   "text": "a shorter part wobbles faster, and faster wobbling sounds higher",
+   "model_output": "f90 = 204 Hz, f30 = about 3x f90 (nominal, model): f grows as 1 / L at nearly the same stretch (stretch changes under 1 % between slots)",
+   "result": "ok"
+  },
+  {
+   "where": "page 12 and page 13",
+   "text": "the box makes it louder, not higher",
+   "model_output": "the box does not enter f (model physics: f depends on L, stretch and the rubber only)",
+   "result": "ok (physics, loudness not modelled)"
+  },
+  {
+   "where": "page 2 Times",
+   "text": "about 1.1 h, 35 g",
+   "model_output": "stage 2A CAD model estimate: oracle print_h 1.1, mass_g 35 (print_notes 34.9 g, 1.12 h), 1 plate",
+   "result": "estimate (CAD)"
+  }
+ ],
+ "glossary_note": "s2b-r5-AC-2: 'hook' (the action verb), 'groove' (the bridge's top groove), 'snap' (a band breaking), 'louder'/'quieter' (loudness, kept apart from higher), 'bigger'/'smaller' (a number, Mira's guess) and 'string' (real strings on page 14) are used in their own meaning, so they are no longer banned words; the ideas they were banned for keep their one word."
+}

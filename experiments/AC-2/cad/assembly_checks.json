@@ -1,0 +1,857 @@
+{
+ "fits": [
+  {
+   "joint": "bridge foot in a slot (x)",
+   "class": "location",
+   "params": "SLOT_W = BRIDGE_T + SLOT_CLR",
+   "nominal": 0.2,
+   "worst_tight": 0.05,
+   "worst_loose": 0.35,
+   "adjust": "bridge S if tight; a folded paper strip if loose"
+  },
+  {
+   "joint": "bridge_S foot in a slot (x)",
+   "class": "free",
+   "params": "SLOT_W = BRIDGE_T + SLOT_CLR, FOOT_S_DELTA",
+   "nominal": 0.35,
+   "worst_tight": 0.2,
+   "worst_loose": 0.5,
+   "adjust": "bridge S if tight; a folded paper strip if loose"
+  },
+  {
+   "joint": "bridge foot along the slot (y)",
+   "class": "free",
+   "params": "SLOT_LEN_CLR",
+   "nominal": 0.5,
+   "worst_tight": 0.35,
+   "worst_loose": 0.65,
+   "adjust": "none needed"
+  },
+  {
+   "joint": "rubber band on a post neck (bought: band up to 8 mm wide)",
+   "class": "bought object",
+   "params": "NECK_H, BAND_W_MAX, POST_D",
+   "nominal": 1.0,
+   "worst_tight": 0.85,
+   "worst_loose": 1.15,
+   "adjust": "the band check (at most 8 mm wide)"
+  }
+ ],
+ "checks": [
+  {
+   "check": "bridge_slot_x",
+   "ok": true,
+   "detail": "slot 3.80 for foot 3.60: clearance 0.20 (worst 0.05)"
+  },
+  {
+   "check": "bridge_S_slot_x",
+   "ok": true,
+   "detail": "slot 3.80 for foot 3.45: clearance 0.35 (worst 0.20)"
+  },
+  {
+   "check": "slot_y",
+   "ok": true,
+   "detail": "slot 28.5 for foot 28.0"
+  },
+  {
+   "check": "foot_depth",
+   "ok": true,
+   "detail": "foot 4.5 in a 5.0 board: never reaches the box"
+  },
+  {
+   "check": "bridge_rests_on_ends",
+   "ok": true,
+   "detail": "bridge ends 7.75 mm past the slot each side"
+  },
+  {
+   "check": "neck_takes_band",
+   "ok": true,
+   "detail": "neck 9.0 for bands up to 8.0 wide"
+  },
+  {
+   "check": "lip_over_band",
+   "ok": true,
+   "detail": "lip 2.0 mm over the neck >= thickest band 2.0"
+  },
+  {
+   "check": "lip_printable",
+   "ok": true,
+   "detail": "lip underside 42.3 deg from vertical"
+  },
+  {
+   "check": "slot_90_open",
+   "ok": true,
+   "detail": "slot 90 is open through the board at x = 90.0"
+  },
+  {
+   "check": "slot_90_walls",
+   "ok": true,
+   "detail": "plastic just outside the slot"
+  },
+  {
+   "check": "slot_60_open",
+   "ok": true,
+   "detail": "slot 60 is open through the board at x = 60.0"
+  },
+  {
+   "check": "slot_60_walls",
+   "ok": true,
+   "detail": "plastic just outside the slot"
+  },
+  {
+   "check": "slot_30_open",
+   "ok": true,
+   "detail": "slot 30 is open through the board at x = 30.0"
+  },
+  {
+   "check": "slot_30_walls",
+   "ok": true,
+   "detail": "plastic just outside the slot"
+  },
+  {
+   "check": "post_start",
+   "ok": true,
+   "detail": "post start: neck 8.0 mm to 9.0 mm, lip and cap 12.0 mm"
+  },
+  {
+   "check": "post_A",
+   "ok": true,
+   "detail": "post A: neck 8.0 mm to 9.0 mm, lip and cap 12.0 mm"
+  },
+  {
+   "check": "post_B",
+   "ok": true,
+   "detail": "post B: neck 8.0 mm to 9.0 mm, lip and cap 12.0 mm"
+  },
+  {
+   "check": "bridge_crest",
+   "ok": true,
+   "detail": "groove floor (the top edge) at 20.0 mm, 34.0 mm wide, cheeks to 21.5"
+  },
+  {
+   "check": "bridge_ridge",
+   "ok": true,
+   "detail": "ridge flat 0.8 mm on x = 0"
+  },
+  {
+   "check": "bridge_S_crest",
+   "ok": true,
+   "detail": "groove floor (the top edge) at 20.0 mm, 34.0 mm wide, cheeks to 21.5"
+  },
+  {
+   "check": "bridge_S_ridge",
+   "ok": true,
+   "detail": "ridge flat 0.8 mm on x = 0"
+  },
+  {
+   "check": "bridge_in_slot_90_as_drawn_-0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_90_as_drawn_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_90_as_drawn_+0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_90_turned_-0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_90_turned_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_90_turned_+0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_60_as_drawn_-0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_60_as_drawn_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_60_as_drawn_+0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_60_turned_-0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_60_turned_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_60_turned_+0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_30_as_drawn_-0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_30_as_drawn_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_30_as_drawn_+0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_30_turned_-0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_30_turned_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_in_slot_30_turned_+0.09",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_90_as_drawn_-0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_90_as_drawn_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_90_as_drawn_+0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_90_turned_-0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_90_turned_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_90_turned_+0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_60_as_drawn_-0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_60_as_drawn_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_60_as_drawn_+0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_60_turned_-0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_60_turned_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_60_turned_+0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_30_as_drawn_-0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_30_as_drawn_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_30_as_drawn_+0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_30_turned_-0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_30_turned_+0.00",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bridge_S_in_slot_30_turned_+0.17",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "slot_90_length",
+   "ok": true,
+   "detail": "top edge at 89.750..90.250 (tolerance 0.5)"
+  },
+  {
+   "check": "slot_60_length",
+   "ok": true,
+   "detail": "top edge at 59.750..60.250 (tolerance 0.5)"
+  },
+  {
+   "check": "slot_30_length",
+   "ok": true,
+   "detail": "top edge at 29.750..30.250 (tolerance 0.5)"
+  },
+  {
+   "check": "lip_push",
+   "ok": true,
+   "detail": "steepest pull 32.3 deg above the board; the lip's underside is 47.7 deg: the band is pushed back into the neck corner"
+  },
+  {
+   "check": "rib_start_on_solid",
+   "ok": true,
+   "detail": "post start: rib 3.0 mm out from the neck towards the pull"
+  },
+  {
+   "check": "rib_start_back_bare",
+   "ok": true,
+   "detail": "post start: the neck is bare where the band wraps (back and sides) and above the rib"
+  },
+  {
+   "check": "rib_A_on_solid",
+   "ok": true,
+   "detail": "post A: rib 5.0 mm out from the neck towards the pull"
+  },
+  {
+   "check": "rib_A_back_bare",
+   "ok": true,
+   "detail": "post A: the neck is bare where the band wraps (back and sides) and above the rib"
+  },
+  {
+   "check": "rib_B_on_solid",
+   "ok": true,
+   "detail": "post B: rib 5.0 mm out from the neck towards the pull"
+  },
+  {
+   "check": "rib_B_back_bare",
+   "ok": true,
+   "detail": "post B: the neck is bare where the band wraps (back and sides) and above the rib"
+  },
+  {
+   "check": "rib_clears_strands",
+   "ok": true,
+   "detail": "each strand passes the root ribs with 2.20 mm to spare (bands 0.6-2 mm thick)"
+  },
+  {
+   "check": "band_to_B_clears_A",
+   "ok": true,
+   "detail": "band to post B passes post A's cap with 2.60 mm to spare (an 8 mm band lying flat)"
+  },
+  {
+   "check": "groove_holds_band",
+   "ok": true,
+   "detail": "band needs |y| <= 16.50 on the bridge; groove floor half-width 17.0"
+  },
+  {
+   "check": "flat_band_path_clear",
+   "ok": true,
+   "detail": "nothing on the board top between the start post and post A"
+  },
+  {
+   "check": "flat_band_path_clear",
+   "ok": true,
+   "detail": "nothing on the board top between the start post and post A"
+  },
+  {
+   "check": "flat_band_path_clear",
+   "ok": true,
+   "detail": "nothing on the board top between the start post and post A"
+  },
+  {
+   "check": "model_input_L90",
+   "ok": true,
+   "detail": "CAD 90.0 = model.py 90.0"
+  },
+  {
+   "check": "model_input_L60",
+   "ok": true,
+   "detail": "CAD 60.0 = model.py 60.0"
+  },
+  {
+   "check": "model_input_L30",
+   "ok": true,
+   "detail": "CAD 30.0 = model.py 30.0"
+  },
+  {
+   "check": "model_input_xA",
+   "ok": true,
+   "detail": "CAD 120.0 = model.py 120.0"
+  },
+  {
+   "check": "model_input_xB",
+   "ok": true,
+   "detail": "CAD 150.0 = model.py 150.0"
+  },
+  {
+   "check": "model_input_post_d",
+   "ok": true,
+   "detail": "CAD 8.0 = model.py 8.0"
+  },
+  {
+   "check": "model_input_crest",
+   "ok": true,
+   "detail": "CAD 20.0 = model.py 20.0"
+  },
+  {
+   "check": "model_input_seat",
+   "ok": true,
+   "detail": "CAD 1.0 = model.py 1.0"
+  },
+  {
+   "check": "offset_small",
+   "ok": true,
+   "detail": "post offset adds 0.347 % to a strand"
+  },
+  {
+   "check": "post_start_root_margin",
+   "ok": true,
+   "detail": "post start root 6.1 MPa at the worst band (49 N, middle 6.75 mm up, pull 32 deg up; worst section 1.2 mm up; 8.6 MPa without a rib): margin 3.28 on 20.0 MPa across layers (assumed), target >= 3.0"
+  },
+  {
+   "check": "post_A_root_margin",
+   "ok": true,
+   "detail": "post A root 4.3 MPa at the worst band (49 N, middle 6.75 mm up, pull 32 deg up; worst section 0.5 mm up; 8.6 MPa without a rib): margin 4.61 on 20.0 MPa across layers (assumed), target >= 3.0"
+  },
+  {
+   "check": "post_B_root_margin",
+   "ok": true,
+   "detail": "post B root 4.3 MPa at the worst band (49 N, middle 6.75 mm up, pull 32 deg up; worst section 0.5 mm up; 8.6 MPa without a rib): margin 4.61 on 20.0 MPa across layers (assumed), target >= 3.0"
+  },
+  {
+   "check": "rib_start_no_buzz",
+   "ok": true,
+   "detail": "a strand reaches the start post's rib only with a swing of 5.3 mm or more towards the other strand (model swing 4.0 mm nominal, 8.0 mm at most; the other strand is 8 mm away)"
+  },
+  {
+   "check": "bridge_retained",
+   "ok": true,
+   "detail": "the bridge's foot sits 4.5 mm deep in its slot (it leans at most 4.4 deg); the band presses it down"
+  }
+ ],
+ "poses": [
+  {
+   "state": "bridge in slot 90",
+   "ridge_x_range": [
+    89.9,
+    90.1
+   ]
+  },
+  {
+   "state": "bridge in slot 60",
+   "ridge_x_range": [
+    59.9,
+    60.1
+   ]
+  },
+  {
+   "state": "bridge in slot 30",
+   "ridge_x_range": [
+    29.9,
+    30.1
+   ]
+  },
+  {
+   "state": "bridge_S in slot 90",
+   "ridge_x_range": [
+    89.75,
+    90.25
+   ]
+  },
+  {
+   "state": "bridge_S in slot 60",
+   "ridge_x_range": [
+    59.75,
+    60.25
+   ]
+  },
+  {
+   "state": "bridge_S in slot 30",
+   "ridge_x_range": [
+    29.75,
+    30.25
+   ]
+  }
+ ],
+ "band": {
+  "steepest_pull_deg": 32.3,
+  "lip_underside_deg_from_horizontal": 47.7,
+  "band_to_B_clear_of_A_mm": 2.6,
+  "rib_strand_clear_mm": 2.2,
+  "groove_half_need_mm": 16.5
+ },
+ "model": {
+  "steps_semitones": {
+   "foot": {
+    "s90_60": 6.76,
+    "s60_30": 12.26,
+    "s90_30": 19.02,
+    "sAB_60": 3.98,
+    "stretch_A_90": 1.867,
+    "stretch_B_90": 2.233,
+    "middle_height_mm": {
+     "90": 10.5,
+     "60": 10.5,
+     "30": 10.5
+    }
+   },
+   "lip": {
+    "s90_60": 6.91,
+    "s60_30": 12.11,
+    "s90_30": 19.02,
+    "sAB_60": 4.22,
+    "stretch_A_90": 1.804,
+    "stretch_B_90": 2.191,
+    "middle_height_mm": {
+     "90": 14.35,
+     "60": 14.35,
+     "30": 14.35
+    }
+   }
+  },
+  "offset_share": 0.00347
+ },
+ "loads": {
+  "stretch_nominal_A_60": 1.85,
+  "stretch_max": 2.83,
+  "tension_nominal_N": 2.3,
+  "tension_max_N": 24.3,
+  "post_pull_max_N": 48.6,
+  "post_root_stress_MPa": 6.1,
+  "post_root_margin": 3.28,
+  "post_root_worst_post": "start",
+  "arm_mm": 6.75,
+  "arm_band_width_mm": 4.5,
+  "steepest_pull_deg": 32.3,
+  "post_root_stress_without_rib_MPa": 8.6,
+  "post_root_margin_without_rib": 2.33,
+  "post_root_stress_without_rib_pull_at_lip_top_MPa": 11.5,
+  "pla_across_layers_MPa_assumed": 20.0,
+  "skin_mm": 1.2,
+  "posts": {
+   "start": {
+    "rib_w_l_h_mm": [
+     2.4,
+     3.0,
+     3.0
+    ],
+    "stress_MPa": 6.1,
+    "worst_height_mm": 1.2,
+    "margin": 3.28,
+    "margin_pull_at_lip_top": 2.31,
+    "sections": [
+     {
+      "z_mm": 0.0,
+      "area_mm2": 32.6,
+      "I_mm4": 328.2,
+      "tension_fibre_mm": 5.2,
+      "stress_MPa": 6.0
+     },
+     {
+      "z_mm": 0.3,
+      "area_mm2": 31.9,
+      "I_mm4": 304.6,
+      "tension_fibre_mm": 5.07,
+      "stress_MPa": 6.03
+     },
+     {
+      "z_mm": 0.6,
+      "area_mm2": 31.2,
+      "I_mm4": 282.5,
+      "tension_fibre_mm": 4.94,
+      "stress_MPa": 6.07
+     },
+     {
+      "z_mm": 0.9,
+      "area_mm2": 30.5,
+      "I_mm4": 261.7,
+      "tension_fibre_mm": 4.82,
+      "stress_MPa": 6.09
+     },
+     {
+      "z_mm": 1.2,
+      "area_mm2": 29.7,
+      "I_mm4": 242.3,
+      "tension_fibre_mm": 4.69,
+      "stress_MPa": 6.1
+     },
+     {
+      "z_mm": 1.5,
+      "area_mm2": 29.0,
+      "I_mm4": 224.2,
+      "tension_fibre_mm": 4.57,
+      "stress_MPa": 6.1
+     },
+     {
+      "z_mm": 1.8,
+      "area_mm2": 28.3,
+      "I_mm4": 207.3,
+      "tension_fibre_mm": 4.45,
+      "stress_MPa": 6.08
+     },
+     {
+      "z_mm": 2.1,
+      "area_mm2": 27.6,
+      "I_mm4": 191.7,
+      "tension_fibre_mm": 4.33,
+      "stress_MPa": 6.05
+     },
+     {
+      "z_mm": 2.4,
+      "area_mm2": 26.9,
+      "I_mm4": 177.4,
+      "tension_fibre_mm": 4.21,
+      "stress_MPa": 5.99
+     },
+     {
+      "z_mm": 2.7,
+      "area_mm2": 26.2,
+      "I_mm4": 165.0,
+      "tension_fibre_mm": 4.11,
+      "stress_MPa": 5.89
+     },
+     {
+      "z_mm": 3.0,
+      "area_mm2": 25.6,
+      "I_mm4": 152.8,
+      "tension_fibre_mm": 4.0,
+      "stress_MPa": 5.79
+     }
+    ]
+   },
+   "A": {
+    "rib_w_l_h_mm": [
+     3.2,
+     5.0,
+     5.0
+    ],
+    "stress_MPa": 4.34,
+    "worst_height_mm": 0.5,
+    "margin": 4.61,
+    "margin_pull_at_lip_top": 3.25,
+    "sections": [
+     {
+      "z_mm": 0.0,
+      "area_mm2": 37.7,
+      "I_mm4": 560.2,
+      "tension_fibre_mm": 6.21,
+      "stress_MPa": 4.33
+     },
+     {
+      "z_mm": 0.5,
+      "area_mm2": 36.5,
+      "I_mm4": 501.2,
+      "tension_fibre_mm": 5.98,
+      "stress_MPa": 4.34
+     },
+     {
+      "z_mm": 1.0,
+      "area_mm2": 35.3,
+      "I_mm4": 446.8,
+      "tension_fibre_mm": 5.76,
+      "stress_MPa": 4.34
+     },
+     {
+      "z_mm": 1.5,
+      "area_mm2": 34.1,
+      "I_mm4": 396.8,
+      "tension_fibre_mm": 5.53,
+      "stress_MPa": 4.32
+     },
+     {
+      "z_mm": 2.0,
+      "area_mm2": 32.9,
+      "I_mm4": 350.9,
+      "tension_fibre_mm": 5.31,
+      "stress_MPa": 4.28
+     },
+     {
+      "z_mm": 2.5,
+      "area_mm2": 31.7,
+      "I_mm4": 309.1,
+      "tension_fibre_mm": 5.09,
+      "stress_MPa": 4.22
+     },
+     {
+      "z_mm": 3.0,
+      "area_mm2": 30.5,
+      "I_mm4": 271.3,
+      "tension_fibre_mm": 4.87,
+      "stress_MPa": 4.12
+     },
+     {
+      "z_mm": 3.5,
+      "area_mm2": 29.3,
+      "I_mm4": 237.2,
+      "tension_fibre_mm": 4.65,
+      "stress_MPa": 3.99
+     },
+     {
+      "z_mm": 4.0,
+      "area_mm2": 28.1,
+      "I_mm4": 206.6,
+      "tension_fibre_mm": 4.44,
+      "stress_MPa": 3.8
+     },
+     {
+      "z_mm": 4.5,
+      "area_mm2": 26.9,
+      "I_mm4": 179.7,
+      "tension_fibre_mm": 4.23,
+      "stress_MPa": 3.54
+     },
+     {
+      "z_mm": 5.0,
+      "area_mm2": 25.6,
+      "I_mm4": 152.8,
+      "tension_fibre_mm": 4.0,
+      "stress_MPa": 3.24
+     }
+    ]
+   },
+   "B": {
+    "rib_w_l_h_mm": [
+     3.2,
+     5.0,
+     5.0
+    ],
+    "stress_MPa": 4.34,
+    "worst_height_mm": 0.5,
+    "margin": 4.61,
+    "margin_pull_at_lip_top": 3.25,
+    "sections": [
+     {
+      "z_mm": 0.0,
+      "area_mm2": 37.7,
+      "I_mm4": 560.2,
+      "tension_fibre_mm": 6.21,
+      "stress_MPa": 4.33
+     },
+     {
+      "z_mm": 0.5,
+      "area_mm2": 36.5,
+      "I_mm4": 501.2,
+      "tension_fibre_mm": 5.98,
+      "stress_MPa": 4.34
+     },
+     {
+      "z_mm": 1.0,
+      "area_mm2": 35.3,
+      "I_mm4": 446.8,
+      "tension_fibre_mm": 5.76,
+      "stress_MPa": 4.34
+     },
+     {
+      "z_mm": 1.5,
+      "area_mm2": 34.1,
+      "I_mm4": 396.8,
+      "tension_fibre_mm": 5.53,
+      "stress_MPa": 4.32
+     },
+     {
+      "z_mm": 2.0,
+      "area_mm2": 32.9,
+      "I_mm4": 350.9,
+      "tension_fibre_mm": 5.31,
+      "stress_MPa": 4.28
+     },
+     {
+      "z_mm": 2.5,
+      "area_mm2": 31.7,
+      "I_mm4": 309.1,
+      "tension_fibre_mm": 5.09,
+      "stress_MPa": 4.22
+     },
+     {
+      "z_mm": 3.0,
+      "area_mm2": 30.5,
+      "I_mm4": 271.3,
+      "tension_fibre_mm": 4.87,
+      "stress_MPa": 4.12
+     },
+     {
+      "z_mm": 3.5,
+      "area_mm2": 29.3,
+      "I_mm4": 237.2,
+      "tension_fibre_mm": 4.65,
+      "stress_MPa": 3.99
+     },
+     {
+      "z_mm": 4.0,
+      "area_mm2": 28.1,
+      "I_mm4": 206.6,
+      "tension_fibre_mm": 4.44,
+      "stress_MPa": 3.8
+     },
+     {
+      "z_mm": 4.5,
+      "area_mm2": 26.9,
+      "I_mm4": 179.7,
+      "tension_fibre_mm": 4.23,
+      "stress_MPa": 3.54
+     },
+     {
+      "z_mm": 5.0,
+      "area_mm2": 25.6,
+      "I_mm4": 152.8,
+      "tension_fibre_mm": 4.0,
+      "stress_MPa": 3.24
+     }
+    ]
+   }
+  },
+  "bridge_down_max_N": 36.1,
+  "bridge_down_nominal_N": 3.5,
+  "start_rib_touch_swing_mm": 5.3
+ },
+ "retention": {
+  "bridge": "foot 4.5 mm deep in a through slot, and the band pressing it down; lifted straight up by hand",
+  "band": "round the neck under a 12 mm cap with a 42 deg lip; stretched over the cap by hand to take it off",
+  "board": "lies flat on the box (no raised load); nothing stands on it but the bridge"
+ }
+}

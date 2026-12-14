@@ -1,0 +1,1216 @@
+{
+  "item": "AC-1",
+  "title": "Straws that Sing",
+  "station": 15,
+  "next_station": 16,
+  "panels": 20,
+  "contract_note": "stage 1 run 5 (s1r5-AC-1, 2026-12-04). One printed holder: 8 blind sockets numbered 1-8 (the socket floor closes each straw's bottom end) and a straw groove with an end wall and cut marks 1-8. The grown-up cuts the straws the day before; nobody cuts in the session. Estimates only: no CAD, nothing bench-tested. Stage 2A (s2a-r5-AC-1, 2026-12-04): holder built; 33.7 g, 1.09 h model estimate, light; tight socket -> next size UP. 2C fix (s2cfix-r5-AC-1, 2026-12-04): recall, explorers_question, why_68 set to the script's words; why_912 'one octave higher' (after the reveal); cutting_adult, sharp_tools, offcuts, own_straws moved to page 3; a marker (one colour per child) added to Needed; step numbers in descriptions updated.",
+  "stage1_fit": "Pages: 14 (page ladder: adult 374.9 mm, instructions 612.8 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+  "concept": "Blown across the top, the air inside a straw closed at the bottom wobbles and sings a note, and a shorter straw sings a higher note.",
+  "variable": "the length of the straw (straws 1 to 8, cut at marks 1 to 8)",
+  "explorers_question": "What makes one straw sing high and another sing low?",
+  "zero": "every length is measured from the straw's closed bottom end: the floor of its socket, which is the groove's end wall when the straw is cut",
+  "answer": {
+    "statement": "The shorter the straw, the higher its note: straw 8 (82 mm) sings the highest note and straw 1 (164 mm) the lowest; straw 8 sounds like straw 1, only higher (the same note, about 8 notes up).",
+    "tokens": [
+      "(?i)\\bshort(er|est)?\\b[^.]{0,40}\\bhigh(er|est)?\\b",
+      "(?i)\\bhigh(er|est)?\\b[^.]{0,40}\\bshort(er|est)?\\b",
+      "(?i)\\blong(er|est)?\\b[^.]{0,40}\\blow(er|est)?\\b(?! *-)",
+      "(?i)\\blow(er|est)? note\\b[^.]{0,40}\\blong(er|est)?\\b",
+      "(?i)\\bstraw 8\\b[^.]{0,30}\\b(sings|sang|is|was) (the )?high(er|est)\\b",
+      "(?i)\\bstraw 1\\b[^.]{0,30}\\b(sings|sang|is|was) (the )?low(er|est)\\b",
+      "(?i)\\bsame note,? only higher\\b(?!\\?)",
+      "(?i)\\blid (goes )?on the short(est)? tube\\b"
+    ],
+    "mechanism_tokens": [
+      "(?i)\\bair\\b[^.]{0,30}\\b(wobbl|vibrat|shak|bounc)",
+      "(?i)\\b(wobbl|vibrat)\\w*\\b[^.]{0,30}\\bfaster\\b",
+      "(?i)\\bair column\\b",
+      "(?i)\\bfrequency\\b",
+      "(?i)\\bspeed of sound\\b",
+      "(?i)\\bhalf the length\\b[^.]{0,40}\\btwice\\b",
+      "(?i)\\boctave\\b"
+    ],
+    "symbols": [
+      "result-high",
+      "result-low",
+      "card-filled",
+      "why-wave",
+      "contrast-waves"
+    ],
+    "reveal_page": 11,
+    "instruction_pages_may_show": "the holder with sockets 1-8 and the groove with marks 1-8, a straw lying in the groove against the end wall, straws going into sockets, a hand holding the holder by its ends below a chin, music-note symbols of ONE size for any straw played (never bigger or smaller notes, never notes placed higher or lower by straw), an empty results card and an empty Logbook table (lengths printed, the high/low row empty). The 'What to expect' box is upside down and grown-up only."
+  },
+  "story_need": {
+    "problem": "Every windy night one of the old open-topped metal tubes on the landing shelf squeals the highest note of them all and wakes Signora Rosa's grandson Luca. The caretaker has left one lid. Today there is no wind, so nobody can hear which tube squeals. Which tube gets the lid?",
+    "resolved_by": "the child's result that the shortest straw sings the highest note: the lid goes on the shortest tube",
+    "resolution_page": 12,
+    "resolution_regex": "(?is)\\bshortest straw\\b.{0,200}\\bshortest tube\\b|\\bshortest tube\\b.{0,200}\\bshortest straw\\b",
+    "setups": [
+      {
+        "id": "highest_note",
+        "regex": "(?i)\\bthe highest note of (them )?all\\b",
+        "page": 4
+      },
+      {
+        "id": "one_lid",
+        "regex": "(?i)\\bone lid\\b",
+        "page": 4
+      },
+      {
+        "id": "different_lengths",
+        "regex": "(?i)\\b(every|each) tube is a different length\\b",
+        "page": 4
+      },
+      {
+        "id": "closed_bottom",
+        "regex": "(?i)\\bopen at the top(,| and) closed at the bottom\\b",
+        "page": 5
+      },
+      {
+        "id": "no_wind",
+        "regex": "(?i)\\bno wind\\b",
+        "page": 5
+      }
+    ]
+  },
+  "guesses": [
+    {
+      "who": "teo",
+      "guess": "the longest straw sings the highest note",
+      "reason": "it is the biggest, so it is the loudest",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)My guess: the longest\\b"
+    },
+    {
+      "who": "mira",
+      "guess": "all the straws sing the same note",
+      "reason": "they are all the same straws",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)My guess: (they all|all of them|all) sing the same\\b"
+    },
+    {
+      "who": "pia",
+      "guess": "the shortest straw sings the highest note",
+      "reason": "small things squeak, like a mouse",
+      "right": true,
+      "page": 6,
+      "regex": "(?i)My guess: the shortest\\b"
+    }
+  ],
+  "guess2": {
+    "band": "9-12",
+    "page": 9,
+    "question": "Straw 8 is half as long as straw 1. Played one straight after the other: the same note, only higher?",
+    "regex": "(?i)The same note, only higher\\?",
+    "note": "a question in step 16, answered by ear; supporting, the story does not rely on it"
+  },
+  "recall": {
+    "sentence": "In the water clock, less water made the pointer drop more slowly.",
+    "regex": "(?i)In the water clock, less water made the pointer drop more slowly",
+    "page": 5,
+    "who": "mira",
+    "rests_on": "MS-2 (the water clock: less water above the hole, a slower drop)"
+  },
+  "next_pull": {
+    "question": "How can one rubber band play a high note and a low note?",
+    "page": 12,
+    "towards": "AC-2",
+    "panel": "Next morning on the landing, Luca (Rosa's grandson) plucks the one rubber band of his toy guitar with one fingertip, the box on his lap, face away from it: always the same note. Coil sits beside it, antennae '?'. No pinching shown (AC-2's answer)."
+  },
+  "parts": [
+    {
+      "id": "holder",
+      "name": "holder",
+      "qty": 1,
+      "role": "frame",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null,
+      "note": "bar 169 x 36 x 12.5 mm, printed flat (CAD s2a-r5-AC-1): 8 blind sockets 10 mm deep in a row at the back, socket 1 at the left (the end-wall end) to socket 8 at the right, 19 mm apart, each with its digit and that many dots in front of it (the floor closes each straw's bottom end; three small crush ribs grip the straw); along the front a 90-degree V groove 6 mm deep with an end wall at the left end (the zero) and cut marks 1-8 at 164, 146, 130, 123, 109, 97, 87, 82 mm from the wall (lines across the groove and down the front face, digit under each line). Variant letter S, M or L at the right end. Model estimate 33.7 g, 1.09 h (tools/check_mesh.py, not sliced), light tier, 1 plate."
+    }
+  ],
+  "variants": [
+    {
+      "id": "holder_s",
+      "name": "holder S",
+      "file": "holder_S",
+      "for": "Week 1 straw number 3 (straws about 5 mm wide): socket bore 5.90 mm, ribs 5.10 mm across",
+      "fix_regex": "(?i)holder S|S = straw|straw number 3 = holder S|3 = holder S",
+      "help_row": "a straw keeps falling out of holder M (tape first; then print S)"
+    },
+    {
+      "id": "holder_m",
+      "name": "holder M",
+      "file": "holder",
+      "default": true,
+      "for": "Week 1 straw number 4 (about 6 mm): socket bore 6.65 mm, ribs 5.85 mm across; the default on plate 1",
+      "fix_regex": "(?i)\\b4 = M\\b",
+      "help_row": "none (the default)"
+    },
+    {
+      "id": "holder_l",
+      "name": "holder L",
+      "file": "holder_L",
+      "for": "Week 1 straw number 5 (about 7 mm): socket bore 7.40 mm, ribs 6.60 mm across; also the next size UP when a straw will not go into M",
+      "fix_regex": "(?i)\\b5 = L\\b",
+      "help_row": "a straw will not go in (tight socket): the next size up (S to M, M to L)"
+    }
+  ],
+  "variants_note": "Socket bore = the family's Week 1 straw-ladder hole - 0.10 mm (free for the largest straw of that number), with three crush ribs 0.40 mm high (location / light squeeze for every straw of the number; CAD s2a-r5-AC-1, print_notes Fits). A loose straw gets one turn of tape round its bottom end (the adjustable feature), or the next size DOWN. A straw that will not go in: never force it; the grown-up prints the next size UP (S to M, M to L) before the next session. Straw numbers 2 or 6 and up are not covered: the Needed row asks for straws 5 to 7 mm wide. Test fit right after printing: one straw into socket 1, to the floor.",
+  "home": {
+    "needed": [
+      {
+        "item": "straws",
+        "qty": "9 per child: new drinking straws, plastic or paper, all the same kind, 5 to 7 mm wide, straight part at least 17 cm long (8 to cut, 1 spare; paper straws: 9 more for each later day); checked in the groove: the straight part reaches past mark 1 by at least a finger's width"
+      },
+      {
+        "item": "marker",
+        "qty": "1 per child, a different colour for each child, used by the grown-up the day before: the child's own colour and own number of stripes (one, two or three), 2 cm from the straw's factory end, show whose straws they are (never shared) and which end goes down"
+      },
+      {
+        "item": "child-safe scissors",
+        "qty": "1 pair, used by the grown-up only, the day before (cutting the straws)"
+      }
+    ],
+    "nice": [
+      {
+        "item": "pencils",
+        "why": "write (or say)"
+      },
+      {
+        "item": "journey map (A3 or 2 x A4)",
+        "why": "mark circle 15"
+      },
+      {
+        "item": "coloured pencils or markers",
+        "why": "map and page 14"
+      },
+      {
+        "item": "tape",
+        "why": "a loose straw"
+      },
+      {
+        "item": "dish soap and a cloth",
+        "why": "clean-up (washing plastic straws, wiping the holder)"
+      },
+      {
+        "item": "pot, bag or envelope for each child",
+        "why": "their own straws, with their name"
+      },
+      {
+        "item": "yoghurt pots",
+        "why": "keep the holder"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "len_1",
+      "what": "straw 1: cut mark 1, from the groove's end wall (= the straw's closed end in its socket)",
+      "unit": "mm",
+      "planned": 164,
+      "tolerance": 1.0,
+      "booklet_regex": "(?i)straw 1 is (\\d+) mm long",
+      "page": 10
+    },
+    {
+      "id": "len_8",
+      "what": "straw 8: cut mark 8, from the end wall",
+      "unit": "mm",
+      "planned": 82,
+      "tolerance": 1.0,
+      "booklet_regex": "(?i)straw 8 is (\\d+) mm",
+      "page": 10
+    },
+    {
+      "id": "len_table_2",
+      "what": "straw 2 cut mark (Logbook table, the second length)",
+      "unit": "mm",
+      "planned": 146,
+      "tolerance": 1.0,
+      "booklet_regex": "\\|\\s*164\\s*\\|\\s*(\\d+)\\s*\\|",
+      "page": 10
+    },
+    {
+      "id": "shortest_straw",
+      "what": "the shortest straw (straw 8)",
+      "unit": "mm",
+      "planned": 82,
+      "tolerance": 1.0,
+      "booklet_regex": "(?i)the shortest straw is (\\d+) mm long",
+      "page": 3
+    },
+    {
+      "id": "lip_gap",
+      "what": "the mouth position: the lower lip sits at the top end of the straw played; the holder's top face is then at least this far below the lips (straw 8: 82 mm long minus the 10 mm socket = 72 mm)",
+      "unit": "cm",
+      "planned": 7,
+      "tolerance": 0.3,
+      "booklet_regex": "(?i)keeps it (\\d+) cm below the lips",
+      "page": 3
+    },
+    {
+      "id": "straw_straight",
+      "what": "straight part of a bought straw needed: mark 1 (164 mm) plus room to hold and cut",
+      "unit": "cm",
+      "planned": 17,
+      "tolerance": 0.5,
+      "booklet_regex": "(?i)straight part at least (\\d+) cm long",
+      "page": 2
+    },
+    {
+      "id": "straw_width_max",
+      "what": "widest straw the L holder takes (straw ladder 5)",
+      "unit": "mm",
+      "planned": 7,
+      "tolerance": 0.5,
+      "booklet_regex": "(?i)5 to (\\d+) mm wide",
+      "page": 2
+    },
+    {
+      "id": "mass",
+      "what": "printed mass, the holder (tools/check_mesh.py model estimate 33.7 g, not sliced)",
+      "unit": "g",
+      "planned": 34,
+      "tolerance": 5,
+      "booklet_regex": "(?i)about [\\d.]+ h, (\\d+) g",
+      "page": 2
+    },
+    {
+      "id": "octave_steps",
+      "what": "straw 8 against straw 1: the same note, this many notes of the scale up (an octave counted inclusively: C to C'); page 10 says 'about 8 notes up the scale, counting the first note: an octave' (2C row 11)",
+      "unit": "notes",
+      "planned": 8,
+      "tolerance": 0,
+      "booklet_regex": "(?i)about (\\d+) notes up",
+      "page": 10
+    }
+  ],
+  "failure_rows": [
+    {
+      "symptom": "only a puff of air, no note (designed productive failure: blowing into the straw like a whistle)",
+      "recovery": "hold the top of the straw just under the lower lip and blow a thin stream of air across the top, not into it",
+      "fix_regex": "(?i)Blow a thin stream of air across the top, not into it"
+    },
+    {
+      "symptom": "still no note",
+      "recovery": "tip the holder a little towards you or away from you, and blow more gently",
+      "fix_regex": "(?i)Tip the holder a little towards you or away from you"
+    },
+    {
+      "symptom": "a weak, airy note (air leaks at the socket)",
+      "recovery": "push the straw right to the bottom of its socket; still weak: one turn of tape round the straw's end",
+      "fix_regex": "(?i)Wrap one turn of tape round the end of the straw"
+    },
+    {
+      "symptom": "a sharp squeak",
+      "recovery": "blow more gently",
+      "fix_regex": "(?i)You blew too hard"
+    },
+    {
+      "symptom": "two straws sound the same",
+      "recovery": "check each straw in the groove: it must reach its own mark; push it into the socket of the mark it reaches; far from every mark: play on without it, a new one is cut before the next session",
+      "fix_regex": "(?i)does it reach its own mark"
+    },
+    {
+      "symptom": "a straw is split or soggy",
+      "recovery": "bin it; straw 1: use the spare; straw 8: play straw 7 in its place today; any other: play on without it; a grown-up cuts a new one before the next session, never during it",
+      "fix_regex": "(?i)Bin it and use the spare"
+    },
+    {
+      "symptom": "a straw keeps falling out (loose socket fit)",
+      "recovery": "one turn of tape round its end",
+      "fix_regex": "(?i)A straw keeps falling out\\?\\W+Wrap one turn of tape"
+    },
+    {
+      "symptom": "a straw will not go in (tight socket fit)",
+      "recovery": "never force it; a grown-up prints the next size up (S to M, M to L) before the next session",
+      "fix_regex": "(?i)print the next size up",
+      "where": "page 7, under the check line (step 3), moved there by the 2C fixer"
+    },
+    {
+      "symptom": "the holder cracks or a socket wall breaks",
+      "recovery": "stop, put the parts away, a grown-up prints a new holder before the next session",
+      "fix_regex": "(?i)print a new holder before the next session"
+    }
+  ],
+  "required_lines": [
+    {
+      "id": "whoswho",
+      "page": 2,
+      "regex": "(?i)Who's who",
+      "why": "HUMAN_DIRECTIVES 12 (in the who's-who picture, not drawn yet)"
+    },
+    {
+      "id": "holder_size",
+      "page": 2,
+      "regex": "(?i)straw number 3 = holder S, 4 = M, 5 = L",
+      "why": "judge B/K: the S/M/L note from the fit coupon"
+    },
+    {
+      "id": "needed_row",
+      "page": 2,
+      "regex": "Needed",
+      "why": "judge B"
+    },
+    {
+      "id": "straws_needed",
+      "page": 2,
+      "regex": "(?is)drinking straws: 9 for each child.{0,80}5 to 7 mm wide.{0,60}straight part at least 17 cm long",
+      "why": "judge B; LESSONS 57 (bought item size)"
+    },
+    {
+      "id": "scissors_needed",
+      "page": 2,
+      "regex": "(?i)child-safe scissors \\(for you, the day before\\)",
+      "why": "judge B, F"
+    },
+    {
+      "id": "nice_row",
+      "page": 2,
+      "regex": "Nice to have",
+      "why": "judge B"
+    },
+    {
+      "id": "essential_optional",
+      "page": 2,
+      "regex": "(?i)Essential: up to page 13",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "pause_point",
+      "page": 2,
+      "regex": "(?i)Pause\\? After step 7",
+      "why": "judge N"
+    },
+    {
+      "id": "printer_adult",
+      "page": 2,
+      "regex": "(?i)printing is a grown-?\\s?up job",
+      "why": "judge F, GUIDANCE 7.1"
+    },
+    {
+      "id": "printer_away",
+      "page": 2,
+      "regex": "(?i)children stay away from the running printer",
+      "why": "judge F, GUIDANCE 7.1"
+    },
+    {
+      "id": "print_pack",
+      "page": 2,
+      "regex": "dist/print/AC-1/",
+      "why": "HUMAN_DIRECTIVES 21"
+    },
+    {
+      "id": "clear_prints",
+      "page": 2,
+      "regex": "(?i)Clear the prints",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "straw_check",
+      "page": 2,
+      "regex": "(?is)Check the straws \\(1 min\\).{0,200}straight part must reach past mark 1",
+      "why": "LESSONS 57: the check that rules out straws that will not work"
+    },
+    {
+      "id": "test_fit",
+      "page": 2,
+      "regex": "(?is)Test fit \\(2 min\\), right after printing.{0,200}socket 1, right to the bottom",
+      "why": "judge N/K; BUILDER 1.3 (the one fit with variants)"
+    },
+    {
+      "id": "no_force",
+      "page": 2,
+      "regex": "(?i)never force, cut or sand it",
+      "why": "judge F: no blade, no sanding"
+    },
+    {
+      "id": "reprint_before_next",
+      "page": 2,
+      "regex": "(?i)a new part is printed before the next session, never during it",
+      "why": "LESSONS 54"
+    },
+    {
+      "id": "cutting_adult",
+      "page": 3,
+      "regex": "(?i)Cutting the straws \\(5 min\\), the day before: you cut, never the child",
+      "why": "GUIDANCE 7.1 small parts and tools; BUILDER rule 8 (no cutting in the session) (moved to the top of page 3 by the 2C fixer; pages 2-3 are one running text)"
+    },
+    {
+      "id": "sharp_tools",
+      "page": 3,
+      "regex": "(?i)The scissors stay with you",
+      "why": "GUIDANCE 7.1: sharp tools stay with the adult (moved to the top of page 3 by the 2C fixer; pages 2-3 are one running text)"
+    },
+    {
+      "id": "offcuts",
+      "page": 3,
+      "regex": "(?i)Bin every offcut straight away",
+      "why": "GUIDANCE 7.1 small parts; 7.3 younger children (moved to the top of page 3 by the 2C fixer; pages 2-3 are one running text)"
+    },
+    {
+      "id": "own_straws",
+      "page": 3,
+      "regex": "(?i)Each child gets their own 8 straws and 1 spare",
+      "why": "judge F18 (mouth contact) (moved to the top of page 3 by the 2C fixer; pages 2-3 are one running text)"
+    },
+    {
+      "id": "session_setup",
+      "page": 3,
+      "regex": "(?i)Session day, set-up",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "supervision",
+      "page": 3,
+      "regex": "(?i)stay with your child for the whole session",
+      "why": "judge F"
+    },
+    {
+      "id": "you_do",
+      "page": 3,
+      "regex": "You do:",
+      "why": "GUIDANCE 7.3 who does what"
+    },
+    {
+      "id": "child_does",
+      "page": 3,
+      "regex": "The child does:",
+      "why": "GUIDANCE 7.3 who does what"
+    },
+    {
+      "id": "no_sharing",
+      "page": 3,
+      "regex": "(?i)Each child plays only their own straws; straws are never shared",
+      "why": "judge F18"
+    },
+    {
+      "id": "holder_not_mouth",
+      "page": 3,
+      "regex": "(?i)The holder never goes to the mouth",
+      "why": "judge F18: no mouth contact with printed parts"
+    },
+    {
+      "id": "dizzy",
+      "page": 3,
+      "regex": "(?i)Dizzy\\? Stop, sit and breathe normally",
+      "why": "judge F (repeated blowing)"
+    },
+    {
+      "id": "no_walking",
+      "page": 3,
+      "regex": "(?i)Nobody walks or runs with a straw at the mouth",
+      "why": "judge F"
+    },
+    {
+      "id": "inspect",
+      "page": 3,
+      "regex": "(?i)Check before every session:(?=[^.]*sockets)(?=[^.]*groove)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "bin_broken",
+      "page": 3,
+      "regex": "(?i)A broken bit: bin it straight away",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "stop_condition",
+      "page": 3,
+      "regex": "(?i)stop if(?=[^.]*holder)(?=[^.]*sockets)",
+      "why": "GUIDANCE 7.3, LESSONS 54 (no part holds pressure or load; the holder is named)"
+    },
+    {
+      "id": "under3",
+      "page": 3,
+      "regex": "(?i)Younger children in the house \\(under 3\\)(?=[^.]*offcut)(?=[^.]*straws)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "small_parts",
+      "page": 3,
+      "regex": "(?i)Every whole part is bigger than 30 mm",
+      "why": "GUIDANCE 7.1 small parts"
+    },
+    {
+      "id": "story_hazards",
+      "page": 3,
+      "regex": "(?i)In the story,(?=[^.]*stairs)(?=[^.]*lid)",
+      "why": "GUIDANCE 7.3 story-world hazards"
+    },
+    {
+      "id": "clean_up",
+      "page": 3,
+      "regex": "(?i)Clean-up \\(3 min\\)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "keep_parts",
+      "page": 3,
+      "regex": "(?i)Keep the holder for later episodes",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "ask_dont_tell",
+      "page": 3,
+      "regex": "(?i)Ask, don't tell",
+      "why": "judge N"
+    },
+    {
+      "id": "explain_first",
+      "page": 3,
+      "regex": "(?i)let the child explain first",
+      "why": "judge N"
+    },
+    {
+      "id": "link_back",
+      "page": 3,
+      "regex": "(?i)Link back:",
+      "why": "judge N, H"
+    },
+    {
+      "id": "supervision_7",
+      "page": 7,
+      "regex": "(?i)A grown-up stays with you",
+      "why": "repeat, never point (HUMAN_DIRECTIVES 24)"
+    },
+    {
+      "id": "own_straws_7",
+      "page": 7,
+      "regex": "(?i)Play only your own straws",
+      "why": "repeat, never point"
+    },
+    {
+      "id": "holder_mouth_7",
+      "page": 7,
+      "regex": "(?i)The holder never goes to your mouth",
+      "why": "repeat, never point"
+    },
+    {
+      "id": "mouth_8",
+      "page": 8,
+      "regex": "(?is)Play only your own straws.{0,120}below your chin.{0,40}Blow gently.{0,10}Dizzy\\? Stop, sit and breathe normally.{0,10}Never walk or run with a straw at your mouth",
+      "why": "repeat, never point (first blowing step)"
+    },
+    {
+      "id": "try_first",
+      "page": 8,
+      "regex": "(?i)Try it:",
+      "why": "GUIDANCE 3.1 productive failure met first"
+    },
+    {
+      "id": "say_or_write",
+      "page": 8,
+      "regex": "(?i)Say what you hear, or write it",
+      "why": "HUMAN_DIRECTIVES 12"
+    },
+    {
+      "id": "if_it_doesnt_work",
+      "page": 8,
+      "regex": "(?i)If it doesn't work",
+      "why": "judge K"
+    },
+    {
+      "id": "stop_8",
+      "page": 8,
+      "regex": "(?i)The holder cracks or a socket wall breaks\\?\\W{0,4}Stop",
+      "why": "repeat, never point"
+    },
+    {
+      "id": "mouth_9",
+      "page": 9,
+      "regex": "(?is)Play only your own straws.{0,120}below your chin.{0,60}Dizzy\\? Stop, sit and breathe normally",
+      "why": "repeat, never point (Try it 2 blowing)"
+    },
+    {
+      "id": "fair_test",
+      "page": 9,
+      "regex": "(?i)Fair test:",
+      "why": "since FL-1"
+    },
+    {
+      "id": "guess_first",
+      "page": 6,
+      "regex": "(?i)Guess first",
+      "why": "GUIDANCE 3.1"
+    },
+    {
+      "id": "expect",
+      "page": 10,
+      "regex": "(?i)What to expect \\(grown-up only",
+      "why": "judge K"
+    },
+    {
+      "id": "recall",
+      "page": 5,
+      "regex": "(?i)In the water clock, less water made the pointer drop more slowly",
+      "why": "judge H"
+    },
+    {
+      "id": "show_someone",
+      "page": 13,
+      "regex": "(?i)Show someone",
+      "why": "judge C"
+    },
+    {
+      "id": "mark_map",
+      "page": 13,
+      "regex": "(?i)circle 15",
+      "why": "station 15"
+    },
+    {
+      "id": "trytoo_safety",
+      "page": 13,
+      "regex": "(?is)Try this too.{0,400}only your own straws.{0,200}Dizzy\\? Stop, sit and breathe normally",
+      "why": "Try this too repeats its own safety lines (run 5 script-review lesson)"
+    },
+    {
+      "id": "own_mark",
+      "page": 2,
+      "regex": "(?is)own colour and number of stripes",
+      "why": "r1 R blocking: ownership not by colour alone"
+    },
+    {
+      "id": "own_mark_3",
+      "page": 3,
+      "regex": "(?is)the colour and the number of stripes show whose they are",
+      "why": "r1 R blocking"
+    },
+    {
+      "id": "ask_result",
+      "page": 3,
+      "regex": "(?is)Which straw told you\\? Did it change your guess\\?",
+      "why": "r1 N"
+    },
+    {
+      "id": "say_idea_first",
+      "page": 10,
+      "regex": "(?is)Before you turn the page.{0,80}Say your idea first",
+      "why": "r1 G: the child's idea before the comic states the mechanism"
+    },
+    {
+      "id": "science_recall",
+      "page": 13,
+      "regex": "(?is)Less water: a slower pointer\\. Shorter straw: a faster wobble",
+      "why": "r1 H"
+    },
+    {
+      "id": "tune_guess",
+      "page": 13,
+      "regex": "(?is)tune that goes up, then down.{0,40}Guess first",
+      "why": "r1 C"
+    },
+    {
+      "id": "squeak_9_12",
+      "page": 13,
+      "regex": "(?is)Too hard\\? It jumps to a squeak",
+      "why": "r1 M"
+    },
+    {
+      "id": "cant_blow_8",
+      "page": 8,
+      "regex": "(?is)Can't blow or make a note\\?",
+      "why": "r2 R blocking: adult plays own set"
+    },
+    {
+      "id": "cant_blow_3",
+      "page": 3,
+      "regex": "(?is)Child can't blow or make a note\\? You play your own marked set",
+      "why": "r2 R blocking"
+    }
+  ],
+  "choice_sets": [
+    [
+      "illustrations/guess-a.svg",
+      "illustrations/guess-b.svg",
+      "illustrations/guess-c.svg"
+    ]
+  ],
+  "choice_sets_note": "guess-a: the longest straw circled (Teo); guess-b: all straws with an equals sign (Mira); guess-c: the shortest straw circled (Pia). Neutral file names; no picture shows a bigger or higher music note on any straw.",
+  "page_plan": {
+    "1": {
+      "required": [
+        "title",
+        "cover: the holder with its straws on the landing shelf beside the old tubes; no music notes sized or placed by straw",
+        "explorers_question",
+        "facts"
+      ],
+      "optional": []
+    },
+    "2": {
+      "required": [
+        "whoswho",
+        "bom",
+        "holder_size",
+        "needed_row",
+        "straws_needed",
+        "scissors_needed",
+        "nice_row",
+        "essential_optional",
+        "pause_point",
+        "printer_adult",
+        "printer_away",
+        "print_pack",
+        "clear_prints",
+        "straw_check",
+        "test_fit",
+        "no_force",
+        "reprint_before_next"
+      ],
+      "optional": []
+    },
+    "3": {
+      "required": [
+        "cutting_adult",
+        "sharp_tools",
+        "offcuts",
+        "own_straws",
+        "session_setup",
+        "supervision",
+        "you_do",
+        "child_does",
+        "no_sharing",
+        "holder_not_mouth",
+        "dizzy",
+        "no_walking",
+        "inspect",
+        "bin_broken",
+        "stop_condition",
+        "under3",
+        "small_parts",
+        "story_hazards",
+        "clean_up",
+        "keep_parts",
+        "ask_dont_tell",
+        "explain_first",
+        "link_back"
+      ],
+      "optional": []
+    },
+    "4": {
+      "required": [
+        "panels 1-4: windy night, the landing shelf of old open-topped tubes hoots; every tube is a different length; Rosa: a squeal, the highest note of them all, wakes Luca; the caretaker left one lid"
+      ],
+      "optional": []
+    },
+    "5": {
+      "required": [
+        "recall",
+        "panels 5-8: names spoken (Teo, Pia, Mira, Ines, Rosa, Coil); no wind today, nobody can hear which tube; the tubes are open at the top, closed at the bottom; the straw cup on the windowsill; Ines prints the holder"
+      ],
+      "optional": []
+    },
+    "6": {
+      "required": [
+        "guess_first",
+        "panels 9-12: three guesses (Teo longest, Mira all the same, Pia shortest), Guess-then-Go, hand-off"
+      ],
+      "optional": []
+    },
+    "7": {
+      "required": [
+        "supervision_7",
+        "own_straws_7",
+        "holder_mouth_7",
+        "parts strip (holder x1, straws x8)",
+        "build steps 1-4",
+        "check line"
+      ],
+      "optional": []
+    },
+    "8": {
+      "required": [
+        "mouth_8",
+        "try_first",
+        "steps 5-7",
+        "say_or_write",
+        "if_it_doesnt_work",
+        "8 help rows",
+        "stop_8"
+      ],
+      "optional": []
+    },
+    "9": {
+      "required": [
+        "mouth_9",
+        "fair_test",
+        "steps 8-16 (16 is 9-12)",
+        "results card"
+      ],
+      "optional": []
+    },
+    "10": {
+      "required": [
+        "which straw sang highest / lowest",
+        "not sure yet",
+        "Rosa's lid choice",
+        "9-12 Logbook (lengths table, CER)",
+        "expect"
+      ],
+      "optional": [
+        "contrast picture (priority 1)"
+      ]
+    },
+    "11": {
+      "required": [
+        "panels 13-16: Teo blows into his straw: only a puff; Mira: across the top, like the wind on the tubes; straw 1 then straw 8; the scale; Mira keeps her wrong guess (Best Wrong Guesses)"
+      ],
+      "optional": []
+    },
+    "12": {
+      "required": [
+        "panels 17-20: the mechanism first said by a child who has just heard it; resolution: shortest straw, shortest tube, Ines puts the lid on standing on the landing floor; that windy night Luca sleeps; Next Pull: toy guitar rubber band"
+      ],
+      "optional": []
+    },
+    "13": {
+      "required": [
+        "mark_map",
+        "show_someone",
+        "science: two diagrams (each straw one wave shape from the closed bottom to the open top, the short one half as long; beside each top a wobble trace: slow and wide for the long straw, fast and tight for the short one), why (6-8 and 9-12)",
+        "Try this too: your own tune (6-8 choice), straw 1 open at both ends against straw 8 (9-12)",
+        "trytoo_safety"
+      ],
+      "optional": []
+    },
+    "14": {
+      "required": [
+        "everyday life: 4 tiles",
+        "activity C: find and count the short and the long straws in the busy band scene (courtyard music afternoon)"
+      ],
+      "optional": []
+    }
+  },
+  "depends_on": [
+    {
+      "quantity": "cut marks 1-8 (164, 146, 130, 123, 109, 97, 87, 82 mm from the groove's end wall)",
+      "used_in": [
+        "page 2 straw check, page 3 cutting",
+        "page 7 steps 1-3",
+        "page 8 help rows 'its own mark' and 'tips over'",
+        "page 10 Logbook table and lengths",
+        "model.py LENGTHS",
+        "page 10 expect"
+      ]
+    },
+    {
+      "quantity": "socket depth (10 mm) and the socket floor as the closed end",
+      "used_in": [
+        "page 3 lip gap 7 cm",
+        "page 7 step 3 'right to the bottom'",
+        "model.py zero",
+        "oracle lip_gap (72 mm)"
+      ]
+    },
+    {
+      "quantity": "socket bores S/M/L (straw ladder 3/4/5: bore 5.90/6.65/7.40 mm, three crush ribs 0.40 mm)",
+      "used_in": [
+        "page 2 holder size and test fit",
+        "page 8 help rows (tape, next size down)",
+        "page 2 test fit (too tight: next size up; loose: tape)"
+      ]
+    },
+    {
+      "quantity": "socket numbers 1-8 (digits and dots on the holder)",
+      "used_in": [
+        "page 7 step 3",
+        "pages 8-10 steps and tables"
+      ]
+    },
+    {
+      "quantity": "mass and print time (33.7 g, 1.09 h: model estimate, oracle mass 34 g, printed_h_rounded 1.1)",
+      "used_in": [
+        "page 1 facts",
+        "page 2 Times"
+      ]
+    },
+    {
+      "quantity": "plates on a 220 mm bed (1)",
+      "used_in": [
+        "page 2 print_pack"
+      ]
+    },
+    {
+      "quantity": "holder layout: groove end wall and socket 1 at the left, groove at the front, socket k holds straw k; the factory end (touched the wall) goes down; the factory end carries the child's colour stripe",
+      "used_in": [
+        "page 3 cutting",
+        "page 7 steps 1-4 pictures",
+        "pages 8-9 holding pictures",
+        "cad/features.json and cad/assembly_poses.json"
+      ]
+    },
+    {
+      "quantity": "holder size 169 x 36 x 12.5 mm",
+      "used_in": [
+        "page 2 holder tile",
+        "page 3 small parts (the only printed part, 169 mm)"
+      ]
+    }
+  ],
+  "glossary": {
+    "straw": [
+      "pipe",
+      "whistle",
+      "flute"
+    ],
+    "tube (only the old metal tubes in the story)": [
+      "pipe",
+      "post",
+      "pole"
+    ],
+    "holder": [
+      "stand",
+      "base",
+      "rack",
+      "pan flute",
+      "jig"
+    ],
+    "socket": [
+      "hole",
+      "slot",
+      "cup"
+    ],
+    "groove": [
+      "channel",
+      "track",
+      "gutter"
+    ],
+    "mark": [
+      "line",
+      "notch",
+      "tick"
+    ],
+    "note": [
+      "tone",
+      "pitch (6-8)",
+      "sound (for how high or low)"
+    ],
+    "high / low (a note)": [
+      "big / small sound",
+      "loud / quiet (for pitch)",
+      "thin / fat sound"
+    ],
+    "wobble (the air inside)": [
+      "shake",
+      "jiggle",
+      "buzz"
+    ],
+    "lid": [
+      "cap",
+      "cork",
+      "plug",
+      "stopper"
+    ]
+  },
+  "adult_prep": [
+    {
+      "id": "print",
+      "when": "the day before",
+      "regex": "(?i)printing is a grown-?\\s?up job"
+    },
+    {
+      "id": "clear_prints",
+      "when": "right after printing",
+      "regex": "(?i)Clear the prints"
+    },
+    {
+      "id": "straw_check",
+      "when": "the day before, before cutting (1 min)",
+      "regex": "(?i)Check the straws \\(1 min\\), before you cut"
+    },
+    {
+      "id": "test_fit",
+      "when": "right after printing (2 min): one straw into socket 1",
+      "regex": "(?i)Test fit \\(2 min\\), right after printing"
+    },
+    {
+      "id": "cut_straws",
+      "when": "the day before (5 min)",
+      "regex": "(?i)Cutting the straws \\(5 min\\), the day before"
+    },
+    {
+      "id": "setup",
+      "when": "session day, before the start (1 min)",
+      "regex": "(?i)Session day, set-up \\(1 min\\)"
+    },
+    {
+      "id": "must_do_extra",
+      "when": "planning",
+      "regex": "(?i)Essential: up to page 13"
+    },
+    {
+      "id": "pause_point",
+      "when": "after step 7",
+      "regex": "(?i)Pause\\? After step 7"
+    },
+    {
+      "id": "clean_up",
+      "when": "straight after the session (3 min)",
+      "regex": "(?i)Clean-up \\(3 min\\), straight after the session"
+    },
+    {
+      "id": "keep_parts",
+      "when": "after the session",
+      "regex": "(?i)Keep the holder for later episodes"
+    }
+  ],
+  "science_statements": [
+    {
+      "id": "why_68",
+      "text": "Blow across the top of a straw. The air in it wobbles. The shorter the straw, the faster the air wobbles. Faster wobbles sound higher.",
+      "true_for": [
+        "holder S",
+        "holder M",
+        "holder L",
+        "every straw 1-8"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "why_912",
+      "text": "The note is set by the air inside the straw, from the closed bottom to the open top. Half as long wobbles about twice as fast: the same note, one octave higher.",
+      "true_for": [
+        "straw 1 and straw 8 in any holder size"
+      ],
+      "false_for": [
+        "a straw that is not pushed to the bottom of its socket (the air reaches down to the socket floor, so its note is a little lower than its length says)"
+      ]
+    },
+    {
+      "id": "into_vs_across",
+      "text": "Blowing into the straw gives only a puff: the air has no edge to split on and comes back out. Blown across the top edge, the air makes the straw sing.",
+      "true_for": [
+        "every straw"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "loud_vs_high",
+      "text": "Blowing harder makes the note louder, not higher. Blow far too hard and it can jump to a squeak.",
+      "true_for": [
+        "every straw"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "open_end",
+      "text": "Pulled out and open at both ends, straw 1 sings about the same note as straw 8 in its socket.",
+      "true_for": [
+        "straw 1 open, straw 8 closed"
+      ],
+      "false_for": [
+        "a straw held with a finger over its bottom end (it is closed again)"
+      ]
+    }
+  ],
+  "load_steps": [
+    {
+      "where": "page 3 cutting the straws (day before; top of page 3)",
+      "part": "straw in the groove, scissors (no load)",
+      "load_off_by": "nobody: the grown-up cuts and puts the scissors away",
+      "hands_away": "the holding hand stays behind the cut, on the wall side: on the striped piece that is kept",
+      "hands": {
+        "grown-up": 2,
+        "child": 0
+      }
+    },
+    {
+      "where": "page 7 steps 1-4",
+      "part": "straw into a socket (no load, nothing moves by itself)",
+      "load_off_by": "nobody: the child pushes and lets go",
+      "hands_away": "none needed",
+      "hands": {
+        "grown-up": 0,
+        "child": 2
+      }
+    },
+    {
+      "where": "pages 8-9 steps 5-16 and help rows",
+      "part": "the holder held by its two ends below the chin while blowing (no load)",
+      "load_off_by": "nobody",
+      "hands_away": "none needed; between turns the holder is laid on its back on the table, the straws pointing away from the child; a grown-up may hold the holder by its two ends for a child who cannot hold it steady",
+      "hands": {
+        "grown-up": 0,
+        "child": 2
+      }
+    },
+    {
+      "where": "page 13 Try this too (9-12)",
+      "part": "straw 1 pulled out, held near its bottom without covering the end (no load)",
+      "load_off_by": "nobody",
+      "hands_away": "none needed",
+      "hands": {
+        "grown-up": 0,
+        "child": 1
+      }
+    }
+  ],
+  "model_checks": [
+    {
+      "where": "page 10 expect, page 12 resolution",
+      "text": "the shorter the straw, the higher the note; straw 8 above straw 1",
+      "model_output": "d18 = +11.77 semitones (11.47-11.93 over all assumptions); worst single end +10.77, ratio 21.5 (6-8), clear; clear in 100.0 % of simulated homes",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 expect",
+      "text": "straw 8 sounds like straw 1, only higher (the same note, about 8 notes up)",
+      "model_output": "f1 = 516 Hz, f8 = 1018 Hz, ratio 1.97 (11.77 semitones; an octave is 12 = 8 notes of the scale counted from C to C')",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 expect",
+      "text": "straws 3 and 4 and straws 7 and 8 are close: some children hear them as the same",
+      "model_output": "d34 = 0.94, d78 = 1.00 semitones: ratio 1.9-2.0 for 6-8 (marginal), 3.1-3.3 for 9-12; heard as the same in 50.1 % (6-8) and 21.9 % (9-12) of simulated homes",
+      "result": "ok"
+    },
+    {
+      "where": "page 9 step 12",
+      "text": "choose two straws, not next to each other",
+      "model_output": "closest such pair straw 6 / straw 8: +2.84 semitones, worst single end +1.84, ratio 3.7 (6-8), clear",
+      "result": "ok"
+    },
+    {
+      "where": "page 9 step 10",
+      "text": "play all 8 straws from 1 to 8 (each one higher)",
+      "model_output": "every step goes up in 94.6 % of simulated homes (cut errors up to 2 mm, one straw in four with a small leak)",
+      "result": "ok (supporting; the story does not rely on it)"
+    },
+    {
+      "where": "page 13 Try this too (9-12)",
+      "text": "straw 1 open at both ends against straw 8 in its socket: what do you notice?",
+      "model_output": "gap 0.00 semitones nominal, largest -0.21 at one end of one assumption (under the 0.3 semitone 9-12 threshold: the same note)",
+      "result": "ok"
+    },
+    {
+      "where": "page 8 step 5 and page 11 Teo's puff",
+      "text": "blowing into the straw like a whistle gives only a puff",
+      "model_output": "categorical in model.py docstring: no edge for the jet, closed pipe, no note; holds for every straw and every assumption",
+      "result": "ok"
+    },
+    {
+      "where": "page 3 lip gap",
+      "text": "even the shortest straw keeps the holder 7 cm below the lips",
+      "model_output": "L8 - socket_depth = 82 - 10 = 72 mm",
+      "result": "ok"
+    },
+    {
+      "where": "page 3 under-3 line",
+      "text": "the shortest straw is 82 mm long",
+      "model_output": "L8 = 82 mm",
+      "result": "ok"
+    },
+    {
+      "where": "page 2 Times",
+      "text": "about 1.1 h, 34 g",
+      "model_output": "cad/oracle.json printed_h_rounded 1.1, mass 34 (check_mesh.json 1.09 h, 33.7 g; model estimate, not sliced)",
+      "result": "ok"
+    }
+  ]
+}

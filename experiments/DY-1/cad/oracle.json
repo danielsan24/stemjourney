@@ -1,0 +1,204 @@
+{
+ "zero": "the launch line",
+ "d45_lo": 1.47,
+ "d45_hi": 4.55,
+ "d_other_lo": 0.44,
+ "d_other_hi": 1.82,
+ "ratio_45_80": 3.16,
+ "open_nose_max": 0.56,
+ "lane_len": 10,
+ "lane_needed_m": 8.7,
+ "strip": 100,
+ "_units": {
+  "d45_lo": "m",
+  "d45_hi": "m",
+  "d_other_lo": "m",
+  "d_other_hi": "m",
+  "ratio_45_80": "x",
+  "open_nose_max": "m",
+  "lane_len": "m (lane marked; >= lane_needed_m)",
+  "strip": "mm (paper strip long side)"
+ },
+ "nominal_m": {
+  "hole_5": 1.09,
+  "hole_45": 2.49,
+  "hole_80": 0.79
+ },
+ "spread_m": {
+  "d5": {
+   "nominal": 1.09,
+   "p05": 0.78,
+   "p95": 1.82
+  },
+  "d45": {
+   "nominal": 2.49,
+   "p05": 1.47,
+   "p95": 4.55
+  },
+  "d80": {
+   "nominal": 0.79,
+   "p05": 0.44,
+   "p95": 1.46
+  },
+  "open_nose": {
+   "nominal": 0.3,
+   "p05": 0.22,
+   "p95": 0.47
+  }
+ },
+ "farthest_hole": "45",
+ "order_far_to_near_nominal": [
+  "45",
+  "5",
+  "80"
+ ],
+ "evidence_912": {
+  "note": "the Claim-Evidence-Reasoning compares the child's own middle values; nominal model values for the grown-up",
+  "hole_5_m": 1.09,
+  "hole_45_m": 2.49,
+  "hole_80_m": 0.79
+ },
+ "launch_geometry_mm": {
+  "hole_5": {
+   "back_end_xz_mm": [
+    -40.0,
+    100.0
+   ],
+   "front_end_xz_mm": [
+    -10.1,
+    102.6
+   ],
+   "straw_tip_xz_mm": [
+    89.5,
+    111.3
+   ]
+  },
+  "hole_45": {
+   "back_end_xz_mm": [
+    -40.0,
+    100.0
+   ],
+   "front_end_xz_mm": [
+    -18.8,
+    121.2
+   ],
+   "straw_tip_xz_mm": [
+    51.9,
+    191.9
+   ]
+  },
+  "hole_80": {
+   "back_end_xz_mm": [
+    -40.0,
+    100.0
+   ],
+   "front_end_xz_mm": [
+    -34.8,
+    129.5
+   ],
+   "straw_tip_xz_mm": [
+    -17.4,
+    228.0
+   ]
+  }
+ },
+ "face_positions_mm": {
+  "hole_5": {
+   "mouth_xz_mm": [
+    -90,
+    90
+   ],
+   "eyes_xz_mm": [
+    -110,
+    150
+   ],
+   "rocket_tail_xz_mm": [
+    4.8,
+    103.9
+   ],
+   "eyes_behind_rocket_tail_mm": 115,
+   "mouth_behind_rocket_tail_mm": 95,
+   "eyes_above_launch_line_of_flight_mm": 56.0
+  },
+  "hole_45": {
+   "mouth_xz_mm": [
+    -90,
+    90
+   ],
+   "eyes_xz_mm": [
+    -110,
+    150
+   ],
+   "rocket_tail_xz_mm": [
+    -8.2,
+    131.8
+   ],
+   "eyes_behind_rocket_tail_mm": 102,
+   "mouth_behind_rocket_tail_mm": 82,
+   "eyes_above_launch_line_of_flight_mm": 120.0
+  },
+  "hole_80": {
+   "mouth_xz_mm": [
+    -90,
+    80
+   ],
+   "eyes_xz_mm": [
+    -110,
+    140
+   ],
+   "rocket_tail_xz_mm": [
+    -32.2,
+    144.3
+   ],
+   "eyes_behind_rocket_tail_mm": 78,
+   "mouth_behind_rocket_tail_mm": 58,
+   "eyes_above_launch_line_of_flight_mm": null
+  }
+ },
+ "face_note": "every hole: mouth and eyes behind the back end of the hole and more than 90 mm behind the rocket's rear end; the rocket only moves forward (+x), away from the face. At holes 5 and 45 the eyes are above the backward extension of the straw line, not below it; nothing is ever in front of the face. Seated at a table (holes 0.75 m up) the model gives 5/45/80 = 2.20/2.94/0.88 m nominal: 45 still farthest but the margin over hole 5 halves; not adopted.",
+ "viewing_position": "the child reads the markers by eye standing behind the launch line beside the launcher; distances are along the ground from the line to the rocket's nose (no sight-line effect)",
+ "profile_launch": [
+  "straw's long arm in the hole up to the bend",
+  "rocket on the straw",
+  "lie behind the launcher",
+  "Lane clear? Clear!",
+  "one short, hard puff",
+  "mouth off the straw",
+  "marker at the rocket's nose"
+ ],
+ "profile_flight": {
+  "hole_5": [
+   "low and flat",
+   "lands short, slides"
+  ],
+  "hole_45": [
+   "rise",
+   "fall",
+   "lands farthest"
+  ],
+  "hole_80": [
+   "almost straight up",
+   "falls back near the launcher"
+  ]
+ },
+ "science_truth_table": {
+  "same_puff_different_angle": {
+   "hole_5": true,
+   "hole_45": true,
+   "hole_80": true
+  },
+  "middle_angle_farthest": {
+   "nominal": true,
+   "note": "45 beats 5 and 80 at nominal and at every corner in expected.md"
+  },
+  "steep_goes_high_not_far": {
+   "hole_80": true,
+   "apex_m": 1.33
+  },
+  "flat_lands_soon": {
+   "hole_5": true,
+   "note": "from a launch point about 0.11 m above the ground"
+  }
+ },
+ "_note": "model estimate: experiments/DY-1/model.py with the CAD launch point (back end 40 mm behind the line, 100 mm up, hole 30 mm + straw 100 mm in front); seed 20261126, 2000 draws; distances from the launch line. Not bench-tested."
+}

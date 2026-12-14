@@ -1,0 +1,38 @@
+[
+ {
+  "id": "drop_plate",
+  "name": "drop plate",
+  "qty": 1,
+  "bbox_mm": [
+   120.0,
+   98.0,
+   9.0
+  ],
+  "min_wall_mm": 2.4,
+  "role": "frame: 3 x 4 open wells for 5 + 5 drops; holds liquid",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "row letters A, B, C and column numbers 1-4, cut 0.8 mm deep, 6 mm tall",
+   "'5 + 5' cut 0.8 mm deep, 6 mm tall, front strip",
+   "crossed-out cup and fork (not for food), 12 mm, front strip"
+  ],
+  "print_face": "flat bottom on the bed, wells open up; no supports, no brim",
+  "watertight": "must hold liquid: blind wells over a 2.4 mm solid floor; print with wall loops 3, top 6 / bottom 6 shell layers so the floor is all solid; leak test after printing (fill every well with water, 10 min on a dry paper towel: no wet spot)",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_shell_layers": 6,
+   "bottom_shell_layers": 6,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "white PLA"
+  },
+  "infill": "15 %",
+  "brim": false,
+  "print_note": "white PLA, so the colours in the wells show; no ironing needed; a print with gaps in a well floor is binned",
+  "solid_g_100pc": 96.9,
+  "filament": "white PLA (so the cabbage colours show)"
+ }
+]

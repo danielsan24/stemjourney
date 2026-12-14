@@ -1,0 +1,24 @@
+{
+ "judge": "Q",
+ "item": "LO-2",
+ "round": 2,
+ "score": 4,
+ "carried_from_round": 1,
+ "evidence": [
+  "Part count: spec.md §8 and print_notes.md list base x1, crank x1, wheel x4; page-2.png part tiles show x1 base, x1 crank, x4 wheel 'all the same'; page-7.png steps 1-6 use 1 base, 1 crank, 4 wheels one per step. Counts match.",
+  "base.png vs page-2.png tile, page-8.png plan and page-13.png plan: plate with window grid, short crank axle at left of the front row, four wheel axles in a 2x2 block, tallest at back left (step 4), numbers 1,2 front and 4,3 back on the rim, dot on the front rim. Matches lo_2.py POS (w1, w2 front; w3 behind w2; w4 behind w1).",
+  "crank.png vs page-2.png tile and page-7.png step 2: knurled Ø30 knob with triangular arrow on top, stem, locking disc with relief, short arm with one drive pin; same silhouette. Plan views (page-8, page-13) show the arm pointing left away from wheel 1, matching PIN_LOCAL_CRANK = 180 (pin away from wheel 1 at rest).",
+  "wheel.png vs page-2.png tile, page-5.png panel 3 inset and page-13.png plan: four-slot Geneva plate with concave lobes, central bore, digits 0/1 alternating round the hub (DIGITS 1,0,1,0), small drive pins; proportions agree.",
+  "Labels: page-7.png step 1 'crank pin' points at the short left axle; step 2 'dot' circles the front-rim dot (DOT_D exists); page-8.png step 9 '0' at the pin-top arrow (AXLE_TOP carries the reading arrow); page-13.png worth labels 8/4/2/1 sit on wheels 4/3/2/1 in the correct positions.",
+  "Order feasible: page-7.png places wheels 1,2,3,4 bottom to top step; page-8.png steps 8-9 lift 4,3,2,1 and replace 1,2,3,4, consistent with the lift-off rule in spec §8 (each wheel held down by the one above).",
+  "Print orientation (print_notes.md: slotted plate on bed, knob up) is not confused with assembly orientation in any step picture.",
+  "Comic pages page-1.png, page-4.png, page-6.png, page-11.png, page-12.png show the counter with the same tan crank and blue wheel stack on the white base; page-3.png, page-9.png, page-10.png, page-14.png carry no part figures beyond tables/tag."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "dist/preview/LO-2/page-11.png panel 4: the turn table rows '2' and '4' show only three digits (the wheel 1 column is hidden by the 'Not one slower' bubble) while row '6' shows four; move the bubble or the table in content/LO-2/illustrations/comic-4.svg so all four columns show.",
+  "dist/preview/LO-2/page-7.png steps 3-6: at A4 scale the wheel's two drive pins and the target pin are hard to tell apart; a slightly larger figure or a pin highlight would help (step can still be done from the text).",
+  "design/style/assets.svg holds no LO-2 part drawings; the step figures come from cadfig.py renders, which satisfies Q5.5 in practice."
+ ],
+ "confidence": "med"
+}

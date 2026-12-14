@@ -1,0 +1,44 @@
+# The protected paths and the public addresses of StemJourney. PROTECTED FILE (it is under .github/).
+#
+# Read by tools/gate.py (PROTECTED; it also reads the base branch's copy, so a pull request cannot drop a line and
+# pass), by `tools/gate.py codeowners --check` (CI fails unless .github/CODEOWNERS lists exactly these paths) and by
+# tools/qr/check_qr.py (the QR base address and every redirect stay on the site below).
+#
+# Patterns use CODEOWNERS syntax: "/x" is the path x at the root, "/d/" everything under d, "*" one path segment.
+# An entry with `unowned: true` cuts a part out of a protected folder (CODEOWNERS: a pattern with no owner).
+
+# The one value to change when the repository is renamed (then regenerate the site and the QR codes):
+repo: danielsan24/stemjourney
+# Derived from repo (tools/gate.py public_addresses()):
+#   site origin      https://danielsan24.github.io/stemjourney/
+#   download prefix  https://github.com/danielsan24/stemjourney/releases/latest/download/
+owner: "@danielsan24"
+
+paths:
+  - {path: /judges/, why: "rubrics, pass lines, evidence and briefs of the judges"}
+  - {path: /judges/verdicts/, unowned: true, why: "verdicts are what a pull request adds; the gate checks them"}
+  - {path: /SAFETY.md, why: "safety rules"}
+  - {path: /locales/*/SAFETY.md, why: "safety rules (translation)"}
+  - {path: /tools/gate.py, why: "the gate"}
+  - {path: /tools/unchanged.py, why: "the unchanged-proof"}
+  - {path: /tools/test_gate.py, why: "the gate's own tests"}
+  - {path: /tools/build_skills.py, why: "writes the judge skills from the rubrics"}
+  - {path: /tools/qr/check_qr.py, why: "keeps the printed QR codes on the project's site"}
+  - {path: /tools/qr/make_qr.py, why: "writes the printed QR codes (check_qr.py runs it)"}
+  - {path: /tools/linkcheck_allow.txt, why: "exceptions of the link check"}
+  - {path: /tools/qr/requirements.txt, why: "packages CI installs"}
+  - {path: /requirements.txt, why: "packages CI installs"}
+  - {path: /Makefile, why: "the commands CI runs"}
+  - {path: /.gitattributes, why: "line endings, and so every hash"}
+  - {path: /.github/, why: "CI, its scripts, CODEOWNERS and this file"}
+  - {path: /skills/judge-*/, why: "judge skills (they carry the rubric text)"}
+  - {path: /AGENTS.md, why: "agent rules"}
+  - {path: /LICENSE, why: "licence"}
+  - {path: /NOTICE.md, why: "third-party notices"}
+  - {path: /site-src/qr_addresses.yaml, why: "the addresses printed in QR codes (paper cannot be recalled)"}
+  - {path: /release/assets.json, why: "the release asset names every download link is built from"}
+  - {path: /release/ASSETS.md, why: "the release asset list"}
+  - {path: /tools/site/check_site.py, why: "keeps every site link on the project's site and release"}
+  - {path: /site-src/site.yaml, why: "repository slug and download host of the family site"}
+  - {path: /site/q/, why: "the redirect pages the printed codes open"}
+  - {path: /site/qr/, why: "the committed QR codes"}

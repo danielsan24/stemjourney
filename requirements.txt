@@ -1,0 +1,31 @@
+# StemJourney tools. Python 3.12. One environment for everything: make setup installs this file, and CI uses it.
+# Pins verified together (2026-12-14): the MS-1 booklet built with them gives the same normalised PDF
+# (tools/unchanged.py) as the judged dist/pdf-a4/MS-1.pdf, and tools/qr/check_qr.py passes.
+# Install: make setup   (or: python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt)
+
+# booklets: story.md -> HTML -> PDF (Chrome does the printing), ODT, figures
+markdown==3.11.2
+PyYAML==6.0.4
+pillow==13.0.0
+odfpy==1.4.1
+pymupdf==2.0
+pypdf==6.21.2
+reportlab==5.1.3
+svgelements==1.9.6
+svgpathtools==1.8.0
+shapely==2.2.0
+numpy==2.5.5
+
+# CAD and print checks
+build123d==0.13.0
+trimesh==5.2.0
+scipy==1.18.1
+networkx==3.7
+rtree==1.4.1
+lxml==6.1.3
+
+# QR codes (tools/qr; also listed in tools/qr/requirements.txt with the same pins)
+segno==1.6.6
+pypdfium2==5.15.2
+zxing-cpp==3.2.2
+opencv-python-headless==5.1.0.95

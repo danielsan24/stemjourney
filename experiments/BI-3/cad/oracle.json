@@ -1,0 +1,86 @@
+{
+ "warm_water": 100,
+ "fill": 10,
+ "first_wait": 20,
+ "early_hi": 5,
+ "b_lo": 10,
+ "b_hi": 60,
+ "model_percentiles": {
+  "a_early": {
+   "p05": 0.4,
+   "p50": 2.0,
+   "p95": 4.7
+  },
+  "b_early": {
+   "p05": 0.5,
+   "p50": 4.3,
+   "p95": 72.3
+  },
+  "a_20": {
+   "p05": 0.3,
+   "p50": 2.0,
+   "p95": 3.8
+  },
+  "b_20": {
+   "p05": 10.9,
+   "p50": 27.9,
+   "p95": 62.9
+  },
+  "b_25": {
+   "p05": 10.1,
+   "p50": 25.6,
+   "p95": 58.0
+  },
+  "b_30": {
+   "p05": 9.4,
+   "p50": 23.8,
+   "p95": 53.8
+  }
+ },
+ "fills_per_pot": 3,
+ "tube_end_under_water_mm": 10.0,
+ "water_line_to_tip_mm": 5.0,
+ "tube_peeks_out_mm": 5.0,
+ "water_line_below_rim_mm": 35.0,
+ "back_pressure_Pa": 98,
+ "printed_g_estimate": 62.5,
+ "printed_h_estimate": 1.9,
+ "plates_220": 1,
+ "g_each": 10.4,
+ "h_each": 0.29,
+ "g_ages_6_8": 42,
+ "bar_length_mm": 110.0,
+ "leg_length_mm": 40.0,
+ "bridge_mm": [
+  110.0,
+  22.0,
+  43.0
+ ],
+ "tube_needed_mm": {
+  "60": 245,
+  "75": 269,
+  "90": 292
+ },
+ "eye_for_water_line": {
+  "above_rim_cm": 30,
+  "back_from_leg_cm": 11,
+  "degrees_down": 70,
+  "side": "the leg's open side",
+  "sees": "the line on the leg and the tube end, over the pot's rim and past the bar's edge, for pots 6 to 9 cm"
+ },
+ "profile_bubbles": {
+  "pot_A": [
+   "a few",
+   "hardly any"
+  ],
+  "pot_B": [
+   "a few",
+   "many"
+  ],
+  "pot_C": [
+   "a few",
+   "hardly any"
+  ]
+ },
+ "note": "Bubble counts come from experiments/BI-3/model.py (5th to 95th percentile of 2000 simulated homes, rounded); amounts and times are the booklet's procedure. Modelled, not bench-tested."
+}

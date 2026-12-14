@@ -1,0 +1,38 @@
+{
+ "stripe_pitch": 1.0,
+ "stripe_pitch_measured_on_solid": 1.0,
+ "gap1_hi": 10,
+ "gap1_lo": 5,
+ "gap1_nominal": 6.9,
+ "gap2_hi": 26,
+ "gap2_lo": 12,
+ "gap2_nominal": 17.2,
+ "film_min_mm": 2.0,
+ "film_max_mm": 15.0,
+ "lift_per_mm_push": 0.25,
+ "push_travel_mm": 52.0,
+ "sharp_film_height_end1_mm": 9.0,
+ "sharp_film_height_end2_mm": 3.7,
+ "tip1_mm": 4.0,
+ "tip2_mm": 1.5,
+ "phones_mm": [
+  62.0,
+  85.0
+ ],
+ "camera_offset_allowed_mm_on_62mm_phone": 7.5,
+ "profile_focus": [
+  "slider all the way in: blur",
+  "push back slowly",
+  "sharp",
+  "past it: blur again"
+ ],
+ "evidence_912": {
+  "end1_gap_mm": 6.9,
+  "end2_gap_mm": 17.2,
+  "times_bigger_end1": 6.9,
+  "times_bigger_end2": 17.2,
+  "sharp_height_end1_mm": 9.0,
+  "sharp_height_end2_mm": 3.7
+ },
+ "note": "gap ranges: model.py, each assumption over its range one at a time, pitch measured on the stripe-frame solid; film heights computed from the posed solids. Model estimates, not bench-tested."
+}

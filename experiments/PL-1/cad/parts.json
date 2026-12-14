@@ -1,0 +1,112 @@
+[
+ {
+  "id": "base",
+  "name": "base",
+  "qty": 1,
+  "bbox_mm": [
+   168.0,
+   76.0,
+   14.0
+  ],
+  "min_wall_mm": 1.6,
+  "role": "frame: deck for the 50 mm strip, two paper guides at each strip end, two arch sockets, two end grips",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "double arrow 8 x 6 mm cut 0.6 mm in the top of each grip (shake this way)"
+  ],
+  "print_face": "underside on the bed; no supports",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 2,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "PLA, a light colour"
+  }
+ },
+ {
+  "id": "arch",
+  "name": "arch",
+  "qty": 1,
+  "bbox_mm": [
+   140.0,
+   167.9,
+   4.0
+  ],
+  "min_wall_mm": 4.0,
+  "role": "frame: carries the bob on two strings through two beam holes 57 mm apart",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "hang line 1 mm wide across the front face of each leg, with a 4 mm pointer towards the bob, cut 0.6 mm"
+  ],
+  "print_face": "back face on the bed (printed flat), hang lines up; no supports",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 2,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "PLA, a light colour"
+  }
+ },
+ {
+  "id": "bob",
+  "name": "bob",
+  "qty": 1,
+  "bbox_mm": [
+   64.0,
+   45.5,
+   52.0
+  ],
+  "min_wall_mm": 1.6,
+  "role": "moving: holds about 50 g of coins round the marker; slit collar for the marker; two ears for the strings",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "top line: groove 0.6 mm round the inside of the wall, 29 mm up (coins stay under it)"
+  ],
+  "print_face": "cup bottom on the bed, collar up; no supports (ear gussets 45 degrees)",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 2,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "PLA, a light colour"
+  }
+ },
+ {
+  "id": "bob_lid",
+  "name": "lid",
+  "qty": 1,
+  "bbox_mm": [
+   48.7,
+   53.7,
+   10.0
+  ],
+  "min_wall_mm": 1.6,
+  "role": "cover: push-on cap that clicks over the bob's bead; taped shut by the adult",
+  "load_path": false,
+  "small": false,
+  "marks": [],
+  "print_face": "top on the bed, skirt up; no supports",
+  "settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 2,
+   "top_shell_layers": 5,
+   "bottom_shell_layers": 3,
+   "sparse_infill_pct": 15,
+   "brim": false,
+   "supports": false,
+   "filament": "PLA, a light colour"
+  }
+ }
+]

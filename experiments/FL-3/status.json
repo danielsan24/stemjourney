@@ -1,0 +1,97 @@
+{
+ "exp": "FL-3",
+ "tier": "core",
+ "batch": 2,
+ "status": "passed",
+ "steps": {
+  "spec": "done",
+  "premise": "done",
+  "cad": "done",
+  "content": "done",
+  "render": "done",
+  "gate": "done",
+  "panel": "passed",
+  "fx_FL-3-8": {
+   "state": "done",
+   "what": "extra pass after r8: Q #1 (waterline drawn behind the divers, thinner and darker, in figlib.bottle/jug) and B #2 (bottle 1.5 L everywhere) applied; other rows not applied (brief)",
+   "output": "dist/pdf-a4/FL-3.pdf (12 pp, check_pdf OK)",
+   "sha256": "96934271a967dff92c429884aa17d221e2590cd3a088e042c9a470821960a1bd",
+   "log": "judges/logs/FL-3/judge_log.md ## fx-FL-3-8"
+  },
+  "fx_FL-3-9": {
+   "state": "done",
+   "what": "extra single-figure fix after r9: Q (step 20, try-20.svg) diver tipped just past flat (100 deg), hole end higher, bubble at the hole; no words changed",
+   "output": "dist/pdf-a4/FL-3.pdf (12 pp, check_pdf OK)",
+   "sha256": "7e89bfd72152fdf7c3e978ec695da6d8ec495058e78714f22ecb6aef9dfdc093",
+   "log": "judges/logs/FL-3/judge_log.md ## fx-FL-3-9"
+  }
+ },
+ "checksums": {
+  "pdf": "0839514a8b1d5a9b163426f8a433a5ede2322e361ebe1908a622c0a3cf65def0"
+ },
+ "stages": {
+  "spec": {
+   "state": "done",
+   "started_utc": "2026-11-27T16:50:39Z",
+   "by": "s1-FL-3",
+   "ended_utc": "2026-11-27T17:04:07Z"
+  },
+  "contract": {
+   "state": "done",
+   "started_utc": "2026-11-27T16:50:39Z",
+   "by": "s1-FL-3",
+   "ended_utc": "2026-11-27T17:04:07Z"
+  },
+  "script": {
+   "state": "done",
+   "started_utc": "2026-11-27T17:19:42Z",
+   "by": "s2b-FL-3",
+   "ended_utc": "2026-11-27T17:27:57Z"
+  },
+  "cad": {
+   "state": "done",
+   "started_utc": "2026-11-27T17:19:08Z",
+   "by": "s2a-FL-3",
+   "ended_utc": "2026-11-27T17:33:24Z"
+  },
+  "illustration": {
+   "state": "done",
+   "started_utc": "2026-11-27T17:34:08Z",
+   "by": "s3-FL-3",
+   "ended_utc": "2026-11-27T18:04:23Z",
+   "output": "content/FL-3/illustrations/ (figures.json: 34 technical figures; 5 comic pages, 20 panels)"
+  },
+  "render": {
+   "state": "done",
+   "started_utc": "2026-11-27T17:34:08Z",
+   "by": "s3-FL-3",
+   "ended_utc": "2026-11-27T18:04:23Z",
+   "output": "dist/pdf-a4/FL-3.pdf (12 pp, check_pdf OK), dist/preview/FL-3/",
+   "sha256": "f601e20794192d584309c8f611a4bf92b0c0fd9e3278059a81266f8e71af5c88"
+  },
+  "judge_r4": {
+   "state": "held",
+   "scores": "F5 L5 M5 K3 D3 Q4 A4 R4 E4 H4 C4 N4 P4; G B not run",
+   "open_fixes": "scratch/FL-3/fixlist_r4.md"
+  },
+  "fx_FL-3-5": {
+   "state": "done",
+   "what": "rework pass 2 after r5: K r5 #4, #5 and D r5 #6, #7, #8 applied; K r5 #1 (bench run), #2 (STEM_D), #3 (HOLE_D) not applied",
+   "output": "dist/pdf-a4/FL-3.pdf (12 pp, check_pdf OK)",
+   "sha256": "3fd05719880796fec608891efdeae4cd5ccd439e17faa0b4fdca49661e26aa65",
+   "log": "judges/logs/FL-3/judge_log.md ## fx-FL-3-5"
+  },
+  "fx_FL-3-7": {
+   "state": "done",
+   "what": "rework pass 4 after r7: D #1 (close-up, true size kept), D #2, D #3 + R #9, B #4-#7, K #8 + N #16 applied; other rows not applied (brief)",
+   "output": "dist/pdf-a4/FL-3.pdf (12 pp, check_pdf OK)",
+   "sha256": "99f0f1da0525657ec36d1073c42dd49a441c69d20597c6ef55bf03d61aa78c6f",
+   "log": "judges/logs/FL-3/judge_log.md ## fx-FL-3-7"
+  },
+  "judge_r10": {
+   "state": "passed",
+   "scores": "A4 B4 C4 D4 E4 F5 G4 H4 K4 L5 M4 N4 P4 Q4 R4",
+   "note": "rework cycle rounds 5-8 + human-allowed rounds 9-10"
+  }
+ }
+}

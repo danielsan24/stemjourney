@@ -1,0 +1,803 @@
+[
+ {
+  "file": "bom.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "bom",
+  "parts_in_state": [
+   "tank",
+   "scale",
+   "float",
+   "pointer",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "scale",
+   "float",
+   "pointer",
+   "stopper"
+  ],
+  "new_parts": [
+   {
+    "id": "tank",
+    "qty": 1
+   },
+   {
+    "id": "scale",
+    "qty": 1
+   },
+   {
+    "id": "float",
+    "qty": 1
+   },
+   {
+    "id": "pointer",
+    "qty": 1
+   },
+   {
+    "id": "stopper",
+    "qty": 2
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false
+ },
+ {
+  "file": "step-1.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [
+   "tank"
+  ],
+  "parts_drawn": [
+   "tank"
+  ],
+  "new_parts": [
+   {
+    "id": "tank",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "tank.foot_corner_120_-68",
+    "tip_gap_mm": 0.6
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-2.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "tank"
+  ],
+  "parts_drawn": [
+   "tank"
+  ],
+  "new_parts": [
+   {
+    "id": "big_bottle",
+    "qty": 1,
+    "home": true
+   }
+  ],
+  "arrows": [
+   {
+    "target": "the big bottle's middle (cad bottle_middle, top)",
+    "tip_gap_mm": 0.44
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-3.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "float",
+   "pointer"
+  ],
+  "parts_drawn": [
+   "float",
+   "pointer"
+  ],
+  "new_parts": [
+   {
+    "id": "pointer",
+    "qty": 1
+   },
+   {
+    "id": "float",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "float.pocket (top of the slot)",
+    "tip_gap_mm": 0.8
+   }
+  ],
+  "shows_answer": false,
+  "note": "a sub-assembly made beside the clock"
+ },
+ {
+  "file": "step-4.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer"
+  ],
+  "parts_drawn": [
+   "tank",
+   "float",
+   "pointer"
+  ],
+  "new_parts": [
+   {
+    "id": "float",
+    "qty": 1,
+    "note": "with the pointer, from step 3"
+   }
+  ],
+  "arrows": [
+   {
+    "target": "tank.rim (open top)",
+    "tip_gap_mm": 0.7
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "step-5.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "5",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale"
+  ],
+  "parts_drawn": [
+   "tank",
+   "pointer",
+   "scale",
+   "float"
+  ],
+  "new_parts": [
+   {
+    "id": "scale",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "scale.slot (down the slot's line)",
+    "tip_gap_mm": 2.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the float is behind the tank's wall (true occlusion)"
+ },
+ {
+  "file": "step-6.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "6",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale"
+  ],
+  "parts_drawn": [
+   "tank",
+   "pointer",
+   "scale",
+   "float"
+  ],
+  "new_parts": [],
+  "no_new_parts_reason": "the scale placed in step 5 is pushed home",
+  "arrows": [
+   {
+    "target": "scale.scale_foot_hole_side (above tank.notch)",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "scale.scale_foot_bottle_side (above tank.notch)",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false
+ },
+ {
+  "file": "ready.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "device",
+  "step": "Ready",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale"
+  ],
+  "parts_drawn": [
+   "tank",
+   "float",
+   "pointer",
+   "scale"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no water, no jet, no time"
+ },
+ {
+  "file": "try-scale.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "scale",
+  "parts_in_state": [
+   "scale",
+   "pointer"
+  ],
+  "parts_drawn": [
+   "scale",
+   "pointer"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no time on any timer, no jet; T and L drawn the same length (both drops are 20 mm)"
+ },
+ {
+  "file": "step-7.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "stopper"
+  ],
+  "omitted_named_in_caption": [
+   "float",
+   "pointer",
+   "scale"
+  ],
+  "omitted_how": "cropped: a close view of the foot end (alt text says so); the float is inside the tank",
+  "new_parts": [
+   {
+    "id": "stopper",
+    "qty": 1
+   }
+  ],
+  "stoppers_drawn": 1,
+  "arrows": [
+   {
+    "target": "tank.stopper_socket_2 (along the socket's line, beside it)",
+    "tip_gap_mm": 2.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the tank is empty: no water, no jet",
+  "note": "close view of the tank's foot end; the scale, float and pointer are above / inside, out of the crop; callouts 1 and 2 under the two bosses"
+ },
+ {
+  "file": "step-8.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "stopper"
+  ],
+  "omitted_named_in_caption": [
+   "float",
+   "pointer",
+   "scale"
+  ],
+  "omitted_how": "cropped: a close view of the foot end (alt text says so); the float is inside the tank",
+  "new_parts": [
+   {
+    "id": "stopper",
+    "qty": 1
+   }
+  ],
+  "stoppers_drawn": 2,
+  "arrows": [
+   {
+    "target": "tank.stopper_socket_1 (along the socket's line, beside it)",
+    "tip_gap_mm": 2.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the tank is empty: no water, no jet",
+  "note": "close view of the tank's foot end; the scale, float and pointer are above / inside, out of the crop; callouts 1 and 2 under the two bosses"
+ },
+ {
+  "file": "step-9.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "stoppers_drawn": 2,
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no jet (both holes hold a stopper), no time",
+  "note": "zoom circle: the pointer's top level with the Fill triangle (scale from the front), labelled Fill"
+ },
+ {
+  "file": "step-10.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "10",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "stoppers_drawn": 2,
+  "arrows": [
+   {
+    "target": "tank.stopper_socket_1 (stopper pulled straight up)",
+    "tip_gap_mm": 2.2
+   }
+  ],
+  "shows_answer": false,
+  "hides": "how long the jet is later; no time; one jet, the same length as every jet before page 13"
+ },
+ {
+  "file": "step-11.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "11",
+  "parts_in_state": [
+   "scale",
+   "pointer"
+  ],
+  "parts_drawn": [
+   "scale",
+   "pointer"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the time: the timer shows 0.0; no jet drawn"
+ },
+ {
+  "file": "step-12.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "12",
+  "parts_in_state": [
+   "scale",
+   "pointer"
+  ],
+  "parts_drawn": [
+   "scale",
+   "pointer"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the time: the timer shows 0.0; no jet drawn"
+ },
+ {
+  "file": "step-13.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "13",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no times"
+ },
+ {
+  "file": "step-14.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "14",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the cards are blank: no numbers"
+ },
+ {
+  "file": "step-15.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "15",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the boxes are blank: no numbers"
+ },
+ {
+  "file": "guess2-t.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "guess",
+  "step": "guess 2",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no numbers; hole 1's bars are the same height at T and at L (the T/L result is not drawn)"
+ },
+ {
+  "file": "guess2-l.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "guess",
+  "step": "guess 2",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no numbers; hole 1's bars are the same height at T and at L (the T/L result is not drawn)"
+ },
+ {
+  "file": "guess2-same.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "guess",
+  "step": "guess 2",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no numbers; hole 1's bars are the same height at T and at L (the T/L result is not drawn)"
+ },
+ {
+  "file": "step-16.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "try",
+  "step": "16",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "stopper"
+  ],
+  "omitted_named_in_caption": [
+   "float",
+   "pointer",
+   "scale"
+  ],
+  "omitted_how": "cropped: a close view of the foot end (alt text says so); the float is inside the tank",
+  "new_parts": [],
+  "stoppers_drawn": 2,
+  "arrows": [
+   {
+    "target": "tank.stopper_socket_1 (along the socket's line, beside it)",
+    "tip_gap_mm": 2.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the tank is empty: no water, no jet",
+  "note": "close view of the tank's foot end; the scale, float and pointer are above / inside, out of the crop; callouts 1 and 2 under the two bosses"
+ },
+ {
+  "file": "step-17.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "try",
+  "step": "17",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "stopper"
+  ],
+  "omitted_named_in_caption": [
+   "float",
+   "pointer",
+   "scale"
+  ],
+  "omitted_how": "cropped: a close view of the foot end (alt text says so); the float is inside the tank",
+  "new_parts": [],
+  "stoppers_drawn": 2,
+  "arrows": [
+   {
+    "target": "tank.stopper_socket_2 (along the socket's line, beside it)",
+    "tip_gap_mm": 2.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the tank is empty: no water, no jet",
+  "note": "close view of the tank's foot end; the scale, float and pointer are above / inside, out of the crop; callouts 1 and 2 under the two bosses"
+ },
+ {
+  "file": "step-18.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "try",
+  "step": "18",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "stopper"
+  ],
+  "omitted_named_in_caption": [
+   "float",
+   "pointer",
+   "scale"
+  ],
+  "omitted_how": "cropped: a close view of the foot end (alt text says so); the float is inside the tank",
+  "new_parts": [],
+  "stoppers_drawn": 2,
+  "arrows": [
+   {
+    "target": "tank.stopper_socket_2 (along the socket's line, beside it)",
+    "tip_gap_mm": 2.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the tank is empty: no water, no jet",
+  "note": "close view of the tank's foot end; the scale, float and pointer are above / inside, out of the crop; callouts 1 and 2 under the two bosses"
+ },
+ {
+  "file": "step-19.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "try",
+  "step": "19",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "stoppers_drawn": 2,
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no jet (both holes hold a stopper), no time",
+  "note": "zoom circle: the pointer's top level with the Fill triangle (scale from the front), labelled Fill"
+ },
+ {
+  "file": "step-20.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "try",
+  "step": "20",
+  "parts_in_state": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "parts_drawn": [
+   "tank",
+   "float",
+   "pointer",
+   "scale",
+   "stopper"
+  ],
+  "stoppers_drawn": 2,
+  "arrows": [
+   {
+    "target": "tank.stopper_socket_2 (stopper pulled straight up)",
+    "tip_gap_mm": 2.2
+   }
+  ],
+  "shows_answer": false,
+  "hides": "how long the jet is later; no time; one jet, the same length as every jet before page 13"
+ },
+ {
+  "file": "step-21.svg",
+  "min_text_pt": 11.06,
+  "page": 11,
+  "kind": "try",
+  "step": "21",
+  "parts_in_state": [
+   "scale",
+   "pointer"
+  ],
+  "parts_drawn": [
+   "scale",
+   "pointer"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the time: the timer shows 0.0; no jet drawn"
+ },
+ {
+  "file": "step-22.svg",
+  "min_text_pt": 11.06,
+  "page": 11,
+  "kind": "try",
+  "step": "22",
+  "parts_in_state": [
+   "scale",
+   "pointer"
+  ],
+  "parts_drawn": [
+   "scale",
+   "pointer"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the time: the timer shows 0.0; no jet drawn"
+ },
+ {
+  "file": "step-23.svg",
+  "min_text_pt": 11.06,
+  "page": 11,
+  "kind": "try",
+  "step": "23",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no times"
+ },
+ {
+  "file": "step-24.svg",
+  "min_text_pt": 11.06,
+  "page": 11,
+  "kind": "try",
+  "step": "24",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the cards are blank: no numbers"
+ },
+ {
+  "file": "step-25.svg",
+  "min_text_pt": 11.06,
+  "page": 11,
+  "kind": "try",
+  "step": "25",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the boxes are blank: no numbers"
+ },
+ {
+  "file": "plot.svg",
+  "min_text_pt": 11.06,
+  "page": 12,
+  "kind": "guess",
+  "step": "logbook plot",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no points, no lines"
+ },
+ {
+  "file": "plot-howto.svg",
+  "min_text_pt": 11.06,
+  "page": 12,
+  "kind": "guess",
+  "step": "logbook plot how-to",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "a made-up practice time; one dot, no line, nothing about T against L"
+ },
+ {
+  "file": "why-full.svg",
+  "min_text_pt": 11.06,
+  "page": 15,
+  "kind": "science",
+  "step": "science",
+  "parts_in_state": [
+   "tank"
+  ],
+  "parts_drawn": [
+   "tank"
+  ],
+  "omitted_named_in_caption": [],
+  "arrows": [],
+  "shows_answer": false,
+  "note": "page 15 is after the reveal (page 13); the tank is drawn cut open from the front, the scale and float left out"
+ },
+ {
+  "file": "why-low.svg",
+  "min_text_pt": 11.06,
+  "page": 15,
+  "kind": "science",
+  "step": "science",
+  "parts_in_state": [
+   "tank"
+  ],
+  "parts_drawn": [
+   "tank"
+  ],
+  "omitted_named_in_caption": [],
+  "arrows": [],
+  "shows_answer": false,
+  "note": "page 15 is after the reveal (page 13); the tank is drawn cut open from the front, the scale and float left out"
+ }
+]

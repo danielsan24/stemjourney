@@ -1,0 +1,71 @@
+{
+ "mass_total": 160.0,
+ "v_in": 141.9,
+ "v_out": 179.9,
+ "switch_lo": 155,
+ "switch_hi": 165,
+ "switch_nominal_ml": 160.3,
+ "switch_spread_ml": [
+  155.8,
+  164.8
+ ],
+ "reading_cap_in": 142,
+ "reading_cap_out": 180,
+ "net_pull_down_cap_in_g": 18.4,
+ "net_pull_down_cap_out_g": -19.6,
+ "cap_out_part_above_water_ml": 19.6,
+ "cap_out_cap_above_water_mm": 9.8,
+ "ml_per_mm": 1.662,
+ "ml_per_mark": 2,
+ "mm_per_mark": 1.203,
+ "cap_travel_mm": 22.91,
+ "overlap_at_top_mark_mm": 14.69,
+ "height_cap_in_mm": 77.4,
+ "height_cap_out_mm": 100.3,
+ "sink_speed_cap_in_cm_s": 42.5,
+ "drift_speed_1g_cm_s": 9.9,
+ "coins_g_total": 91.0,
+ "printed_g_estimate": 68.0,
+ "printed_h_estimate": 2.05,
+ "part_g_estimate": {
+  "cap_L": 19.5,
+  "cap_M": 19.8,
+  "cap_S": 20.2,
+  "lid": 2.5,
+  "pod_1": 6.5,
+  "pod_2": 6.5,
+  "tube": 30.1
+ },
+ "coins_g_window": [
+  157,
+  163
+ ],
+ "profile_cap_in": [
+  "let go",
+  "sinks to the bottom"
+ ],
+ "profile_cap_out": [
+  "let go",
+  "rises",
+  "floats, cap top above the water"
+ ],
+ "profile_near_switch": [
+  "let go",
+  "drifts slowly up or down"
+ ],
+ "evidence_rows": [
+  {
+   "setting": "cap in",
+   "ml": 142,
+   "g": 160.0,
+   "result": "sinks"
+  },
+  {
+   "setting": "top mark",
+   "ml": 180,
+   "g": 160.0,
+   "result": "floats"
+  }
+ ],
+ "_note": "Computed by experiments/FL-2/cad/fl_2.py: v_in / v_out are the outside volumes of the posed CAD solids (tube with its cut marks + cap) with the cap fully in and at the top mark; the scale marks are cut at the heights the calibration gives, so the reading at the cap edge equals the outside size. mass_total is the adult's target, the middle of the scale in grams of water rounded to 5 g. switch_* use model.py (switch_ml at every corner of scale_err_g and vol_err_ml), rounded outward to 5 ml. Coin grams use the printed-mass estimate: tube and caps solid (mesh volume x 1.24 g/cm3, printed at 100 % infill), pods and lids from check_mesh.json (fx-FL-2-2, judge A r2); hours the same way at 8 mm3/s plus 0.15 h per plate (model estimate, no slicer)."
+}

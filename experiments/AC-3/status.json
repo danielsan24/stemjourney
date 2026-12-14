@@ -1,0 +1,88 @@
+{
+  "exp": "AC-3",
+  "tier": "core",
+  "batch": 4,
+  "status": "passed",
+  "steps": {
+    "spec": "done",
+    "premise": "done",
+    "cad": "done",
+    "content": "done",
+    "render": "done",
+    "gate": "deferred",
+    "panel": "passed"
+  },
+  "checksums": {
+    "pdf": "efb64ae2763918d50232b1e94675c03e894aef9c6084b2a4afef2d496a154768"
+  },
+  "stages": {
+    "spec": {
+      "state": "done",
+      "started_utc": "2026-12-04T07:52:34Z",
+      "ended_utc": "2026-12-04T08:17:28Z",
+      "by": "s1r5-AC-3",
+      "note": "run 5 stage 1 done: 14 pages decided by tools/page_ladder.py (1 point), SKELETON OK, every measured page within the 10 % target; light tier estimate about 60 g / 2.0 h (hand estimate); redesigned: V along the row (bobs swing front to back), 10 s cycle (lengths 126-67 mm from model.py), hook bobs, weight moved to Try this too; model.py and expected.md written; session 40/55 min; contract.json written. Nothing drawn, printed or bench-tested."
+    },
+    "contract": {
+      "state": "done",
+      "started_utc": "2026-12-04T07:52:34Z",
+      "ended_utc": "2026-12-04T08:17:28Z",
+      "by": "s1r5-AC-3",
+      "note": "run 5 stage 1 done: 14 pages decided by tools/page_ladder.py (1 point), SKELETON OK, every measured page within the 10 % target; light tier estimate about 60 g / 2.0 h (hand estimate); redesigned: V along the row (bobs swing front to back), 10 s cycle (lengths 126-67 mm from model.py), hook bobs, weight moved to Try this too; model.py and expected.md written; session 40/55 min; contract.json written. Nothing drawn, printed or bench-tested."
+    },
+    "cad": {
+      "state": "done",
+      "started_utc": "2026-12-04T08:19:51Z",
+      "ended_utc": "2026-12-04T12:55:25Z",
+      "by": "s2a-r5-AC-3",
+      "note": "light 64.7 g / 2.28 h after a shrink pass (first build 113 g); 2 plates (220 mm), 3 (A1 mini, native fit); cad_check exit 0; 285 asserts pass; heavy bob sealed by a print pause (M8 washers, no glue); pitch 35, bobs 4 mm, strings 45 cm; tipping 0.24 N untaped -> feet taped on session day (adult_prep tape_feet). Paused by the usage limit 09:35-12:41 UTC."
+    },
+    "script": {
+      "state": "done",
+      "started_utc": "2026-12-04T12:48:33Z",
+      "ended_utc": "2026-12-04T13:01:04Z",
+      "by": "s2b-r5-AC-3",
+      "note": "content/AC-3/script.md written from the contract and the finished stage 2A CAD; WORDCOUNT OK, check_pointers OK, contract regexes all found (scratch/AC-3/s2b-r5-AC-3/check.py), SKELETON OK (p2 264.6, p3 263.4, p7 211.7, p8 245.8, p9 258.2, p10 209.1 mm; 10 % target missed on 2, 3, 8, 9). Contract updated (guess bubbles, recall page 12, failure rows, science splits, child-safe scissors)."
+    },
+    "illustration": {
+      "state": "done",
+      "started_utc": "2026-12-05T15:16:17Z",
+      "ended_utc": "2026-12-05T15:42:46Z",
+      "by": "s3-r6-AC-3",
+      "note": "run 6 stage 3 (s3-r6-AC-3): all figures redrawn from ac_3.py place_* poses; 20-panel comic, cover, facts, map, join-the-dots new; page-2 parts list is HTML text from parts.json (no room for a labelled tile beside the 150 mm who's who); 14 pages, check_pdf OK. Precheck FAIL: 26, none from figures; causes in contract regexes (** in needed_row/nice_row/you_do/child_does), script wording (supervision regex, under-3s first match, 'snip' on p2, reading caps p5/p10/p11/p13/p14), spec/premise (scissors, 60 g)."
+    },
+    "render": {
+      "state": "done",
+      "started_utc": "2026-12-05T15:16:17Z",
+      "ended_utc": "2026-12-05T15:42:46Z",
+      "by": "s3-r6-AC-3",
+      "note": "dist/pdf-a4/AC-3.pdf, dist/preview/AC-3 (14 PNGs)"
+    }
+  },
+  "run5_closeout": "Stage 2C fixes and 2A text revision done; stage 3 interrupted (partial files on disk). Next: continue stage 3.",
+  "passed": {
+    "round": 3,
+    "run": 6,
+    "date_utc": "2026-12-05T20:37Z",
+    "closed_by": "panel + closing check",
+    "scores": {
+      "F": 5,
+      "L": 5,
+      "K": 4,
+      "D": 4,
+      "M": 4,
+      "Q": 5,
+      "A": 4,
+      "R": 4,
+      "B": 4,
+      "E": 3,
+      "H": 4,
+      "G": 4,
+      "C": 4,
+      "N": 4,
+      "P": 4
+    },
+    "pdf_sha256": "efb64ae2763918d50232b1e94675c03e894aef9c6084b2a4afef2d496a154768",
+    "note": "English PASSED run 6 in round 3 (judge_plan --decide PASSED). Round 3 ran F L D Q (orchestrator passed --touched Q,D on the closing-check path; logged). Orchestrator judgement call: still-open blocking rows from rounds 1-3 (A C E P R D, 14 rows) closed by fix-r6-AC-3-r3 (pages 1 3 10 11 12 14) and confirmed by judges/logs/AC-3/closing_check.md: PASS."
+  }
+}

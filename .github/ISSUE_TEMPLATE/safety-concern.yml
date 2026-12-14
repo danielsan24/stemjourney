@@ -1,0 +1,54 @@
+name: A safety concern
+description: Something in a booklet, a print file or a step could hurt someone, or leaves out a warning.
+title: "Safety: "
+labels: ["safety", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **If anyone is hurt or in danger now, call your local emergency services first. Anything urgent about an injury belongs with them, not with this form. This form is public: everyone can read it.**
+
+        Do not write the name of a child, an address or a phone number. To tell the maintainer privately, see [SECURITY.md](https://github.com/danielsan24/stemjourney/blob/main/SECURITY.md).
+  - type: input
+    id: episode
+    attributes:
+      label: Episode
+      description: The code on the cover, for example MS-1 or LO-2, and the edition if it matters (for example it-IT).
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page or step
+      description: The page number, the box, or the step of the build.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What could go wrong
+      description: Say it in your own words. What would a child, or the adult helping, do, and what could happen?
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who was at risk
+      description: For example "a child of 6 holding the part", "the adult at the printer". Age only, no names.
+    validations:
+      required: true
+  - type: dropdown
+    id: happened
+    attributes:
+      label: Did something happen?
+      options:
+        - No, I noticed it before anything happened
+        - Yes, a near miss (nobody hurt)
+        - Yes, someone was hurt (I have already got help)
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Optional. What you would change on the page.

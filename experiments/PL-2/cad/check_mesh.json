@@ -1,0 +1,191 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "PL-2",
+  "total_grams": 23.3,
+  "total_hours": 0.8,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 1,
+   "total_hours": 0.8,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "scale_strip",
+    6.0
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/PL-2/cad/out/cap.stl",
+   "faces": 1010,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 2.318,
+   "area_mm2": 2038.5,
+   "bodies": 1,
+   "bbox_mm": [
+    29.98,
+    29.99,
+    14.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.6,
+    "p01_mm": 1.09,
+    "min_mm": 0.55,
+    "median_mm": 3.0
+   },
+   "est_grams": 2.3,
+   "est_hours": 0.16,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     29.98,
+     29.99
+    ],
+    "height_mm": 14.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 75.01,
+     "y": 75.0,
+     "z": 166.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/PL-2/cad/out/scale_strip.stl",
+   "faces": 12110,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 14.229,
+   "area_mm2": 11531.0,
+   "bodies": 1,
+   "bbox_mm": [
+    168.0,
+    30.0,
+    3.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 0.85,
+    "p01_mm": 0.62,
+    "min_mm": 0.07,
+    "median_mm": 3.0
+   },
+   "est_grams": 13.3,
+   "est_hours": 0.47,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "min_wall_override_mm": 0.8,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     168.0,
+     30.0
+    ],
+    "height_mm": 3.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 6.0,
+     "y": 75.0,
+     "z": 177.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/PL-2/cad/out/stand.stl",
+   "faces": 1672,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 10.61,
+   "area_mm2": 5997.2,
+   "bodies": 1,
+   "bbox_mm": [
+    51.97,
+    51.98,
+    26.0
+   ],
+   "overhang_area_mm2": 3.1387530848950886,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.38,
+    "p01_mm": 0.09,
+    "min_mm": 0.09,
+    "median_mm": 3.0
+   },
+   "est_grams": 7.7,
+   "est_hours": 0.32,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     51.97,
+     51.98
+    ],
+    "height_mm": 26.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 64.02,
+     "y": 64.01,
+     "z": 154.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

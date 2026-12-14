@@ -1,0 +1,746 @@
+[
+ {
+  "file": "step-1.svg",
+  "kind": "build",
+  "step": 1,
+  "page": 6,
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot"
+  ],
+  "parts_drawn": [
+   "stand_column",
+   "stand_foot"
+  ],
+  "new_parts": [
+   {
+    "id": "stand_column",
+    "qty": 1
+   },
+   {
+    "id": "stand_foot",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "from": [
+     67.3,
+     127.0
+    ],
+    "to": [
+     67.3,
+     106.6
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 11.4
+ },
+ {
+  "file": "step-2.svg",
+  "kind": "build",
+  "step": 2,
+  "page": 6,
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pin_M",
+   "stand_column",
+   "stand_foot"
+  ],
+  "new_parts": [
+   {
+    "id": "beam",
+    "qty": 1
+   },
+   {
+    "id": "pin_M",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "from": [
+     58.6,
+     52.3
+    ],
+    "to": [
+     73.6,
+     39.1
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   },
+   {
+    "from": [
+     15.3,
+     56.4
+    ],
+    "to": [
+     35.1,
+     46.2
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 11.4
+ },
+ {
+  "file": "step-3.svg",
+  "kind": "build",
+  "step": 3,
+  "page": 6,
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "stand_column",
+   "stand_foot"
+  ],
+  "new_parts": [
+   {
+    "id": "pan",
+    "qty": 2
+   }
+  ],
+  "arrows": [
+   {
+    "from": [
+     136.4,
+     42.1
+    ],
+    "to": [
+     110.2,
+     35.5
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   },
+   {
+    "from": [
+     103.4,
+     31.0
+    ],
+    "to": [
+     103.4,
+     44.0
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 11.4
+ },
+ {
+  "file": "step-4.svg",
+  "kind": "build",
+  "step": 4,
+  "page": 6,
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "new_parts": [
+   {
+    "id": "rider",
+    "qty": 2
+   }
+  ],
+  "arrows": [
+   {
+    "from": [
+     91.7,
+     30.6
+    ],
+    "to": [
+     91.7,
+     40.4
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   },
+   {
+    "from": [
+     51.3,
+     30.6
+    ],
+    "to": [
+     51.3,
+     40.4
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 11.4
+ },
+ {
+  "file": "step-5.svg",
+  "kind": "build",
+  "step": 5,
+  "page": 6,
+  "no_new_parts_reason": "check the zero uses the parts already fitted (riders from step 4)",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "sequence_arrows": [
+   {
+    "from": [
+     150,
+     9
+    ],
+    "to": [
+     172,
+     9
+    ],
+    "meaning": "before -> after (between the two pictures, not a motion arrow)"
+   }
+  ],
+  "arrows": [
+   {
+    "from": [
+     71.5,
+     27.3
+    ],
+    "to": [
+     94.0,
+     23.7
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 12.2
+ },
+ {
+  "file": "view-key.svg",
+  "kind": "key",
+  "page": 6,
+  "parts_in_state": [],
+  "parts_drawn": []
+ },
+ {
+  "file": "try-1.svg",
+  "kind": "try",
+  "step": 1,
+  "page": 7,
+  "hides": "nothing to hide: the planned unfair try (only the foil ball, other pan empty) is drawn level with a '?' at the pointer; the reader finds out by doing it",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "arrows": [
+   {
+    "from": [
+     32.9,
+     49.5
+    ],
+    "to": [
+     32.9,
+     61.4
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 11.8
+ },
+ {
+  "file": "try-2.svg",
+  "kind": "try",
+  "step": 2,
+  "page": 7,
+  "hides": "no load: the empty balance, level, check the zero",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "min_text_pt": 12.2
+ },
+ {
+  "file": "try-3.svg",
+  "kind": "try",
+  "step": 3,
+  "page": 7,
+  "hides": "which side goes down: beam drawn level, '?' at the pointer",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "arrows": [
+   {
+    "from": [
+     14.1,
+     48.8
+    ],
+    "to": [
+     14.1,
+     60.4
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   },
+   {
+    "from": [
+     123.9,
+     48.8
+    ],
+    "to": [
+     123.9,
+     60.4
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   },
+   {
+    "from": [
+     115.4,
+     96.4
+    ],
+    "to": [
+     98.4,
+     96.4
+    ],
+    "target": "nearest CAD probe",
+    "tip_gap_mm": 1.28,
+    "basis": "distance from the head to the nearest probe point in this figure"
+   }
+  ],
+  "min_text_pt": 11.8
+ },
+ {
+  "file": "try-4.svg",
+  "kind": "try",
+  "step": 4,
+  "page": 7,
+  "hides": "the beam and the count: view cropped to the left pan; the guess card is blank",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "view_note": "rendered with the whole balance, view box cropped to the left pan (make_figs.py T4)",
+  "arrows": [
+   {
+    "from": [
+     81.3,
+     62.0
+    ],
+    "to": [
+     81.3,
+     43.6
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 12.2
+ },
+ {
+  "file": "try-5.svg",
+  "kind": "try",
+  "step": 5,
+  "page": 7,
+  "hides": "the salt-cap count: three blocks drawn as a 'one at a time' example, not the result",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider",
+   "block"
+  ],
+  "parts_drawn": [
+   "beam",
+   "block",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "arrows": [
+   {
+    "from": [
+     4.1,
+     45.5
+    ],
+    "to": [
+     4.1,
+     58.0
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 12.2
+ },
+ {
+  "file": "try-6.svg",
+  "kind": "try",
+  "step": 6,
+  "page": 7,
+  "hides": "every count: the right pan holds a '?'",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider",
+   "block"
+  ],
+  "parts_drawn": [
+   "beam",
+   "block",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "arrows": [
+   {
+    "from": [
+     130.0,
+     15.0
+    ],
+    "to": [
+     95.5,
+     72.2
+    ],
+    "target": "the '?' place in the right pan",
+    "tip_gap_mm": 0.53,
+    "basis": "make_figs.py ends each arrow 1.5 units outside the '?' circle (qr + 1.5)"
+   },
+   {
+    "from": [
+     130.0,
+     42.0
+    ],
+    "to": [
+     97.5,
+     73.8
+    ],
+    "target": "the '?' place in the right pan",
+    "tip_gap_mm": 0.53,
+    "basis": "make_figs.py ends each arrow 1.5 units outside the '?' circle (qr + 1.5)"
+   },
+   {
+    "from": [
+     130.0,
+     69.0
+    ],
+    "to": [
+     99.9,
+     77.9
+    ],
+    "target": "the '?' place in the right pan",
+    "tip_gap_mm": 0.53,
+    "basis": "make_figs.py ends each arrow 1.5 units outside the '?' circle (qr + 1.5)"
+   },
+   {
+    "from": [
+     130.0,
+     96.0
+    ],
+    "to": [
+     99.6,
+     84.2
+    ],
+    "target": "the '?' place in the right pan",
+    "tip_gap_mm": 0.53,
+    "basis": "make_figs.py ends each arrow 1.5 units outside the '?' circle (qr + 1.5)"
+   }
+  ],
+  "min_text_pt": 12.2
+ },
+ {
+  "file": "predict-a.svg",
+  "kind": "guess",
+  "page": 5,
+  "hides": "guess option A (it is not the result)",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ]
+ },
+ {
+  "file": "predict-b.svg",
+  "kind": "guess",
+  "page": 5,
+  "hides": "guess option B (one of three equal options; nothing marks it as right)",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ]
+ },
+ {
+  "file": "predict-c.svg",
+  "kind": "guess",
+  "page": 5,
+  "hides": "guess option C (it is not the result)",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ]
+ },
+ {
+  "file": "why.svg",
+  "kind": "science",
+  "page": 11,
+  "shows_answer": true,
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider"
+  ],
+  "parts_drawn": [
+   "beam",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "arrows": [
+   {
+    "from": [
+     62.8,
+     37.4
+    ],
+    "to": [
+     62.8,
+     25.9
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   },
+   {
+    "from": [
+     153.2,
+     45.6
+    ],
+    "to": [
+     153.2,
+     57.1
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 12.0
+ },
+ {
+  "file": "try-too.svg",
+  "kind": "science",
+  "page": 11,
+  "hides": "the inside-notch count: the moved pan is empty",
+  "parts_in_state": [
+   "stand_column",
+   "stand_foot",
+   "beam",
+   "lid",
+   "pin_M",
+   "pan",
+   "rider",
+   "block"
+  ],
+  "parts_drawn": [
+   "beam",
+   "block",
+   "lid",
+   "pan",
+   "pin_M",
+   "rider",
+   "stand_column",
+   "stand_foot"
+  ],
+  "arrows": [
+   {
+    "from": [
+     46.4,
+     53.5
+    ],
+    "to": [
+     62.1,
+     54.5
+    ],
+    "target": "CAD probe on the part",
+    "tip_gap_mm": 0.0,
+    "basis": "the head ends on a CAD probe point"
+   }
+  ],
+  "min_text_pt": 11.8
+ }
+]

@@ -1,0 +1,161 @@
+[
+ {
+  "id": "frame",
+  "name": "window frame",
+  "qty": 1,
+  "bbox_mm": [
+   121.6,
+   109.6,
+   22.2
+  ],
+  "min_wall_mm": 2.8,
+  "role": "front plate with a 90 x 90 mm window, cut grid in mm, a line every 2 mm (left 0-90 from the top, bottom 0-90 from the left), bean line 25 mm below the top edge, up arrow; ring wall makes the pocket 104 x 104 mm, 16 mm free depth; right flange for the clips",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "grid lines 0.8 wide, 0.6 deep, every 2 mm, longer every 10 mm with a stencil number (3.6 mm tall)",
+   "bean line",
+   "up arrow 7 mm"
+  ],
+  "print_face": "front face (grid side) on the bed, pocket up",
+  "print_settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_layers": 5,
+   "bottom_layers": 4,
+   "infill": "15 %",
+   "supports": "none",
+   "brim": false,
+   "watertight": "not needed: the cling-film pouch holds the water; no printed part touches standing water",
+   "note": "model estimate, no slicer"
+  },
+  "solid_g_100pc": 44.36
+ },
+ {
+  "id": "back_plate",
+  "name": "back plate",
+  "qty": 1,
+  "bbox_mm": [
+   105.4,
+   103.6,
+   3.0
+  ],
+  "min_wall_mm": 2.0,
+  "role": "lattice plate that snaps into the back of the pocket and holds the pouch towards the window; any window is the finger hole",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "letter M, 4 mm, cut 0.6 mm"
+  ],
+  "print_face": "flat on the bed",
+  "print_settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_layers": 5,
+   "bottom_layers": 4,
+   "infill": "15 %",
+   "supports": "none",
+   "brim": false,
+   "watertight": "not needed: the cling-film pouch holds the water; no printed part touches standing water",
+   "note": "model estimate, no slicer"
+  },
+  "solid_g_100pc": 15.14
+ },
+ {
+  "id": "back_plate_S",
+  "name": "S back plate",
+  "qty": 0,
+  "bbox_mm": [
+   105.1,
+   103.6,
+   3.0
+  ],
+  "min_wall_mm": 2.0,
+  "role": "variant: snap bumps 0.15 mm smaller, for a back plate too tight to snap in",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "letter S, 4 mm, cut 0.6 mm"
+  ],
+  "print_face": "flat on the bed",
+  "print_settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_layers": 5,
+   "bottom_layers": 4,
+   "infill": "15 %",
+   "supports": "none",
+   "brim": false,
+   "watertight": "not needed: the cling-film pouch holds the water; no printed part touches standing water",
+   "note": "model estimate, no slicer"
+  },
+  "solid_g_100pc": 15.14
+ },
+ {
+  "id": "clip",
+  "name": "day-marker clip",
+  "qty": 7,
+  "bbox_mm": [
+   35.0,
+   12.0,
+   6.6
+  ],
+  "min_wall_mm": 1.6,
+  "role": "clips 1-7: slide along the frame's right flange, pointer jaw reaches the window edge, stays where left",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "raised digit 1-7, 5 mm, 0.6 mm high, tab top"
+  ],
+  "print_face": "flat on the bed (U shape), digit up",
+  "print_settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_layers": 5,
+   "bottom_layers": 4,
+   "infill": "15 %",
+   "supports": "none",
+   "brim": false,
+   "watertight": "not needed: the cling-film pouch holds the water; no printed part touches standing water",
+   "note": "model estimate, no slicer"
+  },
+  "solid_g_100pc": 1.45,
+  "files": [
+   "clip_1",
+   "clip_2",
+   "clip_3",
+   "clip_4",
+   "clip_5",
+   "clip_6",
+   "clip_7"
+  ]
+ },
+ {
+  "id": "stand",
+  "name": "stand",
+  "qty": 1,
+  "bbox_mm": [
+   90.0,
+   100.0,
+   13.0
+  ],
+  "min_wall_mm": 3.0,
+  "role": "slot that holds any edge of the frame: upright, or turned on its side",
+  "load_path": true,
+  "small": false,
+  "marks": [],
+  "print_face": "feet on the bed, slot up",
+  "print_settings": {
+   "layer_mm": 0.2,
+   "wall_loops": 3,
+   "top_layers": 5,
+   "bottom_layers": 4,
+   "infill": "15 %",
+   "supports": "none",
+   "brim": false,
+   "watertight": "not needed: the cling-film pouch holds the water; no printed part touches standing water",
+   "note": "model estimate, no slicer"
+  },
+  "solid_g_100pc": 16.99
+ }
+]

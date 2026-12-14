@@ -1,0 +1,882 @@
+# DY-3 — translation units for 'de'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init DY-3 de
+meta:
+  exp_id: DY-3
+  lang: de
+  stage: passed
+  revised: true
+  read_aloud: false
+units:
+- id: s.title
+  kind: title
+  src: Rubber-band Racer
+  tgt: Der Gummiband-Flitzer
+  note: pre-filled from locales/de/map.yaml title.DY-3 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 22 · The Courtyard · DY-3 Motion</p>
+  tgt: <p class="adv">Abenteuer 22 · Der Innenhof · DY-3 Bewegung</p>
+- id: s.p01.02
+  kind: para
+  src: Rubber-band Racer
+  tgt: Der Gummiband-Flitzer
+  note: pre-filled from locales/de/map.yaml title.DY-3 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: How many winds carry our racer to the line?
+  tgt: Wie viele Umdrehungen bringen unseren Flitzer bis zur Linie?
+- id: s.p01.05
+  kind: para
+  src: <p class="poe">Guess · Watch · Explain</p>
+  tgt: <p class="poe">Raten · Beobachten · Erklären</p>
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: '**Needed:** 2 wooden skewers, 3 to 4 mm thick, plus 1 spare (you cut them) · 1 straw, 5 to 7 mm wide · 4 rubber bands, about 6 to 8 cm long (2 linked as the long band, 2 as tyres), plus 2 spare · string, about 5 m · a ruler and a marker · the grown-up''s household scissors (cut skewers and straw; grown-up only) · tape (start line; a loose wheel) · a smooth, dry, hard floor 5 m long, or 3.5 m with fewer winds (tiles, wood or lino; no carpet).'
+  tgt: '**Nötig:** 2 Holzspieße, 3–4 mm dick, + 1 Ersatz (du schneidest sie) · 1 Strohhalm, 5–7 mm breit · 4 Gummibänder, etwa 6–8 cm (2 als langes Band, 2 als Reifen), + 2 Ersatz · Schnur, etwa 5 m · Lineal, Filzstift · Haushaltsschere der Erwachsenen (für Spieße, Strohhalm; nur Erwachsene) · Klebeband · glatter, trockener, harter Boden, 5 m (3,5 m: weniger Umdrehungen; kein Teppich).'
+  note: 'rev-de: safety: restored owner of scissors and the cutting verb | rev-de: fit: floor clause shortened (non-safety) | rev-de: fit: shortened band and tape descriptions (non-safety)'
+- id: s.p02.03
+  kind: para
+  src: '**Nice to have:** pencil (write, or say it) · journey map on paper, A3 or 2 × A4 (mark circle 22) · coloured pencils or markers (map and page 14) · a clock or timer (9–12, Try this too) · yoghurt pot (keep the parts).'
+  tgt: '**Schön zu haben:** Bleistift · Karte (A3 oder 2 × A4) · Buntstifte · Timer (9–12) · Joghurtbecher.'
+  note: 'rev-de: fit: condensed non-safety list to keep 14 pages'
+- id: s.p02.04
+  kind: para
+  src: '**Sizes:** clip size M is printed (straw 6 to 6.75 mm wide); straw 5 to 6 mm: clip size S; wider: L. Each is a whole chassis (`single_parts/`).'
+  tgt: '**Größen:** Gedruckt: Klemme M (Strohhalm 6–6,75 mm); 5–6 mm: S; breiter: L. Je ein ganzes Fahrgestell (`single_parts/`).'
+- id: s.p02.05
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.06
+  kind: para
+  src: '**Plan.** Essential: up to page 13. Another day: page 14 and Try this too (not part of the session). Pause? After step 8 (unhook the long band; keep the racer in the pot). **Times:** print a day ahead, about 1.9 h, 58 g (model estimates); test fit 3 min; skewers, straw and string 10 min; set-up 2 min; session 45 min (6–8) or 60 min (9–12), without Try this too; clean-up 3 min.'
+  tgt: '**Plan.** Wichtig: bis Seite 13. Anderer Tag: Seite 14 und Probier auch das (nicht Teil der Sitzung). Pause? Nach Schritt 8 (langes Band aushaken; Flitzer in den Becher). **Zeiten:** Druck am Vortag, etwa 1,9 h, 58 g (Modellschätzungen); Passprobe 3 min; Spieße, Strohhalm, Schnur 10 min; Aufbau 2 min; Sitzung 45 min (6–8), 60 min (9–12); Aufräumen 3 min.'
+  note: 'rev-de: restored "not part of the session" | rev-de: restored "long" band; time clauses: etwa, ohne Probier auch das | rev-de: | rev-de: | rev-de: fit: "ohne Probier auch das" dropped, covered by "nicht Teil der Sitzung"'
+- id: s.p02.07
+  kind: para
+  src: '**The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: `dist/print/DY-3/`. Bed 220 mm or more: `bed_220mm/`, 2 plates. A1 mini: `bed_180mm/`, 2 plates. **Clear the prints:** peel off any brim or loose strings with your fingers only, never a blade, and never sand them; bin them.'
+  tgt: '**Am Vortag: Drucken ist Sache der Erwachsenen.** Im gelüfteten Raum drucken; Kinder bleiben weg vom laufenden Drucker. Dateien: `dist/print/DY-3/`. Bett ab 220 mm: `bed_220mm/`; A1 mini: `bed_180mm/` (je 2 Platten). **Drucke säubern:** Brim und lose Fäden nur mit den Fingern abziehen, nie mit einer Klinge, nie schleifen; in den Müll.'
+  note: 'rev-de: fit: file list condensed (non-safety)'
+- id: s.p02.08
+  kind: para
+  src: '**Skewers (5 min): you cut, never the child.** Cut two skewers to the 110 mm mark on the gauge and snip off both points; the cut ends must be blunt. Run a finger over each end: no point, no splinter; if not, cut again. Cut a spare skewer for the pot. The scissors stay with you. **Bin the points and offcuts straight away.**'
+  tgt: '**Spieße (5 min): Du schneidest, nie das Kind.** Zwei Spieße an der 110-mm-Marke der Lehre abschneiden, beide Spitzen abknipsen; die Enden müssen stumpf sein. Mit dem Finger über jedes Ende fahren: keine Spitze, kein Splitter; sonst nachschneiden. Einen Ersatzspieß für den Becher schneiden. Die Schere bleibt bei dir. **Spitzen und Reste sofort in den Müll.**'
+  note: 'rev-de: safety check step: restored "each end"'
+- id: s.p02.09
+  kind: para
+  src: '**Straw pieces (3 min).** Lay the straw along the gauge and cut four 15 mm pieces. Snap one piece into each of the four clips of the chassis, from above, until it clicks in. They stay there: the child never handles a loose straw piece.'
+  tgt: '**Strohhalmstücke (3 min).** Mit der Lehre vier 15-mm-Stücke schneiden. Je eins von oben in jede Klemme drücken, bis es einrastet. Sie bleiben dort: Das Kind hat nie ein loses Strohhalmstück in der Hand.'
+- id: s.p02.10
+  kind: para
+  src: '**Test fit (3 min), right after printing,** so a reprint is done before session day. Cut the skewers and straw pieces first. Slide a skewer through the two front straw pieces: it must turn freely when you flick it. Straw squeezed, skewer stiff: print the next clip size up (M → L). Straw loose, it slides out of the clip: print clip size S; until then you keep the loose straw pieces. A new chassis: snap new straw pieces into it. Push a wheel and the hook collar onto a skewer: neither must turn on it. Loose: one turn of tape on the skewer under the hub. **A new part is printed before the next session, never during it.**'
+  tgt: '**Passprobe (3 min), gleich nach dem Druck,** damit ein Neudruck vor dem Sitzungstag fertig ist. Erst Spieße und Strohhalmstücke schneiden. Einen Spieß durch die zwei vorderen Stücke schieben: Er muss sich angeschnippt frei drehen. Strohhalm gequetscht, Spieß schwergängig: nächste Klemmengröße drucken (M → L). Strohhalm locker, rutscht heraus: Größe S drucken; bis dahin verwahrst du die losen Stücke. Neues Fahrgestell: neue Stücke hinein. Rad und Hakenring auf einen Spieß drücken: Keins darf sich darauf drehen. Locker: eine Lage Klebeband um den Spieß unter der Nabe. **Ein neues Teil wird vor der nächsten Sitzung gedruckt, nie währenddessen.**'
+- id: s.p03.01
+  kind: title
+  src: Grown-up check, continued
+  tgt: Check für Erwachsene, Fortsetzung
+- id: s.p03.02
+  kind: para
+  src: '**The string and the dot (2 min).** Mark the string every 50 cm with the ruler and the marker, the first mark 50 cm from the end. Signora Rosa''s line in the story is the sixth mark, 3 m from the start. Draw a dot on the side of one back wheel: **one wind is one full turn of that wheel.**'
+  tgt: '**Schnur und Punkt (2 min).** Schnur alle 50 cm markieren, die erste Marke 50 cm vom Ende. Signora Rosas Linie ist die sechste Marke, 3 m vom Start. Einen Punkt auf die Seite eines Hinterrads malen: **Eine Umdrehung ist eine ganze Drehung dieses Rads.**'
+  note: 'rev-de: fit: tools dropped (listed on page 2), to keep 14 pages'
+- id: s.p03.03
+  kind: para
+  src: '**Session day, set-up (2 min).** Lay the string straight along the floor, its end on the start line (a piece of tape). The far end of the string is clear: no stairs, no door opening into the path. Nobody stands or sits in front of the racer. Pets out of the room. The floor is dry. **Smaller home?** A 3.5 m hallway: wind 15 at the most (about 3 m, a model estimate). Only 2.5 m: wind 10 at the most; the fourth mark (2 m) is your line.'
+  tgt: '**Sitzungstag, Aufbau (2 min).** Schnur gerade auf den Boden, Ende an der Startlinie (Klebeband). Das ferne Ende ist frei: keine Treppe, keine Tür, die in die Bahn aufgeht. Niemand steht oder sitzt vor dem Flitzer. Haustiere aus dem Raum. Der Boden ist trocken. **Wenig Platz?** Flur 3,5 m: höchstens 15 Umdrehungen (etwa 3 m, Modellschätzung). Nur 2,5 m: höchstens 10; Marke 4 (2 m) ist die Linie.'
+  note: 'rev-de: restored "out of the room"; "Kleinere Wohnung?" | rev-de:'
+- id: s.p03.04
+  kind: para
+  src: '**Check before every session:** the clips, the hook collar, the wheel hubs and the skewers. A cracked or snapped-off piece: bin it straight away. A split or bent skewer: use the spare, and cut a new one before the next session. Check every band: a cracked, sticky or stiff band goes in the bin; use a spare.'
+  tgt: '**Vor jeder Sitzung prüfen:** Klemmen, Hakenring, Radnaben, Spieße. Gerissenes oder abgebrochenes Stück: sofort in den Müll. Gespaltener oder verbogener Spieß: Ersatz nehmen, vor der nächsten Sitzung neu schneiden. Jedes Band prüfen: rissig, klebrig, hart: in den Müll; Ersatz nehmen.'
+- id: s.p03.05
+  kind: para
+  src: '**While you test: stay with your child for the whole session.** **You do:** print, cut the skewers and the straw, mark the string and the wheel, check the bands, count the winds out loud with the child, and stay. **The child does:** builds, guesses, winds, lets go, marks and records. A stiff push? You push the wheel or the hook collar on (or pull a wheel off) while the child holds the skewer. Hard to stretch a band? You stretch it while the child guides it into place.'
+  tgt: '**Beim Testen: Bleib die ganze Sitzung bei deinem Kind.** **Du:** druckst, schneidest Spieße und Strohhalm, markierst Schnur und Rad, prüfst die Bänder, zählst laut mit dem Kind und bleibst. **Das Kind:** baut, rät, zieht auf, lässt los, markiert, notiert. Geht es schwer? Du drückst Rad oder Hakenring auf (oder ziehst ein Rad ab), das Kind hält den Spieß. Band schwer zu dehnen? Du dehnst es, das Kind führt es an seinen Platz.'
+- id: s.p03.06
+  kind: para
+  src: '**Stretching a band.** Stretch a band with it held low and pointing away from faces.'
+  tgt: '**Band dehnen.** Ein Band tief halten und von Gesichtern weg dehnen.'
+- id: s.p03.07
+  kind: para
+  src: '**Winding and letting go.** A grown-up stays with the child. Wind with the racer held low over the floor, its back wheels lifted only a finger''s width and pointing away from faces: hold the chassis in one hand and turn the wheel with the dot by its edge. Wind 20 times at the most. Fingers and hair stay away from the back axle while it is wound. Set the back wheels down on the start line, then let go on the floor only, never in the air, never aimed at a person or a pet. After letting go, hands stay off the racer until its wheels stop.'
+  tgt: '**Aufziehen und loslassen.** Ein Erwachsener bleibt beim Kind. Tief über dem Boden aufziehen, Hinterräder nur fingerbreit angehoben und von Gesichtern weg: Fahrgestell in einer Hand, das Rad mit dem Punkt am Rand drehen. Höchstens 20-mal aufziehen. Finger und Haare weg von der aufgezogenen Hinterachse. Hinterräder auf die Startlinie, dann nur auf dem Boden loslassen, nie in der Luft, nie auf eine Person oder ein Haustier gerichtet. Danach Hände weg vom Flitzer, bis seine Räder stillstehen.'
+- id: s.p03.08
+  kind: para
+  src: '**Stop if** the chassis, a clip, a wheel hub or the hook collar cracks, a skewer splits or bends, or a band snaps: put the parts away. A grown-up bins any broken bit straight away. A new part is printed before the next session, never during it.'
+  tgt: '**Stopp, wenn** Fahrgestell, Klemme, Radnabe oder Hakenring reißt, ein Spieß splittert oder sich verbiegt oder ein Band reißt: Teile weglegen. Ein Erwachsener wirft jedes kaputte Stück sofort in den Müll. Ein neues Teil wird vor der nächsten Sitzung gedruckt, nie währenddessen.'
+- id: s.p03.09
+  kind: para
+  src: '**Younger children in the house (under 3):** bin any broken bit, such as a snapped clip, and the skewer points straight away; keep the spare rubber bands and the straw out of their reach, and store the racer in its pot out of reach. Every printed part is bigger than 30 mm; the straw pieces stay clipped in.'
+  tgt: '**Jüngere Kinder im Haus (unter 3):** Jedes kaputte Stück, etwa eine abgebrochene Klemme, und die Spießspitzen sofort in den Müll; Ersatz-Gummibänder und Strohhalm außer ihrer Reichweite halten, den Flitzer im Becher außer Reichweite aufbewahren. Jedes gedruckte Teil ist größer als 30 mm; die Strohhalmstücke bleiben in den Klemmen.'
+  note: 'rev-de: safety: restored verbs keep/store'
+- id: s.p03.10
+  kind: para
+  src: '**In the story,** the children run the racer down an empty, covered passage, nobody in front of it: at home too, nobody stands in its path. A rain puddle lies outside the bin-store door: at home, run the racer only on a dry floor, away from water.'
+  tgt: '**In der Geschichte** fährt der Flitzer durch einen leeren, überdachten Durchgang, niemand davor: Auch zu Hause steht niemand in seiner Bahn. Vor dem Müllraum liegt eine Pfütze: Zu Hause nur auf trockenem Boden fahren, weg von Wasser.'
+- id: s.p03.11
+  kind: para
+  src: '**Clean-up (3 min), straight after the session:** after the last run, when the wheels have stopped, you unhook the long band so it is not kept stretched, and take off the tyres. Keep the racer in one piece in the pot, with the string and the spare skewer. Worn bands and broken bits go in the bin.'
+  tgt: '**Aufräumen (3 min), gleich danach:** Nach der letzten Fahrt, wenn die Räder stillstehen, hakst du das lange Band aus, damit es nicht gedehnt bleibt, und nimmst die Reifen ab. Den ganzen Flitzer mit Schnur und Ersatzspieß in den Becher. Abgenutzte Bänder und kaputte Stücke in den Müll.'
+- id: s.p03.12
+  kind: para
+  src: '**Ask, don''t tell.** Let the child build and test; don''t take over. At the guess, ask: "Why do you think so?" When the wheels spin, ask "What do you think is wrong?" before you help; let it surprise them, then give the smallest hint: "Look at the back wheels." Before you read the science page, let the child explain first. Link back: "In a fair test, what do we keep the same?" Next day, ask: "Where did the push come from?"'
+  tgt: '**Fragen statt erklären.** Lass das Kind bauen und testen; übernimm nicht. Frag beim Raten: „Warum glaubst du das?“ Drehen die Räder durch, frag „Was ist wohl falsch?“, bevor du hilfst. Lass es sich überraschen; dann der kleinste Tipp: „Schau auf die Hinterräder.“ Vor der Wissenschaftsseite erklärt das Kind zuerst. „Was bleibt bei einem fairen Test gleich?“ Am nächsten Tag: „Woher kam der Schwung?“'
+  note: 'rev-de: coaching: restored "before you help"'
+- id: s.p06.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! If you wind 20 times, how far will it go? Tick a picture. Say it or write it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Erst raten! Wenn du 20-mal aufziehst, wie weit fährt er? Kreuz ein Bild an. Sag es oder schreib es.
+- id: s.p06.03
+  kind: para
+  src: ☐ **A** short
+  tgt: ☐ **A** kurz
+- id: s.p06.04
+  kind: para
+  src: ☐ **B** middle
+  tgt: ☐ **B** mittel
+- id: s.p06.05
+  kind: para
+  src: ☐ **C** long
+  tgt: ☐ **C** lang
+- id: s.p06.06
+  kind: para
+  src: '**9–12:** "If 5 winds go ___ m, 10 winds go ___ m, because ___." Guess for 15 and 20 winds too: ___ m, ___ m.'
+  tgt: '**9–12:** „Wenn 5 Umdrehungen ___ m weit fahren, fahren 10 Umdrehungen ___ m, weil ___.“ Rate auch für 15 und 20 Umdrehungen: ___ m, ___ m.'
+- id: s.p07.01
+  kind: para
+  src: Build it
+  tgt: Bau ihn
+- id: s.p07.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A grown-up stays with you. The skewer ends are blunt. Never take the straw pieces out of the clips.** A stiff push? A grown-up pushes the wheel or the hook collar on while you hold the skewer.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Ein Erwachsener bleibt bei dir. Die Spießenden sind stumpf. Nimm die Strohhalmstücke nie aus den Klemmen.** Geht es schwer? Ein Erwachsener drückt Rad oder Hakenring auf, während du den Spieß hältst.
+- id: s.p07.03
+  kind: para
+  src: '**1.** Slide one skewer through the two front straw pieces, until the same length sticks out on each side.'
+  tgt: '**1.** Schieb einen Spieß durch die zwei vorderen Strohhalmstücke, bis er beidseitig gleich weit herausragt.'
+- id: s.p07.04
+  kind: para
+  src: '**2.** Slide the other skewer through a back straw piece, the hook collar, then the other back straw piece.'
+  tgt: '**2.** Schieb den anderen Spieß durch ein hinteres Strohhalmstück, den Hakenring, dann das andere.'
+- id: s.p07.05
+  kind: para
+  src: '**3.** Look: the same length sticks out each side; the hook collar is in the middle.'
+  tgt: '**3.** Schau: beidseitig gleich lang; der Hakenring in der Mitte.'
+- id: s.p07.06
+  kind: para
+  src: '**4.** Push a wheel on each skewer end, hub side out, until it almost touches the chassis.'
+  tgt: '**4.** Drück ein Rad auf jedes Spießende, Nabe außen, bis fast ans Fahrgestell.'
+- id: s.p07.07
+  kind: para
+  src: '**Stretch a band with it held low and pointing away from faces.** Hard to stretch? A grown-up stretches the band while you guide it into place.'
+  tgt: '**Ein Band tief halten und von Gesichtern weg dehnen.** Schwer zu dehnen? Ein Erwachsener dehnt es, du führst es an seinen Platz.'
+- id: s.p07.08
+  kind: para
+  src: '**5.** Lay the gauge against the chassis and a skewer: does each skewer sit square?'
+  tgt: '**5.** Leg die Lehre an Fahrgestell und Spieß: Sitzt jeder Spieß rechtwinklig?'
+- id: s.p07.09
+  kind: para
+  src: '**6.** Link two bands into one long band.'
+  tgt: '**6.** Verbinde zwei Bänder zu einem langen Band.'
+- id: s.p07.10
+  kind: para
+  src: '**7.** Loop one end of the long band over the front peg.'
+  tgt: '**7.** Leg ein Ende des langen Bands über den vorderen Zapfen.'
+- id: s.p07.11
+  kind: para
+  src: '**8.** Slip the other end through the gap in the ring, over the post of the hook collar.'
+  tgt: '**8.** Das andere Ende durch die Lücke im Ring, über den Stift des Hakenrings.'
+- id: s.p07.12
+  kind: para
+  src: '**Check:** the racer stands on four wheels. Flick a back wheel: it turns with its skewer, freely. A wheel fixed on its axle turns with it, and the axle turns in its holder.'
+  tgt: '**Prüfe:** Der Flitzer steht auf vier Rädern. Schnipp ein Hinterrad an: Es dreht sich frei mit seinem Spieß. Ein festes Rad dreht sich mit seiner Achse, die Achse in ihrer Halterung.'
+- id: s.p07.13
+  kind: para
+  src: '**A wheel or the hook collar turns on its skewer?** Ask a grown-up to put one turn of tape on the skewer under the hub.'
+  tgt: '**Rad oder Hakenring dreht sich auf dem Spieß?** Bitte einen Erwachsenen, eine Lage Klebeband um den Spieß unter der Nabe zu wickeln.'
+  note: 'rev-de: actor: child asks the grown-up, as in English and p08'
+- id: s.p07.14
+  kind: para
+  src: '**A skewer is not square?** Ask a grown-up to press the straw pieces fully into their clips.'
+  tgt: '**Spieß nicht rechtwinklig?** Bitte einen Erwachsenen, die Strohhalmstücke ganz in die Klemmen zu drücken.'
+  note: 'rev-de: actor: child asks the grown-up'
+- id: s.p07.15
+  kind: para
+  src: '**A skewer is stiff in the straw?** Ask a grown-up: the straw may be squeezed. A new chassis in the next clip size is printed before the next session.'
+  tgt: '**Spieß schwergängig?** Frag einen Erwachsenen: Der Strohhalm ist vielleicht gequetscht. Ein neues Fahrgestell, eine Klemmengröße größer, wird vor der nächsten Sitzung gedruckt.'
+- id: s.p07.16
+  kind: para
+  src: '**A part cracks, or a skewer splits?** Stop. Put the parts away. A grown-up bins any broken bit straight away. A new part is printed before the next session.'
+  tgt: '**Ein Teil reißt oder ein Spieß splittert?** Stopp. Teile weglegen. Ein Erwachsener wirft jedes kaputte Stück sofort in den Müll. Ein neues Teil wird vor der nächsten Sitzung gedruckt.'
+- id: s.p08.01
+  kind: para
+  src: 'Try it 1: the first run'
+  tgt: 'Probier 1: die erste Fahrt'
+- id: s.p08.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A grown-up stays with you.** Dry floor, pets out of the room. Wind with the racer held low over the floor, its back wheels lifted only a finger's width and pointing away from faces. Wind 20 times at the most. Fingers and hair away from the back axle while it is wound. Let go on the floor only, never in the air. Nobody stands or sits in front of the racer. Hands off the racer until its wheels stop.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Ein Erwachsener bleibt bei dir.** Trockener Boden, Haustiere raus. Flitzer tief über dem Boden aufziehen, Hinterräder nur fingerbreit angehoben und von Gesichtern weg. Höchstens 20-mal aufziehen. Finger und Haare weg von der aufgezogenen Hinterachse. Nur auf dem Boden loslassen, nie in der Luft. Niemand steht oder sitzt vor dem Flitzer. Hände weg vom Flitzer, bis seine Räder stillstehen.
+- id: s.p08.03
+  kind: para
+  src: '**9.** Try it: wind 10 times. Hold the chassis over the start line, back wheels a finger''s width up. Turn the wheel with the dot by its edge, its top towards the back. One full turn is one wind. A grown-up counts with you.'
+  tgt: '**9.** Probier es: 10-mal aufziehen. Halte das Fahrgestell über die Startlinie, Hinterräder einen Finger breit hoch. Dreh das Rad mit dem Punkt an seinem Rand, oben nach hinten. Eine ganze Drehung ist eine Umdrehung. Ein Erwachsener zählt mit dir.'
+- id: s.p08.04
+  kind: para
+  src: '**10.** Hold that wheel still and set the back wheels down on the start line. Let go, and watch the back wheels.'
+  tgt: '**10.** Halte das Rad fest und setz die Hinterräder auf die Startlinie. Lass los und beobachte die Hinterräder.'
+- id: s.p08.05
+  kind: para
+  src: '**11.** Where did it stop? Say the mark next to the back wheels, or lay a pencil there.'
+  tgt: '**11.** Wo hat er angehalten? Sag die Markierung neben den Hinterrädern oder leg einen Bleistift dorthin.'
+- id: s.p08.06
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p08.07
+  kind: para
+  src: '- **The wheels spin, and the racer hardly moves?** What would help the wheels grip the floor? Stretch one rubber band into the groove of each back wheel, as a tyre: hold it low, pointing away from faces. Hard to stretch? A grown-up stretches it while you guide it. Try again.
+
+    - **The long band unwinds, but the axle does not turn?** Set the racer on the floor. Let the long band unwind fully: hands off until it is slack. Then slip it through the gap, over the post of the hook collar.
+
+    - **A wheel or the hook collar turns on its skewer?** Ask a grown-up to put one turn of tape on the skewer under the hub.
+
+    - **The racer curves to one side?** Lay the gauge against the chassis again; push each wheel until it almost touches the chassis, a thin gap left.
+
+    - **The racer stops early, wheels stiff?** Ask a grown-up: the straw may be squeezed. A new chassis in the next clip size is printed before the next session.
+
+    - **Tyres on, but it still hardly moves, or the tyres spin at the start?** Try 10 winds; ask a grown-up for a different pair of bands.
+
+    - **A band snaps, or a part cracks, or a skewer splits?** Stop. Put the parts away. A grown-up bins any broken bit straight away. Ask a grown-up: a new band, or a new part printed before the next session.'
+  tgt: '- **Die Räder drehen durch, und der Flitzer bewegt sich kaum?** Was würde den Rädern helfen, auf dem Boden zu greifen? Dehne je ein Gummiband in die Rille jedes Hinterrads, als Reifen: tief halten, von Gesichtern weg gerichtet. Lässt es sich schwer dehnen? Ein Erwachsener dehnt es, während du es führst. Probier noch einmal.
+
+    - **Das lange Band wickelt sich ab, aber die Achse dreht sich nicht?** Stell den Flitzer auf den Boden. Lass das lange Band sich ganz abwickeln: Hände weg, bis es schlaff ist. Dann führ es durch die Lücke, über den Stift des Hakenrings.
+
+    - **Ein Rad oder der Hakenring dreht sich auf seinem Spieß?** Bitte einen Erwachsenen, eine Lage Klebeband um den Spieß unter der Nabe zu wickeln.
+
+    - **Der Flitzer fährt eine Kurve?** Leg die Lehre wieder an das Fahrgestell; drück jedes Rad, bis es das Fahrgestell fast berührt, mit einem schmalen Spalt.
+
+    - **Der Flitzer hält früh an, die Räder schwergängig?** Frag einen Erwachsenen: Der Strohhalm ist vielleicht gequetscht. Ein neues Fahrgestell in der nächsten Klemmengröße wird vor der nächsten Sitzung gedruckt.
+
+    - **Reifen drauf, aber er fährt kaum, oder die Reifen drehen am Start durch?** Probier 10 Umdrehungen; bitte einen Erwachsenen um ein anderes Paar Bänder.
+
+    - **Ein Band reißt, ein Teil bekommt einen Riss oder ein Spieß splittert?** Stopp. Leg die Teile weg. Ein Erwachsener wirft jedes kaputte Stück sofort in den Müll. Frag einen Erwachsenen: ein neues Band oder ein neues Teil, gedruckt vor der nächsten Sitzung.'
+- id: s.p09.01
+  kind: para
+  src: 'Try it 2: how many winds?'
+  tgt: 'Probier 2: wie viele Umdrehungen?'
+- id: s.p09.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **A grown-up stays with you.** Dry floor, pets out of the room. Wind with the racer held low over the floor, its back wheels lifted only a finger''s width and pointing away from faces. Wind 20 times at the most. Fingers and hair away from the back axle while it is wound. Let go on the floor only, never in the air. Nobody stands or sits in front of the racer. Hands off the racer until its wheels stop. **Stop if** the chassis, a clip, a wheel hub or the hook collar cracks, a skewer splits or bends, or a band snaps: put the parts away. A grown-up bins any broken bit straight away.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Ein Erwachsener bleibt bei dir.** Trockener Boden, Haustiere raus. Flitzer tief über dem Boden aufziehen, Hinterräder nur fingerbreit angehoben und von Gesichtern weg. Höchstens 20-mal aufziehen. Finger und Haare weg von der aufgezogenen Hinterachse. Nur auf dem Boden loslassen, nie in der Luft. Niemand steht oder sitzt vor dem Flitzer. Hände weg vom Flitzer, bis seine Räder stillstehen. **Stopp, wenn** Fahrgestell, Klemme, Radnabe oder Hakenring reißt, ein Spieß splittert oder sich verbiegt oder ein Band reißt: Teile weglegen. Ein Erwachsener wirft jedes kaputte Stück sofort in den Müll.'
+- id: s.p09.03
+  kind: para
+  src: '**Fair test:** tyres on, the same floor, the same start line, the same direction. Only the number of winds changes.'
+  tgt: '**Fairer Test:** Reifen drauf, derselbe Boden, dieselbe Startlinie, dieselbe Richtung. Nur die Zahl der Umdrehungen ändert sich.'
+- id: s.p09.04
+  kind: para
+  src: '**12.** Tyres on? One band in the groove of each back wheel. Stretch it held low, pointing away from faces. Hard to stretch? A grown-up stretches it while you guide it.'
+  tgt: '**12.** Reifen drauf? Ein Band in der Rille jedes Hinterrads. Dehne es tief gehalten, von Gesichtern weg gerichtet. Lässt es sich schwer dehnen? Ein Erwachsener dehnt es, während du es führst.'
+- id: s.p09.05
+  kind: para
+  src: '**13.** Choose your wind counts (6–8: three from 5 to 20, and one of them is 20) (9–12: 5, 10, 15 and 20).'
+  tgt: '**13.** Wähl deine Umdrehungszahlen (6–8: drei von 5 bis 20, eine davon ist 20) (9–12: 5, 10, 15 und 20).'
+- id: s.p09.06
+  kind: para
+  src: '**14.** Hold the chassis over the start line, back wheels a finger''s width up. Turn the wheel with the dot: one full turn is one wind. Wind your first count; a grown-up counts with you.'
+  tgt: '**14.** Halte das Fahrgestell über die Startlinie, Hinterräder einen Finger breit hoch. Dreh das Rad mit dem Punkt: Eine ganze Drehung ist eine Umdrehung. Zieh deine erste Zahl auf; ein Erwachsener zählt mit dir.'
+- id: s.p09.07
+  kind: para
+  src: '**15.** Hold that wheel still, set the back wheels down on the start line, and let go.'
+  tgt: '**15.** Halte das Rad fest, setz die Hinterräder auf die Startlinie und lass los.'
+- id: s.p09.08
+  kind: para
+  src: '**16.** Read the mark next to the back wheels and write it in My results card below, or say it (9–12: in the Logbook on page 10).'
+  tgt: '**16.** Lies die Markierung neben den Hinterrädern ab und schreib sie unten in Meine Ergebniskarte, oder sag sie (9–12: ins Forscherheft auf Seite 10).'
+- id: s.p09.09
+  kind: para
+  src: '**Between two marks?** Say the nearer mark (9–12: measure from the last mark with the ruler and add it).'
+  tgt: '**Zwischen zwei Markierungen?** Sag die nähere Markierung (9–12: miss mit dem Lineal ab der letzten Markierung und zähl es dazu).'
+- id: s.p09.10
+  kind: para
+  src: '**17.** Do steps 14 to 16 for each count (9–12: three runs for each).'
+  tgt: '**17.** Mach die Schritte 14 bis 16 für jede Zahl (9–12: drei Fahrten für jede).'
+- id: s.p09.11
+  kind: para
+  src: '**18.** Which count stops the racer on Signora Rosa''s line, the sixth mark? None on the line? Choose a count between your two closest, and try it. Even 20 winds stop before the sixth mark? Never wind more than 20. A grown-up checks the tyres and links a fresh long band. Try 20 again. Still short? Your line is your 20-wind mark.'
+  tgt: '**18.** Bei welcher Zahl hält der Flitzer auf Signora Rosas Linie, der sechsten Markierung? Keine auf der Linie? Wähl eine Zahl zwischen deinen zwei nächsten und probier sie. Halten sogar 20 Umdrehungen vor der sechsten Markierung? Zieh nie mehr als 20-mal auf. Ein Erwachsener prüft die Reifen und verbindet ein frisches langes Band. Probier 20 noch einmal. Immer noch zu kurz? Deine Linie ist deine 20er-Markierung.'
+- id: s.p09.12
+  kind: para
+  src: '**My results card**'
+  tgt: '**Meine Ergebniskarte**'
+- id: s.p09.13
+  kind: para
+  src: '| winds | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    |---|---|---|---|---|
+
+    | **it stopped at (m)** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |'
+  tgt: '| Umdrehungen | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    |---|---|---|---|---|
+
+    | **gehalten bei (m)** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |'
+- id: s.p10.01
+  kind: para
+  src: What did you find?
+  tgt: Was hast du herausgefunden?
+- id: s.p10.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Your guess: a short, middle or long run? Tick it again. What happened? Did your biggest count go farthest? How many winds stopped it on the line? Not sure yet? Not sure is a real answer: run it again another day.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Deine Vermutung: eine kurze, mittlere oder lange Fahrt? Kreuz sie noch einmal an. Was ist passiert? Ist deine größte Zahl am weitesten gefahren? Bei wie vielen Umdrehungen hielt er auf der Linie? Noch nicht sicher? „Nicht sicher“ ist eine echte Antwort: Probier es an einem anderen Tag noch einmal.'
+- id: s.p10.03
+  kind: para
+  src: '**Signora Rosa''s line** is the sixth mark, 3 m. My racer stops on the line with ___ winds.'
+  tgt: '**Signora Rosas Linie** ist die sechste Markierung, 3 m. Mein Flitzer hält mit ___ Umdrehungen auf der Linie.'
+- id: s.p10.04
+  kind: para
+  src: '**9–12 Logbook.** Fill it in as you run, in metres (m).'
+  tgt: '**9–12 Forscherheft.** Füll es beim Fahren aus, in Metern (m).'
+- id: s.p10.05
+  kind: para
+  src: '| winds | run 1 | run 2 | run 3 | middle |
+
+    |---|---|---|---|---|
+
+    | **5** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    | **10** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    | **15** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    | **20** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |'
+  tgt: '| Umdrehungen | Fahrt 1 | Fahrt 2 | Fahrt 3 | Mitte |
+
+    |---|---|---|---|---|
+
+    | **5** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    | **10** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    | **15** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+
+    | **20** | &nbsp; | &nbsp; | &nbsp; | &nbsp; |'
+- id: s.p10.06
+  kind: para
+  src: Put your three runs in order; the middle one is the middle value. Draw a bar for each middle value in the bar chart.
+  tgt: Ordne deine drei Fahrten; die mittlere ist der mittlere Wert. Zeichne für jeden mittleren Wert einen Balken ins Balkendiagramm.
+- id: s.p10.07
+  kind: para
+  src: Look at the middle column. Did 10 winds go twice as far? Did 20 winds go four times as far?
+  tgt: Schau auf die Spalte Mitte. Fuhren 10 Umdrehungen doppelt so weit? Fuhren 20 Umdrehungen viermal so weit?
+- id: s.p10.08
+  kind: para
+  src: '**Claim:** What did more winds do? ___'
+  tgt: '**Behauptung:** Was haben mehr Umdrehungen bewirkt? ___'
+- id: s.p10.09
+  kind: para
+  src: '**Evidence:** What did you see? Write your middle values. ___'
+  tgt: '**Beleg:** Was hast du gesehen? Schreib deine mittleren Werte auf. ___'
+- id: s.p10.10
+  kind: para
+  src: '*Example (a different test): Claim: a higher ramp sent a toy car farther. Evidence: 30 cm, 55 cm, 80 cm. Reasoning: from higher up the car had more energy to turn into motion; rubbing wasted a little.*'
+  tgt: '*Beispiel (ein anderer Test): Behauptung: Eine höhere Rampe schickte ein Spielzeugauto weiter. Beleg: 30 cm, 55 cm, 80 cm. Begründung: Von weiter oben hatte das Auto mehr Energie, die zu Bewegung wurde; Reibung verschwendete ein wenig.*'
+- id: s.p10.11
+  kind: para
+  src: '**Reasoning:** Where did the energy come from, and where was some wasted? ___'
+  tgt: '**Begründung:** Woher kam die Energie, und wo ging etwas verloren? ___'
+- id: s.p10.12
+  kind: title
+  src: What to expect
+  tgt: Was dich erwartet
+- id: s.p10.13
+  kind: para
+  src: '**What to expect (grown-up only).** Model estimates, not a bench test. Bare back wheels spin on a smooth floor and the racer moves only a little (a few centimetres; on a grippy floor up to about half a metre). With tyres on: 5 winds about 1 m, 10 winds about 2 m, 15 winds about 3 m, 20 winds about 3.5 to 4 m, less than four times 5 winds. Bands and floors differ: your own numbers count. If more winds do not go farther, check the tyres are on and the long band is looped over the post of the hook collar; then run again.'
+  tgt: '**Was dich erwartet (nur für Erwachsene).** Modellschätzungen, kein Labortest. Nackte Hinterräder drehen auf glattem Boden durch, und der Flitzer bewegt sich nur wenig (ein paar Zentimeter; auf griffigem Boden bis etwa einen halben Meter). Mit Reifen: 5 Umdrehungen etwa 1 m, 10 Umdrehungen etwa 2 m, 15 Umdrehungen etwa 3 m, 20 Umdrehungen etwa 3,5 bis 4 m, weniger als viermal so weit wie 5 Umdrehungen. Bänder und Böden sind verschieden: Eure eigenen Zahlen zählen. Fahren mehr Umdrehungen nicht weiter, prüf, ob die Reifen drauf sind und das lange Band über dem Stift des Hakenrings liegt; dann noch einmal.'
+- id: s.p13.01
+  kind: title
+  src: Well done!
+  tgt: Gut gemacht!
+- id: s.p13.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Well done! Find circle 22 on your map. Draw your racer: a spiral, an arrow, a line. **9–12:** add your own number, such as "___ winds = line". Colour Coil''s trail to circle 23.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Gut gemacht! Such Kreis 22 auf deiner Karte. Zeichne deinen Flitzer: eine Spirale, einen Pfeil, eine Linie. **9–12:** Schreib deine eigene Zahl dazu, etwa „___ Umdrehungen = Linie“. Mal Coils Spur bis Kreis 23 aus.'
+- id: s.p13.03
+  kind: title
+  src: The science of the racer
+  tgt: Die Wissenschaft des Flitzers
+- id: s.p13.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> Winding stretches the **band**. The band keeps your push. We call it stored **energy**. Let go, and the energy turns the **back axle**. The racer rolls. **More winds, more energy, a longer run**.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Beim Aufziehen wird das **Band** gedehnt. Das Band speichert deinen Schwung. Wir nennen das gespeicherte **Energie**. Lass los, und die Energie dreht die **Hinterachse**. Der Flitzer rollt. **Mehr Umdrehungen, mehr Energie, eine längere Fahrt**.
+- id: s.p13.05
+  kind: para
+  src: '**9–12: Claim, Evidence, Reasoning.** Does your reasoning say the same? What would you add? Each wind unwinds as about one back-wheel turn: about 19 cm on a 60 mm wheel. When the band is slack, the racer rolls on a little: the same bit for every count. So 20 winds go less than four times as far as 5. With a strong band the wheels can also spin at the start and waste some winds. Bare plastic wheels slip on a smooth floor: the band turns them, but they spin in place. A rubber-band tyre grips, so the turning moves the racer.'
+  tgt: '**9–12: Behauptung, Beleg, Begründung.** Sagt deine Begründung dasselbe? Was würdest du ergänzen? Jede Umdrehung wickelt sich als etwa eine Hinterrad-Drehung ab: etwa 19 cm bei einem 60-mm-Rad. Wenn das Band schlaff ist, rollt der Flitzer noch ein Stück weiter: dasselbe Stück bei jeder Zahl. Darum fahren 20 Umdrehungen weniger als viermal so weit wie 5. Mit einem starken Band können die Räder am Start auch durchdrehen und einige Umdrehungen verschwenden. Nackte Plastikräder rutschen auf glattem Boden: Das Band dreht sie, aber sie drehen auf der Stelle durch. Ein Reifen aus Gummiband greift, also bewegt das Drehen den Flitzer.'
+- id: s.p13.06
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Show someone.** Show someone your racer. Choose a wind count. Ask them to guess where it stops. **9–12:** explain to someone why 20 winds don't go four times as far as 5.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Zeig es jemandem.** Zeig jemandem deinen Flitzer. Wähl eine Umdrehungszahl. Lass die Person raten, wo er hält. **9–12:** Erklär jemandem, warum 20 Umdrehungen nicht viermal so weit fahren wie 5.
+- id: s.p14.01
+  kind: para
+  src: Winding in everyday life
+  tgt: Aufziehen im Alltag
+- id: s.p14.02
+  kind: para
+  src: <span class="reader">grown-up reads</span>
+  tgt: <span class="reader">Erwachsene lesen vor</span>
+- id: s.p14.03
+  kind: para
+  src: '**A wind-up toy.** Turning its key winds a spring inside. Let go, and the spring turns its wheels.'
+  tgt: '**Aufziehspielzeug.** Der Schlüssel spannt innen eine Feder. Loslassen: Die Feder dreht die Räder.'
+- id: s.p14.04
+  kind: para
+  src: '**A pull-back toy car.** Pulling it back winds a spring. Let go on the floor, and it rolls.'
+  tgt: '**Rückziehauto.** Zurückziehen spannt eine Feder. Auf dem Boden loslassen: Es rollt.'
+- id: s.p14.05
+  kind: para
+  src: '**Bicycle tyres.** Their rubber grips the ground. On ice, wheels slip and spin.'
+  tgt: '**Fahrradreifen.** Ihr Gummi greift. Auf Eis rutschen Räder und drehen durch.'
+- id: s.p14.06
+  kind: para
+  src: Join the dots
+  tgt: Verbinde die Punkte
+- id: s.p14.07
+  kind: para
+  src: <span class="reader">grown-up reads</span> Join the dots from 1 to 30. Who is waiting at the finish line? Colour the racer and the line.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Punkte 1 bis 30 verbinden. Wer wartet am Ziel? Ausmalen!
+- id: s.p14.08
+  kind: para
+  src: '**Try this too. 6–8:** <span class="reader">grown-up reads</span> You choose a wind count you have not tried yet. Guess the mark first. Then run it and read the mark.'
+  tgt: '**Probier auch das. 6–8:** <span class="reader">Erwachsene lesen vor</span> Wähl eine neue Umdrehungszahl. Rate die Marke, dann fahr und lies sie ab.'
+- id: s.p14.09
+  kind: para
+  src: '**Try this too. 9–12:** <span class="reader">grown-up reads</span> Choose one thing to change, and name it yourself. Change only the wind count or the back wheels; never wind more than 20 times. Run three times, time each run with a timer, and keep the middle values. Speed = distance ÷ time.'
+  tgt: '**Probier auch das. 9–12:** <span class="reader">Erwachsene lesen vor</span> Ändere nur eine Sache, die du selbst benennst: Umdrehungen oder Hinterräder; nie über 20-mal aufziehen. Dreimal fahren, mit Timer messen, mittlere Werte nehmen. Tempo = Strecke : Zeit.'
+- id: s.p14.10
+  kind: para
+  src: '**9–12, big wheels:** wind 15 times at the most (they go farther). **1.** On the floor, let the long band unwind fully, then take it off the post. **2.** Pull off both back wheels. **3.** A big wheel on each back skewer end, hub side out, a thin gap from the chassis. **4.** A tyre in each groove. **5.** Loop the long band back over the post of the hook collar.'
+  tgt: '**9–12, große Räder:** höchstens 15-mal aufziehen (sie fahren weiter). **1.** Langes Band am Boden ganz abwickeln lassen, vom Stift nehmen. **2.** Hinterräder ab. **3.** Großrad auf jedes hintere Spießende, Nabe außen, schmaler Spalt. **4.** Reifen in jede Rille. **5.** Langes Band zurück auf den Stift.'
+  note: 'rev-de: restored named objects | rev-de: fit: page 14 overflowed; "Hakenring" dropped again'
+- id: s.p14.11
+  kind: title
+  src: Try this too (another day, 15 min)
+  tgt: Probier auch das (an einem anderen Tag, 15 min)
+- id: s.p14.12
+  kind: para
+  src: '**Set-up:** the racer with tyres on, the string on a smooth, dry floor (no 5 m? a 3.5 m hallway and 15 winds at the most), its end on the start line; pets out of the room; the far end of the string clear. **A grown-up stays with you.** Wind with the racer held low over the floor, its back wheels lifted only a finger''s width and pointing away from faces. Wind 20 times at the most. Fingers and hair away from the back axle while it is wound. Let go on the floor only, never in the air. Nobody stands or sits in front of the racer. Hands off the racer until its wheels stop. Stretch a band with it held low and pointing away from faces. Hard to stretch? A grown-up stretches it while you guide it. A stiff push or pull? A grown-up pushes the wheel on or pulls it off while you hold the skewer. **Stop if** the chassis, a clip, a wheel hub or the hook collar cracks, a skewer splits or bends, or a band snaps: put the parts away. A grown-up bins any broken bit straight away. A new part is printed before the next session, never during it. **After:** when the wheels have stopped, a grown-up unhooks the long band; keep the racer and both big wheels in the pot, out of reach of children under 3.'
+  tgt: '**Aufbau:** Flitzer mit Reifen, Schnur auf glattem, trockenem Boden (keine 5 m? Flur von 3,5 m, höchstens 15 Umdrehungen), ihr Ende an der Startlinie; Haustiere raus; das ferne Schnurende frei. **Ein Erwachsener bleibt bei dir.** Flitzer tief über dem Boden aufziehen, Hinterräder nur fingerbreit angehoben und von Gesichtern weg. Höchstens 20-mal aufziehen. Finger und Haare weg von der aufgezogenen Hinterachse. Nur auf dem Boden loslassen, nie in der Luft. Niemand steht oder sitzt vor dem Flitzer. Hände weg vom Flitzer, bis seine Räder stillstehen. Ein Band tief halten und von Gesichtern weg dehnen. Schwer zu dehnen? Ein Erwachsener dehnt es, du führst es. Aufdrücken oder Abziehen schwer? Ein Erwachsener drückt das Rad auf oder zieht es ab, während du den Spieß hältst. **Stopp, wenn** Fahrgestell, Klemme, Radnabe oder Hakenring reißt, ein Spieß splittert oder sich verbiegt oder ein Band reißt: Teile weglegen. Ein Erwachsener wirft jedes kaputte Stück sofort in den Müll. Ein neues Teil wird vor der nächsten Sitzung gedruckt, nie währenddessen. **Danach:** Wenn die Räder stillstehen, hakt ein Erwachsener das lange Band aus; Flitzer und beide großen Räder in den Becher, außer Reichweite von Kindern unter 3.'
+- id: s.p14.13
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · Originalwerk der StemJourney-Mitwirkenden · Apache-2.0 · siehe NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: Rainy bin day at Spindle Street. Signora Rosa has a note.
+  tgt: Regnerischer Mülltag in der Spindelstraße. Signora Rosa hat einen Zettel.
+- id: c.p01.fx
+  kind: fx
+  src: Splish!
+  tgt: ''
+- id: c.p02.rosa
+  kind: bubble
+  src: This note must reach the bin store.
+  tgt: Dieser Zettel muss zum Müllraum.
+- id: c.p02.rosa.2
+  kind: bubble
+  src: But nobody wants to walk in the rain!
+  tgt: Aber niemand will im Regen laufen!
+- id: c.p03.rosa
+  kind: bubble
+  src: Stop it on my chalk line.
+  tgt: Halt ihn auf meiner Kreidelinie an.
+- id: c.p03.rosa.2
+  kind: bubble
+  src: Not past it, into the puddle!
+  tgt: Nicht drüber, in die Pfütze!
+- id: c.p04.caption
+  kind: caption
+  src: Pia brings a cork, a peg and a reel. Coil the snail watches.
+  tgt: Pia bringt einen Korken, eine Klammer und eine Spule. Coil die Schnecke schaut zu.
+- id: c.p04.pia
+  kind: bubble
+  src: A rubber band racer can carry the note!
+  tgt: Ein Gummiband-Flitzer kann den Zettel bringen!
+- id: c.p05.caption
+  kind: caption
+  src: Signora Ines printed a racer for them.
+  tgt: Signora Ines hat ihnen einen Flitzer gedruckt.
+- id: c.p05.ines
+  kind: bubble
+  src: Chassis, wheels and a hook collar.
+  tgt: Fahrgestell, Räder und ein Hakenring.
+- id: c.p06.mira
+  kind: bubble
+  src: A mark each 50 cm.
+  tgt: Alle 50 cm eine Markierung.
+- id: c.p06.teo
+  kind: bubble
+  src: One, two, three, four, five, six marks!
+  tgt: Eins, zwei, drei, vier, fünf, sechs Markierungen!
+- id: c.p07.caption
+  kind: caption
+  src: Mira and Teo count six marks. The line is 3 m away.
+  tgt: Mira und Teo zählen sechs Markierungen. Die Linie ist 3 m weit weg.
+- id: c.p08.teo
+  kind: bubble
+  src: One test, one change.
+  tgt: Ein Test, eine Änderung.
+- id: c.p08.ines
+  kind: bubble
+  src: Change only the winds. Keep the rest.
+  tgt: Ändert nur die Umdrehungen. Der Rest bleibt.
+- id: c.p09.teo
+  kind: bubble
+  src: Wait! Guess first, then Go!
+  tgt: Wartet! Erst raten, dann los!
+- id: c.p10.ines
+  kind: bubble
+  src: How many winds to the line?
+  tgt: Wie viele Umdrehungen bis zur Linie?
+- id: c.p10.teo
+  kind: bubble
+  src: 'My guess: 5 winds, it''s a tiny car!'
+  tgt: 'Ich rate: 5 Umdrehungen, er ist winzig!'
+- id: c.p11.mira
+  kind: bubble
+  src: 'My guess: 20 winds, the most!'
+  tgt: 'Ich rate: 20 Umdrehungen, die meisten!'
+- id: c.p11.pia
+  kind: bubble
+  src: 'My guess: 15 winds, far but not farthest.'
+  tgt: 'Ich rate: 15, weit, aber nicht am weitesten.'
+- id: c.p12.fx
+  kind: fx
+  src: Go!
+  tgt: ''
+- id: c.p12.caption
+  kind: caption
+  src: Your turn! Guess first.
+  tgt: Du bist dran! Erst raten.
+- id: c.p13.fx
+  kind: fx
+  src: Zzzip!
+  tgt: ''
+- id: c.p13.caption
+  kind: caption
+  src: Ten winds. The racer creeps a hand's width.
+  tgt: Zehn Umdrehungen. Der Flitzer kriecht eine Handbreit.
+- id: c.p14.teo
+  kind: bubble
+  src: The wheels spin, but it stays!
+  tgt: Die Räder drehen durch, aber er bleibt stehen!
+- id: c.p14.ines
+  kind: bubble
+  src: What do you think is wrong?
+  tgt: Was ist wohl falsch?
+- id: c.p15.pia
+  kind: bubble
+  src: 'Only one change: two tyres.'
+  tgt: 'Nur eine Änderung: zwei Reifen.'
+- id: c.p15.mira
+  kind: bubble
+  src: Now they can grip the floor.
+  tgt: Jetzt greifen sie auf dem Boden.
+- id: c.p16.caption
+  kind: caption
+  src: 'Tyres on. 5 winds: about 1 m. 10 winds: about 2 m.'
+  tgt: 'Reifen drauf. 5 Umdrehungen: etwa 1 m. 10 Umdrehungen: etwa 2 m.'
+- id: c.p16.teo
+  kind: bubble
+  src: My 5 winds only went 1 m!
+  tgt: Meine 5 Umdrehungen schafften nur 1 m!
+- id: c.p17.caption
+  kind: caption
+  src: '20 winds: past the line, nearly into the puddle!'
+  tgt: '20 Umdrehungen: über die Linie, fast in die Pfütze!'
+- id: c.p17.rosa
+  kind: bubble
+  src: Oh! My note!
+  tgt: Oh! Mein Zettel!
+- id: c.p18.ines
+  kind: bubble
+  src: What did it teach you?
+  tgt: Was hast du daraus gelernt?
+- id: c.p18.mira
+  kind: bubble
+  src: Too far! 20 is my Best Wrong Guess.
+  tgt: Zu weit! 20 ist mein bester Fehltipp.
+- id: c.p19.pia
+  kind: bubble
+  src: '15 winds: right on the line!'
+  tgt: '15 Umdrehungen: genau auf der Linie!'
+- id: c.p19.teo
+  kind: bubble
+  src: More winds, farther. 15 is just right.
+  tgt: Mehr Umdrehungen, weiter. 15 passt genau.
+- id: c.p20.rosa
+  kind: bubble
+  src: 'Every bin day: 15 winds!'
+  tgt: 'Jeden Mülltag: 15 Umdrehungen!'
+- id: c.p20.teo
+  kind: bubble
+  src: What if I spin it the other way?
+  tgt: Und wenn ich andersrum drehe?
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: ww.role.rosa
+  kind: role
+  src: neighbour, ground floor
+  tgt: Nachbarin, Erdgeschoss
+- id: fig.bom.1
+  kind: label
+  src: peg
+  tgt: Zapfen
+- id: fig.bom.2
+  kind: label
+  src: clip
+  tgt: Klemme
+- id: fig.bom.3
+  kind: label
+  src: ×1 chassis
+  tgt: ×1 Fahrgestell
+- id: fig.bom.4
+  kind: label
+  src: groove
+  tgt: Rille
+- id: fig.bom.5
+  kind: label
+  src: ×4 wheel
+  tgt: ×4 Rad
+- id: fig.bom.6
+  kind: label
+  src: post
+  tgt: Stift
+- id: fig.bom.7
+  kind: label
+  src: gap
+  tgt: Lücke
+- id: fig.bom.8
+  kind: label
+  src: ×1 hook collar
+  tgt: ×1 Hakenring
+- id: fig.bom.9
+  kind: label
+  src: ×1 gauge
+  tgt: ×1 Lehre
+- id: fig.bom.10
+  kind: label
+  src: ×2 big wheel
+  tgt: ×2 Großrad
+- id: fig.contrast-arrows.1
+  kind: label
+  src: few winds
+  tgt: wenige Umdrehungen
+- id: fig.contrast-arrows.2
+  kind: label
+  src: many winds
+  tgt: viele Umdrehungen
+- id: fig.contrast-arrows.3
+  kind: label
+  src: bare wheels
+  tgt: nackte Räder
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: Alter 6–8 und 9–12
+- id: fig.facts.2
+  kind: label
+  src: difficulty 2
+  tgt: Schwierigkeit 2
+- id: fig.facts.3
+  kind: label
+  src: 45 min (6–8), 60 min (9–12)
+  tgt: 45 min (6–8), 60 min (9–12)
+- id: fig.facts.4
+  kind: label
+  src: print about 1.9 h, 58 g (model estimate)
+  tgt: Druck etwa 1,9 h, 58 g (Modellschätzung)
+- id: fig.facts.5
+  kind: label
+  src: 'grown-up: page 2 first'
+  tgt: 'Erwachsene: zuerst Seite 2'
+- id: fig.facts.6
+  kind: label
+  src: 'smooth floor 5 m long; builds on: wheels fixed on an axle, a fair test'
+  tgt: 'glatter Boden, 5 m lang; baut auf: Räder fest auf einer Achse, ein fairer Test'
+- id: fig.find-rows.1
+  kind: label
+  src: a short run
+  tgt: kurze Fahrt
+- id: fig.find-rows.2
+  kind: label
+  src: a middle run
+  tgt: mittlere Fahrt
+- id: fig.find-rows.3
+  kind: label
+  src: a long run
+  tgt: lange Fahrt
+- id: fig.find-rows.4
+  kind: label
+  src: not sure yet
+  tgt: noch unsicher
+- id: fig.guess-long.1
+  kind: label
+  src: a long run
+  tgt: lange Fahrt
+- id: fig.guess-middle.1
+  kind: label
+  src: a middle run
+  tgt: mittlere Fahrt
+- id: fig.guess-short.1
+  kind: label
+  src: a short run
+  tgt: kurze Fahrt
+- id: fig.parts-7.1
+  kind: label
+  src: ×1 chassis
+  tgt: ×1 Fahrgestell
+- id: fig.parts-7.2
+  kind: label
+  src: ×2 skewer
+  tgt: ×2 Spieß
+- id: fig.parts-7.3
+  kind: label
+  src: ×1 hook collar
+  tgt: ×1 Hakenring
+- id: fig.parts-7.4
+  kind: label
+  src: ×4 wheel
+  tgt: ×4 Rad
+- id: fig.parts-7.5
+  kind: label
+  src: ×1 gauge
+  tgt: ×1 Lehre
+- id: fig.parts-7.6
+  kind: label
+  src: ×2 band
+  tgt: ×2 Band
+- id: fig.step-1.1
+  kind: label
+  src: ×1 skewer
+  tgt: ×1 Spieß
+- id: fig.step-11.1
+  kind: label
+  src: start
+  tgt: Start
+- id: fig.step-11.2
+  kind: label
+  src: 50 cm each
+  tgt: je 50 cm
+- id: fig.step-12.1
+  kind: label
+  src: ×2 band
+  tgt: ×2 Band
+- id: fig.step-12.2
+  kind: label
+  src: tyre
+  tgt: Reifen
+- id: fig.step-14.1
+  kind: label
+  src: winds?
+  tgt: Umdrehungen?
+- id: fig.step-2.1
+  kind: label
+  src: ×1 skewer
+  tgt: ×1 Spieß
+- id: fig.step-2.2
+  kind: label
+  src: ×1 hook collar
+  tgt: ×1 Hakenring
+- id: fig.step-4.1
+  kind: label
+  src: ×4 wheel
+  tgt: ×4 Rad
+- id: fig.step-5.1
+  kind: label
+  src: ×1 gauge
+  tgt: ×1 Lehre
+- id: fig.step-6.1
+  kind: label
+  src: ×2 band
+  tgt: ×2 Band
+- id: fig.step-6.2
+  kind: label
+  src: = long band
+  tgt: = langes Band
+- id: fig.step-7.1
+  kind: label
+  src: ×1 long band
+  tgt: ×1 langes Band
+- id: fig.step-8.1
+  kind: label
+  src: ×1 long band
+  tgt: ×1 langes Band
+- id: fig.swap.1
+  kind: label
+  src: unhook
+  tgt: aushaken
+- id: fig.swap.2
+  kind: label
+  src: wheels off
+  tgt: Räder ab
+- id: fig.swap.3
+  kind: label
+  src: big wheels on
+  tgt: Großräder
+- id: fig.swap.4
+  kind: label
+  src: tyres
+  tgt: Reifen
+- id: fig.swap.5
+  kind: label
+  src: hook on
+  tgt: einhaken
+- id: art.bwg
+  kind: label
+  src: 'Best Wrong|Guesses:'
+  tgt: 'Beste|Fehltipps:'
+  note: comic-5 Logbook sign; the script appends " 20" to the last line (worker l10n-fig-r7dy3)
+- id: fig.find-rows.w
+  kind: label
+  src: 'My guess:'
+  tgt: 'Ich rate:'
+  note: find-rows.svg label that is also a wrapped comic line, so it has no catalog unit (worker l10n-fig-r7dy3)
+- id: fig.bars.w
+  kind: label
+  src: winds
+  tgt: Umdrehungen
+  note: bars.svg axis (and tick-row table) label that is also a wrapped comic line, so it has no catalog unit (worker l10n-fig-r7dy3)

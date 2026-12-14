@@ -1,0 +1,6 @@
+SCORE: 3
+Coverage: pages viewed dist/it-IT/preview/LO-2/page-2.png, page-7.png, page-8.png, page-9.png (all build/assembly figures); units compared: figure labels and part badges on pages 2, 7, 8, 9 against locales/it/LO-2.yaml and the English booklet. Part counts, shapes, orientation and step order are unchanged from English and match (base ×1, manovella ×1, ruota ×4; steps 1–6 and 7–11 in the same order).
+
+- fig.step-2.3 (and fig.step-2.2) — page 7, step 2 — major — The Italian step-2 caption "freccia sul puntino" is longer than the English one and is drawn over the part badge, which is clipped to "×1 manc". The badge no longer reads "×1 manovella", so the step figure does not say which part to take. Evidence: page-7.png, step 2, "×1 manc freccia sul puntino". Fix: shorten the caption (e.g. "freccia al puntino" on two lines, or "→ puntino"), or let the caption wrap/right-align so it does not cover the badge.
+- — page 7, step 2 — minor — The "puntino" callout sits on the edge of the base drawing, next to the red ring; it still points at the dot, but it touches the art. Fix: move the label clear of the base outline.
+- fig.circles4.1 — page 9, step 15 — minor — "il mio numero: ___" runs into the "ruota 4" column label; the blank and the label touch ("___ruota 4"). Evidence: page-9.png. Fix: move the label left or shorten it ("numero: ___").

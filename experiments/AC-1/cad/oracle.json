@@ -1,0 +1,105 @@
+{
+ "len_1": 164,
+ "len_8": 82,
+ "len_table_2": 146,
+ "shortest_straw": 82,
+ "lip_gap": 7,
+ "lip_gap_mm": 72.0,
+ "straw_straight": 17,
+ "straw_width_max": 7,
+ "mass": 34,
+ "octave_steps": 8,
+ "lengths_mm": [
+  164,
+  146,
+  130,
+  123,
+  109,
+  97,
+  87,
+  82
+ ],
+ "lengths_table": {
+  "straw 1": 164,
+  "straw 2": 146,
+  "straw 3": 130,
+  "straw 4": 123,
+  "straw 5": 109,
+  "straw 6": 97,
+  "straw 7": 87,
+  "straw 8": 82
+ },
+ "semitones_8_vs_1_nominal": 11.77,
+ "printed_g_estimate": 33.7,
+ "printed_h_estimate": 1.09,
+ "printed_h_rounded": 1.1,
+ "plates_220mm": 1,
+ "socket_depth_mm": 10.0,
+ "straw_width_min": 4.9,
+ "holder_size_map": {
+  "3": "S",
+  "4": "M",
+  "5": "L"
+ },
+ "evidence_rows": [
+  {
+   "straw": 1,
+   "length_mm": 164,
+   "air_from_socket_floor_mm": 164,
+   "note_Hz_nominal": 516
+  },
+  {
+   "straw": 2,
+   "length_mm": 146,
+   "air_from_socket_floor_mm": 146,
+   "note_Hz_nominal": 578
+  },
+  {
+   "straw": 3,
+   "length_mm": 130,
+   "air_from_socket_floor_mm": 130,
+   "note_Hz_nominal": 648
+  },
+  {
+   "straw": 4,
+   "length_mm": 123,
+   "air_from_socket_floor_mm": 123,
+   "note_Hz_nominal": 685
+  },
+  {
+   "straw": 5,
+   "length_mm": 109,
+   "air_from_socket_floor_mm": 109,
+   "note_Hz_nominal": 771
+  },
+  {
+   "straw": 6,
+   "length_mm": 97,
+   "air_from_socket_floor_mm": 97,
+   "note_Hz_nominal": 864
+  },
+  {
+   "straw": 7,
+   "length_mm": 87,
+   "air_from_socket_floor_mm": 87,
+   "note_Hz_nominal": 961
+  },
+  {
+   "straw": 8,
+   "length_mm": 82,
+   "air_from_socket_floor_mm": 82,
+   "note_Hz_nominal": 1018
+  }
+ ],
+ "profile_blow_across": [
+  "blow a thin stream across the top",
+  "the air inside wobbles",
+  "a clear note"
+ ],
+ "profile_blow_into": [
+  "lips round the top",
+  "air goes in and comes back out round the lips",
+  "only a puff"
+ ],
+ "_note": "Computed by experiments/AC-1/cad/ac_1.py: lengths measured on the exported holder from the end wall's inside face (the zero) to the middle of each mark line; lip_gap = shortest straw minus the 10 mm socket, rounded down (cm); straw_straight = mark 1 + 5 mm to hold and cut, rounded up (cm); straw_width_max = the largest straw of Week 1 number 5 (hole 7.5 - 0.35), rounded; octave_steps from model.py (11.8 semitones = one octave = 8 notes counted inclusively). mass/hours: tools/check_mesh.py summary (check_mesh.json), not a slicer. Model estimate: not sliced, printed or bench-tested."
+}

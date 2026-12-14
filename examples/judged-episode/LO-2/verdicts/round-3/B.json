@@ -1,0 +1,24 @@
+{
+ "judge": "B",
+ "item": "LO-2",
+ "round": 3,
+ "score": 4,
+ "carried_from_round": 1,
+ "evidence": [
+  "spec.md §8: printed base, crank, 4 wheels; Needed from home: pencils (1), paper (1 A4 or Letter sheet); Top-up: none, year total stays EUR 32.70.",
+  "release/topup_ledger.csv: no LO-2 row; last running_total 32.70 (DY-1), within 40 EUR; experiments/LO-2/topups.csv absent, consistent with 'Top-up: none'.",
+  "dist/pdf-a4/LO-2.pdf p2 BOM box: 'Needed: pencils, 1 · paper, 1 A4 or Letter sheet. Top-up: none; nothing has to be bought.' Matches spec §8 line by line.",
+  "Every non-printed item is a GUIDANCE §5.4 home-kit name: pencils, paper, markers, yoghurt pots, tape; journey map is printed programme material.",
+  "Filament and replacements accounted: p2 'about 1.6 h, about 51 g', 1 plate, light tier (<=72 g, <=3.6 h); reprint line on p2/p3 ('A new part is printed before the next session').",
+  "Recoveries use only kit items (spec §9 'No recovery uses a blade or a tool outside the kit'): tape turn round pin, pencil lead on slots; booklet p7 and p2 repeat them.",
+  "Paper in Needed is used: p9 'Lost count? ... Count again from turn 0 on a sheet of paper', and the 9-12 Try this too on p14; the table itself is written in the booklet with the pencil.",
+  "No shop or brand named anywhere in the BOM box (HUMAN_DIRECTIVES 31)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/LO-2/spec.md §8 Nice to have: state the tape quantity 'about 5 cm' and say 'coloured pencils' as the booklet p2 does, so spec and BOM box agree word for word.",
+  "dist/pdf-a4/LO-2.pdf p2 Needed: paper is needed only for a recount after a lost count (p9) and the optional p14 extension; consider moving it to Nice to have or adding '(for a recount)' so its necessity is explicit.",
+  "spec.md §8 lists no BOM for bom.md cross-check in my inputs; base size in BOM box (122 x 100 x 30 mm) vs spec §7 plate 3 mm thick is consistent only once the axles are counted — fine, but spec could state the overall height."
+ ],
+ "confidence": "med"
+}

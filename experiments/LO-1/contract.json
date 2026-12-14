@@ -1,0 +1,860 @@
+{
+ "item": "LO-1",
+ "title": "The Secret Wheel",
+ "station": 33,
+ "next_station": 34,
+ "panels": 20,
+ "contract_note": "stage 1 run 9 (s1-r9-LO-1, 2026-12-13). Estimates only: no CAD exists; grams and hours are model estimates. Redesigned from the prepared spec: key-card frame dropped (a folded paper does the job), the moulded 'code/uncode' arrows removed (they stated the answer); the two turning directions are named by neutral raised marks, a star and a ring. One variable: which way the 3 clicks are turned to read a code. The result is not a measured quantity, so no model.py; every coded word is checked by a shift script (scratch/LO-1/s1-r9-LO-1/cipher.py). Italian edition: the coded words must be re-made in Italian with the same keys (3 and 5). Stage 2B (s2b-r9-LO-1): recall sentence shortened and why_68, why_912_b, why_912_c split into short sentences (6-8 <= 12 words, 9-12 <= 18); same ideas.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 334.8 mm, instructions 680.0 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "A shift code moves every letter the same number of places round the alphabet (after Z comes A); turning the same number of clicks the other way moves every letter back.",
+ "variable": "the way the child turns the inner disc for the same 3 clicks when reading a code: star way (the way it was coded) or ring way",
+ "explorers_question": "Pia's name is coded on the wheel. Which way do we turn to read it?",
+ "answer": {
+  "statement": "A code made with 3 clicks the star way is read with 3 clicks the ring way (SLD becomes PIA); 3 more clicks the star way only make new nonsense (VOG).",
+  "tokens": [
+   "(?i)\\bVOG\\b",
+   "(?i)\\bTEA AT FOUR\\b",
+   "(?i)\\bBRING A PENCIL\\b",
+   "(?i)\\bring way\\b[^.?]{0,30}\\b(gives|reads|makes|is right|works)\\b[^.?]{0,10}\\bPIA\\b",
+   "(?i)\\bstar way\\b[^.?]{0,30}\\b(again )?(gives|makes)\\b[^.?]{0,10}\\bnonsense\\b",
+   "(?i)\\b(turn|go)(ing)? (it )?back the same number\\b",
+   "(?i)\\bthe opposite way\\b[^.?]{0,30}\\b(read|unlock|undo)"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bundo(es)?\\b",
+   "(?i)\\bmoves? (every letter|them) back\\b",
+   "(?i)\\bcancels?\\b",
+   "(?i)\\badds? 3 more\\b",
+   "(?i)\\bsix (places|steps|clicks)\\b",
+   "(?i)\\bshift(ed|s)? (them )?back\\b"
+  ],
+  "symbols": [
+   "result-sld",
+   "why-wheel",
+   "contrast-wheel",
+   "logbook-filled",
+   "note-decoded",
+   "table-filled"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the wheel, the start dots, the star and ring marks, hands turning, blank tables, the coded words SLD, WHD DW IRXU and GWNSL F UJSHNQ, the three guess cards. Never a decoded word or a filled table. The only result in pages 7-10 is the grown-up's What to expect (page 10, upside down, after the tries)."
+ },
+ "story_need": {
+  "problem": "A note in strange letters, WHD DW IRXU, turns up under the roof-terrace bench, signed with a little wheel. Somebody wants to meet the children, but where or when nobody can read.",
+  "resolved_by": "the children's result: 3 clicks the ring way read the note as TEA AT FOUR; at four o'clock they are at the bench, and Signora Rosa arrives with tea and her own paper wheel",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)tea at four",
+  "setups": [
+   {
+    "id": "note",
+    "regex": "WHD DW IRXU",
+    "page": 4
+   },
+   {
+    "id": "wheel_sign",
+    "regex": "(?i)(little|small) wheel",
+    "page": 4
+   },
+   {
+    "id": "key3",
+    "regex": "(?i)key 3|3 clicks",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "star way",
+   "reason": "Star way, the same way Pia turned.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: star way\\b"
+  },
+  {
+   "who": "pia",
+   "guess": "either way",
+   "reason": "3 clicks is 3 clicks, any way you go.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: either way\\b"
+  },
+  {
+   "who": "mira",
+   "guess": "ring way",
+   "reason": "I always pick the opposite of Teo.",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)my guess: ring way\\b"
+  }
+ ],
+ "recall": {
+  "sentence": "A full turn brings a wheel back, tooth by tooth.",
+  "regex": "(?i)a full turn brings a wheel back"
+ },
+ "parts": [
+  {
+   "id": "outer_disc",
+   "name": "outer disc",
+   "qty": 1,
+   "role": "frame",
+   "note": "disc 120 mm across, 3 mm thick: A-Z raised round the edge (7 mm tall), a central hub 28 mm across with 26 notches (one per letter), a raised start dot outside the A",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "inner_disc",
+   "name": "inner disc",
+   "qty": 1,
+   "role": "moving",
+   "note": "disc 92 mm across, 3 mm thick: A-Z raised round the edge facing the outer letters, 2 spring arms (1.6 mm) round the centre hole, each with a bump that clicks into the hub notches, a finger hole 14 mm across with a raised star on one side (star way) and a raised ring on the other (ring way), a start dot outside the A",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "pin",
+   "name": "pin",
+   "qty": 1,
+   "role": "pin",
+   "note": "snap pin: knob 36 mm across on a split shaft 8 mm across with one ridge; pushed through the hub it clicks under the outer disc and holds the inner disc on; pull the knob straight up to undo it",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [
+  {
+   "part": "inner_disc",
+   "id": "inner_disc_S",
+   "qty": 0,
+   "mark": "S cut in its top",
+   "when": "the wheel turns too stiffly or the clicks are too hard for the child's finger",
+   "what": "bore 28.60 instead of 28.45, bumps 0.15 mm lower"
+  },
+  {
+   "part": "pin",
+   "id": "pin_S",
+   "qty": 0,
+   "mark": "S cut in the knob top",
+   "when": "the pin will not go into the hub",
+   "what": "shaft 7.85 instead of 8.00"
+  },
+  {
+   "part": "pin",
+   "id": "pin_L",
+   "qty": 0,
+   "mark": "L cut in the knob top",
+   "when": "the pin falls out of the hub",
+   "what": "shaft 8.15 instead of 8.00"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "pencils",
+    "qty": "1"
+   },
+   {
+    "item": "paper",
+    "qty": "1 A4 or Letter sheet"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "coloured, or say it"
+   },
+   {
+    "item": "journey map",
+    "why": "mark circle 33"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "clicks",
+   "what": "clicks in one full turn",
+   "unit": "clicks",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)clicks (\\d+) times in one full turn",
+   "page": 2
+  },
+  {
+   "id": "clicks_p10",
+   "what": "clicks in one full turn (what to expect)",
+   "unit": "clicks",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)one full turn is (\\d+) clicks",
+   "page": 10
+  },
+  {
+   "id": "key_pia",
+   "what": "Pia's key",
+   "unit": "clicks",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)key (\\d+), star way",
+   "page": 8
+  },
+  {
+   "id": "key2",
+   "what": "second note key",
+   "unit": "clicks",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)key is (\\d+) clicks",
+   "page": 10
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "letters sit between two others",
+   "recovery": "turn on to the next click",
+   "fix_regex": "(?i)turn on to the next click"
+  },
+  {
+   "symptom": "the pin falls out (fit: loose)",
+   "recovery": "grown-up puts one turn of tape round the pin's shaft, or prints pin L before the next session",
+   "fix_regex": "(?i)one turn of tape round the pin"
+  },
+  {
+   "symptom": "the wheel will not turn, or the clicks are too hard for the child's finger (fit: tight)",
+   "recovery": "stop for today; before the next session the grown-up prints the inner disc S (letter S cut in its top)",
+   "fix_regex": "(?i)prints the inner disc S"
+  },
+  {
+   "symptom": "lost count",
+   "recovery": "back to the start: the two dots meet",
+   "fix_regex": "(?i)go back to the start: the two dots meet"
+  },
+  {
+   "symptom": "nonsense when reading (the designed productive failure: star way again gives VOG)",
+   "recovery": "check start and counting, then try the other cards",
+   "fix_regex": "(?i)then try the other cards too"
+  },
+  {
+   "symptom": "one letter wrong",
+   "recovery": "read one letter, write it, tick it",
+   "fix_regex": "(?i)read one letter, write it, tick it"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[^.]*\\.\\s*\\**the child does:",
+   "why": "F17, GUIDANCE 7.3"
+  },
+  {
+   "id": "turning",
+   "page": 3,
+   "regex": "(?i)one hand holds the outer disc flat on the table; the other turns the inner disc",
+   "why": "F (pinch at the disc edge)"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*outer disc)(?=[^.]*inner disc)(?=[^.]*spring arms)(?=[^.]*pin)",
+   "why": "F/N, GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away and reprint the part",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*outer disc)(?=[^.]*inner disc)(?=[^.]*spring arm)(?=[^.]*pin)",
+   "why": "F17, LESSONS 54 (the pin holds the discs together)"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[\\s\\S]{0,80}spring arm)(?=[\\s\\S]{0,200}out of their reach)",
+   "why": "F13, GUIDANCE 7.3"
+  },
+  {
+   "id": "printed_30mm",
+   "page": 3,
+   "regex": "(?i)every printed part is at least 30 mm across",
+   "why": "F13, GUIDANCE 7.1"
+  },
+  {
+   "id": "cannot_do",
+   "page": 3,
+   "regex": "(?i)a child who cannot hold and turn at once",
+   "why": "another way in"
+  },
+  {
+   "id": "secrets",
+   "page": 3,
+   "regex": "(?i)no child keeps a secret from their grown-ups",
+   "why": "safeguarding (codes)"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*roof terrace(?=[\\s\\S]{0,120}away from the railing)",
+   "why": "F, GUIDANCE 7.3 story-world hazards"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)clean-up \\(2 min\\)",
+   "why": "GUIDANCE 7.3 clean-up"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "G"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)a full turn brings a wheel back",
+   "why": "H"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)guess (first|before)",
+   "why": "G"
+  },
+  {
+   "id": "turn_p7",
+   "page": 7,
+   "regex": "(?i)one hand holds the outer disc flat[^.]*; the other turns the inner disc[^.]*\\. fingers stay off the edge where the (two )?discs meet",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "turn_p8",
+   "page": 8,
+   "regex": "(?i)one hand holds the outer disc flat[^.]*; the other turns the inner disc[^.]*\\. fingers stay off the edge where the (two )?discs meet",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "turn_p9",
+   "page": 9,
+   "regex": "(?i)one hand holds the outer disc flat[^.]*; the other turns the inner disc[^.]*\\. fingers stay off the edge where the (two )?discs meet",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "own_choice",
+   "page": 8,
+   "regex": "(?i)choose your key: 1 to 25 clicks",
+   "why": "promised child choice, both bands"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "guess_vs_result",
+   "page": 10,
+   "regex": "(?i)my guess[\\s\\S]{0,80}what i saw",
+   "why": "compare result with guess"
+  },
+  {
+   "id": "show_someone",
+   "page": 10,
+   "regex": "(?i)show someone",
+   "why": "GUIDANCE 3.1 (also p13)"
+  },
+  {
+   "id": "show_someone_13",
+   "page": 13,
+   "regex": "(?i)show (it to )?someone",
+   "why": "GUIDANCE 3.1"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 33",
+   "why": "map"
+  },
+  {
+   "id": "fix_r1_disc_L_p2",
+   "page": 2,
+   "regex": "(?i)slips past clicks or turns with no click: print the inner disc L",
+   "why": "K r1 (fix-r9-LO-1-r1)"
+  },
+  {
+   "id": "fix_r1_reprint_cost_p2",
+   "page": 2,
+   "regex": "(?i)a reprint: inner disc about 16 g",
+   "why": "B r1 (fix-r9-LO-1-r1)"
+  },
+  {
+   "id": "fix_r1_slip_row_p7",
+   "page": 7,
+   "regex": "(?i)no click, or the wheel slips on by itself\\? stop\\.[^.]*inner disc L",
+   "why": "K r1 (fix-r9-LO-1-r1)"
+  },
+  {
+   "id": "fix_r1_stiff_by_hand_p7",
+   "page": 7,
+   "regex": "(?i)turns the inner disc a few full turns by hand\\. still stiff\\?",
+   "why": "K r1 (fix-r9-LO-1-r1)"
+  },
+  {
+   "id": "fix_r1_click_hold_p9",
+   "page": 9,
+   "regex": "(?i)nonsense\\?\\W+does each click hold the letters still\\?",
+   "why": "K r1 (fix-r9-LO-1-r1)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/card-star.svg",
+   "illustrations/card-ring.svg",
+   "illustrations/card-either.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover: the wheel on the roof-terrace bench next to a folded note in strange letters; no decoded word"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom (part tiles)",
+    "needed",
+    "nice",
+    "grownup: plan, print, clear the prints, test fit"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "get ready",
+    "supervision + who does what",
+    "turning rule",
+    "inspect + stop if + bin",
+    "younger children",
+    "another way in",
+    "secrets are for fun",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "1 roof terrace: Pia holds up the folded note she found under the bench (PL-1 panel 20): KHOOR IURP WKH URRI, a little wheel; on its back WHD DW IRXU",
+    "2 Teo turns it upside down; no help",
+    "3 Mira: somebody wants to tell us something; Coil on the note",
+    "4 Explorer's Question"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "5 recall (MC-1): a full turn brings a wheel back, tooth by tooth",
+    "6 the club prints a two-disc wheel; 26 clicks",
+    "7 Pia codes her name: key 3, star way: SLD",
+    "8 Mira must read SLD: which way?"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "9-11 three guesses (star way / either way / ring way), surface reasons",
+    "12 Teo: Guess first! hand-off box (card; 9-12 a written reason)"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "turning rule",
+    "build steps 1-6 (start dots, count a full turn)",
+    "two ways named",
+    "If it doesn't work (build)"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "turning rule",
+    "the reading rule",
+    "steps 7-10 code your name (child chooses the key)",
+    "table"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "turning rule",
+    "guess cards",
+    "steps 11-14 read SLD both ways",
+    "table",
+    "step 15 the rooftop note",
+    "9-12 crack the keyless note",
+    "If it doesn't work"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find: guess against what I saw",
+    "your reply (child chooses key and message)",
+    "show-someone choice",
+    "9-12 Logbook + CER",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "13 Teo turns star way: VOG; Pia: my name sounds like a sneeze",
+    "14 Mira turns ring way: PIA",
+    "15 contrast wheel: 3 star way then 3 ring way, back at the dots; past Z comes A",
+    "why it works 6-8 and 9-12"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "17 ring way on the note: HELLO FROM THE ROOF. TEA AT FOUR",
+    "18 at four, at the bench: Signora Rosa with tea and her own paper wheel",
+    "19 the children code a reply with a new key",
+    "20 Next Pull: Rosa's closed jar of dried lentils (she keeps it) and a board of pegs; Coil peers at it"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "map circle 33, trail to 34, stamp (two circles and a turn arrow), show someone",
+    "the science: a shift code round 26 letters, two diagrams"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "everyday-life tiles (codes on old wheels, lock dials)",
+    "activity M: the right path spells the secret word (lobby post boxes)",
+    "Try this too (9-12): count the commonest letter in a long coded note, with the turning rule in full"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "number of letters and detents (26)",
+   "used_in": [
+    "page 2 test fit",
+    "page 7 step 6",
+    "page 10 What to expect"
+   ]
+  },
+  {
+   "quantity": "cipher direction: star way = letters read on the inner ring move forward (P to S with key 3)",
+   "used_in": [
+    "page 5 panel 7",
+    "page 8 steps 8-10",
+    "page 9 steps 11-15",
+    "page 10 What to expect",
+    "page 11"
+   ]
+  },
+  {
+   "quantity": "start dots at A on both discs",
+   "used_in": [
+    "page 7 step 4",
+    "page 8 step 7",
+    "page 9 steps 11, 13"
+   ]
+  },
+  {
+   "quantity": "pin: one ridge, knob 36 mm (pulls straight out)",
+   "used_in": [
+    "page 2 test fit",
+    "page 3 printed_30mm",
+    "page 7 fix rows"
+   ]
+  },
+  {
+   "quantity": "star way = inner disc counter-clockwise seen from above (push the finger hole towards the star); read: find the letter on the outer ring, read the inner letter next to it",
+   "used_in": [
+    "page 7 steps",
+    "page 8 steps 8-10",
+    "page 9 steps 11-15",
+    "figures (cad/features.json star_mark, ring_mark)"
+   ]
+  },
+  {
+   "quantity": "2 spring arms with a bump each (not 26 spring bumps)",
+   "used_in": [
+    "page 3 check before every session",
+    "page 3 younger children",
+    "page 3 stop condition"
+   ]
+  }
+ ],
+ "glossary": {
+  "key": [
+   "password",
+   "shift (child text)",
+   "code number"
+  ],
+  "click": [
+   "step",
+   "notch (child text)",
+   "one tooth"
+  ],
+  "star way": [
+   "clockwise",
+   "forwards"
+  ],
+  "ring way": [
+   "anticlockwise",
+   "counter-clockwise",
+   "backwards"
+  ],
+  "code": [
+   "cipher (child text)",
+   "secret writing"
+  ],
+  "read (a code)": [
+   "decode (child text)",
+   "decipher",
+   "uncode"
+  ],
+  "outer disc": [
+   "big wheel",
+   "outer ring"
+  ],
+  "inner disc": [
+   "small wheel"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)push the pin through both centres until it clicks"
+  },
+  {
+   "id": "get_ready",
+   "when": "the day itself",
+   "regex": "(?i)get ready \\(2 min\\)"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 8"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean-up \\(2 min\\)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)keep the wheel in one piece"
+  },
+  {
+   "id": "fit_wheel",
+   "when": "right after printing",
+   "regex": "(?i)(26 clicks|clicks 26 times)"
+  },
+  {
+   "id": "fit_pin",
+   "when": "right after printing",
+   "regex": "(?i)pull the knob straight (up|out)"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "Every click moves each inner letter one place along. Turn the same number of clicks the other way. Every letter moves back, and the word comes back.",
+   "true_for": [
+    "ring way"
+   ],
+   "false_for": [
+    "star way",
+    "either way"
+   ]
+  },
+  {
+   "id": "why_912_a",
+   "text": "A shift code moves every letter the same number of places round 26 letters; after Z comes A. Turning the other way by the same key moves each letter back to where it was.",
+   "true_for": [
+    "ring way"
+   ],
+   "false_for": [
+    "star way"
+   ]
+  },
+  {
+   "id": "why_912_b",
+   "text": "Turning the same way again moves the letters further on: 3 and 3 more. So the word gets a new nonsense spelling.",
+   "true_for": [
+    "star way (SLD to VOG)"
+   ],
+   "false_for": [
+    "ring way"
+   ]
+  },
+  {
+   "id": "why_912_c",
+   "text": "There are only 25 keys to try. So a shift code is easy to crack. That is why it is a game, not a safe.",
+   "true_for": [
+    "all"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 step 3 (push the pin) and page 2 test fit",
+   "part": "pin snapping through both discs",
+   "load_off_by": "grown-up",
+   "hands_away": "child's fingers away from the centre while the pin is pushed",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "pages 7-9 (turning)",
+   "part": "inner disc turning on the pin",
+   "load_off_by": "no load: turned by hand, clicks hold it",
+   "hands_away": "fingers stay off the edge where the two discs meet",
+   "hands": {
+    "child": 2,
+    "grown-up": 0,
+    "note": "one hand holds the outer disc, one turns; a child who cannot: the grown-up holds the outer disc (1 hand)"
+   }
+  },
+  {
+   "where": "page 2 test fit and page 7 fix rows (pin falls out / swap to inner disc S)",
+   "part": "pin",
+   "load_off_by": "grown-up pulls the knob straight up and pushes the pin back in",
+   "hands_away": "child hands off",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 5 panel 7, page 8",
+   "text": "PIA, key 3 star way, gives SLD",
+   "model_output": "shift(PIA,+3) = SLD",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect, page 11 panel 13",
+   "text": "star way gives VOG",
+   "model_output": "shift(SLD,+3) = VOG",
+   "result": "ok"
+  },
+  {
+   "where": "page 10, page 11 panel 14",
+   "text": "ring way gives PIA",
+   "model_output": "shift(SLD,-3) = PIA",
+   "result": "ok"
+  },
+  {
+   "where": "page 1, page 4 panel 1, page 9 step 15, page 10, page 12 panel 17",
+   "text": "KHOOR IURP WKH URRI reads HELLO FROM THE ROOF (PL-1 panel 20 teaser)",
+   "model_output": "shift(HELLO FROM THE ROOF,+3) = KHOOR IURP WKH URRI; shift(KHOOR IURP WKH URRI,-3) = HELLO FROM THE ROOF",
+   "result": "ok"
+  },
+  {
+   "where": "back of the rooftop note: page 4 panel 1, page 9 step 15, page 12",
+   "text": "WHD DW IRXU reads TEA AT FOUR",
+   "model_output": "shift(WHD DW IRXU,-3) = TEA AT FOUR; shift(TEA AT FOUR,+3) = WHD DW IRXU",
+   "result": "ok"
+  },
+  {
+   "where": "page 9 9-12, page 10",
+   "text": "GWNSL F UJSHNQ, key 5, reads BRING A PENCIL",
+   "model_output": "shift(BRING A PENCIL,+5) = GWNSL F UJSHNQ; keys 4 and 6 give CSJOH B QFODJM and AQHMF Z ODMBHK (no word)",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 panel 15",
+   "text": "past Z comes A",
+   "model_output": "shift(XYZ,+3) = ABC",
+   "result": "ok"
+  },
+  {
+   "where": "page 2, page 10",
+   "text": "26 clicks in one full turn",
+   "model_output": "26 letters = 26 detents (CAD parameter, stage 2A)",
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,988 @@
+# OP-2 — translation units for 'de'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init OP-2 de
+meta:
+  exp_id: OP-2
+  lang: de
+  stage: passed
+  revised: true
+  read_aloud: false
+units:
+- id: s.title
+  kind: title
+  src: Infinite Patterns
+  tgt: Endlose Muster
+  note: pre-filled from locales/de/map.yaml title.OP-2 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 14 · The stairwell · OP-2 Light</p>
+  tgt: <p class="adv">Abenteuer 14 · Das Treppenhaus · OP-2 Licht</p>
+- id: s.p01.02
+  kind: para
+  src: Infinite Patterns
+  tgt: Endlose Muster
+  note: pre-filled from locales/de/map.yaml title.OP-2 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: What changes how many copies two mirrors can make?
+  tgt: Was ändert, wie viele Kopien zwei Spiegel machen können?
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: '**Printed: 3 parts,** 1 stand (size M) and 2 mirrors (one size). Stand L has wider slots, for a mirror that is tight (test fit below). Print this booklet at 100 % (page 14 is a template).'
+  tgt: '**Gedruckt: 3 Teile,** 1 Ständer (Größe M), 2 Spiegel (eine Größe). Ständer L hat breitere Schlitze, falls ein Spiegel klemmt (Passprobe unten). Heft mit 100 % drucken (Seite 14: Vorlage).'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p02.03
+  kind: para
+  src: '**Needed:** aluminium foil: 5 pieces, each about 10 × 12 cm (2 to wrap the mirrors, 2 spare for a re-wrap, 1 for the test fit) · tape: about 16 short strips (4 per mirror to wrap, 8 more for a re-wrap) · paper: 2 sheets, A4 or similar (one to draw on, one folded to rub the foil flat), and a scrap for a strip if a slot is loose · markers: 1 dark marker (for the arrow).'
+  tgt: '**Dazu:** Alufolie: 5 Stücke, je ca. 10 × 12 cm (2 zum Einwickeln, 2 Ersatz, 1 für die Passprobe) · Klebeband: ca. 16 kurze Streifen (4 pro Spiegel, 8 Ersatz) · Papier: 2 Blatt A4 o. Ä. (eins zum Malen, eins gefaltet zum Glattreiben), dazu ein Rest für einen Streifen, falls ein Schlitz locker ist · 1 dunkler Filzstift (für den Pfeil).'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p02.04
+  kind: para
+  src: '**Nice to have:** pencils or markers, in colours (write, or say it; map; page 14) · journey map, A3 or 2 × A4 (mark circle 14) · yoghurt pots (keep the parts) · a smartphone with torch and camera (a photo of your pattern).'
+  tgt: '**Schön zu haben:** bunte Stifte (schreiben oder sagen; Karte; Seite 14) · große Karte, A3 oder 2 × A4 (Kreis 14) · Joghurtbecher (für die Teile) · Smartphone mit Lampe und Kamera (Foto deines Musters).'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p02.05
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.06
+  kind: para
+  src: '**Plan.** Essential: up to page 13 (to the end of Why it works). Another day: Try this too and page 14. Pause? After the count at 90 (step 16): leave the stand on the paper, out of reach of children under 3 (bin any broken bit at once), and go on at step 17. Moved or knocked? Holding the stand, re-centre the arrow. **Times:** printing about 1.4 h, 45 g (model estimates), a day ahead; test fit 2 min; test fit with foil 1 min; foil and tape 4 min; set-up 2 min; session 40 min (6–8) or 50 min (9–12); clean-up 3 min.'
+  tgt: '**Plan.** Wichtig: bis Seite 13 (Ende von Warum es funktioniert). Ein andermal: Probier auch das und Seite 14. Pause? Nach dem Zählen bei 90 (Schritt 16): Ständer auf dem Papier lassen, außer Reichweite von Kindern unter 3 (Abgebrochenes sofort wegwerfen), weiter bei Schritt 17. Verschoben oder angestoßen? Ständer festhalten, Pfeil neu mittig legen. **Zeiten:** Druck ca. 1,4 h, 45 g (Modellschätzungen), am Vortag; Passprobe 2 min, mit Folie 1 min; Folie und Klebeband 4 min; Aufbau 2 min; Einheit 40 min (6–8) oder 50 min (9–12); Aufräumen 3 min.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p02.07
+  kind: para
+  src: '**The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: `dist/print/OP-2/`. Bed 220 mm or more: `bed_220mm/`, 1 plate. A1 mini: `bed_180mm/`. Print the mirrors on a smooth plate if you have one. Only a textured plate? Turn on ironing for the top surface; the foil goes on that smoother face. **Clear the prints:** peel off any loose strings or thin edges with your fingers only, no blade.'
+  tgt: '**Am Vortag: Drucken ist Sache der Erwachsenen.** In gelüftetem Raum drucken; Kinder bleiben vom laufenden Drucker weg. Dateien: `dist/print/OP-2/`. Bett ab 220 mm: `bed_220mm/`, 1 Platte. A1 mini: `bed_180mm/`. Spiegel möglichst auf glatter Platte. Nur strukturierte Platte? Glätten oben an; die Folie kommt auf diese glattere Seite. **Drucke säubern:** Fäden und dünne Ränder nur mit den Fingern abziehen, keine Klinge.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p02.08
+  kind: para
+  src: '**Test fit (2 min), right after printing,** so a reprint is done before session day. Push one mirror into slot A. Push the other mirror into slot 90, then 60, then 45. Each time it must slide in with a gentle push, reach the end of the slot and stand up straight on its own. Each mirror must also lie flat; if one rocks, print it again. Leans or wobbles: fold a strip of paper into the slot. Tight: never force, cut or sand it; print the stand L (`fit_variants.3mf`, about 0.5 h and 13 g, model estimates). A new part is printed before the next session, never during it.'
+  tgt: '**Passprobe (2 min), gleich nach dem Druck,** damit ein Nachdruck vor dem Tag der Einheit fertig ist. Ein Spiegel in Schlitz A, der andere in 90, dann 60, dann 45. Jedes Mal muss er mit leichtem Druck hineingleiten, bis ans Ende reichen und allein gerade stehen. Jeder Spiegel muss flach liegen; kippelt einer, neu drucken. Schief oder wackelig: Papierstreifen gefaltet in den Schlitz. Zu eng: nie mit Kraft, nie schneiden oder schleifen; Ständer L drucken (`fit_variants.3mf`, ca. 0,5 h, 13 g, Modellschätzungen). Neue Teile vor der nächsten Einheit drucken, nie währenddessen.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p02.09
+  kind: para
+  src: '**No glass mirrors:** the mirrors are printed and wrapped in kitchen foil. **Foil and tape (4 min), the day before:** tear 5 pieces of foil, each about 10 × 12 cm. Tear about 16 short strips of tape and stick them along the edge of a plate, ready for the session. The roll''s cutting edge and any scissors stay with you (9–12: child-safe scissors only, with you there), and so do the tape dispenser''s teeth.'
+  tgt: '**Keine Glasspiegel:** Die Spiegel sind gedruckt und in Alufolie gewickelt. **Folie und Klebeband (4 min), am Vortag:** 5 Stücke Folie à ca. 10 × 12 cm und ca. 16 kurze Klebestreifen abreißen; die Streifen an einen Tellerrand kleben, bereit für die Einheit. Abreißkante der Rolle und jede Schere bleiben bei dir (9–12: nur Kinderschere, mit dir dabei), ebenso die Zähne des Abrollers.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.01
+  kind: para
+  src: '**Test fit with foil (1 min):** wrap one mirror with the fifth piece of foil as in Build steps 1 to 4 (foil folded onto the back and taped), then push it, long 9 cm edge down, into slot A and into slot 45. It must still slide in. Then unwrap it: the child wraps in the session. Tight: never force it; print the stand L now, before the session.'
+  tgt: '**Passprobe mit Folie (1 min):** Einen Spiegel mit dem fünften Folienstück wie in Schritt 1 bis 4 einwickeln, dann mit der langen 9-cm-Kante unten in Schlitz A und 45 schieben. Er muss noch hineingleiten. Dann auswickeln: Das Kind wickelt in der Einheit selbst. Zu eng: nie mit Kraft; jetzt Ständer L drucken, vor der Einheit.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.02
+  kind: para
+  src: '**Words you may need:** the slot numbers are the angle between the two mirrors, in degrees. The real arrow is the one the child draws on the paper; every other arrow is seen in the mirrors.'
+  tgt: '**Wörter:** Schlitznummer = Winkel zwischen den Spiegeln (Grad). Echt ist der Pfeil, den das Kind malt; alle anderen sind Spiegelbilder.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.03
+  kind: para
+  src: '**Session day, set-up (2 min).** Use a flat, steady table in good light, near a window or under a room light. Put the paper near the edge of the table, the open end of the mirrors towards the child, so the child can kneel with one eye just above the mirror tops (9.5 cm up). Can''t kneel? Sit, and put the paper and the stand on a low stool or a chair seat, so the open eye is just above the mirror tops. Put out the stand, the two mirrors, the foil pieces, the tape strips, two sheets of paper and a dark marker. The built stand tips over at a light push: whoever moves a mirror or the paper holds the stand still with the other hand, or you hold it.'
+  tgt: '**Aufbau (2 min), am Tag der Einheit.** Flacher, fester Tisch, gutes Licht (Fenster oder Lampe). Papier nahe der Tischkante, offenes Ende der Spiegel zum Kind: Es kniet, ein Auge knapp über den Oberkanten (9,5 cm hoch). Knien geht nicht? Sitzen, Papier und Ständer auf einem niedrigen Hocker oder Stuhl, Auge ebenso. Bereitlegen: Ständer, zwei Spiegel, Folie, Klebestreifen, zwei Blatt Papier, dunkler Filzstift. Der aufgebaute Ständer kippt bei leichtem Stoß: Wer einen Spiegel oder das Papier bewegt, hält ihn mit der anderen Hand fest, oder du hältst ihn.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.04
+  kind: para
+  src: '**Check before every session:** the thin walls between the slots of the stand, and the corners of each mirror. A broken bit: bin it straight away. **Stop if** the stand or a mirror cracks, or a wall between the slots breaks: put the parts away and print a new part before the next session.'
+  tgt: '**Vor jeder Einheit prüfen:** die dünnen Wände zwischen den Schlitzen und die Ecken jedes Spiegels. Ein abgebrochenes Stück: sofort wegwerfen. **Stopp, wenn** Ständer oder Spiegel einen Riss hat oder eine Wand zwischen den Schlitzen bricht: Teile wegräumen, vor der nächsten Einheit ein neues Teil drucken.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.05
+  kind: para
+  src: '**Stay with the child for the whole session.** **You do:** print, test the fit, tear the foil and the tape strips, hold the foil or fold a corner if asked, push in a mirror that is stiff but goes in (never force it), hold the stand if asked, and stay. **The child does:** guesses, wraps and tapes the foil, puts the mirrors in the slots, holds the stand while moving a mirror, draws, looks, counts, and says or writes the results (or says them while you write).'
+  tgt: '**Bleib die ganze Einheit beim Kind.** **Du:** druckst, machst die Passprobe, reißt Folie und Streifen ab, hältst auf Wunsch Folie oder faltest eine Ecke, schiebst einen schwer gehenden, aber passenden Spiegel hinein (nie mit Kraft), hältst auf Wunsch den Ständer, bleibst da. **Das Kind:** rät, wickelt und klebt, steckt die Spiegel ein, hält beim Bewegen den Ständer, malt, schaut, zählt, sagt oder schreibt die Ergebnisse (oder du schreibst).'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.06
+  kind: para
+  src: '**Foil and tape.** Fold every foil edge onto the back of the mirror and tape it down, so no edge sticks out. Foil and tape never go in the mouth. Put only drawings on paper between the mirrors: no beads, coins, marbles or other small things.'
+  tgt: '**Folie und Klebeband.** Jeden Folienrand auf die Rückseite falten und festkleben, damit kein Rand absteht. Folie und Klebeband nie in den Mund. Zwischen die Spiegel nur Zeichnungen auf Papier: keine Perlen, Münzen, Murmeln oder andere kleine Dinge.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.07
+  kind: para
+  src: '**Younger children in the house (under 3):** bin any broken bit at once, such as a snapped wall from between the slots or a mirror corner, and keep the parts, the tape and the foil scraps out of their reach. Every whole part is bigger than 30 mm; there are no small parts.'
+  tgt: '**Jüngere Kinder im Haus (unter 3):** Jedes abgebrochene Stück sofort wegwerfen, etwa eine Wand zwischen den Schlitzen oder eine Spiegelecke; Teile, Klebeband und Folienreste außer ihrer Reichweite halten. Jedes ganze Teil ist über 30 mm; keine Kleinteile.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.08
+  kind: para
+  src: '**In the story,** Teo rides the lift with a grown-up, Signora Rosa; the printer runs with the children away from it; the lift has glass mirrors; and the children sit by the stairwell window. The lift''s mirrors are fixed to the wall: look, don''t touch; at home never use a glass mirror, only the foil mirrors. By the stairwell window: only with the window closed, never stand on the window seat, never play on the stairs. The candles are only drawn on paper: never use a real candle or flame near the mirrors or the paper.'
+  tgt: '**In der Geschichte** fährt Teo mit Signora Rosa, einer Erwachsenen, Aufzug; die Kinder sind weit weg vom laufenden Drucker; der Aufzug hat Glasspiegel; die Kinder sitzen am Treppenhausfenster. Die Aufzugspiegel sind fest an der Wand: anschauen, nicht anfassen; zu Hause nie Glasspiegel, nur die Folienspiegel. Am Treppenhausfenster: nur bei geschlossenem Fenster, nie auf die Fensterbank steigen, nie auf der Treppe spielen. Die Kerzen sind nur gemalt: nie eine echte Kerze oder Flamme nahe an Spiegeln oder Papier.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.09
+  kind: para
+  src: '**What to expect (for you only).** Model estimates, not a bench test. The child counts with the open eye just above the mirror tops, about 2 cm past their far ends; from 30 cm above, only the real arrow shows. The first look is usually wobbly and blurry, about 3 to 5 arrows: that is planned, and the fix is in the box on page 8. The expected counts are upside down on page 10; read them only after the child has counted.'
+  tgt: '**Was zu erwarten ist (nur für dich).** Modellschätzungen, keine Messung. Gezählt wird mit dem Auge knapp über den Oberkanten, ca. 2 cm hinter den fernen Enden; aus 30 cm Höhe sieht man nur den echten Pfeil. Der erste Blick ist meist wackelig und unscharf, ca. 3 bis 5 Pfeile: so geplant (Lösung: Kasten auf Seite 8). Die erwarteten Zahlen stehen kopfüber auf Seite 10; erst lesen, wenn das Kind gezählt hat.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.10
+  kind: para
+  src: '**Clean-up (3 min), straight after the session:** take the mirrors out of the stand. Keep the printed parts together, with their foil on, in a yoghurt pot or bag out of reach of children under 3; page 14 uses them again. Recycle clean foil scraps and paper; broken bits go in the bin.'
+  tgt: '**Aufräumen (3 min), gleich danach:** Spiegel aus dem Ständer. Teile mit Folie in einen Joghurtbecher oder Beutel, außer Reichweite von Kindern unter 3 (Seite 14 braucht sie). Saubere Folie und Papier recyceln; Abgebrochenes in den Müll.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p03.11
+  kind: para
+  src: '**Ask, don''t tell.** Let the child build and test; don''t take over, and step in at once for safety. At the guess: "Which slot? Why do you think so?" Let the first look surprise them, then give the smallest hint first: "What does the foil look like close up?" After the counts: "What made you keep or change your guess?" Let the child explain first, before you read page 13 together. Link back: "How does light travel from a thing into your eye?" Next day: "Where else have you seen two mirrors?" Don''t turn every step into a question: let them look and count in peace. If their way of holding, wrapping or counting works, let it stand; yours is not the only way.'
+  tgt: '**Fragen statt erklären.** Lass das Kind bauen und testen; übernimm nicht, greif bei Gefahr sofort ein. Beim Raten: „Welcher Schlitz? Warum?“ Erst überraschen lassen, dann der kleinste Tipp: „Wie sieht die Folie von Nahem aus?“ Nach dem Zählen: „Warum hast du deine Vermutung behalten oder geändert?“ Erst erklärt das Kind, dann lest ihr Seite 13. Rückblick: „Wie kommt Licht von einem Ding ins Auge?“ Am nächsten Tag: „Wo hast du schon zwei Spiegel gesehen?“ Nicht jeder Schritt braucht eine Frage. Klappt seine Art zu halten, wickeln oder zählen, lass sie gelten.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p06.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! Which slot will show the most arrows? Point to A, B or C. Say it or write it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Erst raten! Welcher Schlitz zeigt die meisten Pfeile? Zeig auf A, B oder C. Sag es oder schreib es auf.
+- id: s.p06.03
+  kind: para
+  src: '**B** all the same'
+  tgt: '**B** alle gleich'
+- id: s.p06.04
+  kind: para
+  src: '**Ages 9–12:** "My guess: slot ___ shows the most arrows, because ___." Say it or write it.'
+  tgt: '**9–12 Jahre:** „Meine Vermutung: Schlitz ___ zeigt die meisten Pfeile, weil ___.“ Sag es oder schreib es auf.'
+- id: s.p06.05
+  kind: para
+  src: <p class="skip">The steps start on the next page.</p>
+  tgt: <p class="skip">Die Schritte beginnen auf der nächsten Seite.</p>
+- id: s.p07.01
+  kind: para
+  src: Build it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you. Work on a flat, steady table. Fold every foil edge onto the back and tape it down. Foil and tape never go in the mouth. Fiddly? A grown-up holds the foil or folds a corner. Stiff? A grown-up pushes the mirror in. Never force it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir. Arbeite auf einem flachen, festen Tisch. Falte jeden Folienrand nach hinten und klebe ihn fest. Folie und Klebeband nie in den Mund. Fummelig? Ein Erwachsener hält die Folie oder faltet eine Ecke. Klemmt es? Ein Erwachsener schiebt den Spiegel hinein. Nie mit Kraft.
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p07.03
+  kind: para
+  src: '**The stand has four slots.** One mirror always stays in slot A. The other mirror goes in slot 90, 60 or 45. The slot number is the angle between the mirrors. 90 is wide open. 45 is narrow.'
+  tgt: '**Der Ständer hat vier Schlitze.** Ein Spiegel bleibt immer in Schlitz A, der andere kommt in 90, 60 oder 45. Die Schlitznummer ist der Winkel zwischen den Spiegeln: 90 ist weit offen, 45 ist eng.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p07.04
+  kind: para
+  src: '**1.** Lay a piece of foil on the table, shiny side down.'
+  tgt: '**1.** Leg ein Stück Folie auf den Tisch, glänzende Seite nach unten.'
+- id: s.p07.05
+  kind: para
+  src: '**2.** Put a mirror in the middle of the foil. Its smoother-feeling side goes down.'
+  tgt: '**2.** Leg einen Spiegel mittig auf die Folie, die glattere Seite nach unten.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p07.06
+  kind: para
+  src: '**3.** Fold the foil edges onto the back of the mirror.'
+  tgt: '**3.** Falte die Folienränder auf die Rückseite des Spiegels.'
+- id: s.p07.07
+  kind: para
+  src: '**4.** Tape the folded edges down on the back: 4 strips of tape.'
+  tgt: '**4.** Klebe die Ränder hinten fest: 4 Klebestreifen.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p07.08
+  kind: para
+  src: '**5.** Press the foil flat on the front with your fingers. The front is the side with no tape.'
+  tgt: '**5.** Drück die Folie vorn mit den Fingern flach. Vorn ist die Seite ohne Klebeband.'
+- id: s.p07.09
+  kind: para
+  src: '**6.** Do steps 1 to 5 with the other mirror.'
+  tgt: '**6.** Schritte 1 bis 5 mit dem anderen Spiegel.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p07.10
+  kind: para
+  src: '**7.** Push one mirror into slot A. Long 9 cm edge down, tape facing out, to the corner.'
+  tgt: '**7.** Einen Spiegel in Schlitz A: lange 9-cm-Kante unten, Klebeband außen, bis in die Ecke.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p07.11
+  kind: para
+  src: '**8.** Push the other mirror into slot 45. Long 9 cm edge down, tape facing out, to the corner.'
+  tgt: '**8.** Den anderen in Schlitz 45: lange 9-cm-Kante unten, Klebeband außen, bis in die Ecke.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p07.12
+  kind: para
+  src: '**9.** Draw an arrow in the middle of the paper. It is about 2 cm long and points across.'
+  tgt: '**9.** Mal einen Pfeil in die Mitte des Papiers. Er ist etwa 2 cm lang und zeigt quer.'
+- id: s.p07.13
+  kind: para
+  src: '**10.** Put the stand on the paper, at the table edge. The open end faces you. The arrow lies across the middle line. It is halfway from the stand to the mirror ends. That is about 6.5 cm from the corner.'
+  tgt: '**10.** Ständer aufs Papier, an die Tischkante, offen zu dir. Pfeil quer auf die Mittellinie, halbwegs zu den Spiegelenden: ca. 6,5 cm von der Ecke.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p08.01
+  kind: para
+  src: 'Try it 1: the first look'
+  tgt: 'Versuch 1: der erste Blick'
+- id: s.p08.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you. Foil and tape never go in the mouth. Hold the stand with one hand whenever you move a mirror. Or a grown-up holds it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir. Folie und Klebeband nie in den Mund. Halte den Ständer mit einer Hand, wenn du einen Spiegel bewegst, oder ein Erwachsener hält ihn.
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p08.03
+  kind: para
+  src: '**11. Try it:** Kneel at the table edge. Can''t kneel? Sit, with the paper and stand on a low stool. Look in from the open end. Close one eye, or cover it with your hand. Hold your open eye about 1 cm above the mirror tops. Stay about 2 cm past their far ends, on the middle line. Can you count the arrows?'
+  tgt: '**11. Probier es aus:** Knie an der Tischkante (sonst sitz, alles auf einem niedrigen Hocker). Vom offenen Ende schauen, ein Auge zu oder Hand davor. Offenes Auge ca. 1 cm über den Oberkanten, ca. 2 cm hinter ihren fernen Enden, auf der Mittellinie. Kannst du die Pfeile zählen?'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p08.04
+  kind: para
+  src: '**12.** Say what you see, or write it: sharp, or wobbly and blurry?'
+  tgt: '**12.** Sag oder schreib, was du siehst: scharf, oder wackelig und unscharf?'
+- id: s.p08.05
+  kind: para
+  src: '**13.** Holding the stand, slide the paper a little. Watch the arrows.'
+  tgt: '**13.** Halte den Ständer und schieb das Papier ein wenig. Schau auf die Pfeile.'
+- id: s.p08.06
+  kind: para
+  src: 'Hard to count? Use the box''s first row. Sharp? Don''t count yet: go to Try it 2.'
+  tgt: 'Schwer zu zählen? Kasten, Zeile 1. Scharf? Noch nicht zählen: weiter zu Versuch 2.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p08.07
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p08.08
+  kind: para
+  src: |-
+    - **Arrows wobbly, blurry or hard to count?** Keep that result: say it or write it. Holding the stand, pull one mirror out of its slot. Rub the foil flat with a folded sheet of paper. Go from the middle out, or a grown-up rubs it. Push the mirror back in. Long 9 cm edge down, tape facing out, to the corner. Do the same with the other mirror. Still wobbly? Peel off the old foil and tape. Lay a spare piece of foil on the table, shiny side down. Wrap the mirror again, smoothing the foil as you go. Fold every foil edge onto the back and tape it down. Holding the stand, slide the paper. The arrow sits in the middle.
+    - **Still blurry after a new wrap?** Does the mirror face feel bumpy? A grown-up prints new mirrors before the next session.
+    - **Only one or two arrows, or no more at 45 than at 60?** Your eye is too high or too far away. Close one eye, or cover it with your hand. Bring the open eye down, just above the mirror tops. Stay about 2 cm past their far ends. Count again.
+    - **Too dark to count?** Move to a window, or switch on a room light.
+    - **A gap or a double line where the mirrors meet?** Holding the stand, push both mirrors right to the slot ends.
+    - **A mirror leans or wobbles in its slot?** Fold a strip of paper into the slot.
+    - **A mirror won't go in?** Never force it. A grown-up prints the stand L before the next session.
+    - **Your arrow touches a mirror?** Holding the stand, slide the paper. The arrow sits in the middle.
+    - **The stand tips over or slides?** Stand it up on a flat table. Push both mirrors back in. Long 9 cm edge down, tape facing out, to the corner. Holding the stand, slide the paper. The arrow sits in the middle.
+    - **One arrow more or less?** Start at the real arrow and go round once. Count again.
+    - **At slot 45, one arrow dim?** The farthest is the dimmest. Look again, or rub the foil flatter.
+    - **A part cracks or a slot wall breaks?** Stop. Put the parts away. A grown-up bins any broken bit at once. A grown-up prints a new part before the next session.
+  tgt: |-
+    - **Pfeile wackelig, unscharf, schwer zu zählen?** Ergebnis sagen oder schreiben. Ständer halten, einen Spiegel herausziehen. Folie mit gefaltetem Papier von der Mitte nach außen glatt reiben (oder ein Erwachsener reibt). Spiegel wieder hinein: 9-cm-Kante unten, Klebeband außen, in die Ecke. Ebenso der andere. Noch wackelig? Alte Folie und Klebeband ab, Ersatzfolie glänzend nach unten auf den Tisch, neu einwickeln und dabei glätten. Jeden Folienrand nach hinten falten, festkleben. Ständer halten, Papier schieben: Pfeil in die Mitte.
+    - **Neu gewickelt, noch unscharf?** Spiegelfläche holprig? Ein Erwachsener druckt vor der nächsten Einheit neue Spiegel.
+    - **1–2 Pfeile, oder bei 45 nicht mehr als bei 60?** Auge zu hoch oder zu weit. Ein Auge zu oder Hand davor, das offene knapp über die Oberkanten, 2 cm hinter den Enden. Neu zählen.
+    - **Zu dunkel zum Zählen?** Ans Fenster oder Licht an.
+    - **Lücke oder Doppellinie in der Ecke?** Ständer halten, beide Spiegel ganz hinein.
+    - **Ein Spiegel ist schief oder wackelt?** Papierstreifen gefaltet in den Schlitz.
+    - **Ein Spiegel geht nicht hinein?** Nie mit Kraft. Ein Erwachsener druckt vor der nächsten Einheit den Ständer L.
+    - **Dein Pfeil berührt einen Spiegel?** Ständer halten, Papier schieben: Pfeil in die Mitte.
+    - **Der Ständer kippt oder rutscht?** Auf flachem Tisch aufstellen, beide Spiegel wieder hinein (9-cm-Kante unten, Klebeband außen, in die Ecke). Ständer halten, Papier schieben: Pfeil mittig.
+    - **Ein Pfeil mehr oder weniger?** Beim echten Pfeil anfangen, einmal herum, neu zählen.
+    - **Bei 45 ein Pfeil blass?** Der fernste ist am blassesten. Noch mal schauen oder Folie glatter reiben.
+    - **Ein Teil hat einen Riss oder eine Schlitzwand bricht?** Stopp. Räum die Teile weg. Ein Erwachsener wirft jedes abgebrochene Stück sofort weg. Ein Erwachsener druckt vor der nächsten Einheit ein neues Teil.
+  note: non-hazard rows (1-5, 9-11) condensed to fit; every action kept. Stop/hazard row (crack) and the adult-only lines unchanged
+- id: s.p09.01
+  kind: para
+  src: 'Try it 2: count at 90, 60 and 45'
+  tgt: 'Versuch 2: zählen bei 90, 60 und 45'
+- id: s.p09.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you. Stiff in its slot? A grown-up helps. Never force it. Hold the stand with one hand, or a grown-up holds it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir. Klemmt es? Ein Erwachsener hilft. Nie mit Kraft. Halte den Ständer mit einer Hand, oder ein Erwachsener hält ihn.
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.03
+  kind: para
+  src: '**How to count:** Kneel at the table edge. Can''t kneel? Sit, with the paper and stand on a low stool. Look in from the open end. Close one eye, or cover it with your hand. Hold your open eye about 1 cm above the mirror tops. Stay about 2 cm past their far ends, on the middle line. Your eye is then about 9.5 cm above the paper. It is about 11 cm from the corner. Count every arrow you see, the real one too. Start at the real arrow, the one between the two mirrors. Go round once. Count again. Not the same number? Count a third time and use the middle number. Say each count, or write it on your card. A grown-up can write it, or hold the stand.'
+  tgt: '**So zählst du:** Knie an der Tischkante. Knien geht nicht? Sitz, Papier und Ständer auf einem niedrigen Hocker. Schau vom offenen Ende hinein. Ein Auge zu oder Hand davor. Das offene Auge ca. 1 cm über den Oberkanten, ca. 2 cm hinter ihren fernen Enden, auf der Mittellinie: also ca. 9,5 cm über dem Papier, 11 cm von der Ecke. Zähl jeden Pfeil, auch den echten. Fang beim echten an, dem zwischen den Spiegeln. Einmal herum. Zähl noch einmal. Andere Zahl? Ein drittes Mal, nimm die mittlere. Sag jede Zahl oder schreib sie auf die Karte. Ein Erwachsener kann schreiben oder den Ständer halten.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.04
+  kind: para
+  src: '**14.** Holding the stand, move the mirror to slot 90. Long 9 cm edge down, tape out, to the corner.'
+  tgt: '**14.** Ständer halten, Spiegel in Schlitz 90. 9-cm-Kante unten, Klebeband außen, in die Ecke.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.05
+  kind: para
+  src: '**15.** Holding the stand, slide the paper. The arrow sits in the middle again. It is halfway from the stand to the mirror ends.'
+  tgt: '**15.** Ständer halten, Papier schieben: Pfeil wieder mittig, halbwegs zu den Spiegelenden.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.06
+  kind: para
+  src: '**16.** Count the arrows at slot 90. One eye shut or covered, the other just above the mirror tops.'
+  tgt: '**16.** Pfeile bei Schlitz 90 zählen. Ein Auge zu oder bedeckt, das andere knapp über den Spiegeln.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.07
+  kind: para
+  src: '**17.** Holding the stand, move the mirror to slot 60. Long 9 cm edge down, tape out, to the corner.'
+  tgt: '**17.** Ständer halten, Spiegel in Schlitz 60. 9-cm-Kante unten, Klebeband außen, in die Ecke.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.08
+  kind: para
+  src: '**18.** Holding the stand, slide the paper. The arrow sits in the middle again. It is halfway from the stand to the mirror ends.'
+  tgt: '**18.** Ständer halten, Papier schieben: Pfeil wieder mittig, halbwegs zu den Spiegelenden.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.09
+  kind: para
+  src: '**19.** Count the arrows at slot 60. One eye shut or covered, the other just above the mirror tops.'
+  tgt: '**19.** Pfeile bei Schlitz 60 zählen. Ein Auge zu oder bedeckt, das andere knapp über den Spiegeln.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.10
+  kind: para
+  src: '**20.** (9–12: from your counts at 90 and 60, write your guess for slot 45, and why.)'
+  tgt: '**20.** (9–12: Aus deinen Zahlen bei 90 und 60: Vermutung für 45 aufschreiben, und warum.)'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.11
+  kind: para
+  src: '**21.** Holding the stand, move the mirror to slot 45. Long 9 cm edge down, tape out, to the corner.'
+  tgt: '**21.** Ständer halten, Spiegel in Schlitz 45. 9-cm-Kante unten, Klebeband außen, in die Ecke.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.12
+  kind: para
+  src: '**22.** Holding the stand, slide the paper. The arrow sits in the middle again. It is halfway from the stand to the mirror ends.'
+  tgt: '**22.** Ständer halten, Papier schieben: Pfeil wieder mittig, halbwegs zu den Spiegelenden.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.13
+  kind: para
+  src: '**23.** Count the arrows at slot 45. One eye shut or covered, the other just above the mirror tops.'
+  tgt: '**23.** Pfeile bei Schlitz 45 zählen. Ein Auge zu oder bedeckt, das andere knapp über den Spiegeln.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.14
+  kind: para
+  src: '**My results card** (arrows, the real one too)'
+  tgt: '**Meine Ergebniskarte** (Pfeile, auch der echte)'
+- id: s.p09.15
+  kind: para
+  src: |-
+    | | slot 90 | slot 60 | slot 45 |
+    |---|---|---|---|
+    | **count 1** | &nbsp; | &nbsp; | &nbsp; |
+    | **count 2** | &nbsp; | &nbsp; | &nbsp; |
+    | **count 3** (only if 1 and 2 differ) | &nbsp; | &nbsp; | &nbsp; |
+    | **my count** | &nbsp; | &nbsp; | &nbsp; |
+    | **9–12: my guess** | – | – | &nbsp; |
+  tgt: |-
+    | | Schlitz 90 | Schlitz 60 | Schlitz 45 |
+    |---|---|---|---|
+    | **Zählung 1** | &nbsp; | &nbsp; | &nbsp; |
+    | **Zählung 2** | &nbsp; | &nbsp; | &nbsp; |
+    | **Zählung 3** (nur wenn 1 und 2 verschieden) | &nbsp; | &nbsp; | &nbsp; |
+    | **meine Zahl** | &nbsp; | &nbsp; | &nbsp; |
+    | **9–12: meine Vermutung** | – | – | &nbsp; |
+- id: s.p09.16
+  kind: para
+  src: '**Fair test:** same arrow, same paper, eye in the same place. Only the slot changes.'
+  tgt: '**Fairer Test:** gleicher Pfeil, gleiches Papier, Auge am selben Ort. Nur der Schlitz ändert sich.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p09.17
+  kind: para
+  src: '**24.** (9–12: write your three counts and your 45 guess in the Logbook on the next page too.)'
+  tgt: '**24.** (9–12: Zahlen und 45-Vermutung auch ins Forscherheft, nächste Seite.)'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.01
+  kind: para
+  src: What did you find?
+  tgt: Was hast du gefunden?
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.02
+  kind: para
+  src: 'Your guess: A, B or C? Tick it again. Did your counts match your guess?'
+  tgt: 'Deine Vermutung: A, B oder C? Noch mal ankreuzen. Passten deine Zahlen dazu?'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.03
+  kind: para
+  src: Which slot showed the most arrows? Not sure yet? That is a real answer too.
+  tgt: Welcher Schlitz zeigte die meisten Pfeile? Unsicher? Auch das ist eine echte Antwort.
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.04
+  kind: para
+  src: '**Signora Rosa wants 6 candles in a ring.** Which slot will you use? Slot ____. Say or write why.'
+  tgt: '**Rosa will 6 Kerzen im Kreis.** Welcher Schlitz? Schlitz ____. Sag oder schreib, warum.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.05
+  kind: title
+  src: 'Try it 3: test your slot'
+  tgt: 'Versuch 3: teste deinen Schlitz'
+- id: s.p10.06
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you. Hold the stand, or a grown-up holds it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt dabei. Halte den Ständer, oder ein Erwachsener hält ihn.
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.07
+  kind: para
+  src: '**25.** Holding the stand, move the mirror to the slot you chose.'
+  tgt: '**25.** Ständer halten, Spiegel in den gewählten Schlitz stecken.'
+- id: s.p10.08
+  kind: para
+  src: '**26.** Draw a small candle next to the arrow, not touching a mirror.'
+  tgt: '**26.** Kleine Kerze neben den Pfeil malen, die keinen Spiegel berührt.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.09
+  kind: para
+  src: '**27.** Count the candles, one eye shut or covered. 6? That is Rosa''s slot. Not 6? Try another.'
+  tgt: '**27.** Kerzen zählen, ein Auge zu oder bedeckt. 6? Rosas Schlitz! Nicht 6? Nimm einen anderen.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.10
+  kind: para
+  src: 9–12 Logbook
+  tgt: Forscherheft 9–12
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.11
+  kind: para
+  src: Multiply each slot number by your count.
+  tgt: Nimm jede Schlitznummer mal deine Zahl.
+- id: s.p10.12
+  kind: para
+  src: |-
+    | slot | my count | slot × my count |
+    |---|---|---|
+    | 90 | &nbsp; | &nbsp; |
+    | 60 | &nbsp; | &nbsp; |
+    | 45 | &nbsp; | &nbsp; |
+  tgt: |-
+    | Schlitz | meine Zahl | Schlitz × meine Zahl |
+    |---|---|---|
+    | 90 | &nbsp; | &nbsp; |
+    | 60 | &nbsp; | &nbsp; |
+    | 45 | &nbsp; | &nbsp; |
+- id: s.p10.13
+  kind: para
+  src: What do you notice about the last column?
+  tgt: Was fällt dir an der letzten Spalte auf?
+- id: s.p10.14
+  kind: para
+  src: 'Your guess for slot 45: ____. Your count at slot 45: ____. What happened?'
+  tgt: 'Vermutung für 45: ____. Zahl bei 45: ____. Was ist passiert?'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.15
+  kind: para
+  src: '<p class="cer-ex"><b>Teo''s example (the lift).</b> Claim: the lift''s two mirror walls made copies of me. Evidence: I counted 2 Teos waving back, 3 with me. Reasoning: light from me bounced off each mirror into my eye.</p>'
+  tgt: '<p class="cer-ex"><b>Teos Beispiel (Aufzug).</b> Behauptung: Die zwei Spiegelwände im Aufzug machten Kopien von mir. Beleg: 2 Teos winkten zurück, 3 mit mir. Begründung: Licht von mir prallte an jedem Spiegel ab in mein Auge.</p>'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.16
+  kind: para
+  src: |-
+    <p><b>Claim.</b> What did you see?</p><div class="wl"></div>
+    <p><b>Evidence.</b> Which numbers in your table show it?</p><div class="wl">
+  tgt: |-
+    <p><b>Behauptung.</b> Was hast du gesehen?</p><div class="wl"></div>
+    <p><b>Beleg.</b> Welche Zahlen in deiner Tabelle zeigen es?</p><div class="wl">
+- id: s.p10.17
+  kind: para
+  src: '**Reasoning.** Why does the slot change the count? Compare the columns slot and my count.'
+  tgt: '**Begründung.** Warum ändert der Schlitz die Zahl? Vergleich Schlitz und meine Zahl.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.18
+  kind: title
+  src: What to expect (grown-up only, printed upside down)
+  tgt: Was zu erwarten ist (nur Erwachsene, kopfüber)
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.19
+  kind: para
+  src: 'Model estimates, not a bench test. 90: 4 arrows; 60: 6; 45: 8, the real one too. With dull foil the farthest arrow at 45 can be too dim, so one fewer is possible.'
+  tgt: 'Modellschätzungen, keine Messung. 90: 4 Pfeile; 60: 6; 45: 8, mit dem echten. Bei matter Folie ist der fernste bei 45 evtl. zu blass: einer weniger ist möglich.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p10.20
+  kind: para
+  src: 'With wrinkled foil every slot looks blurry, about 3 to 5 arrows: rub the foil flat and count again. If 45 shows no more arrows than 60 or 90, the eye was too high or too far: count again from just above the mirror tops. Each slot × count comes to about 360; a smaller number at 45 means one dim arrow was missed. Rosa''s card: the slot that shows 6. Next-door arrows point opposite ways round (mirror-reversed).'
+  tgt: 'Zerknitterte Folie: jeder Schlitz unscharf, ca. 3 bis 5 Pfeile; glatt reiben, neu zählen. 45 nicht mehr als 60 oder 90? Auge zu hoch oder zu weit: knapp über den Oberkanten neu zählen. Schlitz × Zahl jeweils ca. 360; weniger bei 45: ein blasser Pfeil übersehen. Rosas Karte: der Schlitz mit 6. Nachbarpfeile zeigen andersherum (spiegelverkehrt).'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p13.01
+  kind: para
+  src: Well done, explorer!
+  tgt: Gut gemacht!
+- id: s.p13.02
+  kind: title
+  src: Mark your map
+  tgt: ''
+- id: s.p13.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> Well done, explorer! Pick one slot you counted. Draw that many arrows in a ring in map circle 14. Then colour Coil's trail to circle 15. Or tell a grown-up what to draw. **9–12:** You may add three words.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Gut gemacht! Wähl einen gezählten Schlitz. Mal so viele Pfeile im Kreis in Kreis 14 der Karte. Dann Coils Spur bis Kreis 15 ausmalen. Oder sag einem Erwachsenen, was er malen soll. **9–12:** Drei Wörter dürfen dazu.
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p13.04
+  kind: para
+  src: The science of mirrors
+  tgt: Die Wissenschaft der Spiegel
+- id: s.p13.05
+  kind: title
+  src: Why it works
+  tgt: ''
+- id: s.p13.06
+  kind: para
+  src: <span class="reader">read aloud</span> Say your idea first. Why did one slot show more?
+  tgt: <span class="reader">vorlesen</span> Sag zuerst deine Idee. Warum zeigte ein Schlitz mehr?
+- id: s.p13.07
+  kind: para
+  src: Light still goes in straight lines. It **bounces** off the mirrors into your eye. A **smaller angle** fits **more arrows** round the circle.
+  tgt: Licht geht immer noch geradeaus. Es **prallt** an den Spiegeln ab in dein Auge. In einen **kleineren Winkel** passen **mehr Pfeile** rund um den Kreis.
+- id: s.p13.08
+  kind: para
+  src: '**9–12:** Say or write yours first. Then check. Light still goes in straight lines, bouncing at each mirror. Each mirror makes a copy of the arrow. Each copy is reflected in the other mirror, and that copy again in the first. The arrows, the real one too, fill the circle in equal wedges. For these slots, that is 360 ÷ the angle.'
+  tgt: '**9–12:** Erst deine Idee, dann prüfen. Licht geht immer noch geradeaus und prallt an jedem Spiegel ab. Jeder Spiegel macht eine Kopie des Pfeils; jede Kopie spiegelt sich im anderen Spiegel, diese wieder im ersten. Die Pfeile, auch der echte, füllen den Kreis in gleichen Stücken. Bei diesen Schlitzen ist das 360 : Winkel.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p13.09
+  kind: title
+  src: Try this too (optional, any day)
+  tgt: Probier auch das (freiwillig, irgendwann)
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p13.10
+  kind: para
+  src: 'A grown-up stays. Only drawings on paper between the mirrors: no beads, coins, marbles or other small things, no real candle, no glass mirror. Never force a mirror into a slot. Foil and tape never go in the mouth. Set-up: one mirror in slot A, one in the slot you choose. Each goes long 9 cm edge down, tape facing out, to the corner. Hold the stand while you move a mirror. Kneel at the table edge (or sit, all on a low stool) and look in from the open end. Close one eye, or cover it with your hand. Hold your open eye about 1 cm above the mirror tops, 2 cm past their far ends. Start at the real drawing; go round once.'
+  tgt: 'Ein Erwachsener bleibt dabei. Zwischen die Spiegel nur Zeichnungen auf Papier: keine Perlen, Münzen, Murmeln oder andere kleine Dinge, keine echte Kerze, kein Glasspiegel. Nie einen Spiegel mit Kraft einstecken. Folie und Klebeband nie in den Mund. Aufbau: ein Spiegel in Schlitz A, einer im gewählten, je 9-cm-Kante unten, Klebeband außen, in die Ecke. Ständer halten, wenn du einen Spiegel bewegst. An der Tischkante knien (sonst sitzen, alles auf niedrigem Hocker), vom offenen Ende schauen. Ein Auge zu oder Hand davor, das offene ca. 1 cm über den Oberkanten, 2 cm hinter den fernen Enden. Bei der echten Zeichnung anfangen, einmal herum.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p13.11
+  kind: para
+  src: '**6–8:** draw a star or a face between the mirrors. Choose the slot. Guess how many, then count.'
+  tgt: '**6–8:** Stern oder Gesicht zwischen die Spiegel malen. Schlitz wählen, raten, zählen.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p13.12
+  kind: para
+  src: '**9–12:** choose one thing to change, and name it. Keep the rest the same. Guess first, then test. Then look: which way do next-door arrows point?'
+  tgt: '**9–12:** Eine Sache ändern (benennen), Rest gleich. Raten, testen. Wohin zeigen Nachbarpfeile?'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p13.13
+  kind: para
+  src: '**Show someone** <span class="reader">before clean-up</span> Show someone you choose, not a child under 3. Ask them to guess the count at one slot. Then let them look.'
+  tgt: '**Zeig es jemandem** <span class="reader">vor dem Aufräumen</span> Jemandem, den du wählst, nicht einem Kind unter 3. Lass die Zahl bei einem Schlitz raten, dann schauen.'
+  note: condensed to fit the page (non-safety wording only; every action, hazard and number kept)
+- id: s.p13.14
+  kind: para
+  src: '**9–12:** explain your slot × count table.'
+  tgt: '**9–12:** Erklär deine Tabelle Schlitz × Zahl.'
+- id: s.p14.01
+  kind: para
+  src: Mirrors and patterns in everyday life
+  tgt: Spiegel und Muster im Alltag
+- id: s.p14.02
+  kind: para
+  src: '**Changing room.** Two mirrors show your back.'
+  tgt: '**Umkleide.** Zwei Spiegel zeigen deinen Rücken.'
+- id: s.p14.03
+  kind: para
+  src: '**Kaleidoscope.** Mirrors in a tube make patterns.'
+  tgt: '**Kaleidoskop.** Spiegel in einem Rohr machen Muster.'
+- id: s.p14.04
+  kind: para
+  src: '**Bike reflector.** Tiny corners send car light back.'
+  tgt: '**Fahrradrückstrahler.** Winzige Ecken schicken Autolicht zurück.'
+- id: s.p14.05
+  kind: para
+  src: '**Snowflake.** Six arms that match. No mirrors.'
+  tgt: '**Schneeflocke.** Sechs gleiche Arme. Keine Spiegel.'
+- id: s.p14.06
+  kind: para
+  src: Design your own pattern!
+  tgt: Entwirf dein eigenes Muster!
+- id: s.p14.07
+  kind: para
+  src: <span class="reader">grown-up reads</span> Draw a pattern in the white wedge, with a big F. A big F shows if it flips. Will the next F look the same, or back to front? Tick one.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Mal ein Muster in das weiße Stück, mit einem großen F. Ein großes F zeigt, ob es sich umdreht. Sieht das nächste F gleich aus oder spiegelverkehrt? Kreuz eins an.
+- id: s.p14.08
+  kind: para
+  src: 'A grown-up stays with you. Foil and tape never go in the mouth. Never force a mirror into a slot. Set-up: one mirror in slot A, the other in slot 45. Each goes long 9 cm edge down, tape facing out, to the corner. Draw near the middle of the white wedge, not touching the lines. Hold the stand while you set it on the grey area, the mirrors on the two lines. Kneel at the table edge (can''t kneel? sit, with the paper and stand on a low stool) and look in from the open end. Close one eye, or cover it with your hand. Hold your open eye about 1 cm above the mirror tops, 2 cm past their far ends. Start at your drawing and go round once. Clean-up: mirrors out of the stand, parts back in their pot.'
+  tgt: 'Ein Erwachsener bleibt bei dir. Folie und Klebeband kommen nie in den Mund. Nie einen Spiegel mit Kraft in einen Schlitz drücken. Aufbau: ein Spiegel in Schlitz A, der andere in Schlitz 45. Jeder mit der langen 9-cm-Kante unten, Klebeband außen, bis in die Ecke. Mal nahe der Mitte des weißen Stücks, ohne die Linien zu berühren. Halte den Ständer, während du ihn auf die graue Fläche stellst, die Spiegel auf den zwei Linien. Knie an der Tischkante (Knien geht nicht? Sitz, Papier und Ständer auf einem niedrigen Hocker) und schau vom offenen Ende hinein. Schließ ein Auge oder halt die Hand davor. Das offene Auge etwa 1 cm über den Spiegeloberkanten, 2 cm hinter ihren fernen Enden. Fang bei deiner Zeichnung an, einmal herum. Aufräumen: Spiegel aus dem Ständer, Teile zurück in ihren Becher.'
+- id: s.p14.09
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · Originalwerk der StemJourney-Mitwirkenden · Apache-2.0 · siehe NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: Teo rides down in the lift with Signora Rosa.
+  tgt: Teo fährt mit Signora Rosa im Aufzug nach unten.
+- id: c.p01.teo
+  kind: bubble
+  src: Look! More Teos wave back!
+  tgt: Schau! Noch mehr Teos winken zurück!
+- id: c.p02.rosa
+  kind: bubble
+  src: My grandson Luca turns 6 on Sunday.
+  tgt: Mein Enkel Luca wird am Sonntag 6.
+- id: c.p02.rosa.2
+  kind: bubble
+  src: I drew one candle for his card.
+  tgt: Ich habe eine Kerze für seine Karte gemalt.
+- id: c.p03.rosa
+  kind: bubble
+  src: But I want 6 candles in a ring.
+  tgt: Aber ich will 6 Kerzen im Kreis.
+- id: c.p04.teo
+  kind: bubble
+  src: Can two mirrors make the other candles?
+  tgt: Können zwei Spiegel die anderen Kerzen machen?
+- id: c.p04.rosa
+  kind: bubble
+  src: Let's ask in the Hum Room!
+  tgt: Fragen wir im Summraum!
+- id: c.p05.caption
+  kind: caption
+  src: 'The Hum Room: Signora Ines and Coil the snail.'
+  tgt: 'Der Summraum: Signora Ines und Coil, die Schnecke.'
+- id: c.p05.teo
+  kind: bubble
+  src: Mira! Pia! Mirrors made more Teos!
+  tgt: Mira! Pia! Spiegel haben mehr Teos gemacht!
+- id: c.p06.pia
+  kind: bubble
+  src: I remember!
+  tgt: Ich weiß noch!
+- id: c.p06.caption
+  kind: caption
+  src: Light goes in straight lines, from a thing into your eye.
+  tgt: Licht geht geradeaus, von einem Ding in dein Auge.
+- id: c.p06.mira
+  kind: bubble
+  src: How do mirrors make more?
+  tgt: Wie machen Spiegel mehr?
+- id: c.p07.caption
+  kind: caption
+  src: Ines printed a stand and two mirrors.
+  tgt: Ines hat einen Ständer und zwei Spiegel gedruckt.
+- id: c.p07.teo
+  kind: bubble
+  src: Wait! Guess-then-Go!
+  tgt: Halt! Erst raten, dann los!
+- id: c.p08.ines
+  kind: bubble
+  src: Foil, never glass!
+  tgt: Folie, nie Glas!
+- id: c.p08.ines.2
+  kind: bubble
+  src: '90, 60, 45: how wide the mirrors open.'
+  tgt: '90, 60, 45: wie weit die Spiegel offen sind.'
+- id: c.p08.mira
+  kind: bubble
+  src: First, test with an arrow!
+  tgt: Erst mit einem Pfeil testen!
+- id: c.p09.ines
+  kind: bubble
+  src: Which slot will show the most arrows?
+  tgt: Welcher Schlitz zeigt die meisten Pfeile?
+- id: c.p09.mira
+  kind: bubble
+  src: 'My guess: 90. It''s the biggest number.'
+  tgt: Ich tippe auf 90. Das ist die größte Zahl.
+- id: c.p10.pia
+  kind: bubble
+  src: 'My guess: they''re all the same.'
+  tgt: 'Ich tippe: alle gleich.'
+- id: c.p10.pia.2
+  kind: bubble
+  src: It's two mirrors every time.
+  tgt: Es sind jedes Mal zwei Spiegel.
+- id: c.p11.fx
+  kind: fx
+  src: '!'
+  tgt: ''
+- id: c.p11.teo
+  kind: bubble
+  src: 'My guess: 45. It''s the pointiest!'
+  tgt: Ich tippe auf 45. Der ist am spitzesten!
+- id: c.p12.fx
+  kind: fx
+  src: Tap!
+  tgt: ''
+- id: c.p12.teo
+  kind: bubble
+  src: Go!
+  tgt: Los!
+- id: c.p12.caption
+  kind: caption
+  src: Your turn! Guess first, then build.
+  tgt: Du bist dran! Erst raten, dann bauen.
+- id: c.p13.caption
+  kind: caption
+  src: Teo pressed his foil on with his fingers.
+  tgt: Teo hat seine Folie mit den Fingern angedrückt.
+- id: c.p13.teo
+  kind: bubble
+  src: All wobbly! I can't count them.
+  tgt: Alles wackelig! Ich kann sie nicht zählen.
+- id: c.p14.teo
+  kind: bubble
+  src: The foil has tiny bumps!
+  tgt: Die Folie hat winzige Buckel!
+- id: c.p14.ines
+  kind: bubble
+  src: What could make the foil flat?
+  tgt: Was könnte die Folie glatt machen?
+- id: c.p14.pia
+  kind: bubble
+  src: Let's rub it with paper!
+  tgt: Reiben wir sie mit Papier!
+- id: c.p15.caption
+  kind: caption
+  src: Flat now! Slot 90 shows 4. Slot 60 shows 6. Slot 45 shows 8.
+  tgt: Jetzt glatt! Schlitz 90 zeigt 4. Schlitz 60 zeigt 6. Schlitz 45 zeigt 8.
+- id: c.p15.teo
+  kind: bubble
+  src: Sharp now!
+  tgt: Jetzt scharf!
+- id: c.p16.pia
+  kind: bubble
+  src: Not the same at all! Now I know.
+  tgt: Gar nicht gleich! Jetzt weiß ich es.
+- id: c.p16.mira
+  kind: bubble
+  src: And 90 showed the fewest.
+  tgt: Und 90 zeigte die wenigsten.
+- id: c.p17.ines
+  kind: bubble
+  src: What did it teach you?
+  tgt: Was hast du daraus gelernt?
+- id: c.p17.mira
+  kind: bubble
+  src: A big number isn't more arrows.
+  tgt: Eine große Zahl heißt nicht mehr Pfeile.
+- id: c.p17.caption
+  kind: caption
+  src: Mira keeps her guess on her Best Wrong Guesses page.
+  tgt: Mira hebt ihre Vermutung auf ihrer Seite der besten falschen Vermutungen auf.
+- id: c.p18.teo
+  kind: bubble
+  src: Light bounces off the mirrors into my eye!
+  tgt: Licht prallt an den Spiegeln ab in mein Auge!
+- id: c.p18.mira
+  kind: bubble
+  src: Slot times count makes 360 each time!
+  tgt: Schlitz mal Zahl ergibt jedes Mal 360!
+- id: c.p19.mira
+  kind: bubble
+  src: Slot 60 showed 6 arrows. So, 6 candles!
+  tgt: Schlitz 60 zeigte 6 Pfeile. Also 6 Kerzen!
+- id: c.p19.caption
+  kind: caption
+  src: Rosa takes a photo for Luca's card.
+  tgt: Rosa macht ein Foto für Lucas Karte.
+- id: c.p20.fx
+  kind: fx
+  src: Fweee!
+  tgt: ''
+- id: c.p20.caption
+  kind: caption
+  src: Why does each straw sing a different note?
+  tgt: Warum singt jeder Strohhalm einen anderen Ton?
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.rosa
+  kind: role
+  src: neighbour
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: fig.activity.1
+  kind: label
+  src: stand here
+  tgt: Ständer hier
+- id: fig.activity.2
+  kind: label
+  src: The next F looks
+  tgt: Das nächste F ist
+- id: fig.activity.3
+  kind: label
+  src: the same
+  tgt: gleich
+- id: fig.activity.4
+  kind: label
+  src: back to front
+  tgt: spiegelverkehrt
+- id: fig.activity.5
+  kind: label
+  src: How many Fs will you
+  tgt: Wie viele F wirst du
+- id: fig.activity.6
+  kind: label
+  src: see? ____
+  tgt: sehen? ____
+- id: fig.activity.7
+  kind: label
+  src: What I saw
+  tgt: Was ich sah
+- id: fig.activity.8
+  kind: label
+  src: How many? ____
+  tgt: Wie viele? ____
+- id: fig.activity.9
+  kind: label
+  src: Say it or write it.
+  tgt: Sag es oder schreib es.
+- id: fig.bom.1
+  kind: label
+  src: ×1 stand
+  tgt: ×1 Ständer
+- id: fig.bom.2
+  kind: label
+  src: slots A, 90, 60, 45
+  tgt: Schlitze A, 90, 60, 45
+- id: fig.bom.3
+  kind: label
+  src: ×2 mirror
+  tgt: ×2 Spiegel
+- id: fig.bom.4
+  kind: label
+  src: 9 × 8 cm
+  tgt: 9 × 8 cm
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: 6–8 und 9–12 Jahre
+- id: fig.facts.2
+  kind: label
+  src: 40 min (6–8) · 50 min (9–12)
+  tgt: 40 min (6–8) · 50 min (9–12)
+- id: fig.facts.3
+  kind: label
+  src: difficulty 2
+  tgt: Schwierigkeit 2
+- id: fig.facts.4
+  kind: label
+  src: print about 1.4 h, 45 g (model estimate)
+  tgt: Druck ca. 1,4 h, 45 g (Schätzung)
+- id: fig.facts.5
+  kind: label
+  src: 'builds on OP-1: light goes in straight lines'
+  tgt: 'baut auf OP-1 auf: Licht geht geradeaus'
+- id: fig.facts.6
+  kind: label
+  src: 'grown-up: page 2 first'
+  tgt: 'Erwachsene: zuerst Seite 2'
+- id: fig.facts.7
+  kind: label
+  src: Guess · Watch · Explain
+  tgt: Raten · Schauen · Erklären
+- id: fig.fix-rub.1
+  kind: label
+  src: back
+  tgt: zurück
+- id: fig.fix-rub.2
+  kind: label
+  src: in
+  tgt: rein
+- id: fig.parts.1
+  kind: label
+  src: ×1 stand
+  tgt: ×1 Ständer
+- id: fig.parts.2
+  kind: label
+  src: ×2 mirror
+  tgt: ×2 Spiegel
+- id: fig.parts.3
+  kind: label
+  src: 2 foil
+  tgt: 2 Folie
+- id: fig.parts.4
+  kind: label
+  src: 8 tape
+  tgt: 8 Klebeband
+- id: fig.parts.5
+  kind: label
+  src: 1 paper
+  tgt: 1 Papier
+- id: fig.parts.6
+  kind: label
+  src: marker
+  tgt: Filzstift
+- id: fig.step-1.1
+  kind: label
+  src: ×1 foil
+  tgt: ×1 Folie
+- id: fig.step-10.1
+  kind: label
+  src: 6.5 cm
+  tgt: 6,5 cm
+- id: fig.step-2.1
+  kind: label
+  src: ×1 mirror
+  tgt: ×1 Spiegel
+- id: fig.step-2.2
+  kind: label
+  src: smooth
+  tgt: glatt
+- id: fig.step-2.3
+  kind: label
+  src: down
+  tgt: unten
+- id: fig.step-4.1
+  kind: label
+  src: ×4 tape
+  tgt: ×4 Klebeband
+- id: fig.step-5.1
+  kind: label
+  src: smooth
+  tgt: glatt
+- id: fig.step-6.1
+  kind: label
+  src: ×1 mirror
+  tgt: ×1 Spiegel
+- id: fig.step-6.2
+  kind: label
+  src: ×1 foil
+  tgt: ×1 Folie
+- id: fig.step-6.3
+  kind: label
+  src: ×4 tape
+  tgt: ×4 Klebeband
+- id: fig.step-6.4
+  kind: label
+  src: done
+  tgt: fertig
+- id: fig.step-7.1
+  kind: label
+  src: ×1 stand
+  tgt: ×1 Ständer
+- id: fig.step-7.2
+  kind: label
+  src: ×1 mirror
+  tgt: ×1 Spiegel
+- id: fig.step-7.3
+  kind: label
+  src: 9 cm
+  tgt: 9 cm
+- id: fig.step-8.1
+  kind: label
+  src: ×1 mirror
+  tgt: ×1 Spiegel
+- id: fig.step-8.2
+  kind: label
+  src: 9 cm
+  tgt: 9 cm
+- id: fig.step-9.1
+  kind: label
+  src: ×1 paper
+  tgt: ×1 Papier
+- id: fig.step-9.2
+  kind: label
+  src: marker
+  tgt: Filzstift
+- id: fig.tick-cards.1
+  kind: label
+  src: B  all the same
+  tgt: B  alle gleich
+- id: fig.try-11.1
+  kind: label
+  src: one eye shut
+  tgt: ein Auge zu
+- id: fig.try-11.2
+  kind: label
+  src: or covered
+  tgt: oder bedeckt
+- id: fig.try-11.3
+  kind: label
+  src: about 1 cm above
+  tgt: ca. 1 cm über
+- id: fig.try-11.4
+  kind: label
+  src: the mirror tops
+  tgt: den Spiegelkanten
+- id: fig.try-11.5
+  kind: label
+  src: about 2 cm past
+  tgt: ca. 2 cm hinter
+- id: fig.try-11.6
+  kind: label
+  src: their far ends
+  tgt: ihren fernen Enden

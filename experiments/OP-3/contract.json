@@ -1,0 +1,1241 @@
+{
+  "item": "OP-3",
+  "title": "Rainbow Catcher",
+  "station": 18,
+  "next_station": 19,
+  "panels": 20,
+  "contract_note": "stage 1 run 5 (s1r5-OP-3, 2026-12-04). Slit cap and eye cap on the OP-1 tube (50 x 50 mm, open both ends, reused as it is); the eye cap holds a card cut from linear 500 lines/mm grating glasses. The one variable: the picture the phone screen shows (white, red, green, blue). Estimates only: no CAD, nothing bench-tested. 2B (s2b-r5-OP-3): mass 22 g / 0.8 h and eye_at_rim 78.2 from stage 2A; lens arrow \"along\"; why_68 second sentence within 12 words; glossary picture: banned \"page\" narrowed to \"<colour> page\" (Best Wrong Guesses page, \"turn the page\"). Recall sentence, why_912 and eye split to the 12/18-word sentence caps (wordcount.py). 2C fix (s2cfix-r5-OP-3, 2026-12-04): adult_prep dark_filament; required lines no_laser, laser_13, stop_13, check_13, cleanup_13; never_wear and lens_card moved to page 2 (the job runs on over the page break); small_parts '30 mm or more'; home.needed ruler and tape spare; why_68 'white light', why_912 'blue the least', eye 'best' (eye cut from page 13 for space); load_steps help rows split, daylight entry added; failure row 'new card from the other lens'. Re-layout (s2b2-r5-OP-3, 2026-12-04): Try this too moved whole, with its full safety block, from page 13 to the end of page 10 (after the Logbook, before the What to expect box); required lines no_sun_13, torch_13, laser_13, stop_13, check_13, cleanup_13 now page 10 (ids kept); page_plan 10 and 13 updated. Page 10 then measures 369.4 mm of 267 (102.3 mm short): page ladder for the orchestrator. Page ladder re-layout (s2b3-r5-OP-3, 2026-12-04): 16 pages. Page 10 Rosa's tablet and the 9-12 Logbook; page 11 Try this too with its full safety block (no_sun_13, torch_13, laser_13, stop_13, check_13, cleanup_13 now page 11, ids kept); page 12 What to expect (expect page 12); comic part 2 pages 13-14 (reveal_page 13, resolution_page 14, next_pull 14); map and science page 15 (show_someone, mark_map); last page 16. essential_optional regex 'up to page 15'; page_plan, load_steps, model_checks, depends_on renumbered; page_plan 9 now lists the What did you find questions the script prints there.",
+  "concept": "White light can be a mix of colours: the rainbow catcher spreads a light out into a band of colours, and a screen's white is its red, green and blue light shining together.",
+  "variable": "the picture on the phone screen: white, red, green or blue",
+  "explorers_question": "What is the white on a screen made of?",
+  "answer": {
+    "statement": "A screen's white is its red, green and blue light shining together: in the catcher the blue picture lights only the near end of the white picture's band, the green picture the middle and the red picture the far end, and the white picture lights all three places.",
+    "tokens": [
+      "(?i)\\ball three (are|were|is) in (the|its|her) white\\b",
+      "(?i)\\bwhite (is|was) (made of )?(all three|red, green and blue)\\b",
+      "(?i)\\bred, green and blue (light )?(shining |together|all together|at once)",
+      "(?i)\\bred (picture|page)?[^.]{0,30}\\bfar end\\b",
+      "(?i)\\bblue (picture|page)?[^.]{0,30}\\bnear end\\b",
+      "(?i)\\bgreen (picture|page)?[^.]{0,30}\\b(in )?the middle\\b",
+      "(?i)\\b(her|the|your) (tablet|screen) (is|was|isn't|is not|wasn't) (not )?broken\\b"
+    ],
+    "mechanism_tokens": [
+      "(?i)\\bspreads? (the |a )?(white )?light (out )?into\\b",
+      "(?i)\\b(each|every) colou?r (goes|bends|turns) (off )?(at|by) its own\\b",
+      "(?i)\\bwavelength",
+      "(?i)\\bgrating\\b",
+      "(?i)\\bmix(es|ed)? (together )?(to )?make white\\b",
+      "(?i)\\badd(s|ed)? up to white\\b"
+    ],
+    "symbols": [
+      "band-white",
+      "stripe-red",
+      "stripe-green",
+      "stripe-blue",
+      "results-filled",
+      "band-places"
+    ],
+    "reveal_page": 13,
+    "instruction_pages_may_show": "the tube with the slit cap and the eye cap, the two ▲ marks, the phone held by a grown-up's hand showing a picture, the slit about 5 cm from the screen, the rim round one eye, an empty results card with near end / middle / far end. No band, no stripe and no colour in any step picture (a question mark or a blank in the eye cap's view), except in the upside-down What to expect box"
+  },
+  "story_need": {
+    "problem": "Teo's Looker shows tiny red, green and blue dots on Signora Rosa's new tablet, and no white ones. Rosa thinks the white is broken and will take the tablet back to the shop on Monday. Is it broken, or is the white made of those three lights?",
+    "resolved_by": "the child's results card: the red, green and blue pictures each light one place of the white picture's band (far end, middle, near end), so the white is all three together and nothing is broken",
+    "resolution_page": 14,
+    "resolution_regex": "(?is)\\b(all three|red, green and blue)\\b.{0,200}\\b(not broken|isn't broken|keep(s)? (it|the tablet))\\b|\\b(not broken|isn't broken)\\b.{0,200}\\b(all three|red, green and blue)\\b",
+    "setups": [
+      {
+        "id": "dots",
+        "regex": "(?i)\\b(tiny )?red, green and blue dots\\b",
+        "page": 4
+      },
+      {
+        "id": "no_white_dots",
+        "regex": "(?i)\\bno white (ones|dots)\\b",
+        "page": 4
+      },
+      {
+        "id": "shop_monday",
+        "regex": "(?i)\\bback to the shop\\b",
+        "page": 4
+      },
+      {
+        "id": "pictures",
+        "regex": "(?i)\\bwhite, red, green and blue (pictures|pages)\\b",
+        "page": 5
+      }
+    ]
+  },
+  "guesses": [
+    {
+      "who": "mira",
+      "guess": "none of the three: white is just white",
+      "reason": "white is one colour",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)My guess: none\\b"
+    },
+    {
+      "who": "pia",
+      "guess": "only the blue",
+      "reason": "the tablet's white looks a bit blue",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)My guess: only (the )?blue\\b"
+    },
+    {
+      "who": "teo",
+      "guess": "all three",
+      "reason": "he saw all three dots with the Looker",
+      "right": true,
+      "page": 6,
+      "regex": "(?i)My guess: all three\\b"
+    }
+  ],
+  "recall": {
+    "sentence": "Our tube with the tiny hole showed light going in straight lines.",
+    "regex": "(?i)Our tube with the tiny hole showed light going in straight lines",
+    "page": 5,
+    "who": "pia",
+    "rests_on": "OP-1 (the tube camera; the same tube is the catcher's body)"
+  },
+  "next_pull": {
+    "question": "How far can a puff go?",
+    "page": 14,
+    "towards": "DY-1"
+  },
+  "parts": [
+    {
+      "id": "tube",
+      "name": "tube",
+      "qty": 1,
+      "role": "frame",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": "OP-1",
+      "note": "OP-1 tube as it is: plain square tube 50 x 50 mm outside, 47.6 inside, 63.8 long, open both ends (experiments/OP-1/cad/parts.json); not edited; print it from OP-1's files if the family has none"
+    },
+    {
+      "id": "slit_cap",
+      "name": "slit cap",
+      "qty": 1,
+      "role": "slit",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null,
+      "note": "cap over the tube's front end (skirt 50.45 inside, 8 mm, two ribs, as the OP-1 lids); face 1.2 mm with one slit 0.8 x 20 mm, upright, thin-edged; a ▲ (apex towards the eye) and the letter M cut into a pad on the top of the skirt; 52.85 x 53.45 x 9.2 mm, 6.6 g (model estimate, cad/parts.json)"
+    },
+    {
+      "id": "eye_cap",
+      "name": "eye cap",
+      "qty": 1,
+      "role": "grating holder and eye shade",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null,
+      "note": "cap over the tube's back end (skirt 50.45 inside, 8 mm, two ribs); face 1.2 mm with a 30 x 20 mm window (wide across, the way the colours spread); the lens card is taped inside on the face, inside the tube's bore; a 12 mm hood, rim opening 44 x 40 mm with a 3.5 mm blunt-edged band that rests round one eye; rim 78.2 mm from the slit; a ▲ (apex towards the eye) and the letter M cut into a pad on the top of the skirt; 52.85 x 53.45 x 21.2 mm, 15.1 g (model estimate)"
+    }
+  ],
+  "bought": [
+    {
+      "id": "lens_card",
+      "name": "lens card",
+      "qty": 1,
+      "from": "grating glasses, linear (single-axis), 500 lines/mm, 1 pack of 10 pairs (top-up about EUR 16; 1 pair used, 9 spares)",
+      "small": false,
+      "captive_in": "eye_cap",
+      "size": "cardboard border cut round one lens: at least 36 x 30 mm, at most 46 x 46 mm; the film must cover the 30 x 20 mm window",
+      "note": "cut and taped by the grown-up the day before; the child never wears the glasses; the second lens is the spare, kept by the grown-up"
+    }
+  ],
+  "variants": [
+    {
+      "id": "slit_cap_l",
+      "name": "slit cap L",
+      "for": "the slit cap is tight on the tube",
+      "fix_regex": "(?i)slit cap L",
+      "file": "slit_cap_L",
+      "note": "skirt +0.20 mm (50.65 inside), letter L beside the ▲ on the skirt's top pad; route: test fit (page 2) and help row 'a cap won't go on'"
+    },
+    {
+      "id": "eye_cap_l",
+      "name": "eye cap L",
+      "for": "the eye cap is tight on the tube",
+      "fix_regex": "(?i)eye cap L",
+      "file": "eye_cap_L",
+      "note": "skirt +0.20 mm (50.65 inside), letter L beside the ▲ on the skirt's top pad; route: test fit (page 2) and help row 'a cap won't go on'"
+    }
+  ],
+  "variants_note": "A loose cap is fixed with one layer of tape round that end of the tube (the adjustable feature, as OP-1). The slit has no variant: its width changes the sharpness little (model: blur 18 to 31 nm over 0.6 to 1.05 mm).",
+  "home": {
+    "needed": [
+      {
+        "item": "a smartphone with torch and camera",
+        "qty": "1: its screen shows the four colour pictures, full brightness; any phone screen (model: OLED and LCD both work)"
+      },
+      {
+        "item": "tape",
+        "qty": "2 short strips (the grown-up tapes the lens card), and a little spare (a loose cap, or taping the card again)"
+      },
+      {
+        "item": "child-safe scissors",
+        "qty": "1 pair, used by the grown-up only, the day before (cut round one lens of the glasses)"
+      },
+      {
+        "item": "pencils",
+        "qty": "1 (the grown-up's arrow on the lens card)"
+      },
+      {
+        "item": "a ruler",
+        "qty": "1 (the grown-up checks the lens card's size, at least 36 × 30 mm, at most 46 × 46 mm)"
+      }
+    ],
+    "nice": [
+      {
+        "item": "pencils",
+        "why": "write (or say)"
+      },
+      {
+        "item": "journey map (A3 or 2 x A4)",
+        "why": "mark circle 18"
+      },
+      {
+        "item": "coloured pencils or markers",
+        "why": "map and page 16"
+      },
+      {
+        "item": "paper",
+        "why": "Try this too"
+      },
+      {
+        "item": "yoghurt pots",
+        "why": "keep the parts"
+      }
+    ],
+    "topup": [
+      {
+        "item": "grating glasses, linear, 500 lines/mm",
+        "qty": "1 pair",
+        "eur": 2.1
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "slit_to_screen",
+      "what": "slit (the zero: the slit cap's outer face) to the phone screen",
+      "unit": "cm",
+      "planned": 5,
+      "tolerance": 2,
+      "booklet_regex": "(?i)slit about (\\d+) cm from",
+      "page": 8
+    },
+    {
+      "id": "eye_at_rim",
+      "what": "the eye: the eye cap's rim resting round one eye; rim 78.2 mm from the slit, pupil about 19 mm behind the grating film (13.2 + about 6)",
+      "unit": "mm",
+      "planned": 78.2,
+      "tolerance": 1.0,
+      "booklet_regex": "(?i)rest the rim of the eye cap round one eye()",
+      "page": 9
+    },
+    {
+      "id": "hand_away",
+      "what": "planned failure: the eye a hand behind the rim",
+      "unit": "cm",
+      "planned": 10,
+      "tolerance": 3,
+      "booklet_regex": "(?i)from a hand away()",
+      "page": 8
+    },
+    {
+      "id": "window",
+      "what": "eye cap window, across x up",
+      "unit": "mm",
+      "planned": 30,
+      "tolerance": 0.5,
+      "booklet_regex": "(?i)window \\((\\d+) × 20 mm\\)",
+      "page": 3
+    },
+    {
+      "id": "card_min",
+      "what": "lens card, smallest size (window + border, and at least 30 mm: not a small part)",
+      "unit": "mm",
+      "planned": 36,
+      "tolerance": 0,
+      "booklet_regex": "(?i)at least (\\d+) × 30 mm",
+      "page": 3
+    },
+    {
+      "id": "card_max",
+      "what": "lens card, largest size (fits inside the eye cap's skirt, clear of the ribs)",
+      "unit": "mm",
+      "planned": 46,
+      "tolerance": 0,
+      "booklet_regex": "(?i)at most (\\d+) × \\d+ mm",
+      "page": 3
+    },
+    {
+      "id": "mass",
+      "what": "printed mass, new parts (slit cap and eye cap; the tube is reused) (CAD 22.2 g, 0.78 h, check_mesh.json)",
+      "unit": "g",
+      "planned": 22,
+      "tolerance": 5,
+      "booklet_regex": "(?i)about [\\d.]+ h, (\\d+) g",
+      "page": 2
+    }
+  ],
+  "failure_rows": [
+    {
+      "symptom": "only a line, no colours (designed productive failure: eye a hand away)",
+      "recovery": "keep that result; rest the rim of the eye cap round one eye, close the other eye, look a little to the left or the right of the line",
+      "fix_regex": "(?i)Rest the rim of the eye cap round one eye"
+    },
+    {
+      "symptom": "colours run up and down, or smear (slit across the grating's lines)",
+      "recovery": "the two ▲ are not on the same side: pull the slit cap off, turn it until its ▲ is on top, push it back",
+      "fix_regex": "(?i)turn it until its ▲ is on top"
+    },
+    {
+      "symptom": "too dim (most of all the blue picture)",
+      "recovery": "make the room darker; a grown-up turns the screen to full brightness",
+      "fix_regex": "(?i)Make the room darker"
+    },
+    {
+      "symptom": "fuzzy or patchy colours",
+      "recovery": "hold the slit about 5 cm from the middle of the screen, not at its edge",
+      "fix_regex": "(?i)about 5 cm from the middle of the screen"
+    },
+    {
+      "symptom": "a second, fainter band farther out",
+      "recovery": "normal (second order, from 23.6 degrees): look at the band nearest the line",
+      "fix_regex": "(?i)Look at the band nearest the line"
+    },
+    {
+      "symptom": "colours dull or smeared; the film torn, creased or scratched",
+      "recovery": "stop for today; a grown-up makes a new card from the other lens before the next session",
+      "fix_regex": "(?i)new card from the other lens"
+    },
+    {
+      "symptom": "a cap won't go on (tight fit)",
+      "recovery": "never force it; a grown-up prints the slit cap L or the eye cap L before the next session",
+      "fix_regex": "(?i)print the slit cap L or the eye cap L"
+    },
+    {
+      "symptom": "a cap falls off (loose fit)",
+      "recovery": "a grown-up puts one layer of tape round that end of the tube",
+      "fix_regex": "(?i)one layer of tape round that end of the tube"
+    },
+    {
+      "symptom": "a part cracks, or the lens card comes loose",
+      "recovery": "stop, put the parts away; a grown-up prints a new part, or tapes the card again, before the next session",
+      "fix_regex": "(?i)before the next session"
+    }
+  ],
+  "required_lines": [
+    {
+      "id": "whoswho",
+      "page": 2,
+      "regex": "(?i)Who's who",
+      "why": "HUMAN_DIRECTIVES 12 (in the who's-who picture)"
+    },
+    {
+      "id": "needed_row",
+      "page": 2,
+      "regex": "Needed",
+      "why": "judge B"
+    },
+    {
+      "id": "nice_row",
+      "page": 2,
+      "regex": "Nice to have",
+      "why": "judge B"
+    },
+    {
+      "id": "topup",
+      "page": 2,
+      "regex": "(?i)Top-up:(?=[^.]*grating glasses)(?=[^.]*500 lines/mm)",
+      "why": "GUIDANCE 5.4"
+    },
+    {
+      "id": "essential_optional",
+      "page": 2,
+      "regex": "(?i)Essential: up to page 15",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "pause_point",
+      "page": 2,
+      "regex": "(?i)Pause\\? After the white (picture|page)",
+      "why": "judge N"
+    },
+    {
+      "id": "printer_adult",
+      "page": 2,
+      "regex": "(?i)printing is a grown-?\\s?up job",
+      "why": "judge F, GUIDANCE 7.1"
+    },
+    {
+      "id": "printer_away",
+      "page": 2,
+      "regex": "(?i)children stay away from the running printer",
+      "why": "judge F, GUIDANCE 7.1"
+    },
+    {
+      "id": "print_pack",
+      "page": 2,
+      "regex": "dist/print/OP-3/",
+      "why": "HUMAN_DIRECTIVES 21"
+    },
+    {
+      "id": "tube_reuse",
+      "page": 2,
+      "regex": "(?i)tube is the plain square tube from the box camera",
+      "why": "reused part (JOURNEY)"
+    },
+    {
+      "id": "clear_prints",
+      "page": 2,
+      "regex": "(?i)Clear the prints",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "test_fit",
+      "page": 2,
+      "regex": "(?is)Test fit \\(2 min\\), right after printing(?=.{0,300}slit cap)(?=.{0,300}eye cap)",
+      "why": "judge N/K: every fit (both caps)"
+    },
+    {
+      "id": "no_force",
+      "page": 2,
+      "regex": "(?i)never force, cut or sand it",
+      "why": "judge F: no blade, no sanding"
+    },
+    {
+      "id": "reprint_before_next",
+      "page": 2,
+      "regex": "(?i)a new part is printed before the next session, never during it",
+      "why": "LESSONS 54"
+    },
+    {
+      "id": "never_wear",
+      "page": 2,
+      "regex": "(?i)The child never wears the grating glasses",
+      "why": "top-up: one supplier marks such glasses not for children 12 and under (2C fix: the Lens card job starts at the foot of page 2 and runs on over page 3)"
+    },
+    {
+      "id": "lens_card",
+      "page": 2,
+      "regex": "(?i)Lens card \\(5 min\\), the day before",
+      "why": "BUILDER rule 17 (2C fix: the Lens card job starts at the foot of page 2 and runs on over page 3)"
+    },
+    {
+      "id": "card_size",
+      "page": 3,
+      "regex": "(?i)the film must cover the whole window(?=[^\\n]*at least 36 × 30 mm)(?=[^\\n]*at most 46 × 46 mm)",
+      "why": "LESSONS 57: the bought item's size checked against what the steps need"
+    },
+    {
+      "id": "lens_orientation",
+      "page": 3,
+      "regex": "(?i)draw an arrow along the way the colours spread",
+      "why": "the grating's lines must run along the slit; arrow along the window long side (features.json card_arrow, x); \"across\" read as at right angles, so changed to \"along\" (s2b-r5-OP-3)"
+    },
+    {
+      "id": "sharp_tools",
+      "page": 3,
+      "regex": "(?i)The scissors stay with you",
+      "why": "GUIDANCE 7.1 small parts and tools"
+    },
+    {
+      "id": "colour_pictures",
+      "page": 3,
+      "regex": "(?i)Colour pictures \\(3 min\\), the day before(?=[^\\n]*dist/print/OP-3/screens/)(?=[^\\n]*night or eye-comfort mode)",
+      "why": "BUILDER rule 17; the blue picture needs the blue light filter off"
+    },
+    {
+      "id": "session_setup",
+      "page": 3,
+      "regex": "(?i)Session day, set-up",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "supervision",
+      "page": 3,
+      "regex": "(?i)stay with your child for the whole session",
+      "why": "judge F"
+    },
+    {
+      "id": "you_do",
+      "page": 3,
+      "regex": "You do:",
+      "why": "GUIDANCE 7.3 who does what"
+    },
+    {
+      "id": "child_does",
+      "page": 3,
+      "regex": "The child does:",
+      "why": "GUIDANCE 7.3 who does what"
+    },
+    {
+      "id": "no_sun",
+      "page": 3,
+      "regex": "(?i)Never point it at the sun and never look at the sun",
+      "why": "orchestrator's limit, not GUIDANCE (GUIDANCE 7 has no sun rule)"
+    },
+    {
+      "id": "torch_eyes",
+      "page": 3,
+      "regex": "(?i)Never shine the torch into anyone's eyes",
+      "why": "orchestrator's limit, not GUIDANCE; GUIDANCE 7.1: light comes from the phone torch"
+    },
+    {
+      "id": "no_laser",
+      "page": 3,
+      "regex": "(?i)Never use a laser pointer",
+      "why": "GUIDANCE 7.1 'No lasers'; a grating is the classic laser demo (2C safety row 3)"
+    },
+    {
+      "id": "inspect",
+      "page": 3,
+      "regex": "(?i)Check before every session:(?=[^.]*cap)(?=[^.]*tube)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "bin_broken",
+      "page": 3,
+      "regex": "(?i)A broken bit: bin it straight away",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "stop_condition",
+      "page": 3,
+      "regex": "(?i)stop if(?=[^.]*tube)(?=[^.]*slit cap)(?=[^.]*eye cap)(?=[^.]*lens card)",
+      "why": "GUIDANCE 7.3, LESSONS 54 (no part holds pressure or load; every part and the bought lens card named)"
+    },
+    {
+      "id": "under3",
+      "page": 3,
+      "regex": "(?i)Younger children in the house \\(under 3\\)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "small_parts",
+      "page": 3,
+      "regex": "(?i)Every whole part is 30 mm or more(?=[^.]*lens card)",
+      "why": "GUIDANCE 7.1 small parts (2C fix: the smallest card is 36 × 30 mm, so '30 mm or more', not 'bigger than 30 mm')"
+    },
+    {
+      "id": "story_hazards",
+      "page": 3,
+      "regex": "(?i)In the story,(?=[^.]*tablet)(?=[^.]*sun)(?=[^.]*printer)",
+      "why": "GUIDANCE 7.3 story-world hazards"
+    },
+    {
+      "id": "clean_up",
+      "page": 3,
+      "regex": "(?i)Clean-up \\(2 min\\)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "keep_parts",
+      "page": 3,
+      "regex": "(?i)Keep the printed parts together",
+      "why": "BUILDER rule 17"
+    },
+    {
+      "id": "ask_dont_tell",
+      "page": 3,
+      "regex": "(?i)Ask, don't tell",
+      "why": "judge N"
+    },
+    {
+      "id": "explain_first",
+      "page": 3,
+      "regex": "(?i)let the child explain first",
+      "why": "judge N"
+    },
+    {
+      "id": "link_back",
+      "page": 3,
+      "regex": "(?i)Link back:",
+      "why": "judge N, H"
+    },
+    {
+      "id": "supervision_7",
+      "page": 7,
+      "regex": "(?i)A grown-up stays with you",
+      "why": "repeat, never point (HUMAN_DIRECTIVES 24)"
+    },
+    {
+      "id": "lens_7",
+      "page": 7,
+      "regex": "(?i)The lens card stays inside the eye cap",
+      "why": "repeat, never point"
+    },
+    {
+      "id": "no_sun_7",
+      "page": 7,
+      "regex": "(?i)Never point the catcher at the sun and never look at the sun",
+      "why": "repeat, never point; orchestrator's limit, not GUIDANCE"
+    },
+    {
+      "id": "marks_7",
+      "page": 7,
+      "regex": "(?i)both ▲ on the same side",
+      "why": "the slit along the grating's lines"
+    },
+    {
+      "id": "try_first",
+      "page": 8,
+      "regex": "(?i)Try it:",
+      "why": "GUIDANCE 3.1 productive failure met first"
+    },
+    {
+      "id": "say_or_write",
+      "page": 8,
+      "regex": "(?i)Say what you see, or write it",
+      "why": "HUMAN_DIRECTIVES 12"
+    },
+    {
+      "id": "if_it_doesnt_work",
+      "page": 8,
+      "regex": "(?i)If it doesn't work",
+      "why": "judge K"
+    },
+    {
+      "id": "stop_8",
+      "page": 8,
+      "regex": "(?i)A part cracks, or the lens card comes loose\\?\\W{0,4}Stop",
+      "why": "repeat, never point"
+    },
+    {
+      "id": "how_to_look",
+      "page": 9,
+      "regex": "(?i)How to look:(?=[^\\n]*rest the rim of the eye cap round one eye)(?=[^\\n]*about 5 cm)",
+      "why": "judge K: measurement procedure, the eye position (contract measurement eye_at_rim)"
+    },
+    {
+      "id": "fair_test",
+      "page": 9,
+      "regex": "(?i)Fair test:",
+      "why": "since FL-1"
+    },
+    {
+      "id": "results_card",
+      "page": 9,
+      "regex": "(?i)My results card",
+      "why": "judge K"
+    },
+    {
+      "id": "guess_first",
+      "page": 6,
+      "regex": "(?i)Guess first",
+      "why": "GUIDANCE 3.1"
+    },
+    {
+      "id": "expect",
+      "page": 12,
+      "regex": "(?i)What to expect \\(grown-up only",
+      "why": "judge K"
+    },
+    {
+      "id": "recall",
+      "page": 5,
+      "regex": "(?i)Our tube with the tiny hole showed light going in straight lines",
+      "why": "judge H"
+    },
+    {
+      "id": "show_someone",
+      "page": 15,
+      "regex": "(?i)Show someone",
+      "why": "judge C"
+    },
+    {
+      "id": "mark_map",
+      "page": 15,
+      "regex": "(?i)circle 18",
+      "why": "station 18"
+    },
+    {
+      "id": "no_sun_13",
+      "page": 11,
+      "regex": "(?i)Never point the catcher at the sun and never look at the sun",
+      "why": "Try this too repeats its own safety lines (run 5 lesson); orchestrator's limit, not GUIDANCE"
+    },
+    {
+      "id": "torch_13",
+      "page": 11,
+      "regex": "(?i)Never shine the torch into anyone's eyes",
+      "why": "Try this too (torch on white paper) repeats its own safety line"
+    },
+    {
+      "id": "laser_13",
+      "page": 11,
+      "regex": "(?i)Never use a laser pointer",
+      "why": "Try this too repeats its own safety lines (2C)"
+    },
+    {
+      "id": "stop_13",
+      "page": 11,
+      "regex": "(?i)A part cracks, or the lens card comes loose\\?\\W{0,4}Stop(?=[^\\n]*prints a new part or tapes the card again before the next session)",
+      "why": "Try this too repeats the Stop line with the grown-up's follow-up (2C safety row 4, procedure row 7)"
+    },
+    {
+      "id": "check_13",
+      "page": 11,
+      "regex": "(?i)Grown-up, first check the caps' rims",
+      "why": "Try this too is a new session: its own pre-session check (2C safety row 6)"
+    },
+    {
+      "id": "cleanup_13",
+      "page": 11,
+      "regex": "(?i)After: caps off, the parts in their pot, out of reach of children under 3",
+      "why": "Try this too clean-up (2C safety row 7)"
+    }
+  ],
+  "choice_sets": [
+    [
+      "illustrations/guess-none.svg",
+      "illustrations/guess-blue.svg",
+      "illustrations/guess-three.svg"
+    ]
+  ],
+  "page_plan": {
+    "1": {
+      "required": [
+        "title",
+        "cover: the catcher on the stairwell landing beside Rosa's tablet, no band shown",
+        "explorers_question",
+        "facts"
+      ],
+      "optional": []
+    },
+    "2": {
+      "required": [
+        "whoswho",
+        "bom",
+        "needed_row",
+        "nice_row",
+        "topup",
+        "essential_optional",
+        "pause_point",
+        "printer_adult",
+        "printer_away",
+        "print_pack",
+        "tube_reuse",
+        "clear_prints",
+        "test_fit",
+        "no_force",
+        "reprint_before_next"
+      ],
+      "optional": []
+    },
+    "3": {
+      "required": [
+        "lens_card",
+        "never_wear",
+        "lens_orientation",
+        "card_size",
+        "sharp_tools",
+        "colour_pictures",
+        "session_setup",
+        "supervision",
+        "you_do",
+        "child_does",
+        "no_sun",
+        "torch_eyes",
+        "inspect",
+        "bin_broken",
+        "stop_condition",
+        "under3",
+        "small_parts",
+        "story_hazards",
+        "clean_up",
+        "keep_parts",
+        "ask_dont_tell",
+        "explain_first",
+        "link_back"
+      ],
+      "optional": []
+    },
+    "4": {
+      "required": [
+        "panels 1-4: stairwell, Rosa's new tablet from Luca, Teo's Looker sees tiny red, green and blue dots and no white ones, Rosa: back to the shop on Monday?"
+      ],
+      "optional": []
+    },
+    "5": {
+      "required": [
+        "recall",
+        "panels 5-8: Hum Room, everyone named, Ines prints a slit cap and an eye cap for the old tube, the white, red, green and blue pictures"
+      ],
+      "optional": []
+    },
+    "6": {
+      "required": [
+        "guess_first",
+        "panels 9-12: three guesses, Guess-then-Go, hand-off"
+      ],
+      "optional": []
+    },
+    "7": {
+      "required": [
+        "supervision_7",
+        "lens_7",
+        "no_sun_7",
+        "parts strip",
+        "build steps 1-6",
+        "marks_7",
+        "parts note"
+      ],
+      "optional": []
+    },
+    "8": {
+      "required": [
+        "try_first",
+        "say_or_write",
+        "Try it 1, steps 7-9",
+        "if_it_doesnt_work",
+        "8 help rows",
+        "stop_8"
+      ],
+      "optional": []
+    },
+    "9": {
+      "required": [
+        "how_to_look",
+        "fair_test",
+        "Try it 2, steps 10-13",
+        "results_card",
+        "which pictures are in the white",
+        "not sure yet"
+      ],
+      "optional": []
+    },
+    "10": {
+      "required": [
+        "Rosa's tablet: broken?",
+        "9-12 Logbook (CER)"
+      ],
+      "optional": [
+        "contrast picture (priority 1)"
+      ]
+    },
+    "11": {
+      "required": [
+        "Try this too: 6-8 choose another white light (white paper lit by the torch or by a window, never the sun), 9-12 the yellow picture (another day, a new session after the Logbook; moved from the old page 13 by s2b2-r5-OP-3, onto its own page 11 by s2b3-r5-OP-3)",
+        "no_sun_13",
+        "torch_13",
+        "laser_13",
+        "stop_13",
+        "check_13",
+        "cleanup_13"
+      ],
+      "optional": []
+    },
+    "12": {
+      "required": [
+        "expect (printed upside down)"
+      ],
+      "optional": []
+    },
+    "13": {
+      "required": [
+        "panels 13-16: Teo from a hand away sees only the line, the rim round the eye, the four pictures, Mira keeps her wrong guess (Best Wrong Guesses)"
+      ],
+      "optional": []
+    },
+    "14": {
+      "required": [
+        "panels 17-20: Rosa's tablet is not broken (all three), Teo's and Mira's why, the six Arc 3 marks, Next Pull: the straw rocket"
+      ],
+      "optional": []
+    },
+    "15": {
+      "required": [
+        "mark_map",
+        "show_someone",
+        "science: two diagrams (white band; the three stripes), why (6-8 and 9-12)"
+      ],
+      "optional": []
+    },
+    "16": {
+      "required": [
+        "screens and light in everyday life: 4 tiles",
+        "activity K: colour the stairwell scene where the rainbow falls on the wall (colours in order)"
+      ],
+      "optional": []
+    }
+  },
+  "depends_on": [
+    {
+      "quantity": "OP-1 tube 50 x 50 x 63.8 mm (not edited); slit to grating film 64.8 mm as built (card inside the tube's bore; planned 65.3)",
+      "used_in": [
+        "page 2 tube line",
+        "page 7 steps 2-3",
+        "model.py INPUTS L_film",
+        "slit blur",
+        "eye position"
+      ]
+    },
+    {
+      "quantity": "slit 0.8 x 20 mm, upright, ▲ on the slit cap",
+      "used_in": [
+        "page 7 steps 1-4",
+        "page 8 help row (colours up and down)",
+        "model.py ASSUMPTIONS slit_w"
+      ]
+    },
+    {
+      "quantity": "eye cap: window 30 x 20 mm, hood 12 mm, rim 78.2 mm from the slit as built (planned 78.2), pupil about 84.2 mm, ▲",
+      "used_in": [
+        "page 3 lens card size",
+        "page 8 help row (only a line)",
+        "page 9 How to look",
+        "model.py INPUTS W, film_to_rim",
+        "planned failure (a hand away)"
+      ]
+    },
+    {
+      "quantity": "lens card size: at least 36 x 30, at most 46 x 46 mm (inside the tube's 47.6 mm bore, clear of the ribs; asserted in op_3.py); film covers the window",
+      "used_in": [
+        "page 3 lens card",
+        "eye cap skirt inside 50.45 and ribs (stage 2A)"
+      ]
+    },
+    {
+      "quantity": "skirt fits 50.45 (L 50.65) inside, as the OP-1 lids",
+      "used_in": [
+        "page 2 test fit",
+        "page 8 help rows (L caps, tape)"
+      ]
+    },
+    {
+      "quantity": "slit to screen about 5 cm",
+      "used_in": [
+        "page 8 step 7 and help row",
+        "page 9 How to look",
+        "model.py INPUTS src_dist"
+      ]
+    },
+    {
+      "quantity": "the five colour pictures in dist/print/OP-3/screens/ (1_white, 2_red, 3_green, 4_blue, 5_yellow .png; master experiments/OP-3/screens/; written by cad/op_3.py --screens after tools/print_pack.py)",
+      "used_in": [
+        "page 3 colour pictures",
+        "pages 9-10",
+        "page 11 Try this too"
+      ]
+    },
+    {
+      "quantity": "grating 500 lines/mm (violet 11.5 to red 20.5 degrees)",
+      "used_in": [
+        "page 2 top-up",
+        "model.py ASSUMPTIONS lines_mm",
+        "page 8 help row (second band)"
+      ]
+    },
+    {
+      "quantity": "mass and print time (CAD estimate about 0.8 h, 22 g; tube about 0.5 h, 18 g)",
+      "used_in": [
+        "page 1 facts",
+        "page 2 Times"
+      ]
+    },
+    {
+      "quantity": "placements (cad/features.json 'placements' and 'assembly'): both ▲ on top, on the same side, apex towards the eye; slit upright; card centred on the window, arrow along the window's long side, tape on the card's top and bottom borders",
+      "used_in": [
+        "page 3 lens card",
+        "page 7 steps 1-6",
+        "page 8 help row (colours up and down)",
+        "stage 3 figures"
+      ]
+    }
+  ],
+  "glossary": {
+    "the line (the slit seen straight through)": [
+      "white line (after the test the line may take the picture's colour)",
+      "slit image",
+      "beam"
+    ],
+    "band (of colours)": [
+      "spectrum",
+      "rainbow (except in the title and the hook)",
+      "strip"
+    ],
+    "stripe (one picture's light in the band)": [
+      "bar",
+      "streak",
+      "peak"
+    ],
+    "near end / middle / far end (of the band)": [
+      "left / right",
+      "top / bottom",
+      "inside / outside"
+    ],
+    "picture (on the phone)": [
+      "white page",
+      "red page",
+      "green page",
+      "blue page",
+      "yellow page",
+      "image",
+      "wallpaper",
+      "screen colour"
+    ],
+    "slit cap": [
+      "slit plate",
+      "front lid",
+      "slot"
+    ],
+    "eye cap": [
+      "eyepiece",
+      "viewer",
+      "eye wedge"
+    ],
+    "lens card": [
+      "grating",
+      "film",
+      "rainbow glasses (except page 2-3 for the grown-up)"
+    ],
+    "tube": [
+      "body",
+      "box"
+    ],
+    "catcher (the whole build)": [
+      "spectroscope",
+      "spectrometer"
+    ]
+  },
+  "adult_prep": [
+    {
+      "id": "print",
+      "when": "the day before",
+      "regex": "(?i)printing is a grown-?\\s?up job"
+    },
+    {
+      "id": "dark_filament",
+      "when": "the day before, with printing",
+      "regex": "(?i)both caps[^.]*black or another dark PLA"
+    },
+    {
+      "id": "clear_prints",
+      "when": "right after printing",
+      "regex": "(?i)Clear the prints"
+    },
+    {
+      "id": "test_fit",
+      "when": "right after printing (2 min): both caps on the tube",
+      "regex": "(?i)Test fit \\(2 min\\), right after printing"
+    },
+    {
+      "id": "lens_card",
+      "when": "the day before (5 min): check the lens size, cut round one lens, arrow, tape inside the eye cap",
+      "regex": "(?i)Lens card \\(5 min\\), the day before"
+    },
+    {
+      "id": "colour_pictures",
+      "when": "the day before (3 min)",
+      "regex": "(?i)Colour pictures \\(3 min\\), the day before"
+    },
+    {
+      "id": "setup",
+      "when": "session day, before the start (2 min)",
+      "regex": "(?i)Session day, set-up"
+    },
+    {
+      "id": "must_do_extra",
+      "when": "planning",
+      "regex": "(?i)Essential: up to page 15"
+    },
+    {
+      "id": "pause_point",
+      "when": "after the white picture",
+      "regex": "(?i)Pause\\?"
+    },
+    {
+      "id": "clean_up",
+      "when": "straight after the session (2 min)",
+      "regex": "(?i)Clean-up \\(2 min\\), straight after the session"
+    },
+    {
+      "id": "keep_parts",
+      "when": "after the session",
+      "regex": "(?i)Keep the printed parts together"
+    }
+  ],
+  "science_statements": [
+    {
+      "id": "why_68",
+      "text": "The catcher spreads white light out into a band of colours. The white picture lights the red, green and blue places together.",
+      "true_for": [
+        "white picture (the red, green and blue pictures each light one place of it)"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "why_912",
+      "text": "The lens card sends each colour off at its own angle. Red goes off farthest from the line, blue the least. A screen's white is its red, green and blue light shining together.",
+      "true_for": [
+        "every picture",
+        "OLED and LCD screens"
+      ],
+      "false_for": [
+        "a prism (it sends violet farthest; not in this booklet)"
+      ]
+    },
+    {
+      "id": "order",
+      "text": "The colours always come in the same order: blue nearest the line, then green, then red at the far end.",
+      "true_for": [
+        "white",
+        "red",
+        "green",
+        "blue",
+        "yellow",
+        "torch on paper",
+        "daylight on paper"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "eye",
+      "text": "The colours go off to the side. You see them best with your eye close, at the rim.",
+      "true_for": [
+        "every picture"
+      ],
+      "false_for": [],
+      "note": "optional (priority 1); not printed in the 2C-fixed script because page 13 (now page 15) did not fit"
+    }
+  ],
+  "load_steps": [
+    {
+      "where": "page 7 steps 2-3",
+      "part": "cap pushed onto the tube (no load, nothing moves by itself)",
+      "load_off_by": "nobody: the child pushes and lets go",
+      "hands_away": "none needed",
+      "hands": {
+        "grown-up": 0,
+        "child": 2
+      }
+    },
+    {
+      "where": "page 8 steps 7-9, page 9 steps 10-13",
+      "part": "phone held up by the grown-up, catcher held by the child (no load)",
+      "load_off_by": "nobody",
+      "hands_away": "none needed; the grown-up holds the phone and changes the picture, the child holds the catcher with both hands",
+      "hands": {
+        "grown-up": 2,
+        "child": 2
+      }
+    },
+    {
+      "where": "page 8 help row: turn the slit cap",
+      "part": "slit cap pulled off, turned and pushed back (no load)",
+      "load_off_by": "nobody",
+      "hands_away": "none needed; stiff: the grown-up does it (grown-up 2, child 0)",
+      "hands": {
+        "grown-up": 0,
+        "child": 2
+      }
+    },
+    {
+      "where": "page 8 help rows: tape round the tube end; L cap; re-tape the lens card; new lens card",
+      "part": "the grown-up pulls a cap off, tapes, and pushes it back, or reprints / re-tapes before the next session (no load)",
+      "load_off_by": "nobody",
+      "hands_away": "none needed",
+      "hands": {
+        "grown-up": 2,
+        "child": 0
+      }
+    },
+    {
+      "where": "page 11 Try this too (torch on white paper)",
+      "part": "phone torch held by the grown-up, pointed at the paper, never at eyes",
+      "load_off_by": "nobody",
+      "hands_away": "none needed",
+      "hands": {
+        "grown-up": 1,
+        "child": 2
+      }
+    },
+    {
+      "where": "page 11 Try this too (daylight on white paper)",
+      "part": "white paper held by the grown-up in daylight, out of any patch of sun, the window beside, never in front; the catcher points at the paper only",
+      "load_off_by": "nobody",
+      "hands_away": "none needed",
+      "hands": {
+        "grown-up": 2,
+        "child": 2
+      }
+    }
+  ],
+  "model_checks": [
+    {
+      "where": "page 12 expect, page 14 resolution",
+      "text": "Red picture: far end; green: middle; blue: near end; each place lit with the white picture too",
+      "model_output": "place_blue 0.10, place_green 0.43, place_red 0.80 of the band; every stripe in a lit part of the white band in 99.2 % of simulated homes; order blue < green < red seen in 96.0 % of homes (expected.md)",
+      "result": "ok"
+    },
+    {
+      "where": "page 15 why (6-8), page 13 panels",
+      "text": "red farthest from the line, blue nearest",
+      "model_output": "red against blue place +0.70 of the band, ratio 4.2, clear; homes 100.0 % clear (worst corner +0.57, ratio 3.3)",
+      "result": "ok"
+    },
+    {
+      "where": "page 12 expect (9-12 green in the middle)",
+      "text": "green in the middle; on some older screens its place is less sharp",
+      "model_output": "green against blue +0.34 (2.0), red against green +0.37 (2.2): marginal; homes 0.1 % and 2.8 % not visible; worst corner +0.21 not visible",
+      "result": "ok (marginal, written in the expect box)"
+    },
+    {
+      "where": "page 8 step 7, page 13 failure panel, page 12 expect",
+      "text": "from a hand away: only the line, no colours",
+      "model_output": "seen_hand = 0.00 of the band at 10 cm (worst over ranges 0.00; 0.16 at 7 cm); seen_rim = 1.00; planned failure +1.00, ratio 4.7, clear (worst +0.84, 3.9)",
+      "result": "ok"
+    },
+    {
+      "where": "page 8 help row",
+      "text": "a second, fainter band farther out",
+      "model_output": "second order from 23.6 deg; first band 11.5-20.5 deg; field at the rim 38.0 deg",
+      "result": "ok"
+    },
+    {
+      "where": "page 8 help row, page 9 step 13",
+      "text": "the blue picture is dim",
+      "model_output": "bright_blue = 0.05 of the white band's brightest (green 1.00, red 0.47)",
+      "result": "ok"
+    },
+    {
+      "where": "page 8 step 7, page 9 How to look",
+      "text": "slit about 5 cm from the screen",
+      "model_output": "patch seen 35 mm tall at 50 mm (inside a phone screen); the zero is the slit",
+      "result": "ok"
+    },
+    {
+      "where": "page 2 top-up, page 3 lens card",
+      "text": "500 lines/mm glasses",
+      "model_output": "1000 lines/mm: violet 23.6, red 44.4 deg, only 0.72 of the band seen at the rim; 500: 1.00",
+      "result": "ok"
+    },
+    {
+      "where": "page 11 Try this too (9-12); expected line in the page 12 upside-down box",
+      "text": "the yellow picture lights the green and the red places, not the blue",
+      "model_output": "yellow page stripes at 0.43 and 0.80; nothing at 0.10",
+      "result": "ok"
+    },
+    {
+      "where": "page 2 Times",
+      "text": "about 0.8 h, 22 g",
+      "model_output": "CAD estimate (check_mesh.json): 22.2 g, 0.78 h, 1 plate",
+      "result": "ok (model estimate)"
+    }
+  ]
+}

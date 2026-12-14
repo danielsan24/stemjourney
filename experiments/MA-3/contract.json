@@ -1,0 +1,1050 @@
+{
+  "item": "MA-3",
+  "title": "Where Will the Lentils Fall?",
+  "station": 34,
+  "next_station": 35,
+  "panels": 20,
+  "contract_note": "stage 1 run 9 (s1-r9-MA-3, 2026-12-13). Estimates only: no CAD exists; grams and hours are model estimates. Redesigned from the prepared spec: marble level check removed (loose small item) and replaced by a printed pointer; cling film dropped (the taped bottle panel is the cover); Pascal path numbers removed from the board (answer-bearing), shown only from page 11/13; story need is Rosa's 100 stickers for 8 pots. Stage 2B (s2b-r9-MA-3): science statements why_68, why_912_a, why_tilt split into short sentences (same words). Stage 2A (s2a-r9-MA-3): board 110 x 168.9; middle mark on the guard, peg top right; turn end over end; variants foot_L, guard_L, pointer_L.",
+  "stage1_fit": "Pages: 14 (page ladder: adult 390.2 mm, instructions 735.2 mm); SKELETON OK on pages 2, 3, 7-10; p2 225.5 mm, p3 164.7 mm (lesson 90 limit 245.6 mm met); see spec section 14",
+  "concept": "Nobody can say where one lentil bouncing down through rows of pins will land, but 80 lentils together always make the same shape: a hill, tall in the middle bins and low at the edges.",
+  "variable": "how many lentils the child looks at: the first lentil to land (one) or all 80 (the pile), over three level runs",
+  "explorers_question": "We can't guess one lentil. Can we guess where 80 lentils go?",
+  "answer": {
+    "statement": "On a level board the 80 lentils make a hill every run, most in the middle bins 4 and 5 and almost none in the edge bins 1 and 8, while the first lentil lands in a different bin each run.",
+    "tokens": [
+      "(?i)\\b(a|the|same) hill\\b[^.?]{0,40}\\b(every|each) (run|time)\\b",
+      "(?i)\\bmost (lentils )?(land |are |go )?in the middle\\b",
+      "(?i)\\bfew(est)? (lentils )?(at|in) the edges?\\b",
+      "\\b1, 7, 21, 35\\b",
+      "(?i)\\bmost stickers in the middle pots\\b"
+    ],
+    "mechanism_tokens": [
+      "(?i)\\bmany (more )?(ways|paths)\\b",
+      "(?i)\\bonly one (way|path)\\b",
+      "(?i)\\bevery bounce the same way\\b",
+      "(?i)\\bmix(es)? of lefts and rights\\b",
+      "(?i)\\bpascal\\b",
+      "(?i)\\bways down\\b"
+    ],
+    "symbols": [
+      "result-hill",
+      "pile-filled",
+      "why-paths",
+      "contrast-one-many",
+      "table-filled",
+      "pots-filled"
+    ],
+    "reveal_page": 11,
+    "instruction_pages_may_show": "the board with empty bins, the pointer, hands turning the board, the book under one foot, the three guess cards (one tall pile, flat, a hill: all three side by side), blank tables and a blank colouring grid. Never a filled pile or a filled table. The only result in pages 7-10 is the grown-up's What to expect (page 10, after the tries)."
+  },
+  "story_need": {
+    "problem": "Signora Rosa runs the lentil game at Saturday's courtyard party: every lentil that lands in a bin wins a sticker from that bin's pot. She has 100 stickers and 8 pots and does not know how many to put in each so that no pot runs out.",
+    "resolved_by": "the children's counts: they fill the pots like their pile, most stickers in the middle pots and a few at the edges; at the party no pot runs out",
+    "resolution_page": 12,
+    "resolution_regex": "(?i)most stickers in the middle pots",
+    "setups": [
+      {
+        "id": "stickers80",
+        "regex": "(?i)100 stickers",
+        "page": 4
+      },
+      {
+        "id": "pots8",
+        "regex": "(?i)8 pots",
+        "page": 4
+      },
+      {
+        "id": "no_pot_runs_out",
+        "regex": "(?i)no pot runs out",
+        "page": 4
+      }
+    ]
+  },
+  "guesses": [
+    {
+      "who": "teo",
+      "guess": "one tall pile",
+      "reason": "They fall straight down from the gate.",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)my guess: one tall pile\\b"
+    },
+    {
+      "who": "pia",
+      "guess": "flat",
+      "reason": "The pins mix them up fair.",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)my guess: flat\\b"
+    },
+    {
+      "who": "mira",
+      "guess": "a hill",
+      "reason": "Like the sand in an egg timer.",
+      "right": true,
+      "page": 6,
+      "regex": "(?i)my guess: a hill\\b"
+    }
+  ],
+  "recall": {
+    "sentence": "A test is only fair when the pointer sits on the middle mark: check the zero first.",
+    "regex": "(?i)check the zero first"
+  },
+  "parts": [
+    {
+      "id": "board",
+      "name": "board",
+      "qty": 1,
+      "role": "frame",
+      "note": "110 x 168.9 x 9.2 mm (18.7 with the peg), stage 2A as built: hopper with two 35 deg arms (V-floor) and a 10 mm gate, a 4 mm fence on each arm end, two side return chutes, a roof with 35 deg corner slopes (flip-to-reset: turn END OVER END); 7 rows of 3 mm pins (28) at 13 mm, rows 10 mm apart; 8 bins 30 mm tall, numbers 1-8 cut in the bottom strip; 8 mm channel; snap grooves for the guard; pointer peg in the TOP RIGHT corner; no path numbers",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null
+    },
+    {
+      "id": "guard",
+      "name": "guard",
+      "qty": 1,
+      "role": "cover",
+      "note": "open lattice 110 x 156 mm (113 with tabs), 2 mm thick, rim 3 mm, bars over dividers 2, 4, 6; 6 snap tabs; notch round the peg; carries the MIDDLE MARK (and a side line each way) under the pointer tip; up arrow; the clear panel is traced from it",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null
+    },
+    {
+      "id": "foot",
+      "name": "foot",
+      "qty": 2,
+      "role": "stand",
+      "note": "28 x 64 x 12 mm: slot block (board end goes 7 mm in) + two outrigger bars; one on each bottom corner",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null
+    },
+    {
+      "id": "pointer",
+      "name": "pointer",
+      "qty": 1,
+      "role": "level check",
+      "note": "60 x 12 x 3 mm, keyhole: hangs on the headed peg in the top right corner; tip on the middle mark (on the guard) = level; taken off before the board is turned",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null
+    }
+  ],
+  "variants": [
+    {
+      "id": "foot_loose",
+      "name": "tape on the board's end",
+      "for": "foot loose",
+      "fix_regex": "(?i)one turn of tape round the board's end",
+      "file": null
+    },
+    {
+      "id": "foot_L",
+      "name": "foot L",
+      "for": "feet will not go on (tight)",
+      "fix_regex": "(?i)\\bfoot L\\b",
+      "file": "foot_L"
+    },
+    {
+      "id": "guard_tight",
+      "name": "press each clip",
+      "for": "guard will not snap",
+      "fix_regex": "(?i)press each clip in turn",
+      "file": null
+    },
+    {
+      "id": "guard_L",
+      "name": "guard L",
+      "for": "guard still will not snap",
+      "fix_regex": "(?i)\\bguard L\\b",
+      "file": "guard_L"
+    },
+    {
+      "id": "pointer_tight",
+      "name": "pointer L",
+      "for": "pointer sticks",
+      "fix_regex": "(?i)hangs free on its peg",
+      "file": "pointer_L"
+    }
+  ],
+  "home": {
+    "needed": [
+      {
+        "item": "dried beans or seeds",
+        "qty": "80 dried lentils"
+      },
+      {
+        "item": "plastic bottles",
+        "qty": "1 clear smooth 1.5 or 2 litre bottle; straight part reaches across the board"
+      },
+      {
+        "item": "tape",
+        "qty": "about 1 m"
+      },
+      {
+        "item": "pencils",
+        "qty": "1"
+      },
+      {
+        "item": "paper",
+        "qty": "2 A4 or Letter sheets (one for folded strips)"
+      },
+      {
+        "item": "book",
+        "qty": "1, about 2 cm thick (or two folded tea towels); step 4, essential. Not in HOME_KIT: flagged by 2C"
+      }
+    ],
+    "nice": [
+      {
+        "item": "pencils",
+        "why": "coloured, or say it"
+      },
+      {
+        "item": "journey map",
+        "why": "mark circle 34"
+      },
+      {
+        "item": "markers",
+        "why": "map and page 14"
+      },
+      {
+        "item": "yoghurt pots",
+        "why": "keep the pointer"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "mid_lo",
+      "what": "lentils in each middle bin, low end",
+      "unit": "lentils",
+      "tolerance": 3.0,
+      "booklet_regex": "(?i)each middle bin \\(4 and 5\\) holds about (\\d+) to",
+      "page": 10,
+      "model": "mid p05 = 15"
+    },
+    {
+      "id": "mid_hi",
+      "what": "lentils in each middle bin, high end",
+      "unit": "lentils",
+      "tolerance": 3.0,
+      "booklet_regex": "(?i)each middle bin \\(4 and 5\\) holds about \\d+ to (\\d+)",
+      "page": 10,
+      "model": "mid p95 = 23.3"
+    },
+    {
+      "id": "edge_hi",
+      "what": "lentils in each edge bin, high end",
+      "unit": "lentils",
+      "tolerance": 1.5,
+      "booklet_regex": "(?i)each edge bin \\(1 and 8\\) about 0 to (\\d+)",
+      "page": 10,
+      "model": "edge p95 = 4.2"
+    },
+    {
+      "id": "n_lentils",
+      "what": "lentils sealed in",
+      "unit": "lentils",
+      "tolerance": 0.0,
+      "booklet_regex": "(?i)count (\\d+) dried lentils",
+      "page": 2
+    }
+  ],
+  "failure_rows": [
+    {
+      "symptom": "pile leans to one side every time (the designed productive failure: book under one foot)",
+      "recovery": "take away anything under a foot, flatter table, paper under the low foot until the pointer sits on the middle mark",
+      "fix_regex": "(?i)until the pointer sits on the middle mark"
+    },
+    {
+      "symptom": "lentils stuck at the top",
+      "recovery": "tap the board gently with one finger",
+      "fix_regex": "(?i)you tap it gently"
+    },
+    {
+      "symptom": "a lentil stuck on a pin",
+      "recovery": "turn the board over again; still stuck: after the session, no child present, the grown-up opens the board, lifts the lentil off, seals it again with new tape; it sticks on the same pin again: the grown-up reprints the board",
+      "fix_regex": "(?i)the grown-up reprints the board"
+    },
+    {
+      "symptom": "lentils stay in the bins when turned",
+      "recovery": "hold it upside down and count to 5 slowly",
+      "fix_regex": "(?i)count to 5 slowly"
+    },
+    {
+      "symptom": "pointer sticks",
+      "recovery": "grown-up checks it hangs free on its peg",
+      "fix_regex": "(?i)hangs free on its peg"
+    },
+    {
+      "symptom": "lost count",
+      "recovery": "count each bin twice, finger on the cover",
+      "fix_regex": "(?i)count each bin twice"
+    }
+  ],
+  "required_lines": [
+    {
+      "id": "needed_row",
+      "page": 2,
+      "regex": "(?i)needed:",
+      "why": "B"
+    },
+    {
+      "id": "nice_row",
+      "page": 2,
+      "regex": "(?i)nice to have:",
+      "why": "B"
+    },
+    {
+      "id": "printer_adult",
+      "page": 2,
+      "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+      "why": "F9, GUIDANCE 7.1"
+    },
+    {
+      "id": "test_fit",
+      "page": 2,
+      "regex": "(?i)test fit[^.]*right after printing",
+      "why": "K/N"
+    },
+    {
+      "id": "reprint_before_next",
+      "page": 2,
+      "regex": "(?i)a new part is printed before the next session, never during it",
+      "why": "LESSONS 54"
+    },
+    {
+      "id": "bottle_check",
+      "page": 2,
+      "regex": "(?i)smooth straight part must reach from one side wall to the other",
+      "why": "LESSONS 57 item-size check"
+    },
+    {
+      "id": "seal_adult",
+      "page": 3,
+      "regex": "(?i)you alone:(?=[\\s\\S]{0,500}count 80 dried lentils)(?=[\\s\\S]{0,400}scissors stay with you)(?=[\\s\\S]{0,900}out of reach)",
+      "why": "F13, GUIDANCE 7.1 small parts and tools"
+    },
+    {
+      "id": "supervision",
+      "page": 3,
+      "regex": "(?i)stay with your child for the whole session",
+      "why": "F"
+    },
+    {
+      "id": "who_does",
+      "page": 3,
+      "regex": "(?i)you do:[^.]*\\.\\s*\\**the child does:",
+      "why": "F17, GUIDANCE 7.3"
+    },
+    {
+      "id": "turning",
+      "page": 3,
+      "regex": "(?i)two hands hold the board by its sides\\. guard towards you, turn it slowly",
+      "why": "F"
+    },
+    {
+      "id": "inspect",
+      "page": 3,
+      "regex": "(?i)check before every session(?=[^.]*board)(?=[^.]*pins)(?=[^.]*clear cover)(?=[^.]*tape)(?=[^.]*guard)(?=[^.]*feet)(?=[^.]*pointer)",
+      "why": "F/N, GUIDANCE 7.3"
+    },
+    {
+      "id": "bin_broken",
+      "page": 3,
+      "regex": "(?i)bin the small piece straight away and reprint the part",
+      "why": "F, GUIDANCE 7.3"
+    },
+    {
+      "id": "stop_condition",
+      "page": 3,
+      "regex": "(?i)stop if(?=[^.]*board)(?=[^.]*pin)(?=[^.]*clear cover)(?=[^.]*tape)(?=[^.]*guard)(?=[^.]*foot)(?=[^.]*lentil gets out)",
+      "why": "F17, LESSONS 54 (cover and tape hold the lentils)"
+    },
+    {
+      "id": "small_parts",
+      "page": 3,
+      "regex": "(?i)younger children in the house(?=[\\s\\S]{0,80}dried lentils)(?=[\\s\\S]{0,200}out of their reach)",
+      "why": "F13, GUIDANCE 7.3"
+    },
+    {
+      "id": "printed_30mm",
+      "page": 3,
+      "regex": "(?i)every printed part is at least 60 mm long",
+      "why": "F13, GUIDANCE 7.1"
+    },
+    {
+      "id": "food",
+      "page": 3,
+      "regex": "(?i)the lentils are not eaten afterwards",
+      "why": "F, GUIDANCE 7.1 kitchen ingredients"
+    },
+    {
+      "id": "cannot_do",
+      "page": 3,
+      "regex": "(?i)a child who cannot count far",
+      "why": "another way in"
+    },
+    {
+      "id": "story_hazard",
+      "page": 3,
+      "regex": "(?i)in the story,[^.]*roof terrace(?=[\\s\\S]{0,120}away from the railing)",
+      "why": "F, GUIDANCE 7.3 story-world hazards"
+    },
+    {
+      "id": "clean_up",
+      "page": 3,
+      "regex": "(?i)clean-up \\(3 min\\)",
+      "why": "GUIDANCE 7.3 clean-up"
+    },
+    {
+      "id": "ask_dont_tell",
+      "page": 3,
+      "regex": "(?i)ask, don't tell",
+      "why": "G"
+    },
+    {
+      "id": "recall",
+      "page": 5,
+      "regex": "(?i)check the zero first",
+      "why": "H"
+    },
+    {
+      "id": "guess_first",
+      "page": 6,
+      "regex": "(?i)guess (first|before)",
+      "why": "G"
+    },
+    {
+      "id": "seal_turn_p7",
+      "page": 7,
+      "regex": "(?i)the lentils stay sealed in the board\\.\\**\\s*\\**two hands hold the board by its sides\\. guard towards you, turn it slowly\\. top towards you, end over end\\. never round like a wheel\\.",
+      "why": "12a repeat, never point"
+    },
+    {
+      "id": "seal_turn_p8",
+      "page": 8,
+      "regex": "(?i)the lentils stay sealed in the board\\.\\**\\s*\\**two hands hold the board by its sides\\. guard towards you, turn it slowly\\. top towards you, end over end\\. never round like a wheel\\.",
+      "why": "12a repeat, never point"
+    },
+    {
+      "id": "seal_turn_p9",
+      "page": 9,
+      "regex": "(?i)the lentils stay sealed in the board\\.\\**\\s*\\**two hands hold the board by its sides\\. guard towards you, turn it slowly\\. top towards you, end over end\\. never round like a wheel\\.",
+      "why": "12a repeat, never point"
+    },
+    {
+      "id": "stop_p9",
+      "page": 9,
+      "regex": "(?i)stop if(?=[^.]*board)(?=[^.]*pin)(?=[^.]*clear cover)(?=[^.]*tape)(?=[^.]*guard)(?=[^.]*foot)(?=[^.]*lentil gets out)",
+      "why": "12a repeat"
+    },
+    {
+      "id": "try_first",
+      "page": 7,
+      "regex": "(?i)try it first:[^.]*book under one foot",
+      "why": "productive failure, reader first"
+    },
+    {
+      "id": "own_choice_68",
+      "page": 8,
+      "regex": "(?i)choose a bin for the first lentil",
+      "why": "promised child choice 6-8"
+    },
+    {
+      "id": "own_choice_912",
+      "page": 7,
+      "regex": "(?i)9.12: you choose the foot",
+      "why": "promised child choice 9-12"
+    },
+    {
+      "id": "if_it_doesnt_work",
+      "page": 9,
+      "regex": "(?i)if it doesn't work",
+      "why": "K"
+    },
+    {
+      "id": "guess_vs_result",
+      "page": 10,
+      "regex": "(?i)my guess[\\s\\S]{0,80}what i saw",
+      "why": "compare result with guess"
+    },
+    {
+      "id": "show_someone",
+      "page": 10,
+      "regex": "(?i)show someone",
+      "why": "GUIDANCE 3.1 (also p13)"
+    },
+    {
+      "id": "show_someone_13",
+      "page": 13,
+      "regex": "(?i)show (it to )?someone",
+      "why": "GUIDANCE 3.1"
+    },
+    {
+      "id": "mark_map",
+      "page": 13,
+      "regex": "(?i)circle 34",
+      "why": "map"
+    },
+    {
+      "id": "r1_feet_stay_on",
+      "page": 7,
+      "regex": "(?i)the feet stay on",
+      "why": "K r1 #1 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_foot_falls_off",
+      "page": 7,
+      "regex": "(?i)foot loose or falls off\\?\\**\\s*push it back on",
+      "why": "K r1 #1 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_not_a_run_yet",
+      "page": 7,
+      "regex": "(?i)the lentils run down: that is not a run yet",
+      "why": "K r1 #2 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_seal_stand",
+      "page": 3,
+      "regex": "(?i)stand it in its feet: the lentils run down into the bins",
+      "why": "K r1 #2 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_party_game",
+      "page": 4,
+      "regex": "(?i)party game",
+      "why": "E r1 #12 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_count_recall",
+      "page": 5,
+      "regex": "(?i)count one by one",
+      "why": "H r1 #13 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_book_row_prompt",
+      "page": 8,
+      "regex": "(?i)look at your book-run row",
+      "why": "G r1 #15 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_spares_p10",
+      "page": 10,
+      "regex": "(?i)use your counts, plus spares",
+      "why": "M r1 #4 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_first_lentil_usually",
+      "page": 10,
+      "regex": "(?i)usually lands in a different bin each run",
+      "why": "M r1 #5 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_book_run_cer",
+      "page": 10,
+      "regex": "(?i)book run: bins 1.4",
+      "why": "G r1 #17 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_what_showed",
+      "page": 10,
+      "regex": "(?i)what showed you\\?",
+      "why": "N r1 #20 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_spares_p12",
+      "page": 12,
+      "regex": "(?i)none ran out",
+      "why": "M r1 #4 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_wrong_guesses",
+      "page": 12,
+      "regex": "(?i)wrong guesses help us learn",
+      "why": "R r1 #9 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_own_pile",
+      "page": 13,
+      "regex": "(?i)draw your own pile of lentils",
+      "why": "H r1 #14 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_anywhere",
+      "page": 13,
+      "regex": "(?i)one lentil\\**\\s*can land anywhere",
+      "why": "G r1 #16 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_times",
+      "page": 2,
+      "regex": "(?i)the day before 20 min",
+      "why": "N r1 #18 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_gate_gloss",
+      "page": 2,
+      "regex": "(?i)the gap under the hopper",
+      "why": "N r1 #19 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r1_after_runs",
+      "page": 3,
+      "regex": "(?i)what changed your guess",
+      "why": "N r1 #20 (fix-r9-MA-3-r1 ledger)"
+    },
+    {
+      "id": "r2_stickers100_p10",
+      "page": 10,
+      "regex": "(?i)100 stickers, 8 pots",
+      "why": "M r2 #1 (fix-r9-MA-3-cc ledger)"
+    },
+    {
+      "id": "r2_static_p9",
+      "page": 9,
+      "regex": "(?i)lentils cling to the clear cover",
+      "why": "K r2 #2 (fix-r9-MA-3-cc ledger)"
+    },
+    {
+      "id": "r2_scissors_p2",
+      "page": 2,
+      "regex": "(?i)scissors for the grown-up",
+      "why": "B r2 #8 (fix-r9-MA-3-cc ledger)"
+    },
+    {
+      "id": "r2_teo_pins_p5",
+      "page": 5,
+      "regex": "(?i)teo looks at the pins",
+      "why": "D r2 #3 (fix-r9-MA-3-cc ledger)"
+    }
+  ],
+  "choice_sets": [
+    [
+      "illustrations/card-tall.svg",
+      "illustrations/card-flat.svg",
+      "illustrations/card-hill.svg"
+    ]
+  ],
+  "page_plan": {
+    "1": {
+      "required": [
+        "cover: the board on the courtyard party table with 8 empty sticker pots; no pile shown"
+      ],
+      "optional": []
+    },
+    "2": {
+      "required": [
+        "whoswho",
+        "bom (part tiles)",
+        "needed",
+        "nice",
+        "grownup: plan, print, clear the prints, test fit, bottle check"
+      ],
+      "optional": []
+    },
+    "3": {
+      "required": [
+        "seal the lentils in (day before, moved from page 2 by stage 2B for fit)",
+        "get ready",
+        "supervision + who does what",
+        "turning",
+        "inspect + stop if + bin",
+        "younger children",
+        "food",
+        "another way in",
+        "story-world hazard",
+        "clean_up",
+        "ask_dont_tell"
+      ],
+      "optional": []
+    },
+    "4": {
+      "required": [
+        "1-3 Rosa on the roof terrace with her jar of lentils: the party game, 100 stickers, 8 pots, no pot must run out",
+        "4 Explorer's Question"
+      ],
+      "optional": []
+    },
+    "5": {
+      "required": [
+        "5 recall (MS-1): check the zero first, the pointer",
+        "6-7 Ines prints the board; the grown-up seals the lentils in",
+        "8 Teo looks at the pins"
+      ],
+      "optional": []
+    },
+    "6": {
+      "required": [
+        "9-11 three guesses (one tall pile / flat / a hill), surface reasons",
+        "12 Teo: Guess first! hand-off (card; 9-12 numbers)"
+      ],
+      "optional": []
+    },
+    "7": {
+      "required": [
+        "sealed + turning line",
+        "steps 1-6",
+        "Try it first: book under one foot (9-12 chooses the foot)",
+        "If it doesn't work"
+      ],
+      "optional": []
+    },
+    "8": {
+      "required": [
+        "sealed + turning line",
+        "guess cards",
+        "steps 7-11",
+        "table: guess + 3 runs + first lentil"
+      ],
+      "optional": []
+    },
+    "9": {
+      "required": [
+        "sealed + turning line + stop line",
+        "step 12 colour the piles",
+        "9-12 add the runs",
+        "If it doesn't work"
+      ],
+      "optional": []
+    },
+    "10": {
+      "required": [
+        "guess vs what I saw",
+        "note for Rosa: stickers per pot",
+        "show-someone choice",
+        "9-12 Logbook + CER + counter-claim",
+        "What to expect"
+      ],
+      "optional": []
+    },
+    "11": {
+      "required": [
+        "13 Teo's book run leans: the lentils like the left",
+        "14 the pointer off the mark; book away; level runs",
+        "15 first lentil bins 2, 6, 4; the same hill",
+        "16 why it works (contrast picture)"
+      ],
+      "optional": []
+    },
+    "12": {
+      "required": [
+        "17 pots filled by the counts: most stickers in the middle pots",
+        "18 the party: no pot runs out",
+        "19 Teo's guess on the Best Wrong Guesses page",
+        "20 Next Pull: gear wheels, can wheels count without fingers?"
+      ],
+      "optional": []
+    },
+    "13": {
+      "required": [
+        "map circle 34, trail to 35, stamp, show someone",
+        "science: one lentil's zigzag vs the hill; 9-12 ways down 1, 7, 21, 35, 35, 21, 7, 1"
+      ],
+      "optional": []
+    },
+    "14": {
+      "required": [
+        "everyday life tiles",
+        "activity",
+        "Try this too (9-12) with the sealed and turning lines in full"
+      ],
+      "optional": []
+    }
+  },
+  "depends_on": [
+    {
+      "quantity": "rows of pins (7) and bins (8)",
+      "used_in": [
+        "page 8 table",
+        "page 9 grid",
+        "page 10 What to expect",
+        "page 13 ways down",
+        "model.py"
+      ]
+    },
+    {
+      "quantity": "lentils sealed (80)",
+      "used_in": [
+        "page 2 seal",
+        "pages 4, 10, 12 stickers",
+        "model.py n"
+      ]
+    },
+    {
+      "quantity": "board face width (110 mm)",
+      "used_in": [
+        "page 2 bottle check"
+      ]
+    },
+    {
+      "quantity": "pointer peg and middle mark",
+      "used_in": [
+        "page 7 step 2",
+        "page 8 step 7",
+        "page 9 fix row",
+        "page 11"
+      ]
+    },
+    {
+      "quantity": "bin height (30 mm) and channel depth (8 mm)",
+      "used_in": [
+        "page 9 grid (25 squares)"
+      ]
+    },
+    {
+      "quantity": "guard outline with the peg notch (panel about 110 x 156 mm, traced round the guard)",
+      "used_in": [
+        "page 2 seal"
+      ]
+    },
+    {
+      "quantity": "turn end over end (side return chutes and roof slopes)",
+      "used_in": [
+        "page 7 turning line",
+        "page 8 turning line",
+        "page 9 turning line",
+        "page 2/3 turning"
+      ]
+    },
+    {
+      "quantity": "middle mark on the guard, peg top right; pointer off before turning",
+      "used_in": [
+        "page 7 step 2",
+        "page 8 step 7",
+        "page 9 fix row",
+        "page 11"
+      ]
+    }
+  ],
+  "glossary": {
+    "lentil": [
+      "bean",
+      "pea",
+      "seed (child text)"
+    ],
+    "bin": [
+      "slot",
+      "box",
+      "column",
+      "pocket"
+    ],
+    "pin": [
+      "peg (child text)",
+      "nail",
+      "post"
+    ],
+    "pile": [
+      "stack",
+      "heap (child text)",
+      "distribution",
+      "curve"
+    ],
+    "run": [
+      "go (as noun)",
+      "drop",
+      "trial"
+    ],
+    "pointer": [
+      "needle",
+      "plumb",
+      "level"
+    ],
+    "board": [
+      "Galton board",
+      "machine",
+      "bean machine"
+    ]
+  },
+  "adult_prep": [
+    {
+      "id": "print",
+      "when": "the day before",
+      "regex": "(?i)printing is a grown-up job"
+    },
+    {
+      "id": "clear_prints",
+      "when": "right after printing",
+      "regex": "(?i)clear the prints"
+    },
+    {
+      "id": "test_fit",
+      "when": "right after printing",
+      "regex": "(?i)let it drop: it swings freely"
+    },
+    {
+      "id": "test_fit_guard",
+      "when": "right after printing",
+      "regex": "(?i)snap the guard on and off once"
+    },
+    {
+      "id": "test_fit_feet",
+      "when": "right after printing",
+      "regex": "(?i)push a foot onto each bottom corner"
+    },
+    {
+      "id": "bottle_check",
+      "when": "the day before",
+      "regex": "(?i)check the bottle first"
+    },
+    {
+      "id": "seal",
+      "when": "the day before",
+      "regex": "(?i)seal the lentils in \\(15 min\\)"
+    },
+    {
+      "id": "get_ready",
+      "when": "the day itself",
+      "regex": "(?i)get ready \\(2 min\\)"
+    },
+    {
+      "id": "pause_point",
+      "when": "the day itself",
+      "regex": "(?i)pause\\? after step 8"
+    },
+    {
+      "id": "clean_up",
+      "when": "clean-up",
+      "regex": "(?i)clean-up \\(3 min\\)"
+    },
+    {
+      "id": "keep_parts",
+      "when": "clean-up",
+      "regex": "(?i)keep it, the pointer and the feet together"
+    }
+  ],
+  "science_statements": [
+    {
+      "id": "why_68",
+      "text": "Nobody can say where one lentil will land. It bounces left or right at every pin. But lots of lentils always make the same hill. It is tall in the middle and low at the edges.",
+      "true_for": [
+        "a hill"
+      ],
+      "false_for": [
+        "one tall pile",
+        "flat"
+      ]
+    },
+    {
+      "id": "why_912_a",
+      "text": "To reach an edge bin, a lentil must bounce the same way at all 7 rows. There is only one way down. A middle bin can be reached by many different mixes of lefts and rights: 35 ways each.",
+      "true_for": [
+        "a hill"
+      ],
+      "false_for": [
+        "one tall pile",
+        "flat"
+      ]
+    },
+    {
+      "id": "why_912_b",
+      "text": "One run is a little different every time; adding three runs makes the hill smoother.",
+      "true_for": [
+        "all"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "why_tilt",
+      "text": "When the board leans, every bounce is a little more likely to go to the low side. So the whole hill moves that way.",
+      "true_for": [
+        "book run"
+      ],
+      "false_for": [
+        "level run"
+      ]
+    }
+  ],
+  "load_steps": [
+    {
+      "where": "page 2 seal the lentils in",
+      "part": "clear cover holding the lentils",
+      "load_off_by": "grown-up",
+      "hands_away": "child not present while cutting and sealing",
+      "hands": {
+        "grown-up": 2,
+        "child": 0
+      }
+    },
+    {
+      "where": "pages 7-9 turning the board (steps 3-5, 9, 11)",
+      "part": "board with 80 lentils (about 5 g) turned over",
+      "load_off_by": "no load to release: stood in its feet after turning",
+      "hands_away": "nobody touches the board while the lentils run",
+      "hands": {
+        "child": 2,
+        "grown-up": 2,
+        "note": "6-8: child and grown-up turn it together, two hands each on the sides; 9-12 child alone, two hands"
+      }
+    },
+    {
+      "where": "page 9 Stop row (cover cracks or a lentil gets out)",
+      "part": "clear cover, tape, lentils",
+      "load_off_by": "grown-up picks up every lentil and puts the board away",
+      "hands_away": "child's hands off the board and the lentils",
+      "hands": {
+        "grown-up": 2,
+        "child": 0
+      }
+    },
+    {
+      "where": "page 9 fix row (paper under the low foot)",
+      "part": "board standing in its feet",
+      "load_off_by": "grown-up tips the board slightly with one hand",
+      "hands_away": "child slides the paper only while the grown-up holds",
+      "hands": {
+        "grown-up": 1,
+        "child": 1
+      }
+    }
+  ],
+  "model_checks": [
+    {
+      "where": "page 10 What to expect, page 12 panel 15",
+      "text": "each middle bin holds about 15 to 25 lentils",
+      "model_output": "mid nominal = 20.0, p05-p95 = 15.1-23.3 lentils",
+      "result": "ok"
+    },
+    {
+      "where": "page 10 What to expect",
+      "text": "each edge bin about 0 to 5",
+      "model_output": "edge nominal = 1.1, p05-p95 = 0.4-4.2 lentils",
+      "result": "ok"
+    },
+    {
+      "where": "page 10, page 11 panel 15",
+      "text": "the first lentil lands in a different bin from run to run",
+      "model_output": "same3 = 0.041 (changes in about 96 % of homes)",
+      "result": "ok"
+    },
+    {
+      "where": "page 10, page 11 panel 13",
+      "text": "with the book under one foot, most lentils land on the low side",
+      "model_output": "left_tilt = 64.1 of 80 (53.7-76.2 over the ranges); 99.9 % of homes clearly lean",
+      "result": "ok"
+    },
+    {
+      "where": "page 11-12",
+      "text": "the same hill every run (tallest bin in the middle)",
+      "model_output": "tallest level bin in bins 3-6 in 99.5 % of homes; hill clear in 99.6 %",
+      "result": "ok"
+    },
+    {
+      "where": "page 13 (9-12)",
+      "text": "ways down 1, 7, 21, 35, 35, 21, 7, 1",
+      "model_output": "bin_probs(r=0.5, b=0) x 128 = 1, 7, 21, 35, 35, 21, 7, 1",
+      "result": "ok"
+    }
+  ]
+}

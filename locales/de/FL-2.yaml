@@ -1,0 +1,894 @@
+# FL-2 — translation units for 'de'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init FL-2 de
+meta:
+  exp_id: FL-2
+  lang: de
+  stage: passed
+  revised: true
+  read_aloud: false
+units:
+- id: s.title
+  kind: title
+  src: Float, Sink or Hover?
+  tgt: Schwimmt, sinkt oder schwebt es?
+  note: pre-filled from locales/de/map.yaml title.FL-2 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Spindle Street · Floating · FL-2</p>
+  tgt: <p class="adv">Spindelstraße · Schwimmen · FL-2</p>
+- id: s.p01.02
+  kind: para
+  src: Float, Sink or Hover?
+  tgt: Schwimmt, sinkt oder schwebt es?
+  note: pre-filled from locales/de/map.yaml title.FL-2 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: What makes something float, sink or hover?
+  tgt: Warum schwimmt etwas, sinkt oder schwebt es?
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.03
+  kind: para
+  src: '**Stay for the whole session,** by the water: 40 min (6–8), 55 min (9–12), with 5 min tidy. Essential: pages 3–11. Optional, another day: Try this too and page 12. Pause? After Build it, before the water. Prep: 25 min over two days.'
+  tgt: '**Bleib die ganze Zeit dabei,** am Wasser: 40 min (6–8), 55 min (9–12), mit 5 min Aufräumen. Wichtig: S. 3–11; S. 12 freiwillig. Pause vor dem Wasser. Vorbereiten: 25 min, 2 Tage.'
+  note: 'condensed to fit the page; rev: restored "before the water" (pause point), "another day" dropped for space (non-safety); r1fix: "inkl."->"mit", prep line shortened (non-safety)'
+- id: s.p02.04
+  kind: para
+  src: '**You do:** printing, coins, glue, the water. **The child does:** drops in the sealed pods, moves and tapes the cap, lowers the tube, reads the mark (9–12 also weighs). The child never opens a pod or touches coins.'
+  tgt: '**Du:** Drucken, Münzen, Leim, Wasser. **Das Kind:** legt die verschlossenen Kapseln ein, schiebt und klebt den Deckel, senkt das Rohr ab, liest ab (9–12 wiegt auch). Das Kind öffnet nie eine Kapsel und fasst keine Münzen an.'
+  note: 'condensed to fit the page; rev: restored "moves" the cap (actor list)'
+- id: s.p02.05
+  kind: para
+  src: '**Printing is a grown-up job** (a day ahead; ventilated room, children away). Files: `dist/print/FL-2/` (A1 mini: `bed_180mm/`). Tube and cap: wall loops 5, sparse infill 100 %, seam at the back. Clear the prints. **Test fit (2 min),** right after printing: cap onto the tube. Good: it slides on by hand. Too tight? Print the L cap. Too loose? Print the S cap. **Leak test (3 min):** fill the tube with water to 1 cm below the rim and stand it on a dry sheet of paper; the cap too, open end up. Wet spots? Reprint with flow +5 %, slower walls (print_notes).'
+  tgt: '**Drucken ist Sache der Erwachsenen** (am Vortag; gelüfteter Raum, Kinder weg). Dateien: `dist/print/FL-2/` (A1 mini: `bed_180mm/`); 5 Wände, 100 % Füllung, Naht hinten. **Passprobe (2 min):** Deckel gleitet aufs Rohr? Zu eng: L-, zu locker: S-Deckel. **Dichtprobe (3 min):** Rohr bis 1 cm unter den Rand füllen, Deckel offen, beide auf trockenes Papier. Nass? Neu drucken: Fluss +5 %.'
+  note: 'condensed to fit the page; rev: safety: leak test placement (cap too, open end up) and "reprint" instruction restored; "clear the prints", "right after printing" dropped for space (non-safety); r1fix: print settings wording shortened, "(print_notes)" dropped (non-safety)'
+- id: s.p02.06
+  kind: para
+  src: '**Evening before:** one colour? Run a marker over the marks. With every part on the kitchen scale, add coins to the pods, half in each, until the whole tube weighs about 160 g (157–163 g): about 91 g of coins, 22–32 mm across (20-cent euro or larger). Pods full, still under 157 g? Heavier coins or steel washers. Glue each lid with a full ring of white glue; dry overnight. The coins stay sealed in. **Session day:** wrap each pod in cling film and tape. **Tug every lid.** Fill the sink about 15 cm deep; paper under the bowl or sink edge; wipe spills at once: a wet floor is slippery. Clear plastic tape, not paper tape.'
+  tgt: '**Am Abend vorher:** einfarbig? Marken nachmalen. Münzen je zur Hälfte in die Kapseln, bis das Rohr auf der Küchenwaage 157–163 g wiegt: etwa 91 g, 22–32 mm (ab 20 ct). Unter 157 g? Schwerere Münzen. Jede Kappe mit vollem Ring Weißleim kleben, über Nacht. Die Münzen bleiben eingeschlossen. **Versuchstag:** Wickle jede Kapsel in Frischhaltefolie und Klebeband. **Zieh an jeder Kappe.** Becken etwa 15 cm füllen; Papier unter Schüssel oder Beckenrand; Verschüttetes sofort aufwischen: Ein nasser Boden ist rutschig. Klares Plastikband, kein Papierband.'
+  note: 'condensed to fit the page; rev: safety: "paper under the bowl or sink edge" restored; pod lid = Kappe (cap = Deckel, as in the parts figure); r1fix: F critical "Wickle jede Kapsel"; marker hint shortened, "oder Stahlscheiben" dropped, "20 ct" (non-safety)'
+- id: s.p02.07
+  kind: para
+  src: '**Coins are small parts.** **Younger children in the house (under 3):** never leave the water; a cracked pod can let out its coins: keep the pods in a closed pot, out of their reach, and put any broken bit straight in the bin. Plastic bowl or sink, never glass. **Rain barrel, fountain, bucket or pond:** a grown-up stays beside open water; children never lean in or fish things out; lid on after.'
+  tgt: '**Münzen sind Kleinteile.** **Jüngere Kinder im Haus (unter 3):** Lass das Wasser nie allein; aus einer gesprungenen Kapsel können Münzen fallen: Bewahre die Kapseln in einer geschlossenen Dose außer Reichweite auf und wirf jedes kaputte Stück sofort in den Müll. Plastikschüssel oder Spülbecken, nie Glas. **Regentonne, Brunnen, Eimer oder Teich:** Ein Erwachsener bleibt direkt am offenen Wasser; Kinder beugen sich nie hinein und fischen nichts heraus; danach Deckel drauf.'
+  note: 'rev: closed pot; r1fix: einer geschlossenen Dose'
+- id: s.p02.08
+  kind: para
+  src: '**Check before every session:** tube and cap edge for cracks (a crack leaks); lids (tug test). A broken bit goes in the bin; reprint it. **Stop** if a pod feels wet or its lid moves (a rattle is just coins). **Clean-up:** let the water out (nobody drinks it); tape in the bin; keep the tube, cap and pods in a pot, dried open.'
+  tgt: '**Vor jedem Versuch prüfen:** Rohr und Deckelrand auf Risse (ein Riss ist undicht); Kappen (Ziehprobe). Ein kaputtes Teil kommt in den Müll; neu drucken. **Hör auf,** wenn eine Kapsel sich nass anfühlt oder ihre Kappe sich bewegt (Klappern sind nur die Münzen). **Aufräumen:** Wasser ablassen (niemand trinkt es); Band in den Müll; Rohr, Deckel, Kapseln offen trocknen, in einer Dose aufbewahren.'
+  note: 'condensed to fit the page; rev: lid term; rev: lid term; rev: pot consistent with p02.07'
+- id: s.p02.09
+  kind: para
+  src: '**Ask, don''t tell:** step in only for a stiff cap, setting the cap on a mark (6–8), the kitchen scale, coins or glue. At the guess: "Why do you think so?" After the surprise: "What did we change: weight or size?" "What did the balance tell us about heavy and light?"'
+  tgt: '**Fragen statt erklären;** hilf nur bei klemmendem Deckel, Marke (6–8), Waage, Münzen, Leim. Beim Raten: „Warum glaubst du das?“ Nach der Überraschung: „Gewicht oder Größe geändert?“ „Was sagte die Waage über schwer und leicht?“'
+  note: 'condensed to fit the page (non-safety: timing cues and two follow-up questions dropped for space; rev); r1fix: T restored "Nach der Überraschung" question; "hilf nur:" (non-safety)'
+- id: s.p05.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p05.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! What will the tube do? Point to A, B or C. Say it or write it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Erst raten! Was macht das Rohr? Zeig auf A, B oder C. Sag es oder schreib es auf.
+- id: s.p05.03
+  kind: para
+  src: '**A** float'
+  tgt: '**A** schwimmt'
+- id: s.p05.04
+  kind: para
+  src: '**B** hover'
+  tgt: '**B** schwebt'
+- id: s.p05.05
+  kind: para
+  src: '**C** sink'
+  tgt: '**C** sinkt'
+- id: s.p05.06
+  kind: para
+  src: '**9–12:** Your guess and a reason: "At the top mark, the tube will ___, because ___." Say it or write it in the Logbook (page 8, "my guess").'
+  tgt: '**9–12:** Deine Vermutung und ein Grund: „An der obersten Marke wird das Rohr ___, weil ___.“ Sag es oder schreib es ins Forscherheft (Seite 8, „meine Vermutung“).'
+- id: s.p05.07
+  kind: para
+  src: The steps are on the next page.
+  tgt: Die Schritte stehen auf der nächsten Seite.
+- id: s.p06.01
+  kind: para
+  src: Build it
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> the steps aloud; the child builds from the pictures.
+  tgt: <span class="reader">Erwachsene lesen vor</span> die Schritte; das Kind baut nach den Bildern.
+  note: condensed to fit the page
+- id: s.p06.03
+  kind: para
+  src: '**1.** Drop pod 1 into the tube.'
+  tgt: '**1.** Lass Kapsel 1 ins Rohr fallen.'
+- id: s.p06.04
+  kind: para
+  src: '**2.** Drop pod 2 into the tube on top of pod 1.'
+  tgt: '**2.** Lass Kapsel 2 ins Rohr fallen, auf Kapsel 1.'
+- id: s.p06.05
+  kind: para
+  src: '**3.** Put the cap on the tube.'
+  tgt: '**3.** Setz den Deckel aufs Rohr.'
+- id: s.p06.06
+  kind: para
+  src: '**4.** Push the cap down until it stops. Stiff? Ask a grown-up.'
+  tgt: '**4.** Drück den Deckel hinunter, bis er stoppt. Klemmt er? Frag einen Erwachsenen.'
+- id: s.p06.07
+  kind: para
+  src: '**5.** Wrap one turn of tape over the cap edge. 6–8: a grown-up may tear the tape; you press it flat.'
+  tgt: '**5.** Eine Runde Klebeband über den Deckelrand. 6–8: Erwachsene reißen ab, du drückst flach.'
+  note: condensed to fit the page
+- id: s.p06.08
+  kind: para
+  src: '**6.** 9–12: Check the kitchen scale shows 0.'
+  tgt: '**6.** 9–12: Prüf, ob die Küchenwaage 0 zeigt.'
+- id: s.p06.09
+  kind: para
+  src: '**7.** 9–12: Weigh the tube; its grams go in your Logbook (page 8).'
+  tgt: '**7.** 9–12: Wieg das Rohr; die Gramm kommen in dein Forscherheft (Seite 8).'
+- id: s.p06.10
+  kind: para
+  src: '**Ready!** No water inside the tube, ever.'
+  tgt: '**Fertig!** Nie Wasser ins Rohr.'
+- id: s.p06.11
+  kind: para
+  src: '**How to read the scale.** Read the number right at the cap edge. It is the size of your whole tube in ml. Each small mark is 2 ml. There is a number every 10 ml. Cap pushed in, the edge sits on the first small mark above 140: 142.'
+  tgt: '**So liest du die Skala.** Lies die Zahl genau am Deckelrand: die Größe des ganzen Rohrs in ml. Ein kleiner Strich = 2 ml, alle 10 ml eine Zahl. Deckel drin: Der Rand steht auf dem ersten Strich über 140: 142.'
+  note: condensed to fit the page
+- id: s.p06.12
+  kind: title
+  src: If it doesn't work (building)
+  tgt: Wenn es nicht klappt (Bauen)
+- id: s.p06.13
+  kind: para
+  src: '- **Cap won''t slide on?** Ask a grown-up to print the L cap.
+
+    - **Cap slides down by itself?** Put one turn of tape round the tube under the cap edge, or ask a grown-up to print the S cap.'
+  tgt: '- **Deckel geht nicht drauf?** Erwachsene drucken den L-Deckel.
+
+    - **Deckel rutscht?** Eine Runde Band unter den Deckelrand, oder ein Erwachsener druckt den S-Deckel.'
+  note: 'condensed to fit the page; r1fix: F critical actor restored (ein Erwachsener druckt den S-Deckel)'
+- id: s.p07.01
+  kind: para
+  src: Try it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Try it 1: cap in.**'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Versuch 1: Deckel drin.**'
+- id: s.p07.03
+  kind: para
+  src: '**8.** Say the number at the cap edge. (9–12: or write it in the Logbook.)'
+  tgt: '**8.** Sag die Zahl am Deckelrand. (9–12: oder ins Forscherheft.)'
+  note: condensed to fit the page
+- id: s.p07.04
+  kind: para
+  src: '**9.** Let go of the tube under the water, upright.'
+  tgt: '**9.** Lass das Rohr unter Wasser los, aufrecht.'
+- id: s.p07.05
+  kind: para
+  src: '**10.** Count to 15 while you watch.'
+  tgt: '**10.** Zähl bis 15 und schau zu.'
+- id: s.p07.06
+  kind: para
+  src: '**11.** Say what it did at 15. (9–12: or write it in the Logbook.)'
+  tgt: '**11.** Sag, was es bei 15 tat. (9–12: oder ins Forscherheft.)'
+  note: condensed to fit the page
+- id: s.p07.07
+  kind: para
+  src: '**At 15, where is it?** On the bottom: **sinks**. At the top: **floats**. Did it go there slowly, so you could watch it move? Add **slowly**.'
+  tgt: '**Bei 15: Wo ist es?** Unten: **sinkt**. Oben: **schwimmt**. Ging es langsam dorthin? Sag **langsam** dazu.'
+  note: condensed to fit the page
+- id: s.p07.08
+  kind: para
+  src: '**Try it 2: the cap at the top mark.**'
+  tgt: '**Versuch 2: Deckel an der obersten Marke.**'
+- id: s.p07.09
+  kind: para
+  src: '**12.** Take the tube out of the water.'
+  tgt: '**12.** Nimm das Rohr aus dem Wasser.'
+- id: s.p07.10
+  kind: para
+  src: '**13.** Peel off all the tape. (6–8: a grown-up may start it.)'
+  tgt: '**13.** Ganzes Band ab. (6–8: Erwachsene dürfen anfangen.)'
+  note: condensed to fit the page
+- id: s.p07.11
+  kind: para
+  src: '**14.** Cap off. Tip out any water. Dry the tube and the cap edge with paper. Cap back on. (6–8: a grown-up may help.)'
+  tgt: '**14.** Deckel ab, Wasser ausgießen, Rohr und Rand mit Papier trocknen, Deckel drauf. (6–8: ein Erwachsener darf helfen.)'
+  note: condensed to fit the page
+- id: s.p07.12
+  kind: para
+  src: '**15.** Slide the cap out to the top mark, 180. No further. <span class="nw">(6–8:</span> a grown-up may set it.)'
+  tgt: '**15.** Deckel bis zur obersten Marke, 180. Nicht weiter. <span class="nw">(6–8:</span> ein Erwachsener stellt es ein.)'
+  note: condensed to fit the page
+- id: s.p07.13
+  kind: para
+  src: '**16.** Wrap new tape over the cap edge. (6–8: a grown-up may help.)'
+  tgt: '**16.** Neues Band über den Deckelrand. (6–8: ein Erwachsener darf helfen.)'
+  note: condensed to fit the page
+- id: s.p07.14
+  kind: para
+  src: '**17.** Do steps 8 to 11 again.'
+  tgt: '**17.** Schritte 8 bis 11 noch einmal.'
+  note: condensed to fit the page
+- id: s.p07.15
+  kind: para
+  src: '**Step 17:** Was your guess right? Why do you think it did that? Say your idea.'
+  tgt: '**Schritt 17:** Richtig geraten? Warum wohl? Sag deine Idee.'
+  note: condensed to fit the page
+- id: s.p07.16
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p07.17
+  kind: para
+  src: 'Grown-up: read a tip only when it happens.'
+  tgt: 'Erwachsene: Tipp nur vorlesen, wenn es passiert.'
+  note: condensed to fit the page
+- id: s.p07.18
+  kind: para
+  src: '- **It floats tipped over?** Push both pods to the bottom before the cap goes on. Tipped still counts as floats.
+
+    - **A pod feels wet, or its lid moves when you tug it?** Stop. Give the pod to the grown-up. (A gentle rattle is the coins: that is fine.)
+
+    - **Bubbles stick to the tube?** Tap it gently under the water.
+
+    - **Cap in, but it floats?** The tube is too light. The grown-up weighs it (about 160 g) and fills new pods with more coins.
+
+    - **9–12: the numbers and the result disagree?** Read right at the cap edge, at eye height. Check the scale shows 0, then weigh again.
+
+    - **Water inside the tube, or it only just floats, then sinks after a while?** Take it out. Empty and dry it. Put on a new turn of tape, pressed flat all round. Try again. Still leaks with good tape? A grown-up reprints the tube (page 2: flow +5 %, slower walls).'
+  tgt: '- **Schwimmt gekippt?** Beide Kapseln nach unten schieben, bevor der Deckel draufkommt. Gekippt zählt als schwimmt.
+
+    - **Eine Kapsel fühlt sich nass an, oder ihre Kappe bewegt sich beim Ziehen?** Hör auf. Gib die Kapsel dem Erwachsenen. (Leises Klappern sind die Münzen: in Ordnung.)
+
+    - **Blasen am Rohr?** Unter Wasser sanft klopfen.
+
+    - **Deckel drin, aber es schwimmt?** Zu leicht. Erwachsene wiegen (etwa 160 g) und füllen neue Kapseln mit mehr Münzen.
+
+    - **9–12: Zahlen passen nicht zum Ergebnis?** Genau am Deckelrand, auf Augenhöhe lesen. Waage auf 0? Neu wiegen.
+
+    - **Wasser im Rohr, oder es schwimmt knapp, sinkt dann?** Heraus, leeren, trocknen, neue Runde Band, rundum flach. Noch einmal. Trotz gutem Band undicht? Erwachsene drucken neu (S. 2: Fluss +5 %, langsamere Wände).'
+  note: 'condensed to fit the page; rev: lid term'
+- id: s.p08.01
+  kind: para
+  src: 'Try it 3: can it stay in the middle?'
+  tgt: 'Versuch 3: Bleibt es in der Mitte?'
+- id: s.p08.02
+  kind: para
+  src: '**18.** Choose a mark: you choose the number!'
+  tgt: '**18.** Wähl eine Marke: Du bestimmst die Zahl!'
+- id: s.p08.03
+  kind: para
+  src: '**19.** Do steps 12 to 14 again.'
+  tgt: '**19.** Schritte 12 bis 14 noch einmal.'
+  note: condensed to fit the page
+- id: s.p08.04
+  kind: para
+  src: '**20.** Slide the cap edge to your mark. <span class="nw">(6–8:</span> a grown-up may set it.)'
+  tgt: '**20.** Deckelrand auf deine Marke. <span class="nw">(6–8:</span> Erwachsene dürfen einstellen.)'
+  note: condensed to fit the page
+- id: s.p08.05
+  kind: para
+  src: '**21.** Wrap new tape over the cap edge. A grown-up may help.'
+  tgt: '**21.** Neues Band über den Rand. Erwachsene dürfen helfen.'
+  note: condensed to fit the page
+- id: s.p08.06
+  kind: para
+  src: '**22.** Do steps 8 to 11 again.'
+  tgt: '**22.** Schritte 8 bis 11 noch einmal.'
+  note: condensed to fit the page
+- id: s.p08.07
+  kind: para
+  src: '**23.** Choose the next mark: a higher number or a lower one?'
+  tgt: '**23.** Nächste Marke: höher oder niedriger?'
+  note: condensed to fit the page
+- id: s.p08.08
+  kind: para
+  src: '<span class="reader">grown-up reads</span> to 6–8; 9–12 alone. Helper tip: ask "Did it stay in the middle?"'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> für 6–8; 9–12 allein. Tipp: „Blieb es in der Mitte?“'
+  note: condensed to fit the page
+- id: s.p08.09
+  kind: para
+  src: '**9–12:** You choose how far to move the cap each time. Move it 1, 2 or 5 small marks (2 ml each; scale on page 6). When the result changes, go back between the two marks. Test two marks twice each. The result is sinks or floats, not a number, so two tries check it.'
+  tgt: '**9–12:** Schieb den Deckel um 1, 2 oder 5 Striche (je 2 ml; S. 6). Ändert sich das Ergebnis, geh zwischen die zwei Marken. Teste jede zweimal: Das Ergebnis ist kein Wert, nur sinkt oder schwimmt.'
+  note: condensed to fit the page
+- id: s.p08.10
+  kind: para
+  src: '**Logbook** <span class="reader">ages 9–12</span> Say or write one row for every test. Read it at eye height.'
+  tgt: '**Forscherheft** <span class="reader">9–12 Jahre</span> Eine Zeile pro Test. Auf Augenhöhe ablesen.'
+  note: condensed to fit the page
+- id: s.p08.11
+  kind: para
+  src: '| mark at the cap edge (ml) | grams | my guess | what it did (sinks / floats / sinks slowly / floats slowly) |
+
+    |---|---|---|---|
+
+    | *Mira:* 142 | 160 g | sinks | sinks |
+
+    | | | | |
+
+    | | | | |
+
+    | | | | |
+
+    | | | | |
+
+    | | | | |
+
+    | | | | |'
+  tgt: '| Marke am Rand (ml) | Gramm | meine Vermutung | was es tat (sinkt / schwimmt / sinkt langsam / schwimmt langsam) |
+
+    |---|---|---|---|
+
+    | *Mira:* 142 | 160 g | sinkt | sinkt |
+
+    | | | | |
+
+    | | | | |
+
+    | | | | |
+
+    | | | | |
+
+    | | | | |
+
+    | | | | |'
+  note: condensed to fit the page
+- id: s.p08.12
+  kind: para
+  src: 'Under the table: It changes between ___ ml and ___ ml. My tube weighs ___ g.'
+  tgt: Wechsel zwischen ___ ml und ___ ml. Mein Rohr wiegt ___ g.
+  note: condensed to fit the page
+- id: s.p08.13
+  kind: para
+  src: '<p class="hunthelp"><b>If it doesn''t work:</b> <b>It goes down or up only slowly, then stops at the bottom or the top?</b> That is normal near the change-over. Write what it did at 15 (sinks slowly or floats slowly) and find the two marks where the result changes. More help: page 7.</p>'
+  tgt: '<p class="hunthelp"><b>Wenn es nicht klappt:</b> <b>Nur langsam hinab oder hinauf, dann unten oder oben?</b> Normal nahe am Wechsel. Notier, was es bei 15 tat (sinkt / schwimmt langsam); finde die zwei Wechsel-Marken. Hilfe: S. 7.</p>'
+  note: condensed to fit the page
+- id: s.p08.14
+  kind: title
+  src: What to expect
+  tgt: Was dich erwartet
+- id: s.p08.15
+  kind: para
+  src: 'The tube weighs about 160 g. Cap in: about 142 ml, it sinks fast. A tube that only just floats sinks after a few minutes if water creeps in under the tape. Model estimates, not a bench test. Other results: upside down below, for you only; the child finds them by testing.'
+  tgt: 'Das Rohr wiegt etwa 160 g. Deckel drin: etwa 142 ml, sinkt schnell. Knapp schwimmend sinkt es nach Minuten, wenn Wasser unters Band kriecht. Modellschätzungen, kein Labortest. Mehr: unten kopfüber, nur für dich; das Kind findet sie durch Ausprobieren.'
+  note: condensed to fit the page
+- id: s.p08.16
+  kind: para
+  src: '**Grown-up only.** Cap out at the top mark: about 180 ml, it floats with the top of the cap, about 1 cm, above the water. It changes between about 155 and 165 ml, near its grams; there it sinks or rises slowly (a few cm per second) and still ends at the bottom or the top within a second or two; it never stays still in the middle. One pod out (page 11): near 100 g, so it floats at every mark, even cap in. **At the top mark, but it sinks?** Water inside? Dry it, new tape. Cap edge on 180? Still sinks: weigh the dry tube; over about 170 g, fill new pods with fewer coins (glue dries overnight).'
+  tgt: '**Nur für Erwachsene.** Oberste Marke: etwa 180 ml, schwimmt, Deckel etwa 1 cm über Wasser. Wechsel bei etwa 155–165 ml (nahe den Gramm): langsam (ein paar cm pro Sekunde), in ein, zwei Sekunden unten oder oben; nie still. Eine Kapsel raus (S. 11): etwa 100 g, schwimmt immer. **Sinkt bei 180?** Trocknen, neues Band; Rand auf 180? Sonst trocken wiegen; über 170 g: neue Kapseln, weniger Münzen (Leim über Nacht).'
+  note: 'condensed to fit the page; rev: restored "weigh the dry tube" and "new pods" (grown-up fills new pods, never reopens)'
+- id: s.p11.01
+  kind: title
+  src: Mark your map
+  tgt: ''
+- id: s.p11.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Well done, explorer! In circle 8 on your big map, draw two little tubes. Draw one where it went with the cap in. Draw one where it went at the top mark. Saw it drift? Add an up-and-down arrow. Then colour Coil''s trail to circle 9. Say what you found. (9–12: write the two change-over marks.)'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Gut gemacht! Mal in Kreis 8 deiner großen Karte zwei kleine Rohre: eins, wo es mit Deckel drin hinging, eins, wo es an der obersten Marke hinging. Treiben gesehen? Auf-und-ab-Pfeil dazu. Dann Coils Spur bis Kreis 9 ausmalen. Sag, was du gefunden hast. (9–12: die zwei Wechsel-Marken aufschreiben.)'
+  note: condensed to fit the page
+- id: s.p11.03
+  kind: title
+  src: Why it works
+  tgt: ''
+- id: s.p11.04
+  kind: para
+  src: <span class="reader">6–8</span> Say your idea first. Then read.
+  tgt: <span class="reader">6–8</span> Sag zuerst deine Idee. Dann lies.
+- id: s.p11.05
+  kind: para
+  src: '**Same pods**, so the <span style="color:#b35900">**↓&nbsp;same weight**</span> pulls down at each mark. The **bigger tube** pushes more water aside: a <span style="color:#0b4f8a">**↑&nbsp;bigger push up**</span>.'
+  tgt: '**Gleiche Kapseln**, also zieht das <span style="color:#b35900">**↓&nbsp;gleiche Gewicht**</span> an jeder Marke nach unten. Das **größere Rohr** schiebt mehr Wasser zur Seite: ein <span style="color:#0b4f8a">**↑&nbsp;größerer Schub nach oben**</span>.'
+- id: s.p11.06
+  kind: para
+  src: '**9–12: Claim:** My tube ___ with the cap in and ___ at the top mark. **Evidence:** My tube weighs ___ g. It changed between ___ ml and ___ ml. *Mira:* "It sank cap in and floated at 180. 160 g; sank at 156 ml, floated at 162 ml." **Reasoning:** Look at your two change-over numbers and your grams. What do you notice? Write yours first: at ___ ml it sank because ___; at ___ ml it floated because ___.'
+  tgt: '**9–12: Behauptung:** Mein Rohr ___ mit Deckel drin und ___ an der obersten Marke. **Beleg:** Es wiegt ___ g, wechselte zwischen ___ ml und ___ ml. *Mira:* „Deckel drin sank es, bei 180 schwamm es. 160 g; sank bei 156 ml, schwamm bei 162 ml.“ **Begründung:** Vergleich deine zwei Wechsel-Zahlen mit deinen Gramm. Was fällt dir auf? Schreib zuerst deins: Bei ___ ml sank es, weil ___; bei ___ ml schwamm es, weil ___.'
+  note: 'condensed to fit the page; rev: restored "write yours first"'
+- id: s.p11.07
+  kind: para
+  src: '**Check your idea:** water pushes up as hard as the weight of the water the tube pushes aside. When the tube is all under water, that is about 1 g for every ml of its size. More grams than ml: it sinks; fewer: it floats. Near the mark where the ml equal the grams, it sinks or rises only slowly: nearly hover. To stay still, they must match to a tiny part of a gram.'
+  tgt: '**Prüf deine Idee:** Wasser drückt so stark hoch, wie das zur Seite geschobene Wasser wiegt. Ganz unter Wasser: etwa 1 g pro ml Größe. Mehr Gramm als ml: sinkt; weniger: schwimmt. Wo ml und Gramm fast gleich sind, sinkt oder steigt es nur langsam: fast schweben. Still bleiben hieße: gleich bis auf einen winzigen Bruchteil eines Gramms.'
+  note: condensed to fit the page
+- id: s.p11.08
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Try this too.** Pia: "What if we take one pod out?" Take pod 2 out. Cap in, then tape. Guess first: will it sink or float now? Then test. Pick any mark too.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Probier auch das.** Pia: „Und ohne eine Kapsel?“ Nimm Kapsel 2 heraus. Deckel drin, Band. Erst raten: sinkt oder schwimmt es? Dann testen, auch an einer beliebigen Marke.'
+  note: condensed to fit the page
+- id: s.p11.09
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Show someone.** Show it to someone you choose. A grown-up stays by the water. Set a mark. Ask them to guess float, hover or sink first. 9–12: show your table; say why the long tube floats.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Zeig es jemandem**, den du aussuchst. Ein Erwachsener bleibt am Wasser. Marke einstellen, zuerst raten lassen: schwimmt, schwebt oder sinkt. 9–12: Tabelle zeigen; sag, warum das lange Rohr schwimmt.'
+  note: condensed to fit the page
+- id: s.p12.01
+  kind: para
+  src: Floating in everyday life
+  tgt: Schwimmen im Alltag
+- id: s.p12.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Ship.** A steel ship is hollow and big. It pushes aside lots of water.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Schiff.** Ein Stahlschiff ist hohl und groß. Es schiebt viel Wasser zur Seite.
+- id: s.p12.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Fish.** Many fish have a small bag of air inside. More air makes the bag bigger, so the fish rises.
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Fisch.** Viele Fische haben eine kleine Luftblase. Mehr Luft macht sie größer: Der Fisch steigt.'
+  note: condensed to fit the page
+- id: s.p12.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Life jacket.** It makes you bigger but hardly heavier.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Schwimmweste.** Sie macht dich größer, aber kaum schwerer.
+- id: s.p12.05
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Submarine.** It lets water into its tanks to sink. Air pushes the water out to rise.
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **U-Boot.** Es lässt Wasser in seine Tanks und sinkt. Luft drückt das Wasser hinaus: Es steigt.'
+  note: condensed to fit the page
+- id: s.p12.06
+  kind: para
+  src: Find and count in the fountain picture!
+  tgt: Such und zähl im Brunnenbild!
+- id: s.p12.07
+  kind: para
+  src: How many float? How many sink? Can you find one that drifts in the middle? Count them and write the numbers.
+  tgt: Wie viele schwimmen, wie viele sinken? Treibt eins in der Mitte? Zähl und schreib die Zahlen auf.
+  note: condensed to fit the page
+- id: s.p12.08
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · Originalwerk der StemJourney-Mitwirkenden · Apache-2.0 · siehe NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: Teo, Pia and Mira at the rain barrel.
+  tgt: Teo, Pia und Mira an der Regentonne.
+- id: c.p01.pia
+  kind: bubble
+  src: A cork floats. A stone sinks.
+  tgt: Kork schwimmt. Stein sinkt.
+- id: c.p02.teo
+  kind: bubble
+  src: Yesterday it hovered in the middle.
+  tgt: Gestern schwebte es in der Mitte.
+- id: c.p02.teo.2
+  kind: bubble
+  src: Today it is on the bottom. It broke!
+  tgt: Heute liegt es am Boden. Kaputt!
+- id: c.p03.caption
+  kind: caption
+  src: Ines lifts the submarine out.
+  tgt: Ines hebt das U-Boot heraus.
+- id: c.p03.teo
+  kind: bubble
+  src: It is sealed. Nobody can open it.
+  tgt: Es ist dicht. Keiner kann es öffnen.
+- id: c.p03.mira
+  kind: bubble
+  src: It got too heavy.
+  tgt: Es wurde zu schwer.
+- id: c.p04.caption
+  kind: caption
+  src: 'Pia''s pockets: a ruler, a band, a little bottle.'
+  tgt: 'Pias Taschen: Lineal, Gummiband, Fläschchen.'
+- id: c.p04.pia
+  kind: bubble
+  src: Just in case!
+  tgt: Für alle Fälle!
+- id: c.p04.teo
+  kind: bubble
+  src: Can it hover again?
+  tgt: Kann es wieder schweben?
+- id: c.p05.caption
+  kind: caption
+  src: The Hum Room. Ines and Coil the snail wait.
+  tgt: Der Summraum. Ines und Coil warten.
+  note: condensed to fit the page
+- id: c.p05.ines
+  kind: bubble
+  src: Is it only the weight that decides?
+  tgt: Entscheidet nur das Gewicht?
+- id: c.p06.mira
+  kind: bubble
+  src: A balance goes down on the heavier side.
+  tgt: Eine Waage sinkt auf der schwereren Seite.
+- id: c.p07.caption
+  kind: caption
+  src: Ines prints a tube, a cap and two pods.
+  tgt: Ines druckt Rohr, Deckel, zwei Kapseln.
+  note: condensed to fit the page
+- id: c.p07.pia
+  kind: bubble
+  src: The cap slides. The tube gets longer!
+  tgt: Der Deckel gleitet. Rohr länger!
+  note: condensed to fit the page
+- id: c.p07.mira
+  kind: bubble
+  src: 'Fair test: same pods, only the cap moves.'
+  tgt: 'Fair: gleiche Kapseln, nur der Deckel wandert.'
+  note: condensed to fit the page
+- id: c.p08.fx
+  kind: fx
+  src: Plop!
+  tgt: ''
+- id: c.p08.teo
+  kind: bubble
+  src: 'Cap in: it sinks, like the submarine!'
+  tgt: 'Deckel drin: Es sinkt wie das U-Boot!'
+- id: c.p09.ines
+  kind: bubble
+  src: Now the cap goes to the top mark.
+  tgt: Jetzt Deckel zur obersten Marke.
+  note: condensed to fit the page
+- id: c.p09.ines.2
+  kind: bubble
+  src: What will the tube do?
+  tgt: Was macht das Rohr?
+- id: c.p09.teo
+  kind: bubble
+  src: Guess-then-Go!
+  tgt: Raten, dann los!
+- id: c.p10.pia
+  kind: bubble
+  src: 'My guess: it floats. Long boats float!'
+  tgt: 'Ich rate: Es schwimmt. Wie lange Boote!'
+  note: condensed to fit the page
+- id: c.p11.teo
+  kind: bubble
+  src: 'My guess: it hovers, like my submarine did!'
+  tgt: 'Ich rate: Es schwebt, wie mein U-Boot!'
+- id: c.p11.mira
+  kind: bubble
+  src: 'My guess: it sinks again.'
+  tgt: 'Ich rate: Es sinkt wieder.'
+- id: c.p11.mira.2
+  kind: bubble
+  src: Same pods, same weight.
+  tgt: Gleiche Kapseln, gleiches Gewicht.
+- id: c.p12.fx
+  kind: fx
+  src: Tap!
+  tgt: ''
+- id: c.p12.caption
+  kind: caption
+  src: Your turn!
+  tgt: Du bist dran!
+- id: c.p12.teo
+  kind: bubble
+  src: Go!
+  tgt: Los!
+- id: c.p13.fx
+  kind: fx
+  src: Bloop!
+  tgt: ''
+- id: c.p13.teo
+  kind: bubble
+  src: It floats!
+  tgt: Es schwimmt!
+- id: c.p13.pia
+  kind: bubble
+  src: Same pods. Longer tube.
+  tgt: Gleiche Kapseln. Längeres Rohr.
+- id: c.p14.ines
+  kind: bubble
+  src: What did it teach you?
+  tgt: Was hast du gelernt?
+- id: c.p14.mira
+  kind: bubble
+  src: The same weight can still float.
+  tgt: Gleiches Gewicht kann trotzdem schwimmen.
+- id: c.p14.mira.2
+  kind: bubble
+  src: I keep my wrong guess too.
+  tgt: Mein falsches Raten bleibt.
+  note: condensed to fit the page
+- id: c.p15.pia
+  kind: bubble
+  src: Why does it float now?
+  tgt: Warum schwimmt es jetzt?
+- id: c.p15.teo
+  kind: bubble
+  src: Tell us your idea first!
+  tgt: Sag uns zuerst deine Idee!
+- id: c.p16.caption
+  kind: caption
+  src: Mira tries a mark in the middle.
+  tgt: Mira probiert eine mittlere Marke.
+  note: condensed to fit the page
+- id: c.p16.teo
+  kind: bubble
+  src: Nearly hover! But it never stays still.
+  tgt: Fast schweben! Aber nie ganz still.
+- id: c.p17.caption
+  kind: caption
+  src: Later, the floating tube sinks.
+  tgt: Später sinkt das Rohr.
+  note: condensed to fit the page
+- id: c.p17.teo
+  kind: bubble
+  src: Water creeps under the tape!
+  tgt: Wasser kriecht unters Band!
+- id: c.p17.pia
+  kind: bubble
+  src: Heavier, but not bigger.
+  tgt: Schwerer, aber nicht größer.
+- id: c.p18.teo
+  kind: bubble
+  src: A crack! Water got in.
+  tgt: Ein Riss! Wasser ist drin.
+- id: c.p18.pia
+  kind: bubble
+  src: We can't make it lighter.
+  tgt: Leichter machen geht nicht.
+- id: c.p18.pia.2
+  kind: bubble
+  src: But we can make it bigger!
+  tgt: Aber größer machen schon!
+- id: c.p19.fx
+  kind: fx
+  src: Bloop!
+  tgt: ''
+- id: c.p19.caption
+  kind: caption
+  src: Pia's empty bottle is taped on. Ines lowers it in.
+  tgt: Pias leere Flasche ist angeklebt. Ines senkt sie ab.
+- id: c.p19.teo
+  kind: bubble
+  src: It floats!
+  tgt: Es schwimmt!
+- id: c.p20.caption
+  kind: caption
+  src: A bottle of water holds a plastic fish.
+  tgt: Ein Plastikfisch in einer Wasserflasche.
+  note: condensed to fit the page
+- id: c.p20.caption.2
+  kind: caption
+  src: 'Squeeze: the fish dives. Let go: it rises. How?'
+  tgt: 'Drücken: Der Fisch taucht. Loslassen: Er steigt. Wie?'
+- id: mark-the-map.mira
+  kind: bubble
+  src: Circle 8 is yours!
+  tgt: Kreis 8 gehört dir!
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: fig.activity.1
+  kind: label
+  src: How many?
+  tgt: Wie viele?
+- id: fig.activity.2
+  kind: label
+  src: 5 sink, 1 drifts
+  tgt: 5 sinken, 1 treibt
+- id: fig.activity.3
+  kind: label
+  src: 'Answers: 6 float,'
+  tgt: Lösung:|6 schwimmen,
+- id: fig.bom.1
+  kind: label
+  src: ×1 tube
+  tgt: ×1 Rohr
+- id: fig.bom.2
+  kind: label
+  src: ×1 cap
+  tgt: ×1 Deckel
+- id: fig.bom.3
+  kind: label
+  src: ×1 pod 1
+  tgt: ×1 Kapsel 1
+- id: fig.bom.4
+  kind: label
+  src: ×1 pod 2
+  tgt: ×1 Kapsel 2
+- id: fig.bom.5
+  kind: label
+  src: ×2 lid
+  tgt: ×2 Kappe
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: easy
+  tgt: ''
+- id: fig.facts.3
+  kind: label
+  src: 40 min (6–8) · 55 min (9–12)
+  tgt: 40 min (6–8) · 55 min (9–12)
+- id: fig.facts.4
+  kind: label
+  src: print 2.05 h, 68 g (model estimate)
+  tgt: Druck 2,05 h, 68 g (Modellschätzung)
+- id: fig.facts.5
+  kind: label
+  src: 'builds on: weighing, a fair test'
+  tgt: 'baut auf: Wiegen, fairer Test'
+- id: fig.facts.6
+  kind: label
+  src: 'grown-up: page 2, start the day before'
+  tgt: 'Erwachsene: S. 2, am Vortag'
+  note: 'r1fix: shortened, was clipped'
+- id: fig.facts.7
+  kind: label
+  src: Guess · Watch · Explain
+  tgt: Raten · Schauen · Erklären
+- id: fig.kit.1
+  kind: label
+  src: Needed
+  tgt: Benötigt
+- id: fig.kit.2
+  kind: label
+  src: coins,
+  tgt: Münzen,
+- id: fig.kit.3
+  kind: label
+  src: kitchen
+  tgt: Küchen-
+- id: fig.kit.4
+  kind: label
+  src: scale
+  tgt: waage
+- id: fig.kit.5
+  kind: label
+  src: clear
+  tgt: klares
+- id: fig.kit.6
+  kind: label
+  src: tape
+  tgt: ''
+- id: fig.kit.7
+  kind: label
+  src: white
+  tgt: Weiß-
+- id: fig.kit.8
+  kind: label
+  src: glue
+  tgt: leim
+- id: fig.kit.9
+  kind: label
+  src: cling
+  tgt: Frischhalte-
+  note: 'r1fix: Frischhaltefolie, one term with p02.06'
+- id: fig.kit.10
+  kind: label
+  src: film
+  tgt: folie
+- id: fig.kit.11
+  kind: label
+  src: paper
+  tgt: Papier
+- id: fig.kit.12
+  kind: label
+  src: water in
+  tgt: Wasser im
+- id: fig.kit.13
+  kind: label
+  src: the sink
+  tgt: Spülbecken
+- id: fig.kit.14
+  kind: label
+  src: Nice to have
+  tgt: Freiwillig
+- id: fig.kit.15
+  kind: label
+  src: pencil
+  tgt: ''
+- id: fig.kit.16
+  kind: label
+  src: markers
+  tgt: ''
+- id: fig.kit.17
+  kind: label
+  src: journey
+  tgt: Reise-
+- id: fig.kit.18
+  kind: label
+  src: map
+  tgt: Karte
+- id: fig.kit.19
+  kind: label
+  src: coloured
+  tgt: Bunt-
+- id: fig.kit.20
+  kind: label
+  src: pencils
+  tgt: stifte
+- id: fig.kit.21
+  kind: label
+  src: yoghurt
+  tgt: Joghurt-
+- id: fig.kit.22
+  kind: label
+  src: pots
+  tgt: becher
+- id: fig.scale.1
+  kind: label
+  src: cap
+  tgt: Deckel
+- id: fig.scale.2
+  kind: label
+  src: 1 mark = 2 ml
+  tgt: 1 Strich = 2 ml
+- id: fig.stamp.1
+  kind: label
+  src: Example
+  tgt: ''
+- id: fig.stamp.2
+  kind: label
+  src: Practise here
+  tgt: ''
+- id: fig.step-1.1
+  kind: label
+  src: ×1 pod 1
+  tgt: ×1 Kapsel 1
+- id: fig.step-2.1
+  kind: label
+  src: ×1 pod 2
+  tgt: ×1 Kapsel 2
+- id: fig.step-3.1
+  kind: label
+  src: ×1 cap
+  tgt: ×1 Deckel
+- id: fig.step-5.1
+  kind: label
+  src: ×1 tape
+  tgt: ×1 Band
+- id: fig.step-6.1
+  kind: label
+  src: ×1 kitchen scale
+  tgt: ×1 Küchenwaage
+- id: fig.try-11.1
+  kind: label
+  src: say it
+  tgt: sag es
+- id: fig.try-14.1
+  kind: label
+  src: ×1 paper
+  tgt: ×1 Papier
+- id: fig.try-19.1
+  kind: label
+  src: 12 to 14
+  tgt: 12 bis 14
+- id: fig.try-22.1
+  kind: label
+  src: 8 to 11
+  tgt: 8 bis 11
+- id: fig.why.1
+  kind: label
+  src: short tube
+  tgt: kurzes Rohr
+- id: fig.why.2
+  kind: label
+  src: long tube
+  tgt: langes Rohr

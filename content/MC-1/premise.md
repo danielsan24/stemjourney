@@ -1,0 +1,19 @@
+# MC-1 — Gear Teeth Count · premise
+
+**Arc 1, The Hum Room · week 2 · bands 6–8 and 9–12 · difficulty 1 · Core**
+
+**Before you choose:** session 40 min (6–8) / 50 min (9–12): story and guess 10, build 10, try it 10 (9–12: 18), why it works and story return 5 (9–12: 7), stamp 5. About 10 min of adult prep (check the fits straight after printing; on the day, remove strings and set the board on a flat table). Prints in about 2.2 h with 67 g of PLA (adult, the week before). From home: nothing is needed (HUMAN_DIRECTIVES 12; the gears' own arrows are the counting marks, no paper flag, no tape). Nice to have: a pencil (or the child says the results), tape (only if the knob falls out too easily), a yoghurt pot with cling film for the parts, and for pages 11–12 your big map (no big map yet? print the A3 journey map, `dist/pdf-a3/journey_map.pdf`, at A3 or on two A4 sheets taped together) and markers or coloured pencils. Nothing to buy. Builds on adventure 1 (Ines's rule "guess before you try", and checking the zero before counting). Missed adventure 1, or paused for a while? You can still do this one: every step is pictured. Essential: up to the Stamp; Try this too is optional; good pauses after the Build or after Try it. The knob comes back in adventure 3; the gears and pins in adventures 5, 6 and later.
+
+**Hook.** Pia brings her grandma's old hand whisk to the Hum Room, with her grandma's riddle: "How many spins for one turn?" Teo grabs the handle and whizzes it before anyone has guessed (Arc 1 Teo). Mira: "Too fast to count!" Inside the whisk, a big gear bites a small one.
+
+**Explorer's Question:** A big gear turns once. How many times does the small gear turn?
+
+**Prediction Moment.** Signora Ines's rule: guess first, then try (said in the comic: "Wait, Teo! Signora Ines says: guess first!"). Teo guesses the gears turn the same way, "like bike wheels". Mira writes a number (3) and hides it; she also guesses that "a middle gear will make it even faster". The 6–8 reader points to picture A (same way) or B (opposite way) and holds up 1, 2 or 3 fingers; the 9–12 reader writes a number with a reason, and says whether the middle gear will make it faster.
+
+**Expected failure and retry.** In Try it, Teo spins the knob so fast that nobody can count. Pia: "Slowly! Watch the small arrow." Mira: "Zero first: both arrows on their triangles!" Both arrows go on their start triangles, the knob turns once, slowly, and everyone counts the small arrow aloud: 3, and the opposite way. Then Mira's middle gear goes in (holes 45, T30, T15): still 3, only the direction changes. The 9–12 reader also tries the 30 gear turning the 15 (2 turns) and fills a 3-row table.
+
+**Story Return.** "Your count said 3." Pia counts the whisk's teeth first, 18 and 6: "That makes 3!", like the 45 and 15. Then Pia turns her grandma's whisk once, slowly, and Teo checks: the small gear goes round one, two, three (Teo watches it through his Looker). The riddle is solved with the children's own evidence: predict from the teeth, then confirm by counting. Mira's hidden 3 was right; her middle-gear guess was not. She starts to rub it out; Ines asks, "What did it teach you?", and Mira keeps both ("A middle gear changes the way": it changes the direction, not the number of turns). Teo laughs at his same-way guess. In Why it works, Mira shows her first Claim–Evidence–Reasoning (about last week's balance) before the 9–12 reader writes one for the gears.
+
+**Stamp Moment.** The child draws two gears with opposite arrows in circle 2 (9–12 may add "teeth 3 to 1"), shades Coil's trail to circle 3 (Coil arrives last, slowly), and shows the gears to someone they choose, who guesses first.
+
+**Next Pull.** In the lobby, Signora Rosa's wind-up bird sits still on its shelf. Teo: "Why did Signora Rosa's bird stop nodding?" Coil's antennae: "?"

@@ -1,0 +1,170 @@
+{
+ "exp": "FL-4",
+ "tier": "core",
+ "batch": 2,
+ "status": "passed",
+ "steps": {
+  "spec": "done",
+  "premise": "done",
+  "cad": "done",
+  "content": "todo",
+  "render": "done",
+  "gate": "deferred",
+  "panel": "passed"
+ },
+ "checksums": {
+  "pdf": "6402289003206a4706a817902b4cf6add55378a658099f7d66b7388d96fd82f9"
+ },
+ "stages": {
+  "spec": {
+   "state": "done",
+   "started_utc": "2026-12-03T20:18:37Z",
+   "ended_utc": "2026-12-03T20:39:13Z",
+   "by": "s1r5-FL-4",
+   "note": "version 5: one water post, thin (5 ml) vs wide (20 ml) hand syringe, 10 ml lift syringe, jug on the rails keeps it steady; 14 pages (ladder, 1 pt); light print planned 52 g / 1.8 h; model and expected.md rerun; SKELETON OK"
+  },
+  "contract": {
+   "state": "done",
+   "started_utc": "2026-12-03T20:18:37Z",
+   "ended_utc": "2026-12-03T20:39:13Z",
+   "by": "s1r5-FL-4",
+   "note": "version 5: one water post, thin (5 ml) vs wide (20 ml) hand syringe, 10 ml lift syringe, jug on the rails keeps it steady; 14 pages (ladder, 1 pt); light print planned 52 g / 1.8 h; model and expected.md rerun; SKELETON OK"
+  },
+  "script": {
+   "state": "done",
+   "started_utc": "2026-12-03T20:44:14Z",
+   "by": "s2b-r5-FL-4",
+   "ended_utc": "2026-12-03T20:55:36Z",
+   "note": "version 5 script: 14 pages, 20 panels, 21 steps; WORDCOUNT OK; SKELETON OK p2 249.3, p3 216.3, p7 241.5, p8 205.1, p9 196.1, p10 257.0 mm; contract checks 0 bad; science_statements split into short sentences"
+  },
+  "cad": {
+   "state": "done",
+   "started_utc": "2026-12-03T20:39:53Z",
+   "ended_utc": "2026-12-03T21:02:00Z",
+   "by": "s2a-r5-FL-4",
+   "note": "v5 stand (S/M/L holder bores, M default) + box; 64.5 g / 1.96 h light tier (model); 1 plate 220 and 180; A1 mini native fit; all asserts pass; tipping 1.94 N with jug, 0.2 N without"
+  },
+  "illustration": {
+   "state": "done",
+   "started_utc": "2026-12-04T07:50:17Z",
+   "ended_utc": "2026-12-04T08:25:31Z",
+   "by": "s3b-r5-FL-4",
+   "note": "28 technical figures from the v5 CAD (figures.json), 20 panels, cover, map, kit, facts, tiles, maze; nothing from v1 reused"
+  },
+  "render": {
+   "state": "done",
+   "started_utc": "2026-12-04T08:15:00Z",
+   "ended_utc": "2026-12-04T08:25:31Z",
+   "by": "s3b-r5-FL-4",
+   "note": "14 pages, check_pdf OK; oracle filled at render time (incl. bubble_high, printed g/h); precheck 2 FAIL: FK of script/contract words p13 science 6-8 (4.1) and p14 tiles (4.7)"
+  },
+  "precheck": {
+   "state": "done",
+   "started_utc": "2026-12-04T12:42:38Z",
+   "ended_utc": "2026-12-04T12:50:33Z",
+   "by": "s4-r5-FL-4",
+   "note": "stage 4: reading FAILs fixed (p13 6-8 science FK 2.8, p14 tiles FK 2.9); model.py dry-tube verdict wording; spec 6-8 one-try judgement re-checked at 83.0 %; pre-review: scissors in Needed, p11 caption moved to panel 15, Teo's syringe in his fists (panel 13), steps 16-17 scene/alt match the drawing (tube end up); PRECHECK PASS; log judges/logs/FL-4/prereview.md"
+  }
+ },
+ "cad_rev": {
+  "started_utc": "2026-11-30T15:58:41Z",
+  "ended_utc": "2026-11-30T16:32:09Z",
+  "by": "s2a2-FL-4"
+ },
+ "script_review_fix": {
+  "started_utc": "2026-11-30T16:34:15Z",
+  "ended_utc": "2026-11-30T16:49:46Z",
+  "by": "s2cfix-FL-4"
+ },
+ "v1": {
+  "stopped": "2026-11-30",
+  "why": "design too large for a 12-page booklet (pages 2, 7, 8 measured 170/117/28 mm short); not drawn, not judged",
+  "stages": {
+   "spec": {
+    "state": "done",
+    "started_utc": "2026-11-30T15:15:36Z",
+    "ended_utc": "2026-11-30T15:26:49Z",
+    "by": "s1-FL-4"
+   },
+   "contract": {
+    "state": "done",
+    "started_utc": "2026-11-30T15:15:36Z",
+    "ended_utc": "2026-11-30T15:26:49Z",
+    "by": "s1-FL-4"
+   },
+   "cad": {
+    "state": "done",
+    "started_utc": "2026-11-30T15:28:09Z",
+    "by": "s2a-FL-4",
+    "ended_utc": "2026-11-30T15:47:37Z"
+   },
+   "script": {
+    "state": "done",
+    "started_utc": "2026-11-30T15:28:09Z",
+    "ended_utc": "2026-11-30T15:35:54Z",
+    "by": "s2b-FL-4"
+   }
+  },
+  "logs": "judges/logs/FL-4/v1_*"
+ },
+ "run4_stage1_stop": {
+  "spec": {
+   "state": "stopped",
+   "started_utc": "2026-12-01T20:13:00Z",
+   "ended_utc": "2026-12-01T20:25:47Z",
+   "by": "s1r4-FL-4",
+   "note": "run 4 stage 1 STOPPED. Syringe lines (v1 to v3): after the hand lets go, the seal friction may hold about 15 to 53 kPa (model, assumed friction, not bench-tested); whether that is stored pressure under GUIDANCE 7.1 is the human's decision (Q-040). Open water (v4): its pressure stop came from the orchestrator's own wording (\"nothing presses on the water\"), stricter than GUIDANCE 7.1, so that is not a stop; but v4 is 109 g (cap 90 g), tips at 1.61 N (target 2.0 N) and is marginal in 130 mm jugs. No contract; pages not measured. contract.json is a stop record only. script.md and cad/ are version 1: do not build from them. Next: Q-040, then stage 1 again."
+  },
+  "contract": {
+   "state": "stopped",
+   "started_utc": "2026-12-01T20:13:00Z",
+   "ended_utc": "2026-12-01T20:25:47Z",
+   "by": "s1r4-FL-4",
+   "note": "run 4 stage 1 STOPPED. Syringe lines (v1 to v3): after the hand lets go, the seal friction may hold about 15 to 53 kPa (model, assumed friction, not bench-tested); whether that is stored pressure under GUIDANCE 7.1 is the human's decision (Q-040). Open water (v4): its pressure stop came from the orchestrator's own wording (\"nothing presses on the water\"), stricter than GUIDANCE 7.1, so that is not a stop; but v4 is 109 g (cap 90 g), tips at 1.61 N (target 2.0 N) and is marginal in 130 mm jugs. No contract; pages not measured. contract.json is a stop record only. script.md and cad/ are version 1: do not build from them. Next: Q-040, then stage 1 again."
+  }
+ },
+ "held_history": {
+  "reason": "run 4 stage 1 STOPPED. Syringe lines (v1 to v3): after the hand lets go, the seal friction may hold about 15 to 53 kPa (model, assumed friction, not bench-tested); whether that is stored pressure under GUIDANCE 7.1 is the human's decision (Q-040). Open water (v4): its pressure stop came from the orchestrator's own wording (\"nothing presses on the water\"), stricter than GUIDANCE 7.1, so that is not a stop; but v4 is 109 g (cap 90 g), tips at 1.61 N (target 2.0 N) and is marginal in 130 mm jugs. No contract; pages not measured. contract.json is a stop record only. script.md and cad/ are version 1: do not build from them. Next: Q-040, then stage 1 again.",
+  "previous": {
+   "utc": "2026-11-30T17:07Z",
+   "stage": "before stage 3 (nothing drawn, no PDF, never judged)",
+   "why": "v1 really does not fit 12 pages (page 2 needs 410 mm of 267). v2's draft page 2 would fit (243.8 mm, 8.7 % free) and missed only the 10 % target, but it still lacks required safety text (not measured) and tips at 0.22 N (worse than v1). CORRECTED 2026-11-30: an earlier note said neither design fits. Stability and leftover line pressure are not bench-tested.",
+   "next": "human decision Q-033: 14 pages, another design, or a smaller experiment"
+  },
+  "updated_utc": "2026-12-01T20:25:47Z",
+  "utc": "2026-11-30T17:07Z",
+  "stage": "before stage 3 (nothing drawn, no PDF, never judged)",
+  "why": "v1 really does not fit 12 pages (page 2 needs 410 mm of 267). v2's draft page 2 would fit (243.8 mm, 8.7 % free) and missed only the 10 % target, but it still lacks required safety text (not measured) and tips at 0.22 N (worse than v1). CORRECTED 2026-11-30: an earlier note said neither design fits. Stability and leftover line pressure are not bench-tested."
+ },
+ "pages": 14,
+ "passed": {
+  "round": 4,
+  "run": 5,
+  "date_utc": "2026-12-04T23:15Z",
+  "scores": {
+   "F": 5,
+   "L": 5,
+   "K": 4,
+   "D": 4,
+   "M": 4,
+   "Q": 5,
+   "A": 4,
+   "R": 4,
+   "B": 4,
+   "E": 4,
+   "H": 4,
+   "G": 5,
+   "C": 4,
+   "N": 4,
+   "P": 5
+  },
+  "pdf_sha256": "6402289003206a4706a817902b4cf6add55378a658099f7d66b7388d96fd82f9",
+  "note": "English PASSED in judge round 4 (F, L, P, Q, G 5; others 4). Localization not started: run-5 cutoff for new localization was Fri 23:00 CET."
+ },
+ "rework_r8": {
+  "source": "Q-053 (a), HUMAN_DIRECTIVES 31",
+  "what": "aquarium air tube 4/6 mm cut to 35 cm (was 3 x 5 mm silicone 50 cm); jug at most 16 cm with a food-tub fallback; no CAD change",
+  "checks": "closing check PASS (judges/logs/FL-4/closing_check_r8.md); round 5 K4 B3; round 6 B4 F5",
+  "status": "passed"
+ }
+}

@@ -1,0 +1,20 @@
+{"judge":"M","item":"LO-2","round":1,"score":4,"carried_from_round":null,
+ "evidence":[
+  "Mechanism correct and mechanistic: 'Each wheel changes once for every two changes of the wheel before it' -> worth 1, 2, 4, 8 (story.md Why it works p11; science p13); matches spec §12 statements and the 4-slot Geneva gearing in spec §8 (crank 1 pin, wheels 2 pins half a turn apart => wheel n+1 advances every second change of wheel n).",
+  "All numbers check: wheel 4 first 1 at turn 8; 1011 = 8+2+1 = 11; 1111 = 15; turn 16 rolls to 0000 (p10 What to expect, p12 panels 17 and 19); activity answer key 5=0101, 9=1001, 12=1100 (p14); one hand 0-31 on fingers (p14); stamp example dark-light-dark-light = 10 (p13).",
+  "Productive failure is physically right: start 0100 (wheel 3 on 1), +4 turns = 1000, so wheel 4 shows 1 at turn 4 (p11 panels 13-14; turn-0 row 0 0 1 0 0 and turn-1 row 0 1 0 1 correct).",
+  "No intention language in Why it works; Mira's 'twice as slow, not one slower' (p11 panel 16) corrects the additive misconception rather than seeding it.",
+  "'binary' and 'double' introduced on p13 are true statements of this apparatus; no false analogy in the science block.",
+  "p14 'Counting by twos in everyday life': fingers and phone photo tiles are binary examples; the car distance counter (base 10, rolls on after 9) and the clock (12 minute-hand turns per hour-hand turn) are true statements but are NOT counting by twos, so the heading misstates two of four real-world links.",
+  "p5 panel 8 draws the tin's dial as four boxes; spec §5 / premise and p12 panel 18 give a two-number-wheel dial set to '1 1'. A four-box dial invites entering 1011 directly and undercuts the need to convert to 11."
+ ],
+ "blocking_fixes":[
+  "content/LO-2/story.md page life (p14) half-title: change 'Counting by twos in everyday life' to 'Counting wheels in everyday life', or replace the clock tile (illustrations/life-clock.svg + its text) with a doubling/binary example and add 'counts in tens, not twos' to the distance-counter tile.",
+  "content/LO-2/illustrations comic-2.svg (p5 panel 8): draw the tin's dial with two number wheels (as on p12 panel 18), not four boxes."
+ ],
+ "non_blocking":[
+  "p11 panel 16: the turn-2 and turn-4 rows are partly hidden by Mira's card/bubble so they read '0 0 1' and '0 1 0' (three digits); move the card so all four digits show.",
+  "p13 'Why can four wheels not count to 16?': four wheels show 16 readings (0-15); consider 'not show 16' to avoid a count-of-states ambiguity.",
+  "p14 phone photo tile: 'long rows of 0s and 1s' is an acceptable simplification."
+ ],
+ "confidence":"high"}

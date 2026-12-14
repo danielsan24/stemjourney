@@ -1,0 +1,101 @@
+{
+ "exp": "MA-2",
+ "tier": "core",
+ "batch": 2,
+ "status": "passed",
+ "steps": {
+  "spec": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:27:27Z",
+   "ended_utc": "2026-11-27T07:41:23Z",
+   "by": "s1-MA-2"
+  },
+  "premise": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:27:27Z",
+   "ended_utc": "2026-11-27T07:41:23Z",
+   "by": "s1-MA-2"
+  },
+  "cad": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:42:48Z",
+   "ended_utc": "2026-11-27T07:56:22Z",
+   "by": "s2a-MA-2",
+   "grams": 32.3,
+   "hours": 1.06,
+   "note": "model estimate, not sliced; within_caps True; A1 mini native fit"
+  },
+  "content": "deferred",
+  "render": {
+   "state": "done",
+   "started_utc": "2026-11-27T08:03:00Z",
+   "ended_utc": "2026-11-27T08:28:28Z",
+   "by": "s3-MA-2",
+   "note": "12 pages A4, check_pdf OK"
+  },
+  "gate": "deferred",
+  "panel": {
+   "state": "passed",
+   "round": 4,
+   "ended_utc": "2026-11-27T12:55:25Z",
+   "scores": "F5 L5 K4 D4 M4 Q5(c3) A5(c3) R4 B4 E4 H4 G4 C4 N4 P4(c3)",
+   "note": "English panel passed in round 4 of 4 (expansion run 2026-11-27); open polish in release/GAPS.md"
+  },
+  "contract": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:27:27Z",
+   "ended_utc": "2026-11-27T07:41:23Z",
+   "by": "s1-MA-2"
+  },
+  "model": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:27:27Z",
+   "ended_utc": "2026-11-27T07:41:23Z",
+   "by": "s1-MA-2",
+   "verdict": "main effect clear (3.4)"
+  },
+  "script": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:42:48Z",
+   "ended_utc": "2026-11-27T07:54:45Z",
+   "by": "s2b-MA-2",
+   "note": "content/MA-2/script.md; wordcount OK; contract change: why_count_68/why_hole split into <=12-word sentences"
+  },
+  "illustration": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:57:26Z",
+   "ended_utc": "2026-11-27T08:28:28Z",
+   "by": "s3-MA-2",
+   "note": "22 panels; figures from the as-built meshes (cadfig.py); figures.json 22 entries"
+  },
+  "prereview": {
+   "state": "done",
+   "by": "pr-MA-2",
+   "note": "stage 4 pre-review fixes; see judges/logs/MA-2/prereview.md"
+  },
+  "fix_r1": {
+   "state": "done",
+   "started_utc": "2026-11-27T08:49:27Z",
+   "ended_utc": "2026-11-27T11:47:25Z",
+   "by": "fx-MA-2-1",
+   "note": "84-row fix list; log judges/logs/MA-2/judge_log.md"
+  },
+  "fix_r2": {
+   "state": "done",
+   "started_utc": "2026-11-27T12:03:29Z",
+   "ended_utc": "2026-11-27T12:15:19Z",
+   "by": "fx-MA-2-2",
+   "note": "judge round 2 fixes; 12 pages; precheck PASS"
+  },
+  "fix_r3": {
+   "state": "done",
+   "started_utc": "2026-11-27T12:31:02Z",
+   "ended_utc": "2026-11-27T12:44:00Z",
+   "by": "fx-MA-2-3",
+   "note": "judge round 3 fixes (M1, M2, E11/G14, E12/R7, R8, N17, H13, B9); pages 2, 8, 9, 10, 11; 12 pages; precheck PASS"
+  }
+ },
+ "checksums": {
+  "pdf": "82b512f1c719c902292c89279d3117a65ac2876535b2bda30d924e48d86a0010"
+ }
+}

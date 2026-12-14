@@ -1,0 +1,66 @@
+{
+ "img_min": 19.5,
+ "img_max": 39.0,
+ "spot_small": 2.51,
+ "spot_big": 8.17,
+ "bright_ratio": 10.8,
+ "evidence": {
+  "picture_height_lid_1_mm_at_2m": 39.0,
+  "picture_height_lid_2_mm_at_2m": 39.0,
+  "spot_width_lid_1_mm": 2.51,
+  "spot_width_lid_2_mm": 8.17,
+  "brightness_lid_2_over_lid_1": 10.8,
+  "lid_1_contrast_rim_at_eye": 5.03,
+  "lid_1_contrast_eye_a_hand_away": 0.101
+ },
+ "cad": {
+  "s_hole_to_screen_mm": 65.0,
+  "hole_1_mm": 2.5,
+  "hole_2_mm": 8.0,
+  "eye_to_screen_mm": 77.7,
+  "back_half_angle_deg": 16.5,
+  "tube_outside_mm": 50.0,
+  "tube_inside_mm": 47.6,
+  "tube_length_mm": 63.8,
+  "lid_inside_mm": {
+   "M": 50.45,
+   "L": 50.65
+  },
+  "sleeve_inside_mm": {
+   "M": 50.65,
+   "L": 50.85
+  }
+ },
+ "planned": {
+  "s": 65.0,
+  "d_small_nom": 2.5,
+  "d_big_nom": 8.0,
+  "back_half_angle": 17.0
+ },
+ "profile_look": [
+  "aim at the window",
+  "rim round one eye, other eye covered",
+  "count to 20",
+  "upside-down picture"
+ ],
+ "science_truth_table": {
+  "why_upside_down": {
+   "lid_1": true,
+   "lid_2": true
+  },
+  "why_sharp": {
+   "lid_1": "spot about 2.5 mm (hole 2.5)",
+   "lid_2": "spot about 8.2 mm (hole 8.0)"
+  },
+  "why_bright": {
+   "lid_1": true,
+   "lid_2": "about 11 times"
+  },
+  "same_size": {
+   "lid_1": true,
+   "lid_2": true,
+   "note": "window_img = Hw s / o has no hole size in it"
+  }
+ },
+ "_note": "model estimate from model.py nominal values, s and holes from op_1.py; distances from the hole (the lid's outer face); picture height for a 1.2 m window 2 to 4 m away (step 5: four big steps). Not bench-tested."
+}

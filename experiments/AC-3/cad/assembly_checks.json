@@ -1,0 +1,1660 @@
+{
+ "fits": [
+  {
+   "joint": "skewer (3-4 mm) in a stand hole and a beam rail",
+   "class": "free, bought object",
+   "params": "SKEWER_HOLE_D 4.3; rail hole a 45-degree teardrop (TEARDROP_FLAT 0.45)",
+   "nominal": 0.3,
+   "worst_tight": 0.15,
+   "worst_loose": 1.45,
+   "adjust": "loose: one turn of tape round the skewer; tight (over 4 mm): another skewer"
+  },
+  {
+   "joint": "string (up to 1.5 mm) through a beam hole",
+   "class": "free, bought object",
+   "params": "STRING_HOLE_D 2.0",
+   "nominal": 0.5,
+   "worst_tight": 0.35,
+   "worst_loose": 0.65,
+   "adjust": "none (the test fit pushes one string through)"
+  },
+  {
+   "joint": "string loop in a bob's hook slot",
+   "class": "free, bought object",
+   "params": "HOOK_W 2.5",
+   "nominal": 1.0,
+   "worst_tight": 0.85,
+   "worst_loose": 1.15,
+   "adjust": "none"
+  },
+  {
+   "joint": "M8 washer hole on the heavy bob's peg",
+   "class": "free, bought object",
+   "params": "PEG_D = WASHER_ID 8.4 - PEG_CLR 0.4",
+   "nominal": 0.4,
+   "worst_tight": 0.25,
+   "worst_loose": 0.55,
+   "adjust": "none (washers centred to 0.2 mm a side)"
+  },
+  {
+   "joint": "M8 washer in the heavy bob's pocket (across)",
+   "class": "free, bought object",
+   "params": "POCKET_D = WASHER_OD 16 + POCKET_CLR 0.8",
+   "nominal": 0.8,
+   "worst_tight": 0.65,
+   "worst_loose": 0.95,
+   "adjust": "none"
+  },
+  {
+   "joint": "two M8 washers in the pocket (height)",
+   "class": "free, bought object",
+   "params": "POCKET_H = 2 x 1.8 + POCKET_SPARE 0.2",
+   "nominal": 0.2,
+   "worst_tight": 0.05,
+   "worst_loose": 0.35,
+   "adjust": "none; the nozzle passes 0.2 mm or more over the washers"
+  },
+  {
+   "joint": "gauge check hole: a skewer thinner than 3 mm slides through",
+   "class": "go / no-go",
+   "params": "CHECK_HOLE_D 3.0",
+   "nominal": 0.0,
+   "worst_tight": -0.15,
+   "worst_loose": 0.15,
+   "adjust": "at +0.15 a skewer of 3.0-3.15 mm may also pass: then use a thicker one"
+  },
+  {
+   "joint": "beam half between the stands (along the row)",
+   "class": "free",
+   "params": "BEAM_END_CLR 0.25 per half",
+   "nominal": 0.5,
+   "worst_tight": 0.2,
+   "worst_loose": 0.8,
+   "adjust": "tape flags on the skewer ends hold the stands against the halves"
+  }
+ ],
+ "checks": [
+  {
+   "check": "skewer_fits",
+   "ok": true,
+   "detail": "4.0 mm skewer in a 4.3 hole: 0.30 mm (worst 0.15)"
+  },
+  {
+   "check": "string_hole",
+   "ok": true,
+   "detail": "1.5 mm string in a 2.0 hole"
+  },
+  {
+   "check": "hook_slot",
+   "ok": true,
+   "detail": "1.5 mm string in a 2.5 slot"
+  },
+  {
+   "check": "peg_fit",
+   "ok": true,
+   "detail": "peg 8.0 in an 8.4 hole"
+  },
+  {
+   "check": "pocket_d",
+   "ok": true,
+   "detail": "pocket 16.8 for a 16.0 washer"
+  },
+  {
+   "check": "pocket_h",
+   "ok": true,
+   "detail": "pocket 3.8000000000000003 for 2 x 1.8 (worst 0.05)"
+  },
+  {
+   "check": "beam_between_stands",
+   "ok": true,
+   "detail": "two halves fit between the stands at the worst tolerance (0.1 mm squeeze at most)"
+  },
+  {
+   "check": "stand_hole_-25",
+   "ok": true,
+   "detail": "stand skewer hole open at y = -25.0, 161.47 mm above the table"
+  },
+  {
+   "check": "rail_hole_-25_-104",
+   "ok": true,
+   "detail": "rail hole along the half at x = -104.75"
+  },
+  {
+   "check": "rail_hole_-25_-50",
+   "ok": true,
+   "detail": "rail hole along the half at x = -50.0"
+  },
+  {
+   "check": "rail_hole_-25_-1",
+   "ok": true,
+   "detail": "rail hole along the half at x = -1.0"
+  },
+  {
+   "check": "stand_hole_25",
+   "ok": true,
+   "detail": "stand skewer hole open at y = 25.0, 161.47 mm above the table"
+  },
+  {
+   "check": "rail_hole_25_-104",
+   "ok": true,
+   "detail": "rail hole along the half at x = -104.75"
+  },
+  {
+   "check": "rail_hole_25_-50",
+   "ok": true,
+   "detail": "rail hole along the half at x = -50.0"
+  },
+  {
+   "check": "rail_hole_25_-1",
+   "ok": true,
+   "detail": "rail hole along the half at x = -1.0"
+  },
+  {
+   "check": "string_hole_1_-101.5",
+   "ok": true,
+   "detail": "string hole of bob 1 at x = -101.5"
+  },
+  {
+   "check": "string_hole_1_-73.5",
+   "ok": true,
+   "detail": "string hole of bob 1 at x = -73.5"
+  },
+  {
+   "check": "string_hole_2_-66.5",
+   "ok": true,
+   "detail": "string hole of bob 2 at x = -66.5"
+  },
+  {
+   "check": "string_hole_2_-38.5",
+   "ok": true,
+   "detail": "string hole of bob 2 at x = -38.5"
+  },
+  {
+   "check": "string_hole_3_-31.5",
+   "ok": true,
+   "detail": "string hole of bob 3 at x = -31.5"
+  },
+  {
+   "check": "string_hole_3_-3.5",
+   "ok": true,
+   "detail": "string hole of bob 3 at x = -3.5"
+  },
+  {
+   "check": "cleat_1A",
+   "ok": true,
+   "detail": "cleat 1A neck 6.0, cap 8.5"
+  },
+  {
+   "check": "cleat_1A_in_beam",
+   "ok": true,
+   "detail": "cleat cap inside the half's length"
+  },
+  {
+   "check": "cleat_1B",
+   "ok": true,
+   "detail": "cleat 1B neck 6.0, cap 8.5"
+  },
+  {
+   "check": "cleat_1B_in_beam",
+   "ok": true,
+   "detail": "cleat cap inside the half's length"
+  },
+  {
+   "check": "cleat_2A",
+   "ok": true,
+   "detail": "cleat 2A neck 6.0, cap 8.5"
+  },
+  {
+   "check": "cleat_2A_in_beam",
+   "ok": true,
+   "detail": "cleat cap inside the half's length"
+  },
+  {
+   "check": "cleat_2B",
+   "ok": true,
+   "detail": "cleat 2B neck 6.0, cap 8.5"
+  },
+  {
+   "check": "cleat_2B_in_beam",
+   "ok": true,
+   "detail": "cleat cap inside the half's length"
+  },
+  {
+   "check": "cleat_3A",
+   "ok": true,
+   "detail": "cleat 3A neck 6.0, cap 8.5"
+  },
+  {
+   "check": "cleat_3A_in_beam",
+   "ok": true,
+   "detail": "cleat cap inside the half's length"
+  },
+  {
+   "check": "cleat_3B",
+   "ok": true,
+   "detail": "cleat 3B neck 6.0, cap 8.5"
+  },
+  {
+   "check": "cleat_3B_in_beam",
+   "ok": true,
+   "detail": "cleat cap inside the half's length"
+  },
+  {
+   "check": "web_under_gauge",
+   "ok": true,
+   "detail": "solid web under the gauge's top edge (y -5.5..-3.5) along the whole half"
+  },
+  {
+   "check": "bob_middle_hole",
+   "ok": true,
+   "detail": "middle hole open"
+  },
+  {
+   "check": "bob_seat",
+   "ok": true,
+   "detail": "seat (slot top) 13.50 mm above the middle hole"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (-0.2, 11.8)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (5.3, 9.7)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (0.5, 11.5)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (6.0, 9.9)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (1.2, 11.3)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (6.8, 10.1)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (1.8, 11.0)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (7.6, 10.3)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (2.5, 10.8)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (8.3, 10.5)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (3.2, 10.5)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (9.1, 10.7)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (3.9, 10.3)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (9.8, 10.9)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (4.6, 10.0)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (10.6, 11.1)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (5.3, 9.7)"
+  },
+  {
+   "check": "bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (11.3, 11.3)"
+  },
+  {
+   "check": "bob_d_eye",
+   "ok": true,
+   "detail": "string middle 13.00 mm above the middle hole (model D_EYE 13.0)"
+  },
+  {
+   "check": "bob_hook_lip",
+   "ok": true,
+   "detail": "to come off, the string must go 2.05 mm down from the seat to the dip; the rim exit (11.74) is lower than the seat (12.25), so the bob's weight keeps the loop in the seat"
+  },
+  {
+   "check": "heavy_bob_middle_hole",
+   "ok": true,
+   "detail": "middle hole open"
+  },
+  {
+   "check": "heavy_bob_seat",
+   "ok": true,
+   "detail": "seat (slot top) 13.50 mm above the middle hole"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (-0.2, 11.8)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (5.3, 9.8)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (0.5, 11.5)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (6.0, 9.9)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (1.2, 11.3)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (6.8, 10.1)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (1.8, 11.0)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (7.6, 10.3)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (2.5, 10.8)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (8.3, 10.5)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (3.2, 10.5)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (9.1, 10.7)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (3.9, 10.3)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (9.8, 10.9)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (4.6, 10.0)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (10.6, 11.1)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (5.3, 9.8)"
+  },
+  {
+   "check": "heavy_bob_slot_path",
+   "ok": true,
+   "detail": "slot open at (11.3, 11.3)"
+  },
+  {
+   "check": "heavy_bob_d_eye",
+   "ok": true,
+   "detail": "string middle 13.00 mm above the middle hole (model D_EYE 13.0)"
+  },
+  {
+   "check": "heavy_bob_hook_lip",
+   "ok": true,
+   "detail": "to come off, the string must go 2.05 mm down from the seat to the dip; the rim exit (11.74) is lower than the seat (12.25), so the bob's weight keeps the loop in the seat"
+  },
+  {
+   "check": "hb_pocket",
+   "ok": true,
+   "detail": "pocket ring open round the peg"
+  },
+  {
+   "check": "hb_sealed",
+   "ok": true,
+   "detail": "floor 1.6, roof 1.6, outer wall and peg are solid: the washers are closed in"
+  },
+  {
+   "check": "hb_wall_slot_pocket",
+   "ok": true,
+   "detail": "wall between the hook slot and the washer pocket 1.83 mm"
+  },
+  {
+   "check": "hb_washers_captive",
+   "ok": true,
+   "detail": "the only opening into the pocket is a 1.0 mm slit into the middle hole: a 16 mm washer round the peg cannot pass it"
+  },
+  {
+   "check": "gauge_line_1",
+   "ok": true,
+   "detail": "line 1 cut 126.0 mm below the top edge, window open there"
+  },
+  {
+   "check": "gauge_line_2",
+   "ok": true,
+   "detail": "line 2 cut 109.5 mm below the top edge, window open there"
+  },
+  {
+   "check": "gauge_line_3",
+   "ok": true,
+   "detail": "line 3 cut 96.0 mm below the top edge, window open there"
+  },
+  {
+   "check": "gauge_line_4",
+   "ok": true,
+   "detail": "line 4 cut 84.5 mm below the top edge, window open there"
+  },
+  {
+   "check": "gauge_line_5",
+   "ok": true,
+   "detail": "line 5 cut 75.5 mm below the top edge, window open there"
+  },
+  {
+   "check": "gauge_line_6",
+   "ok": true,
+   "detail": "line 6 cut 67.0 mm below the top edge, window open there"
+  },
+  {
+   "check": "gauge_check_hole",
+   "ok": true,
+   "detail": "check hole open"
+  },
+  {
+   "check": "gauge_top_edge",
+   "ok": true,
+   "detail": "straight, solid top edge"
+  },
+  {
+   "check": "skewer_3.0_-25_beam_A",
+   "ok": true,
+   "detail": "skewer 3.0 mm clear of beam_A (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_3.0_-25_beam_B",
+   "ok": true,
+   "detail": "skewer 3.0 mm clear of beam_B (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_3.0_-25_stand_L",
+   "ok": true,
+   "detail": "skewer 3.0 mm clear of stand_L (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_3.0_-25_stand_R",
+   "ok": true,
+   "detail": "skewer 3.0 mm clear of stand_R (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_3.0_25_beam_A",
+   "ok": true,
+   "detail": "skewer 3.0 mm clear of beam_A (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_3.0_25_beam_B",
+   "ok": true,
+   "detail": "skewer 3.0 mm clear of beam_B (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_3.0_25_stand_L",
+   "ok": true,
+   "detail": "skewer 3.0 mm clear of stand_L (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_3.0_25_stand_R",
+   "ok": true,
+   "detail": "skewer 3.0 mm clear of stand_R (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_4.0_-25_beam_A",
+   "ok": true,
+   "detail": "skewer 4.0 mm clear of beam_A (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_4.0_-25_beam_B",
+   "ok": true,
+   "detail": "skewer 4.0 mm clear of beam_B (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_4.0_-25_stand_L",
+   "ok": true,
+   "detail": "skewer 4.0 mm clear of stand_L (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_4.0_-25_stand_R",
+   "ok": true,
+   "detail": "skewer 4.0 mm clear of stand_R (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_4.0_25_beam_A",
+   "ok": true,
+   "detail": "skewer 4.0 mm clear of beam_A (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_4.0_25_beam_B",
+   "ok": true,
+   "detail": "skewer 4.0 mm clear of beam_B (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_4.0_25_stand_L",
+   "ok": true,
+   "detail": "skewer 4.0 mm clear of stand_L (overlap 0.000 mm3)"
+  },
+  {
+   "check": "skewer_4.0_25_stand_R",
+   "ok": true,
+   "detail": "skewer 4.0 mm clear of stand_R (overlap 0.000 mm3)"
+  },
+  {
+   "check": "frame_beam_A_beam_B",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "frame_beam_A_stand_L",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "frame_beam_A_stand_R",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "frame_beam_B_stand_L",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "frame_beam_B_stand_R",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "frame_stand_L_stand_R",
+   "ok": true,
+   "detail": "overlap 0.000 mm3"
+  },
+  {
+   "check": "bob1_rest_stands",
+   "ok": true,
+   "detail": "bob 1 rest: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob1_rest_beams",
+   "ok": true,
+   "detail": "bob 1 rest: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob1_rest_table",
+   "ok": true,
+   "detail": "bob 1 rest: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob2_rest_stands",
+   "ok": true,
+   "detail": "bob 2 rest: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob2_rest_beams",
+   "ok": true,
+   "detail": "bob 2 rest: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob2_rest_table",
+   "ok": true,
+   "detail": "bob 2 rest: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob3_rest_stands",
+   "ok": true,
+   "detail": "bob 3 rest: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob3_rest_beams",
+   "ok": true,
+   "detail": "bob 3 rest: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob3_rest_table",
+   "ok": true,
+   "detail": "bob 3 rest: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob4_rest_stands",
+   "ok": true,
+   "detail": "bob 4 rest: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob4_rest_beams",
+   "ok": true,
+   "detail": "bob 4 rest: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob4_rest_table",
+   "ok": true,
+   "detail": "bob 4 rest: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob5_rest_stands",
+   "ok": true,
+   "detail": "bob 5 rest: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob5_rest_beams",
+   "ok": true,
+   "detail": "bob 5 rest: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob5_rest_table",
+   "ok": true,
+   "detail": "bob 5 rest: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob6_rest_stands",
+   "ok": true,
+   "detail": "bob 6 rest: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob6_rest_beams",
+   "ok": true,
+   "detail": "bob 6 rest: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob6_rest_table",
+   "ok": true,
+   "detail": "bob 6 rest: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bobs_1_2_rest",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_2_3_rest",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_3_4_rest",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_4_5_rest",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_5_6_rest",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bob1_ruler start, pushed back 20 mm_stands",
+   "ok": true,
+   "detail": "bob 1 ruler start, pushed back 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob1_ruler start, pushed back 20 mm_beams",
+   "ok": true,
+   "detail": "bob 1 ruler start, pushed back 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob1_ruler start, pushed back 20 mm_table",
+   "ok": true,
+   "detail": "bob 1 ruler start, pushed back 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob2_ruler start, pushed back 20 mm_stands",
+   "ok": true,
+   "detail": "bob 2 ruler start, pushed back 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob2_ruler start, pushed back 20 mm_beams",
+   "ok": true,
+   "detail": "bob 2 ruler start, pushed back 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob2_ruler start, pushed back 20 mm_table",
+   "ok": true,
+   "detail": "bob 2 ruler start, pushed back 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob3_ruler start, pushed back 20 mm_stands",
+   "ok": true,
+   "detail": "bob 3 ruler start, pushed back 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob3_ruler start, pushed back 20 mm_beams",
+   "ok": true,
+   "detail": "bob 3 ruler start, pushed back 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob3_ruler start, pushed back 20 mm_table",
+   "ok": true,
+   "detail": "bob 3 ruler start, pushed back 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob4_ruler start, pushed back 20 mm_stands",
+   "ok": true,
+   "detail": "bob 4 ruler start, pushed back 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob4_ruler start, pushed back 20 mm_beams",
+   "ok": true,
+   "detail": "bob 4 ruler start, pushed back 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob4_ruler start, pushed back 20 mm_table",
+   "ok": true,
+   "detail": "bob 4 ruler start, pushed back 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob5_ruler start, pushed back 20 mm_stands",
+   "ok": true,
+   "detail": "bob 5 ruler start, pushed back 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob5_ruler start, pushed back 20 mm_beams",
+   "ok": true,
+   "detail": "bob 5 ruler start, pushed back 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob5_ruler start, pushed back 20 mm_table",
+   "ok": true,
+   "detail": "bob 5 ruler start, pushed back 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob6_ruler start, pushed back 20 mm_stands",
+   "ok": true,
+   "detail": "bob 6 ruler start, pushed back 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob6_ruler start, pushed back 20 mm_beams",
+   "ok": true,
+   "detail": "bob 6 ruler start, pushed back 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob6_ruler start, pushed back 20 mm_table",
+   "ok": true,
+   "detail": "bob 6 ruler start, pushed back 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bobs_1_2_ruler start, pushed back 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_2_3_ruler start, pushed back 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_3_4_ruler start, pushed back 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_4_5_ruler start, pushed back 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_5_6_ruler start, pushed back 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bob1_swing forward 20 mm_stands",
+   "ok": true,
+   "detail": "bob 1 swing forward 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob1_swing forward 20 mm_beams",
+   "ok": true,
+   "detail": "bob 1 swing forward 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob1_swing forward 20 mm_table",
+   "ok": true,
+   "detail": "bob 1 swing forward 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob2_swing forward 20 mm_stands",
+   "ok": true,
+   "detail": "bob 2 swing forward 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob2_swing forward 20 mm_beams",
+   "ok": true,
+   "detail": "bob 2 swing forward 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob2_swing forward 20 mm_table",
+   "ok": true,
+   "detail": "bob 2 swing forward 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob3_swing forward 20 mm_stands",
+   "ok": true,
+   "detail": "bob 3 swing forward 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob3_swing forward 20 mm_beams",
+   "ok": true,
+   "detail": "bob 3 swing forward 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob3_swing forward 20 mm_table",
+   "ok": true,
+   "detail": "bob 3 swing forward 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob4_swing forward 20 mm_stands",
+   "ok": true,
+   "detail": "bob 4 swing forward 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob4_swing forward 20 mm_beams",
+   "ok": true,
+   "detail": "bob 4 swing forward 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob4_swing forward 20 mm_table",
+   "ok": true,
+   "detail": "bob 4 swing forward 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob5_swing forward 20 mm_stands",
+   "ok": true,
+   "detail": "bob 5 swing forward 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob5_swing forward 20 mm_beams",
+   "ok": true,
+   "detail": "bob 5 swing forward 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob5_swing forward 20 mm_table",
+   "ok": true,
+   "detail": "bob 5 swing forward 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob6_swing forward 20 mm_stands",
+   "ok": true,
+   "detail": "bob 6 swing forward 20 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob6_swing forward 20 mm_beams",
+   "ok": true,
+   "detail": "bob 6 swing forward 20 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob6_swing forward 20 mm_table",
+   "ok": true,
+   "detail": "bob 6 swing forward 20 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bobs_1_2_swing forward 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_2_3_swing forward 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_3_4_swing forward 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_4_5_swing forward 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_5_6_swing forward 20 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bob1_Teo's start, pulled 60 mm towards the child_stands",
+   "ok": true,
+   "detail": "bob 1 Teo's start, pulled 60 mm towards the child: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob1_Teo's start, pulled 60 mm towards the child_beams",
+   "ok": true,
+   "detail": "bob 1 Teo's start, pulled 60 mm towards the child: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob1_Teo's start, pulled 60 mm towards the child_table",
+   "ok": true,
+   "detail": "bob 1 Teo's start, pulled 60 mm towards the child: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob2_Teo's start, pulled 60 mm towards the child_stands",
+   "ok": true,
+   "detail": "bob 2 Teo's start, pulled 60 mm towards the child: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob2_Teo's start, pulled 60 mm towards the child_beams",
+   "ok": true,
+   "detail": "bob 2 Teo's start, pulled 60 mm towards the child: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob2_Teo's start, pulled 60 mm towards the child_table",
+   "ok": true,
+   "detail": "bob 2 Teo's start, pulled 60 mm towards the child: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob3_Teo's start, pulled 60 mm towards the child_stands",
+   "ok": true,
+   "detail": "bob 3 Teo's start, pulled 60 mm towards the child: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob3_Teo's start, pulled 60 mm towards the child_beams",
+   "ok": true,
+   "detail": "bob 3 Teo's start, pulled 60 mm towards the child: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob3_Teo's start, pulled 60 mm towards the child_table",
+   "ok": true,
+   "detail": "bob 3 Teo's start, pulled 60 mm towards the child: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob4_Teo's start, pulled 60 mm towards the child_stands",
+   "ok": true,
+   "detail": "bob 4 Teo's start, pulled 60 mm towards the child: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob4_Teo's start, pulled 60 mm towards the child_beams",
+   "ok": true,
+   "detail": "bob 4 Teo's start, pulled 60 mm towards the child: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob4_Teo's start, pulled 60 mm towards the child_table",
+   "ok": true,
+   "detail": "bob 4 Teo's start, pulled 60 mm towards the child: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob5_Teo's start, pulled 60 mm towards the child_stands",
+   "ok": true,
+   "detail": "bob 5 Teo's start, pulled 60 mm towards the child: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob5_Teo's start, pulled 60 mm towards the child_beams",
+   "ok": true,
+   "detail": "bob 5 Teo's start, pulled 60 mm towards the child: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob5_Teo's start, pulled 60 mm towards the child_table",
+   "ok": true,
+   "detail": "bob 5 Teo's start, pulled 60 mm towards the child: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob6_Teo's start, pulled 60 mm towards the child_stands",
+   "ok": true,
+   "detail": "bob 6 Teo's start, pulled 60 mm towards the child: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob6_Teo's start, pulled 60 mm towards the child_beams",
+   "ok": true,
+   "detail": "bob 6 Teo's start, pulled 60 mm towards the child: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob6_Teo's start, pulled 60 mm towards the child_table",
+   "ok": true,
+   "detail": "bob 6 Teo's start, pulled 60 mm towards the child: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bobs_1_2_Teo's start, pulled 60 mm towards the child",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_2_3_Teo's start, pulled 60 mm towards the child",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_3_4_Teo's start, pulled 60 mm towards the child",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_4_5_Teo's start, pulled 60 mm towards the child",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_5_6_Teo's start, pulled 60 mm towards the child",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bob1_Teo's swing back 60 mm_stands",
+   "ok": true,
+   "detail": "bob 1 Teo's swing back 60 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob1_Teo's swing back 60 mm_beams",
+   "ok": true,
+   "detail": "bob 1 Teo's swing back 60 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob1_Teo's swing back 60 mm_table",
+   "ok": true,
+   "detail": "bob 1 Teo's swing back 60 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob2_Teo's swing back 60 mm_stands",
+   "ok": true,
+   "detail": "bob 2 Teo's swing back 60 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob2_Teo's swing back 60 mm_beams",
+   "ok": true,
+   "detail": "bob 2 Teo's swing back 60 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob2_Teo's swing back 60 mm_table",
+   "ok": true,
+   "detail": "bob 2 Teo's swing back 60 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob3_Teo's swing back 60 mm_stands",
+   "ok": true,
+   "detail": "bob 3 Teo's swing back 60 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob3_Teo's swing back 60 mm_beams",
+   "ok": true,
+   "detail": "bob 3 Teo's swing back 60 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob3_Teo's swing back 60 mm_table",
+   "ok": true,
+   "detail": "bob 3 Teo's swing back 60 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob4_Teo's swing back 60 mm_stands",
+   "ok": true,
+   "detail": "bob 4 Teo's swing back 60 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob4_Teo's swing back 60 mm_beams",
+   "ok": true,
+   "detail": "bob 4 Teo's swing back 60 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob4_Teo's swing back 60 mm_table",
+   "ok": true,
+   "detail": "bob 4 Teo's swing back 60 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob5_Teo's swing back 60 mm_stands",
+   "ok": true,
+   "detail": "bob 5 Teo's swing back 60 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob5_Teo's swing back 60 mm_beams",
+   "ok": true,
+   "detail": "bob 5 Teo's swing back 60 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob5_Teo's swing back 60 mm_table",
+   "ok": true,
+   "detail": "bob 5 Teo's swing back 60 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bob6_Teo's swing back 60 mm_stands",
+   "ok": true,
+   "detail": "bob 6 Teo's swing back 60 mm: overlap with stands 0.000 mm3"
+  },
+  {
+   "check": "bob6_Teo's swing back 60 mm_beams",
+   "ok": true,
+   "detail": "bob 6 Teo's swing back 60 mm: overlap with beams 0.000 mm3"
+  },
+  {
+   "check": "bob6_Teo's swing back 60 mm_table",
+   "ok": true,
+   "detail": "bob 6 Teo's swing back 60 mm: overlap with table 0.000 mm3"
+  },
+  {
+   "check": "bobs_1_2_Teo's swing back 60 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_2_3_Teo's swing back 60 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_3_4_Teo's swing back 60 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_4_5_Teo's swing back 60 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "bobs_5_6_Teo's swing back 60 mm",
+   "ok": true,
+   "detail": "neighbours clear (0.000 mm3)"
+  },
+  {
+   "check": "heavy_bob_0.0_stands",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing 0.0 mm, clear of stands"
+  },
+  {
+   "check": "heavy_bob_0.0_beams",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing 0.0 mm, clear of beams"
+  },
+  {
+   "check": "heavy_bob_0.0_table",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing 0.0 mm, clear of table"
+  },
+  {
+   "check": "heavy_bob_0.0_bob2",
+   "ok": true,
+   "detail": "heavy bob clear of bob 2"
+  },
+  {
+   "check": "heavy_bob_0.0_bob4",
+   "ok": true,
+   "detail": "heavy bob clear of bob 4"
+  },
+  {
+   "check": "heavy_bob_20.0_stands",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing 20.0 mm, clear of stands"
+  },
+  {
+   "check": "heavy_bob_20.0_beams",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing 20.0 mm, clear of beams"
+  },
+  {
+   "check": "heavy_bob_20.0_table",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing 20.0 mm, clear of table"
+  },
+  {
+   "check": "heavy_bob_20.0_bob2",
+   "ok": true,
+   "detail": "heavy bob clear of bob 2"
+  },
+  {
+   "check": "heavy_bob_20.0_bob4",
+   "ok": true,
+   "detail": "heavy bob clear of bob 4"
+  },
+  {
+   "check": "heavy_bob_-20.0_stands",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing -20.0 mm, clear of stands"
+  },
+  {
+   "check": "heavy_bob_-20.0_beams",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing -20.0 mm, clear of beams"
+  },
+  {
+   "check": "heavy_bob_-20.0_table",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing -20.0 mm, clear of table"
+  },
+  {
+   "check": "heavy_bob_-20.0_bob2",
+   "ok": true,
+   "detail": "heavy bob clear of bob 2"
+  },
+  {
+   "check": "heavy_bob_-20.0_bob4",
+   "ok": true,
+   "detail": "heavy bob clear of bob 4"
+  },
+  {
+   "check": "heavy_bob_60.0_stands",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing 60.0 mm, clear of stands"
+  },
+  {
+   "check": "heavy_bob_60.0_beams",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing 60.0 mm, clear of beams"
+  },
+  {
+   "check": "heavy_bob_60.0_table",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing 60.0 mm, clear of table"
+  },
+  {
+   "check": "heavy_bob_60.0_bob2",
+   "ok": true,
+   "detail": "heavy bob clear of bob 2"
+  },
+  {
+   "check": "heavy_bob_60.0_bob4",
+   "ok": true,
+   "detail": "heavy bob clear of bob 4"
+  },
+  {
+   "check": "heavy_bob_-60.0_stands",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing -60.0 mm, clear of stands"
+  },
+  {
+   "check": "heavy_bob_-60.0_beams",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing -60.0 mm, clear of beams"
+  },
+  {
+   "check": "heavy_bob_-60.0_table",
+   "ok": true,
+   "detail": "heavy bob in place of bob 3, swing -60.0 mm, clear of table"
+  },
+  {
+   "check": "heavy_bob_-60.0_bob2",
+   "ok": true,
+   "detail": "heavy bob clear of bob 2"
+  },
+  {
+   "check": "heavy_bob_-60.0_bob4",
+   "ok": true,
+   "detail": "heavy bob clear of bob 4"
+  },
+  {
+   "check": "bob1_above_table",
+   "ok": true,
+   "detail": "bob 1's bottom 14.0 mm above the table"
+  },
+  {
+   "check": "bob_stand_gap",
+   "ok": true,
+   "detail": "bob 1 and bob 6 rims 2.5 mm from the stands' inner faces"
+  },
+  {
+   "check": "gauge_at_bob1",
+   "ok": true,
+   "detail": "gauge in front of bob 1: touches nothing"
+  },
+  {
+   "check": "gauge_top_on_beam_1",
+   "ok": true,
+   "detail": "the gauge's top edge meets the beam's underside"
+  },
+  {
+   "check": "gauge_line_hole_1",
+   "ok": true,
+   "detail": "line 1 crosses bob 1's middle hole in the window"
+  },
+  {
+   "check": "gauge_at_bob2",
+   "ok": true,
+   "detail": "gauge in front of bob 2: touches nothing"
+  },
+  {
+   "check": "gauge_top_on_beam_2",
+   "ok": true,
+   "detail": "the gauge's top edge meets the beam's underside"
+  },
+  {
+   "check": "gauge_line_hole_2",
+   "ok": true,
+   "detail": "line 2 crosses bob 2's middle hole in the window"
+  },
+  {
+   "check": "gauge_at_bob3",
+   "ok": true,
+   "detail": "gauge in front of bob 3: touches nothing"
+  },
+  {
+   "check": "gauge_top_on_beam_3",
+   "ok": true,
+   "detail": "the gauge's top edge meets the beam's underside"
+  },
+  {
+   "check": "gauge_line_hole_3",
+   "ok": true,
+   "detail": "line 3 crosses bob 3's middle hole in the window"
+  },
+  {
+   "check": "gauge_at_bob4",
+   "ok": true,
+   "detail": "gauge in front of bob 4: touches nothing"
+  },
+  {
+   "check": "gauge_top_on_beam_4",
+   "ok": true,
+   "detail": "the gauge's top edge meets the beam's underside"
+  },
+  {
+   "check": "gauge_line_hole_4",
+   "ok": true,
+   "detail": "line 4 crosses bob 4's middle hole in the window"
+  },
+  {
+   "check": "gauge_at_bob5",
+   "ok": true,
+   "detail": "gauge in front of bob 5: touches nothing"
+  },
+  {
+   "check": "gauge_top_on_beam_5",
+   "ok": true,
+   "detail": "the gauge's top edge meets the beam's underside"
+  },
+  {
+   "check": "gauge_line_hole_5",
+   "ok": true,
+   "detail": "line 5 crosses bob 5's middle hole in the window"
+  },
+  {
+   "check": "gauge_at_bob6",
+   "ok": true,
+   "detail": "gauge in front of bob 6: touches nothing"
+  },
+  {
+   "check": "gauge_top_on_beam_6",
+   "ok": true,
+   "detail": "the gauge's top edge meets the beam's underside"
+  },
+  {
+   "check": "gauge_line_hole_6",
+   "ok": true,
+   "detail": "line 6 crosses bob 6's middle hole in the window"
+  },
+  {
+   "check": "ruler_on the bob fronts",
+   "ok": true,
+   "detail": "250 mm ruler on the bob fronts: clear of the beams and the table (stands 0.0 mm3)"
+  },
+  {
+   "check": "ruler_pushed back 20 mm",
+   "ok": true,
+   "detail": "250 mm ruler pushed back 20 mm: clear of the beams and the table (stands 0.0 mm3)"
+  },
+  {
+   "check": "ruler_touches_all",
+   "ok": true,
+   "detail": "bob middles within 6.4 mm of the ruler's line (disc radius 16.0)"
+  },
+  {
+   "check": "model_beam_h",
+   "ok": true,
+   "detail": "beam line 156.00 mm above the table = model 156.0"
+  },
+  {
+   "check": "model_beam_h_err",
+   "ok": true,
+   "detail": "beam line [155.4, 156.6] within the model's +-4 mm"
+  },
+  {
+   "check": "model_k2",
+   "ok": true,
+   "detail": "bob's K2 63.7 mm2 against the model's flat disc 65.3"
+  },
+  {
+   "check": "lineup_on_cad",
+   "ok": true,
+   "detail": "line-up at 10 s with the CAD bob (K2) and the chamfer pivot: spread 0.032 of a swing"
+  },
+  {
+   "check": "tipping_margin_untaped",
+   "ok": true,
+   "detail": "untaped frame tips at 0.24 N at the skewers; the swinging bobs pull at most 0.089 N"
+  },
+  {
+   "check": "mass_sanity_beam_half",
+   "ok": true,
+   "detail": "beam_half: 10.9 g >= 0.25 x solid"
+  },
+  {
+   "check": "mass_sanity_bob",
+   "ok": true,
+   "detail": "bob: 2.5 g >= 0.25 x solid"
+  },
+  {
+   "check": "mass_sanity_gauge",
+   "ok": true,
+   "detail": "gauge: 4.3 g >= 0.25 x solid"
+  },
+  {
+   "check": "mass_sanity_heavy_bob",
+   "ok": true,
+   "detail": "heavy_bob: 3.8 g >= 0.25 x solid"
+  },
+  {
+   "check": "mass_sanity_stand",
+   "ok": true,
+   "detail": "stand: 9.9 g >= 0.25 x solid"
+  }
+ ],
+ "poses": [
+  {
+   "state": "rest",
+   "push_mm_at_middle": 0.0,
+   "ok": true
+  },
+  {
+   "state": "ruler start, pushed back 20 mm",
+   "push_mm_at_middle": 20.0,
+   "ok": true
+  },
+  {
+   "state": "swing forward 20 mm",
+   "push_mm_at_middle": -20.0,
+   "ok": true
+  },
+  {
+   "state": "Teo's start, pulled 60 mm towards the child",
+   "push_mm_at_middle": -60.0,
+   "ok": true
+  },
+  {
+   "state": "Teo's swing back 60 mm",
+   "push_mm_at_middle": 60.0,
+   "ok": true
+  }
+ ],
+ "hook": {
+  "bob": {
+   "seat_above_middle_mm": 13.5,
+   "string_middle_above_middle_mm": 13.0,
+   "lip_mm": 2.05,
+   "dip": [
+    5.5,
+    10.2
+   ],
+   "rim_exit": [
+    11.57,
+    11.74
+   ]
+  },
+  "heavy_bob": {
+   "seat_above_middle_mm": 13.5,
+   "string_middle_above_middle_mm": 13.0,
+   "lip_mm": 2.05,
+   "dip": [
+    5.5,
+    10.2
+   ],
+   "rim_exit": [
+    11.56,
+    11.74
+   ]
+  }
+ },
+ "heavy_bob": {
+  "how_sealed": "print pause: the pocket is printed open, the printer pauses before the layer at 5.6 mm, the grown-up drops two M8 washers on the peg, the print resumes and closes a 1.6 mm roof over them",
+  "pause_before_layer_mm": 5.6,
+  "pause_layer_number_at_0_2": 28,
+  "washer_top_max_mm": 5.2,
+  "roof_bottom_mm": 5.4,
+  "captive": "floor, roof, outer wall and peg are solid; a 1 mm slit joins the pocket to the middle hole (one connected solid); no washer can come out unless the part is broken"
+ },
+ "ruler": {
+  "tilt_deg": 18.6,
+  "span_middles_mm": 184.7,
+  "span_with_discs_mm": 216.7,
+  "line_dev_mm": 6.4,
+  "overlap_mm3": {
+   "on the bob fronts": {
+    "stands": 0,
+    "beams": 0,
+    "table": 0
+   },
+   "pushed back 20 mm": {
+    "stands": 0,
+    "beams": 0,
+    "table": 0
+   }
+  }
+ },
+ "model": {
+  "swings_10s": {
+   "bob1": 14.0,
+   "bob2": 15.0,
+   "bob3": 16.0,
+   "bob4": 17.02,
+   "bob5": 17.98,
+   "bob6": 19.04
+  },
+  "k2_cad_mm2": 63.7,
+  "k2_model_mm2": 65.3,
+  "phase_shift_k2": [
+   0.001,
+   0.001,
+   0.001,
+   0.002,
+   0.003,
+   0.003
+  ],
+  "phase_shift_pivot": [
+   -0.011,
+   -0.013,
+   -0.016,
+   -0.02,
+   -0.023,
+   -0.027
+  ],
+  "spread_10s_cad": 0.032,
+  "t_zigzag_s": 5.0,
+  "together_s": 10.0,
+  "together_spread": 0.03,
+  "beam_line_range_mm": [
+   155.4,
+   156.6
+  ],
+  "bob1_clear_mm": 14.0,
+  "bob1_clear_range_mm": [
+   13.4,
+   14.6
+  ]
+ },
+ "loads": {
+  "frame_grams_with_bobs": 59.8,
+  "com_y_mm": 5.0,
+  "com_above_table_mm": 105.4,
+  "push_height_above_table_mm": 160.5,
+  "push_where": "a sideways push at the skewers (top of the frame), the worst height",
+  "tip_force_N_untaped": {
+   "forward (towards the child), about the foot's front end": 0.274,
+   "backward, about the foot's back end": 0.238,
+   "sideways (along the row), about a flange's outer edge": 0.448
+  },
+  "six_bobs_in_step_20mm_N": 0.042,
+  "heavy_bob_20mm_N": 0.015,
+  "teo_60mm_all_in_step_N": 0.089,
+  "ruler_push_on_strings_N": 0.034,
+  "taped": "two strips of tape over each foot's flange onto the table: the frame cannot tip or slide (tape holds several newtons; not measured)",
+  "note": "model estimate, not bench-tested; part masses from check_mesh (stands, beams, bobs) and steel washers; skewers bamboo 0.7 g/cm3 assumed"
+ },
+ "retention": {
+  "bob": "string loop in the seat of a bent slot: the bob must be lifted 2.05 mm before the loop can leave (lip)",
+  "heavy_bob": 2.05,
+  "washers": "floor, roof, outer wall and peg are solid; a 1 mm slit joins the pocket to the middle hole (one connected solid); no washer can come out unless the part is broken",
+  "beam_halves": "threaded on two skewers (cannot turn), held between the two stands",
+  "stands": "on the two skewers; a tape flag on each skewer end outside each stand, and both feet taped to the table on session day",
+  "strings": "two wraps round a lipped cleat and a strip of tape"
+ },
+ "masses_g": {
+  "stand": 9.9,
+  "beam_half": 10.9,
+  "bob": 2.5,
+  "heavy_bob_plastic": 3.8,
+  "washers_2": 3.66,
+  "heavy_bob_total": 7.5,
+  "skewers_2": 3.2
+ }
+}

@@ -1,0 +1,1258 @@
+{
+ "item": "BI-3",
+ "title": "Yeast Breathes",
+ "station": 29,
+ "next_station": 30,
+ "panels": 20,
+ "contract_note": "Stage 1 run 7 (s1-r7b-BI-3, 2026-12-11). Estimates only: nothing printed or tested. make_figs.py sets L10N_LABELS = True and labels honour '|' line breaks. Top-up (HUMAN_DIRECTIVES 31): aquarium air tube, 4 mm inside, 6 mm outside (was 3 x 5 mm silicone), shared with BI-4 (orchestrator, 2026-12-11; 2 x 1 m booked, EUR 10.74, year total 36.32 of 40): 50 cm kept clean for BI-4 + 3 x 30 cm. No English words inside comic art: Signora Rosa's card shows drawings (a packet, a water drop, a smudge); pots carry only the letters A, B, C; anything shown by colour also has a letter or symbol. Stage 2C fixes: s2cf-r7b-BI-3, 2026-12-11 (clock from the moment the yeast gets wet; Try this too with open pots).",
+ "stage1_fit": "Pages: 14 (page ladder: see experiments/BI-3/pages.json); SKELETON OK on pages 2, 3, 7-10; every 10 % target met; see spec section 14",
+ "concept": "Yeast is alive: when it has sugar to feed on it gives off a gas, carbon dioxide; without sugar it gives off almost none.",
+ "variable": "the powder in the pot (A nothing, B sugar, 9-12 also C salt); kept the same: yeast mix (3 fills of 10 ml from one jug), warm water, pot, film lid, tube length and depth, counting time",
+ "explorers_question": "What does yeast need to make bubbles?",
+ "answer": {
+  "statement": "The tube from pot B (sugar) gives many more bubbles a minute than pot A (nothing) or pot C (salt) once the yeast is going, from about 20 minutes after mixing.",
+  "tokens": [
+   "(?i)\\byeast\\b[^.?]{0,30}\\b(needs|eats|likes|uses|feeds on)\\b[^.?]{0,15}\\bsugar\\b",
+   "(?i)\\bsugar\\b[^.?]{0,30}\\b(makes?|gives?|made|gave)\\b[^.?]{0,20}\\b(bubbles|gas)\\b",
+   "(?i)\\bpot B\\b[^.?]{0,40}\\b(more|most|faster|fastest|wins|won|ahead)\\b",
+   "(?i)\\b(more|most)\\b[^.?]{0,20}\\bbubbles\\b[^.?]{0,20}\\bpot B\\b",
+   "(?i)\\bpots? (A|C)\\b[^.?]{0,30}\\b(quiet|fewer|hardly any|stopped)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bcarbon dioxide\\b",
+   "(?i)\\byeast\\b[^.?]{0,20}\\b(eats?|feeds?|is alive|is living)\\b",
+   "(?i)\\bferment\\w*",
+   "(?i)\\bgives? off\\b",
+   "(?i)\\bwarm air\\b"
+  ],
+  "symbols": [
+   "result-pots",
+   "why-yeast",
+   "contrast-pots",
+   "dome-full",
+   "froth-jug"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "pots A, B, C with flat film lids, tubes, bridges, water pots; bubbles only in step 20 (finger press) and as a few identical bubbles with a question mark at every tube; never froth, a swollen film lid or a pot with more bubbles; the result table empty; the numbers only in the grown-up's What to expect (upside down)"
+ },
+ "story_need": {
+  "problem": "Signora Rosa wants to bake bread for Luca with her last packet of yeast. Her card says packet, warm water and then a smudge: does the yeast need anything else in the jug, and what?",
+  "resolved_by": "the children's counts: pot B (sugar) bubbles on, pots A (nothing) and C (salt) go quiet, so the smudge stands for sugar",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)\\bsmudge\\b[^.]{0,40}\\bsugar\\b",
+  "setups": [
+   {
+    "id": "smudge",
+    "regex": "(?i)\\bsmudge\\b",
+    "page": 4
+   },
+   {
+    "id": "last_packet",
+    "regex": "(?i)\\blast packet\\b",
+    "page": 4
+   },
+   {
+    "id": "same_mix",
+    "regex": "(?i)\\bsame yeast\\b",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "pot B: fizzy drinks are sweet",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)my guess:[^.]{0,15}pot B"
+  },
+  {
+   "who": "mira",
+   "guess": "pot A: sugar makes water sticky",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess:[^.]{0,15}pot A"
+  },
+  {
+   "who": "pia",
+   "guess": "the same: they all get warm water",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess:[^.]{0,15}the same"
+  }
+ ],
+ "recall": {
+  "sentence": "A dry bean looked asleep, but with water its root grew down.",
+  "regex": "(?i)a dry bean looked asleep, but with water its root grew down"
+ },
+ "next_pull": "Teo, hand on his chest: 'Something is thumping in here.' Pia: 'Can we hear it?' Coil: '!' (BI-4)",
+ "parts": [
+  {
+   "id": "bridge",
+   "name": "bridge",
+   "qty": 6,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note_cad": "as built (stage 2A, cad/bi_3.py; model estimate, not printed): bar 110 x 22 x 3 mm (17 mm wide at its ends), one hollow leg 40 mm long in its middle, open along its whole front and at both ends, so no part can close the tube. Lower 20 mm of the leg: wide channel (11 mm) for the film collar and its tape; above it the tube is pressed past two lips into a 6.3 mm round channel with three small bumps (holds 5 and 6 mm tubing). Water line: a raised ridge on the leg 5 mm from the tip. Leg down: the tube's end peeks out 5 mm = 10 mm under water. Leg up: slides onto the tube from the side. Both bar ends are taped, on water pots too: a springy tube tilts an untaped bridge. All bars lie a little slantwise, all the same way (about 27 degrees to the row; widest pots 45), because straight bars on touching pots would overlap. One part, no variants: a loose tube gets one turn of tape, a tight one is wetted. Ages 6-8 use 4."
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "yeast",
+    "qty": "1 packet, 7 g living (active) dried baker's yeast, in date, not baking powder"
+   },
+   {
+    "item": "sugar",
+    "qty": "1 level bottle cap"
+   },
+   {
+    "item": "kitchen salt",
+    "qty": "9-12: 1 level bottle cap"
+   },
+   {
+    "item": "water",
+    "qty": "100 ml warm tap water, and cold tap water for the water pots"
+   },
+   {
+    "item": "yoghurt pots",
+    "qty": "4 (9-12: 6), plastic, never glass, same size: at least 7 cm tall, 6 to 9 cm across the top (not measured; check: the bridge rests on the rim at both ends)"
+   },
+   {
+    "item": "bottle caps",
+    "qty": "1 clean and dry, at least 30 mm across"
+   },
+   {
+    "item": "flexible tubing or straws",
+    "qty": "from the top-up aquarium air tube (4 mm inside, 6 mm outside): 3 lengths of 30 cm (9-12: 4), one for the spare film lid"
+   },
+   {
+    "item": "cling film",
+    "qty": "a 20 cm square for each tube (9-12: 3)"
+   },
+   {
+    "item": "rubber bands",
+    "qty": "4 (9-12: 6): one for each film lid, the rest for the help rows"
+   },
+   {
+    "item": "tape",
+    "qty": "at most 19 mm wide, about 2 m"
+   },
+   {
+    "item": "needle-free syringes 5/10/20 ml",
+    "qty": "one of 10 ml"
+   },
+   {
+    "item": "a measuring jug",
+    "qty": "1, best plastic"
+   },
+   {
+    "item": "child-safe scissors",
+    "qty": "the grown-up cuts the tubing"
+   },
+   {
+    "item": "straws",
+    "qty": "3 (9-12: 4), to stir"
+   },
+   {
+    "item": "a ruler",
+    "qty": "1"
+   },
+   {
+    "item": "a clock or timer",
+    "qty": "1 that counts up"
+   },
+   {
+    "item": "markers",
+    "qty": "1, for letters on tape"
+   },
+   {
+    "item": "pencils",
+    "qty": "1 sharp pencil: the grown-up pokes the film; write numbers or say them"
+   },
+   {
+    "item": "paper",
+    "qty": "kitchen roll, for spills, and 1 sheet to write on (guess and numbers, used on pages 10 and 13)"
+   },
+   {
+    "item": "the kitchen sink or a plastic washing-up bowl (flat bottom; the episode states the size it needs)",
+    "qty": "flat bottom at least 28 x 20 cm"
+   }
+  ],
+  "nice": [
+   {
+    "item": "journey map",
+    "why": "mark circle 29"
+   },
+   {
+    "item": "coloured markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "yeast, a second packet",
+    "why": "Try this too"
+   },
+   {
+    "item": "cornstarch",
+    "why": "Try this too"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "warm_water",
+   "what": "warm tap water in the jug",
+   "unit": "ml",
+   "tolerance": 0,
+   "booklet_regex": "(?i)puts (\\d+) ml of warm water",
+   "page": 7
+  },
+  {
+   "id": "fill",
+   "what": "one syringe fill",
+   "unit": "ml",
+   "tolerance": 0,
+   "booklet_regex": "(?i)to the (\\d+) line with yeast mix",
+   "page": 7
+  },
+  {
+   "id": "first_wait",
+   "what": "time on the timer at the second count",
+   "unit": "min",
+   "tolerance": 0,
+   "booklet_regex": "(?i)until the timer shows (\\d+) minutes",
+   "page": 9
+  },
+  {
+   "id": "b_hi",
+   "what": "pot B from 20 minutes, upper end (model.py b_20 p95 64, b_25 p95 60)",
+   "unit": "bubbles/min",
+   "tolerance": 5,
+   "booklet_regex": "(?i)pot B about 10 to (\\d+)",
+   "page": 10
+  },
+  {
+   "id": "b_lo",
+   "what": "pot B from 20 minutes, lower end (model.py p05 about 10)",
+   "unit": "bubbles/min",
+   "tolerance": 2,
+   "booklet_regex": "(?i)pot B about (\\d+) to \\d+",
+   "page": 10
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "first counts all alike (designed failure)",
+   "recovery": "wait until 20 minutes, count again",
+   "fix_regex": "(?i)first counts all alike"
+  },
+  {
+   "symptom": "no bubbles when the film is pressed",
+   "recovery": "smooth the film; a grown-up adds a second rubber band and more tape at the collar; still none: blocked, lift the edge, stop",
+   "fix_regex": "(?i)adds a second rubber band"
+  },
+  {
+   "symptom": "no bubbles from any pot at 25 minutes",
+   "recovery": "another day: new packet, new film lids with an open tube, press check, warmer tap water, never hot (page 10)",
+   "fix_regex": "(?i)start again with a new packet"
+  },
+  {
+   "symptom": "too fast to count",
+   "recovery": "15 seconds for every tube, times 4",
+   "fix_regex": "(?i)count for 15 seconds, for every tube"
+  },
+  {
+   "symptom": "water climbs up a tube",
+   "recovery": "the air in the pot is cooling: leave it",
+   "fix_regex": "(?i)water climbs up a tube"
+  },
+  {
+   "symptom": "yeast mix near the film or near the tube's end in the pot",
+   "recovery": "grown-up lifts the film's edge; that pot is finished, keep its numbers",
+   "fix_regex": "(?i)yeast mix near the film"
+  },
+  {
+   "symptom": "a bridge cracks",
+   "recovery": "stop; a new one is printed before the next session",
+   "fix_regex": "(?i)a bridge cracks"
+  },
+  {
+   "symptom": "a tube slips out of a leg",
+   "recovery": "press it back; one turn of tape",
+   "fix_regex": "(?i)a tube slips out of a leg"
+  },
+  {
+   "symptom": "a bridge slides or tilts",
+   "recovery": "hold it; a grown-up tapes both ends again",
+   "fix_regex": "(?i)a bridge slides or tilts"
+  },
+  {
+   "symptom": "a tube shows 0",
+   "recovery": "write 0; press the film once; smooth the film, a grown-up adds a second band; still none: blocked, lift the film's edge, stop",
+   "fix_regex": "(?i)a tube shows 0"
+  },
+  {
+   "symptom": "pot A or pot B has no numbers (one sample failed)",
+   "recovery": "another day, a new packet and new film lids, each with its open tube (page 10)",
+   "fix_regex": "(?i)pot a or pot b has no numbers"
+  },
+  {
+   "symptom": "one tube already ahead at the first count",
+   "recovery": "a real result too: write it, count again at 20 minutes",
+   "fix_regex": "(?i)or one tube ahead"
+  },
+  {
+   "symptom": "a rubber band snaps",
+   "recovery": "face away; a grown-up bins the pieces and puts on a spare",
+   "fix_regex": "(?i)a rubber band snaps\\? face away"
+  },
+  {
+   "symptom": "still nearly alike at 25 minutes",
+   "recovery": "press each film once, count again at 30 minutes",
+   "fix_regex": "(?i)still nearly alike at 25 minutes"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*legs and bars)(?=[^.]*tubes)(?=[^.]*rubber bands)(?=[^.]*film lids)",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away and reprint the part",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house \\(under 3\\)(?=[^.]*broken bits)(?=[^.]*bottle cap)(?=[^.]*rubber bands)(?=[^.]*out of their reach)",
+   "why": "F13"
+  },
+  {
+   "id": "printed_30mm",
+   "page": 3,
+   "regex": "(?i)every printed part is at least 30 mm long",
+   "why": "F13"
+  },
+  {
+   "id": "film_face",
+   "page": 3,
+   "regex": "(?i)cling film never goes near a face",
+   "why": "F: film hazard (worker's line)"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job\\. print in a ventilated room; children stay away from the running printer",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit, right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "sharp_adult",
+   "page": 2,
+   "regex": "(?i)sharp tools stay with you",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "leak_test",
+   "page": 3,
+   "regex": "(?i)leak test",
+   "why": "K"
+  },
+  {
+   "id": "warm_water",
+   "page": 3,
+   "regex": "(?i)warm water comes only from the tap: comfortable on your wrist, like a bath, never hot; no kettle",
+   "why": "F3, GUIDANCE 7.1 no heat beyond warm tap water"
+  },
+  {
+   "id": "vent",
+   "page": 3,
+   "regex": "(?i)nothing is closed or sealed\\. the open tube is the vent: the gas leaves through it into open water\\. never pinch, plug or block a tube, and never put a hard lid on a yeast pot",
+   "why": "F12, GUIDANCE 7.1 pressure"
+  },
+  {
+   "id": "hygiene",
+   "page": 3,
+   "regex": "(?i)wash hands with soap, yours and your child's, before and after",
+   "why": "F7"
+  },
+  {
+   "id": "no_tasting",
+   "page": 3,
+   "regex": "(?i)nothing is tasted, eaten or drunk, before, during or after the experiment",
+   "why": "F4, GUIDANCE 7.1"
+  },
+  {
+   "id": "tube_mouth",
+   "page": 3,
+   "regex": "(?i)never put a tube or syringe in your mouth\\. never point a tube or syringe at anyone",
+   "why": "GUIDANCE 7.3 tubes and syringes"
+  },
+  {
+   "id": "no_microbes",
+   "page": 3,
+   "regex": "(?i)no growing microbes: pour the yeast mix away the same day; never keep it",
+   "why": "F7, GUIDANCE 7.1"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "regex": "(?i)rinse it with plenty of clean running water; if it still hurts, call a doctor",
+   "why": "F"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "regex": "(?i)wipe spills at once: a wet floor is slippery",
+   "why": "F16"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[\\s\\S]*the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "cannot_do",
+   "page": 3,
+   "regex": "(?i)if the syringe or counting fast bubbles is hard for your child",
+   "why": "run 7 lesson"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*bridge)(?=[^.]*tube)(?=[^.]*film lid)(?=[^.]*rubber band)(?=[^.]*pot)",
+   "why": "F17, LESSONS 54"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*tubes open and taste nothing",
+   "why": "GUIDANCE 7.3 story-world hazards"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "N"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)guess (first|before)",
+   "why": "G"
+  },
+  {
+   "id": "wash_p7",
+   "page": 7,
+   "regex": "(?i)wash your hands with soap before and after",
+   "why": "12a repeat"
+  },
+  {
+   "id": "taste_p7",
+   "page": 7,
+   "regex": "(?i)nothing is tasted, eaten or drunk\\. never put a tube or syringe in your mouth",
+   "why": "12a repeat"
+  },
+  {
+   "id": "spills_p7",
+   "page": 7,
+   "regex": "(?i)wipe spills at once: a wet floor is slippery",
+   "why": "12a repeat"
+  },
+  {
+   "id": "wash_p8",
+   "page": 8,
+   "regex": "(?i)wash your hands with soap before and after",
+   "why": "12a repeat"
+  },
+  {
+   "id": "taste_p8",
+   "page": 8,
+   "regex": "(?i)nothing is tasted, eaten or drunk\\. never put a tube or syringe in your mouth",
+   "why": "12a repeat"
+  },
+  {
+   "id": "spills_p8",
+   "page": 8,
+   "regex": "(?i)wipe spills at once: a wet floor is slippery",
+   "why": "12a repeat"
+  },
+  {
+   "id": "wash_p9",
+   "page": 9,
+   "regex": "(?i)wash your hands with soap before and after",
+   "why": "12a repeat"
+  },
+  {
+   "id": "taste_p9",
+   "page": 9,
+   "regex": "(?i)nothing is tasted, eaten or drunk\\. never put a tube or syringe in your mouth",
+   "why": "12a repeat"
+  },
+  {
+   "id": "spills_p9",
+   "page": 9,
+   "regex": "(?i)wipe spills at once: a wet floor is slippery",
+   "why": "12a repeat"
+  },
+  {
+   "id": "vent_p8",
+   "page": 8,
+   "regex": "(?i)keep every tube open\\. the open tube is the way out for the gas\\. never pinch, plug or block a tube\\. never put a hard lid on a pot\\. if a film lid goes tight and no bubbles come, a grown-up lifts its edge at once",
+   "why": "12a repeat"
+  },
+  {
+   "id": "vent_p9",
+   "page": 9,
+   "regex": "(?i)keep every tube open\\. the open tube is the way out for the gas\\. never pinch, plug or block a tube\\. never put a hard lid on a pot\\. if a film lid goes tight and no bubbles come, a grown-up lifts its edge at once",
+   "why": "12a repeat"
+  },
+  {
+   "id": "warm_p7",
+   "page": 7,
+   "regex": "(?i)warm water comes only from the tap\\. it feels like a bath, never hot",
+   "why": "12a repeat"
+  },
+  {
+   "id": "cap_defined",
+   "page": 7,
+   "regex": "(?i)one level cap = a bottle cap, full and flat on top",
+   "why": "unit defined"
+  },
+  {
+   "id": "fill_defined",
+   "page": 7,
+   "regex": "(?i)fill the syringe to the 10 line with yeast mix\\. that is one fill",
+   "why": "unit defined"
+  },
+  {
+   "id": "bubble_defined",
+   "page": 9,
+   "regex": "(?i)one bubble = one bubble that leaves the end of the tube",
+   "why": "unit defined"
+  },
+  {
+   "id": "middle_first",
+   "page": 8,
+   "regex": "(?i)the one in the middle is the middle value",
+   "why": "method explained before the readings"
+  },
+  {
+   "id": "lift_lids",
+   "page": 9,
+   "regex": "(?i)a grown-up lifts the edge of every film lid",
+   "why": "F12"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show (it to )?someone",
+   "why": "P"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 29",
+   "why": "N"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)a dry bean looked asleep, but with water its root grew down",
+   "why": "H"
+  },
+  {
+   "id": "tape_water_bridge",
+   "page": 7,
+   "regex": "(?i)a grown-up tapes both ends to the pot\\. no water yet",
+   "why": "K: CAD stage, retention of the bridge on the water pot (print_notes, Loads)"
+  },
+  {
+   "id": "open_p14",
+   "page": 14,
+   "regex": "(?i)this time both pots stay open: no film, no tubes, no bridges\\. never put film, a lid or anything else over a pot with yeast in it: the gas must get out",
+   "why": "F12: Try this too uses no lid at all, so there is nothing to vent"
+  },
+  {
+   "id": "taste_p14",
+   "page": 14,
+   "regex": "(?i)nothing is tasted, eaten or drunk\\. never put a tube or syringe in your mouth",
+   "why": "12a repeat"
+  },
+  {
+   "id": "stop_here",
+   "page": 9,
+   "regex": "(?i)stop here! turn the page only after your last count",
+   "why": "E: pages 10 and 11 lie open together"
+  },
+  {
+   "id": "changed_mind",
+   "page": 10,
+   "regex": "(?i)did you change your mind",
+   "why": "G"
+  },
+  {
+   "id": "pull_edge_p3",
+   "page": 3,
+   "regex": "(?i)pull one edge of the film out from under the rubber band, away from the bar\\. the child's hands and face stay away",
+   "why": "F12 emergency action"
+  },
+  {
+   "id": "pull_edge_p8",
+   "page": 8,
+   "regex": "(?i)pull one edge of the film out from under the rubber band, away from the bar\\. the child's hands and face stay away",
+   "why": "F12 emergency action"
+  },
+  {
+   "id": "pull_edge_p9",
+   "page": 9,
+   "regex": "(?i)pull one edge of the film out from under the rubber band, away from the bar\\. the child's hands and face stay away",
+   "why": "F12 emergency action"
+  },
+  {
+   "id": "no_syringe_join_p7",
+   "page": 7,
+   "regex": "(?i)never join the syringe to a tube; keep your face away from open ends",
+   "why": "F17 tubes"
+  },
+  {
+   "id": "no_syringe_join_p8",
+   "page": 8,
+   "regex": "(?i)never join the syringe to a tube; keep your face away from open ends",
+   "why": "F17 tubes"
+  },
+  {
+   "id": "press_check_p8",
+   "page": 8,
+   "regex": "(?i)press each film gently with one finger\\. do bubbles come out\\?",
+   "why": "F12 vent check"
+  },
+  {
+   "id": "film_hole",
+   "page": 2,
+   "regex": "(?i)poke a small hole in the middle[^.]*\\. push the tube 2 cm through: this short end points down into the pot and stays open",
+   "why": "F12 vent"
+  },
+  {
+   "id": "new_lids_p10",
+   "page": 10,
+   "regex": "(?i)new film lids: a small hole in the film, the tube 2 cm through, tape round both, the tube's end open\\. press each film before you count",
+   "why": "F12 vent at a re-set-up"
+  },
+  {
+   "id": "powder_p7",
+   "page": 7,
+   "regex": "(?i)opens? the yeast: faces away from the powder",
+   "why": "F4"
+  },
+  {
+   "id": "powder_p14",
+   "page": 14,
+   "regex": "(?i)opens? the yeast: faces away from the powder",
+   "why": "F4"
+  },
+  {
+   "id": "powders_p14",
+   "page": 14,
+   "regex": "(?i)use no other powder: never baking soda, baking powder, citric acid or cleaning powder",
+   "why": "F4, F12"
+  },
+  {
+   "id": "eyes_p7",
+   "page": 7,
+   "regex": "(?i)rinse it with plenty of clean running water; if it still hurts, call a doctor",
+   "why": "F"
+  },
+  {
+   "id": "eyes_p14",
+   "page": 14,
+   "regex": "(?i)rinse it with plenty of clean running water; if it still hurts, call a doctor",
+   "why": "F"
+  },
+  {
+   "id": "watch_lids",
+   "page": 9,
+   "regex": "(?i)a grown-up watches the lids",
+   "why": "F12"
+  },
+  {
+   "id": "keep_clean_tube",
+   "page": 2,
+   "regex": "(?i)keep 50 cm clean and dry for listen to your heart; never use that piece with yeast",
+   "why": "shared top-up"
+  },
+  {
+   "id": "paper_numbers",
+   "page": 9,
+   "regex": "(?i)write your guess and your numbers on paper",
+   "why": "no back and forth"
+  },
+  {
+   "id": "bar_45_p7",
+   "page": 7,
+   "regex": "(?i)9 cm pots: about 45",
+   "why": "K r1"
+  },
+  {
+   "id": "bar_45_p8",
+   "page": 8,
+   "regex": "(?i)9 cm pots: about 45",
+   "why": "K r1"
+  },
+  {
+   "id": "bars_bump",
+   "page": 8,
+   "regex": "(?i)bars bump\\?",
+   "why": "K r1"
+  },
+  {
+   "id": "collar_slot",
+   "page": 8,
+   "regex": "(?i)collar too fat[^.]*unwinds one turn of tape",
+   "why": "K r1"
+  },
+  {
+   "id": "child_choice",
+   "page": 6,
+   "regex": "(?i)you choose\\W+pot C's powder: salt or cornstarch",
+   "why": "C r1"
+  },
+  {
+   "id": "ch1_recall",
+   "page": 7,
+   "regex": "(?i)you measured with a syringe before",
+   "why": "H r1"
+  },
+  {
+   "id": "tryit_prompt",
+   "page": 3,
+   "regex": "(?i)while you count, ask",
+   "why": "N r1"
+  },
+  {
+   "id": "not_only_result",
+   "page": 3,
+   "regex": "(?i)not the only possible one",
+   "why": "N r1"
+  },
+  {
+   "id": "spare_lid_p2",
+   "page": 2,
+   "regex": "(?i)and one spare, cut 20",
+   "why": "K r2"
+  },
+  {
+   "id": "tube_short_p8",
+   "page": 8,
+   "regex": "(?i)tube too short for the water pot",
+   "why": "K r2"
+  },
+  {
+   "id": "lid_tears_p8",
+   "page": 8,
+   "regex": "(?i)a film lid tears\\? a grown-up takes it off",
+   "why": "K r2"
+  },
+  {
+   "id": "lid_tears_p9",
+   "page": 9,
+   "regex": "(?i)a film lid tears\\? a grown-up puts on the spare",
+   "why": "K r2"
+  },
+  {
+   "id": "trim_scissors_p3",
+   "page": 3,
+   "regex": "(?i)you trim the film with scissors",
+   "why": "F r2"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-same.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover (pots A and B with flat film lids and tubes, a question mark; no froth, no bubbles)"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho + bom in one row",
+    "needed",
+    "top-up air tube",
+    "nice",
+    "grownup: plan, print, clear, test fit",
+    "day before: film lids"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "day before: leak test",
+    "set-up + warm tap water",
+    "supervision + who does what + cannot-do option",
+    "vent / pressure",
+    "hygiene, no tasting, tubes, eyes, no growing microbes",
+    "spills",
+    "inspect + stop if",
+    "younger children + cling film",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "hook: Signora Ines's risen dough; Signora Rosa's smudged card and last packet",
+    "Explorer's Question"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "recall sentence",
+    "the plan: pots A, B, C, same yeast, one powder different; a tube to catch what comes out",
+    "names spoken"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses (A / B / the same), surface reasons",
+    "reader picks a card (letter and drawing) or writes a guess"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "safety lines in full",
+    "everything ready first: steps 1-6 (water-pot bridges taped before the water, letters on both pots, powders)",
+    "steps 7-12: yeast wet, timer starts at step 8",
+    "level cap, fill defined",
+    "warm water line",
+    "fair-test line"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "safety lines and vent block in full",
+    "steps 13-20",
+    "If it doesn't work: lids and tubes",
+    "middle value explained with made-up numbers (9-12)"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "safety lines and vent block in full",
+    "one bubble defined",
+    "steps 21-25 (first count at about minute 8 to 12 on the timer)",
+    "result table",
+    "guess and numbers copied on paper",
+    "If it doesn't work: counting",
+    "stop-here line"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "guess against result",
+    "what changed your mind",
+    "start again another day (new film lids with an open tube)",
+    "9-12 logbook (middle values, bars, worked CER example, CER)",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "first count (minute 8) alike: Pia 'No difference!'; they wait; pot B keeps bubbling, A and C go quiet; warm air named as the cause in pot A"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "Mira keeps her wrong guess",
+    "story return: the smudge means sugar; Rosa's jug froths",
+    "next pull"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "mark the map circle 29, stamp",
+    "science (why_68, early, why_912, salt)",
+    "show someone"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "everyday tiles: bread, pizza dough, cheese, fizzy water",
+    "join the dots: a risen loaf (type J)",
+    "Try this too (another day), open pots, no film lid: 6-8 choose cornstarch or salt; 9-12 cornstarch, salt or half a cap of sugar, no other powder; its safety lines in full"
+   ],
+   "optional": [
+    "decoration"
+   ]
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "tube end 10 mm under water (tube 5 mm past the tip; water line 5 mm above the tip)",
+   "used_in": [
+    "page 7 steps 1 and 4"
+   ]
+  },
+  {
+   "quantity": "bar length 110 mm",
+   "used_in": [
+    "page 2 pots 6 to 9 cm across"
+   ]
+  },
+  {
+   "quantity": "leg length 40 mm + 5 mm of tube",
+   "used_in": [
+    "page 2 pots at least 7 cm tall"
+   ]
+  },
+  {
+   "quantity": "tube channel 6.3 mm, mouth 4.4 mm, three bumps, for 5 to 6 mm tubing",
+   "used_in": [
+    "page 2 tubing",
+    "page 2 test fit",
+    "page 8 step 18"
+   ]
+  },
+  {
+   "quantity": "tube path from film lid over two 40 mm legs: 245 mm (6 cm pots) to 292 mm (9 cm pots), yeast pot and water pot touching",
+   "used_in": [
+    "page 2 tube length: 30 cm each"
+   ]
+  },
+  {
+   "quantity": "62.5 g, 1.9 h, 1 plate for six bridges (10.4 g each; four bridges about 42 g; model estimate)",
+   "used_in": [
+    "page 1",
+    "page 2 plan",
+    "premise.md",
+    "page 2 printed line (four: 42 g)"
+   ]
+  },
+  {
+   "quantity": "film collar on the tube: at most 10 mm thick and 20 mm high (tape up to 19 mm wide), fits the wide channel",
+   "used_in": [
+    "page 2 film lids"
+   ]
+  },
+  {
+   "quantity": "bars turned about 27 degrees to the row of pots, all the same way",
+   "used_in": [
+    "cover and figures of pages 7 to 9",
+    "step: bridge on the film lid"
+   ]
+  },
+  {
+   "quantity": "both bar ends taped on every pot",
+   "used_in": [
+    "page 7 water pots",
+    "page 8 yeast pots"
+   ]
+  }
+ ],
+ "glossary": {
+  "bridge": [
+   "holder",
+   "bracket",
+   "clamp"
+  ],
+  "film lid": [
+   "dome",
+   "cover",
+   "cap of film"
+  ],
+  "yeast mix": [
+   "potion",
+   "brew",
+   "solution"
+  ],
+  "water pot": [
+   "tank",
+   "tub"
+  ],
+  "level cap": [
+   "scoop",
+   "spoonful"
+  ],
+  "middle value": [
+   "median",
+   "average"
+  ]
+ },
+ "glossary_note": "'the film' alone is allowed. 'gas' may be used on pages 7-10 only in the safety block; 'cap' always means the bottle cap used to measure. The swollen film lid is described only from page 11.",
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the days before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_print",
+   "when": "right after printing",
+   "regex": "(?i)clear the print"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit, right after printing"
+  },
+  {
+   "id": "film_lids",
+   "when": "the day before",
+   "regex": "(?i)film lids \\(10 min\\)"
+  },
+  {
+   "id": "leak_test",
+   "when": "the day before",
+   "regex": "(?i)leak test"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)set-up \\(8 min"
+  },
+  {
+   "id": "warm_water",
+   "when": "the day itself",
+   "regex": "(?i)warm water comes only from the tap"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 6"
+  },
+  {
+   "id": "lift_lids",
+   "when": "clean-up",
+   "regex": "(?i)lift the film lids"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)wash the yoghurt pots(?=[^.]*jug)(?=[^.]*syringe)(?=[^.]*bottle cap)(?=[^.]*tubes)(?=[^.]*bridges)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)keep the bridges and tubes with the science kit"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "Yeast is tiny and alive. It feeds on sugar. Then it gives off a gas. The gas comes out of the tube as bubbles.",
+   "true_for": [
+    "pot_B"
+   ],
+   "false_for": [
+    "pot_A and pot_C have no sugar: the sentence names sugar, as intended"
+   ]
+  },
+  {
+   "id": "why_912",
+   "text": "Yeast is made of tiny living cells. They break down sugar to get energy. They give off carbon dioxide gas. Pot A had the same yeast and water, but no sugar. So the extra gas in pot B came from yeast using sugar.",
+   "true_for": [
+    "pot_B against pot_A"
+   ],
+   "false_for": [
+    "pot_C: not named"
+   ]
+  },
+  {
+   "id": "early",
+   "text": "Pot A's first bubbles were warm air. The air swelled and left by the tube.",
+   "true_for": [
+    "pot_A"
+   ],
+   "false_for": [
+    "pot_B: not named (from about minute 8 its bubbles may already be yeast gas)",
+    "pot_C: the same as pot A, not named"
+   ]
+  },
+  {
+   "id": "salt",
+   "text": "Salt is a white powder too, but yeast cannot use it as food. So much salt also slows yeast down.",
+   "true_for": [
+    "pot_C"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 8 step 14",
+   "part": "rubber band over the film lid",
+   "load_off_by": "grown-up stretches and places the band",
+   "hands_away": "child's hands stay on the tube, faces away from the stretched band",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 8 step 17",
+   "part": "bridge on the yeast pot",
+   "load_off_by": "child holds the bar, grown-up tapes both ends",
+   "hands_away": "no pull on the tube afterwards",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 9 step 25 and the vent block",
+   "part": "film lid",
+   "load_off_by": "grown-up pulls one edge of the film out from under the band, away from the bar",
+   "hands_away": "child's hands and face away",
+   "hands": {
+    "grown-up": 1,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 7 step 3, before the water (step 4)",
+   "part": "bridge on the water pot, leg down",
+   "load_off_by": "grown-up tapes both bar ends to the pot (the springy tube would tilt an untaped bridge)",
+   "hands_away": "child holds the bar still",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 8 step 18",
+   "part": "tube pressed into the leg",
+   "load_off_by": "grown-up holds the pot; the child's one hand holds the back of the leg, the other presses the tube (a 6 cm yeast pot tips at about 0.1 N at the leg's top)",
+   "hands_away": "-",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 9 after step 25, page 3 clean-up",
+   "part": "taking the set apart",
+   "load_off_by": "film edge lifted first; tube out of the leg sideways, one end first; tape off; bridge, band, film off; pour",
+   "hands_away": "child's face away from the band",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 9 step 21 / page 11",
+   "text": "first counts look alike, or pot B is already ahead",
+   "model_output": "t = 0 when the yeast gets wet (timer, page 7 step 8). Counts look alike in 76 % of 2000 homes at minute 8, 56 % at minute 10, 33 % at minute 12; pot B clearly ahead in 24 / 42 / 61 %",
+   "result": "ok: both are called a real result; the story count is at minute 8; the order (everything ready before step 7) keeps the count early"
+  },
+  {
+   "where": "page 9 steps 23-24",
+   "text": "the pots differ from 20 minutes on",
+   "model_output": "6-8 two counts: clear in 91.8 %, not visible in 1.3 % of homes; 9-12 middle of three: clear 90.6 %, not visible 0.7 %",
+   "result": "ok (modelled, not bench-tested)"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "first count A and C 0 to 8; from 20 minutes A and C 0 to 5, B about 10 to 60",
+   "model_output": "a_early p95 8.1 at minute 8, 4.4 at 10; a_20 p95 3.8; b_20 p05-p95 11 to 67, b_25 10 to 62, b_30 10 to 58 bubbles/min",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 vent line",
+   "text": "the thin film is meant to come loose first; the gas leaves through the tube",
+   "model_output": "back-pressure of 10 mm of water = about 98 Pa, about 0.1 % of air pressure",
+   "result": "ok"
+  },
+  {
+   "where": "pages 7 and 8, bridge",
+   "text": "the tube stays in the leg and stays open",
+   "model_output": "5 and 6 mm tubing at -0.15 / +0.15 mm: wave 0.2 to 1.8 mm, squashed by at most 0.9 mm, at least 1.2 mm open inside",
+   "result": "ok (modelled, not bench-tested)"
+  },
+  {
+   "where": "page 14 Try this too",
+   "text": "hardly any foam with cornstarch or salt; half a cap of sugar may look like a full cap",
+   "model_output": "no foam model. Reasoned: without sugar the model gives 0 to 5 bubbles a minute; yeast is nearly saturated with sugar at both amounts (spec 12)",
+   "result": "estimate, called an estimate on the page"
+  },
+  {
+   "where": "page 2 tube",
+   "text": "30 cm for each yeast pot, 3 (9-12: 4) lengths of 30 cm, one for the spare film lid",
+   "model_output": "cad tube_needed_mm 245 / 269 / 292 for 60 / 75 / 90 mm pots; two pieces of 25 cm fit only pots up to about 62 mm; three pieces of 16 cm fit none",
+   "result": "ok: 2 x 1 m booked (EUR 10.74), 50 cm of it kept clean for BI-4"
+  }
+ ],
+ "top_up": [
+  {
+   "item": "aquarium air tube (airline tubing), 4 mm inside, 6 mm outside; any soft tube 5 to 6 mm outside fits",
+   "qty_needed_by_cad": "up to 1.7 m: 50 cm kept clean and dry for BI-4 (never used with yeast) + 3 x 30 cm (9-12: 4 x 30 cm), one for the spare film lid",
+   "booked": "1 pack of about 3 m, typical EUR 9.49 (HUMAN_DIRECTIVES 31, 2026-12-12; year total 35.07 of 40); no shop named",
+   "why": "cad tube_needed_mm: 245 (6 cm pots), 269 (7.5 cm), 292 (9 cm) for each tube; 50 cm gives only two tubes of 25 cm, for pots up to about 6.2 cm, and no third tube"
+  }
+ ],
+ "measurements_note": "early_hi (0 to 10 from every tube at minute 3) is withdrawn: the first count is at about minute 8 to 12 (model.py, expected.md). cad/oracle.json still carries the old early_hi and a_early/b_early percentiles until stage 2A re-runs bi_3.py."
+}

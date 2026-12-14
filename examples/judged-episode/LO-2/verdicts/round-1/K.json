@@ -1,0 +1,20 @@
+{"judge":"K","item":"LO-2","round":1,"score":3,"carried_from_round":null,
+"evidence":[
+"K5.1 met on paper: success is defined child-visibly (table pp. 8-9, step 12 rule, What to expect p. 10: wheel 4 first 1 at turn 8, 1011 = turn 11, turn 16 = 0000); the count is deterministic (oracle.json, 480-position posed assembly with no contact in print_notes.md).",
+"K5.2 partly met: fits are adjustable (BORE_FREE 0.40 with tape_pin for loose, pencil lead for stiff, BORE_FREE 0.50 reprint in print_notes.md Fits); failure table spec §9 is carried into the booklet p. 7 and p. 9 (jam, rub, wobble, stiff, lost count, wrong start), each with a visible symptom and a recovery.",
+"K5.3 met: prep 7 min the day before + 3 min + 55 min session + 3 min clean-up (p. 2, spec §7), inside the 9-12 cap.",
+"Designed productive failure (wrong start) is distinct from apparatus failure: steps 3-6 p. 7 deliberately omit 'at 0', steps 7-10 p. 8 reset; recovery on p. 9 and comic p. 11. Good.",
+"K3.1 risk 1 (reading): the whole result depends on reading 0/1 at the arrow, but the digits are 4 mm, cut only 0.6 mm into the middle layer (spec §7, print_notes 'Needs a human'), barely visible in cad/out/preview/wheel.png, and the slicer/legibility check is open. print_notes.md Assembly step 4 says a 1 shows 'a little to the left' of the arrow and a 0 'a little to the right'; the booklet (p. 7, p. 8 step 10-11) never tells the child this, so a mid-step or angled reading is ambiguous and no 'can't tell 0 from 1' row exists.",
+"K3.1 risk 2 (visibility): print_notes 'Bench test (not done)' lists that a seated child can see the digits of wheels 3 and 4 over the front row as untested; the booklet has no recovery if they cannot (e.g. stand up / look from above).",
+"K3.1 risk 3 (turn 8 / 16): all four wheels move at once and wheel 4 turns up to 32x crank speed (model); the knob force is not measured, and wheel 4 and the crank are retained only by weight on 7.6-8.6 mm of axle. 'Turn extra slowly' is given (p. 3, p. 8) but there is no symptom/recovery row for wheel 4 lifting or jumping a step at turn 8, which would silently corrupt the count at exactly the key reading.",
+"Fallback fixes (tape, pencil lead) are stated as untested in print_notes.md 'Needs a human'; acceptable at 4 only with the above gaps closed.",
+"Band 9-12 only; instruction demands (17-row table, reading order 4-3-2-1) are reasonable for the band; the younger-sibling role (turn and say 'one!') needs no reading."],
+"blocking_fixes":[
+"dist/pdf-a4/LO-2.pdf p. 8 step 10 (and source page) - add one reading line with a small picture: 'Read the digit right next to the arrow on the pin; look straight down from above.' and add an 'If it doesn't work' row on p. 9: 'Can't tell 0 from 1? Finish the turn, arrow on the dot, and look from straight above; still unclear? The grown-up traces the digits with pencil.'",
+"experiments/LO-2/cad/lo_2.py digit parameters + print_notes.md 'Needs a human' - make the 0/1 legible without bench luck: raise the digit cut depth/size (e.g. 5 mm, 1.0 mm deep) or add a painted/raised mark option, and record a slicer preview check of the digits before release.",
+"dist/pdf-a4/LO-2.pdf p. 9 'If it doesn't work' (and spec §9) - add a row for the turn-8/turn-16 event: 'At turn 8 a wheel jumps up or skips? Stop; push every wheel down on its own step; set all to 0 and count again, turning extra slowly through turn 8.'"
+],
+"non_blocking":[
+"p. 2 Test fit: mention that a printer which prints holes tight should reprint the wheels with BORE_FREE 0.50 if pencil lead does not help (now only in print_notes.md).",
+"p. 7: tell the child where to sit (wheels 3 and 4 are read over the front row) until the visibility bench test is done."],
+"confidence":"med"}

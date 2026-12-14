@@ -1,0 +1,824 @@
+{
+ "item": "DY-3",
+ "title": "Rubber-band Racer",
+ "station": 22,
+ "next_station": 23,
+ "panels": 20,
+ "contract_note": "stage 1 run 7 (s1-r7-DY-3, 2026-12-10). Estimates only: no CAD, nothing bench-tested; effect sizes modelled (experiments/DY-3/model.py). make_figs.py sets L10N_LABELS = True. Stage 2B (s2b-r7-DY-3): why_68 cut to 2 sentences of <= 12 words, why_912 split to <= 18 words (facts unchanged); pause after step 8 (build split to one action per step, 1-8); 'motor band' renamed 'long band' (glossary bans 'motor'); load_steps renumbered. Stage 2C fix (s2cf-r7-DY-3): failure_rows[1] to the hook post (2A has no notch); load_steps renamed long band, winding in place, swap and band-stretch entries added.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 363.6 mm, instructions 687.5 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "A wound rubber band pulls the back axle round as it unwinds, and the more winds you give it, the farther the racer goes.",
+ "variable": "the number of winds (5 to 20)",
+ "explorers_question": "How many winds carry our racer to the line?",
+ "answer": {
+  "statement": "More winds take the racer farther (in the model about 1 m for 5 winds, 2 m for 10, 3 m for 15, 3.5 to 4 m for 20, less than four times 5 winds); in the story 15 winds stop it on Signora Rosa's line; bare back wheels only spin.",
+  "tokens": [
+   "(?i)\\bmore winds?\\b[^.]{0,40}\\bfarther\\b",
+   "(?i)\\bfarther\\b[^.]{0,40}\\bmore winds?\\b",
+   "(?i)\\b15 winds\\b[^.?]{0,40}\\b(line|stops?|stopped)\\b(?!\\?)",
+   "(?i)\\btwice as far\\b(?!\\?)",
+   "(?i)\\bnot four times\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\b(stored|elastic) energy\\b",
+   "(?i)\\beach wind\\b[^.]{0,40}\\bturn\\b",
+   "(?i)\\bunwind\\w*\\b[^.]{0,30}\\bturns? the (axle|wheels?)\\b",
+   "(?i)\\bgrip\\w*\\b[^.]{0,30}\\bfloor\\b[^.]{0,30}\\bspin",
+   "(?i)\\bfriction\\b"
+  ],
+  "symbols": [
+   "result-runs",
+   "card-filled",
+   "why-winds",
+   "contrast-arrows"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the steps, the empty results card, the bare-wheel try and the tyre fix in the If-it-doesn't-work box; never a filled card or which count reaches the line"
+ },
+ "story_need": {
+  "problem": "Signora Rosa's bin-day note must stop on the chalk line by the bin-store door, 3 m down the passage (six marks on the string), not short of it and not past it into the puddle.",
+  "resolved_by": "the children's measured runs: the wind count whose run stops on the 3 m mark (15 winds in the story)",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)\\b15 winds\\b",
+  "setups": [
+   {
+    "id": "line_3m",
+    "regex": "(?i)\\b(six marks|3 m(etres)?)\\b",
+    "page": 5
+   },
+   {
+    "id": "puddle",
+    "regex": "(?i)\\bpuddle\\b",
+    "page": 4
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "5 winds: it's a tiny car, a little push is plenty",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)\\b5 winds\\b[^.]{0,60}\\b(tiny|little|small)\\b"
+  },
+  {
+   "who": "mira",
+   "guess": "20 winds, the most, so it surely gets there",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)\\b20 winds?\\b[^.]{0,60}\\bmost\\b"
+  },
+  {
+   "who": "pia",
+   "guess": "15 winds: the line is far, but not the farthest mark",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)\\b15 winds?\\b[^.]{0,60}\\bfar\\b"
+  }
+ ],
+ "recall": {
+  "sentence": "One test, one change. Change only the winds. Keep the rest.",
+  "regex": "(?i)one test, one change"
+ },
+ "parts": [
+  {
+   "id": "chassis",
+   "name": "chassis",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "wheel",
+   "name": "wheel",
+   "qty": 4,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "hook_collar",
+   "name": "hook collar",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note": "band loop goes over the hook post beside the hub; the band winds on the hub above the 32 mm ring (never on the ring)"
+  },
+  {
+   "id": "gauge",
+   "name": "gauge",
+   "qty": 1,
+   "role": "tool",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": false,
+   "reused_from": null,
+   "note": "L square 125 x 45 x 3 mm; marks 15 and 110 mm from the stop face"
+  },
+  {
+   "id": "wheel_big",
+   "name": "big wheel",
+   "qty": 2,
+   "role": "moving (Try this too)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [
+  {
+   "id": "clip_s",
+   "name": "chassis S",
+   "for": "straw loose in the clip",
+   "fix_regex": "(?i)clip size",
+   "cad_file": "out/chassis_S",
+   "note": "the clips are part of the chassis: a different clip size is a reprint of the chassis (about 19 g, 0.5 h, model estimate); letter on the label pad"
+  },
+  {
+   "id": "clip_m",
+   "name": "chassis M",
+   "for": "standard straw",
+   "fix_regex": "(?i)clip size",
+   "cad_file": "out/chassis",
+   "note": "the clips are part of the chassis: a different clip size is a reprint of the chassis (about 19 g, 0.5 h, model estimate); letter on the label pad"
+  },
+  {
+   "id": "clip_l",
+   "name": "chassis L",
+   "for": "straw squeezed, axle stiff",
+   "fix_regex": "(?i)next clip size",
+   "cad_file": "out/chassis_L",
+   "note": "the clips are part of the chassis: a different clip size is a reprint of the chassis (about 19 g, 0.5 h, model estimate); letter on the label pad"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "wooden skewers (adult-cut)",
+    "qty": "2, 3 to 4 mm thick"
+   },
+   {
+    "item": "straw",
+    "qty": "1, 5 to 7 mm wide"
+   },
+   {
+    "item": "rubber bands",
+    "qty": "4, about 6 to 8 cm long, plus 2 spare"
+   },
+   {
+    "item": "string",
+    "qty": "about 5 m"
+   },
+   {
+    "item": "a ruler",
+    "qty": "1 (grown-up marks the string)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "write, or say it"
+   },
+   {
+    "item": "paper",
+    "why": "journey map, A3 or 2 x A4"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "tape",
+    "why": "mark the start line"
+   },
+   {
+    "item": "a clock or timer",
+    "why": "9-12 Try this too"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "w5",
+   "what": "expected distance, 5 winds",
+   "unit": "m",
+   "tolerance": 0.3,
+   "booklet_regex": "(?i)5 winds about ([\\d.]+) m",
+   "page": 10
+  },
+  {
+   "id": "w10",
+   "what": "expected distance, 10 winds",
+   "unit": "m",
+   "tolerance": 0.3,
+   "booklet_regex": "(?i)10 winds about ([\\d.]+) m",
+   "page": 10
+  },
+  {
+   "id": "w15",
+   "what": "expected distance, 15 winds",
+   "unit": "m",
+   "tolerance": 0.3,
+   "booklet_regex": "(?i)15 winds about ([\\d.]+) m",
+   "page": 10
+  },
+  {
+   "id": "skewer",
+   "what": "skewer length",
+   "unit": "mm",
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)to the (\\d+) mm mark",
+   "page": 2
+  },
+  {
+   "id": "bushing",
+   "what": "straw bushing length",
+   "unit": "mm",
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)four (\\d+) mm pieces",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "wheels spin, racer hardly moves (designed failure)",
+   "recovery": "a rubber band in the groove of each back wheel as a tyre",
+   "fix_regex": "(?i)groove of each back wheel"
+  },
+  {
+   "symptom": "band unwinds, axle does not turn",
+   "recovery": "let the long band unwind on the floor, then loop it through the gap and over the post of the hook collar",
+   "fix_regex": "(?i)post of the hook collar"
+  },
+  {
+   "symptom": "wheel turns on its skewer",
+   "recovery": "grown-up puts one turn of tape on the skewer under the hub",
+   "fix_regex": "(?i)turn of tape on the skewer"
+  },
+  {
+   "symptom": "racer curves",
+   "recovery": "gauge against the chassis; wheels up to their line",
+   "fix_regex": "(?i)gauge against the chassis"
+  },
+  {
+   "symptom": "stops early, wheels stiff",
+   "recovery": "next clip size printed before the next session",
+   "fix_regex": "(?i)next clip size"
+  },
+  {
+   "symptom": "band snaps or part cracks",
+   "recovery": "stop, put the parts away; new band or new part before the next session",
+   "fix_regex": "(?i)a band snaps, or a part cracks"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*clips)(?=[^.]*hook collar)(?=[^.]*hubs)",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)cracked or snapped-off piece: bin it straight away",
+   "why": "F"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[^.]*snapped clip)(?=[^.]*skewer points)",
+   "why": "F13"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job",
+   "why": "F9"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "F17"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*chassis)(?=[^.]*clip)(?=[^.]*wheel hub)(?=[^.]*hook collar)(?=[^.]*band)",
+   "why": "F17"
+  },
+  {
+   "id": "sharp_tools",
+   "page": 2,
+   "regex": "(?i)you cut, never the child",
+   "why": "F14"
+  },
+  {
+   "id": "blunt_ends",
+   "page": 2,
+   "regex": "(?i)snip off both points[^.]*blunt",
+   "why": "F14"
+  },
+  {
+   "id": "winding_safety",
+   "page": 3,
+   "regex": "(?i)wind 20 times at the most",
+   "why": "F15"
+  },
+  {
+   "id": "release_floor",
+   "page": 3,
+   "regex": "(?i)let go on the floor only, never in the air",
+   "why": "F15 / GUIDANCE 7.1 never aimed at a person"
+  },
+  {
+   "id": "nobody_in_path",
+   "page": 3,
+   "regex": "(?i)nobody stands (or sits )?in (front of the racer|its path)",
+   "why": "F story-world hazard"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "regex": "(?i)you do:.*the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "P"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)\\b(guess|pick)\\b",
+   "why": "P"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 8,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "winding_repeat_p8",
+   "page": 8,
+   "regex": "(?i)wind 20 times at the most",
+   "why": "12a repeat"
+  },
+  {
+   "id": "winding_repeat_p9",
+   "page": 9,
+   "regex": "(?i)wind 20 times at the most",
+   "why": "12a repeat"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show someone",
+   "why": "P"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 22",
+   "why": "N"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)one test, one change",
+   "why": "H, E/R: stand-alone fair-test line, no back-reference (fix-r7-DY-3-r1)"
+  },
+  {
+   "id": "recall_mc1",
+   "page": 7,
+   "regex": "(?i)wheel fixed on its axle turns with it",
+   "why": "H r1: MC-1 recall without reference (fix-r7-DY-3-r1)"
+  },
+  {
+   "id": "no_rocket_backref",
+   "page": 3,
+   "regex": "(?i)in a fair test, what do we keep the same",
+   "why": "E/R r1: no rocket-range back-reference (fix-r7-DY-3-r1)"
+  },
+  {
+   "id": "step13_counts_incl_20",
+   "page": 9,
+   "regex": "(?i)one of them is 20",
+   "why": "G r1: 6-8 counts include 20, the guess count (fix-r7-DY-3-r1)"
+  },
+  {
+   "id": "weak_band_recovery",
+   "page": 9,
+   "regex": "(?i)Even 20 winds stop before the sixth mark",
+   "why": "K r1 (fix-r7-DY-3-r1)"
+  },
+  {
+   "id": "kit_scissors",
+   "page": 2,
+   "regex": "(?i)household scissors",
+   "why": "B r1: kit matches spec §8 (fix-r7-DY-3-r1)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-short.svg",
+   "illustrations/guess-middle.svg",
+   "illustrations/guess-long.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed",
+    "nice",
+    "grownup: plan, print, skewers, straw bushings, test fit, string"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "set-up",
+    "supervision + who does what",
+    "winding and letting go",
+    "inspect + stop if",
+    "younger children",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "hook: Signora Rosa, the note, the puddle"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "the chalk line 3 m away (six marks)",
+    "recall: changed only the angle"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses",
+    "reader picks a picture or writes numbers"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "build steps 1-8 with safety line"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "Try it 1: bare-wheel first run, safety lines repeated",
+    "If it doesn't work"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "Try it 2: winds, fair test, safety lines repeated",
+    "results card"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find",
+    "9-12 logbook + bar chart",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "characters' bare-wheel failure and tyres",
+    "their runs",
+    "why it works (6-8 / 9-12 CER)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "story return: 15 winds on the line",
+    "Best wrong guess",
+    "next pull"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "show someone",
+    "mark the map circle 22",
+    "stamp"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "page-12 activity J (join the dots)",
+    "Try this too: big wheels, speed with a timer (9-12)"
+   ],
+   "optional": [
+    "decoration"
+   ]
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "wheel_d (60 mm)",
+   "used_in": [
+    "page 10 What to expect",
+    "model.py"
+   ]
+  },
+  {
+   "quantity": "skewer_len (110 mm gauge mark)",
+   "used_in": [
+    "page 2 Skewers"
+   ]
+  },
+  {
+   "quantity": "bushing_len (15 mm gauge mark)",
+   "used_in": [
+    "page 2 Straw bushings"
+   ]
+  },
+  {
+   "quantity": "clip sizes S/M/L",
+   "used_in": [
+    "page 2 Test fit",
+    "page 8 If it doesn't work"
+   ]
+  },
+  {
+   "quantity": "one wind = one rear-wheel turn = about 19 cm rolled back (pi x 60 mm)",
+   "used_in": [
+    "winding step",
+    "model.py"
+   ]
+  },
+  {
+   "quantity": "hook post on the hook collar (band loop)",
+   "used_in": [
+    "page 7/8 band step",
+    "figures"
+   ]
+  }
+ ],
+ "glossary": {
+  "wind": [
+   "twist",
+   "crank",
+   "rev"
+  ],
+  "back wheels": [
+   "rear wheels",
+   "drive wheels"
+  ],
+  "tyre": [
+   "rubber ring",
+   "tread"
+  ],
+  "hook collar": [
+   "clamp"
+  ],
+  "chassis": [
+   "frame",
+   "body"
+  ],
+  "band": [
+   "elastic",
+   "motor"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the days before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "test_fit_clip",
+   "when": "right after printing",
+   "regex": "(?i)test fit"
+  },
+  {
+   "id": "test_fit_hub",
+   "when": "right after printing",
+   "regex": "(?i)one turn of tape"
+  },
+  {
+   "id": "cut_skewers",
+   "when": "the day before",
+   "regex": "(?i)cut two skewers"
+  },
+  {
+   "id": "straw_bushings",
+   "when": "the day before",
+   "regex": "(?i)four 15 mm pieces"
+  },
+  {
+   "id": "mark_string",
+   "when": "the day before",
+   "regex": "(?i)mark the string every 50 cm"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)lay the string straight"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 8"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)unhook the long band"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "Winding the racer stretches the band round the back axle. Let go, and it turns the axle. More winds, longer run.",
+   "true_for": [
+    "tyres"
+   ],
+   "false_for": [
+    "bare"
+   ]
+  },
+  {
+   "id": "why_912",
+   "text": "Each wind unwinds as about one back-wheel turn: about 19 cm on a 60 mm wheel. When the band is slack, the racer rolls on a little: the same bit for every count. So 20 winds go less than four times as far as 5. With a strong band the wheels can also spin at the start and waste some winds.",
+   "true_for": [
+    "tyres"
+   ],
+   "false_for": [
+    "bare"
+   ]
+  },
+  {
+   "id": "why_tyres",
+   "text": "Bare plastic wheels slip on a smooth floor: the band turns them, but they spin in place. A rubber-band tyre grips, so the turning moves the racer.",
+   "true_for": [
+    "bare",
+    "tyres"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 8 steps 9-10 and page 9 steps 14-15 (long band wound in place, back wheels a finger's width over the start line)",
+   "part": "long band on the back axle",
+   "load_off_by": "child, by letting go on the floor; the band unwinds by running the racer",
+   "hands_away": "while winding: one hand on the chassis, the other turns the dotted back wheel by its edge; after letting go: all hands, hair and faces away from the back axle until the wheels stop",
+   "hands": {
+    "child": 2,
+    "grown-up": 0
+   }
+  },
+  {
+   "where": "page 8 If it doesn't work: the long band unwinds, axle does not turn",
+   "part": "long band",
+   "load_off_by": "child lets the long band unwind fully on the floor, hands off, before touching the post of the hook collar",
+   "hands_away": "until the band is slack",
+   "hands": {
+    "child": 2
+   }
+  },
+  {
+   "where": "page 3 clean-up",
+   "part": "long band",
+   "load_off_by": "grown-up unhooks the slack long band after the wheels have stopped",
+   "hands_away": "n/a, band slack",
+   "hands": {
+    "grown-up": 2
+   }
+  },
+  {
+   "where": "page 14 Try this too, big-wheel swap sub-step 1",
+   "part": "long band",
+   "load_off_by": "child lets it unwind fully on the floor before taking it off the post",
+   "hands_away": "until slack",
+   "hands": {
+    "child": 2
+   }
+  },
+  {
+   "where": "page 7 steps 6-8, page 8 tyre row, page 9 step 12, page 14 sub-steps 4-5 (stretching a band)",
+   "part": "band (long band or tyre)",
+   "load_off_by": "band ends in place (peg, post, groove); a grown-up stretches it if the child cannot",
+   "hands_away": "band held low, pointing away from faces",
+   "hands": {
+    "child": 2,
+    "grown-up": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 10 What to expect",
+   "text": "5 winds about 1 m, 10 winds about 2 m, 15 winds about 3 m, 20 winds about 3.5 to 4 m",
+   "model_output": "w5 = 1.14 m, w10 = 2.09 m, w15 = 3.03 m, w20 = 3.97 m (spread p05 1.63 m)",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "bare back wheels spin; the racer moves only a few centimetres",
+   "model_output": "bare10 = 0.04 m nominal (p95 0.53 m)",
+   "result": "ok"
+  },
+  {
+   "where": "page 12 story return",
+   "text": "15 winds stop the racer on the 3 m line",
+   "model_output": "w15 = 3.03 m",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 why_912",
+   "text": "20 winds go less than four times as far as 5",
+   "model_output": "ratio_20_5 = 3.48 (p05-p95 1.36-3.64)",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 why_912",
+   "text": "about 19 cm per wind on a 60 mm wheel",
+   "model_output": "pi x 60 mm = 188 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 why_912",
+   "text": "with a strong band the wheels can spin at the start",
+   "model_output": "w20 at k high (0.2) = 3.02 m against 3.97 m nominal: spin wastes winds only at the strong-band end",
+   "result": "ok"
+  }
+ ]
+}

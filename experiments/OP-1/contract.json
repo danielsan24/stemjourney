@@ -1,0 +1,1598 @@
+{
+ "item": "OP-1",
+ "title": "Upside-down Window",
+ "station": 13,
+ "next_station": 14,
+ "panels": 22,
+ "contract_note": "Stage 1, run 5 (s1r5-OP-1, 2026-12-03). Planned values only: no CAD, nothing sliced, printed or bench-tested. Station numbers from tools/ids.py station_no(). Pages: 14 (tools/page_ladder.py). Stage 2B (s2b-r5-OP-1, 2026-12-03): explorers_question shortened to 11 words (6-8 cap 12); why_upside_down split into three sentences (9-12 cap 18); why_68_upside and why_68_sharp added (6-8 science, page 13); paper_prep and scissors_adult may fall on page 2 or 3 (the Grown-up check runs on); Try it renumbered to steps 5-15 (one action per step); page_plan 7-9 and step numbers in load_steps and depends_on updated. Stage 2C fix (s2cfix-r5-OP-1, 2026-12-03): the ending changed: the shutter lid's wall picture is not visible in the model (model.py story_setup: grey in 100 % of landings), so Ines prints Rosa a camera and its one lid gets the hole the result chose; Rosa looks in the Hum Room. Step 5 is four big steps (about 2 m); img_max is now the picture at 2 m (39 mm), which needs cad/op_1.py oracle() to compute img_max at o = 2000 (a CAD change for stage 2A; not made here). Try it is steps 5-18; My card moved to page 9; failure_rows, load_steps, model_checks, page_plan, depends_on and home.needed updated; three required_lines added. Round-1 fix (fx-r5-OP-1-1, 2026-12-04): the wall picture is faint (judge M: the coin hole's blur is smaller in angle than lid 1's), drawn on the wall facing the shutter (judge D); Rosa cannot focus at 78 mm, so Teo looks through her camera and tells her; the Explorer's Question says 'sharper'; failure rows rim_gap and near_eyes added. Round-2 fix (fx-r5-OP-1-2, 2026-12-04): Rosa says why she does not look ('I can't see that close. Tell me!') and what she cannot see on the wall ('I can't see the little things'); 'sharp' defined for the child on page 9; three paper squares; failure rows paper and near_eyes reworded (judge M r2: a fold makes creases or shadows, not blur); the Next Pull shows a 90-degree corner (three more Teos).",
+ "concept": "Light goes in straight lines, so a hole makes an upside-down picture, and a smaller hole makes the picture sharper but dimmer.",
+ "variable": "the size of the hole: lid 1 (2.5 mm) or lid 2 (8 mm); same window, same place, same eye",
+ "explorers_question": "Small hole or big hole: which makes the street picture sharper?",
+ "answer": {
+  "statement": "Lid 1 (the small hole) gives the sharper, dimmer picture; lid 2 (the big hole) gives a brighter, fuzzier one; with both lids the picture is upside down and the same size.",
+  "tokens": [
+   "(?i)\\blid 1 (gives|gave|is|was|makes|made|looks|looked)\\b[^.]{0,30}\\b(sharp|sharper|dim|dimmer)\\b",
+   "(?i)\\blid 2 (gives|gave|is|was|makes|made|looks|looked)\\b[^.]{0,30}\\b(fuzzy|fuzzier|bright|brighter)\\b",
+   "(?i)\\bsmall(er)? hole (gives|gave|is|was|makes|made)\\b[^.]{0,30}\\b(sharp|sharper|dim|dimmer)\\b",
+   "(?i)\\bbig(ger)? hole (gives|gave|is|was|makes|made)\\b[^.]{0,30}\\b(fuzzy|fuzzier|bright|brighter)\\b",
+   "(?i)\\bpictures? (is|are|was|were) the same size\\b",
+   "(?i)\\bsame size! just fuzzier\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bstraight lines?\\b",
+   "(?i)\\bcross(es|ed|ing)? at the hole\\b",
+   "(?i)\\bthin bit of light\\b",
+   "(?i)\\bspots? (overlap|spread)",
+   "(?i)\\beach point\\b"
+  ],
+  "symbols": [
+   "screen-sharp",
+   "screen-fuzzy",
+   "card-filled",
+   "rosa-camera-lid-small"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the tube, the viewer, both lids with their holes (2.5 and 8 mm), the paper square, hands cut at the wrist, the window, an empty card and an empty sketch box. Step pictures show the camera from outside or the screen hidden by the viewer; never the picture on the screen (sharp or fuzzy) and never a filled card."
+ },
+ "story_need": {
+  "problem": "A coin-sized hole in the landing shutter throws a faint, upside-down street picture on the wall facing it; Signora Rosa wants to watch the street; Ines will print Rosa a camera, and the printer can make one lid for it tonight, so the hole must be chosen first.",
+  "resolved_by": "the child's result: lid 1, the small hole, gives the sharper picture, so the children choose the small hole for Rosa's camera lid; Teo looks through it, standing still in the Hum Room, and Mira draws what it shows for Rosa, who sees the street in the drawing (grown-ups cannot focus 78 mm from the eye, page 10)",
+  "resolution_page": 12,
+  "resolution_regex": "(?is)small hole.{0,200}\\b(shutter|lid)\\b|\\b(shutter|lid)\\b.{0,200}small hole",
+  "setups": [
+   {
+    "id": "shutter",
+    "regex": "(?i)shutter",
+    "page": 4
+   },
+   {
+    "id": "faint_wall",
+    "regex": "(?i)faint",
+    "page": 4
+   },
+   {
+    "id": "rosa_watch",
+    "regex": "(?i)watch the street",
+    "page": 4
+   },
+   {
+    "id": "one_lid_tonight",
+    "regex": "(?i)one lid tonight",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "pia",
+   "guess": "the big hole",
+   "reason": "Big hole, big picture!",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: the big hole"
+  },
+  {
+   "who": "mira",
+   "guess": "both the same",
+   "reason": "It's the same street.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: both the same"
+  },
+  {
+   "who": "teo",
+   "guess": "the small hole",
+   "reason": "Coil is small, and Coil is great!",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)My guess: the small hole"
+  }
+ ],
+ "recall": {
+  "sentence": "Fair test: change one thing each time.",
+  "regex": "(?i)Fair test: change one thing each time",
+  "page": 5,
+  "who": "mira",
+  "rests_on": "FL-1 (fair test); the sentence restates it, so a family that skipped Arc 2 still has it"
+ },
+ "next_pull": {
+  "page": 12,
+  "text": "In the lift, two mirror walls meet in a corner; Teo sees three more Teos, one in each mirror and one in the corner; Coil's antennae make a question mark.",
+  "regex": "(?i)lift"
+ },
+ "parts": [
+  {
+   "id": "tube",
+   "name": "tube",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "reused_by": "OP-3 (body)",
+   "bbox_mm_planned": [
+    50,
+    50,
+    63.8
+   ],
+   "grams_planned": 18.5,
+   "bbox_mm": [
+    50.0,
+    50.0,
+    63.8
+   ],
+   "grams_model": 18.1,
+   "hours_model": 0.51,
+   "cad_file": "experiments/OP-1/cad/out/tube.stl",
+   "marks": "none (plain, reused by OP-3)"
+  },
+  {
+   "id": "viewer",
+   "name": "viewer",
+   "qty": 1,
+   "role": "screen holder and eye shade",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    60,
+    60,
+    90
+   ],
+   "grams_planned": 27.4,
+   "bbox_mm": [
+    60.0,
+    60.0,
+    90.0
+   ],
+   "grams_model": 32.3,
+   "hours_model": 0.9,
+   "cad_file": "experiments/OP-1/cad/out/viewer.stl",
+   "marks": "size letter cut outside the sleeve"
+  },
+  {
+   "id": "lid_1",
+   "name": "lid 1",
+   "qty": 1,
+   "role": "hole lid (2.5 mm hole)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    52.85,
+    52.85,
+    9.2
+   ],
+   "grams_planned": 6.6,
+   "bbox_mm": [
+    52.85,
+    52.85,
+    9.2
+   ],
+   "grams_model": 6.7,
+   "hours_model": 0.19,
+   "cad_file": "experiments/OP-1/cad/out/lid_1.stl",
+   "marks": "numeral 1 cut 0.6 mm into the outer face (10 mm tall); size letter inside"
+  },
+  {
+   "id": "lid_2",
+   "name": "lid 2",
+   "qty": 1,
+   "role": "hole lid (8 mm hole)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    52.85,
+    52.85,
+    9.2
+   ],
+   "grams_planned": 6.6,
+   "bbox_mm": [
+    52.85,
+    52.85,
+    9.2
+   ],
+   "grams_model": 6.6,
+   "hours_model": 0.19,
+   "cad_file": "experiments/OP-1/cad/out/lid_2.stl",
+   "marks": "numeral 2 cut 0.6 mm into the outer face (10 mm tall); size letter inside"
+  }
+ ],
+ "variants": [
+  {
+   "id": "l_set",
+   "name": "L set",
+   "for": "too tight (a lid or the viewer won't slide on by hand)",
+   "parts": [
+    "lid_1",
+    "lid_2",
+    "viewer"
+   ],
+   "delta_mm": 0.2,
+   "fix_regex": "(?i)print the L set",
+   "files": [
+    "viewer_L",
+    "lid_1_L",
+    "lid_2_L"
+   ],
+   "marked": "letter L (inside the lids on the pad; outside the viewer's sleeve)",
+   "grams_model": 46.0
+  }
+ ],
+ "variants_note": "One fit class: lids and viewer slide over the printed tube (+0.45 mm; the viewer +0.2 more for the paper). Adjustable feature: one layer of tape round the tube end when loose. No S/M/L from the fit coupon: no part holds a bought object.",
+ "home": {
+  "needed": [
+   {
+    "item": "paper",
+    "qty": "thin white printer paper, 3 squares of 80 x 80 mm, cut by the grown-up the day before with scissors and a ruler (two are spares); the test fit uses a scrap"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencil",
+    "why": "write (or say)"
+   },
+   {
+    "item": "journey map (A3 or 2 x A4)",
+    "why": "mark circle 13"
+   },
+   {
+    "item": "coloured pencils or markers",
+    "why": "map and last page"
+   },
+   {
+    "item": "tape",
+    "why": "a loose lid or viewer"
+   },
+   {
+    "item": "aluminium foil",
+    "why": "wrap a pale tube"
+   },
+   {
+    "item": "a smartphone",
+    "why": "Try this too"
+   },
+   {
+    "item": "a yoghurt pot",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "img_min",
+   "what": "picture height of a 1.2 m window 4 m away (window_img at o 4000)",
+   "unit": "mm",
+   "planned": 20,
+   "tolerance": 2,
+   "booklet_regex": "(?i)about (\\d+) to \\d+ mm tall",
+   "page": 10
+  },
+  {
+   "id": "img_max",
+   "what": "picture height of a 1.2 m window 2 m away (window_img at o 2000; four big steps, step 5)",
+   "unit": "mm",
+   "planned": 39,
+   "tolerance": 2,
+   "booklet_regex": "(?i)about \\d+ to (\\d+) mm tall",
+   "page": 10,
+   "note": "stage 2C: was o 1000 (78 mm), which overflows the 46 mm viewing opening. cad/oracle.json still gives 78 until stage 2A changes op_1.py oracle() to o = 2000 (evidence.picture_height_lid_1_mm_at_2m already = 39.0)."
+  },
+  {
+   "id": "spot_big",
+   "what": "spot width from one point, lid 2 (blur_big)",
+   "unit": "mm",
+   "planned": 8,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)blur is about (\\d+(?:\\.\\d+)?) mm wide",
+   "page": 10
+  },
+  {
+   "id": "spot_small",
+   "what": "spot width from one point, lid 1 (blur_small)",
+   "unit": "mm",
+   "planned": 2.5,
+   "tolerance": 0.3,
+   "booklet_regex": "(?i)against about (\\d+(?:\\.\\d+)?) mm with lid 1",
+   "page": 10
+  },
+  {
+   "id": "bright_ratio",
+   "what": "lid 2 brightness / lid 1 (bright_ratio)",
+   "unit": "x",
+   "planned": 10,
+   "tolerance": 2,
+   "booklet_regex": "(?i)about (\\d+) times brighter",
+   "page": 10
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "grey",
+   "symptom": "Only grey, no picture (the designed failure)",
+   "recovery": "rest the rim gently round one eye, as close as it goes, cover the other eye, count slowly to 20",
+   "fix_regex": "(?i)Only grey, no picture",
+   "designed_failure": true
+  },
+  {
+   "id": "still_grey",
+   "symptom": "Still grey with the rim at the eye",
+   "recovery": "a grown-up turns off every light in the room and closes the curtains of other windows; stand with your back to a dark wall; aim at the brightest part of the window, away from the sun",
+   "fix_regex": "(?i)Still grey\\?",
+   "designed_failure": false
+  },
+  {
+   "id": "too_dark",
+   "symptom": "Too dark with one lid",
+   "recovery": "wait longer; try again on a brighter day",
+   "fix_regex": "(?i)Too dark with one lid",
+   "designed_failure": false
+  },
+  {
+   "id": "rim_gap",
+   "symptom": "Light at the side of the rim (near the nose)",
+   "recovery": "a grown-up cups a hand round the rim to close the gap, then count to 20 again",
+   "fix_regex": "(?i)Light at the side of the rim",
+   "designed_failure": false
+  },
+  {
+   "id": "glow",
+   "symptom": "A glow through the walls",
+   "recovery": "a grown-up wraps the tube and the viewer in one layer of foil (about 30 cm), leaving the ends bare where the lids and the viewer go; pale lids are printed dark before the next session (model.py glow(): foil fixes the tube and viewer; a pale lid face greys the picture)",
+   "fix_regex": "(?i)glow through the walls",
+   "designed_failure": false
+  },
+  {
+   "id": "paper",
+   "symptom": "Creases or shadows on the screen (paper folded or loose)",
+   "recovery": "pull the viewer off, use a spare square, push the viewer on again (no square left: stop; a grown-up cuts a new one after the session)",
+   "fix_regex": "(?i)Creases or shadows on the screen",
+   "designed_failure": false
+  },
+  {
+   "id": "near_eyes",
+   "symptom": "Fuzzy with both lids, with flat paper (eyes that cannot see this close)",
+   "recovery": "try with and without glasses, or let someone else look; you can still tell which lid is brighter",
+   "fix_regex": "(?i)Fuzzy with both lids, with flat paper",
+   "designed_failure": false
+  },
+  {
+   "id": "loose",
+   "symptom": "A lid or the viewer falls off (fit, loose)",
+   "recovery": "a grown-up wraps one layer of tape round that end of the tube",
+   "fix_regex": "(?i)falls off\\?",
+   "designed_failure": false
+  },
+  {
+   "id": "tight",
+   "symptom": "A lid or the viewer won't go on (fit, tight)",
+   "recovery": "stop, never force; a grown-up prints the L set of that part (dist/print/OP-1/, fit_variants.3mf) before the next session",
+   "fix_regex": "(?i)won't go on\\?",
+   "designed_failure": false
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12 (in the who's-who picture)"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential: up to page 13",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)Pause\\? After step 4",
+   "why": "judges N and F"
+  },
+  {
+   "id": "daytime",
+   "page": 2,
+   "regex": "(?i)Do it in the daytime",
+   "why": "judge K (needs daylight)"
+  },
+  {
+   "id": "times",
+   "page": 2,
+   "regex": "(?i)Times:",
+   "why": "judges K and N"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-?\\s?up job",
+   "why": "GUIDANCE 7.1, judge F"
+  },
+  {
+   "id": "printer_away",
+   "page": 2,
+   "regex": "(?i)children stay away from the running printer",
+   "why": "GUIDANCE 7.1, judge F"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/OP-1/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "dark_filament",
+   "page": 2,
+   "regex": "(?i)Print in black or another dark colour",
+   "why": "judge K (light leaks)"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "judge F (no blades)"
+  },
+  {
+   "id": "rim_smooth",
+   "page": 2,
+   "regex": "(?i)rim must be smooth",
+   "why": "judge F (it rests round the eye)"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)Test fit \\(2 min\\), right after printing",
+   "why": "BUILDER 1.3, rule 17"
+  },
+  {
+   "id": "no_force",
+   "page": 2,
+   "regex": "(?i)never force, cut or sand",
+   "why": "judge F"
+  },
+  {
+   "id": "fit_l",
+   "page": 2,
+   "regex": "(?i)print the L set",
+   "why": "variant l_set"
+  },
+  {
+   "id": "fit_tape",
+   "page": 2,
+   "regex": "(?i)wrap one layer of tape",
+   "why": "adjustable feature"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)A new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "paper_prep",
+   "page": [
+    2,
+    3
+   ],
+   "regex": "(?i)Paper \\(2 min\\), the day before",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "scissors_adult",
+   "page": [
+    2,
+    3
+   ],
+   "regex": "(?i)scissors stay with you",
+   "why": "GUIDANCE 7.1 (sharp tools stay with the adult)"
+  },
+  {
+   "id": "session_setup",
+   "page": 3,
+   "regex": "(?i)Session day, set-up",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "lights_off",
+   "page": 3,
+   "regex": "(?i)Turn off the room lights",
+   "why": "judge K (model: room light)"
+  },
+  {
+   "id": "clear_floor",
+   "page": 3,
+   "regex": "(?i)Clear the floor",
+   "why": "judge F (dim room)"
+  },
+  {
+   "id": "sun",
+   "page": 3,
+   "regex": "(?i)Never look at the sun, and never aim the camera at the sun",
+   "why": "stage 1 addition, not GUIDANCE 7"
+  },
+  {
+   "id": "stand_still",
+   "page": 3,
+   "regex": "(?i)Look only while standing still",
+   "why": "stage 1 addition (story on a landing)"
+  },
+  {
+   "id": "stairs",
+   "page": 3,
+   "regex": "(?i)never use it on stairs",
+   "why": "stage 1 addition (story on a landing)"
+  },
+  {
+   "id": "rim_gently",
+   "page": 3,
+   "regex": "(?i)rests gently round one eye",
+   "why": "judge F"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)Stay with the child for the whole session",
+   "why": "judge F"
+  },
+  {
+   "id": "you_do",
+   "page": 3,
+   "regex": "(?i)You do:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "child_does",
+   "page": 3,
+   "regex": "(?i)The child does:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)Check before every session",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*\\btube\\b)(?=[^.]*\\bviewer\\b)(?=[^.]*\\blid\\b)(?=[^.]*eyes)",
+   "why": "GUIDANCE 7.3, LESSONS 54 (no part holds pressure or load; every part named)"
+  },
+  {
+   "id": "under3",
+   "page": 3,
+   "regex": "(?i)Younger children in the house \\(under 3\\)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)bigger than 30 mm",
+   "why": "GUIDANCE 7.1, 7.3"
+  },
+  {
+   "id": "story_hazards",
+   "page": 3,
+   "regex": "(?i)In the story,[^.]*stairs",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "story_printer",
+   "page": 3,
+   "regex": "(?i)story's printer",
+   "why": "judge F"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)Clean-up \\(2 min\\)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "keep_parts",
+   "page": 3,
+   "regex": "(?i)Keep the tube",
+   "why": "OP-3 reuse"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "let_grey",
+   "page": 3,
+   "regex": "(?i)let it be grey",
+   "why": "productive failure helper line"
+  },
+  {
+   "id": "explain_first",
+   "page": 3,
+   "regex": "(?i)let the child explain first",
+   "why": "judge N"
+  },
+  {
+   "id": "link_back",
+   "page": 3,
+   "regex": "(?i)Link back",
+   "why": "judge N"
+  },
+  {
+   "id": "later_recall",
+   "page": 3,
+   "regex": "(?i)Next day, ask",
+   "why": "judge N"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)Fair test: change one thing each time",
+   "why": "judge H"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)Guess first",
+   "why": "judges C and G"
+  },
+  {
+   "id": "sun_build",
+   "page": 7,
+   "regex": "(?i)Never look at the sun, and never aim the camera at the sun",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "sun_try",
+   "page": 8,
+   "regex": "(?i)Never look at the sun, and never aim the camera at the sun",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "stand_still_try",
+   "page": 8,
+   "regex": "(?i)Look only while standing still, never on stairs",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "rim_try",
+   "page": 8,
+   "regex": "(?i)rests gently round one eye",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "lights_try",
+   "page": 8,
+   "regex": "(?i)room lights are off",
+   "why": "repeat, never point (12a)"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)If it doesn't work",
+   "why": "judges K and N"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)Show someone",
+   "why": "judge C"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 13",
+   "why": "Stamp Moment (station from tools/ids.py)"
+  },
+  {
+   "id": "fair_test_try",
+   "page": 8,
+   "regex": "(?i)Keep it a fair test: the same window, the same place, the same eye",
+   "why": "stage 2C procedure row 1: steps 12-15 swap the lid; page 7 is not in view"
+  },
+  {
+   "id": "swap_alt_try",
+   "page": 8,
+   "regex": "(?i)grown-up pulls the lid off",
+   "why": "stage 2C safety row 1: adult alternative for the lid swap on its own page"
+  },
+  {
+   "id": "try_more_safety",
+   "page": 13,
+   "regex": "(?i)Look only while standing still, never on stairs",
+   "why": "stage 2C safety row 2: Try this too is a new look; the session lines are printed again"
+  },
+  {
+   "id": "r1_rim_gap",
+   "page": 9,
+   "regex": "(?i)Light at the side of the rim",
+   "why": "judge K r1 #1; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_rim_close",
+   "page": 8,
+   "regex": "(?i)as close as it goes",
+   "why": "judge K r1 #1; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_near_eyes",
+   "page": 9,
+   "regex": "(?i)Some eyes cannot see this close",
+   "why": "judge K r1 #2; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_glasses_try",
+   "page": 8,
+   "regex": "(?i)Glasses\\? Try with and without them",
+   "why": "judges K, M r1; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_hole_check",
+   "page": 2,
+   "regex": "(?i)never poke it open",
+   "why": "judge K r1 #3; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_faint_hook",
+   "page": 4,
+   "regex": "(?i)And so faint",
+   "why": "judge M r1 #7; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_sharper_16",
+   "page": 11,
+   "regex": "(?i)Lid 1 is sharper\\. But dim",
+   "why": "judge M r1 #8; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_sharper_science",
+   "page": 13,
+   "regex": "(?i)Small spots make a sharper picture",
+   "why": "judge M r1 #8; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_guess_named",
+   "page": 12,
+   "regex": "(?i)What did your guess teach you",
+   "why": "judges R, E r1 #11, #14; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_bwg_named",
+   "page": 12,
+   "regex": "(?i)I'll start a Best Wrong Guesses page",
+   "why": "judge E r1 #14; round 1 fix, fx-r5-OP-1-1 (regression ledger); wording changed by judge E r2 #18 (fx-r5-OP-1-2)"
+  },
+  {
+   "id": "r1_child_decides",
+   "page": 12,
+   "regex": "(?i)Rosa's lid gets the small hole",
+   "why": "judges E, C r1 #16, #21; round 1 fix, fx-r5-OP-1-1 (regression ledger); 'So' cut for the page-12 word cap (fx-r5-OP-1-3)"
+  },
+  {
+   "id": "r1_screen_named",
+   "page": 7,
+   "regex": "(?i)This paper is your screen",
+   "why": "judge G r1 #17; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_explain_own",
+   "page": 13,
+   "regex": "(?i)Which lid was sharper for you",
+   "why": "judge G r1 #18; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_claim_frame",
+   "page": 10,
+   "regex": "(?i)Claim:\\s*Lid ___ makes the sharper picture",
+   "why": "judge G r1 #19; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_try_two",
+   "page": 8,
+   "regex": "(?i)Try two ideas",
+   "why": "judge C r1 #20; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_choice_result",
+   "page": 9,
+   "regex": "(?i)Which lid would you print for her\\? I choose lid ___, because",
+   "why": "judge C r1 #21; round 1 fix, fx-r5-OP-1-1 (regression ledger); wording changed by judge C r2 #20 (fx-r5-OP-1-2)"
+  },
+  {
+   "id": "r1_grey_cue",
+   "page": 8,
+   "regex": "(?i)after step 8, stop",
+   "why": "judge N r1 #22; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_explain_before_11",
+   "page": 10,
+   "regex": "(?i)Before you turn to page 11",
+   "why": "judge N r1 #23; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_foil_parts",
+   "page": 9,
+   "regex": "(?i)ends bare where the lids and viewer go",
+   "why": "judge B r1 #12, #13; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r1_foil_nice",
+   "page": 2,
+   "regex": "(?i)wrap a pale tube and viewer",
+   "why": "judge B r1 #13; round 1 fix, fx-r5-OP-1-1 (regression ledger)"
+  },
+  {
+   "id": "r2_sharp_defined",
+   "page": 9,
+   "regex": "(?i)Sharp:\\*{0,2} you can see the window's frame lines",
+   "why": "judge K r2 #9; round 2 fix, fx-r5-OP-1-2 (regression ledger)"
+  },
+  {
+   "id": "r2_frame_lines_step",
+   "page": 8,
+   "regex": "(?i)Count slowly to 20\\. Can you see the window's frame lines",
+   "why": "judge K r2 #9; round 2 fix, fx-r5-OP-1-2 (regression ledger)"
+  },
+  {
+   "id": "r2_logbook_say",
+   "page": 10,
+   "regex": "(?i)Write it, or say it to a grown-up who writes it",
+   "why": "judge R r2 #14; round 2 fix, fx-r5-OP-1-2 (regression ledger)"
+  },
+  {
+   "id": "r2_rim_clean",
+   "page": 3,
+   "regex": "(?i)Rinse the rim under the tap and let it dry, or wipe it with kitchen paper",
+   "why": "judges B r2 #15, N #63, F #21; round 2 fix, fx-r5-OP-1-2 (regression ledger)"
+  },
+  {
+   "id": "r2_rim_clean_others",
+   "page": 3,
+   "regex": "(?i)before someone else looks",
+   "why": "judge F r2 #21; round 2 fix, fx-r5-OP-1-2 (regression ledger)"
+  },
+  {
+   "id": "r2_two_holes_sketch",
+   "page": 10,
+   "regex": "(?i)draw two lines through the edges of its hole",
+   "why": "judge G r2 #19; round 2 fix, fx-r5-OP-1-2 (regression ledger); wording 'From each window point ... its hole' (judges D r3 #5, G r3 #40, fx-r5-OP-1-3)"
+  },
+  {
+   "id": "r2_rosa_cannot_see",
+   "page": 12,
+   "regex": "(?i)Now I see the street!",
+   "why": "judge E r2 #17, r3 #2; round 6 fix, fx-r6-OP-1-4; judge M r4 (fx-r6-OP-1-5: about seeing, not detail): Rosa sees the street in Mira's drawing of the camera picture (the round-3 landing ending withdrawn: expected.md, the story's own set-up)"
+  },
+  {
+   "id": "r2_rosa_little_things",
+   "page": 4,
+   "regex": "(?i)So faint! I can hardly see it",
+   "why": "judge E r2 #16; judge M r4 (fx-r6-OP-1-5): the wall picture's only true defect is faintness (spec section 12)"
+  },
+  {
+   "id": "r3_window_lines",
+   "page": 3,
+   "regex": "(?i)Choose a window with clear lines in it",
+   "why": "judge K r3 #3; round 3 fix, fx-r5-OP-1-3 (regression ledger)"
+  },
+  {
+   "id": "r3_window_lines_step",
+   "page": 8,
+   "regex": "(?i)a window with clear lines",
+   "why": "judge K r3 #3; round 3 fix, fx-r5-OP-1-3 (regression ledger)"
+  },
+  {
+   "id": "r3_sharp_compare",
+   "page": 9,
+   "regex": "(?i)Compare lid 1 and lid 2: which is sharper",
+   "why": "judge K r3 #4; round 3 fix, fx-r5-OP-1-3 (regression ledger)"
+  },
+  {
+   "id": "r3_cover_steps",
+   "page": 8,
+   "regex": "(?i)Cover steps 9 to 11 with your hand until the child has tried two ideas",
+   "why": "judge N r3 #12; round 3 fix, fx-r5-OP-1-3 (regression ledger)"
+  },
+  {
+   "id": "r3_help_when_stuck",
+   "page": 3,
+   "regex": "(?i)holding back help they need is not the same as letting them find it",
+   "why": "judge N r3 #13; round 3 fix, fx-r5-OP-1-3 (regression ledger)"
+  },
+  {
+   "id": "r3_mira_ideas",
+   "page": 13,
+   "regex": "(?i)Ideas: closer, farther, or a lit doorway",
+   "why": "judge C r3 #11; round 3 fix, fx-r5-OP-1-3 (regression ledger)"
+  },
+  {
+   "id": "r3_dark_box_hook",
+   "page": 5,
+   "regex": "(?i)which hole makes it sharp",
+   "why": "judge E r3 #1, orchestrator decision r3 (1)(a); round 3 fix, fx-r5-OP-1-3 (regression ledger)"
+  },
+  {
+   "id": "r3_next_morning",
+   "page": 12,
+   "regex": "(?i)Mira drew Teo's street for Rosa",
+   "why": "judge R r3 #8 (caption names who looks), rewritten in round 6, fx-r6-OP-1-4; judge E r4 (fx-r6-OP-1-5): say what Mira draws"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-lid1.svg",
+   "illustrations/guess-lid2.svg",
+   "illustrations/guess-same.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover without the answer (faint wall picture only, on the wall facing the shutter)",
+    "explorers_question",
+    "facts"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed_row",
+    "nice_row",
+    "essential_optional",
+    "pause_point",
+    "daytime",
+    "times",
+    "printer_adult",
+    "printer_away",
+    "print_pack",
+    "dark_filament",
+    "clear_prints",
+    "rim_smooth",
+    "test_fit",
+    "no_force",
+    "fit_l",
+    "fit_tape",
+    "reprint_before_next"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "scissors_adult",
+    "paper_prep",
+    "session_setup",
+    "lights_off",
+    "clear_floor",
+    "sun",
+    "stand_still",
+    "stairs",
+    "rim_gently",
+    "supervision",
+    "you_do",
+    "child_does",
+    "inspect",
+    "bin_broken",
+    "stop_condition",
+    "under3",
+    "small_parts",
+    "story_hazards",
+    "story_printer",
+    "clean_up",
+    "keep_parts",
+    "ask_dont_tell",
+    "let_grey",
+    "explain_first",
+    "link_back",
+    "later_recall"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "panels 1-4: landing, faint upside-down street on the wall facing the shutter (beam from the hole), Rosa's wish to watch the street"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "panels 5-8: one lid tonight, names spoken, recall"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "panels 9-12: the two lids, three guesses held by their guessers, Guess-then-Go",
+    "guess_first",
+    "hand-off"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "sun_build",
+    "parts strip",
+    "steps 1-4",
+    "adult alternative (stiff push or pull)",
+    "fair test line",
+    "paper torn row (no square left: a grown-up cuts one)",
+    "won't go on row (with the file)",
+    "falls off row (a grown-up tapes)"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "sun_try",
+    "stand_still_try",
+    "rim_try",
+    "lights_try",
+    "glasses",
+    "clear floor",
+    "sore eyes stop line",
+    "fair_test_try",
+    "swap_alt_try",
+    "steps 5-18 (7 the planned failure, 8 partly open, 14 re-aim from the same place, 16-17 9-12 extra look, 18 tick the card)"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "My card (moved from page 8 in stage 2C; faces page 8)",
+    "the guess repeated (tick it again)",
+    "What did you find (with Not sure yet)",
+    "My choice",
+    "if_it_doesnt_work"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "9-12 Logbook CER and sketch box",
+    "What to expect (grown-up only, upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "panels 13-17: Teo's grey screen, the rim, the upside-down window, lid 1 and lid 2"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "panels 18-22: Pia asks what Mira's guess taught her; Mira keeps it in Best Wrong Guesses; Teo's why; the children chose the sharper lid, so Rosa's camera lid has a small hole; Teo looks through it, standing still, and tells Rosa; Next Pull"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "congratulations",
+    "mark_map",
+    "trail to 14",
+    "science: two diagrams and <= 2 sentences",
+    "Try this too x2 (one 6-8 choice) with the session safety lines repeated",
+    "show_someone"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "everyday life, 4 tiles",
+    "activity K: colour the street scene and its upside-down copy"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "hole diameters 2.5 mm (lid 1) and 8.0 mm (lid 2)",
+   "used_in": [
+    "model.py d_small, d_big",
+    "part tiles p2",
+    "steps 4, 12, 13, 16",
+    "guess cards p6",
+    "What to expect p10",
+    "science diagrams p13",
+    "Rosa's lid p12"
+   ]
+  },
+  {
+   "quantity": "s = 65 mm, hole (outer lid face) to the paper: tube 63.8 + lid face 1.2",
+   "used_in": [
+    "model.py s",
+    "picture size 20-39 mm (2 to 4 m; step 5 four big steps)",
+    "brightness",
+    "CAD tube length"
+   ]
+  },
+  {
+   "quantity": "tube 50 x 50 mm outside, 47.6 inside, open both ends",
+   "used_in": [
+    "lid and viewer fits",
+    "OP-3 reuse",
+    "part tiles",
+    "steps 1-4"
+   ]
+  },
+  {
+   "quantity": "viewer sleeve inside 50.65 (paper 2 x 0.1 mm), viewing inside 46, rim 60 x 60, eye to screen about 80 mm; as built eye to screen 77.7 mm, back opening 16.5 deg (cad/oracle.json)",
+   "used_in": [
+    "fit and test fit",
+    "model.py back_half_angle 17",
+    "model.py view_open 46 (the window picture must fit it: step 5 distance)",
+    "steps 2, 3, 9"
+   ]
+  },
+  {
+   "quantity": "lid inside 50.45, skirt 8 mm; marks 1 and 2",
+   "used_in": [
+    "fit",
+    "test fit",
+    "steps 4, 12, 13, 16",
+    "card rows"
+   ]
+  },
+  {
+   "quantity": "paper square 80 x 80 mm",
+   "used_in": [
+    "Needed row",
+    "paper prep line",
+    "step 1",
+    "help rows",
+    "cut with scissors and a ruler by the grown-up"
+   ]
+  },
+  {
+   "quantity": "L set +0.20 mm",
+   "used_in": [
+    "test fit",
+    "help row won't go on",
+    "print pack fit_variants"
+   ]
+  },
+  {
+   "quantity": "mass about 64 g, print about 1.9 h (cad/check_mesh.json, model estimate, not sliced; stage 1 planned 59 g / 1.7 h)",
+   "used_in": [
+    "page 1",
+    "page 2 Times"
+   ]
+  },
+  {
+   "quantity": "session 38 / 48 min, set-up 3, clean-up 2",
+   "used_in": [
+    "page 1",
+    "page 2 Times",
+    "spec 7"
+   ]
+  },
+  {
+   "quantity": "ribs: two 0.35 mm ribs inside every lid skirt and the viewer sleeve (light press 0.125 mm per side); parts pulled straight off by hand",
+   "used_in": [
+    "test fit: slides on by hand and stays on when tipped",
+    "help rows falls off / won't go on"
+   ]
+  },
+  {
+   "quantity": "print pack dist/print/OP-1/: 1 plate on a 220 mm bed, 1 plate on a 180 mm bed, fit_variants.3mf (L set)",
+   "used_in": [
+    "page 2 the day before"
+   ]
+  }
+ ],
+ "glossary": {
+  "picture": [
+   "image",
+   "projection"
+  ],
+  "screen": [
+   "film"
+  ],
+  "hole": [
+   "pinhole",
+   "aperture"
+  ],
+  "lid": [
+   "cap",
+   "plate"
+  ],
+  "viewer": [
+   "eyepiece",
+   "hood"
+  ],
+  "fuzzy": [
+   "blurry",
+   "blurred"
+  ],
+  "sharp": [
+   "crisp",
+   "focused",
+   "in focus"
+  ],
+  "straight line": [
+   "ray",
+   "rays",
+   "beam",
+   "beams"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before (about 1.9 h, cad/check_mesh.json)",
+   "regex": "(?i)The day before: printing is a grown-?\\s?up job"
+  },
+  {
+   "id": "dark_filament",
+   "when": "the day before, choosing the filament",
+   "regex": "(?i)Print in black or another dark colour"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing (2 min): both lids and the viewer with paper",
+   "regex": "(?i)Test fit \\(2 min\\), right after printing"
+  },
+  {
+   "id": "paper_prep",
+   "when": "the day before (2 min)",
+   "regex": "(?i)Paper \\(2 min\\), the day before"
+  },
+  {
+   "id": "setup",
+   "when": "session day, before the start (3 min)",
+   "regex": "(?i)Session day, set-up \\(3 min\\)"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential: up to page 13"
+  },
+  {
+   "id": "pause_point",
+   "when": "after step 4",
+   "regex": "(?i)Pause\\? After step 4"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up, straight after the session (2 min)",
+   "regex": "(?i)Clean-up \\(2 min\\)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)Keep the tube"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_upside_down",
+   "text": "Light goes in straight lines. Light from the top of the window goes through the hole. It lands at the bottom of the screen, so the picture is upside down.",
+   "true_for": [
+    "lid_1",
+    "lid_2"
+   ],
+   "false_for": [],
+   "note": "not used for an open tube (no picture); split into three sentences by stage 2B (s2b-r5-OP-1) so no sentence is over 18 words (9-12 cap); meaning unchanged"
+  },
+  {
+   "id": "why_sharp",
+   "text": "Each point of the window lights a spot on the screen about as wide as the hole. Small spots make a sharper picture; big spots overlap more and make it fuzzier.",
+   "true_for": [
+    "lid_1",
+    "lid_2"
+   ],
+   "false_for": [],
+   "note": "round 1 (judge M): comparatives; lid 1's spot (about 2.5 mm) is sharper, still a little soft"
+  },
+  {
+   "id": "why_bright",
+   "text": "A bigger hole lets in more light, so the picture is brighter.",
+   "true_for": [
+    "lid_1",
+    "lid_2"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "same_size",
+   "text": "The hole changes how sharp the picture is, not how big it is.",
+   "true_for": [
+    "lid_1",
+    "lid_2"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_68_upside",
+   "text": "Light goes in straight lines, so the picture is upside down.",
+   "true_for": [
+    "lid_1",
+    "lid_2"
+   ],
+   "false_for": [],
+   "note": "6-8 page 13 (<= 12 words a sentence); added by stage 2B"
+  },
+  {
+   "id": "why_68_sharp",
+   "text": "A small hole lets in thin bits of light: sharper, but dimmer.",
+   "true_for": [
+    "lid_1",
+    "lid_2"
+   ],
+   "false_for": [],
+   "note": "6-8 page 13; a comparison: true of lid 1 against lid 2 (spot 2.5 vs 8 mm, about 11 times dimmer, model 10.8); round 1 (judge E): merged with why_68_upside's page into two sentences"
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 steps 1-2 and help row 'Paper torn or folded?'",
+   "part": "viewer pushed over the paper on the tube standing on end (no load stored, nothing moves after)",
+   "load_off_by": "the child lets go; nothing springs back",
+   "hands_away": "no hands need to stay away",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "adult_alternative": {
+    "grown-up": 2,
+    "child": 1,
+    "how": "the grown-up pushes the viewer on or pulls it off; the child holds the tube"
+   }
+  },
+  {
+   "where": "page 7 step 4, page 8 steps 12, 13 and 16",
+   "part": "a lid pushed on or pulled off the tube (no load stored)",
+   "load_off_by": "the child lets go; nothing springs back",
+   "hands_away": "no hands need to stay away",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "adult_alternative": {
+    "grown-up": 2,
+    "child": 1,
+    "how": "the grown-up pulls the lid off and pushes the other lid on; the child holds the camera (page 8 line)"
+   }
+  },
+  {
+   "where": "page 8 steps 5-11, 14, 15 and 17",
+   "part": "the camera held at the eye (about 64 g, no moving part)",
+   "load_off_by": "the child lowers the camera",
+   "hands_away": "the camera is held only while standing still",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "note": "steps 10-11 (and 15, 17): one hand holds the camera, the other covers the other eye (or a grown-up cups a hand over it)"
+  },
+  {
+   "where": "page 9 help row 'won't go on'",
+   "part": "a tight lid or viewer",
+   "load_off_by": "the child stops pushing; never forced",
+   "hands_away": "no hands need to stay away",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "p4 hook (landing wall) and p12 return (Rosa's camera)",
+   "text": "a coin-sized shutter hole gives a fuzzy wall picture; Rosa's camera with a small-hole lid gives a sharp one",
+   "model_output": "blur = d (1 + s/o): the 20 mm shutter hole spreads each point about 23 mm on the wall (a picture about 1.7 m tall), seen in 70.9 % and faint in 28.7 % of fully dark landings; Rosa's camera is the case 'lid 1, eye pressed to the hood': seen 91.0 %",
+   "result": "ok (model.py story_setup, stage 2C)"
+  },
+  {
+   "where": "p12 panel 21 (stage 2C check of the old ending: a shutter lid with a lid-1-sized hole)",
+   "text": "(not printed) a wall picture through a 2.5 mm shutter-lid hole",
+   "model_output": "wall luminance rho_wall L_s (d / 2 s_wall)^2: 0.00035 cd/m2 nominal, 64 times dimmer than the coin hole; grey in 100 % of 20 000 landings even fully dark (threshold 0.01 seen, 0.003 faint)",
+   "result": "not visible: the ending was changed to Rosa's camera (Judgement call in script.md)"
+  },
+  {
+   "where": "p8 step 7 and p11 'It's broken!'",
+   "text": "from a hand away the screen is grey with lid 1",
+   "model_output": "c_small_away = 0.038 nominal; grey in 92.6 % of 20 000 simulated homes, faint 6.3 %, seen 1.1 %",
+   "result": "ok"
+  },
+  {
+   "where": "p11-12 lid 1 sharper, lid 2 brighter and fuzzier",
+   "text": "lid 1 sharper and dimmer; lid 2 brighter and fuzzier",
+   "model_output": "blur_small = 2.5 mm, blur_big = 8.2 mm, difference 5.6-6.5 mm, ratio >= 5.6 (clear) in every case; bright_ratio = 10.8 (9.1-13.7)",
+   "result": "ok"
+  },
+  {
+   "where": "p11 panel 17 Pia: 'Same size! Just fuzzier.'",
+   "text": "the picture is the same size with both lids",
+   "model_output": "window_img = Hw s / o (no hole size in it) = 39 mm nominal (o 2 m), 19.5 mm at 4 m; fits the 46 mm viewing opening",
+   "result": "ok"
+  },
+  {
+   "where": "p10 What to expect",
+   "text": "about 20 to 39 mm tall from 2 to 4 m, closer it fills the screen (46 mm); about 11 times brighter; about 8 mm against about 2.5 mm; about 20 seconds; from a hand away with lid 1: grey",
+   "model_output": "window_img 19.5 (o 4 m) to 39 mm (o 2 m); bright_ratio 10.8; blur_big 8.2 mm, blur_small 2.5 mm; 20 s is the dark-adaptation assumption behind the 0.01 cd/m2 threshold; lid 1 away grey 92.6 %, lid 2 away seen 52.2 % (so the 'grey' line names lid 1)",
+   "result": "ok (20 s assumed, not measured; img_max needs the oracle at o 2000, stage 2A)"
+  },
+  {
+   "where": "p8 steps 9-11 (rim at the eye, lid 1)",
+   "text": "a picture appears after counting to 20",
+   "model_output": "lid 1 pressed: seen 91.0 %, faint 6.1 %, grey 2.9 % of homes",
+   "result": "ok (rule: not visible < 5 %, clear >= two thirds)"
+  },
+  {
+   "where": "p9 help 'Too dark with one lid? ... a brighter day'",
+   "text": "a brighter day gives a brighter picture",
+   "model_output": "lum_small proportional to L_s: 0.018 (L_s 400) to 0.37 cd/m2 (L_s 8000)",
+   "result": "ok"
+  },
+  {
+   "where": "p9 help 'Still grey? turn off every light, close other curtains, back to a dark wall'",
+   "text": "less room light gives more contrast",
+   "model_output": "c_small_pressed 7.7 at L_room 8, 0.51 at L_room 80 cd/m2",
+   "result": "ok"
+  }
+ ],
+ "figure_rules": [
+  {
+   "id": "r1_wall_facing_hole",
+   "files": [
+    "cover.svg",
+    "comic-1.svg panels 2, 4"
+   ],
+   "rule": "the shutter is on a side wall drawn in perspective; the wall picture is on the wall facing it; a straight line from the hole ends on the picture (make_comic.py side_wall(), beam())",
+   "why": "judge D r1 #4"
+  },
+  {
+   "id": "r1_one_printer",
+   "files": [
+    "comic-2.svg panel 7"
+   ],
+   "rule": "one printer only (humroom pan 0.55); 'Coil the snail watches.' beside the plant pot",
+   "why": "judge D r1 #5"
+  },
+  {
+   "id": "r1_rosa_not_looking",
+   "files": [
+    "comic-5.svg panel 21"
+   ],
+   "rule": "a child (Teo) looks through Rosa's camera; Rosa never has the rim at her eye (a grown-up cannot focus 78 mm away); no picture of the street from a shutter lid on the landing (expected.md, the story's own set-up)",
+   "why": "judge M r1 #6"
+  },
+  {
+   "id": "r1_paper_occluded",
+   "files": [
+    "step-2.svg",
+    "step-3.svg"
+   ],
+   "rule": "paper_cap drawn between the tube and the viewer (figlib RANK 0.5): only the strip below the sleeve shows; step 2's action render uses paper_flat",
+   "why": "judge Q r1 #9, #37"
+  },
+  {
+   "id": "r1_question_first",
+   "files": [
+    "comic-4.svg panels 14-15"
+   ],
+   "rule": "Pia's question (panel 14) is read before Mira's answer (panel 15)",
+   "why": "judge E r1 #15"
+  },
+  {
+   "id": "r2_why_gap",
+   "files": [
+    "why-lid1.svg",
+    "why-lid2.svg"
+   ],
+   "rule": "a wall with a visible white gap labelled 'hole' (CAD hole at 1.2 mm per mm); red rays from the window's top (solid) through the gap's edges make a red spot at the screen's bottom; the blue ray from the bottom is dashed and makes a blue spot at the top; one labelled inset (sharp / fuzzy) shows the upside-down window; labels 'lid 1: small hole', 'lid 2: big hole'. Supersedes r1_why_shapes (judge D r2 asked for the bars and shapes to go; judge R r2's greyscale need is met by solid vs dashed rays and the labelled insets)",
+   "why": "judge D r2 #2, judge R r2 #13"
+  },
+  {
+   "id": "r2_lid_callout",
+   "files": [
+    "step-4.svg",
+    "try-12.svg",
+    "try-13.svg",
+    "try-14.svg"
+   ],
+   "rule": "a flat lid tile (numeral, hole) beside the moving lid, joined to its face by a leader line (make_figs.py lid_callout())",
+   "why": "judge D r2 #3, judge Q r2 #37"
+  },
+  {
+   "id": "r2_p13_inset_off_lid",
+   "files": [
+    "comic-4.svg panel 13"
+   ],
+   "rule": "the grey-screen inset is above the window, away from the lid end; its dashed leader ends at the rim end; the camera a hand-width from Teo's eye, lid towards the window",
+   "why": "judge Q r2 #10"
+  },
+  {
+   "id": "r2_leaders_clear",
+   "files": [
+    "comic-4.svg panels 14, 15"
+   ],
+   "rule": "panel 15: Ines behind Teo, within reach; the inset's leader crosses no face; panel 14: Pia at Teo's right points up at the light lines, her hand clear of his face",
+   "why": "judge D r2 #4"
+  },
+  {
+   "id": "r2_teo_point",
+   "files": [
+    "comic-5.svg panel 20"
+   ],
+   "rule": "Teo in the teo-point pose; the ray card beside his hand",
+   "why": "judge D r2 #5"
+  },
+  {
+   "id": "r2_rosa_told",
+   "files": [
+    "comic-5.svg panel 21"
+   ],
+   "rule": "panel 21 in the Hum Room: Teo looks, standing still; Ines not between the camera and the window; Rosa beside her chair holds Mira's drawing of the camera picture (houses, windows, red bus) and looks at the drawing; Rosa never has the rim at her eye (r1_rosa_not_looking kept)",
+   "why": "judge D r2 #6, judge E r2 #17 and r3 #2, orchestrator r6 fix 1 (fx-r6-OP-1-4)"
+  },
+  {
+   "id": "r2_corner_mirrors",
+   "files": [
+    "comic-5.svg panel 22"
+   ],
+   "rule": "two mirror walls meet at a 90-degree corner; three reflected Teos about full size (one per wall, one in the corner), no shrinking rows",
+   "why": "judge M r2 #8 (option a)"
+  },
+  {
+   "id": "r2_shadow_tile",
+   "files": [
+    "life-shadow.svg"
+   ],
+   "rule": "the sun higher than the roof's peak; one dashed straight line from the sun past the peak ends on the ground at the shadow's far tip",
+   "why": "judge M r2 #7"
+  },
+  {
+   "id": "r3_sketch_hole_gap",
+   "files": [
+    "sketch.svg"
+   ],
+   "rule": "the left hole is a gap in a short wall bar; the right-hand dots are labelled 'window point'",
+   "why": "judge D r3 #5; round 3 fix, fx-r5-OP-1-3 (regression ledger)"
+  },
+  {
+   "id": "r3_choice_rows",
+   "files": [
+    "choice.svg"
+   ],
+   "rule": "three labelled rows: 'My guess was:' (lid 1, lid 2, both the same), 'Sharper for me:' (+ not sure yet), 'Same as my guess?' (yes, no)",
+   "why": "judge G r3 #10; round 3 fix, fx-r5-OP-1-3 (regression ledger)"
+  }
+ ]
+}

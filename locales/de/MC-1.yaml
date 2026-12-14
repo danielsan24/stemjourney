@@ -1,0 +1,712 @@
+# MC-1 — translation units for 'de'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init MC-1 de
+meta:
+  exp_id: MC-1
+  lang: de
+  revised: true
+  read_aloud: false
+  stage: passed
+units:
+- id: s.title
+  kind: title
+  src: Gear Teeth Count
+  tgt: 'Zahnräder: Zähne zählen'
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 2 · The Hum Room · MC-1 Machines</p>
+  tgt: <p class="adv">Abenteuer 2 · Der Summraum · MC-1 Maschinen</p>
+  note: '2026-11-26: A1 mini note / topic code / MC-3 Q-021 wording, orchestrator (HUMAN_DIRECTIVES 15, Q-024)'
+- id: s.p01.02
+  kind: para
+  src: Gear Teeth Count
+  tgt: 'Zahnräder: Zähne zählen'
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: A big gear turns once. How many times does the small gear turn?
+  tgt: Ein großes Zahnrad dreht sich einmal. Wie oft dreht sich das kleine Zahnrad?
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: '**Printed (size M):** 8 parts, about 67.6 g (`experiments/MC-1/cad/out/`). Top-up: none. Spare sizes (under 9 g each; all together about 16 g) only if the fix box on page 7 asks. **Needed from home:** nothing. The printed parts are all you need. **Nice to have:**'
+  tgt: '**Gedruckt (Größe M):** 8 Teile, etwa 67,6 g (`experiments/MC-1/cad/out/`). Zusatzteile: keine. Ersatzgrößen (je unter 9 g, zusammen etwa 16 g) nur laut Hilfekasten S. 7. **Nötig von zu Hause:** nichts. Die gedruckten Teile reichen. **Schön zu haben:**'
+  note: '2026-11-26 fixer r2: restored ''Needed'' and ''The printed parts are all you need'' (T minor)'
+- id: s.p02.03
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.04
+  kind: para
+  src: '**Stay with the child for the whole session:** 40 min (6–8) or 50 min (9–12). Essential: up to page 11. Pause after the Build or Try it. 9–12: the Claim-Evidence-Reasoning (CER) on page 8 can wait.'
+  tgt: '**Bleib die ganze Zeit beim Kind:** 40 min (6–8), 50 min (9–12). Nötig: bis S. 11, Pause nach Bauen oder Probieren. 9–12: Behauptung-Beleg-Begründung (S. 8) kann warten.'
+  note: '2026-11-26 fixer r2: only the CER on p. 8 can wait, not the whole page (T major)'
+- id: s.p02.05
+  kind: para
+  src: '**Missed adventure 1?** Every step is pictured. No big map yet? Print `dist/pdf-a3/journey_map.pdf` at A3 or on two taped A4 sheets.'
+  tgt: '**Abenteuer 1 verpasst?** Alles ist bebildert. Keine große Karte? Auf A3 oder 2 geklebten A4 drucken: `dist/de-DE/pdf-a3/journey_map.pdf`.'
+- id: s.p02.06
+  kind: para
+  src: '**Print the week before:** 2.2 h, 67.6 g of PLA, in a ventilated room, away from the children (the only mains device). A1 mini: `cad/out/a1mini/`. **Straight after printing (5 min):** check each pin clicks in, each gear spins freely, and the pair and the train turn together. Stiff or loose? Reprint now (10–25 min). The knob is loose on purpose: it pops out, it does not snap. **On the day:** remove strings and any first-layer lip; use a clear, flat table. One colour? Outline the small gear''s arrow.'
+  tgt: '**Eine Woche vorher drucken:** 2,2 h, 67,6 g PLA, gelüftet, ohne Kinder (einziges Netzgerät). A1 mini: `cad/out/a1mini/`. **Direkt danach (5 min):** Rasten Stifte ein? Drehen Zahnräder, Paar und Kette frei? Zu fest, locker? Sofort neu drucken (10–25 min). Knauf bewusst locker: springt raus, bricht nicht. **Am Tag:** Fäden, Rand der 1. Schicht entfernen; ebener, freier Tisch. Einfarbig? Pfeil am kleinen umranden.'
+  note: 'reviser: restored ''it does not snap''; ''small gear''s arrow'' was ''small arrow'' | 2026-11-26: A1 mini note / topic code / MC-3 Q-021 wording, orchestrator (HUMAN_DIRECTIVES 15, Q-024) | 2026-11-26 fixer r2: ''Sofort neu drucken'' restores ''now'' (T minor; coordinator); ''Fäden, Rand der 1. Schicht entfernen'' gives the clean-up a verb (T minor); no-break space in ''5 min'', ''10–25 min'' (R minor); check questions and knob line condensed so page 2 holds'
+- id: s.p02.07
+  kind: para
+  src: '**Hazards:** no flame, heat, water, chemicals, magnets or batteries. The teeth can pinch a fingertip: turn by the knob only, fingers away from where the teeth meet; slowly, except the one fast spin on page 7.'
+  tgt: '**Gefahren:** keine Flamme, Hitze, Wasser, Chemikalien, Magnete oder Batterien. Die Zähne können eine Fingerspitze einklemmen: nur am Knauf drehen, Finger weg, wo die Zähne ineinandergreifen; langsam, außer beim einen schnellen Drehen auf Seite 7.'
+- id: s.p02.08
+  kind: para
+  src: |-
+    - **Small parts:** every part is at least 30 mm, but pins and knob could still choke a toddler: keep them in a lidded pot, away from under-3s. No test objects (coins, beads, marbles).
+    - **Check before every session:** pin tails and gear teeth. Cracked or snapped? Bin the small piece at once; reprint.
+    - **Stop and check** if a gear sticks, wobbles or needs force (fix box, page 7).
+    - **Gear hunt:** stay with them; open nothing; bicycles: look, don't turn.
+  tgt: |-
+    - **Kleinteile:** Alle Teile sind mindestens 30 mm groß, doch an Stiften und Knauf könnte ein Kleinkind ersticken: in einer Dose mit Deckel aufbewahren, fern von Kindern unter 3 Jahren. Keine Testgegenstände (Münzen, Perlen, Murmeln).
+    - **Vor jeder Sitzung prüfen:** Stiftenden und Zähne. Gerissen oder abgebrochen? Das kleine Stück sofort wegwerfen; neu drucken.
+    - **Anhalten und prüfen,** wenn ein Zahnrad klemmt, wackelt oder Kraft braucht (Hilfekasten, Seite 7).
+    - **Zahnradsuche:** Bleib dabei; nichts öffnen; Fahrräder: anschauen, nicht drehen.
+- id: s.p02.09
+  kind: para
+  src: '**You do:** printing, reprints, reading the steps aloud (6–8), pulling pins out (squeeze the tail tips). **The child does:** building (you help if a pin won''t click), guessing, turning, counting, saying or writing the results.'
+  tgt: '**Du:** Druck, Nachdrucke, Vorlesen (6–8), Stifte herausziehen (Enden drücken). **Das Kind:** Bauen (du hilfst, wenn ein Stift nicht einrastet), Raten, Drehen, Zählen, Ergebnisse sagen/schreiben.'
+- id: s.p02.10
+  kind: para
+  src: '**Ask, don''t tell:** at the guess (page 5): "Why do you think so?" Let the fast spin happen, then: "How could we count fairly?" Hint: "Watch only the small arrow." Don''t say the answer. A wrong guess? "What did the count teach you?" Before page 11: "Why 3? Show me with the teeth." 9–12: help only when asked.'
+  tgt: '**Fragen statt sagen:** Beim Raten (S. 5): „Warum glaubst du das?“ Das schnelle Drehen zulassen, dann: „Wie zählen wir fair?“ Tipp: „Schau nur auf den kleinen Pfeil.“ Nichts verraten. Falsch geraten? „Was hat das Zählen gezeigt?“ Vor S. 11: „Warum 3? Zeig es mit den Zähnen.“ 9–12: nur auf Bitte helfen.'
+  note: 'reviser: restored ''let the fast spin happen'''
+- id: s.p02.11
+  kind: para
+  src: '**Expect:** opposite ways; big gear once, small gear 3 times (45 ÷ 15). Middle gear in: still 3, the same way as the big gear. Knob in the 30: small gear 2. 45 turning, 30 counted: 1½. **Words:** *gear*, a wheel with teeth; *turn*, the arrow back to its triangle; *gear ratio* (9–12), 3 to 1 here. **Clean-up:** parts in the pot (back in adventures 3, 5, 6 and later).'
+  tgt: '**Erwartet:** entgegengesetzt; groß 1-mal, klein 3-mal (45 : 15). Mittleres dazu: weiter 3, Richtung wie das große. Knauf im 30er: klein 2-⁠mal. 45er dreht, 30er gezählt: 1½. **Wörter:** *Zahnrad*: Rad mit Zähnen; *Umdrehung*: Pfeil zurück zum Dreieck; *Übersetzung* (9–12): hier 3 zu 1. **Aufräumen:** Teile in die Dose (für Abenteuer 3, 5, 6 und später).'
+  note: '2026-11-26 fixer r2: no break inside ''2-mal'' (R minor)'
+- id: s.p05.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p05.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first, then try! **Ages 6–8:** Which way will the small gear turn? Point to A or B.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Erst raten, dann ausprobieren! **6–8 Jahre:** In welche Richtung dreht sich das kleine Zahnrad? Zeig auf A oder B.
+- id: s.p05.03
+  kind: para
+  src: '**A** the same way'
+  tgt: '**A** in dieselbe Richtung'
+- id: s.p05.04
+  kind: para
+  src: '**B** the opposite way'
+  tgt: '**B** in die entgegengesetzte Richtung'
+- id: s.p05.05
+  kind: para
+  src: 'The big gear turns once. How many times will the small one turn? **1, 2 or 3?** Will a middle gear make it faster? Say your guess, or circle it: **A · B** and **1 · 2 · 3**.'
+  tgt: 'Das große Zahnrad dreht sich einmal. Wie oft dreht sich das kleine? **1, 2 oder 3?** Macht ein mittleres Zahnrad es schneller? Sag deine Vermutung oder kreis sie ein: **A · B** und **1 · 2 · 3**.'
+  note: 'reviser: no-break spaces so "· 3" is not left alone on a line'
+- id: s.p05.06
+  kind: para
+  src: '**Ages 9–12:** Count the teeth: 45 on the big gear, 15 on the small one. Before you build, write your guess in the Logbook (page 8, row 1). Or say it to your grown-up. "If the big gear turns once, the small gear turns __ times, because …" Will Mira''s middle gear make it faster?'
+  tgt: '**9–12 Jahre:** Zähl die Zähne: 45 am großen Zahnrad, 15 am kleinen. Schreib deine Vermutung vor dem Bauen ins Forscherheft (Seite 8, Zeile 1). Oder sag sie einem Erwachsenen. „Wenn sich das große Zahnrad einmal dreht, dreht sich das kleine __-mal, weil …“ Macht Miras mittleres Zahnrad es schneller?'
+- id: s.p06.01
+  kind: para
+  src: Build it
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: '**1.** Gear first, then the board! Slide the big gear onto a pin, number 45 on top.'
+  tgt: '**1.** Erst das Zahnrad, dann die Platte! Schieb das große Zahnrad auf einen Stift, die Zahl 45 nach oben.'
+- id: s.p06.03
+  kind: para
+  src: '**2.** Push its pin into the hole by triangle **45**. Click! Turn the gear so its arrow points at the triangle. The white box names the hole.'
+  tgt: '**2.** Drück seinen Stift in das Loch beim Dreieck **45**. Klick! Dreh das Zahnrad, bis sein Pfeil auf das Dreieck zeigt. Das weiße Kästchen nennt das Loch.'
+- id: s.p06.04
+  kind: para
+  src: '**3.** Slide the small gear onto a pin.'
+  tgt: '**3.** Schieb das kleine Zahnrad auf einen Stift.'
+- id: s.p06.05
+  kind: para
+  src: '**4.** Point its arrow (the cut-out) at triangle **15** (see the circle). Push the pin into hole **15**. Click!'
+  tgt: '**4.** Richte seinen Pfeil (die Aussparung) auf das Dreieck **15** (siehe Kreis). Drück den Stift in das Loch **15**. Klick!'
+- id: s.p06.06
+  kind: para
+  src: '**5.** Put the knob into the big gear''s small hole. It is loose on purpose: if it pops out, put it back.'
+  tgt: '**5.** Steck den Knauf in das kleine Loch des großen Zahnrads. Er sitzt absichtlich locker: Wenn er herausfällt, steck ihn wieder hinein.'
+- id: s.p06.07
+  kind: para
+  src: '**Ready!** Each gear has an arrow. Watch the arrows to count the turns.'
+  tgt: '**Fertig!** Jedes Zahnrad hat einen Pfeil. Achte auf die Pfeile, um die Umdrehungen zu zählen.'
+- id: s.p07.01
+  kind: para
+  src: Try it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Your turn first:** turn the knob fast, fingers on the knob only. Can you count the small gear''s turns? Too fast? How could you count fairly? Say an idea first. Then:'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> **Du zuerst:** Dreh den Knauf schnell, Finger nur am Knauf. Zählst du die Umdrehungen des kleinen? Zu schnell? Wie zählst du fair? Sag erst eine Idee. Dann:'
+- id: s.p07.03
+  kind: para
+  src: |-
+    1. Check the zero: both arrows on their triangles.
+    2. Hold the board still with your other hand (or a grown-up holds it). Turn the knob slowly, once round. Stop when the knob gear's arrow is back on its triangle.
+    3. Count each time the small arrow comes back to its triangle. Don't count the start; count the last one.
+    4. Which way did each gear turn? Say it, or write it. Look at your guess on page 5. Were you right?
+  tgt: |-
+    1. Null prüfen: beide Pfeile auf Dreiecken.
+    2. Platte mit der anderen Hand festhalten (oder ein Erwachsener). Knauf langsam einmal herumdrehen. Stopp, wenn der Pfeil am Knauf-Zahnrad wieder auf dem Dreieck ist.
+    3. Zähl jedes Mal, wenn der kleine Pfeil an seinem Dreieck ankommt. Start nicht zählen, den letzten schon.
+    4. Welche Richtung hatte jedes Zahnrad? Sag oder schreib es. Stimmt deine Vermutung (S. 5)?
+  note: 'reviser: step 3 read awkwardly aloud (''nicht den Start, aber den letzten'')'
+- id: s.p07.04
+  kind: para
+  src: '**5.** Mira''s middle gear. Guess, then count! Which way does the small gear turn now?'
+  tgt: '**5.** Miras mittleres Zahnrad. Erst raten, dann zählen! Welche Richtung hat das kleine jetzt?'
+- id: s.p07.05
+  kind: para
+  src: '**5a** Squeeze the small gear''s pin tail tips, then pull it out (grown-up helps).'
+  tgt: '**5a** Stiftenden des kleinen Zahnrads zusammendrücken, herausziehen (Erwachsener hilft).'
+- id: s.p07.06
+  kind: para
+  src: '**5b** Slide the 30 gear onto the third pin.'
+  tgt: '**5b** Das 30er auf den dritten Stift schieben.'
+- id: s.p07.07
+  kind: para
+  src: '**5c** Every arrow on its triangle. Push the 30 gear''s pin into **T30**, the small gear''s into **T15**.'
+  tgt: '**5c** Alle Pfeile auf ihre Dreiecke. Stift des 30ers in **T30**, den des kleinen in **T15**.'
+- id: s.p07.08
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p07.09
+  kind: para
+  src: |-
+    - **A gear is stiff on its pin:** ask a grown-up to print the S pin. **A gear wobbles or a pin is loose:** the L pin. The letter on the head says the size.
+    - **Two gears are stiff together:** ask for an "easy" gear (marked E): the 15 for the pair, the 30 for the train.
+    - **The small gear doesn't reach the big one, or its teeth jam:** use hole **15**, not **T15**.
+    - **A gear won't go on (its pin is in the board), or an arrow is off its triangle:** squeeze the tail tips, pull the pin out, gear on the pin, aim, push it back in.
+    - **A pin won't click in:** push firmly, or ask for the S pin. **The knob falls out too easily:** wrap one turn of tape round its peg, or ask a grown-up to print the knob L.
+    - **My count changes, or I lost count:** check the zero again; turn slowly, counting out loud. **A number "and a bit":** stop when the knob gear's arrow is back on its triangle.
+  tgt: |-
+    - **Zahnrad dreht schwer auf dem Stift:** Bitte Erwachsene, Stift S zu drucken. **Zahnrad wackelt oder Stift locker:** Stift L. Der Buchstabe auf dem Kopf nennt die Größe.
+    - **Zwei Zahnräder gehen zusammen schwer:** nach einem „leichten“ Zahnrad (mit E) fragen: 15er fürs Paar, 30er für die Kette.
+    - **Das kleine erreicht das große nicht, oder die Zähne klemmen:** Loch **15** nehmen, nicht **T15**.
+    - **Zahnrad geht nicht drauf (Stift in der Platte) oder Pfeil nicht auf dem Dreieck:** Enden drücken, Stift heraus, Zahnrad drauf, ausrichten, wieder hinein.
+    - **Stift rastet nicht ein:** fest drücken oder Stift S. **Knauf fällt leicht heraus:** eine Lage Klebeband um den Zapfen, oder bitte Erwachsene, Knauf L zu drucken.
+    - **Meine Zahl ändert sich, oder ich habe mich verzählt:** wieder Null prüfen; langsam drehen, laut zählen. **Zahl „und ein bisschen“:** Stopp, wenn der Knauf-Pfeil wieder auf dem Dreieck ist.
+  note: 'reviser: last item was ungrammatical (''Zahl ändert sich oder verzählt''); ''again'' restored'
+- id: s.p08.01
+  kind: para
+  src: Logbook <span class="reader">ages 9–12</span>
+  tgt: Forscherheft <span class="reader">9–12 Jahre</span>
+- id: s.p08.02
+  kind: para
+  src: <p class="skip"><span class="reader">6–8</span> Skip to page 9, or help an older child count.</p>
+  tgt: <p class="skip"><span class="reader">6–8</span> Spring zu Seite 9 oder hilf einem älteren Kind beim Zählen.</p>
+- id: s.p08.03
+  kind: para
+  src: 'Predict each row, then count. Write it, or say it. Rebuild for each row, arrows on triangles first. Row 1: your pair. Row 2: this picture (45 out, knob in the 30). Row 3: picture 5c. Stop when the knob gear''s arrow is back on its triangle. Part of a turn? Write the part: a half turn is ½.'
+  tgt: 'Für jede Zeile erst raten, dann zählen. Schreib es oder sag es. Für jede Zeile neu bauen, zuerst Pfeile auf die Dreiecke. Zeile 1: dein Paar. Zeile 2: dieses Bild (45er raus, Knauf im 30er). Zeile 3: Bild 5c. Stopp, wenn der Pfeil am Knauf-Zahnrad wieder auf seinem Dreieck ist. Nur ein Teil einer Umdrehung? Schreib ihn: eine halbe ist ½.'
+- id: s.p08.04
+  kind: para
+  src: |-
+    | turning gear (knob) | counted gear | my guess | turns I counted | same or opposite? |
+    |---|---|---|---|---|
+    | 45 | 15 | | | |
+    | 30 | 15 | | | |
+    | 45 → 30 → 15 | 15 | | | |
+    | my choice: | | | | |
+  tgt: |-
+    | drehendes Zahnrad (Knauf) | gezähltes Zahnrad | meine Vermutung | gezählte Umdrehungen | gleich oder entgegen? |
+    |---|---|---|---|---|
+    | 45 | 15 | | | |
+    | 30 | 15 | | | |
+    | 45 → 30 → 15 | 15 | | | |
+    | meine Wahl: | | | | |
+- id: s.p08.05
+  kind: para
+  src: '**Claim · Evidence · Reasoning.** Mira shows how. She put a salt cap and a foil ball on a balance (two pans on equal arms). **Claim:** the salt cap is heavier. **Evidence:** its pan went down; 5 blocks levelled it, the foil ball 2. **Reasoning:** equal arms tip towards the heavier side.'
+  tgt: '**Behauptung · Beleg · Begründung.** Mira zeigt es. Sie legte einen Salzstreuer-Deckel und eine Alukugel auf eine Balkenwaage (zwei Schalen, gleich lange Arme). **Behauptung:** Der Deckel ist schwerer. **Beleg:** Seine Schale sank; 5 Klötze glichen ihn aus, die Kugel 2. **Begründung:** Gleich lange Arme kippen zur schwereren Seite.'
+- id: s.p08.06
+  kind: para
+  src: 'Now write yours. Clue: where gears meet, teeth pass one for one. Look at rows 1 and 2: how do the teeth numbers match your counts? One gear turning 4 times for another''s 1 is a **gear ratio** of 4 to 1.'
+  tgt: 'Jetzt du. Tipp: Wo Zahnräder sich berühren, gehen die Zähne eins zu eins vorbei. Zeile 1 und 2: Wie passen die Zähnezahlen zu deinen Zählungen? Dreht sich ein Zahnrad 4-mal für 1 Umdrehung des anderen, ist das eine **Übersetzung** von 4 zu 1.'
+- id: s.p08.07
+  kind: para
+  src: '<b>Claim:</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f;display:flex;align-items:flex-end"><b>Evidence (from my table):</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f;display:flex;align-items:flex-end"><b>Reasoning:</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f">'
+  tgt: '<b>Behauptung:</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f;display:flex;align-items:flex-end"><b>Beleg (aus meiner Tabelle):</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f;display:flex;align-items:flex-end"><b>Begründung:</b></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f"></div><div style="height:9.2mm;border-bottom:0.3mm solid #8c959f">'
+- id: s.p11.01
+  kind: para
+  src: Well done! Adventure 2 is complete
+  tgt: Gut gemacht! Abenteuer 2 ist geschafft
+- id: s.p11.02
+  kind: title
+  src: Mark your map
+  tgt: ''
+- id: s.p11.03
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Draw two gears in circle **2** on your big map. Draw their arrows the way your gears turned. Add one tick for each turn you counted. (9–12: add "teeth 3 to 1".) Then colour Coil''s trail to circle 3. No big map yet? See page 2.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Zeichne zwei Zahnräder in Kreis **2** deiner großen Karte, die Pfeile so, wie sie sich gedreht haben. Ein Strich pro gezählter Umdrehung. (9–12: dazu „Zähne 3 zu 1“.) Dann Coils Spur bis Kreis 3 ausmalen. Keine große Karte? Seite 2.'
+  note: 'reviser: ''die Pfeile wie gedreht'' unclear'
+- id: s.p11.04
+  kind: para
+  src: '**Show someone you choose.** Ask them to guess first. Then turn the knob together and count. (9–12: explain it with your CER.)'
+  tgt: '**Zeig es jemandem deiner Wahl.** Erst raten lassen, dann zusammen am Knauf drehen und zählen. (9–12: mit Behauptung-Beleg-Begründung erklären.)'
+- id: s.p11.05
+  kind: para
+  src: The science of gears
+  tgt: Die Wissenschaft der Zahnräder
+- id: s.p11.06
+  kind: title
+  src: Why it works
+  tgt: ''
+- id: s.p11.07
+  kind: para
+  src: '**Two gears:** opposite ways.'
+  tgt: '**Zwei Zahnräder:** entgegengesetzt.'
+  note: 'reviser: same term as the rest of the booklet (was ''gegenläufig'')'
+- id: s.p11.08
+  kind: para
+  src: '**A middle gear:** big and small turn the same way.'
+  tgt: '**Ein mittleres Zahnrad:** Groß und Klein drehen in dieselbe Richtung.'
+  note: 'reviser: same term as Guess first (A: ''in dieselbe Richtung'')'
+- id: s.p11.09
+  kind: para
+  src: <span class="reader">read aloud</span> **Gears** that touch turn **opposite ways**. You counted it! Tooth by tooth, 45 teeth go round 15 teeth **3 times**.
+  tgt: <span class="reader">laut vorlesen</span> **Zahnräder**, die sich berühren, drehen sich **entgegengesetzt**. Du hast es gezählt! Zahn für Zahn laufen 45 Zähne **3-mal** um 15 Zähne.
+- id: s.p11.10
+  kind: para
+  src: '**Try this too: your choice!** <span class="reader">optional</span> Build the train from Try it step 5. Which gear gets the knob? Point!'
+  tgt: '**Probier auch das: Du wählst!** <span class="reader">freiwillig</span> Bau die Kette aus „Probier es aus“, Schritt 5. Knauf auf welches Zahnrad? Zeig!'
+  note: 'reviser: telegraphic ''Kette aus … 5 bauen'''
+- id: s.p11.11
+  kind: para
+  src: '**the 45**'
+  tgt: '**das 45er**'
+- id: s.p11.12
+  kind: para
+  src: '**the 30**'
+  tgt: '**das 30er**'
+- id: s.p11.13
+  kind: para
+  src: 'Zero first: both arrows on their triangles. Guess: how many turns for the small gear? Count until the knob gear''s arrow is back on its triangle.'
+  tgt: 'Null zuerst: Pfeile auf Dreiecke. Rate: Wie oft dreht sich das kleine? Zähl, bis der Knauf-Pfeil zurück auf seinem Dreieck ist.'
+- id: s.p11.14
+  kind: para
+  src: '**Try this too, 9–12: your own test.** <span class="reader">optional</span> Knob in the 45 or the 30; count any gear. Predict, fill in the "my choice" row, then test. Counting the 45 while the 30 turns? Turn until the 45''s arrow is back on its triangle; write both counts.'
+  tgt: '**Probier auch das, 9–12: dein Test.** <span class="reader">freiwillig</span> Knauf im 45er oder 30er; zähl ein Zahnrad. Rate, füll „meine Wahl“, teste. 45er zählen, während das 30er dreht? Bis der 45er-Pfeil auf dem Dreieck ist; beide Zahlen notieren.'
+- id: s.p12.01
+  kind: para
+  src: Gears in everyday life
+  tgt: Zahnräder im Alltag
+- id: s.p12.02
+  kind: para
+  src: '**Gear hunt** with a grown-up: look for gears at home. Don''t open anything. Bicycles: look, don''t turn.'
+  tgt: '**Zahnradsuche** daheim, mit Erwachsenen. Nichts öffnen. Fahrräder: ansehen, nicht drehen.'
+  note: '2026-11-26 fixer r2: ''Fahrräder: ansehen, nicht drehen'' restores ''look, don''t turn'' (T minor); ''daheim, mit Erwachsenen'' so p. 12 holds'
+- id: s.p12.03
+  kind: para
+  src: '**Hand whisk.** A big gear spins small gears fast.'
+  tgt: '**Handrührer mit Kurbel.** Ein großes Zahnrad dreht kleine Zahnräder schnell.'
+- id: s.p12.04
+  kind: para
+  src: '**Bicycle.** A chain joins the pedal gear to a small back gear. Both turn the same way.'
+  tgt: '**Fahrrad.** Eine Kette verbindet das Pedal-Zahnrad mit einem kleinen hinten. Beide drehen in dieselbe Richtung.'
+  note: 'reviser: ''drehen gleich'' unclear; consistent term'
+- id: s.p12.05
+  kind: para
+  src: '**Clock.** The minute hand turns 12 times. Gears turn the hour hand once (a simple sketch).'
+  tgt: '**Uhr.** Minutenzeiger 12-mal herum, über Zahnräder Stundenzeiger 1-mal (Skizze).'
+- id: s.p12.06
+  kind: para
+  src: '**Salad spinner.** Gears in the lid spin the basket many times for each turn.'
+  tgt: '**Salatschleuder.** Zahnräder im Deckel drehen den Korb pro Kurbelumdrehung oft.'
+- id: s.p12.07
+  kind: para
+  src: Follow the gear chain!
+  tgt: Folge der Zahnradkette!
+- id: s.p12.08
+  kind: para
+  src: Start at Teo's crank. Draw a line from gear to gear to the lobby clock. Gears pass the turn only where they touch. A wall stops the turn.
+  tgt: 'Start an Teos Kurbel: Zieh eine Linie von Zahnrad zu Zahnrad bis zur Uhr in der Halle. Zahnräder geben die Drehung nur weiter, wo sie sich berühren. Eine Wand stoppt die Drehung.'
+  note: 'reviser: ''pass the turn'' / ''stops the turn'' lost their object'
+- id: s.p12.09
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · Originalwerk der StemJourney-Mitwirkenden · Apache-2.0 · siehe NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: Pia brings her grandma's whisk. Coil the snail watches.
+  tgt: Pia bringt den Handrührer ihrer Oma mit. Coil, die Schnecke, schaut zu.
+- id: c.p01.pia
+  kind: bubble
+  src: 'Grandma''s riddle: how many spins for one turn?'
+  tgt: 'Omas Rätsel: Wie viele Drehungen bei einer Kurbelumdrehung?'
+- id: c.p02.fx
+  kind: fx
+  src: WHIZZ!
+  tgt: ''
+- id: c.p02.caption
+  kind: caption
+  src: Teo turns the handle fast.
+  tgt: Teo dreht schnell an der Kurbel.
+- id: c.p02.teo
+  kind: bubble
+  src: Wheee! Look at it go!
+  tgt: Juhuu! Schau, wie das saust!
+- id: c.p03.mira
+  kind: bubble
+  src: Too fast to count!
+  tgt: Zu schnell zum Zählen!
+- id: c.p03.teo
+  kind: bubble
+  src: Mira, a big gear bites a small one!
+  tgt: Mira, ein großes Zahnrad beißt in ein kleines!
+- id: c.p04.caption
+  kind: caption
+  src: What do you think?
+  tgt: Was meinst du?
+- id: c.p04.ines
+  kind: bubble
+  src: How could we make it slow enough?
+  tgt: Wie könnten wir es langsam genug machen?
+- id: c.p04.pia
+  kind: bubble
+  src: Big gears, Signora Ines! With marks to count!
+  tgt: Große Zahnräder, Signora Ines! Mit Zeichen zum Zählen!
+- id: c.p05.fx
+  kind: fx
+  src: hmmm
+  tgt: ''
+- id: c.p05.ines
+  kind: bubble
+  src: Your gears are printed. Look at the teeth!
+  tgt: Eure Zahnräder sind gedruckt. Schaut euch die Zähne an!
+- id: c.p05.pia
+  kind: bubble
+  src: Eight parts. Just what we need!
+  tgt: Acht Teile. Genau, was wir brauchen!
+- id: c.p06.caption
+  kind: caption
+  src: The numbers are the teeth.
+  tgt: Die Zahlen sind die Zähne.
+- id: c.p06.teo
+  kind: bubble
+  src: Big 45, middle 30, small 15! Spin time!
+  tgt: Groß 45, mittel 30, klein 15! Jetzt wird gedreht!
+- id: c.p07.mira
+  kind: bubble
+  src: 'Wait, Teo! Signora Ines says: guess first!'
+  tgt: 'Warte, Teo! Signora Ines sagt: Erst raten!'
+- id: c.p08.ines
+  kind: bubble
+  src: The big one turns once. The small one?
+  tgt: Das große dreht sich einmal. Und das kleine?
+- id: c.p09.teo
+  kind: bubble
+  src: Same way round, like bike wheels!
+  tgt: Gleiche Richtung, wie Fahrradräder!
+- id: c.p10.mira
+  kind: bubble
+  src: 'My number''s a secret. A middle gear: faster!'
+  tgt: 'Meine Zahl ist geheim. Ein mittleres Zahnrad: schneller!'
+- id: c.p11.pia
+  kind: bubble
+  src: Big gear, more teeth. Small gear spins more!
+  tgt: Großes Zahnrad, mehr Zähne. Das kleine dreht sich öfter!
+- id: c.p12.pia
+  kind: bubble
+  src: Your turn! Guess first, then build it!
+  tgt: Du bist dran! Erst raten, dann bauen!
+- id: c.p13.fx
+  kind: fx
+  src: WHIRR!
+  tgt: ''
+- id: c.p13.caption
+  kind: caption
+  src: Teo spun the knob fast.
+  tgt: Teo drehte den Knauf schnell.
+- id: c.p13.teo
+  kind: bubble
+  src: Wheee! How many was that?
+  tgt: Juhuu! Wie viele waren das?
+- id: c.p14.pia
+  kind: bubble
+  src: Slowly! Watch the small arrow.
+  tgt: Langsam! Schau auf den kleinen Pfeil.
+- id: c.p14.mira
+  kind: bubble
+  src: 'Zero first: both arrows on their triangles!'
+  tgt: 'Zuerst die Null: beide Pfeile auf ihren Dreiecken!'
+- id: c.p15.fx
+  kind: fx
+  src: 1... 2... 3!
+  tgt: ''
+- id: c.p15.teo
+  kind: bubble
+  src: Three turns, the other way!
+  tgt: Drei Umdrehungen, andersherum!
+- id: c.p15.pia
+  kind: bubble
+  src: Each big tooth pushes one small tooth.
+  tgt: Jeder große Zahn schiebt einen kleinen Zahn.
+- id: c.p16.mira
+  kind: bubble
+  src: My middle gear... still 3!
+  tgt: Mein mittleres Zahnrad ... immer noch 3!
+- id: c.p16.pia
+  kind: bubble
+  src: A middle gear only changes the way!
+  tgt: Ein mittleres Zahnrad ändert nur die Richtung!
+- id: c.p17.mira
+  kind: bubble
+  src: Faster was wrong. I'll rub it out.
+  tgt: Schneller war falsch. Ich radiere es weg.
+- id: c.p17.ines
+  kind: bubble
+  src: Wait. What did it teach you?
+  tgt: Warte. Was hat es dir gezeigt?
+- id: c.p18.mira
+  kind: bubble
+  src: Keeping both. A middle gear changes the way!
+  tgt: Ich behalte beides. Ein mittleres Zahnrad ändert die Richtung!
+- id: c.p19.caption
+  kind: caption
+  src: Your count said 3. Now the whisk, slowly.
+  tgt: Du hast 3 gezählt. Jetzt der Handrührer, langsam.
+  note: 'reviser: ''Deine Zählung sagte 3'' stiff'
+- id: c.p19.pia
+  kind: bubble
+  src: '18 and 6. Like 45 and 15: 3!'
+  tgt: '18 und 6. Wie 45 und 15: 3!'
+- id: c.p19.teo
+  kind: bubble
+  src: One, two, three! Riddle solved!
+  tgt: Eins, zwei, drei! Rätsel gelöst!
+- id: c.p20.caption
+  kind: caption
+  src: Next time...
+  tgt: Nächstes Mal ...
+- id: c.p20.teo
+  kind: bubble
+  src: Why did Signora Rosa's bird stop nodding?
+  tgt: Warum hat Signora Rosas Vogel aufgehört zu nicken?
+- id: mark-the-map.teo
+  kind: bubble
+  src: Circle 2 is yours!
+  tgt: Kreis 2 gehört dir!
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: fig.activity.1
+  kind: label
+  src: Crank
+  tgt: Kurbel
+- id: fig.activity.2
+  kind: label
+  src: Clock
+  tgt: Uhr
+- id: fig.bom.1
+  kind: label
+  src: board
+  tgt: Platte
+- id: fig.bom.2
+  kind: label
+  src: gear 45
+  tgt: Zahnrad 45
+- id: fig.bom.3
+  kind: label
+  src: gear 30
+  tgt: Zahnrad 30
+- id: fig.bom.4
+  kind: label
+  src: gear 15
+  tgt: Zahnrad 15
+- id: fig.bom.5
+  kind: label
+  src: pin M
+  tgt: ''
+- id: fig.bom.6
+  kind: label
+  src: crank knob
+  tgt: Knauf
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: easy
+  tgt: ''
+- id: fig.facts.3
+  kind: label
+  src: '6–8: 40 · 9–12: 50 min'
+  tgt: '6–8: 40 · 9–12: 50 min'
+- id: fig.facts.4
+  kind: label
+  src: 'print: about 2.2 h, 67 g'
+  tgt: 'Druck: etwa 2,2 h, 67 g'
+- id: fig.facts.5
+  kind: label
+  src: builds on adventure 1
+  tgt: baut auf Abenteuer 1 auf
+- id: fig.facts.6
+  kind: label
+  src: 'grown-up: page 2 first'
+  tgt: ''
+- id: fig.gear30-pin.1
+  kind: label
+  src: gear 30
+  tgt: 30er
+  note: 'reviser: ''Rad 30'' was not a term used elsewhere; ''Zahnrad 30'' leaves the box, so ''30er'' as in step 5b'
+- id: fig.gear30-pin.2
+  kind: label
+  src: pin
+  tgt: Stift
+- id: fig.kit.1
+  kind: label
+  src: pencil
+  tgt: ''
+- id: fig.kit.2
+  kind: label
+  src: tape
+  tgt: ''
+- id: fig.kit.3
+  kind: label
+  src: yoghurt pot
+  tgt: Joghurtbecher
+- id: fig.kit.4
+  kind: label
+  src: markers
+  tgt: ''
+- id: fig.kit.5
+  kind: label
+  src: big map
+  tgt: große Karte
+- id: fig.remove-pin.1
+  kind: label
+  src: squeeze
+  tgt: drück
+  note: 'reviser: same imperative form as ''zieh'' (was ''drücken'')'
+- id: fig.remove-pin.2
+  kind: label
+  src: pull
+  tgt: zieh
+- id: fig.stamp.1
+  kind: label
+  src: Example
+  tgt: ''
+- id: fig.stamp.2
+  kind: label
+  src: Practise here,
+  tgt: Hier üben,
+- id: fig.stamp.3
+  kind: label
+  src: then on the map
+  tgt: dann auf der Karte
+- id: fig.step-1.1
+  kind: label
+  src: on top
+  tgt: oben
+- id: fig.step-1.2
+  kind: label
+  src: arrow
+  tgt: Pfeil
+- id: fig.step-1.3
+  kind: label
+  src: gear 45
+  tgt: Zahnrad 45
+- id: fig.step-1.4
+  kind: label
+  src: pin
+  tgt: Stift
+- id: fig.step-2.1
+  kind: label
+  src: from
+  tgt: aus
+- id: fig.step-2.2
+  kind: label
+  src: step 1
+  tgt: Schritt 1
+- id: fig.step-2.3
+  kind: label
+  src: board
+  tgt: Platte
+- id: fig.step-3.1
+  kind: label
+  src: gear 15
+  tgt: Zahnrad 15
+- id: fig.step-3.2
+  kind: label
+  src: pin
+  tgt: Stift
+- id: fig.step-4.1
+  kind: label
+  src: from
+  tgt: aus
+- id: fig.step-4.2
+  kind: label
+  src: step 3
+  tgt: Schritt 3
+- id: fig.step-5.1
+  kind: label
+  src: knob
+  tgt: Knauf
+- id: fig.try-it.1
+  kind: label
+  src: start and
+  tgt: Start und
+- id: fig.try-it.2
+  kind: label
+  src: stop here
+  tgt: Stopp hier
+- id: fig.try-it.3
+  kind: label
+  src: count this
+  tgt: zähl diesen
+- id: fig.try-it.4
+  kind: label
+  src: arrow
+  tgt: Pfeil
+- id: fig.why-train.1
+  kind: label
+  src: 1 turn
+  tgt: 1-mal
+- id: fig.why-train.2
+  kind: label
+  src: still
+  tgt: noch
+- id: fig.why-train.3
+  kind: label
+  src: 3 turns
+  tgt: 3-mal
+- id: fig.why.1
+  kind: label
+  src: 1 turn
+  tgt: 1-mal
+- id: fig.why.2
+  kind: label
+  src: 3 turns
+  tgt: 3-mal

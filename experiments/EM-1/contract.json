@@ -1,0 +1,1025 @@
+{
+ "item": "EM-1",
+ "title": "The Invisible Pull Maze",
+ "station": 21,
+ "next_station": 22,
+ "panels": 20,
+ "contract_note": "Stage 1, build run 7 (worker s1-r7-EM-1). Changes from the prepared spec in spec.md §16. make_figs.py sets L10N_LABELS = True. Stage 2B (s2b-r7-EM-1): gap science statement shortened; guess regexes allow the guess and reason in two bubbles (8-word bubble cap); page 9 holds steps 9-19 (9-12 lets-go test starts on 2 tiles plus card squares, since six 1 mm squares on 1 tile may not reach the lets-go height). | s3-r7-EM-1 (stage 3) judgement calls: the capsule row is split into capsule_R ... capsule_K (one CAD file each, qty 1, names \"capsule R\" ...) and the bought magnet moved from parts to bought_parts, so the part ids match cad/check_mesh.json; the you_do / child_does regexes no longer require markdown asterisks (the PDF text has none); the home knife is a craft blade (precheck kit list).",
+ "stage1_fit": "Pages: 14 (page ladder: adult 412.3 mm, instructions 575.7 mm); SKELETON OK, scratch/EM-1/s1-r7-EM-1/skel.md",
+ "concept": "A magnet pulls a steel coin through card without touching it, but the pull gets weaker quickly as the gap grows, and it pulls only iron and steel.",
+ "variable": "the gap between the magnet and the runner: the number of tiles under the runner (9-12: plus card squares, measured in mm)",
+ "explorers_question": "How far can a magnet's pull reach through card?",
+ "answer": {
+  "statement": "The runner follows the wand across the card and the 1-tile stack but never across the 4-tile stack: a few millimetres more gap make the pull too weak (it lets go at a stack of about 11 to 16 mm); capsules P and R are pulled, C, F and K are not.",
+  "tokens": [
+   "(?i)\\b(gets?|grows?|is) (much )?weak(er)? (fast|quickly)",
+   "(?i)\\b4 tiles?\\b[^.]{0,40}\\b(stays?|stops?|does ?n[o']t|never|too)\\b",
+   "(?i)\\b(never|can'?t|cannot|does ?n[o']t)\\b[^.]{0,30}\\b4 tiles?\\b",
+   "(?i)\\b1 tile\\b[^.]{0,30}\\b(always|every time)\\b",
+   "(?i)\\b10 cent\\b[^.]{0,40}\\bnot (pulled|steel|magnetic)\\b",
+   "(?i)\\bcapsule C\\b[^.]{0,30}\\b(never|not pulled|does ?n[o']t move)\\b",
+   "(?i)\\b(1[0-7]) mm\\b[^.]{0,30}\\b(lets go|stops)\\b",
+   "(?i)\\bonly (iron|steel)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bweaker (the )?(further|farther)\\b",
+   "(?i)\\b(further|farther) away\\b[^.]{0,30}\\bweaker\\b",
+   "(?i)\\bfalls? off\\b",
+   "(?i)\\bmagnetic field\\b",
+   "(?i)\\bonly (pulls|works on) (iron|steel)\\b",
+   "(?i)\\bcopper[- ]plated\\b",
+   "(?i)\\bnot (made of )?steel\\b"
+  ],
+  "symbols": [
+   "stack-4-result",
+   "capsule-sort-result",
+   "gap-contrast"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the runner on a stack with the wand under the card, a question mark over whether it follows; capsules with letters only; no picture of a capsule moving or staying"
+ },
+ "story_need": {
+  "problem": "Signora Rosa's bin-day rota, held on the steel bin-store door by one round magnet, keeps falling: she has folded it into a thick card holder with the calendar behind it. She asks: thick holder or just the thin sheet?",
+  "resolved_by": "the child's stack test: the runner lets go after only a few more millimetres, so the thick holder puts the magnet too far from the door; Signora Rosa hangs the thin sheet alone and it holds",
+  "resolution_page": 12,
+  "resolution_regex": "(?is)thin (sheet|card).{0,200}(holds|stays)|(holds|stays).{0,200}thin (sheet|card)",
+  "setups": [
+   {
+    "id": "thick_holder",
+    "regex": "(?i)thick (card )?holder",
+    "page": 4
+   },
+   {
+    "id": "rota_falls",
+    "regex": "(?i)rota[^.]{0,40}(falls|slides|drops)",
+    "page": 4
+   },
+   {
+    "id": "steel_door",
+    "regex": "(?i)steel door",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "all three stacks",
+   "reason": "magnets are super strong",
+   "right": false,
+   "page": 6,
+   "option": "A",
+   "regex": "(?i)My guess: all three\\.[\\s\\S]{0,20}Magnets are super strong"
+  },
+  {
+   "who": "mira",
+   "guess": "the 1-tile and the 2-tile stacks (9-12: up to 20 mm)",
+   "reason": "the tiles are only thin plastic",
+   "right": false,
+   "page": 6,
+   "option": "B",
+   "regex": "(?i)My guess: (1 and 2 tiles|up to 20 mm)\\.[\\s\\S]{0,20}(Up to 20 mm\\. )?The tiles are (only )?thin"
+  },
+  {
+   "who": "pia",
+   "guess": "only the 1-tile stack",
+   "reason": "the tall stack wobbles",
+   "right": true,
+   "page": 6,
+   "option": "C",
+   "regex": "(?i)My guess: only 1 tile\\.[\\s\\S]{0,20}The tall (one|stack) wobbles"
+  }
+ ],
+ "recall": {
+  "sentence": "Link back: When we weighed things, how did we make it fair?",
+  "regex": "(?i)When we weighed things, how did we make it fair",
+  "page": 3,
+  "who": "adult",
+  "rests_on": "MS-1 (one plain sentence, no title)"
+ },
+ "next_pull": "Rain; Ines shelves the wand; the bin-day note must reach the far end of the passage; Pia's rubber band and cotton reel: 'What if a rubber band could make something roll all by itself?'",
+ "parts": [
+  {
+   "id": "rim_frame",
+   "name": "rim frame",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    146,
+    146,
+    28
+   ],
+   "grams_planned": 21.7,
+   "note": "open square, 6 mm rim, 4 hollow legs 25 mm; the 140 mm card rests on the rim (3 mm each side), taped at two corners; no lip"
+  },
+  {
+   "id": "tile",
+   "name": "tile",
+   "qty": 4,
+   "role": "spacer",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": false,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    60,
+    60,
+    6
+   ],
+   "grams_planned": 7.0,
+   "note": "open-bottom shell, 1.2 mm top, 1.2 mm walls; 6.0 mm tall"
+  },
+  {
+   "id": "wand",
+   "name": "wand",
+   "qty": 1,
+   "role": "magnet holder",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    120,
+    32,
+    10.5
+   ],
+   "grams_planned": 12.1,
+   "note": "Ø 32 head, 1.0 mm skin over the magnet face (model.py skin); magnet sealed in at the print pause; reused in EM-2 and EM+1-3; orientation mark: three dots on the magnet face = the face held against the card"
+  },
+  {
+   "id": "capsule_R",
+   "name": "capsule R",
+   "qty": 1,
+   "role": "sealed sample",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    36,
+    36,
+    10
+   ],
+   "grams_planned": 5.8,
+   "note": "one of the five capsules (letter R raised on top); letters R, P, C, F, K raised on top; pocket 5.2 mm high on a 1.0 mm floor (Ø 22 R/C, Ø 25.6 F/K, Ø 33 P), 1 mm vent; sealed at the print pause before the 6.2 mm layer, same as the wand. Contents: card pad of 17 mm squares <= 5 thick; foil pressed to a flat disc <= 24 across <= 5 thick; clip <= 32"
+  },
+  {
+   "id": "capsule_P",
+   "name": "capsule P",
+   "qty": 1,
+   "role": "sealed sample",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    36,
+    36,
+    10
+   ],
+   "grams_planned": 5.8,
+   "note": "one of the five capsules (letter P raised on top); letters R, P, C, F, K raised on top; pocket 5.2 mm high on a 1.0 mm floor (Ø 22 R/C, Ø 25.6 F/K, Ø 33 P), 1 mm vent; sealed at the print pause before the 6.2 mm layer, same as the wand. Contents: card pad of 17 mm squares <= 5 thick; foil pressed to a flat disc <= 24 across <= 5 thick; clip <= 32"
+  },
+  {
+   "id": "capsule_C",
+   "name": "capsule C",
+   "qty": 1,
+   "role": "sealed sample",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    36,
+    36,
+    10
+   ],
+   "grams_planned": 5.8,
+   "note": "one of the five capsules (letter C raised on top); letters R, P, C, F, K raised on top; pocket 5.2 mm high on a 1.0 mm floor (Ø 22 R/C, Ø 25.6 F/K, Ø 33 P), 1 mm vent; sealed at the print pause before the 6.2 mm layer, same as the wand. Contents: card pad of 17 mm squares <= 5 thick; foil pressed to a flat disc <= 24 across <= 5 thick; clip <= 32"
+  },
+  {
+   "id": "capsule_F",
+   "name": "capsule F",
+   "qty": 1,
+   "role": "sealed sample",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    36,
+    36,
+    10
+   ],
+   "grams_planned": 5.8,
+   "note": "one of the five capsules (letter F raised on top); letters R, P, C, F, K raised on top; pocket 5.2 mm high on a 1.0 mm floor (Ø 22 R/C, Ø 25.6 F/K, Ø 33 P), 1 mm vent; sealed at the print pause before the 6.2 mm layer, same as the wand. Contents: card pad of 17 mm squares <= 5 thick; foil pressed to a flat disc <= 24 across <= 5 thick; clip <= 32"
+  },
+  {
+   "id": "capsule_K",
+   "name": "capsule K",
+   "qty": 1,
+   "role": "sealed sample",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    36,
+    36,
+    10
+   ],
+   "grams_planned": 5.8,
+   "note": "one of the five capsules (letter K raised on top); letters R, P, C, F, K raised on top; pocket 5.2 mm high on a 1.0 mm floor (Ø 22 R/C, Ø 25.6 F/K, Ø 33 P), 1 mm vent; sealed at the print pause before the 6.2 mm layer, same as the wand. Contents: card pad of 17 mm squares <= 5 thick; foil pressed to a flat disc <= 24 across <= 5 thick; clip <= 32"
+  }
+ ],
+ "variants": [],
+ "variants_note": "No fit variants: the card rests on the rim, the pockets close at the print pause. A loose card sags: a second card layer (failure row).",
+ "home": {
+  "needed": [
+   {
+    "item": "card/cardboard",
+    "qty": "1 to 2 mm thick (a cereal box works): two 140 × 140 mm squares (one spare, for a second layer), six 20 × 80 mm strips, six 60 × 60 mm squares; cut by the grown-up"
+   },
+   {
+    "item": "scissors",
+    "qty": "grown-up only (card and card pad)"
+   },
+   {
+    "item": "tape",
+    "qty": "about 1 m"
+   },
+   {
+    "item": "coins",
+    "qty": "one 1, 2 or 5 cent coin (runner; or a steel washer at most 21 mm wide and 5 mm thick, tested on the magnet) and one 10 cent coin (capsule C)"
+   },
+   {
+    "item": "paper clips",
+    "qty": "1, at most 32 mm (capsule P)"
+   },
+   {
+    "item": "aluminium foil",
+    "qty": "a piece pressed into a flat disc, at most 24 mm across and 5 mm thick (capsule F)"
+   },
+   {
+    "item": "card pad",
+    "qty": "17 mm card squares taped into a stack at most 5 mm thick (capsule K), cut by the grown-up"
+   },
+   {
+    "item": "a ruler",
+    "qty": "9-12 only: measure the stack"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "write, or say it"
+   },
+   {
+    "item": "journey map",
+    "why": "mark circle 21"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "stack_low",
+   "what": "stack height where the runner lets go, low end",
+   "unit": "mm",
+   "planned": 10,
+   "tolerance": 2,
+   "model_output": "stack_at_stop p05 = 11.1 mm (nominal 13.9)",
+   "booklet_regex": "(?i)lets go at a stack of about (\\d+) to \\d+ mm",
+   "page": 3
+  },
+  {
+   "id": "stack_high",
+   "what": "stack height where the runner lets go, high end",
+   "unit": "mm",
+   "planned": 17,
+   "tolerance": 2,
+   "model_output": "stack_at_stop p95 = 16.2 mm",
+   "booklet_regex": "(?i)lets go at a stack of about \\d+ to (\\d+) mm",
+   "page": 3
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "planned",
+   "symptom": "A capsule never follows",
+   "recovery": "try every capsule; use one that follows as the runner",
+   "fix_regex": "(?i)A capsule never follows",
+   "designed_failure": true,
+   "page": 8
+  },
+  {
+   "id": "walls",
+   "symptom": "The runner follows, then stops at a wall",
+   "recovery": "tape the wall's feet flat along their whole length",
+   "fix_regex": "(?i)stops at a wall",
+   "page": 8
+  },
+  {
+   "id": "sag",
+   "symptom": "The runner sticks, then jumps",
+   "recovery": "add a second card layer, resting on the rim",
+   "fix_regex": "(?i)sticks, then jumps",
+   "page": 8
+  },
+  {
+   "id": "drag",
+   "symptom": "The wand drags the card along",
+   "recovery": "hold the wand lightly, flat under the card",
+   "fix_regex": "(?i)drags the card",
+   "page": 8
+  },
+  {
+   "id": "angle",
+   "symptom": "Answers change each time",
+   "recovery": "keep the wand flat and touching the card; three tries",
+   "fix_regex": "(?i)Answers change",
+   "page": 8
+  },
+  {
+   "id": "crack",
+   "symptom": "A capsule or the wand cracks or opens",
+   "recovery": "stop; put everything away; a grown-up prints a new one before the next session",
+   "fix_regex": "(?i)cracks or opens",
+   "page": 8
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Mira",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed:",
+   "why": "judge B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have:",
+   "why": "judge B"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential: up to page 13",
+   "why": "judge N"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)Pause\\? After step 8",
+   "why": "judge N"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-?up job",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "printer_away",
+   "page": 2,
+   "regex": "(?i)children stay away from the running printer",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/EM-1/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "judge K"
+  },
+  {
+   "id": "seal_pause",
+   "page": 2,
+   "regex": "(?i)Seal the magnet and the capsules at the print pause \\(you only\\)",
+   "why": "GUIDANCE 7.1 magnets, small parts"
+  },
+  {
+   "id": "magnet_sealed",
+   "page": 2,
+   "regex": "(?i)Children never handle the magnet, the coins or the clip loose",
+   "why": "GUIDANCE 7.1 small parts"
+  },
+  {
+   "id": "test_fit",
+   "page": 3,
+   "regex": "(?i)Test fit \\(2 min\\),? right after printing",
+   "why": "BUILDER 1.3"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "regex": "(?i)A new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "adult_cuts",
+   "page": 3,
+   "regex": "(?i)You cut, never the child",
+   "why": "GUIDANCE 7.1 tools"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "you_do",
+   "page": 3,
+   "regex": "You do:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "child_does",
+   "page": 3,
+   "regex": "The child does:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "magnet_rule",
+   "page": 3,
+   "regex": "(?i)One magnet only, Ø 25 mm, sealed inside the wand\\. No other magnet is out during the session",
+   "why": "GUIDANCE 7.1 magnets"
+  },
+  {
+   "id": "magnet_phones",
+   "page": 3,
+   "regex": "(?i)at least 10 cm from phones, bank cards and anyone with a pacemaker",
+   "why": "spec §9"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)Check before every session",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)A broken bit: bin it straight away",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)Stop if(?=[^.]*capsule)(?=[^.]*wand)",
+   "why": "GUIDANCE 7.3, LESSONS 54"
+  },
+  {
+   "id": "under3",
+   "page": 3,
+   "regex": "(?i)Younger children in the house \\(under 3\\)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)Every whole part is bigger than 30 mm",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "story_hazards",
+   "page": 3,
+   "regex": "(?i)In the story,",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "expect",
+   "page": 3,
+   "regex": "(?i)What to expect \\(only for you\\)",
+   "why": "judge K"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)Clean-up \\(3 min\\)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "keep_parts",
+   "page": 3,
+   "regex": "(?i)Keep the wand, the tiles and the capsules",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)Ask, don'?t tell",
+   "why": "judge G"
+  },
+  {
+   "id": "link_back",
+   "page": 3,
+   "regex": "(?i)Link back:",
+   "why": "judge H"
+  },
+  {
+   "id": "safety_p7",
+   "page": 7,
+   "regex": "(?i)The magnet stays inside the wand\\. Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant\\. The capsules stay shut: never open one\\. No finger between the wand and any steel",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)Guess first",
+   "why": "judge G"
+  },
+  {
+   "id": "safety_p8",
+   "page": 8,
+   "regex": "(?i)The magnet stays inside the wand\\. Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant\\. The capsules stay shut: never open one\\. No finger between the wand and any steel",
+   "why": "12a"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 8,
+   "regex": "(?i)If it doesn'?t work",
+   "why": "judge K"
+  },
+  {
+   "id": "safety_p9",
+   "page": 9,
+   "regex": "(?i)The magnet stays inside the wand\\. Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant\\. The capsules stay shut: never open one\\. No finger between the wand and any steel",
+   "why": "12a"
+  },
+  {
+   "id": "guess_p9",
+   "page": 9,
+   "regex": "(?i)Guess first: which stacks",
+   "why": "12a"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)Show someone",
+   "why": "judge G"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 21",
+   "why": "map"
+  },
+  {
+   "id": "safety_p13",
+   "page": 13,
+   "regex": "(?i)The magnet stays inside the wand\\. Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant\\. The capsules stay shut: never open one\\. No finger between the wand and any steel",
+   "why": "12a (Try this too)"
+  },
+  {
+   "id": "recall",
+   "page": 3,
+   "regex": "(?i)When we weighed things, how did we make it fair",
+   "why": "judge H"
+  },
+  {
+   "id": "r1_reasoning_gap",
+   "page": 10,
+   "regex": "(?i)Reasoning: Why did R let go on the taller stack\\? Use the gap",
+   "why": "judge M, G r1"
+  },
+  {
+   "id": "r1_reasoning_example",
+   "page": 10,
+   "regex": "(?i)Mira's example, from a ramp test",
+   "why": "judge G r1"
+  },
+  {
+   "id": "r1_testfit_R",
+   "page": 3,
+   "regex": "(?i)Set capsule R on the card above the wand: it must follow",
+   "why": "judge K r1"
+  },
+  {
+   "id": "r1_slicer_pause",
+   "page": 2,
+   "regex": "(?i)move the layer slider to 6\\.2 mm, right-click and choose Add pause",
+   "why": "judge N r1"
+  },
+  {
+   "id": "r1_map_draw",
+   "page": 13,
+   "regex": "(?i)In circle 21, draw what you found",
+   "why": "judge H r1"
+  },
+  {
+   "id": "r1_try68_choice",
+   "page": 13,
+   "regex": "(?i)You choose how many!",
+   "why": "judge C r1"
+  },
+  {
+   "id": "r1_pick_capsule",
+   "page": 8,
+   "regex": "(?i)pick a capsule to try first",
+   "why": "judge C r1"
+  },
+  {
+   "id": "r1_ask_p13",
+   "page": 13,
+   "regex": "(?i)Why did R stay on 4 tiles\\?",
+   "why": "judge N r1"
+  },
+  {
+   "id": "r1_ask_p10",
+   "page": 10,
+   "regex": "(?i)What did you see\\? Did it change your mind\\?",
+   "why": "judge N r1"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover: the maze on the rim frame, runner on the card, no stack result",
+    "explorers_question",
+    "facts"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed_row",
+    "nice_row",
+    "essential_optional",
+    "pause_point",
+    "printer_adult",
+    "printer_away",
+    "print_pack",
+    "clear_prints",
+    "seal_pause",
+    "magnet_sealed"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "test_fit",
+    "reprint_before_next",
+    "adult_cuts",
+    "card",
+    "set-up",
+    "supervision",
+    "you_do",
+    "child_does",
+    "magnet_rule",
+    "magnet_phones",
+    "inspect",
+    "bin_broken",
+    "stop_condition",
+    "under3",
+    "small_parts",
+    "story_hazards",
+    "expect",
+    "clean_up",
+    "keep_parts",
+    "ask_dont_tell",
+    "link_back"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "comic panels 1-4: rota falls, thick holder, the magnet box"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "comic panels 5-8: names, steel door, Ines's question, the printed maze"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "comic panels 9-12: Prediction Moment, three guesses",
+    "guess_first"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "safety_p7",
+    "overview picture",
+    "steps 1-4",
+    "check line"
+   ],
+   "optional": [
+    "overview picture (priority 1)"
+   ]
+  },
+  "8": {
+   "required": [
+    "safety_p8",
+    "steps 5-8 (5 = Try it: capsule C)",
+    "capsule table",
+    "if_it_doesnt_work"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "safety_p9",
+    "steps 9-14; 9-12 steps 15-19 with their own table",
+    "fair test line",
+    "stack table with guess row"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "results card",
+    "rota question",
+    "9-12 Logbook (CER, stack heights)",
+    "what to expect upside down"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "comic panels 13-16: Pia's capsule C fails, the sort, R runs, the 4-tile stack"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "comic panels 17-20: Mira's rub-out beat, Best Wrong Guesses, recall, the thin sheet holds, Next Pull"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "congratulations",
+    "mark_map",
+    "the science of the pull (contrast picture + 2 sentences)",
+    "Try this too (safety_p13)",
+    "show_someone"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "magnets in everyday life (4 tiles)",
+    "PAGE12_ROTATION row 26: theme walls maze (type M)"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "wand skin 1.0 mm, capsule floor 1.0 mm, tile 6.0 mm",
+   "used_in": [
+    "model.py",
+    "page 3 expect",
+    "page 10 expect",
+    "stack_low/high"
+   ]
+  },
+  {
+   "quantity": "rim frame inner opening and leg height 25 mm",
+   "used_in": [
+    "page 3 test fit (wand passes under)",
+    "step 2",
+    "card 140 mm"
+   ]
+  },
+  {
+   "quantity": "capsule pockets 5.2 mm high, pause at 6.2 mm = wand pocket top",
+   "used_in": [
+    "page 2 seal at the print pause",
+    "card pad 17 mm squares <= 5 mm, foil disc <= 24 x 5 mm, clip <= 32 mm limits"
+   ]
+  },
+  {
+   "quantity": "tile 60 × 60 mm",
+   "used_in": [
+    "card squares 60 × 60 mm",
+    "steps 10-12"
+   ]
+  }
+ ],
+ "glossary": {
+  "pull": [
+   "force field",
+   "power",
+   "magic",
+   "stickiness"
+  ],
+  "runner": [
+   "puck",
+   "token"
+  ],
+  "capsule": [
+   "pod",
+   "container"
+  ],
+  "stack": [
+   "bridge",
+   "tower",
+   "platform"
+  ],
+  "tile": [
+   "spacer",
+   "block"
+  ],
+  "wand": [
+   "stick",
+   "magnet wand"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "at least a day before",
+   "regex": "(?i)printing is a grown-?up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "seal_pause",
+   "when": "during printing, at the pause (5 min)",
+   "regex": "(?i)Seal the magnet and the capsules at the print pause"
+  },
+  {
+   "id": "test_coin",
+   "when": "during printing, before sealing",
+   "regex": "(?i)Test the runner coin first"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing (2 min)",
+   "regex": "(?i)Test fit \\(2 min\\),? right after printing"
+  },
+  {
+   "id": "card",
+   "when": "the day before (10 min)",
+   "regex": "(?i)The card \\(10 min\\), the day before"
+  },
+  {
+   "id": "must_do",
+   "when": "planning",
+   "regex": "(?i)Essential: up to page 13"
+  },
+  {
+   "id": "pause_point",
+   "when": "planning",
+   "regex": "(?i)Pause\\? After step 8"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)Keep the wand, the tiles and the capsules"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "through",
+   "text": "The magnet pulls the steel coin through the card without touching it.",
+   "true_for": [
+    "R",
+    "P",
+    "card",
+    "1 tile"
+   ],
+   "false_for": [
+    "C",
+    "F",
+    "K"
+   ],
+   "note": "page 11 on"
+  },
+  {
+   "id": "gap",
+   "text": "A few more millimetres of gap make the pull much weaker.",
+   "true_for": [
+    "R on 1, 2, 4 tiles"
+   ],
+   "false_for": [],
+   "note": "page 11 on; model: 0.95 N on the card, 0.006 N at 4 tiles; shortened by 2B (s2b-r7-EM-1) to 11 words for the 6-8 sentence cap"
+  },
+  {
+   "id": "steel_only",
+   "text": "The magnet pulls iron and steel; it does not pull the gold-coloured 10 cent coin, foil or card.",
+   "true_for": [
+    "P",
+    "R (copper-plated steel coin)"
+   ],
+   "false_for": [
+    "C",
+    "F",
+    "K"
+   ],
+   "note": "page 13; 1 and 2 euro coins are pulled weakly: not used"
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 2 seal at the print pause",
+   "part": "magnet, coins, clip into the pockets",
+   "load_off_by": "grown-up",
+   "hands_away": "printer paused, nozzle parked, child away from the printer",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 8-9 steps 5-12",
+   "part": "wand under the card (magnet pull on the runner)",
+   "load_off_by": "child",
+   "hands_away": "no hand between the wand head and any steel",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "The pull lets go at a stack of about 11 to 16 mm",
+   "model_output": "stack_at_stop nominal 13.9 mm, p05-p95 11.1-16.2 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 3/10 what to expect",
+   "text": "R crosses 1 tile every time and never 4 tiles",
+   "model_output": "1 tile follows: clear 97.7 %, marginal 2.4 %, wrong 0 %; 4 tiles stays: clear 100 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "the 2-tile stack can go either way",
+   "model_output": "2 tiles follows: wrong 14.5 %, not visible 49.7 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 8 step 5",
+   "text": "capsule C never follows",
+   "model_output": "pull_10c_N = 0 N against the puck's weight 0.068 N",
+   "result": "ok"
+  }
+ ],
+ "bought_parts": [
+  {
+   "id": "magnet",
+   "name": "magnet",
+   "qty": 1,
+   "role": "bought, sealed",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": "wand",
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note": "Ø 25 × 5 mm N42 (top-up 3.02 EUR); never handled by the child"
+  }
+ ]
+}

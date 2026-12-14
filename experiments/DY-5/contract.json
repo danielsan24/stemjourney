@@ -1,0 +1,981 @@
+{
+ "item": "DY-5",
+ "title": "The Courtyard Glider",
+ "station": 24,
+ "next_station": 25,
+ "panels": 20,
+ "contract_note": "stage 1 run 7 (s1-r7-DY-5, 2026-12-10). Estimates only: no CAD, nothing bench-tested; effect sizes modelled (experiments/DY-5/model.py). make_figs.py sets L10N_LABELS = True. Stage 2A (s2a-r7-DY-5): balance points as built 0.42 / 0.32 / 0.12 of the chord (cap 1 / 2 / 3; cap 1 cannot be lighter with the shared outside, cap 2 moved to 0.32 for the glide rule); chord 95 mm; tail slots -3/0/+3 deg; LW-PLA set recommended if owned, PLA set the stated default (fix-r7-DY-5-r2: top-up cap). Simulated homes: cap 2 glides 95.8 % LW-PLA / 83.9 % PLA; cap 1 swoops 98.2 / 92.7 %; cap 3 dives 100 / 100 %. Flight-weight limits 38 g (LW-PLA) / 47 g (PLA).",
+ "stage1_fit": "Pages: 14 (page ladder: adult 379.5 mm, instructions 689.9 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "Where a glider balances decides how it flies: balanced too far forward it dives, too far back it swoops up and stalls, and balanced near the small arrow on the wing it glides.",
+ "variable": "the nose cap (cap 1, 2 or 3: same outside shape, more mass inside)",
+ "explorers_question": "Which nose cap makes our glider fly long and smooth?",
+ "answer": {
+  "statement": "Cap 2 makes the glider balance near the small arrow, about a third of the way back on the wing, and it dips then glides smoothly; cap 3 (more so with extra tape) balances far forward and dives into the ground; cap 1 balances too far back and swoops up, slows and drops.",
+  "tokens": [
+   "(?i)\\bcap 2\\b[^.?]{0,40}\\bglide[sd]?\\b(?!\\?)",
+   "(?i)\\bcap 3\\b[^.?]{0,40}\\bdive[sd]?\\b(?!\\?)",
+   "(?i)\\bcap 1\\b[^.?]{0,40}\\bswoop(s|ed)?\\b(?!\\?)",
+   "(?i)\\b(heavier|heavy|more weight)\\b[^.?]{0,30}\\bdives?\\b(?!\\?)",
+   "(?i)\\btak(e|ing) (weight|stuff|things) (off|away)\\b[^.?]{0,40}\\bglide"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bbalance point\\b",
+   "(?i)\\bcent(re|er) of (gravity|mass)\\b",
+   "(?i)\\bnose (drops|goes down)\\b[^.]{0,40}\\b(faster|speed)\\b",
+   "(?i)\\bstall(s|ed|ing)?\\b",
+   "(?i)\\bthird of the (wing|way)\\b",
+   "(?i)\\bair (pushes|holds) (it )?up\\b"
+  ],
+  "symbols": [
+   "result-paths",
+   "why-balance",
+   "contrast-paths",
+   "card-filled"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the build, the balance check on two fingertips (no position named), the empty card, the three picture cards side by side as options, Pia's taped cap 3 as a Try-it; never which cap glides or a filled table"
+ },
+ "story_need": {
+  "problem": "The courtyard glide contest has one rule: a glider must reach the old bench, about 20 steps down the lane, and land on its belly, never nose-first. Pia's taped, heavy-nosed glider hits nose-first every time.",
+  "resolved_by": "the children's flights: the cap whose glider glides past the bench and lands on its belly (cap 2 in the story)",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)\\bcap 2\\b[^.]{0,60}\\b(bench|belly)\\b",
+  "setups": [
+   {
+    "id": "bench_20_steps",
+    "regex": "(?i)\\b(old bench|20 steps)\\b",
+    "page": 4
+   },
+   {
+    "id": "belly_rule",
+    "regex": "(?i)\\bon (its|their) belly\\b",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "pia",
+   "guess": "cap 3: heavier goes farther, like a thrown stone",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)\\bcap 3\\b[^.]{0,60}\\b(stone|heav)"
+  },
+  {
+   "who": "teo",
+   "guess": "cap 1: light like a leaf, it floats",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)\\bcap 1\\b[^.]{0,60}\\bleaf\\b"
+  },
+  {
+   "who": "mira",
+   "guess": "cap 2: the middle one is often the safe one",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)\\bcap 2\\b[^.]{0,60}\\bmiddle\\b"
+  }
+ ],
+ "recall": {
+  "sentence": "A long beam tips to its heavy side. Balance it, and both sides sit level.",
+  "regex": "(?i)beam tips[^.]{0,40}heavy side"
+ },
+ "parts": [
+  {
+   "id": "flow_strip",
+   "name": "test strip",
+   "qty": 1,
+   "role": "adult print test (LW-PLA only)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": false,
+   "reused_from": null
+  },
+  {
+   "id": "wing_l",
+   "name": "wing panel",
+   "qty": 1,
+   "role": "wing, left (L on the root block); PLA set (default) or LW-PLA set (if owned)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "wing_r",
+   "name": "wing panel",
+   "qty": 1,
+   "role": "wing, right (R on the root block); PLA set (default) or LW-PLA set (if owned)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "joiner",
+   "name": "joiner",
+   "qty": 1,
+   "role": "V joiner with keyed tongues (S/M/L)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "clamp",
+   "name": "clamp",
+   "qty": 1,
+   "role": "wing clamp on the skewer: saddle for the joiner, two band hooks for one 4-6 cm band",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "cap_1",
+   "name": "cap 1",
+   "qty": 1,
+   "role": "nose cap, one dot (largest hidden pocket, lightest: 7.5 g model)",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "cap_2",
+   "name": "cap 2",
+   "qty": 1,
+   "role": "nose cap, two dots (10.7 g model)",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "cap_3",
+   "name": "cap 3",
+   "qty": 1,
+   "role": "nose cap, three dots (solid, heaviest: 20.5 g model)",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "tail",
+   "name": "tail",
+   "qty": 1,
+   "role": "flat tailplane",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "fin",
+   "name": "fin",
+   "qty": 1,
+   "role": "upright fin",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "tail_holder",
+   "name": "tail holder",
+   "qty": 1,
+   "role": "clip on the skewer's back end, three tail slots (-3, 0, +3 degrees) and a fin slot",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [
+  {
+   "id": "tongue_s",
+   "name": "S joiner",
+   "for": "wing panel too tight on the joiner",
+   "fix_regex": "(?i)\\bS\\b[^.]{0,30}(joiner|tongue)|tongue size"
+  },
+  {
+   "id": "tongue_l",
+   "name": "L joiner",
+   "for": "wing panel loose on the joiner",
+   "fix_regex": "(?i)\\bL\\b[^.]{0,30}(joiner|tongue)|tongue size"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "wooden skewers (adult-cut)",
+    "qty": "1, 3 to 4 mm thick, at least 25 cm long; cut to 24 cm"
+   },
+   {
+    "item": "filament",
+    "qty": "about 71 g PLA (PLA set, default) or 64 g LW-PLA if owned (model estimates)"
+   },
+   {
+    "item": "rubber bands",
+    "qty": "2 small, 4 to 6 cm long laid flat (1 + 1 spare)"
+   },
+   {
+    "item": "tape",
+    "qty": "a roll (launch line, cap shim, Pia's try)"
+   },
+   {
+    "item": "paper",
+    "qty": "3 sheets, each folded in four (landing markers)"
+   },
+   {
+    "item": "a clear lane",
+    "qty": "12 m on grass outdoors on a calm day, or at least 8 m indoors (model estimate: cap 2 glides about 3 to 7 m)"
+   },
+   {
+    "item": "card gauge",
+    "qty": "1, cut out from the page-2 strip (not printed): skewer length 24 cm and the clamp marks",
+    "note": "moved from parts by stage 3 (s3-r7-DY-5): a paper cut-out has no mesh"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "write, or say it"
+   },
+   {
+    "item": "journey map",
+    "why": "mark circle 24"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "balance beam (earlier booklet)",
+    "why": "balance check; fingertips work"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the caps"
+   },
+   {
+    "item": "a kitchen scale",
+    "why": "reads 1 g: the grown-up's weigh check; no scale: the launch check (round 1, R)"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "mass_lw",
+   "what": "flight-weight limit, LW-PLA set with cap 2 (CAD model 37.5 g; limit 38 g)",
+   "unit": "g",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)(\\d+) g or less \\(LW-PLA set\\)",
+   "page": 2
+  },
+  {
+   "id": "mass_pla",
+   "what": "flight-weight limit, PLA set with cap 2 (CAD model 44.7 g; limit 47 g)",
+   "unit": "g",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)(\\d+) g or less \\(PLA set\\)",
+   "page": 2
+  },
+  {
+   "id": "c3",
+   "what": "expected landing, cap 3 (upper end)",
+   "unit": "m",
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)cap 3 dives[^.]*?about \\d to (\\d) m",
+   "page": 10
+  },
+  {
+   "id": "c2",
+   "what": "expected landing, cap 2, LW-PLA (upper end)",
+   "unit": "m",
+   "tolerance": 2.0,
+   "booklet_regex": "(?i)cap 2 dips, then glides, about \\d to (\\d) m",
+   "page": 10
+  },
+  {
+   "id": "skewer_len",
+   "what": "skewer length after cutting",
+   "unit": "cm",
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)cut the skewer to (\\d+) cm",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "dives nose-first every time (cap 3 with tape: the designed failure)",
+   "recovery": "take weight away: tape off, then a cap with fewer dots; check the balance on two fingertips",
+   "fix_regex": "(?i)(take|takes|taking)[^.]{0,20}(away|off)"
+  },
+  {
+   "symptom": "swoops up, slows and drops",
+   "recovery": "a cap with more dots; or the grown-up moves the tail to the next slot",
+   "fix_regex": "(?i)(more dots|next slot)"
+  },
+  {
+   "symptom": "turns hard to one side",
+   "recovery": "push both wing panels fully onto the joiner; set the fin straight",
+   "fix_regex": "(?i)fin straight"
+  },
+  {
+   "symptom": "rolls over",
+   "recovery": "the V of the wings points up; the joiner fits only one way: turn it over",
+   "fix_regex": "(?i)turn it over"
+  },
+  {
+   "symptom": "a wing pops off on landing",
+   "recovery": "on purpose: sit the joiner back in the clamp and put the band over both hooks again",
+   "fix_regex": "(?i)band over both hooks again"
+  },
+  {
+   "symptom": "every cap sinks fast, 1 or 2 steps",
+   "recovery": "grown-up weighs it again against the limit; launch level, never down; if it still fails the 3-launch check, Optional DY+6 is the week's glider",
+   "fix_regex": "(?i)weigh it again"
+  },
+  {
+   "symptom": "wing panel too tight or loose on the joiner",
+   "recovery": "grown-up prints the next tongue size before the session (S/M/L)",
+   "fix_regex": "(?i)tongue size"
+  },
+  {
+   "symptom": "a part cracks",
+   "recovery": "stop; parts away; a new part is printed before the next session",
+   "fix_regex": "(?i)printed before the next session"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*wing panels)(?=[^.]*joiner)(?=[^.]*tail)(?=[^.]*caps)",
+   "why": "F/N"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)pick them up and bin them",
+   "why": "F"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[^.]*wing edge)(?=[^.]*skewer points)",
+   "why": "F13"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job",
+   "why": "F"
+  },
+  {
+   "id": "lw_pla_adult",
+   "page": 2,
+   "regex": "(?i)LW-PLA\\) prints hotter and is handled by the adult only",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*wing panel)(?=[^.]*joiner)(?=[^.]*clamp)(?=[^.]*tail)(?=[^.]*cap)(?=[^.]*skewer)",
+   "why": "F17, LESSONS 54"
+  },
+  {
+   "id": "sharp_tools",
+   "page": 2,
+   "regex": "(?i)you cut, never the child",
+   "why": "F14"
+  },
+  {
+   "id": "blunt_ends",
+   "page": 2,
+   "regex": "(?i)snip off both points[^.]*blunt",
+   "why": "F14"
+  },
+  {
+   "id": "eye_safety",
+   "page": 3,
+   "regex": "(?i)eyes: the round nose cap is on for every flight\\. launch only along the empty lane, never towards a face\\. everyone else stands behind the launcher until the launcher says \\W?clear!",
+   "why": "F15, GUIDANCE 7.1 (flies, never aimed at a person)"
+  },
+  {
+   "id": "gentle_launch",
+   "page": 3,
+   "regex": "(?i)gentle, level push from the shoulder, never a throw",
+   "why": "F15"
+  },
+  {
+   "id": "one_at_a_time",
+   "page": 3,
+   "regex": "(?i)one glider in the air at a time",
+   "why": "F15"
+  },
+  {
+   "id": "cannot_do_step",
+   "page": 3,
+   "regex": "(?i)a child who cannot launch",
+   "why": "run-7 lesson: option for a child who cannot do a physical step"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "regex": "(?i)you do:.*the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*empty lane",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)clean-up",
+   "why": "F"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "N"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)\\b(guess|pick)\\b",
+   "why": "G"
+  },
+  {
+   "id": "eye_repeat_p8",
+   "page": 8,
+   "regex": "(?i)eyes: the round nose cap is on for every flight\\. launch only along the empty lane, never towards a face\\. everyone else stands behind the launcher until the launcher says \\W?clear!",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "eye_repeat_p9",
+   "page": 9,
+   "regex": "(?i)eyes: the round nose cap is on for every flight\\. launch only along the empty lane, never towards a face\\. everyone else stands behind the launcher until the launcher says \\W?clear!",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "launch_repeat_p8",
+   "page": 8,
+   "regex": "(?i)gentle, level push from the shoulder, never a throw",
+   "why": "12a"
+  },
+  {
+   "id": "launch_repeat_p9",
+   "page": 9,
+   "regex": "(?i)gentle, level push from the shoulder, never a throw",
+   "why": "12a"
+  },
+  {
+   "id": "cannot_do_repeat_p8",
+   "page": 8,
+   "regex": "(?i)a child who cannot launch",
+   "why": "run-7 lesson"
+  },
+  {
+   "id": "step_unit",
+   "page": 8,
+   "regex": "(?i)one step\\W+= one foot, heel touching the toe",
+   "why": "run-7 lesson: define every counted unit"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show someone",
+   "why": "H"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 24",
+   "why": "need"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)beam tips[^.]{0,40}heavy side",
+   "why": "H"
+  },
+  {
+   "id": "r1_indoor_lane",
+   "page": 3,
+   "regex": "(?i)at least 8 m",
+   "why": "R r1"
+  },
+  {
+   "id": "r1_middle_col",
+   "page": 9,
+   "regex": "(?i)launch 3[^a-z]{0,6}middle",
+   "why": "G r1"
+  },
+  {
+   "id": "r1_evidence_middle",
+   "page": 10,
+   "regex": "(?i)copy the middle number",
+   "why": "G r1"
+  },
+  {
+   "id": "r1_slip_row",
+   "page": 9,
+   "regex": "(?i)tail slips off",
+   "why": "K r1"
+  },
+  {
+   "id": "r1_evidence_prompt",
+   "page": 3,
+   "regex": "(?i)which flight made you sure",
+   "why": "N r1"
+  },
+  {
+   "id": "r1_mapmark_own",
+   "page": 13,
+   "regex": "(?i)path each cap made for you",
+   "why": "H r1"
+  },
+  {
+   "id": "r1_beam_link",
+   "page": 11,
+   "regex": "(?i)like the beam",
+   "why": "H r1"
+  },
+  {
+   "id": "r1_6_8_build",
+   "page": 7,
+   "regex": "(?i)already built",
+   "why": "C/N r1"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/card-dive.svg",
+   "illustrations/card-glide.svg",
+   "illustrations/card-swoop.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover (no cap shown flying)"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom + card gauge",
+    "needed",
+    "nice",
+    "grownup: plan, print (LW-PLA adult only), test fit, skewer, weigh and trim"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "lane set-up",
+    "supervision + who does what",
+    "launching: eye line, gentle push, one at a time, cannot-do option",
+    "inspect + stop if + bin bits",
+    "younger children",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "hook: the paper aeroplane, the glide contest, the old bench about 20 steps down the lane"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "contest rule: land on its belly",
+    "Pia's taped heavy-nosed design",
+    "recall: the beam tipped on the heavy side"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses (cap 3 / cap 1 / cap 2)",
+    "reader picks a card or writes a guess"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "build steps 1-6 with the grown-up line"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "Try it 1: cap 3 with tape, balance on fingertips, launch; eye, launch and cannot-do lines in full",
+    "step unit",
+    "picture cards"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "Try it 2: three caps, fair test; eye and launch lines in full",
+    "If it doesn't work"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find + results table",
+    "9-12 logbook (CER, path sketches)",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "characters' nose-first failure, taking weight away",
+    "their three caps",
+    "why it works (6-8 contrast picture / 9-12 CER)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "story return: cap 2 past the bench, on its belly",
+    "Best wrong guess",
+    "Hum Room arc look-back",
+    "next pull (red cabbage)"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "show someone",
+    "mark the map circle 24",
+    "stamp: three paths, circle the glide"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "page-12 activity D: design your own glider",
+    "Try this too (9-12): the tail slots"
+   ],
+   "optional": [
+    "decoration"
+   ]
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "clamp position on the skewer (CAD: nose tip to the clamp's front face 101 mm LW-PLA set, 114 mm PLA set; wing front edge 85 / 97 mm)",
+   "used_in": [
+    "page 2 card gauge",
+    "page 7 step 2"
+   ]
+  },
+  {
+   "quantity": "cap fills (CAD: balance at 0.42 / 0.32 / 0.12 of the chord for cap 1 / 2 / 3; cap masses 7.5 / 10.7 / 20.5 g)",
+   "used_in": [
+    "page 10 What to expect",
+    "model.py CG"
+   ]
+  },
+  {
+   "quantity": "balance arrow on the wing root block (32 % chord, cap 2's balance point)",
+   "used_in": [
+    "page 8 step 8",
+    "page 10 logbook"
+   ]
+  },
+  {
+   "quantity": "flight mass with cap 2 (CAD model 37.5 g LW-PLA, 44.7 g PLA; limits 38 g / 47 g)",
+   "used_in": [
+    "page 2 weigh and trim",
+    "page 9 help row"
+   ]
+  },
+  {
+   "quantity": "band hook spacing (loop path 137 mm over the joiner: a 4-6 cm band stretches 1.7x-1.1x)",
+   "used_in": [
+    "page 2 Needed row",
+    "page 7 step 3"
+   ]
+  },
+  {
+   "quantity": "tail slots -3 / 0 / +3 degrees (grown-up trim)",
+   "used_in": [
+    "page 2 weigh and trim",
+    "page 14 Try this too"
+   ]
+  },
+  {
+   "quantity": "default set PLA (nothing to buy), LW-PLA set recommended if owned (HUMAN_DIRECTIVES 25 glide rule fully met only by the LW-PLA set; question in scratch/orch_notes/DY-5_questions.md)",
+   "used_in": [
+    "page 2 Grown-up check",
+    "page 9 help row"
+   ]
+  }
+ ],
+ "glossary": {
+  "cap": [
+   "nose weight",
+   "nose cone",
+   "weight"
+  ],
+  "glide": [
+   "float",
+   "soar"
+  ],
+  "dive": [
+   "crash",
+   "nosedive"
+  ],
+  "swoop": [
+   "loop",
+   "stall-and-drop"
+  ],
+  "balance": [
+   "centre of gravity",
+   "centre of mass",
+   "CG"
+  ],
+  "step": [
+   "pace",
+   "stride"
+  ],
+  "tail": [
+   "stabiliser",
+   "tailplane",
+   "elevator"
+  ],
+  "clamp": [
+   "saddle",
+   "mount"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the days before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "flow_strip",
+   "when": "the days before",
+   "regex": "(?i)flow-test strip first"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "test_fit_joiner",
+   "when": "right after printing",
+   "regex": "(?i)next smaller tongue size"
+  },
+  {
+   "id": "test_fit_cap",
+   "when": "right after printing",
+   "regex": "(?i)push each cap onto the skewer"
+  },
+  {
+   "id": "cut_skewer",
+   "when": "the day before",
+   "regex": "(?i)cut the skewer to 24 cm"
+  },
+  {
+   "id": "weigh_trim",
+   "when": "the day before",
+   "regex": "(?i)weigh and trim"
+  },
+  {
+   "id": "lane",
+   "when": "the day itself",
+   "regex": "(?i)session day: the lane"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 8"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean-up \\(3 min\\)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)keep the glider on a high shelf"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "Where the glider balances changes how it flies. Too heavy at the front, it dives. Too light at the front, it swoops.",
+   "true_for": [
+    "cap_1",
+    "cap_2",
+    "cap_3"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_a",
+   "text": "The moving air pushes up on the wing. The glider flies steady when it balances a little behind the wing's front edge, near the small arrow.",
+   "true_for": [
+    "cap_2"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_b",
+   "text": "Balanced in front of the arrow, the nose drops and the glider speeds downhill. Balanced behind it, the nose rises, the glider slows, loses its lift and drops.",
+   "true_for": [
+    "cap_3 (front)",
+    "cap_1 (behind)"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_not_heavy",
+   "text": "A heavier glider does not fly farther. Cap 3 is the heaviest, and it dives before cap 2 ends its glide.",
+   "true_for": [
+    "cap_3"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 step 5 (band over both hooks)",
+   "part": "rubber band on the clamp hooks",
+   "load_off_by": "the builder lets the band go only once it sits on both hooks",
+   "hands_away": "faces away from the band while it is stretched",
+   "hands": {
+    "child": 2,
+    "grown-up": 0
+   }
+  },
+  {
+   "where": "page 8 step 12 and page 9 step 18 (launches)",
+   "part": "the flying glider",
+   "load_off_by": "the launcher, by letting go with a gentle, level push",
+   "hands_away": "everyone else behind the launcher; nobody in the lane until 'Clear!'",
+   "hands": {
+    "launcher": 1,
+    "others": 0
+   }
+  },
+  {
+   "where": "page 9 help row (wing pops off)",
+   "part": "rubber band",
+   "load_off_by": "the child or grown-up re-loops the band",
+   "hands_away": "faces away from the band while stretched",
+   "hands": {
+    "child": 2,
+    "grown-up": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 10 What to expect",
+   "text": "Cap 3 dives into the ground, about 2 to 4 m (10 to 20 steps)",
+   "model_output": "oracle.json: c3 3.37 m nominal, p05-p95 2.4-4.5 m (LW-PLA); dive in 100 % of 4000 simulated homes (both sets)",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "Cap 2 dips, then glides, about 3 to 7 m (LW-PLA set) or 3 to 6 m (PLA set); glides in about 96 % / 84 % of homes",
+   "model_output": "oracle.json: c2 6.88 m LW-PLA (p05-p95 3.0-7.9 m), 5.88 m PLA nominal; glide 95.8 % LW-PLA / 83.9 % PLA of 4000 simulated homes",
+   "result": "ok (ranges are about; shape is the result)"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "Cap 1 swoops up, slows, drops, and lands short",
+   "model_output": "c1 swoop in 100 % of homes, 3.5 m nominal (2.0-4.6 m)",
+   "result": "ok"
+  },
+  {
+   "where": "science why_not_heavy",
+   "text": "cap 3 is the heaviest and lands shortest with a dive",
+   "model_output": "c3 3.4 m < c2 5.0 m nominal; LW contrast clear in 74 % of homes (3 launches)",
+   "result": "ok at nominal; in some homes cap 1 lands nearer than cap 3, so the booklet says 'dives', not 'shortest' in child text"
+  },
+  {
+   "where": "page 4 panel 1 (setup bench_20_steps), page 11 panel 13, page 12 panel 18",
+   "text": "The old bench is about 25 steps (about 5 m) down the lane; cap 3 lands well short; cap 2 glides past it",
+   "model_output": "oracle.json nominal_flights LW-PLA: cap 1 3.5 m, cap 2 6.88 m, cap 3 3.37 m; PLA cap 2 5.88 m; one heel-to-toe child step about 0.2 m",
+   "result": "ok for the nominal flight; in the p05 homes cap 2 lands short of the bench (story only; the child's result is the path shape)",
+   "added_by": "s2cf-r7-DY-5"
+  },
+  {
+   "where": "page 9 help row (swoop) and page 14 Try this too What to expect",
+   "text": "A higher tail slot makes the nose rise more; a lower slot, less (swoop: move the tail one slot lower)",
+   "model_output": "model.py SLOT_STEP +0.0375 Cm0 per slot towards +3 deg (tail_slot_high in features.json): more nose-up moment",
+   "result": "ok in the model; slot index +1 = the high (+3 deg) slot assumed from features.json order (judgement call, 2C fixer)",
+   "added_by": "s2cf-r7-DY-5"
+  }
+ ]
+}

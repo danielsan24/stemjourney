@@ -1,0 +1,131 @@
+{
+  "exp": "MA-1",
+  "tier": "core",
+  "batch": 1,
+  "status": "passed",
+  "steps": {
+    "spec": "done",
+    "premise": "done",
+    "cad": "done",
+    "content": "done",
+    "render": "done",
+    "gate": "pending",
+    "panel": "deferred",
+    "prereview": "done (r4)",
+    "rework": "done (fx4b r4 fixes; fx4d r7 insert snap strain; fx4e r7 C/E/G/N fixes)"
+  },
+  "checksums": {
+    "dist/pdf-a4/MA-1.pdf": "39a3f9accdec1f9c7e184d0d077be5cd751045ad50f7a5a5bd825bb2af7585a6"
+  },
+  "prereview": "done: judges/logs/MA-1/prereview.md (moved out of experiments/ so judges cannot see it)",
+  "held_reason": "new-format cycle (rounds 9–12, HUMAN_DIRECTIVES 11) exhausted: round 12 D 3 (two-cylinder 'fingertips' glyph instead of a drawn hand on p9 panel 3 and for the grip on pp7–8). Remaining round-12 judges not run (cannot pass this cycle); latest other scores (rounds 9–11): C5 F5 L5; A B G H K M N P Q R 4; E 3 in round 11 (its three fixes were applied by fx4-11 but not re-judged). Mass 69.7 g / 2.11 h.",
+  "final_scores_cycle2": {
+    "C": {
+      "score": 5,
+      "round": 11
+    },
+    "D": {
+      "score": 3,
+      "round": 12
+    },
+    "E": {
+      "score": 3,
+      "round": 11
+    },
+    "G": {
+      "score": 4,
+      "round": 11
+    },
+    "H": {
+      "score": 4,
+      "round": 10
+    },
+    "K": {
+      "score": 4,
+      "round": 11
+    },
+    "M": {
+      "score": 4,
+      "round": 10
+    },
+    "N": {
+      "score": 4,
+      "round": 11
+    },
+    "P": {
+      "score": 4,
+      "round": 10
+    },
+    "Q": {
+      "score": 4,
+      "round": 11
+    },
+    "R": {
+      "score": 4,
+      "round": 11
+    },
+    "A": {
+      "score": 4,
+      "round": 9
+    },
+    "B": {
+      "score": 4,
+      "round": 9
+    },
+    "F": {
+      "score": 5,
+      "round": 9
+    },
+    "L": {
+      "score": 5,
+      "round": 9
+    }
+  },
+  "fix_r13": {
+    "agent": "fx4-13",
+    "date": "2026-11-18",
+    "source": "judges/logs/MA-1/r13_fixes.md (19 blocking, 54 non-blocking)",
+    "blocking_applied": 19,
+    "cad": "INSERT_EF_CHAMFER 0.4 on the S/M/L pencil bores + solid_checks; meshes re-exported; check_mesh.json re-run (69.7 g, 2.11 h, all parts ok)",
+    "checks": "check_pdf OK (12 pages, >= 11 pt); reading_check OK (no flags); comic lint, tail lint and check_names clean",
+    "pdf_sha256": "9ac08450baa32293492c98eedc56494c208c3e23959dcc9f0376e987010f3959",
+    "log": "judges/logs/MA-1/judge_log.md ## fx4-13"
+  },
+  "fix_r14": {
+    "agent": "fx4-14",
+    "date": "2026-11-18",
+    "source": "judges/logs/MA-1/r14_fixes.md (1 blocking F17, 4 non-blocking F/M)",
+    "backup": "scratch/MA-1/backup_r14/",
+    "applied": [
+      "F17: 'plastic bottle' on p2 From home text, kit-strip label, Stay line, Before list, Hazards 'Plastic bottle only, never glass'; p8 step 9, step-9 picture label and fix box; alt text; spec §7/§8/§9 and story front matter",
+      "F (non-blocking): Rolling parts 'a hand's width from the edge'",
+      "M (non-blocking): p11 wave 'about 7 mm' (lever estimate 6.3-7.7 mm; spec §6, print_notes Pivot in step); Try this too '(9-12: how far does the cardboard go in one roller turn?)'; spec §6 notes ~251 mm"
+    ],
+    "skipped": [
+      "F (non-blocking): 'prongs can snap off' in Under-3s line (page fit; the Check-each-session line covers broken pieces)"
+    ],
+    "checks": "check_pdf OK (12 pages, >= 11 pt); reading_check OK no flags; comic bubble/tail lint and check_names clean"
+  },
+  "cycle2": {
+    "round": 15,
+    "result": "passed",
+    "scores": {
+      "A": 4,
+      "B": 4,
+      "C": 4,
+      "D": 4,
+      "E": 4,
+      "F": 5,
+      "G": 4,
+      "H": 4,
+      "K": 4,
+      "L": 5,
+      "M": 5,
+      "N": 4,
+      "P": 4,
+      "Q": 4,
+      "R": 4
+    },
+    "polish": "judges/logs/MA-1/post_pass_polish.md (cycle 2 section)"
+  }
+}

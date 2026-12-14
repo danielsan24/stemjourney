@@ -1,0 +1,33 @@
+{
+ "t_swirl_p05": 13.7,
+ "t_swirl_p95": 25.3,
+ "t_noswirl_p05": 34.5,
+ "t_noswirl_p95": 110.6,
+ "t_swirl_nominal": 17.8,
+ "t_noswirl_nominal": 55.6,
+ "ratio_nominal": 3.13,
+ "ratio_p05": 1.61,
+ "hole_d_mm": 10.0,
+ "hole_d_planned_mm": 10.0,
+ "lip_to_hole_mm": {
+  "S": 8.67,
+  "M": 8.67,
+  "L": 8.67
+ },
+ "profile_no_swirl": [
+  "flip",
+  "glug",
+  "glug",
+  "may stop",
+  "empty or 120+"
+ ],
+ "profile_swirl": [
+  "flip",
+  "5 circles",
+  "hold still",
+  "tornado forms",
+  "pours without stopping",
+  "empty"
+ ],
+ "_note": "seconds for about 1 litre; model estimate (model.py, seed 20261126, 2000 runs, 5th-95th percentile over the assumed ranges), hole from fl_1.HOLE_D. h_end_m is kept from model.py: it is mostly the bottle's shoulder and neck, which the CAD does not define; the connector's own lip-to-hole length is given per variant. Not bench-tested."
+}

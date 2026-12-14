@@ -1,0 +1,665 @@
+{
+ "item": "DY-4",
+ "title": "The Stubborn Spinner",
+ "station": 23,
+ "next_station": 24,
+ "panels": 20,
+ "contract_note": "stage 1 run 7 (s1-r7-DY-4, 2026-12-10). Estimates only: no CAD, nothing printed or spun; effect sizes modelled (experiments/DY-4/model.py). make_figs.py sets L10N_LABELS = True. DY-1 is recalled nowhere (no squeezed bottle). Top-up: none (cap EUR 40 untouched). Stage 2B (s2b-r7-DY-4): why_912 split into sentences of <= 18 words; steps renumbered 1-14 (Try it 2 = steps 10-14).",
+ "stage1_fit": "Pages: 14 (page ladder: adult 303.8 mm, instructions 660.0 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "A spinner whose two bumps sit crosswise on its curved belly rocks when spun one way, and the hard table's grip turns that rocking into a spin back the other way; a spinner with its bumps in line does not.",
+ "variable": "which spinner (bumps in line: spinner 1; bumps crosswise: spinner 2) and which way it is spun (right / left); kept the same: size, weight, table, a gentle spin",
+ "explorers_question": "Which spinner is the stubborn one, and how do we spin it?",
+ "answer": {
+  "statement": "Spinner 2 spun gently to the left rocks and turns back on most spins (model: about 3 of 4); spun to the right it just stops; spinner 1 never turns back.",
+  "tokens": [
+   "(?i)spinner 2\\b[^.?]{0,40}\\bturns? back\\b(?!\\?)",
+   "(?i)\\bturns? back\\b[^.?]{0,40}spinner 2\\b(?!\\?)",
+   "(?i)spinner 1\\b[^.?]{0,30}\\bnever\\b",
+   "(?i)\\bto the left\\b[^.?]{0,30}\\bturns? back\\b(?!\\?)"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bfriction\\b",
+   "(?i)\\bgrip\\w*\\b[^.]{0,40}\\btable\\b",
+   "(?i)\\brocking\\b[^.]{0,40}\\b(turns?|pushes)\\b[^.]{0,20}\\b(spin|round)\\b",
+   "(?i)\\b(crosswise|slant\\w*|skew\\w*)\\b[^.]{0,40}\\b(weight|bumps?)\\b",
+   "(?i)\\bmass\\b"
+  ],
+  "symbols": [
+   "result-ticks",
+   "card-filled",
+   "why-spinner",
+   "contrast-spin"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the spinners with their numbers, the spin arrows (right / left), the empty tick card, the 'try the other way' hint in the If-it-doesn't-work box; never a filled card, never which spinner turns back"
+ },
+ "story_need": {
+  "problem": "Signora Ines wants one surprise for her mystery shelf in the Hum Room, with a card that tells visitors which spinner to spin and which way, so that it turns back on them. The two spinners look the same; nobody knows which one does it, or which way.",
+  "resolved_by": "the children's tick card: spinner 2, spun to the left",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)spinner 2[^.]{0,40}\\bleft\\b",
+  "setups": [
+   {
+    "id": "mystery_shelf",
+    "regex": "(?i)mystery shelf",
+    "page": 4
+   },
+   {
+    "id": "two_numbers",
+    "regex": "(?i)\\b1\\b[^.]{0,20}\\b2\\b",
+    "page": 5
+   },
+   {
+    "id": "right_left",
+    "regex": "(?i)\\bright\\b[^.]{0,40}\\bleft\\b",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "neither: they're the same size, so they'll both just stop",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)\\bneither\\b[^.]{0,60}\\bsame\\b"
+  },
+  {
+   "who": "mira",
+   "guess": "both turn back if you spin them hard enough",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)\\bboth\\b[^.]{0,60}\\bhard\\b"
+  },
+  {
+   "who": "pia",
+   "guess": "spinner 2: its bumps look crooked",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)spinner 2\\b[^.]{0,60}\\bcrooked\\b"
+  }
+ ],
+ "recall": {
+  "sentence": "With the tops, the same weight in a different place changed the spin.",
+  "regex": "(?i)same weight in a different place"
+ },
+ "parts": [
+  {
+   "id": "spinner_1",
+   "name": "spinner 1",
+   "qty": 1,
+   "role": "control",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note_cad": "bumps straight across the middle (no skew); 85 x 52 x 11 mm; 17.5 g"
+  },
+  {
+   "id": "spinner_2",
+   "name": "spinner 2",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note_cad": "bumps at opposite diagonal corners; skew 10.5 deg; turns back when spun left; 85 x 47 x 11 mm; 17.5 g"
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "a smooth hard table (place)",
+    "qty": "bare, level, at least 40 x 40 cm"
+   },
+   {
+    "item": "pencils",
+    "qty": "1, round (level check)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "write, or say it"
+   },
+   {
+    "item": "paper",
+    "why": "journey map, A3 or 2 x A4; 4 sheets for Try this too"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the spinners"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "turns_back",
+   "what": "expected turn-backs of spinner 2, 4 left spins",
+   "unit": "of 4",
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)about (\\d) of 4 spins",
+   "page": 10
+  },
+  {
+   "id": "hull",
+   "what": "spinner length",
+   "unit": "mm",
+   "tolerance": 2.0,
+   "booklet_regex": "(?i)spinners are (\\d+) mm long",
+   "page": 3
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "nothing turns back (designed failure: first spins go to the right)",
+   "recovery": "the child chooses one thing to change about the spin (the way is the answer; round-1 C fix)",
+   "fix_regex": "(?i)choose one thing and try it"
+  },
+  {
+   "symptom": "keeps spinning, never rocks",
+   "recovery": "spin more gently, less than one turn each second",
+   "fix_regex": "(?i)spin more gently"
+  },
+  {
+   "symptom": "slides away while rocking",
+   "recovery": "pencil level check; another table or a tray",
+   "fix_regex": "(?i)lay the pencil flat again"
+  },
+  {
+   "symptom": "rocks a little, then stops",
+   "recovery": "bare, hard table, no cloth or mat",
+   "fix_regex": "(?i)spin on the bare, hard table"
+  },
+  {
+   "symptom": "both do the same every way",
+   "recovery": "check the number on each spinner",
+   "fix_regex": "(?i)look at the number on each",
+   "note_s3": "s3-r7-DY-4: was \"look at the number on top\", which the glossary bans (top = spinner); same check, word changed"
+  },
+  {
+   "symptom": "spinner or bump cracks",
+   "recovery": "stop; a new one printed before the next session",
+   "fix_regex": "(?i)a spinner or a bump cracks"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*belly)(?=[^.]*bumps)",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)cracked or snapped-off piece: bin it straight away",
+   "why": "F"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[^.]*snapped bump)",
+   "why": "F13"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job",
+   "why": "F9"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)check the spinners[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "F17"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*spinner)(?=[^.]*bump)",
+   "why": "F17"
+  },
+  {
+   "id": "spin_gently",
+   "page": 3,
+   "regex": "(?i)spin gently[^.]*on the table only",
+   "why": "F15 / GUIDANCE 7.1"
+  },
+  {
+   "id": "never_throw",
+   "page": 3,
+   "regex": "(?i)never throw",
+   "why": "F15 story-world hazard"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "regex": "(?i)you do:.*the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "P"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)\\b(guess|pick)\\b",
+   "why": "P"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 8,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "spin_repeat_p7",
+   "page": 7,
+   "regex": "(?i)spin gently[^.]*on the table only",
+   "why": "12a repeat"
+  },
+  {
+   "id": "spin_repeat_p8",
+   "page": 8,
+   "regex": "(?i)spin gently[^.]*on the table only",
+   "why": "12a repeat"
+  },
+  {
+   "id": "spin_repeat_p9",
+   "page": 9,
+   "regex": "(?i)spin gently[^.]*on the table only",
+   "why": "12a repeat"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show someone",
+   "why": "P"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 23",
+   "why": "N"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)same weight in a different place",
+   "why": "H"
+  },
+  {
+   "id": "r1-K-model",
+   "page": 2,
+   "regex": "(?i)computer-model estimate: nobody has spun"
+  },
+  {
+   "id": "r1-K-right",
+   "page": 2,
+   "regex": "(?i)only to the right\\?"
+  },
+  {
+   "id": "r1-K-cue",
+   "page": 8,
+   "regex": "(?i)like turning a page"
+  },
+  {
+   "id": "r1-C-order",
+   "page": 9,
+   "regex": "(?i)you choose the order of steps"
+  },
+  {
+   "id": "r1-D-key",
+   "page": 14,
+   "regex": "(?i)Answer: right 3, left 4"
+  },
+  {
+   "id": "r1-E-aldo",
+   "page": 14,
+   "regex": "Signor Aldo has one too"
+  },
+  {
+   "id": "r1-N-notice",
+   "page": 3,
+   "regex": "(?i)what do you notice just before it turns back"
+  },
+  {
+   "id": "r1-N-bin",
+   "page": 2,
+   "regex": "(?i)never sand the spinners\\. Strings go in the bin"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-stops.svg",
+   "illustrations/guess-keeps.svg",
+   "illustrations/guess-back.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed",
+    "nice",
+    "grownup: plan, print, check the spinners"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "set-up + level check",
+    "supervision + who does what",
+    "spinning",
+    "inspect + stop if",
+    "younger children",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "hook: rainy day, Signora Ines's mystery shelf, the card for visitors"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "two lookalike spinners numbered 1 and 2; right and left",
+    "recall: same weight in a different place"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses",
+    "reader picks a picture or writes a sentence"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "meet the spinners, steps 1-6, safety line"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "Try it 1: spin to the right (designed failure), safety line repeated",
+    "If it doesn't work"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "Try it 2: 4 spins each way, tap an end, safety line repeated",
+    "tick card"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find",
+    "9-12 logbook (CER)",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "characters' right-way spins, nothing; the left spin turns back",
+    "why it works (6-8 / 9-12 CER)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "story return: spinner 2, left, on the mystery shelf",
+    "Best wrong guess",
+    "next pull"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "show someone",
+    "mark the map circle 23",
+    "stamp"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "page-12 activity C (count left/right spinners in the courtyard)",
+    "Try this too: paper pad"
+   ],
+   "optional": [
+    "decoration"
+   ]
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "skew_deg (bump diagonal, about 12 deg) and skew direction (turns back when spun left)",
+   "used_in": [
+    "page 9 steps 10-13",
+    "page 10 What to expect",
+    "page 12 story return",
+    "model.py"
+   ]
+  },
+  {
+   "quantity": "hull 85 x 24 x 14 mm",
+   "used_in": [
+    "page 3 younger children",
+    "model.py"
+   ]
+  },
+  {
+   "quantity": "moulded numbers 1 and 2 on top",
+   "used_in": [
+    "page 7 step 1",
+    "page 8 If it doesn't work"
+   ]
+  }
+ ],
+ "glossary": {
+  "spinner": [
+   "top",
+   "rattleback",
+   "celt",
+   "boat"
+  ],
+  "turn back": [
+   "reverse",
+   "flip",
+   "change direction"
+  ],
+  "rock": [
+   "wobble",
+   "tip",
+   "seesaw"
+  ],
+  "bumps": [
+   "lugs",
+   "weights",
+   "knobs"
+  ],
+  "belly": [
+   "bottom",
+   "hull",
+   "base"
+  ],
+  "to the left": [
+   "anticlockwise",
+   "counter-clockwise"
+  ],
+  "to the right": [
+   "clockwise"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the days before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "check_spinners",
+   "when": "right after printing",
+   "regex": "(?i)check the spinners"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)clear the table: no cloth, no mat"
+  },
+  {
+   "id": "level",
+   "when": "the day itself",
+   "regex": "(?i)lay a round pencil flat"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 6"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)keep both spinners in the pot"
+  },
+  {
+   "when": "right after printing",
+   "what": "spin check: spinner 2 spun gently to the left 4 times turns back on at least 2; spinner 1 never",
+   "regex": "(?i)check the spinners[^.]*right after printing"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "Spinner 2's bumps sit crosswise. Spun to the left, it starts to rock. The table grips its belly and pushes it round the other way.",
+   "true_for": [
+    "spinner_2_left"
+   ],
+   "false_for": [
+    "spinner_1",
+    "spinner_2_right"
+   ]
+  },
+  {
+   "id": "why_912",
+   "text": "The bumps of spinner 2 put its weight on a slant to its curved belly. Spun to the left, the spin feeds rocking. As it rocks, the grip of the hard table pushes it round to the right. The back spin is always slower than your spin. The push comes from your spin and the table, not from inside the spinner.",
+   "true_for": [
+    "spinner_2_left"
+   ],
+   "false_for": [
+    "spinner_1",
+    "spinner_2_right"
+   ]
+  },
+  {
+   "id": "why_soft",
+   "text": "On a soft pad of paper the belly sinks in and the rocking dies away, so it seldom turns back.",
+   "true_for": [
+    "pad"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [],
+ "model_checks": [
+  {
+   "where": "page 10 What to expect",
+   "text": "spinner 2 turns back on about 3 of 4 gentle left spins; spinner 1 never",
+   "model_output": "s2_table = 3.39 of 4 (p05-p95 1.81-3.71); s1_table = 0",
+   "result": "ok"
+  },
+  {
+   "where": "page 8 / page 10",
+   "text": "spun to the right, both just slow down and stop",
+   "model_output": "s2_right = 0 of 4",
+   "result": "ok"
+  },
+  {
+   "where": "page 12 story return",
+   "text": "spinner 2, spun to the left, goes on the shelf",
+   "model_output": "s2_table = 3.39 of 4 vs s1_table = 0 (ratio 4.8, clear)",
+   "result": "ok"
+  },
+  {
+   "where": "page 14 Try this too",
+   "text": "on the paper pad it seldom turns back",
+   "model_output": "s2_pad = 0.0005 of 4 nominal (p95 2.46); homes 11 % not visible: supporting only",
+   "result": "ok (worded 'seldom', not 'never')"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "a hard flick can carry it past",
+   "model_output": "p_fast = 0.15 (0.05-0.3)",
+   "result": "ok"
+  },
+  {
+   "where": "page 9 step 14 / page 10 What to expect",
+   "text": "pressed down at one end and let go, spinner 2 starts to turn to the right; spinner 1 only rocks and does not turn",
+   "model_output": "oracle.json tap_an_end: rolling rigid-body simulation (dy_4.py), tap_sim_final_spin_rad_s -0.13 (clockwise from above); spinner 1 no turn",
+   "result": "ok (simulated, model estimate; added by 2C fixer, review proc row 3)"
+  },
+  {
+   "where": "page 2 Check the spinners",
+   "text": "adult spin check: spinner 2 spun gently left 4 times turns back on at least 2; spinner 1 never",
+   "model_output": "oracle.json turns_back_model 3.36 (p05 1.81); turns_back_spinner_1 0",
+   "result": "ok (added by 2C fixer, review proc row 1)"
+  }
+ ]
+}

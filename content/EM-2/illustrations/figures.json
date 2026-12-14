@@ -1,0 +1,735 @@
+[
+ {
+  "file": "bom.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "bom",
+  "parts_in_state": [
+   "bowl",
+   "float_a",
+   "float_b",
+   "wand"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a",
+   "float_b",
+   "wand"
+  ],
+  "new_parts": [
+   {
+    "id": "bowl",
+    "qty": 1
+   },
+   {
+    "id": "float_a",
+    "qty": 1
+   },
+   {
+    "id": "float_b",
+    "qty": 1
+   },
+   {
+    "id": "wand",
+    "qty": 1
+   }
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "nothing to hide: the parts alone, empty, no water"
+ },
+ {
+  "file": "guess-spin.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [
+   "float_a"
+  ],
+  "parts_drawn": [
+   "float_a"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no bowl, no rim letter"
+ },
+ {
+  "file": "guess-wand.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "float_a",
+   "wand"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no bowl, no rim letter"
+ },
+ {
+  "file": "guess-back.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "guess",
+  "parts_in_state": [
+   "float_a"
+  ],
+  "parts_drawn": [
+   "float_a"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no bowl, no rim letter"
+ },
+ {
+  "file": "parts-7.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "inset",
+  "parts_in_state": [
+   "bowl",
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a",
+   "wand"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "nothing"
+ },
+ {
+  "file": "step-1.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [
+   "bowl"
+  ],
+  "parts_drawn": [
+   "bowl"
+  ],
+  "new_parts": [
+   {
+    "id": "bowl",
+    "qty": 1
+   },
+   {
+    "id": "tray",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "tray top under the bowl's front edge",
+    "tip_gap_mm": 2.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no water, no float"
+ },
+ {
+  "file": "step-2.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "bowl"
+  ],
+  "parts_drawn": [
+   "bowl"
+  ],
+  "new_parts": [
+   {
+    "id": "water",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "bowl.fill ring (left wall, water line)",
+    "tip_gap_mm": 0.72
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no float on the water"
+ },
+ {
+  "file": "step-3.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "3",
+  "parts_in_state": [
+   "float_a"
+  ],
+  "parts_drawn": [
+   "float_a"
+  ],
+  "new_parts": [
+   {
+    "id": "float_a",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "float_a.dot end",
+    "tip_gap_mm": 1.65
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no water, no bowl"
+ },
+ {
+  "file": "step-4.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "4",
+  "parts_in_state": [
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "float_a",
+   "wand"
+  ],
+  "new_parts": [
+   {
+    "id": "wand",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "wand head on the clip's near end",
+    "tip_gap_mm": 1.71
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no water"
+ },
+ {
+  "file": "step-5.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "5",
+  "parts_in_state": [
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "float_a",
+   "wand"
+  ],
+  "no_new_parts_reason": "the wand moves",
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "float_a.dot end (level with it, beside the clip)",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no water"
+ },
+ {
+  "file": "step-6.svg",
+  "min_text_pt": 11.06,
+  "page": 7,
+  "kind": "build",
+  "step": "6",
+  "parts_in_state": [
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "float_a",
+   "wand"
+  ],
+  "no_new_parts_reason": "the wand moves",
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "float_a clip's near end",
+    "tip_gap_mm": 0.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no water"
+ },
+ {
+  "file": "step-7.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [
+   "bowl",
+   "wand"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "wand"
+  ],
+  "new_parts": [
+   {
+    "id": "wand",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "wand on the tray",
+    "tip_gap_mm": 1.5
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no float on the water"
+ },
+ {
+  "file": "step-8.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "8",
+  "parts_in_state": [
+   "bowl",
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a"
+  ],
+  "omitted_named_in_caption": [
+   "wand"
+  ],
+  "new_parts": [
+   {
+    "id": "float_a",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "float_a centre",
+    "tip_gap_mm": 0.9
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the wand next to the bowl is not drawn (the float with the wand close shows the answer); the float as placed, before it moves"
+ },
+ {
+  "file": "step-9.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "9",
+  "parts_in_state": [
+   "bowl",
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a"
+  ],
+  "omitted_named_in_caption": [
+   "wand"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "a '?' card covers the float: where the dot end comes to rest is not shown"
+ },
+ {
+  "file": "step-10.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "10",
+  "parts_in_state": [
+   "bowl",
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a",
+   "wand"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "wand on the tray",
+    "tip_gap_mm": 1.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the float is covered by the '?' card: where its dot end points is not shown"
+ },
+ {
+  "file": "step-11.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "11",
+  "parts_in_state": [
+   "wand"
+  ],
+  "parts_drawn": [
+   "wand"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "wand on the shelf",
+    "tip_gap_mm": 0.6
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no bowl and no child: a grown-up's hand only"
+ },
+ {
+  "file": "step-12.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "12",
+  "parts_in_state": [
+   "bowl",
+   "float_a"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "float_a rim (the half-turn arrow round it)",
+    "tip_gap_mm": 0.77
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no rim letter is labelled; the float is not shown at rest after the nudge (wand on its shelf, far away)"
+ },
+ {
+  "file": "step-13.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "13",
+  "parts_in_state": [
+   "bowl",
+   "float_a"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a"
+  ],
+  "omitted_named_in_caption": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "a '?' card covers the float: where the dot end comes to rest is not shown"
+ },
+ {
+  "file": "step-14.svg",
+  "min_text_pt": 11.06,
+  "page": 8,
+  "kind": "try",
+  "step": "14",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no float drawn"
+ },
+ {
+  "file": "step-15.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "15",
+  "parts_in_state": [
+   "bowl",
+   "float_a"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "float_a on the tray",
+    "tip_gap_mm": 1.2
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the float lies on the tray, not on the water"
+ },
+ {
+  "file": "step-16.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "16",
+  "parts_in_state": [
+   "bowl",
+   "float_b"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_b"
+  ],
+  "new_parts": [
+   {
+    "id": "float_b",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "float_b centre",
+    "tip_gap_mm": 0.9
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the float as placed, dot end at a plain tick, before it moves"
+ },
+ {
+  "file": "step-17.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "17",
+  "parts_in_state": [
+   "bowl",
+   "float_b"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_b"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "float_b rim (the half-turn arrow round it)",
+    "tip_gap_mm": 0.77
+   }
+  ],
+  "shows_answer": false,
+  "hides": "no rim letter is labelled; the float is not shown at rest after the nudge"
+ },
+ {
+  "file": "step-18.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "18",
+  "parts_in_state": [
+   "bowl",
+   "float_b"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_b"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "a '?' card covers float B: where it ends is not shown"
+ },
+ {
+  "file": "step-19.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "19",
+  "parts_in_state": [
+   "bowl",
+   "float_b"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_b"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "float_b on the tray",
+    "tip_gap_mm": 1.2
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the float lies on the tray, not on the water"
+ },
+ {
+  "file": "step-20.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "20",
+  "parts_in_state": [
+   "bowl",
+   "float_a"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a"
+  ],
+  "new_parts": [
+   {
+    "id": "float_a",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "float_a centre",
+    "tip_gap_mm": 0.9
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the float as placed, dot end at a plain tick, before it moves"
+ },
+ {
+  "file": "step-21.svg",
+  "min_text_pt": 11.06,
+  "page": 9,
+  "kind": "try",
+  "step": "21",
+  "parts_in_state": [
+   "bowl",
+   "float_a"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a"
+  ],
+  "new_parts": [
+   {
+    "id": "steel spoon or tin lid",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "the bowl's rim, beside float A",
+    "tip_gap_mm": 1.4
+   }
+  ],
+  "shows_answer": false,
+  "hides": "a '?' card covers float A: what it does is not shown"
+ },
+ {
+  "file": "tick-guess.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "inset",
+  "parts_in_state": [
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "float_a",
+   "wand"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "every box is empty"
+ },
+ {
+  "file": "tick-a.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "inset",
+  "parts_in_state": [
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "float_a",
+   "wand"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "every box is empty"
+ },
+ {
+  "file": "tick-b.svg",
+  "min_text_pt": 11.06,
+  "page": 10,
+  "kind": "inset",
+  "parts_in_state": [
+   "float_a",
+   "wand"
+  ],
+  "parts_drawn": [
+   "float_a",
+   "wand"
+  ],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "every box is empty"
+ },
+ {
+  "file": "contrast.svg",
+  "min_text_pt": 11.06,
+  "page": 11,
+  "kind": "science",
+  "parts_in_state": [
+   "bowl",
+   "float_a",
+   "float_b"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a",
+   "float_b"
+  ],
+  "arrows": [],
+  "shows_answer": true,
+  "hides": "nothing: this is the reveal page"
+ },
+ {
+  "file": "why.svg",
+  "min_text_pt": 11.06,
+  "page": 13,
+  "kind": "science",
+  "parts_in_state": [
+   "bowl",
+   "float_a",
+   "float_b",
+   "wand"
+  ],
+  "parts_drawn": [
+   "bowl",
+   "float_a",
+   "float_b",
+   "wand"
+  ],
+  "arrows": [
+   {
+    "target": "wand head",
+    "tip_gap_mm": 0.7
+   }
+  ],
+  "shows_answer": true,
+  "hides": "nothing: after the reveal page"
+ }
+]

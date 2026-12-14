@@ -1,0 +1,103 @@
+{
+ "t25_min": 5,
+ "t25_max": 18,
+ "t45_min": 14,
+ "t45_max": 55,
+ "exact": {
+  "t25_min": 4.77,
+  "t25_max": 18.11,
+  "t45_min": 14.46,
+  "t45_max": 54.96,
+  "t25_nominal": 9.06,
+  "t45_nominal": 27.48
+ },
+ "heights": {
+  "zero": "the still water surface in the sink or bowl, filled to the stand's fill line (the zero of spec section 6); 'above the stand's bottom' adds 28.0 mm (the fill line's height on the stand)",
+  "spout_25_mm": 36.14,
+  "spout_45_mm": 71.45,
+  "flag_H_mm": 50.3,
+  "cup_rim_mm": 22.3,
+  "spout_25_above_bottom_mm": 63.84,
+  "spout_45_above_bottom_mm": 99.15,
+  "flag_H_above_bottom_mm": 78.0,
+  "cup_rim_above_bottom_mm": 50.0,
+  "note": "nominal: water 0.3 mm under the fill line during a try, hanging drop 2 mm (model.py). The spout is the lowest point of the drip rim. Flag H's top edge is at the spout's depth (y = 0): read from straight in front, at any height."
+ },
+ "spout_vs_flag": {
+  "25": "below",
+  "45": "above",
+  "25_mm": -14.2,
+  "45_mm": 21.2
+ },
+ "ml_per_turn_nominal": {
+  "25": 1.66,
+  "45": 0.55
+ },
+ "pocket_ml_geometric": {
+  "25": 5.55,
+  "45": 1.55
+ },
+ "cup_ml": 15.04,
+ "profile_arrow_1": [
+  "turn",
+  "pockets move down",
+  "no water in the cup"
+ ],
+ "profile_arrow_2": [
+  "turn",
+  "pockets move up",
+  "first water falls into the cup",
+  "cup fills",
+  "water runs over the rim"
+ ],
+ "arrow_2": "clockwise seen from the crank end (right-hand spiral): lifts water",
+ "arrow_1": "anticlockwise seen from the crank end: no water",
+ "evidence_rows": [
+  {
+   "tilt": 25,
+   "turns_about": [
+    5,
+    18
+   ],
+   "spout": "below flag H"
+  },
+  {
+   "tilt": 45,
+   "turns_about": [
+    14,
+    55
+   ],
+   "spout": "above flag H"
+  }
+ ],
+ "printed_g_estimate": 76.6,
+ "printed_h_estimate": 2.3,
+ "tipping_least_push_N": {
+  "25": {
+   "jug_80": 3.97,
+   "jug_110": 3.56,
+   "no_jug": 0.12
+  },
+  "45": {
+   "jug_80": 3.16,
+   "jug_110": 2.84,
+   "no_jug": 0.09
+  }
+ },
+ "cad": {
+  "tilts_deg": [
+   25.0,
+   45.0
+  ],
+  "mouth_depth_25_mm": -0.87,
+  "mouth_depth_45_mm": 4.69,
+  "fall_x_25_mm": 111.84,
+  "fall_x_45_mm": 88.39,
+  "x_flag_mm": 145.0,
+  "model_py_x_flag_mm": 145.0,
+  "x_flag_effect_mm": 0.0,
+  "seat_25_corner_z": 54.3,
+  "seat_45_corner_z": 93.77
+ },
+ "note": "model estimates, not bench-tested"
+}

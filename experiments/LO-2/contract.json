@@ -1,0 +1,764 @@
+{
+  "item": "LO-2",
+  "title": "Counting Without Fingers",
+  "station": 35,
+  "next_station": 36,
+  "panels": 20,
+  "concept": "Four wheels that only show 0 or 1 can count every number from 0 to 15, because each wheel changes half as often as the one before it.",
+  "answer": {
+    "statement": "Wheel 1 changes every turn, wheel 2 every 2 turns, wheel 3 every 4, and wheel 4 first shows 1 after 8 turns; 1 0 1 1 is turn 11 and turn 16 is 0 0 0 0 again.",
+    "tokens": [
+      "(?i)wheel 4[^.]{0,30}(at|after) (turn )?8\\b",
+      "(?i)\\bturn 8\\b",
+      "(?i)every (2|two|4|four) turns",
+      "(?i)\\bdouble",
+      "(?i)twice as slow",
+      "(?i)half as often",
+      "1, 2, 4,? (and )?8",
+      "(?i)worth (2|4|8)\\b",
+      "(?i)place value",
+      "(?i)\\bbinary\\b",
+      "(?i)base 2",
+      "8 \\+ 2 \\+ 1"
+    ],
+    "mechanism_tokens": [
+      "(?i)\\bcarr(y|ies)",
+      "(?i)pushes the next",
+      "(?i)waits for the (one|wheel) before",
+      "(?i)once for every two",
+      "(?i)every second (turn|change)",
+      "(?i)half as often"
+    ],
+    "symbols": [
+      "table-filled",
+      "rule-wheels",
+      "science-binary",
+      "worth-1-2-4-8"
+    ],
+    "reveal_page": 11,
+    "instruction_pages_may_show": "the parts, the build and counting steps, empty tables (turn 0 filled with 0s), the tin's dark and light circles; never a filled reading past turn 0"
+  },
+  "story_need": {
+    "problem": "Signora Rosa's locked tin has a two-number dial; its tag says 'The number is what the wheels say' with four circles: dark, light, dark, dark.",
+    "resolved_by": "the child's table: dark is 1, so 1 0 1 1, which the counter shows at turn 11; the dial opens at 11",
+    "resolution_page": 12,
+    "resolution_regex": "(?i)(1 0 1 1|1011)[\\s\\S]{0,200}\\b(11|eleven)\\b",
+    "setups": [
+      {
+        "id": "tag",
+        "regex": "(?i)the number is what the wheels say",
+        "page": 4
+      },
+      {
+        "id": "dark_is_1",
+        "regex": "(?i)a dark circle is 1, a light one is 0",
+        "page": 5
+      },
+      {
+        "id": "dial",
+        "regex": "(?i)two number wheels|dial",
+        "page": 4
+      }
+    ]
+  },
+  "guesses": [
+    {
+      "who": "teo",
+      "guess": "after 1 turn: one crank turns them all at once, so they all change together",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)after 1 turn[\\s\\S]{0,80}all at once"
+    },
+    {
+      "who": "mira",
+      "guess": "after 4 turns, because there are 4 wheels",
+      "right": false,
+      "page": 6,
+      "regex": "(?i)after 4 turns[\\s\\S]{0,40}there are 4 wheels"
+    },
+    {
+      "who": "pia",
+      "guess": "after 8 turns: wheel 4 sits on the highest step, at the back",
+      "right": true,
+      "page": 6,
+      "regex": "(?i)after 8 turns[\\s\\S]{0,80}highest step"
+    }
+  ],
+  "recall": {
+    "sentence": "The lentil board! At each pin, a lentil went left or right.",
+    "regex": "(?i)lentil board[^.]*pin[^.]*left or right"
+  },
+  "parts": [
+    {
+      "id": "base",
+      "name": "base",
+      "qty": 1,
+      "role": "frame",
+      "note": "open plate 122 x 100 x 3 mm; five printed-in axles (crank Ø 8/6; wheels Ø 8 on Ø 10 columns) on steps 6/11/16/21 mm; numbers 1-4 on the rim; crank dot; a reading arrow cut in each wheel-axle top (stage 2A, cad/parts.json)",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null
+    },
+    {
+      "id": "crank",
+      "name": "crank",
+      "qty": 1,
+      "role": "moving",
+      "note": "one drive pin, locking disc, solid knob Ø 30 with grip grooves, arrow on the knob top (39 x 30 x 32 mm)",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null
+    },
+    {
+      "id": "wheel",
+      "name": "wheel",
+      "qty": 4,
+      "role": "moving",
+      "note": "identical x4: 4-slot plate below, two drive pins and a locking disc on top; digits 1 0 1 0 cut round the middle layer, read at the arrow on its pin (42.6 x 42.6 x 7.6 mm)",
+      "answer_bearing": false,
+      "small": false,
+      "captive_in": null,
+      "inspect_each_session": true,
+      "reused_from": null
+    }
+  ],
+  "variants": [
+    {
+      "id": "tape_pin",
+      "name": "tape on the pin",
+      "for": "a wheel wobbles (loose on its pin)",
+      "fix_regex": "(?i)one turn of tape round (its|the) pin"
+    }
+  ],
+  "home": {
+    "needed": [
+      {
+        "item": "pencils",
+        "qty": "1"
+      },
+      {
+        "item": "paper",
+        "qty": "1 A4 or Letter sheet"
+      }
+    ],
+    "nice": [
+      {
+        "item": "pencils",
+        "why": "coloured, or say it"
+      },
+      {
+        "item": "journey map",
+        "why": "mark circle 35"
+      },
+      {
+        "item": "markers",
+        "why": "map and page 14"
+      },
+      {
+        "item": "yoghurt pots",
+        "why": "keep the parts"
+      },
+      {
+        "item": "tape",
+        "why": "only if a wheel wobbles"
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "id": "wheel4_first",
+      "what": "turn at which wheel 4 first shows 1",
+      "unit": "turns",
+      "tolerance": 0,
+      "booklet_regex": "(?i)wheel 4 first shows 1 at turn (\\d+)",
+      "page": 10
+    },
+    {
+      "id": "tin_number",
+      "what": "turn at which the wheels show 1 0 1 1",
+      "unit": "turns",
+      "tolerance": 0,
+      "booklet_regex": "(?i)1 0 1 1 is turn (\\d+)",
+      "page": 10
+    },
+    {
+      "id": "all_ones",
+      "what": "turn showing 1 1 1 1",
+      "unit": "turns",
+      "tolerance": 0,
+      "booklet_regex": "(?i)turn (\\d+) is 1 1 1 1",
+      "page": 10
+    },
+    {
+      "id": "rollover",
+      "what": "turn at which all wheels show 0 again",
+      "unit": "turns",
+      "tolerance": 0,
+      "booklet_regex": "(?i)turn (\\d+) is 0 0 0 0",
+      "page": 10
+    },
+    {
+      "id": "test_fit_turns",
+      "what": "turns in the test fit, back to all 0",
+      "unit": "turns",
+      "tolerance": 0,
+      "booklet_regex": "(?i)turn the crank (\\d+) full turns",
+      "page": 2
+    }
+  ],
+  "failure_rows": [
+    {
+      "symptom": "wheel 4 shows 1 after only a few turns (designed)",
+      "recovery": "set every wheel to 0: lift off wheel 4, then 3, 2, 1; put back wheel 1, 2, 3, then 4, turning each until 0 is at the arrow and it drops; count again",
+      "fix_regex": "(?i)turn it until 0 is at the arrow"
+    },
+    {
+      "symptom": "crank jams",
+      "recovery": "stop, turn back a little, let go of the knob; push the wheel that sits high down on its own step (to lift a wheel, first lift the wheels above it: 4, then 3, 2, 1); still stuck: call the grown-up; then set every wheel to 0 and count again",
+      "fix_regex": "(?i)crank jams[\\s\\S]{0,120}push it down"
+    },
+    {
+      "symptom": "a wheel rubs its neighbour",
+      "recovery": "each wheel sits all the way down on its own step",
+      "fix_regex": "(?i)all the way down on its own step"
+    },
+    {
+      "symptom": "a wheel wobbles",
+      "recovery": "one turn of tape round its pin (grown-up)",
+      "fix_regex": "(?i)one turn of tape round its pin"
+    },
+    {
+      "symptom": "stiff turning",
+      "recovery": "the grown-up rubs pencil lead on the pin and slots",
+      "fix_regex": "(?i)pencil lead"
+    },
+    {
+      "symptom": "lost count",
+      "recovery": "turn on until all four wheels show 0 again (turn 16)",
+      "fix_regex": "(?i)lost count[\\s\\S]{0,80}show 0 again"
+    }
+  ],
+  "required_lines": [
+    {
+      "id": "needed_row",
+      "page": 2,
+      "regex": "(?i)needed:",
+      "why": "B"
+    },
+    {
+      "id": "nice_row",
+      "page": 2,
+      "regex": "(?i)nice to have:",
+      "why": "B"
+    },
+    {
+      "id": "printer_adult",
+      "page": 2,
+      "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+      "why": "F9, GUIDANCE 7.1"
+    },
+    {
+      "id": "test_fit",
+      "page": 2,
+      "regex": "(?i)test fit[^.]*right after printing",
+      "why": "K/N"
+    },
+    {
+      "id": "reprint_before_next",
+      "page": 2,
+      "regex": "(?i)a new part is printed before the next session, never during it",
+      "why": "LESSONS 54"
+    },
+    {
+      "id": "supervision",
+      "page": 3,
+      "regex": "(?i)stay with your child for the whole session",
+      "why": "F"
+    },
+    {
+      "id": "who_does",
+      "page": 3,
+      "regex": "(?i)you do:[^.]*\\.\\s*\\**the child does:",
+      "why": "F17, GUIDANCE 7.3"
+    },
+    {
+      "id": "turning",
+      "page": 3,
+      "regex": "(?i)one hand holds the base flat on the table; the other turns the crank by its knob",
+      "why": "F (pinch between wheels)"
+    },
+    {
+      "id": "inspect",
+      "page": 3,
+      "regex": "(?i)check before every session(?=[^.]*base)(?=[^.]*pins)(?=[^.]*crank)(?=[^.]*wheel)",
+      "why": "F/N, GUIDANCE 7.3"
+    },
+    {
+      "id": "bin_broken",
+      "page": 3,
+      "regex": "(?i)bin the small piece straight away and reprint the part",
+      "why": "F, GUIDANCE 7.3"
+    },
+    {
+      "id": "stop_condition",
+      "page": 3,
+      "regex": "(?i)stop if(?=[^.]*base)(?=[^.]*pin)(?=[^.]*crank)(?=[^.]*wheel)",
+      "why": "F17, LESSONS 54 (nothing holds pressure; the pins carry the wheels)"
+    },
+    {
+      "id": "small_parts",
+      "page": 3,
+      "regex": "(?i)younger children in the house(?=[\\s\\S]{0,80}snapped pin)(?=[\\s\\S]{0,200}out of (their )?reach)",
+      "why": "F13, GUIDANCE 7.3"
+    },
+    {
+      "id": "printed_30mm",
+      "page": 3,
+      "regex": "(?i)every printed part is at least 30 mm across",
+      "why": "F13"
+    },
+    {
+      "id": "cannot_do",
+      "page": 3,
+      "regex": "(?i)a child who cannot hold and turn at once",
+      "why": "another way in"
+    },
+    {
+      "id": "story_hazard",
+      "page": 3,
+      "regex": "(?i)in the story,[^.]*roof terrace(?=[\\s\\S]{0,120}away from the railing)",
+      "why": "GUIDANCE 7.3 story-world hazards"
+    },
+    {
+      "id": "clean_up",
+      "page": 3,
+      "regex": "(?i)clean-up \\(3 min\\)",
+      "why": "GUIDANCE 7.3"
+    },
+    {
+      "id": "ask_dont_tell",
+      "page": 3,
+      "regex": "(?i)ask, don't tell",
+      "why": "G"
+    },
+    {
+      "id": "recall",
+      "page": 5,
+      "regex": "(?i)lentil board[^.]*pin[^.]*left or right",
+      "why": "H"
+    },
+    {
+      "id": "guess_first",
+      "page": 6,
+      "regex": "(?i)guess (first|before)",
+      "why": "G"
+    },
+    {
+      "id": "turn_p7",
+      "page": 7,
+      "regex": "(?i)one hand holds the base flat[^.]*; the other turns the crank by its knob[^.]*\\. fingers stay out of the gaps between the wheels",
+      "why": "12a repeat, never point"
+    },
+    {
+      "id": "turn_p8",
+      "page": 8,
+      "regex": "(?i)one hand holds the base flat[^.]*; the other turns the crank by its knob[^.]*\\. fingers stay out of the gaps between the wheels",
+      "why": "12a"
+    },
+    {
+      "id": "turn_p9",
+      "page": 9,
+      "regex": "(?i)one hand holds the base flat[^.]*; the other turns the crank by its knob[^.]*\\. fingers stay out of the gaps between the wheels",
+      "why": "12a"
+    },
+    {
+      "id": "if_it_doesnt_work",
+      "page": 7,
+      "regex": "(?i)if it doesn't work",
+      "why": "K (also p9)"
+    },
+    {
+      "id": "own_choice",
+      "page": 9,
+      "regex": "(?i)your own number \\(you choose\\)",
+      "why": "child's choice"
+    },
+    {
+      "id": "guess_vs_result",
+      "page": 10,
+      "regex": "(?i)my guess[\\s\\S]{0,120}what i saw",
+      "why": "compare"
+    },
+    {
+      "id": "show_someone",
+      "page": 13,
+      "regex": "(?i)show (it to )?someone",
+      "why": "GUIDANCE 3.1 (also p10)"
+    },
+    {
+      "id": "mark_map",
+      "page": 13,
+      "regex": "(?i)circle 35",
+      "why": "map"
+    }
+  ],
+  "choice_sets": [
+    [
+      "illustrations/guess-1turn.svg",
+      "illustrations/guess-4turns.svg",
+      "illustrations/guess-8turns.svg"
+    ]
+  ],
+  "page_plan": {
+    "1": {
+      "required": [
+        "cover: the counter on the roof-terrace table beside the locked tin and its tag of four circles; no reading shown"
+      ],
+      "optional": []
+    },
+    "2": {
+      "required": [
+        "whoswho",
+        "bom (part tiles)",
+        "needed",
+        "nice",
+        "grownup: plan, print, clear the prints, test fit, reprint line"
+      ],
+      "optional": []
+    },
+    "3": {
+      "required": [
+        "get ready",
+        "supervision + who does what",
+        "turning",
+        "inspect + stop if + bin",
+        "younger children",
+        "every child",
+        "story-world hazard",
+        "clean_up",
+        "ask_dont_tell"
+      ],
+      "optional": [
+        "turning picture"
+      ]
+    },
+    "4": {
+      "required": [
+        "1 Rosa's box of clock-shop wheels",
+        "2 the locked tin, two number wheels on its dial",
+        "3 tag: the number is what the wheels say, four circles",
+        "4 Explorer's Question"
+      ],
+      "optional": []
+    },
+    "5": {
+      "required": [
+        "5 recall: every pin on the lentil board, one of two ways",
+        "6 Ines prints the counter",
+        "7 wheels show only 0 or 1",
+        "8 a dark circle is 1, a light one is 0"
+      ],
+      "optional": []
+    },
+    "6": {
+      "required": [
+        "9-11 three guesses with surface reasons",
+        "12 Teo: Guess first! hand-off box (cards and own number, write why)"
+      ],
+      "optional": []
+    },
+    "7": {
+      "required": [
+        "turning line",
+        "build steps 1-6, Try it",
+        "If it doesn't work"
+      ],
+      "optional": []
+    },
+    "8": {
+      "required": [
+        "turning line",
+        "guess cards",
+        "steps 7-10",
+        "table turns 0-8"
+      ],
+      "optional": []
+    },
+    "9": {
+      "required": [
+        "turning line",
+        "table turns 9-16",
+        "step 11 how often",
+        "step 12 the tin's circles",
+        "step 13 own number",
+        "If it doesn't work"
+      ],
+      "optional": []
+    },
+    "10": {
+      "required": [
+        "guess vs what I saw",
+        "each wheel on its own",
+        "show someone",
+        "9-12 Logbook + CER",
+        "What to expect"
+      ],
+      "optional": []
+    },
+    "11": {
+      "required": [
+        "13 wrong start: wheel 4 at turn 4, Mira: I was right!",
+        "14 Teo spots wheel 3 on 1 at the start",
+        "15 all to 0, count again: turn 8; Best Wrong Guesses",
+        "why it works"
+      ],
+      "optional": []
+    },
+    "12": {
+      "required": [
+        "17 1 0 1 1 is turn 11",
+        "18 dial at 11, the tin opens: Rosa delighted",
+        "19 turn 16: 0 0 0 0",
+        "20 Next Pull: the railing's shadow; Coil in its path"
+      ],
+      "optional": []
+    },
+    "13": {
+      "required": [
+        "map circle 35, trail to 36, stamp (four circles, your age), show someone",
+        "the science: worth 1, 2, 4, 8; binary named"
+      ],
+      "optional": []
+    },
+    "14": {
+      "required": [
+        "everyday-life tiles",
+        "activity D: colour the wheels that show 1 for 5, 9 and 12; predict, then check",
+        "Try this too (9-12): a fifth wheel on paper, to 31"
+      ],
+      "optional": []
+    }
+  },
+  "depends_on": [
+    {
+      "quantity": "geneva_centre_distance (31 mm; was 36)",
+      "used_in": [
+        "page 7 steps 1-4",
+        "fig step-1..4",
+        "spec §8"
+      ]
+    },
+    {
+      "quantity": "layout: crank, wheel 1, wheel 2 in the front row; wheel 3 behind wheel 2; wheel 4 behind wheel 1 (cad/features.json)",
+      "used_in": [
+        "page 7 build steps",
+        "cover",
+        "comic panels with the counter",
+        "fig step-1..4"
+      ]
+    },
+    {
+      "quantity": "step heights (wheel bottoms 6/11/16/21 mm, 5 mm per step)",
+      "used_in": [
+        "page 7 step 1",
+        "the fix rows"
+      ]
+    },
+    {
+      "quantity": "reading: the digit nearest the arrow cut in each pin top (a 1 shows a little left of it, a 0 a little right)",
+      "used_in": [
+        "page 7 step 5",
+        "pages 8-9 tables",
+        "page 3 test fit"
+      ]
+    },
+    {
+      "quantity": "lift order: wheel 4 first, then 3, 2, 1; put back 1, 2, 3, 4",
+      "used_in": [
+        "fix row 'wheel 4 shows 1 after only a few turns'",
+        "fix row 'crank jams'",
+        "page 11 comic reset",
+        "clean-up"
+      ]
+    },
+    {
+      "quantity": "digit layout 0 1 0 1 at the quarters (cut, not raised)",
+      "used_in": [
+        "page 7 step 5",
+        "pages 8-9 tables"
+      ]
+    }
+  ],
+  "glossary": {
+    "turn": [
+      "rotation",
+      "revolution",
+      "cycle"
+    ],
+    "shows 1": [
+      "switched on",
+      "bit",
+      "digit"
+    ],
+    "worth": [
+      "place value",
+      "weight",
+      "power"
+    ],
+    "wheel": [
+      "gear",
+      "Geneva",
+      "digit wheel"
+    ],
+    "counter": [
+      "computer",
+      "adder"
+    ]
+  },
+  "adult_prep": [
+    {
+      "id": "print",
+      "when": "the day before",
+      "regex": "(?i)printing is a grown-up job"
+    },
+    {
+      "id": "clear_prints",
+      "when": "right after printing",
+      "regex": "(?i)clear the prints"
+    },
+    {
+      "id": "test_fit",
+      "when": "right after printing",
+      "regex": "(?i)turn the crank 16 full turns"
+    },
+    {
+      "id": "get_ready",
+      "when": "the day itself",
+      "regex": "(?i)get ready \\(3 min\\)"
+    },
+    {
+      "id": "pause_point",
+      "when": "the day itself",
+      "regex": "(?i)pause\\? after step 10"
+    },
+    {
+      "id": "clean_up",
+      "when": "clean-up",
+      "regex": "(?i)clean-up \\(3 min\\)"
+    },
+    {
+      "id": "keep_parts",
+      "when": "clean-up",
+      "regex": "(?i)keep the counter in one piece"
+    },
+    {
+      "id": "wobble_check",
+      "when": "right after printing",
+      "regex": "(?i)wobbles?[\\s\\S]{0,120}one turn of tape"
+    }
+  ],
+  "science_statements": [
+    {
+      "id": "half_as_often",
+      "text": "Each wheel changes once for every two changes of the wheel before it.",
+      "true_for": [
+        "standard",
+        "tape_pin"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "worth",
+      "text": "So alone, wheel 1 is worth 1 turn. Wheel 2 is worth 2, wheel 3 is worth 4 and wheel 4 is worth 8.",
+      "true_for": [
+        "standard",
+        "tape_pin"
+      ],
+      "false_for": []
+    },
+    {
+      "id": "read",
+      "text": "To read the wheels, add the worth of every wheel that shows 1. 1 0 1 1 is 8 + 2 + 1 = 11.",
+      "true_for": [
+        "standard",
+        "tape_pin"
+      ],
+      "false_for": []
+    }
+  ],
+  "load_steps": [
+    {
+      "where": "page 7-9 every turn",
+      "part": "crank and wheels",
+      "load_off_by": "child (stops turning)",
+      "hands_away": "fingers stay out of the gaps between the wheels while the crank turns",
+      "hands": {
+        "child": 2
+      }
+    },
+    {
+      "where": "page 7 and 9 fix (also page 14): crank jams",
+      "part": "jammed wheel",
+      "load_off_by": "child: stops and turns the crank back a little, then lets go of the knob",
+      "hands_away": "no hand on the crank while a wheel is lifted",
+      "hands": {
+        "child": 2,
+        "grown-up": 1
+      }
+    },
+    {
+      "where": "page 3 test fit",
+      "part": "crank and wheels",
+      "load_off_by": "grown-up",
+      "hands_away": "fingers out of the gaps while turning",
+      "hands": {
+        "grown-up": 2
+      }
+    }
+  ],
+  "model_checks": [
+    {
+      "where": "page 10 What to expect; page 11",
+      "text": "wheel 4 first shows 1 at turn 8",
+      "model_output": "count.py wheel4_first = 8 turns",
+      "result": "ok"
+    },
+    {
+      "where": "page 9 step 11; page 10",
+      "text": "wheel 1 every turn, wheel 2 every 2, wheel 3 every 4",
+      "model_output": "count.py change turns: w2 [2,4,..], w3 [4,8,12,16], w4 [8,16]",
+      "result": "ok"
+    },
+    {
+      "where": "page 12; page 10",
+      "text": "1 0 1 1 is turn 11",
+      "model_output": "count.py turn with 1011 = 11",
+      "result": "ok"
+    },
+    {
+      "where": "page 10; page 12",
+      "text": "turn 15 is 1 1 1 1; turn 16 is 0 0 0 0",
+      "model_output": "count.py t15 = 1111, t16 = 0000",
+      "result": "ok"
+    },
+    {
+      "where": "page 11 wrong start",
+      "text": "wheel 3 on 1 at the start: wheel 4 shows 1 after 4 turns",
+      "model_output": "count.py start 0100: wheel4_first = 4 turns",
+      "result": "ok"
+    },
+    {
+      "where": "page 4/12 dial",
+      "text": "the tin's two-number dial can be set to 11",
+      "model_output": "two number wheels 0-9: 11 is in range",
+      "result": "ok"
+    }
+  ],
+  "story_hazard": "roof terrace railing (comic); page 3 'In the story' line: at home a table indoors, on a roof or balcony only with a grown-up and away from the railing",
+  "small_parts": "a snapped pin or axle, a cracked piece of the crank or a wheel, or used tape: bin at once (page 3, Younger children in the house); every printed part is at least 30 mm across",
+  "stop_condition": "Stop if the base, a pin, the crank or a wheel cracks, or the crank jams hard: stop turning, never force it, and put the counter away out of reach. A new part is printed before the next session, never during it. (in full on pages 3, 7, 9 and 14)"
+}

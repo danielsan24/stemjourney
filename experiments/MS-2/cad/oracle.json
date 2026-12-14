@@ -1,0 +1,149 @@
+{
+ "h1_T_low": 9,
+ "h1_T_high": 14,
+ "h1_L_low": 12,
+ "h1_L_high": 20,
+ "h2_T_low": 4,
+ "h2_T_high": 5,
+ "h2_L_low": 5,
+ "h2_L_high": 7,
+ "drop": 20,
+ "hole1_d": 1.5,
+ "hole2_d": 2.5,
+ "procedure": "the pointer's top read against the printed lines (T: 150 -> 130, L: 80 -> 60, heights above the middle of the hole); times from model.py on the CAD's tank (38 mm inside, lip from 151 to the Fill line 157) and holes (1.5 and 2.5 mm), the same seeds as tools/expect.py; p05-p95 rounded to whole seconds for the adult ranges",
+ "times_s": {
+  "h1_T": {
+   "nominal": 12.5,
+   "p05": 8.77,
+   "p95": 14.29,
+   "unit": "s"
+  },
+  "h1_L": {
+   "nominal": 17.71,
+   "p05": 12.35,
+   "p95": 20.15,
+   "unit": "s"
+  },
+  "h2_T": {
+   "nominal": 4.5,
+   "p05": 3.73,
+   "p95": 5.22,
+   "unit": "s"
+  },
+  "h2_L": {
+   "nominal": 6.38,
+   "p05": 5.26,
+   "p95": 7.38,
+   "unit": "s"
+  },
+  "saved_T": {
+   "nominal": 8.0,
+   "p05": 4.44,
+   "p95": 9.61,
+   "unit": "s"
+  },
+  "saved_L": {
+   "nominal": 11.33,
+   "p05": 6.28,
+   "p95": 13.41,
+   "unit": "s"
+  },
+  "interaction": {
+   "nominal": 1.67,
+   "p05": 0.92,
+   "p95": 2.02,
+   "unit": "s"
+  },
+  "ratio_LT": {
+   "nominal": 1.42,
+   "p05": 1.38,
+   "p95": 1.45,
+   "unit": "\u00d7"
+  },
+  "gap_h2": {
+   "nominal": 13.08,
+   "p05": 10.91,
+   "p95": 14.99,
+   "unit": "s"
+  },
+  "lead_h1": {
+   "nominal": 5.42,
+   "p05": 3.54,
+   "p95": 6.8,
+   "unit": "s"
+  },
+  "lead_h2": {
+   "nominal": 1.95,
+   "p05": 1.49,
+   "p95": 2.54,
+   "unit": "s"
+  },
+  "run_h1": {
+   "nominal": 71.97,
+   "p05": 50.46,
+   "p95": 81.73,
+   "unit": "s"
+  },
+  "run_h2": {
+   "nominal": 25.91,
+   "p05": 21.65,
+   "p95": 29.95,
+   "unit": "s"
+  }
+ },
+ "cer_evidence": {
+  "saved_T_s": 8.0,
+  "saved_L_s": 11.33,
+  "h1_T_s": 12.5,
+  "h1_L_s": 17.71,
+  "h2_T_s": 4.5,
+  "h2_L_s": 6.38
+ },
+ "profile_pointer": [
+  "rests low (float on the inside ribs, tank empty)",
+  "rises while the grown-up fills to the Fill line",
+  "falls while the water runs out: through T, then a pause, then through L",
+  "rests low again"
+ ],
+ "pointer_up_mm": 112.0,
+ "scale_lines_above_rim_mm": {
+  "60": 12.0,
+  "80": 32.0,
+  "130": 82.0,
+  "150": 102.0,
+  "fill": 109.0
+ },
+ "float_draft_mm": 10.83,
+ "float_draft_range_mm": [
+  9.2,
+  12.45
+ ],
+ "water_g_at_fill": 182.9,
+ "water_g_at_60": 70.5,
+ "tipping_N": {
+  "full tank, full 1.5 L bottle (1540 g)": {
+   "rim": 5.69,
+   "scale_top": 3.36
+  },
+  "water down to 60 mm, full 1.5 L bottle": {
+   "rim": 4.89,
+   "scale_top": 2.89
+  },
+  "full tank, full 2 L bottle (2050 g)": {
+   "rim": 6.96,
+   "scale_top": 4.11
+  },
+  "all worst together: water at 60 mm, prints -10 %, 1.4 L in a 30 g bottle, 15 mm off the middle": {
+   "rim": 4.56,
+   "scale_top": 2.69
+  },
+  "bottle missing (never allowed), full tank": {
+   "rim": 0.53,
+   "scale_top": 0.31
+  }
+ },
+ "bottle_lies": "ALONG the two ribs, in the dip between them: the bottle's length runs the same way as the ribs (across the foot, y), its ends reach past the foot's two long sides, and it touches the top inner edge of both ribs. It does not lie across (on top of) the ribs. The tipping pushes above assume this.",
+ "tipping_worst_with_bottle_N": 2.69,
+ "float_and_pointer": "The pointer only stands in the float's pocket (7 mm deep, 0.25 mm free per side): gravity holds it there, and the scale's slot holds its top, so it cannot fall out sideways (the float moves at most 3 mm). The float cannot drop off the pointer: the float is below and carries it. The float cannot wedge in the tank: it is 32 mm wide in a 38 mm tank, and even fully tilted (32 x 14 mm, diagonal 34.9 mm) it is narrower than 38 mm. With the scale on, the float cannot leave the tank (32 mm float, 7.0 x 3.2 mm slot). Empty, it rests on at least two of the three inside ribs (top 46 mm above the hole), which keep the pointer 4.8 mm up in the slot.",
+ "note": "model estimates, not bench-tested"
+}

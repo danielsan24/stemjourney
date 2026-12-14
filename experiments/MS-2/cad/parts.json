@@ -1,0 +1,90 @@
+[
+ {
+  "id": "tank",
+  "name": "tank",
+  "qty": 1,
+  "bbox_mm": [
+   150.15,
+   136.0,
+   166.0
+  ],
+  "min_wall_mm": 2.0,
+  "role": "frame",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "1 dot (3.0 mm wide, 0.6 mm deep) on hole 1's boss, 2 dots on hole 2's boss",
+   "a notch (3 mm wide, 1 mm deep) in the middle of each bottle rib's top"
+  ],
+  "print_face": "underside of the tank, the bosses and the foot on the bed (upright)"
+ },
+ {
+  "id": "scale",
+  "name": "scale",
+  "qty": 1,
+  "bbox_mm": [
+   58.5,
+   120.5,
+   7.6
+  ],
+  "min_wall_mm": 2.0,
+  "role": "reading",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "lines at 60, 80, 130, 150 and the Fill line (1.0 mm wide, 0.6 mm deep)",
+   "numbers 60, 80, 130, 150 (4 mm tall) on the reader's left",
+   "a triangle pointing at the Fill line (no word on the part)",
+   "bars beside the stretches with the letters T and L (4 mm tall) on the reader's right"
+  ],
+  "print_face": "back face of the mast, bridge and legs on the bed; lines and numbers up"
+ },
+ {
+  "id": "float",
+  "name": "float",
+  "qty": 1,
+  "bbox_mm": [
+   32.0,
+   32.0,
+   14.0
+  ],
+  "min_wall_mm": 2.2,
+  "role": "moving",
+  "load_path": false,
+  "small": false,
+  "marks": [],
+  "print_face": "flat bottom on the bed, pocket up"
+ },
+ {
+  "id": "pointer",
+  "name": "pointer",
+  "qty": 1,
+  "bbox_mm": [
+   6.0,
+   115.83,
+   2.2
+  ],
+  "min_wall_mm": 2.2,
+  "role": "moving",
+  "load_path": false,
+  "small": false,
+  "marks": [],
+  "print_face": "lying on its 6 mm wide face"
+ },
+ {
+  "id": "stopper",
+  "name": "stopper",
+  "qty": 2,
+  "bbox_mm": [
+   32.6,
+   8.0,
+   17.61
+  ],
+  "min_wall_mm": 2.0,
+  "role": "plug, one in each hole (x2): both in while filling; the timed hole's stopper is pulled out at go (water only, open tank: no stored pressure)",
+  "load_path": false,
+  "small": false,
+  "marks": [],
+  "print_face": "grip tab flat on the bed, tapered pin pointing up"
+ }
+]

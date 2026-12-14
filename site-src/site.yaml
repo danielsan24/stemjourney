@@ -1,0 +1,35 @@
+# One config for the family site. Everything that names the repository or the address comes from here.
+repo: danielsan24/stemjourney          # change this one value if the repository is renamed
+# the public address comes from site-src/qr_addresses.yaml (base_url), so the codes and the pages agree
+
+# The six site languages. `dir` is the folder on the site, `locale` the booklet edition,
+# `lang` the HTML lang attribute, `name` the language written in itself (never translated),
+# `code` the QR code (site-src/qr_addresses.yaml), `src` the folder of the language's files under locales/
+# (null: the English master), `decimal` the decimal mark, `paper` the paper of its booklets and map.
+languages:
+  - {dir: it,    locale: it-IT, lang: it,    name: Italiano,      code: it, src: it,    decimal: ",", paper: a4,     map_paper: a3, map2_paper: 2xa4}
+  - {dir: en-us, locale: en-US, lang: en-US, name: English (US),  code: us, src: en-US, decimal: ".", paper: letter, map_paper: tabloid, map2_paper: 2xletter}
+  - {dir: en,    locale: en,    lang: en-GB, name: English,       code: en, src: null,  decimal: ".", paper: a4,     map_paper: a3, map2_paper: 2xa4}
+  - {dir: fr,    locale: fr-FR, lang: fr,    name: Français,      code: fr, src: fr,    decimal: ",", paper: a4,     map_paper: a3, map2_paper: 2xa4}
+  - {dir: es,    locale: es-ES, lang: es,    name: Español,       code: es, src: es,    decimal: ",", paper: a4,     map_paper: a3, map2_paper: 2xa4}
+  - {dir: de,    locale: de-DE, lang: de,    name: Deutsch,       code: de, src: de,    decimal: ",", paper: a4,     map_paper: a3, map2_paper: 2xa4}
+
+# Asset names (checked against release/assets.json). {id} episode, {locale} edition, {paper} paper of the map.
+assets:
+  booklet: "{id}-booklet-{locale}.pdf"
+  print220: "{id}-print-bed220.zip"
+  print180: "{id}-print-bed180.zip"
+  map: "journey-map-{locale}-{paper}.pdf"
+  map2: "journey-map-{locale}-{paper2}.pdf"      # the same map on two sheets (2xa4 / 2xletter)
+  safety: "safety-{locale}.pdf"
+  all220: "stemjourney-{locale}-bed220.zip"
+  all180: "stemjourney-{locale}-bed180.zip"
+  fitgauge: "fit-coupon.zip"          # one file for every plate size
+
+# The six places of the journey, by arc number (the names come from locales/<lang>/map.yaml)
+places: [1, 2, 3, 4, 5, 6]
+
+# Reference rule for what an episode needs from a family: shown only from judged text.
+
+# Assets that release/ASSETS.md lists as "Not available": the site shows no button for them (never a dead link).
+known_missing: []

@@ -1,0 +1,161 @@
+{
+ "summary": {
+  "exp": "DY-4",
+  "total_grams": 34.7,
+  "total_hours": 1.12,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 1,
+   "total_hours": 1.12,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "spinner_1",
+    47.5
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  },
+  "print_settings": {
+   "walls": 3.0,
+   "top": 6.0,
+   "bottom": 4.0,
+   "infill": 100.0,
+   "line": "Print settings: wall loops 3, top shell layers 6, bottom shell layers 4, sparse infill 100 %, layer height 0.12 mm (or variable layer height, finest on the belly)."
+  },
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer"
+ },
+ "parts": [
+  {
+   "file": "experiments/DY-4/cad/out/spinner_1.stl",
+   "faces": 3472,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 14.024,
+   "area_mm2": 5266.5,
+   "bodies": 1,
+   "bbox_mm": [
+    85.0,
+    51.99,
+    11.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 17.1,
+     "span_mm": 3.5,
+     "z_mm": 0.8
+    }
+   ],
+   "wall": {
+    "p05_mm": 2.88,
+    "p01_mm": 1.47,
+    "min_mm": 0.3,
+    "median_mm": 6.84
+   },
+   "est_grams": 7.9,
+   "est_hours": 0.32,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     85.0,
+     51.99
+    ],
+    "height_mm": 11.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 47.5,
+     "y": 64.0,
+     "z": 169.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-4/cad/out/spinner_2.stl",
+   "faces": 3734,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 13.987,
+   "area_mm2": 5289.1,
+   "bodies": 1,
+   "bbox_mm": [
+    85.0,
+    46.98,
+    11.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 27.6,
+     "span_mm": 6.0,
+     "z_mm": 0.8
+    }
+   ],
+   "wall": {
+    "p05_mm": 3.1,
+    "p01_mm": 1.64,
+    "min_mm": 0.15,
+    "median_mm": 6.84
+   },
+   "est_grams": 7.9,
+   "est_hours": 0.32,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     85.0,
+     46.98
+    ],
+    "height_mm": 11.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 47.5,
+     "y": 66.51,
+     "z": 169.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

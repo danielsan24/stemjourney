@@ -1,0 +1,20 @@
+{"judge":"K","item":"LO-2","round":2,"score":3,"carried_from_round":null,
+"evidence":[
+"spec.md §1-2, §9 and booklet p.8-10: success is a child-visible reading (wheel 4 first shows 1 at turn 8; 1 0 1 1 = turn 11) with a 17-row table; What to expect (p.10) states it (K5.1 met for the mechanism).",
+"print_notes.md Fits: bore +0.40 (+0.25/+0.55 at tolerance), pin 5.0 in 5.5 slot, layer gap 0.4, tape_pin and pencil-lead adjustments, BORE_FREE 0.50 reprint; posed assembly through 480 positions with no contact (K5.2 fit adjustment met).",
+"Failure table (spec §9) is fully carried into the booklet: wrong start (p.9, p.11 comic), jam, rub, wobble, stiff, lost count (p.7, p.9), plus the all-wheels-move skip (p.9).",
+"Session burden: prep 10 + session 55 + clean-up 3 = 68 min (spec §7, p.2), inside the 9-12 cap (K5.3 met).",
+"The whole effect depends on reading 4 mm digits cut only 0.6 mm into the same-colour middle layer, partly under the wheel's top plate; in cad/out/preview/wheel.png (top view) the digits are barely distinguishable. print_notes 'Needs a human' says digit legibility, the tape fallback, the turn-8/16 knob force (wheel 4 up to 32x crank speed) and seeing wheels 3-4 over the front row are all untested.",
+"print_notes Assembly step 4 says the reading rule is 'a 1 shows a little to the left of the arrow, a 0 a little to the right'; the booklet (p.8 step 10) only says 'right next to the arrow ... look straight down', so the child is not told the offset that resolves which digit is meant (K3.1: sensitive to alignment / reading, recovery relies on knowledge not supplied).",
+"Pencil tracing of digits is offered only as a fallback ('0 and 1 hard to read?', p.2; 'Still unclear?', p.9), so the first session may discover illegibility mid-count."
+],
+"blocking_fixes":[
+"dist/pdf-a4/LO-2.pdf page 2, Grown-up check 'Test fit': make digit tracing a fixed step, not a fallback: 'Trace every 0 and 1 on each wheel with a soft pencil now, then check from the child's seat that you can read wheels 3 and 4 over the front row.' (source content/LO-2/script.md page 2).",
+"dist/pdf-a4/LO-2.pdf page 8 step 10 (and the p.9 'Can't tell 0 from 1?' row): add the reading rule from print_notes Assembly step 4 in child words, e.g. 'Read the digit nearest the arrow: a 1 sits just left of the arrow, a 0 just right.' and show it in the step-10 picture.",
+"experiments/LO-2/cad/print_notes.md 'Needs a human' and spec.md §7: before release, a bench print confirming (a) the digits are readable from a seated child's eye position on wheels 3 and 4 and (b) the turn-8/16 step turns without skip at slow speed; record the result, or if the digits fail, change lo_2.py so the digits sit on a face not covered by the top plate (larger than 4 mm)."
+],
+"non_blocking":[
+"p.14 prints the answers '5 = 0101 · 9 = 1001 · 12 = 1100' right beside the 'guess first' activity; move them upside down or to the grown-up box.",
+"p.7 'Try it' peek runs 4 turns from an unset start; fine as designed, but say 'any answer is fine here' so a child does not record it as the result."
+],
+"confidence":"med"}

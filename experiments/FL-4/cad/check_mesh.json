@@ -1,0 +1,287 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "FL-4",
+  "total_grams": 64.5,
+  "total_hours": 1.96,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 1,
+   "total_hours": 1.96,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "stand",
+    6.0
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/FL-4/cad/out/box.stl",
+   "faces": 280,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 14.941,
+   "bodies": 1,
+   "bbox_mm": [
+    40.0,
+    34.0,
+    13.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 4.01,
+    "p01_mm": 3.73,
+    "min_mm": 3.72,
+    "median_mm": 9.0
+   },
+   "est_grams": 7.8,
+   "est_hours": 0.32,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     40.0,
+     34.0
+    ],
+    "height_mm": 13.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 70.0,
+     "y": 73.0,
+     "z": 167.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/FL-4/cad/out/stand.stl",
+   "faces": 1188,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 55.658,
+   "bodies": 1,
+   "bbox_mm": [
+    168.0,
+    100.0,
+    167.59
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 64.8,
+     "span_mm": 2.0,
+     "z_mm": 165.1
+    },
+    {
+     "area_mm2": 64.8,
+     "span_mm": 2.0,
+     "z_mm": 165.1
+    },
+    {
+     "area_mm2": 2.0,
+     "span_mm": 1.0,
+     "z_mm": 90.0
+    },
+    {
+     "area_mm2": 2.0,
+     "span_mm": 1.0,
+     "z_mm": 90.0
+    }
+   ],
+   "wall": {
+    "p05_mm": 1.8,
+    "p01_mm": 0.87,
+    "min_mm": 0.11,
+    "median_mm": 3.0
+   },
+   "est_grams": 56.7,
+   "est_hours": 1.69,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     168.0,
+     100.0
+    ],
+    "height_mm": 167.59,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 6.0,
+     "y": 40.0,
+     "z": 12.41
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/FL-4/cad/out/stand_L.stl",
+   "faces": 1080,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 55.802,
+   "bodies": 1,
+   "bbox_mm": [
+    168.0,
+    100.0,
+    167.59
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 64.8,
+     "span_mm": 2.0,
+     "z_mm": 165.1
+    },
+    {
+     "area_mm2": 64.8,
+     "span_mm": 2.0,
+     "z_mm": 165.1
+    }
+   ],
+   "wall": {
+    "p05_mm": 1.8,
+    "p01_mm": 1.38,
+    "min_mm": 0.13,
+    "median_mm": 3.0
+   },
+   "est_grams": 56.9,
+   "est_hours": 1.69,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     168.0,
+     100.0
+    ],
+    "height_mm": 167.59,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 6.0,
+     "y": 40.0,
+     "z": 12.41
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/FL-4/cad/out/stand_S.stl",
+   "faces": 1488,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 55.519,
+   "bodies": 1,
+   "bbox_mm": [
+    168.0,
+    100.0,
+    167.59
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 64.8,
+     "span_mm": 2.0,
+     "z_mm": 165.1
+    },
+    {
+     "area_mm2": 64.8,
+     "span_mm": 2.0,
+     "z_mm": 165.1
+    },
+    {
+     "area_mm2": 2.0,
+     "span_mm": 1.0,
+     "z_mm": 90.0
+    },
+    {
+     "area_mm2": 2.0,
+     "span_mm": 1.0,
+     "z_mm": 90.0
+    }
+   ],
+   "wall": {
+    "p05_mm": 1.76,
+    "p01_mm": 1.24,
+    "min_mm": 0.1,
+    "median_mm": 3.0
+   },
+   "est_grams": 56.4,
+   "est_hours": 1.68,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     168.0,
+     100.0
+    ],
+    "height_mm": 167.59,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 6.0,
+     "y": 40.0,
+     "z": 12.41
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

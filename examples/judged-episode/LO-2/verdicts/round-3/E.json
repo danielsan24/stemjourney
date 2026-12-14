@@ -1,0 +1,28 @@
+{
+ "judge": "E",
+ "item": "LO-2",
+ "round": 3,
+ "score": 4,
+ "carried_from_round": 2,
+ "evidence": [
+  "E5.1 met: the locked tin's tag (p4 panels 3-4, four dark/light circles) makes the counter necessary; the child's own table (p8-p9, steps 13-14) gives turn 11, and the tin opens only at 'The dial at 11. Click!' (p12 panel 18). Remove the experiment and the tin cannot be opened.",
+  "E5.2 met: story.md front matter records reading_check per block (FK, words/sentence, words/page) plus reading_qualitative per child block (new words with where each is first shown, prior knowledge, task).",
+  "E5.3 met: comic blocks max 12 words/sentence, FK 0.9-2.9 (measured against the stricter 6-8 limits); 9-12 blocks max 17 words/sentence, max 147 words/page (p14), FK <= 5.3.",
+  "E5.4 met: the children guess (p6: Teo 1 turn, Mira 4, Pia 8), Teo catches the unfair start ('Oops. Not a fair start. Look at turn 0.', p11 panel 14), Teo states the rule ('Now I know why', p11 panel 16), Mira decodes the tag (p12 panel 17). Ines only asks 'What do you think will happen?' (p6), matching her question-for-a-question trait in STORY_BIBLE.",
+  "Wrong guesses are treated warmly: Mira's 'I was right!' at 4 turns is overturned by a fair restart, and Pia's 8 turns is confirmed with the table; no talking down, no 'genius' language.",
+  "Next Pull present and specific: railing shadow moves across the floor, Teo asks 'Could the sun be a clock too?' with Coil in the last panel (p12 panel 20), per STORY_BIBLE Next Pull convention.",
+  "E-names check passes: Rosa, Mira, Teo, Pia, Coil named in p4 captions, Ines in p5 captions (by panel 8); p2 Who's who strip has face + name for all six characters. Names are DISTINCT per STORY_BIBLE §8.2 / comparison_set.md.",
+  "Plain-English check: p4 panel 3, Rosa's 'I never knew.' has no stated object (knew what?), an implied-object line of the kind the Added checks forbid.",
+  "Plain-English check: p5 panel 5 caption 'At every pin on the lentil board… It went one of two ways.' points back to an earlier adventure's object without saying in one sentence what the lentil board was; p13 science repeats 'like each pin on the lentil board' without the restatement.",
+  "Register is warm and clear but humour is light: Coil's appearances and 'Oops' are the only comic beats; no Coil antenna gag or Guess-then-Go ritual from the bible."
+ ],
+ "blocking_fixes": [
+  "content/LO-2/illustrations/make_comic.py (comic-1.svg), page 4 panel 3, Rosa's bubble: replace 'I never knew.' with 'I never knew what the circles mean!' so the line has its object.",
+  "content/LO-2/illustrations/make_comic.py (comic-2.svg), page 5 panel 5 caption: replace 'At every pin on the lentil board… It went one of two ways.' with 'On the lentil board, a lentil went left or right at every pin: one of two ways.' and in content/LO-2/story.md, The science of the counter (p13), change 'like each pin on the lentil board' to 'like a lentil at each pin of the lentil board (left or right)'."
+ ],
+ "non_blocking": [
+  "content/LO-2/illustrations/make_comic.py, page 6 panel 9: Teo's guess is in a caption with quote marks while his bubble says 'Wait! Guess first!'; putting his guess in his own bubble would read more naturally.",
+  "Add one light humour beat with Coil (e.g. antennae '?' over the four-circle tag, p4 panel 4) to lift the register per STORY_BIBLE running gags."
+ ],
+ "confidence": "med"
+}

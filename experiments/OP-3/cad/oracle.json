@@ -1,0 +1,132 @@
+{
+ "slit_to_screen": 5.0,
+ "eye_at_rim": 78.2,
+ "hand_away": 10.0,
+ "window": 30.0,
+ "card_min": 36.0,
+ "card_max": 46.0,
+ "mass": 21.7,
+ "_units": {
+  "slit_to_screen": "cm from the slit",
+  "eye_at_rim": "mm, rim from the slit",
+  "hand_away": "cm behind the rim",
+  "window": "mm across",
+  "card_min": "mm (x 30)",
+  "card_max": "mm (square)",
+  "mass": "g, slit cap + eye cap, model estimate"
+ },
+ "zero": "the slit: the outer face of the slit cap; +z towards the eye",
+ "stations_mm": {
+  "slit": 0.0,
+  "slit_cap_inner_face": 1.2,
+  "tube_front_end": 1.2,
+  "tube_back_end": 65.0,
+  "eye_cap_inner_face": 65.0,
+  "film": 64.8,
+  "film_range": [
+   64.7,
+   64.85
+  ],
+  "eye_cap_outer_face": 66.2,
+  "rim": 78.2,
+  "pupil": 84.2,
+  "pupil_hand_away": 184.2,
+  "screen": -50.0
+ },
+ "evidence": {
+  "place_blue": 0.1,
+  "place_green": 0.43,
+  "place_red": 0.8,
+  "yellow_lights": "the green and the red places (stripes at 0.43 and 0.80; nothing at the blue place)",
+  "lit_in_white_blue": 0.05,
+  "lit_in_white_green": 1.0,
+  "lit_in_white_red": 0.47,
+  "bright_blue": 0.05,
+  "angle_violet_deg": 11.5,
+  "angle_red_deg": 20.5,
+  "second_band_from_deg": 23.6,
+  "seen_rim": 1.0,
+  "seen_hand": 0.0,
+  "seen_hand_7cm": 0.0,
+  "blur_nm": 23.7,
+  "band_on_window_mm": {
+   "violet": 4.0,
+   "red": 7.2,
+   "note": "where the rays to the pupil (rim round the eye, pupil 6 mm behind the rim) cross the film, from the window's centre, on each side (x); the window's half-width is 15.0"
+  },
+  "hand_away_field_deg": 7.2,
+  "eye_at_rim_field_deg": 37.7,
+  "patch_on_screen_mm": 35.4
+ },
+ "planned": {
+  "L_film": 65.3,
+  "film_to_rim": 13.2,
+  "W": 30.0,
+  "slit_len": 20.0,
+  "slit_w": 0.8,
+  "src_dist": 50.0,
+  "hand_away": 100.0,
+  "pupil_back": 6.0
+ },
+ "cad_vs_planned": {
+  "L_film": [
+   65.3,
+   64.8
+  ],
+  "film_to_rim": [
+   13.2,
+   13.4
+  ],
+  "rim_from_slit": [
+   78.5,
+   78.2
+  ],
+  "why": "the lens card (at most 46 mm) sits inside the tube's 47.6 mm bore, so the tube's end rests on the eye cap's face and the film is half a card in front of it, not on the tube's end"
+ },
+ "profile_look": [
+  "the grown-up shows a picture at full brightness",
+  "slit about 5 cm from the middle of the screen",
+  "rim of the eye cap round one eye, the other eye closed",
+  "look a little to the left or the right of the line",
+  "tick near end / middle / far end on the results card"
+ ],
+ "profile_failure": [
+  "eye a hand (about 10 cm) behind the rim",
+  "only the line",
+  "rim round the eye",
+  "a band of colours on each side of the line"
+ ],
+ "variants_routes": {
+  "slit_cap_L": "help row 'a cap won't go on (tight fit)' -> a grown-up prints the slit cap L before the next session (test fit, page 2)",
+  "eye_cap_L": "help row 'a cap won't go on (tight fit)' -> a grown-up prints the eye cap L before the next session (test fit, page 2)",
+  "tape": "help row 'a cap falls off (loose fit)' -> one layer of tape round that end of the tube (no print)",
+  "turn_slit_cap": "help row 'colours run up and down' -> pull the slit cap off, turn it until its triangle is on top (same side as the eye cap's), push it back"
+ },
+ "science_truth_table": {
+  "why_68": {
+   "white": true,
+   "red": "lights only the far end (0.8)",
+   "green": "middle (0.43)",
+   "blue": "near end (0.1)"
+  },
+  "why_912": {
+   "every picture": true,
+   "order": "blue 0.10 < green 0.43 < red 0.80"
+  },
+  "order": {
+   "white": true,
+   "red": true,
+   "green": true,
+   "blue": true,
+   "yellow": true,
+   "torch on paper": true,
+   "daylight on paper": true,
+   "note": "sin(theta) = lambda / d: the angle grows with the wavelength for every light"
+  },
+  "eye": {
+   "rim": "1.00 of the band seen",
+   "hand away": "0.00 seen"
+  }
+ },
+ "_note": "model estimate: experiments/OP-3/model.py at its nominal values with the distances from op_3.py (film 64.80 mm, film to rim 13.40 mm, window 30.0, slit 0.8 x 20.0). Every length from the slit. Not bench-tested."
+}

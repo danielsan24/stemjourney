@@ -1,0 +1,38 @@
+# Single list of QR addresses. Everything in site/qr/ and site/q/ is generated from this file:
+#   python tools/qr/make_qr.py        (then: python tools/qr/check_qr.py)
+# To change the base address (for example the repository name), edit base_url only and regenerate.
+base_url: https://danielsan24.github.io/stemjourney/
+
+qr:
+  # Error correction level, chosen by test (tools/qr/REPORT.md). The version is always the smallest that fits.
+  level: Q
+
+codes:
+  # code -> redirect path (served without extension) -> target path -> language
+  it: {redirect: q/it, target: it/,    lang: it, edition: it-IT}
+  us: {redirect: q/us, target: en-us/, lang: en-US, edition: en-US}
+  en: {redirect: q/en, target: en/,    lang: en-GB, edition: en}
+  fr: {redirect: q/fr, target: fr/,    lang: fr, edition: fr-FR}
+  es: {redirect: q/es, target: es/,    lang: es, edition: es-ES}
+  de: {redirect: q/de, target: de/,    lang: de, edition: de-DE}
+
+# Texts for the redirect page link and the gift card line (one per code).
+texts:
+  it:
+    link: Continua in italiano
+    card: "StemJourney. Trentasei esperimenti di scienza da fare a casa con i tuoi figli, con i pezzi fatti dalla stampante 3D. Gratis. Inquadra il codice con il telefono."
+  us:
+    link: Continue in English (US)
+    card: "StemJourney. 36 free science adventures to do at home with your kids, with parts made on a 3D printer. Scan the code with your phone."
+  en:
+    link: Continue in English
+    card: "StemJourney. 36 free science adventures to do at home with your children, with parts made on a 3D printer. Scan the code with your phone."
+  fr:
+    link: Continuer en français
+    card: "StemJourney. 36 aventures scientifiques gratuites à faire à la maison avec vos enfants, avec des pièces faites à l'imprimante 3D. Scannez le code avec votre téléphone."
+  es:
+    link: Continuar en español
+    card: "StemJourney. 36 aventuras de ciencia gratis para hacer en casa con tus hijos, con piezas hechas con una impresora 3D. Escanea el código con el móvil."
+  de:
+    link: Weiter auf Deutsch
+    card: "StemJourney. 36 kostenlose Wissenschaftsabenteuer für zu Hause, mit Kindern, mit Teilen aus dem 3D-Drucker. Code mit dem Handy scannen."

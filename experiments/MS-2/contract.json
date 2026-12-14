@@ -1,0 +1,1599 @@
+{
+ "item": "MS-2",
+ "title": "The Dripping Clock",
+ "station": 12,
+ "next_station": 13,
+ "panels": 20,
+ "contract_note": "Stage 1 run 5 (s1r5-MS-2, 2026-12-03): 16 pages, decided by tools/page_ladder.py (2 penalty points); every measured page of the 16-page plan fits (SKELETON OK). Draft values only: no CAD, nothing printed or bench-tested. Print tier estimate: light (about 70 g, 2.1 h, hand model, corrected estimator), 1.8 g under the line. Station numbers from tools/ids.py. Run 5 replaced the standing jug by a full plastic bottle lying across two ribs on the foot. Stage-1 print tier estimate superseded by the as-built CAD: medium, 86.5 g / 2.56 h after fixer fx-r5-MS-2-1 (round 1) (was 84.8 g / 2.52 h at stage 2A).",
+ "stage1_fit": {
+  "pages": 16,
+  "page_ladder": "DECIDED 16 (adult 481.2 mm, instructions 1184.6 mm)",
+  "limit_mm": 267,
+  "target_mm": 240.3,
+  "used_mm": {
+   "2": 229.5,
+   "3": 251.7,
+   "7": 261.7,
+   "8": 223.2,
+   "9": 194.0,
+   "10": 232.8,
+   "11": 186.9,
+   "12": 184.2
+  },
+  "target_missed_mm": {
+   "3": 11.4,
+   "7": 21.4
+  },
+  "note": "Draft: scratch/MS-2/s1r5-MS-2/skel.md (16-page layout) and skel14.md (the 14-page draft the ladder measured). Page 7 has 5.3 mm free: the first page to overflow in a translation."
+ },
+ "concept": "Water running from a small hole can time things, but the same 20 mm drop doesn't always take the same time: it takes longer when there is less water above the hole.",
+ "variable": "Try it 1: the stretch (T: 150 to 130 mm, L: 80 to 60 mm) with hole 1; Try it 2: the hole (hole 1, 1.5 mm; hole 2, 2.5 mm). Together a 2 x 2: factor A the hole, factor B the stretch; response the seconds for a 20 mm drop.",
+ "explorers_question": "Does the same drop always take the same time?",
+ "answer": {
+  "statement": "With both holes, L takes longer than T, even though both drops are 20 mm; hole 2 saves time at both stretches and saves more seconds at L, but T and L are still not equal.",
+  "tokens": [
+   "(?i)(?<!C: )(?<!guess: )\\bL takes longer\\b",
+   "(?i)\\bslower (lower|further) down\\b",
+   "(?i)\\bsaves? more (seconds )?at L\\b",
+   "(?i)\\bjet gets (shorter|weaker)\\b",
+   "(?i)\\bT is (faster|quicker)\\b",
+   "(?i)\\bnot (the same|equal|fair)\\b.{0,40}\\bT and L\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bpressure\\b",
+   "(?i)\\bpress(es)? harder\\b",
+   "(?i)\\bpush(es)? harder\\b",
+   "(?i)\\bmore water above\\b",
+   "(?i)\\bdeeper water\\b",
+   "(?i)\\bweight of the water\\b"
+  ],
+  "symbols": [
+   "grid-filled",
+   "plot-lines",
+   "jet-long-short",
+   "times-filled"
+  ],
+  "reveal_page": 13,
+  "instruction_pages_may_show": "the tank, the scale with its lines (Fill, 150, 130, 80, 60, T and L marks), the float and pointer, the stopper, both holes with their dots, the big bottle on its ribs, the timer and empty tables. Jets are drawn the same length in every picture before page 13; no times are filled in; the plot is empty. The adult-only ranges are on page 3 only."
+ },
+ "story_need": {
+  "problem": "Can one filling of the water clock give two fair turns (T and L, both 20 mm drops) in the tower game?",
+  "resolved_by": "the child's times: L takes longer than T with hole 1 and with hole 2, so one filling can't give two fair turns; every turn uses the same hole and the same stretch, and the tank is filled to the Fill line again each time",
+  "resolution_page": 14,
+  "resolution_regex": "(?is)(same hole.{0,80}same stretch|same stretch.{0,80}same hole).{0,200}(Fill line|fill.{0,10}again)|(Fill line|fill.{0,10}again).{0,200}(same hole.{0,80}same stretch)",
+  "setups": [
+   {
+    "id": "two_turns",
+    "regex": "(?i)two (fair )?turns",
+    "page": 4
+   },
+   {
+    "id": "both_20",
+    "regex": "(?i)both.{0,40}20 (mm|millimetres)",
+    "page": 4
+   },
+   {
+    "id": "one_filling",
+    "regex": "(?i)one filling",
+    "page": 4
+   },
+   {
+    "id": "two_holes",
+    "regex": "(?i)two holes",
+    "page": 5
+   },
+   {
+    "id": "fill_again",
+    "regex": "(?i)fill (it|the tank) again",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "mira",
+   "guess": "T and L take the same time",
+   "reason": "both drops are 20 millimetres",
+   "right": false,
+   "page": 6,
+   "option": "A",
+   "regex": "(?i)My guess: the same\\.\\s+Both drops are 20 millimetres"
+  },
+  {
+   "who": "teo",
+   "guess": "T takes longer",
+   "reason": "T goes first",
+   "right": false,
+   "page": 6,
+   "option": "B",
+   "regex": "(?i)My guess: T takes longer\\.\\s+T goes first"
+  },
+  {
+   "who": "pia",
+   "guess": "L takes longer",
+   "reason": "Coil is slow; Coil sits by L",
+   "right": true,
+   "page": 6,
+   "option": "C",
+   "regex": "(?i)My guess: L takes longer\\.\\s+Coil is slow\\.\\s+Coil sits by L"
+  }
+ ],
+ "guess2": {
+  "page": 10,
+  "question": "Where will hole 2 save more seconds? At T, at L, or the same?",
+  "regex": "(?i)where will hole 2 save more seconds",
+  "right": "at L"
+ },
+ "recall": {
+  "sentence": "Pia remembers: air must get in, or water can't get out.",
+  "regex": "(?i)air must get in, or water can't get out",
+  "page": 5,
+  "who": "pia",
+  "rests_on": "FL-1 (passed)",
+  "note": "fixer fx-r5-MS-2-1 (round 1): the idea stated, no named earlier adventure (E, R r1; orchestrator decision 1)"
+ },
+ "next_pull": {
+  "page": 14,
+  "text": "On the Stairwell landing, a thin beam of light through a coin-sized hole in the landing shutter makes a fuzzy, upside-down picture of the street on the wall.",
+  "regex": "(?is)landing.{0,200}upside-down|upside-down.{0,200}landing",
+  "sets_up": "OP-1 (station 13), set on the Stairwell landing"
+ },
+ "parts": [
+  {
+   "id": "tank",
+   "name": "tank",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    150,
+    136,
+    166
+   ],
+   "grams_planned": 54.8,
+   "note": "as built (stage 2A): tank with its foot (open frame 142 x 136 mm, spine, two bottle ribs 50 mm apart, 14 mm tall, 60 mm long, a middle notch on each), 2.0 mm water-tight walls and floor; two holes (1.5 mm: 1 dot; 2.5 mm: 2 dots) at z = 0, each opening into a tapered stopper bore with a window for the jet; three inside ribs (top 46 mm) that hold the float when empty; two notches in the collar for the scale's legs; fixer fx-r5-MS-2-1 (round 1) (judge A r1): the lip's outside cone meets the collar 1.0 mm below the Fill line, lip wall >= 2.0 mm",
+   "bbox_mm": [
+    150.15,
+    136.0,
+    166.0
+   ],
+   "grams_est": 70.5,
+   "hours_est": 2.07
+  },
+  {
+   "id": "scale",
+   "name": "scale",
+   "qty": 1,
+   "role": "reading",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    120,
+    62,
+    13
+   ],
+   "grams_planned": 6.3,
+   "bbox_mm": [
+    58.5,
+    120.5,
+    7.6
+   ],
+   "grams_est": 6.3,
+   "hours_est": 0.18,
+   "note": "as built: mast with lines 60, 80, 130, 150 and the Fill line (a triangle marks it: no word on the part), numbers on the reader's left, T and L bars and letters on the right; bridge with the pointer slot (7.0 x 3.2 mm); two feet that sit in the collar notches with a tine outside the collar"
+  },
+  {
+   "id": "float",
+   "name": "float",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    32,
+    32,
+    32
+   ],
+   "grams_planned": 4.8,
+   "bbox_mm": [
+    31.98,
+    31.99,
+    14.0
+   ],
+   "grams_est": 5.4,
+   "hours_est": 0.15,
+   "note": "as built: closed float 32 mm wide, 14 mm tall, pocket 7 mm deep for the pointer's foot; floats about 10.8 mm deep with the pointer (model estimate)"
+  },
+  {
+   "id": "pointer",
+   "name": "pointer",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    115,
+    6,
+    2
+   ],
+   "grams_planned": 2.2,
+   "bbox_mm": [
+    6.0,
+    115.83,
+    2.2
+   ],
+   "grams_est": 1.9,
+   "hours_est": 0.05,
+   "note": "as built: 115.8 x 6 x 2.2 mm; stands in the float's pocket, passes through the scale's slot; its top is 112 mm above the water"
+  },
+  {
+   "id": "stopper",
+   "name": "stopper",
+   "qty": 2,
+   "role": "plug, one for each hole: both in while filling; the timed hole's stopper is pulled out at 'go' (water only, open tank: no stored pressure)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    73,
+    10,
+    7
+   ],
+   "grams_planned": 2.2,
+   "bbox_mm": [
+    32.6,
+    8.0,
+    17.61
+   ],
+   "grams_est": 1.2,
+   "hours_est": 0.03,
+   "note": "as built: tapered pin (7 degree half-angle) with a thinner neck and a flat grip tab 32 x 8 mm; pushed down into the bore of the hole not in use, pulled out by the tab (a small twist helps) fixer fx-r5-MS-2-1 (round 1) (judge K r1): printed twice; a fingertip cannot seal the hole through the open bore"
+  }
+ ],
+ "variants": [],
+ "variants_note": "No S / M / L variants. The stopper's 7 degree taper takes up print size (+-0.15 mm moves its seat 1.2 mm; it still seals and still clears the floor, asserted in cad/ms_2.py). Every other fit has 0.25-0.5 mm per side of free clearance. Every fit is checked in the test fit; a failed part is printed again before the next session.",
+ "home": {
+  "needed": [
+   {
+    "item": "plastic bottles",
+    "qty": "2, never glass, never cut: the big bottle, 1.5 L or 2 L, filled to the top, cap screwed on tight; round, about 80-110 mm wide (lies ALONG the foot's two ribs, in the dip between them, as the weight; must not touch the tank); the pouring bottle, 1 L or more, any shape (stage 2C: sized from the model, 186 ml first fill + 2 x 113 ml per try, about 0.85 L for both tries, so one filling on the day is enough; filled again after a pause)"
+   },
+   {
+    "item": "water",
+    "qty": "cool tap water, about 1 L for the runs, plus enough to fill the big bottle"
+   },
+   {
+    "item": "pencil",
+    "qty": "1: a helper writes the times (stage 2C: moved from Nice to have)"
+   },
+   {
+    "item": "a timer",
+    "qty": "1: a phone's stopwatch (starts and stops with a tap)"
+   },
+   {
+    "item": "kitchen sink",
+    "qty": "flat floor, at least 350 x 220 mm, drain open (HOME_KIT, HUMAN_DIRECTIVES 25, Q-042.2); a washing-up bowl is not used: the water would cover the holes; checked before printing with a ruler laid across the floor both ways (judge R r1, fixer fx-r5-MS-2-1 (round 1))"
+   }
+  ],
+  "nice": [
+   {
+    "item": "a cloth or kitchen paper",
+    "why": "spills and drying (judge B r1: wiping can be done with any cloth; fixer fx-r5-MS-2-1 (round 1))"
+   },
+   {
+    "item": "journey map (A3 or 2 x A4)",
+    "why": "mark circle 12"
+   },
+   {
+    "item": "coloured pencils or markers",
+    "why": "map, scale lines"
+   },
+   {
+    "item": "paper",
+    "why": "spare Logbook"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "store the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "h1_T_low",
+   "what": "hole 1, T (150 to 130 mm), low end of the adult range",
+   "unit": "s",
+   "planned": 9,
+   "tolerance": 1,
+   "model_output": "h1_T p05 = 8.8 s",
+   "booklet_regex": "(?i)hole 1: T about (\\d+)\\s*[–-]\\s*\\d+ s",
+   "page": 3
+  },
+  {
+   "id": "h1_T_high",
+   "what": "hole 1, T, high end",
+   "unit": "s",
+   "planned": 14,
+   "tolerance": 1,
+   "model_output": "h1_T p95 = 14.3 s",
+   "booklet_regex": "(?i)hole 1: T about \\d+\\s*[–-]\\s*(\\d+) s",
+   "page": 3
+  },
+  {
+   "id": "h1_L_low",
+   "what": "hole 1, L (80 to 60 mm), low end",
+   "unit": "s",
+   "planned": 12,
+   "tolerance": 1,
+   "model_output": "h1_L p05 = 12.3 s",
+   "booklet_regex": "(?i)L about (\\d+)\\s*[–-]\\s*\\d+ s\\. Hole 2",
+   "page": 3
+  },
+  {
+   "id": "h1_L_high",
+   "what": "hole 1, L, high end",
+   "unit": "s",
+   "planned": 20,
+   "tolerance": 1,
+   "model_output": "h1_L p95 = 20.1 s",
+   "booklet_regex": "(?i)L about \\d+\\s*[–-]\\s*(\\d+) s\\. Hole 2",
+   "page": 3
+  },
+  {
+   "id": "h2_T_low",
+   "what": "hole 2, T, low end",
+   "unit": "s",
+   "planned": 4,
+   "tolerance": 1,
+   "model_output": "h2_T p05 = 3.7 s",
+   "booklet_regex": "(?i)Hole 2: T about (\\d+)\\s*[–-]\\s*\\d+ s",
+   "page": 3
+  },
+  {
+   "id": "h2_T_high",
+   "what": "hole 2, T, high end",
+   "unit": "s",
+   "planned": 5,
+   "tolerance": 1,
+   "model_output": "h2_T p95 = 5.2 s",
+   "booklet_regex": "(?i)Hole 2: T about \\d+\\s*[–-]\\s*(\\d+) s",
+   "page": 3
+  },
+  {
+   "id": "h2_L_low",
+   "what": "hole 2, L, low end",
+   "unit": "s",
+   "planned": 5,
+   "tolerance": 1,
+   "model_output": "h2_L p05 = 5.3 s",
+   "booklet_regex": "(?i)Hole 2: T about \\d+\\s*[–-]\\s*\\d+ s, L about (\\d+)",
+   "page": 3
+  },
+  {
+   "id": "h2_L_high",
+   "what": "hole 2, L, high end",
+   "unit": "s",
+   "planned": 7,
+   "tolerance": 1,
+   "model_output": "h2_L p95 = 7.4 s",
+   "booklet_regex": "(?i)Hole 2: T about \\d+\\s*[–-]\\s*\\d+ s, L about \\d+\\s*[–-]\\s*(\\d+) s",
+   "page": 3
+  },
+  {
+   "id": "drop",
+   "what": "each stretch",
+   "unit": "mm",
+   "planned": 20,
+   "tolerance": 0,
+   "booklet_regex": "(?i)Both drops are (\\d+) mm",
+   "page": 8
+  },
+  {
+   "id": "hole1_d",
+   "what": "hole 1 width",
+   "unit": "mm",
+   "planned": 1.5,
+   "tolerance": 0.15,
+   "booklet_regex": "(?i)Hole 1 is (?:about )?([\\d.]+) mm wide",
+   "page": 10
+  },
+  {
+   "id": "hole2_d",
+   "what": "hole 2 width",
+   "unit": "mm",
+   "planned": 2.5,
+   "tolerance": 0.15,
+   "booklet_regex": "(?i)Hole 2 is (?:about )?([\\d.]+) mm wide",
+   "page": 10
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "planned",
+   "symptom": "Your times don't match your guess (the planned failure: T and L are not equal)",
+   "recovery": "Nothing is broken. Keep both. Then try hole 2.",
+   "fix_regex": "(?i)Your times don't match your guess",
+   "designed_failure": true,
+   "page": 9
+  },
+  {
+   "id": "rocks",
+   "symptom": "The tank or the bottle rocks",
+   "recovery": "A grown-up lifts off the big bottle with both hands, moves the empty tank to a flatter place and lays the bottle back in the dip; still rocks: stop, this sink is not flat enough, use a flat sink at least 350 x 220 mm (page 2 says how to check before printing; judge R r1)",
+   "fix_regex": "(?i)The tank or the bottle rocks",
+   "page": 7
+  },
+  {
+   "id": "pointer_build",
+   "symptom": "The pointer sticks or leans (build)",
+   "recovery": "Lift off the scale; dry the pointer and the scale's slot; push the pointer right to the bottom of the float's slot; still sticks: a grown-up prints a new pointer before the next session",
+   "fix_regex": "(?i)The pointer sticks",
+   "page": 7
+  },
+  {
+   "id": "scale",
+   "symptom": "The scale won't go down",
+   "recovery": "Dry the notches; don't force it; print a new scale before the next session",
+   "fix_regex": "(?i)The scale won't go down",
+   "page": 7
+  },
+  {
+   "id": "stopper_fit",
+   "symptom": "The stopper won't go in, or it falls out",
+   "recovery": "A grown-up dries it and pushes it in again, the other hand on the foot; still loose: print a new stopper before the next session (stage 2C: the row is on page 9, facing step 7 on page 8)",
+   "fix_regex": "(?i)The stopper won't go in",
+   "page": 9
+  },
+  {
+   "id": "socket",
+   "symptom": "Water comes out of the top of a socket while you fill",
+   "recovery": "The hole is not closed: a grown-up pushes its stopper in until it stops, the other hand on the foot",
+   "fix_regex": "(?i)Water comes out of the top of a socket",
+   "page": 9
+  },
+  {
+   "id": "leak",
+   "symptom": "Water runs from a stopper, or through the wall",
+   "recovery": "Stop; let the tank run empty; a grown-up pulls out the stopper, the other hand on the foot, dries it and pushes it in again; still runs, or a wall leaks: print a new part before the next session",
+   "fix_regex": "(?i)Water runs from a stopper, or through the wall",
+   "page": 9
+  },
+  {
+   "id": "float",
+   "symptom": "Water reaches the rim before the pointer reaches the Fill line",
+   "recovery": "Stop pouring; pull out one stopper and let the tank run empty; stop for today: the float has let water in; print a new float before the next session",
+   "fix_regex": "(?i)Water reaches the rim before the pointer reaches the Fill line",
+   "page": 9
+  },
+  {
+   "id": "times",
+   "symptom": "Times jump about",
+   "recovery": "Eyes level with the line; tap as the pointer's top passes it; do that run again; can't tap in time: say 'Now!' and a grown-up taps",
+   "fix_regex": "(?i)Times jump about",
+   "page": 9
+  },
+  {
+   "id": "pointer_run",
+   "symptom": "The pointer stops or sticks (during runs)",
+   "recovery": "Let the tank run empty; lift off the scale; dry the pointer and the scale's slot; stopping just under 60 at the end of a run is normal (the float rests on its steps)",
+   "fix_regex": "(?i)The pointer stops or sticks",
+   "page": 11
+  },
+  {
+   "id": "jet",
+   "symptom": "The water stops, or the jet is bent",
+   "recovery": "Let the tank run empty; a grown-up pulls out the stoppers (other hand on the foot), lifts off the big bottle with both hands, lifts the tank out and rinses the hole; never push anything into it; still blocked: print a new tank before the next session",
+   "fix_regex": "(?i)The water stops, or the jet is bent",
+   "page": 11
+  },
+  {
+   "id": "savings_equal",
+   "symptom": "The seconds saved at T and L are nearly the same",
+   "recovery": "Nothing is broken: a late tap can hide a small difference; keep the numbers and write what you found (the two lines are then nearly parallel). Stage 2C judgement call: no more runs, because they need the clock set up and the steps of pages 8 and 10 (a back-and-forth)",
+   "fix_regex": "(?i)seconds saved at T and L are nearly the same",
+   "page": 12
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B"
+  },
+  {
+   "id": "big_bottle_needed",
+   "page": 2,
+   "regex": "(?is)big bottle.{0,30}1\\.5 L or 2 L, filled to the top, cap screwed on tight",
+   "why": "judge B; the weight that keeps the clock steady"
+  },
+  {
+   "id": "never_glass",
+   "page": 2,
+   "regex": "(?i)never glass",
+   "why": "BUILDER rule 8 (orchestrator's limit, not GUIDANCE)"
+  },
+  {
+   "id": "supervision",
+   "page": 2,
+   "regex": "(?i)Stay beside the sink for the whole session",
+   "why": "judge F"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential: up to page 15",
+   "why": "BUILDER rule 17 (16-page plan)"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)Pause\\? After Try it 1: let the tank run empty, then lift off the big bottle",
+   "why": "judges N and F"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-?\\s?up job",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "printer_away",
+   "page": 2,
+   "regex": "(?i)children stay away from the running printer",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/MS-2/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "no_push_hole",
+   "page": 2,
+   "regex": "(?i)Never push anything into a hole",
+   "why": "hole size is the factor"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?is)Test fit \\(2 min\\),? right after printing.{0,120}stoppers? into each hole.{0,120}scale's two feet.{0,200}pointer must slide freely.{0,200}big bottle.{0,120}must not touch the tank",
+   "why": "judge N/K: every fit"
+  },
+  {
+   "id": "leak_test",
+   "page": 2,
+   "regex": "(?is)Leak test \\(\\d+ min\\).{0,120}big bottle in the dip between the ribs first",
+   "why": "untested walls, float and stopper"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "regex": "(?i)A new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "failed_part",
+   "page": 3,
+   "regex": "(?i)Don't use a part that failed until its new print is ready",
+   "why": "run-4 gap 7"
+  },
+  {
+   "id": "bottle_first",
+   "page": 3,
+   "regex": "(?is)Without the big bottle, the tank tips over very easily\\..{0,120}comes off only when the tank is empty",
+   "why": "tipping: 2.6 N worst with the bottle, 0.2 N without it"
+  },
+  {
+   "id": "never_move",
+   "page": 3,
+   "regex": "(?i)Never move the tank or its foot with the bottle on it, and never move a tank that holds water",
+   "why": "judge F"
+  },
+  {
+   "id": "you_do",
+   "page": 3,
+   "regex": "(?i)You do:",
+   "why": "judge F17"
+  },
+  {
+   "id": "child_does",
+   "page": 3,
+   "regex": "(?i)The child does:",
+   "why": "judge F17"
+  },
+  {
+   "id": "step",
+   "page": 3,
+   "regex": "(?i)If the child needs a step, use a wide, steady one on a dry floor, and stand right beside the child",
+   "why": "judge F: height at a sink"
+  },
+  {
+   "id": "no_lean",
+   "page": 3,
+   "regex": "(?i)Nobody leans on the sink, the tank or the bottle",
+   "why": "tipping"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)every printed part is more than 30 mm long",
+   "why": "GUIDANCE 7.1; CAD must confirm"
+  },
+  {
+   "id": "under3",
+   "page": 3,
+   "regex": "(?i)Younger children in the house \\(under 3\\): bin any broken bit[^.]*out of their reach",
+   "why": "judge F13; GUIDANCE 7.3"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)Check before every session: the tank, its foot, ribs and notches, the scale and its feet, the float, the pointer, both stoppers and both bottles",
+   "why": "judge F; GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)Bin any part that is cracked or broken",
+   "why": "judge F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)Stop if(?=[^.:]*\\btank\\b)(?=[^.:]*\\bfoot\\b)(?=[^.:]*\\bscale\\b)(?=[^.:]*\\bfloat\\b)(?=[^.:]*\\bpointer\\b)(?=[^.:]*\\bstopper\\b)(?=[^.:]*\\bbottle\\b)",
+   "why": "LESSONS 54: every loaded part, bought ones included (one lookahead per name)"
+  },
+  {
+   "id": "water_rules",
+   "page": 3,
+   "regex": "(?i)Nobody drinks the water\\. The tank is never a cup",
+   "why": "judge F; GUIDANCE 7.1"
+  },
+  {
+   "id": "spill",
+   "page": 3,
+   "regex": "(?i)Wipe spills at once: a wet floor is slippery",
+   "why": "judge F16; GUIDANCE 7.3"
+  },
+  {
+   "id": "dont_catch",
+   "page": 3,
+   "regex": "(?i)If the tank tips, let it fall into the sink; don't catch it",
+   "why": "judge F"
+  },
+  {
+   "id": "story_hazards",
+   "page": 3,
+   "regex": "(?is)In the story,.{0,10}Signora Ines stays beside the sink.{0,120}printing is your job",
+   "why": "judge F; GUIDANCE 7.3"
+  },
+  {
+   "id": "expect",
+   "page": 3,
+   "regex": "(?i)What to expect \\(for you only",
+   "why": "judges K and N"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?is)Clean-up \\(5 min\\).{0,60}let the tank run empty(?=[^:]*\\bbig bottle\\b)(?=[^:]*\\bpouring bottle\\b)(?=[^:]*\\bsink\\b)",
+   "why": "LESSONS 54: every container that held water"
+  },
+  {
+   "id": "keep_parts",
+   "page": 3,
+   "regex": "(?i)Keep the clock parts together",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "explain_first",
+   "page": 3,
+   "regex": "(?i)Let the child explain first",
+   "why": "judges G and N"
+  },
+  {
+   "id": "link_back",
+   "page": 3,
+   "regex": "(?i)Why must the top of the tank stay open",
+   "why": "judges H and N; FL-1"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)air must get in, or water can't get out",
+   "why": "judge H (one recall that states the idea; E and R r1: no named earlier adventure, fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)Guess first|My guess",
+   "why": "judge G"
+  },
+  {
+   "id": "bottle_7",
+   "page": 7,
+   "regex": "(?is)Without the big bottle, the tank tips over very easily\\..{0,120}comes off only when the tank is empty",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "stop_7",
+   "page": 7,
+   "regex": "(?i)Stop if(?=[^.:]*\\btank\\b)(?=[^.:]*\\bfoot\\b)(?=[^.:]*\\bscale\\b)(?=[^.:]*\\bfloat\\b)(?=[^.:]*\\bpointer\\b)(?=[^.:]*\\bstopper\\b)(?=[^.:]*\\bbottle\\b)",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "step_7",
+   "page": 7,
+   "regex": "(?i)If the child needs a step, use a wide, steady one",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "bottle_8",
+   "page": 8,
+   "regex": "(?is)Without the big bottle, the tank tips over very easily\\..{0,120}comes off only when the tank is empty",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "stop_8",
+   "page": 8,
+   "regex": "(?i)Stop if(?=[^.:]*\\btank\\b)(?=[^.:]*\\bfoot\\b)(?=[^.:]*\\bscale\\b)(?=[^.:]*\\bfloat\\b)(?=[^.:]*\\bpointer\\b)(?=[^.:]*\\bstopper\\b)(?=[^.:]*\\bbottle\\b)",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "never_move_8",
+   "page": 8,
+   "regex": "(?i)never move a tank that holds water",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "spill_8",
+   "page": 8,
+   "regex": "(?i)Wipe spills at once: a wet floor is slippery",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "pause_9",
+   "page": 9,
+   "regex": "(?i)Pause here\\? Let the tank run empty, then a grown-up lifts off the big bottle with both hands",
+   "why": "run-4 gap 6"
+  },
+  {
+   "id": "bottle_10",
+   "page": 10,
+   "regex": "(?is)Without the big bottle, the tank tips over very easily\\..{0,120}comes off only when the tank is empty",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "stop_10",
+   "page": 10,
+   "regex": "(?i)Stop if(?=[^.:]*\\btank\\b)(?=[^.:]*\\bfoot\\b)(?=[^.:]*\\bscale\\b)(?=[^.:]*\\bfloat\\b)(?=[^.:]*\\bpointer\\b)(?=[^.:]*\\bstopper\\b)(?=[^.:]*\\bbottle\\b)",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "never_move_10",
+   "page": 10,
+   "regex": "(?i)never move a tank that holds water",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "spill_10",
+   "page": 10,
+   "regex": "(?i)Wipe spills at once: a wet floor is slippery",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "after_run_11",
+   "page": 11,
+   "regex": "(?is)Let the tank run empty\\. \\*{0,2}Only then\\*{0,2} lift off the big bottle with both hands",
+   "why": "LESSONS 53"
+  },
+  {
+   "id": "stop_11",
+   "page": 11,
+   "regex": "(?i)Stop if(?=[^.:]*\\btank\\b)(?=[^.:]*\\bfoot\\b)(?=[^.:]*\\bscale\\b)(?=[^.:]*\\bfloat\\b)(?=[^.:]*\\bpointer\\b)(?=[^.:]*\\bstopper\\b)(?=[^.:]*\\bbottle\\b)",
+   "why": "repeated with the recoveries that use water"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)If it doesn't work",
+   "why": "judge K (also on pages 11 and 12; page 7 has If it doesn't fit)"
+  },
+  {
+   "id": "show_someone",
+   "page": 16,
+   "regex": "(?i)Show (it to )?someone",
+   "why": "judge C (moved to page 16 by fixer fx-r5-MS-2-1 (round 1): page 15 had no room for the Try this too water lines)"
+  },
+  {
+   "id": "mark_map",
+   "page": 15,
+   "regex": "(?i)circle 12",
+   "why": "GUIDANCE 3.2; tools/ids.py"
+  },
+  {
+   "id": "r1_two_stoppers_8",
+   "page": 8,
+   "regex": "(?i)push\\s+the\\s+other\\s+stopper\\s+into\\s+hole\\s+1",
+   "why": "judge K r1: holes are closed by stoppers, not a fingertip (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_two_stoppers_10",
+   "page": 10,
+   "regex": "(?i)push\\s+its\\s+stopper\\s+back\\s+into\\s+hole\\s+2",
+   "why": "judge K r1 (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_child_counts",
+   "page": 8,
+   "regex": "(?i)The child counts \"3, 2, 1, go!\"",
+   "why": "judge C r1: the child launches each run (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_socket_row",
+   "page": 9,
+   "regex": "(?i)Water comes out of the top of a socket while you fill",
+   "why": "judge K r1 help row (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_leak_two_stoppers",
+   "page": 2,
+   "regex": "(?i)Push a stopper into each hole's socket until it stops",
+   "why": "judge K r1: leak test with a stopper in each hole (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_sink_check",
+   "page": 2,
+   "regex": "(?i)Check it before you print: a ruler laid across the floor",
+   "why": "judge R r1: which sinks work, checked before the print (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_try_water_15",
+   "page": 15,
+   "regex": "(?is)Grown-up: for Try this too.{0,900}Never move a tank that holds water.{0,400}Nobody drinks the water\\. Wipe spills at once: a wet floor is slippery\\. Keep the phone dry",
+   "why": "judge F r1 F16 (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_try_cleanup_15",
+   "page": 15,
+   "regex": "(?is)After the last run:\\W{0,4} let the tank run empty; only then lift off the big bottle with both hands\\. Empty the pouring bottle, dry the parts and the floor, and check that no water is left in the sink",
+   "why": "judge F r1 F17e (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_try_bounded_15",
+   "page": 15,
+   "regex": "(?i)Use only cool tap water\\. Never push anything into a hole or make a new hole",
+   "why": "judge F r1 F4/F14/F19 (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_arc_line_15",
+   "page": 15,
+   "regex": "(?i)Water pushes back, and we can make it work",
+   "why": "judge H r1: Arc 2 theme at the arc's end (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_interaction_mech_15",
+   "page": 15,
+   "regex": "(?i)about three times as much water out at any depth",
+   "why": "judge M r1: mechanism of the interaction (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_fair_test_recall_10",
+   "page": 10,
+   "regex": "(?i)A fair test changes one thing at a time",
+   "why": "judge H r1 (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_middle_recall_9",
+   "page": 8,
+   "regex": "(?i)keep the middle time of three: one tap can be late",
+   "why": "judge H r1 (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_helper_before_11",
+   "page": 8,
+   "regex": "(?i)A\\s+helper\\s+writes\\s+T.s\\s+time\\s+before\\s+80",
+   "why": "judge N r1: the helper line before step 11 (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_explain_box_12",
+   "page": 12,
+   "regex": "(?i)Grown-up: before you turn the page",
+   "why": "judge N r1: Explain beat (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_guess2_key_10",
+   "page": 10,
+   "regex": "(?i)Blue bar: hole 1's time\\. Green bar: hole 2's time\\. Red dashes",
+   "why": "judges D and G r1 (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_region_cover",
+   "page": 1,
+   "regex": "(?i)Water Upstairs",
+   "why": "judges H and P r1 (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_pull_8",
+   "page": 8,
+   "regex": "(?i)pull\\s+hole\\s+1's\\s+stopper\\s+straight\\s+up",
+   "why": "judge K r1: holes are closed by stoppers, not a fingertip (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r1_pull_10",
+   "page": 10,
+   "regex": "(?i)pull\\s+hole\\s+2's\\s+stopper\\s+straight\\s+up",
+   "why": "judge K r1 (fixer fx-r5-MS-2-1 (round 1))"
+  },
+  {
+   "id": "r2_timer_reset_8",
+   "page": 8,
+   "regex": "(?i)sets the timer to 0\\.0",
+   "why": "judge K r2 row 14 (fx-r6-MS-2-3)"
+  },
+  {
+   "id": "r2_timer_reset_11",
+   "page": 11,
+   "regex": "(?i)sets the timer back to 0\\.0",
+   "why": "judge K r2 row 14 (fx-r6-MS-2-3)"
+  },
+  {
+   "id": "r2_water_stops_order_11",
+   "page": 11,
+   "regex": "(?i)pulls out the other stopper, the other hand on the foot, and lets the tank run empty",
+   "why": "judges N r2 row 11, K row 15 (fx-r6-MS-2-3)"
+  },
+  {
+   "id": "r2_guess2_reason_10",
+   "page": 10,
+   "regex": "(?i)My guess: more at ___, because ___",
+   "why": "judge P r2 row 27 (fx-r6-MS-2-3)"
+  },
+  {
+   "id": "r2_no_swap_16",
+   "page": 10,
+   "regex": "(?i)push the loose stopper into hole 1",
+   "why": "judge N r2 row 12: no stopper swap (fx-r6-MS-2-3)"
+  },
+  {
+   "id": "r2_estimate_2",
+   "page": 2,
+   "regex": "(?i)about 2\\.9 h, about 99 g",
+   "why": "judges B N M P K r2: cover and page 2 agree (fx-r6-MS-2-3)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ],
+  [
+   "illustrations/guess2-t.svg",
+   "illustrations/guess2-l.svg",
+   "illustrations/guess2-same.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover without the answer",
+    "explorers_question",
+    "facts"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed_row",
+    "big_bottle_needed",
+    "never_glass",
+    "nice_row",
+    "supervision",
+    "essential_optional",
+    "pause_point",
+    "printer_adult",
+    "printer_away",
+    "print_pack",
+    "clear_prints",
+    "no_push_hole",
+    "test_fit",
+    "leak_test"
+   ],
+   "optional": [
+    "decoration note (priority 1)"
+   ]
+  },
+  "3": {
+   "required": [
+    "reprint_before_next",
+    "failed_part",
+    "bottle_first",
+    "never_move",
+    "you_do",
+    "child_does",
+    "step",
+    "no_lean",
+    "small_parts",
+    "under3",
+    "inspect",
+    "bin_broken",
+    "stop_condition",
+    "water_rules",
+    "spill",
+    "dont_catch",
+    "story_hazards",
+    "expect",
+    "clean_up",
+    "keep_parts",
+    "ask_dont_tell",
+    "explain_first",
+    "link_back"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "panels: stopped clock, tower game, two turns T and L, both 20 mm, one filling"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "recall",
+    "panels: two holes, fill it again, names spoken"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "guess_first",
+    "three guesses A, B, C held by the guessers",
+    "grown-up 'Why do you think so?' prompt (judge N r1)"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "bottle_7",
+    "stop_7",
+    "step_7",
+    "fiddly-fit line and hands-off line",
+    "build steps 1-6 and Ready",
+    "If it doesn't fit (3 rows)"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "T and L defined",
+    "bottle_8",
+    "stop_8",
+    "never_move_8",
+    "spill_8",
+    "hands-off lines",
+    "scale picture",
+    "steps 7-13 (7 and 8: the two stoppers)",
+    "jet watch line (judge G r1)",
+    "jet tick and middle-of-three recall (judges G, H r1)"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "steps 14-15",
+    "hole 1 table",
+    "are the two turns fair",
+    "pause_9",
+    "if_it_doesnt_work (6 rows, stopper_fit included)",
+    "socket help row (judge K r1)"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "going on after the pause",
+    "hole widths",
+    "guess 2",
+    "factor and 2 x 2 grid",
+    "bottle_10",
+    "stop_10",
+    "never_move_10",
+    "spill_10",
+    "hands-off lines",
+    "steps 16-20",
+    "guess 2 key (judges D, G r1)",
+    "fair-test recall (judge H r1)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "steps 21-25",
+    "hole 2 table",
+    "after_run_11",
+    "stop_11",
+    "If it doesn't work (3 rows)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "2 x 2 grid and seconds saved (step 26)",
+    "guess 2 compared",
+    "9-12 Logbook: factor, level, interaction, plot, CER",
+    "help row: savings nearly equal",
+    "plot how-to (judge G r1)",
+    "grown-up box before the comic (judge N r1)"
+   ],
+   "optional": [
+    "decoration (priority 1)"
+   ]
+  },
+  "13": {
+   "required": [
+    "comic part 2: the result appears"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "story resolution (same hole, same stretch, fill again)",
+    "next pull"
+   ],
+   "optional": []
+  },
+  "15": {
+   "required": [
+    "map circle 12, trail to 13",
+    "science",
+    "Try this too",
+    "mark_map",
+    "grown-up box for Try this too (bottle and stop lines in full)",
+    "arc line (judge H r1)",
+    "Try this too grown-up box: water lines and clean-up in full (judge F r1)"
+   ],
+   "optional": []
+  },
+  "16": {
+   "required": [
+    "everyday life",
+    "spot the differences (PAGE12_ROTATION row 12)",
+    "show_someone (moved from page 15, fixer fx-r5-MS-2-1 (round 1))"
+   ],
+   "optional": [
+    "extra Nice to have items (priority 2)"
+   ]
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "zero = the middle of both holes; foot underside z = -6 mm",
+   "used_in": [
+    "model.py",
+    "scale",
+    "tipping heights",
+    "every height"
+   ]
+  },
+  {
+   "quantity": "holes 1.5 and 2.5 mm; levels 150, 130, 80, 60 mm (accepted)",
+   "used_in": [
+    "model.py",
+    "scale lines",
+    "pages 8-12",
+    "guesses",
+    "answer"
+   ]
+  },
+  {
+   "quantity": "inside width 38 mm",
+   "used_in": [
+    "times",
+    "float gap",
+    "grams",
+    "water"
+   ]
+  },
+  {
+   "quantity": "lip from z = 151 (45 degrees inside) to the Fill line 157, then a straight collar to the rim 160 mm; notches for the scale at 158 mm; tank with foot 150 x 136 x 166 mm (as built)",
+   "used_in": [
+    "time before T",
+    "scale positions",
+    "float check",
+    "tank height 166 mm"
+   ]
+  },
+  {
+   "quantity": "pointer 112 mm above the water; scale line for level h at h - 48 mm above the rim",
+   "used_in": [
+    "scale",
+    "every reading",
+    "fig scale"
+   ]
+  },
+  {
+   "quantity": "bottle ribs 50 mm apart (centres), 14 mm tall, middle 78.6 mm from the tank's middle; the big bottle lies ALONG the ribs in the dip between them; foot frame 142 x 136 mm",
+   "used_in": [
+    "tipping push",
+    "bottle size range",
+    "step 2 picture",
+    "pages 2-3 and 7-11"
+   ]
+  },
+  {
+   "quantity": "three runs with each hole, middle times",
+   "used_in": [
+    "model verdicts",
+    "session times",
+    "tables pages 9 and 11"
+   ]
+  },
+  {
+   "quantity": "step numbers 1-26 (stage 2C: the finger-back steps were dropped; fixer fx-r5-MS-2-1 (round 1): the fingertip steps 8 and 18 became 'push the other stopper into hole 1 / 2', steps 10 and 20 'the child counts, the grown-up pulls the stopper'; each repeat starts at step 8 / 18 once the pointer is under 60)",
+   "used_in": [
+    "pages 7-12",
+    "load_steps"
+   ]
+  },
+  {
+   "quantity": "station 12, next 13",
+   "used_in": [
+    "page 15 map",
+    "premise"
+   ]
+  },
+  {
+   "quantity": "water-tight print settings: wall loops 5, top and bottom shell layers 5, seam Back (2.0 mm walls and floor all solid)",
+   "used_in": [
+    "page 2 printing line",
+    "cad/print_notes.md",
+    "leak test"
+   ]
+  },
+  {
+   "quantity": "float 32 x 14 mm, draft about 10.8 mm with the pointer; inside ribs top 46 mm; pointer 115.8 mm",
+   "used_in": [
+    "pointer 112 mm above the water",
+    "empty tank: pointer stays in the slot",
+    "scale lines"
+   ]
+  }
+ ],
+ "glossary": {
+  "hole": [
+   "orifice",
+   "nozzle",
+   "outlet",
+   "spout"
+  ],
+  "stretch": [
+   "zone",
+   "section"
+  ],
+  "middle time": [
+   "median",
+   "average",
+   "mean"
+  ],
+  "pointer": [
+   "flag",
+   "needle",
+   "stick"
+  ],
+  "big bottle": [
+   "weight",
+   "ballast",
+   "jug"
+  ],
+  "pouring bottle": [
+   "jug",
+   "a can",
+   "the can",
+   "tin can",
+   "watering can",
+   "cans"
+  ],
+  "Fill line": [
+   "top line",
+   "full mark"
+  ],
+  "notch": [
+   "pocket"
+  ],
+  "stopper: push in, pull out by its tab": [
+   "twist in"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "at least a day before",
+   "regex": "(?i)printing is a grown-?\\s?up job"
+  },
+  {
+   "id": "print_settings",
+   "when": "when slicing, before printing (whole plate): wall loops 5, top and bottom shell layers 5, seam Back; everything else the stock 0.20 mm PLA profile (the tank and float must hold water)",
+   "regex": "(?i)wall loops 5"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing (2 min): each stopper in each hole's socket, scale feet in the notches, pointer in both slots, the big bottle along the ribs in their dip",
+   "regex": "(?i)Test fit \\(2 min\\),? right after printing"
+  },
+  {
+   "id": "leak_test",
+   "when": "the same day as the test fit (8 min): a stopper in each hole, fill to the Fill line, wait 1 min; then swap the two stoppers and test again (fixer fx-r5-MS-2-1 (round 1), judge K r1)",
+   "regex": "(?i)Leak test \\(\\d+ min\\)"
+  },
+  {
+   "id": "reprint",
+   "when": "after the test fit or leak test, before session day",
+   "regex": "(?i)A new part is printed before the next session, never during it"
+  },
+  {
+   "id": "setup",
+   "when": "session day, before the start (3 min)",
+   "regex": "(?i)On the day \\(3 min\\)"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential: up to page 15"
+  },
+  {
+   "id": "pause_point",
+   "when": "after Try it 1",
+   "regex": "(?i)Pause\\?"
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session (5 min): the tank, the pouring bottle and the sink held water; the big bottle stays closed",
+   "regex": "(?is)Clean-up \\(5 min\\).{0,60}let the tank run empty(?=[^:]*\\bbig bottle\\b)(?=[^:]*\\bpouring bottle\\b)(?=[^:]*\\bsink\\b)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "after the session",
+   "regex": "(?i)Keep the clock parts together"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "faster_deeper",
+   "text": "The more water above the hole, the faster it comes out.",
+   "true_for": [
+    "hole 1",
+    "hole 2"
+   ],
+   "false_for": [],
+   "note": "page 15 science only (mechanism words are banned before page 13)"
+  },
+  {
+   "id": "L_longer",
+   "text": "So L takes longer than T. But both drops are the same length.",
+   "true_for": [
+    "hole 1",
+    "hole 2"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "saves_more_L",
+   "text": "Hole 2 saves time at T and at L, and more seconds at L.",
+   "true_for": [
+    "hole 1 vs hole 2"
+   ],
+   "false_for": [],
+   "note": "always 'seconds', never percent: the percentages are about the same"
+  },
+  {
+   "id": "not_equal",
+   "text": "Hole 2 doesn't make T and L equal.",
+   "true_for": [
+    "hole 2"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 step 1",
+   "part": "empty tank",
+   "load_off_by": "grown-up",
+   "hands_away": "the child, until it stands flat",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 7 step 2",
+   "part": "full big bottle (1.5-2 kg), along the ribs in their dip",
+   "load_off_by": "grown-up",
+   "hands_away": "the child, until it lies still in the dip",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 7 steps 3-6",
+   "part": "float, pointer and scale (no water)",
+   "load_off_by": "the foot and the bottle",
+   "hands_away": "none needed",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 8 step 7",
+   "part": "a stopper into hole 2 (tank empty)",
+   "load_off_by": "grown-up holds the foot",
+   "hands_away": "the child, until the stopper is in",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 8 steps 8-10, page 10 steps 18-20",
+   "part": "the other stopper into the timed hole, filling the tank, the child's count, the stopper pulled out on 'go' (the pouring bottle is put down before 'go!'; fixer fx-r5-MS-2-1 (round 1))",
+   "load_off_by": "the foot and the bottle; the grown-up's other hand on the foot while a stopper is pushed or pulled",
+   "hands_away": "the child, while the grown-up moves a stopper and pours; the child counts",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 8 steps 11-12, page 11 steps 21-22",
+   "part": "running tank",
+   "load_off_by": "the foot and the bottle",
+   "hands_away": "everyone, from the tank, foot and bottle, while the water is timed",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 8 step 13, page 11 step 23 (repeat)",
+   "part": "next run starts at step 8 / 18 (the stopper back into the timed hole once the pointer is under 60); after the third run the hole stays open and the tank runs empty",
+   "load_off_by": "the foot and the bottle",
+   "hands_away": "the child",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 10 step 16",
+   "part": "pull the stopper out of hole 2 (tank empty)",
+   "load_off_by": "grown-up holds the foot",
+   "hands_away": "the child",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 10 step 17",
+   "part": "that stopper into hole 1 (tank empty, bottle on)",
+   "load_off_by": "grown-up holds the foot",
+   "hands_away": "the child",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 9 pause, page 10 going on after the pause, page 11 after the last run, the stop line, recovery rows",
+   "part": "the big bottle, off only once the tank is empty; back on before any water",
+   "load_off_by": "grown-up",
+   "hands_away": "the child",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "hole 1: T about 9-14 s, L about 12-20 s. Hole 2: T about 4-5 s, L about 5-7 s",
+   "model_output": "h1_T 12.5 s (8.8-14.3), h1_L 17.7 s (12.3-20.1), h2_T 4.5 s (3.7-5.2), h2_L 6.4 s (5.3-7.4)",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "Hole 2 saves more seconds at L than at T",
+   "model_output": "saved_T = 8.0 s, saved_L = 11.3 s; interaction 1.67 s, middle of three 5.0 clear; homes 73 % clear, 27 % marginal, 0.0 % not visible",
+   "result": "ok"
+  },
+  {
+   "where": "page 8",
+   "text": "The pointer falls just as far as the water",
+   "model_output": "pointer rigid on the float: offset 112 mm constant; level_offset ±3 mm assumed",
+   "result": "ok"
+  },
+  {
+   "where": "page 9 planned failure",
+   "text": "T and L are not equal with hole 1",
+   "model_output": "L - T = 5.2 s; middle of three 8.9 clear; worst 3.6 clear; L <= T in 0.02 % at worst",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 step 21",
+   "text": "Be quick! (hole 2)",
+   "model_output": "lead_h2 = 2.0 s (1.5-2.5) from the Fill line to the start of T; gap_h2 = 13.1 s between T and L",
+   "result": "ok"
+  },
+  {
+   "where": "page 12 and page 14",
+   "text": "Hole 2 doesn't make T and L equal",
+   "model_output": "h2_T = 4.5 s, h2_L = 6.4 s",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 big bottle and pages 7-11",
+   "text": "Without the big bottle, the tank tips over very easily",
+   "model_output": "tip push at the scale's top: 3.3 N nominal, 2.6 N worst with the bottle; 0.2 N without it (expected.md, hand estimates)",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 clean-up and water",
+   "text": "about 1 L for the runs",
+   "model_output": "186 ml first fill + 5 x 113 ml = 0.75 L; the pouring bottle (1 L or more) holds both tries (2 x (186 + 2 x 113) = 824 ml)",
+   "result": "ok"
+  }
+ ]
+}

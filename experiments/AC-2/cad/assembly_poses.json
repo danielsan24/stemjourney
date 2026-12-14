@@ -1,0 +1,41 @@
+{
+ "frame": "board coordinates, mm: x = 0 the start post's middle (the zero), +x towards posts A and B; z = 0 the board's top face; the child sits at -y (numbers read upright from there); the start post is on the child's LEFT",
+ "board": {
+  "lies": "flat, posts up, on top of the empty box (box on its biggest side); bottom face on the box",
+  "child_side": "-y (the row of numbers 0, 30, 60, 90 and B)",
+  "start_post_on": "the child's left"
+ },
+ "bridge": {
+  "goes_in": "foot down into a slot, groove up, its 44 mm length across the board (along y); either big face can face the start post (both ways round give the same length)",
+  "in_slot_90": {
+   "ridge_x": 90.0,
+   "ridge_z": 20.0
+  },
+  "in_slot_60": {
+   "ridge_x": 60.0,
+   "ridge_z": 20.0
+  },
+  "in_slot_30": {
+   "ridge_x": 30.0,
+   "ridge_z": 20.0
+  }
+ },
+ "band": {
+  "loop": "one band: one end round the start post's neck, the other round post A's neck (Try this too: post B's); both sides of the band run side by side",
+  "seat": "at the foot of each post (1.0 mm); it may climb to the lip (8.7 mm) and no higher",
+  "no_bridge": "lies on the board between the posts (the thup)",
+  "with_bridge": "both sides in the bridge's groove, 20 mm up; the plucked part is between the start post and the bridge",
+  "post_A": [
+   120.0,
+   10.0
+  ],
+  "post_B": [
+   150.0,
+   -10.0
+  ]
+ },
+ "print_from_assembly": {
+  "board": "Pos(0, 0, BOARD_T)",
+  "bridge": "Rot(0, -90, 0), then laid on the bed (its -x face down)"
+ }
+}

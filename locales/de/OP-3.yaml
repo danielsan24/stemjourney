@@ -1,0 +1,841 @@
+# OP-3 — translation units for 'de'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init OP-3 de
+meta:
+  exp_id: OP-3
+  lang: de
+  revised: true
+  stage: passed
+  read_aloud: false
+units:
+- id: s.title
+  kind: title
+  src: Rainbow Catcher
+  tgt: Regenbogenfänger
+  note: pre-filled from locales/de/map.yaml title.OP-3 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 18 · The Stairwell · OP-3 Light</p>
+  tgt: <p class="adv">Abenteuer 18 · Das Treppenhaus · OP-3 Licht</p>
+- id: s.p01.02
+  kind: para
+  src: Rainbow Catcher
+  tgt: Regenbogenfänger
+  note: pre-filled from locales/de/map.yaml title.OP-3 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: What is the white on a screen made of?
+  tgt: Woraus besteht das Weiß auf einem Bildschirm?
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: '**Needed:** a smartphone with torch and camera: 1 (you hold it; it shows the colour pictures) · tape: 2 strips, about 3 cm each (you tape the lens card), and a little spare · child-safe scissors: 1 pair (a grown-up cuts the lens card) · pencils: 1 (your arrow on the card) · a ruler: 1 (you check the lens card''s size).'
+  tgt: '**Nötig:** Smartphone mit Taschenlampe und Kamera: 1 (du hältst es; es zeigt die Farbbilder) · Klebeband: 2 Streifen à ca. 3 cm (für die Linsenkarte), etwas Reserve · Kinderschere: 1 (ein Erwachsener schneidet die Linsenkarte) · Bleistift: 1 (Pfeil auf der Karte) · Lineal: 1 (Größe der Linsenkarte prüfen).'
+- id: s.p02.03
+  kind: para
+  src: '**Top-up:** grating glasses, linear (single-axis), 500 lines/mm, pack of 10 (about €16). Use 1 pair; 9 are spares (a second try, siblings).'
+  tgt: '**Dazukaufen:** Gitterbrillen, linear (eine Achse), 500 Linien/mm, 10er-Pack (ca. 16 €). 1 Brille nutzen; 9 als Reserve (zweiter Versuch, Geschwister).'
+- id: s.p02.04
+  kind: para
+  src: '**Nice to have:** journey map, A3 or 2 × A4 (mark circle 18) · coloured pencils or markers (map and page 16) · paper: 1 white sheet, A4 (Try this too) · yoghurt pots (keep the parts).'
+  tgt: '**Freiwillig:** Reisekarte, A3 oder 2 × A4 (Kreis 18 markieren) · Buntstifte oder Filzstifte (Karte und Seite 16) · Papier: 1 weißes Blatt, A4 (Probier auch das) · Joghurtbecher (für die Teile).'
+- id: s.p02.05
+  kind: para
+  src: Each cap is size M (an M beside its ▲). The slit cap L and the eye cap L have a wider skirt, for a cap that is tight (test fit below). The tube has one size.
+  tgt: Jeder Deckel hat Größe M (M neben dem ▲). Schlitz- und Augendeckel L haben einen weiteren Kragen, für einen zu engen Deckel (Passprobe unten). Das Rohr hat eine Größe.
+- id: s.p02.06
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.07
+  kind: para
+  src: '**Plan.** Essential: up to page 15. Another day: Try this too and page 16. Pause? After the white picture (step 10): catcher down, caps on, out of reach of children under 3, any broken bit in the bin; go on at step 11. **Times:** printing about 0.8 h, 22 g (model estimates), a day ahead (no tube yet: add about 0.5 h, 18 g); session 40 min (6–8) or 50 min (9–12); each job below gives its own time.'
+  tgt: '**Plan.** Wichtig: bis Seite 15. Ein andermal: Probier auch das und Seite 16. Pause? Nach dem weißen Bild (Schritt 10): Fänger hinlegen, Deckel drauf, außer Reichweite von Kindern unter 3, abgebrochene Stücke in den Müll; weiter ab Schritt 11. **Zeiten:** Druck ca. 0,8 h, 22 g (Modellschätzungen), am Vortag (ohne Rohr: ca. 0,5 h, 18 g mehr); Einheit 40 min (6–8) oder 50 min (9–12); jede Aufgabe unten nennt ihre Zeit.'
+- id: s.p02.08
+  kind: para
+  src: '**The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: `dist/print/OP-3/`. Bed 220 mm or more: `bed_220mm/`, 1 plate. A1 mini: `bed_180mm/`. Print both caps (and the tube, if you print it) in black or another dark PLA: pale plastic lets light in and hides the dim blue. No dark PLA? Any colour, outside coloured with black marker. The tube is the plain square tube from the box camera; take its lids off. No tube? Print `dist/print/OP-1/single_parts/tube.3mf` first.'
+  tgt: '**Am Vortag: Drucken machen Erwachsene.** Gut lüften; Kinder bleiben weg vom laufenden Drucker. Dateien: `dist/print/OP-3/`. Druckbett ab 220 mm: `bed_220mm/`, 1 Platte. A1 mini: `bed_180mm/`. Deckel (ggf. auch Rohr) in dunklem PLA: Helles lässt Licht durch und verdeckt das schwache Blau. Kein dunkles PLA? Außen schwarz anmalen (Filzstift). Rohr: das Vierkantrohr der Lochkamera, ohne Deckel. Kein Rohr? Erst `dist/print/OP-1/single_parts/tube.3mf` drucken.'
+  note: "reviser: restored 'black marker' (any colour implied; page fit)"
+- id: s.p02.09
+  kind: para
+  src: '**Clear the prints:** peel off any brim or loose strings with your fingers only, no blade. Run a finger round the eye cap''s rim: it must feel smooth. A sharp lip: print it again.'
+  tgt: '**Drucke säubern:** Brim oder lose Fäden nur mit den Fingern abziehen, keine Klinge. Mit dem Finger um den Rand des Augendeckels fahren: Er muss glatt sein. Scharfe Kante: neu drucken.'
+- id: s.p02.10
+  kind: para
+  src: '**Test fit (2 min), right after printing,** so a reprint is done before session day. Push the slit cap onto one end of the tube and the eye cap onto the other, each ▲ on top. Each must slide on with a gentle push, right to the end, and stay on when you turn the tube over. Loose: one layer of tape round that end of the tube. Tight: never force, cut or sand it; print the slit cap L or the eye cap L (`fit_variants.3mf`). A new part is printed before the next session, never during it.'
+  tgt: '**Passprobe (2 min), gleich nach dem Druck,** damit ein Nachdruck vor dem Tag der Einheit fertig ist. Schlitzdeckel auf ein Rohrende, Augendeckel aufs andere, jedes ▲ oben. Jeder muss mit sanftem Druck ganz aufgleiten und beim Umdrehen halten. Locker: eine Lage Klebeband ums Rohrende. Eng: nie mit Gewalt, nie schneiden oder schleifen; Schlitz- oder Augendeckel L drucken (`fit_variants.3mf`). Neue Teile vor der nächsten Einheit drucken, nie währenddessen.'
+- id: s.p02.11
+  kind: para
+  src: '**Lens card (5 min), the day before.** The child never wears the grating glasses. Put them on yourself and look at a ceiling lamp through one lens, never at the sun: the colours spread out to two sides.'
+  tgt: '**Linsenkarte (5 min), am Vortag.** Das Kind trägt die Gitterbrille nie. Setz sie selbst auf, schau durch ein Glas auf eine Deckenlampe, nie in die Sonne: Die Farben fächern nach zwei Seiten auf.'
+- id: s.p03.01
+  kind: title
+  src: Grown-up check, continued
+  tgt: Check für Erwachsene, Fortsetzung
+- id: s.p03.02
+  kind: para
+  src: 'Colours in a cross? Wrong glasses: use linear ones. Take them off. On the cardboard by that lens, draw an arrow along the way the colours spread. Pull the eye cap off the tube. From inside the eye cap, lay the lens over the window (30 × 20 mm): the film must cover the whole window, and the card you cut must be at least 36 × 30 mm (36 mm along the arrow) and at most 46 × 46 mm. Film too small, or no card between those sizes? Try the other lens. Neither fits? Use the bigger one; cover the open gap with paper and tape, inside. Cut round the lens, keeping its cardboard border. Bin the offcuts at once. Lay the card flat inside the eye cap, film centred on the window, arrow along the window''s long side. Tape its top border and its bottom border, never the window. Push the eye cap back on: it must still go right to the end. The card catches? Trim its border (never under 36 × 30 mm) and tape it again. Keep the other lens and the frame out of reach. The scissors stay with you.'
+  tgt: 'Farben im Kreuz? Falsche Brille: lineare nehmen. Absetzen. Auf den Karton neben diesem Glas einen Pfeil in Richtung der Farben zeichnen. Augendeckel vom Rohr ziehen. Glas von innen über das Fenster legen (30 × 20 mm): Die Folie muss das ganze Fenster bedecken; die ausgeschnittene Karte muss mindestens 36 × 30 mm (36 mm längs zum Pfeil) und höchstens 46 × 46 mm groß sein. Folie zu klein oder keine Karte in diesen Maßen? Anderes Glas. Passt keins? Das größere; offene Lücke innen mit Papier und Klebeband abdecken. Mit Kartonrand ausschneiden. Reste sofort weg. Karte flach in den Augendeckel, Folie mittig überm Fenster, Pfeil längs der langen Seite. Oberen und unteren Rand festkleben, nie das Fenster. Augendeckel wieder auf: Er muss noch ganz aufgleiten. Karte hakt? Rand nachschneiden (nie unter 36 × 30 mm) und neu festkleben. Anderes Glas und Gestell außer Reichweite aufbewahren. Die Schere bleibt bei dir.'
+- id: s.p03.03
+  kind: para
+  src: '**Colour pictures (3 min), the day before.** Copy onto the phone the five pictures in `dist/print/OP-3/screens/`. Set full brightness and the screen to stay on; switch off night or eye-comfort mode.'
+  tgt: '**Farbbilder (3 min), am Vortag.** Die fünf Bilder aus `dist/print/OP-3/screens/` aufs Handy kopieren. Volle Helligkeit, Bildschirm bleibt an; Nacht- oder Augenschonmodus aus.'
+- id: s.p03.04
+  kind: para
+  src: '**Session day, set-up (2 min).** Use a table in a room you can make dim. Put out the tube, the two caps (off the tube) and the phone with the white picture. You hold the phone about 5 cm from the slit and change the pictures.'
+  tgt: '**Tag der Einheit, Aufbau (2 min).** Tisch in einem abdunkelbaren Raum. Rohr, beide Deckel (nicht auf dem Rohr) und Handy mit weißem Bild bereitlegen. Du hältst das Handy ca. 5 cm vorm Schlitz, wechselst die Bilder.'
+- id: s.p03.05
+  kind: para
+  src: '**Check before every session:** the rim and the skirt of each cap, the thin edge of the slit, the corners of the tube and the tape on the lens card. A broken bit: bin it straight away. **Stop if** the tube, the slit cap or the eye cap cracks, or the lens card comes loose: put the parts away. Print a new part, or tape the card again, before the next session.'
+  tgt: '**Vor jeder Einheit prüfen:** Rand und Kragen jedes Deckels, dünne Schlitzkante, Rohrecken, Klebeband der Linsenkarte. Abgebrochenes: sofort in den Müll. **Aufhören, wenn** Rohr, Schlitzdeckel oder Augendeckel reißt oder die Linsenkarte sich löst: Teile wegräumen. Vor der nächsten Einheit neues Teil drucken oder Karte neu festkleben.'
+- id: s.p03.06
+  kind: para
+  src: '**While you test: stay with your child for the whole session.** **You do:** print, test the fit, make the lens card, copy the pictures, push on a stiff cap (never force it), hold the phone, change the pictures, and stay with the child. **The child does:** guesses, pushes the caps on, holds the catcher with both hands, looks, ticks the results card and says what they found (or says it while you write).'
+  tgt: '**Beim Versuch: Bleib die ganze Einheit bei deinem Kind.** **Du:** drucken, Passprobe, Linsenkarte, Bilder kopieren, strammen Deckel aufschieben (nie mit Gewalt), Handy halten, Bilder wechseln, beim Kind bleiben. **Das Kind:** rät, schiebt die Deckel auf, hält den Fänger beidhändig, schaut, kreuzt die Ergebniskarte an und sagt, was es fand (oder diktiert es dir).'
+  note: "reviser: restored 'the results card'"
+- id: s.p03.07
+  kind: para
+  src: '**Light and eyes.** The catcher is pointed only at the phone''s screen, or at white paper for Try this too. Never point it at the sun and never look at the sun. Never shine the torch into anyone''s eyes. The rim of the eye cap rests gently round one eye; never press it on the eye. Never use a laser pointer with the catcher. Tired or sore eyes: stop and rest them.'
+  tgt: '**Licht und Augen.** Der Fänger zeigt nur auf den Handybildschirm oder, bei Probier auch das, auf weißes Papier. Nie auf die Sonne richten, nie in die Sonne schauen. Nie mit der Taschenlampe jemandem in die Augen leuchten. Der Rand des Augendeckels liegt sanft um ein Auge; nie aufs Auge drücken. Nie einen Laserpointer mit dem Fänger nutzen. Augen müde oder wund: aufhören, ausruhen.'
+- id: s.p03.08
+  kind: para
+  src: '**Younger children in the house (under 3):** bin any broken bit at once, such as a chip off a cap''s rim or skirt, and keep the catcher, the spare lens, the glasses'' frame and the tape out of reach. Every whole part is 30 mm or more, and the lens card is taped inside the eye cap; there are no small parts.'
+  tgt: '**Jüngere Kinder im Haus (unter 3):** Jedes abgebrochene Stück sofort in den Müll, etwa ein Splitter vom Rand oder Kragen eines Deckels; Fänger, Ersatzglas, Brillengestell und Klebeband außer Reichweite. Jedes ganze Teil misst mindestens 30 mm, die Linsenkarte klebt innen im Augendeckel; es gibt keine Kleinteile.'
+- id: s.p03.09
+  kind: para
+  src: '**In the story,** Signora Rosa''s tablet stays in a grown-up''s hands, the children stay on the flat landing and never play on the stairs, the window stays closed and nobody looks at the sun, Teo uses his magnifier only in the shade (in sunlight it can burn), the printer runs with the children away from it, and the straw rocket is never blown at anyone: do the same at home.'
+  tgt: '**In der Geschichte** bleibt Signora Rosas Tablet in Erwachsenenhand, die Kinder bleiben auf dem flachen Absatz, spielen nie auf der Treppe, das Fenster bleibt zu und niemand schaut in die Sonne, Teo nutzt seine Lupe nur im Schatten (Sonne: Brandgefahr), der Drucker läuft ohne Kinder daneben, und die Strohhalmrakete wird nie auf jemanden gepustet: Zu Hause genauso.'
+- id: s.p03.10
+  kind: para
+  src: '**What to expect:** the first look, from a hand away (about 10 cm), shows only the line; that is planned (help: page 8). The full answer is upside down on page 12.'
+  tgt: '**Was zu erwarten ist:** Der erste Blick aus einer Handbreite (ca. 10 cm) zeigt nur die Linie; so geplant (Hilfe: Seite 8). Die ganze Antwort: kopfüber auf Seite 12.'
+- id: s.p03.11
+  kind: para
+  src: '**Clean-up (2 min), straight after the session:** take the caps off the tube; leave the lens card taped inside the eye cap. Keep the printed parts together in a yoghurt pot or bag, out of reach of children under 3. Broken bits go in the bin.'
+  tgt: '**Aufräumen (2 min), direkt nach der Einheit:** Deckel vom Rohr; Linsenkarte bleibt im Augendeckel festgeklebt. Gedruckte Teile zusammen in Joghurtbecher oder Beutel, außer Reichweite von Kindern unter 3. Abgebrochene Stücke in den Müll.'
+- id: s.p03.12
+  kind: para
+  src: '**Ask, don''t tell.** Let the child build and look; don''t take over, and step in at once for safety. At the guess: "Which pictures'' light is in the white? Why?" Let the first look surprise them, then give the smallest hint: "Where else could the colours be going?" After the pictures: "What made you keep or change your guess?" Let the child explain first, before you read page 15 together. Link back: "How did the tube with a tiny hole show that light goes in straight lines?" Next day: "What is the white on a screen made of?"'
+  tgt: '**Fragen statt erklären.** Das Kind baut und schaut; übernimm nicht, greif bei Gefahr sofort ein. Beim Raten: „Welches Licht steckt im Weiß? Warum?“ Erst überraschen lassen, dann der kleinste Tipp: „Wohin könnten die Farben sonst gehen?“ Danach: „Warum hast du deine Vermutung behalten oder geändert?“ Erst erklärt das Kind, dann lest ihr Seite 15. Rückbezug: „Wie zeigte das Rohr mit dem winzigen Loch, dass Licht geradeaus geht?“ Am Tag darauf: „Woraus besteht das Weiß auf einem Bildschirm?“'
+- id: s.p06.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Guess first! Which pictures' light is in the white? Point to A, B or C. Say it or write it.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Erst raten! Das Licht welcher Bilder steckt im Weiß? Zeig auf A, B oder C. Sag es oder schreib es auf.
+- id: s.p06.03
+  kind: para
+  src: '**A** none'
+  tgt: '**A** keins'
+- id: s.p06.04
+  kind: para
+  src: '**B** only blue'
+  tgt: '**B** nur Blau'
+- id: s.p06.05
+  kind: para
+  src: '**C** all three'
+  tgt: '**C** alle drei'
+- id: s.p06.06
+  kind: para
+  src: '**9–12:** "My guess: the white has ___ in it, because ___." Say it or write it.'
+  tgt: '**9–12:** „Meine Vermutung: Im Weiß steckt \_\_\_, weil \_\_\_.“ Sag es oder schreib es auf.'
+- id: s.p06.07
+  kind: para
+  src: Turn over to build.
+  tgt: Umblättern und bauen.
+- id: s.p07.01
+  kind: para
+  src: Build it
+  tgt: ''
+- id: s.p07.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> A grown-up stays with you. The lens card stays inside the eye cap: never pull it out or touch its middle. Never point the catcher at the sun and never look at the sun. Stiff? Never force a cap. A grown-up tries a gentle push. Still stiff? Stop: a grown-up prints the L cap before the next session.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir. Die Linsenkarte bleibt im Augendeckel: Zieh sie nie heraus und berühr nie ihre Mitte. Richte den Fänger nie auf die Sonne und schau nie in die Sonne. Stramm? Drück einen Deckel nie mit Gewalt. Ein Erwachsener versucht es mit sanftem Druck. Immer noch stramm? Aufhören: Ein Erwachsener druckt vor der nächsten Einheit den L-Deckel.'
+- id: s.p07.03
+  kind: para
+  src: '**1.** Find the ▲ on the outside of each cap.'
+  tgt: '**1.** Finde das ▲ außen an jedem Deckel.'
+- id: s.p07.04
+  kind: para
+  src: '**2.** Push the slit cap right onto one end of the tube, ▲ on top.'
+  tgt: '**2.** Schieb den Schlitzdeckel ganz auf ein Ende des Rohrs, ▲ oben.'
+- id: s.p07.05
+  kind: para
+  src: '**3.** Push the eye cap right onto the other end, ▲ on top.'
+  tgt: '**3.** Schieb den Augendeckel ganz auf das andere Ende, ▲ oben.'
+- id: s.p07.06
+  kind: para
+  src: '**4.** Check: both ▲ on the same side, on top, pointing to the eye cap''s rim.'
+  tgt: '**4.** Prüfe: beide ▲ auf derselben Seite, oben, zeigen zum Rand des Augendeckels.'
+- id: s.p07.07
+  kind: para
+  src: '**5.** Ask a grown-up to dim the room: curtains shut or the big light off.'
+  tgt: '**5.** Bitte einen Erwachsenen, den Raum abzudunkeln: Vorhänge zu oder das große Licht aus.'
+- id: s.p07.08
+  kind: para
+  src: '**6.** Ask a grown-up to show the white picture on the phone, at full brightness.'
+  tgt: '**6.** Bitte einen Erwachsenen, das weiße Bild auf dem Handy zu zeigen, mit voller Helligkeit.'
+- id: s.p07.09
+  kind: para
+  src: '**The parts:** the tube, the slit cap with its thin slit standing up, and the eye cap with the lens card inside and a smooth, rounded rim for your eye.'
+  tgt: '**Die Teile:** das Rohr, der Schlitzdeckel mit seinem dünnen, senkrechten Schlitz und der Augendeckel mit der Linsenkarte innen und einem glatten, runden Rand für dein Auge.'
+- id: s.p08.01
+  kind: para
+  src: 'Try it 1: the first look'
+  tgt: 'Probier es aus 1: der erste Blick'
+- id: s.p08.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you and holds the phone. Never point the catcher at the sun and never look at the sun. Sit at the table while you look; never walk with the catcher at your eye. Hold the catcher with both hands.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir und hält das Handy. Richte den Fänger nie auf die Sonne und schau nie in die Sonne. Sitz beim Schauen am Tisch; geh nie mit dem Fänger am Auge herum. Halt den Fänger mit beiden Händen.
+- id: s.p08.03
+  kind: para
+  src: '**7.** Hold the slit about 5 cm from the screen''s middle: three fingers wide.'
+  tgt: '**7.** Halt den Schlitz etwa 5 cm vor die Mitte des Bildschirms: drei Finger breit.'
+- id: s.p08.04
+  kind: para
+  src: '**8. Try it:** look into the eye cap from a hand away.'
+  tgt: '**8. Probier es aus:** Schau aus einer Handbreite Abstand in den Augendeckel.'
+- id: s.p08.05
+  kind: para
+  src: '**9.** Say what you see, or write it: a line? Colours?'
+  tgt: '**9.** Sag, was du siehst, oder schreib es auf: eine Linie? Farben?'
+- id: s.p08.06
+  kind: para
+  src: Only a line? Use the first row of the help below. Colours already? Go on to Try it 2.
+  tgt: Nur eine Linie? Nimm die erste Zeile der Hilfe unten. Schon Farben? Weiter mit Probier es aus 2.
+- id: s.p08.07
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p08.08
+  kind: para
+  src: |-
+    - **Only a line, no colours?** Keep that result: say it or write it. Rest the rim of the eye cap round one eye, gently; never press it. Close the other eye (can't? keep both open). Keep the line in the middle of the window; move only your eye to look beside it. Colours now? Go on to Try it 2.
+    - **Colours run up and down, or smear?** The two ▲ are not on the same side. Pull the slit cap off, turn it until its ▲ is on top, and push it back. Stiff? A grown-up does it. Still up and down with both ▲ on top? Stop for today: a grown-up re-tapes the lens card, its arrow along the window's long side, before the next session.
+    - **Too dim, most of all the blue picture?** Make the room darker. Ask a grown-up to set the screen to full brightness, night mode off.
+    - **Fuzzy or patchy colours?** Hold the slit about 5 cm from the middle of the screen, not at its edge.
+    - **A second, fainter band farther out?** That is normal. Look at the band nearest the line.
+    - **Tired or sore eyes?** Stop and rest them. Look again later.
+    - **Wear glasses?** Take them off, then rest the rim round one eye.
+    - **Colours dull or smeared, the lens card torn, creased or scratched?** Stop for today. A grown-up makes a new card from the other lens before the next session.
+    - **A cap won't go on?** Never force it. Ask a grown-up to print the slit cap L or the eye cap L (`fit_variants.3mf`) before the next session. Stop for today.
+    - **A cap falls off?** Ask a grown-up to pull that cap off, put one layer of tape round that end of the tube, and push the cap back on, ▲ on top.
+    - **A part cracks, or the lens card comes loose?** Stop. Put the parts away. A grown-up bins any broken bit at once. Ask a grown-up to print a new part, or tape the card again, before the next session.
+  tgt: |-
+    - **Nur eine Linie, keine Farben?** Ergebnis behalten: sag es oder schreib es auf. Rand des Augendeckels sanft um ein Auge; nie drücken. Anderes Auge zu (geht nicht? beide offen). Linie mitten im Fenster; nur das Auge bewegt sich zur Seite. Jetzt Farben? Weiter mit Probier es aus 2.
+    - **Farben laufen hoch und runter oder verschmieren?** Die zwei ▲ sind nicht auf derselben Seite. Zieh den Schlitzdeckel ab, dreh ihn, bis sein ▲ oben ist, und schieb ihn wieder drauf. Stramm? Das macht ein Erwachsener. Immer noch hoch und runter mit beiden ▲ oben? Für heute aufhören: Ein Erwachsener klebt die Linsenkarte vor der nächsten Einheit neu fest, ihr Pfeil entlang der langen Seite des Fensters.
+    - **Zu schwach, vor allem das blaue Bild?** Raum dunkler; ein Erwachsener stellt volle Helligkeit ein, Nachtmodus aus.
+    - **Unscharfe oder fleckige Farben?** Schlitz ca. 5 cm vor die Bildschirmmitte, nicht an den Rand.
+    - **Ein zweites, schwächeres Band weiter außen?** Normal. Schau aufs Band direkt an der Linie.
+    - **Müde oder schmerzende Augen?** Aufhören und ausruhen. Später wieder schauen.
+    - **Brillenträger?** Brille ab, dann Rand um ein Auge.
+    - **Farben matt oder verschmiert, die Linsenkarte gerissen, geknickt oder zerkratzt?** Für heute aufhören. Ein Erwachsener macht vor der nächsten Einheit eine neue Karte aus dem anderen Glas.
+    - **Ein Deckel geht nicht drauf?** Nie mit Gewalt. Bitte einen Erwachsenen, vor der nächsten Einheit den Schlitzdeckel L oder den Augendeckel L zu drucken (`fit_variants.3mf`). Für heute aufhören.
+    - **Ein Deckel fällt ab?** Ein Erwachsener zieht ihn ab, wickelt eine Lage Klebeband um dieses Rohrende und schiebt den Deckel wieder auf, ▲ oben.
+    - **Ein Teil reißt oder die Linsenkarte löst sich?** Aufhören. Teile wegräumen. Ein Erwachsener wirft jedes abgebrochene Stück sofort weg. Bitte einen Erwachsenen, vor der nächsten Einheit ein neues Teil zu drucken oder die Karte neu festzukleben.
+  note: "reviser: 'nächst der Linie' was ungrammatical"
+- id: s.p09.01
+  kind: para
+  src: 'Try it 2: white, red, green and blue'
+  tgt: 'Probier es aus 2: Weiß, Rot, Grün und Blau'
+- id: s.p09.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you, holds the phone and changes the picture. Never point the catcher at the sun and never look at the sun.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir, hält das Handy und wechselt das Bild. Richte den Fänger nie auf die Sonne und schau nie in die Sonne.
+- id: s.p09.03
+  kind: para
+  src: '**How to look:** rest the rim of the eye cap round one eye, gently; never press it. Close the other eye (can''t? keep both open). Hold the slit about 5 cm from the middle of the screen. Keep the line in the middle of the window; move only your eye to look beside it. The band starts at the **near end**, next to the line, and goes out to the **far end**. Look at one side only. Not sure? Look twice. The line may take the picture''s colour: tick only the stripe out to the side. Between two places? Tick both. Nothing there? Write "not seen".'
+  tgt: '**So schaust du:** Rand des Augendeckels sanft um ein Auge legen; nie drücken. Das andere Auge zu (geht nicht? beide offen). Schlitz ca. 5 cm vor die Bildschirmmitte. Die Linie bleibt mitten im Fenster; nur dein Auge bewegt sich zur Seite. Das Band reicht vom **nahen Ende** neben der Linie bis zum **fernen Ende**. Schau nur auf eine Seite. Unsicher? Zweimal schauen. Die Linie kann die Bildfarbe annehmen: Kreuz nur den Streifen daneben an. Zwischen zwei Stellen? Beide. Nichts? „nicht gesehen“.'
+- id: s.p09.04
+  kind: para
+  src: '**Fair test:** the same phone, full brightness, the slit about 5 cm from the middle of the screen, your eye at the rim. Only the picture changes.'
+  tgt: '**Fairer Test:** dasselbe Handy, volle Helligkeit, Schlitz ca. 5 cm vor der Bildschirmmitte, Auge am Rand. Nur das Bild ändert sich.'
+- id: s.p09.05
+  kind: para
+  src: '**10.** A grown-up shows the white picture. Tick each place of the band that is lit. The near end is dim: look for longer.'
+  tgt: '**10.** Ein Erwachsener zeigt das weiße Bild. Kreuz jede leuchtende Stelle an. Nahes Ende: länger schauen.'
+- id: s.p09.06
+  kind: para
+  src: '**11.** A grown-up shows the red picture. Tick the place of its stripe.'
+  tgt: '**11.** Ein Erwachsener zeigt das rote Bild. Kreuz seinen Streifen an.'
+- id: s.p09.07
+  kind: para
+  src: '**12.** A grown-up shows the green picture. Tick the place of its stripe.'
+  tgt: '**12.** Ein Erwachsener zeigt das grüne Bild. Kreuz seinen Streifen an.'
+- id: s.p09.08
+  kind: para
+  src: '**13.** A grown-up shows the blue picture. It is dim: look for longer. Tick its place.'
+  tgt: '**13.** Ein Erwachsener zeigt das blaue Bild. Es ist schwach: länger schauen. Kreuz seine Stelle an.'
+- id: s.p09.09
+  kind: para
+  src: '**14.** Red, green, blue: is each place ticked in the white row too? Circle yes or no.'
+  tgt: '**14.** Rot, Grün, Blau: Auch bei Weiß angekreuzt? Kreise ja oder nein ein.'
+- id: s.p09.10
+  kind: para
+  src: 'Pause? After step 10: put the catcher down, caps on, out of reach of children under 3. Start again: dim the room; a grown-up shows the red picture at full brightness. Then How to look, and step 11.'
+  tgt: 'Pause? Nach Schritt 10: Fänger hin, Deckel drauf, außer Reichweite von Kindern unter 3. Weiter: Raum dunkel; ein Erwachsener zeigt Rot, volle Helligkeit; dann So schaust du, Schritt 11.'
+- id: s.p09.11
+  kind: para
+  src: '**My results card**'
+  tgt: '**Meine Ergebniskarte**'
+- id: s.p09.12
+  kind: para
+  src: |-
+    | picture | near end | middle | far end | ticked in the white row too? |
+    |---|---|---|---|---|
+    | **white** | | | | – |
+    | <svg class="sw" width="4mm" height="4mm" viewBox="0 0 10 10" aria-hidden="true"><g fill="#d63a2f" stroke="#1f2328" stroke-width="0.8"><path d="M1,9 L5,1 L9,9 Z"/></g></svg>**red** | | | | yes / no |
+    | <svg class="sw" width="4mm" height="4mm" viewBox="0 0 10 10" aria-hidden="true"><g fill="#2e9b4f" stroke="#1f2328" stroke-width="0.8"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></g></svg>**green** | | | | yes / no |
+    | <svg class="sw" width="4mm" height="4mm" viewBox="0 0 10 10" aria-hidden="true"><g fill="#2f5fd0" stroke="#1f2328" stroke-width="0.8"><circle cx="5" cy="5" r="4"/></g></svg>**blue** | | | | yes / no |
+  tgt: |-
+    | Bild | nahes Ende | Mitte | fernes Ende | auch bei Weiß angekreuzt? |
+    |---|---|---|---|---|
+    | **Weiß** | | | | – |
+    | <svg class="sw" width="4mm" height="4mm" viewBox="0 0 10 10" aria-hidden="true"><g fill="#d63a2f" stroke="#1f2328" stroke-width="0.8"><path d="M1,9 L5,1 L9,9 Z"/></g></svg>**Rot** | | | | ja / nein |
+    | <svg class="sw" width="4mm" height="4mm" viewBox="0 0 10 10" aria-hidden="true"><g fill="#2e9b4f" stroke="#1f2328" stroke-width="0.8"><rect x="1.2" y="1.2" width="7.6" height="7.6"/></g></svg>**Grün** | | | | ja / nein |
+    | <svg class="sw" width="4mm" height="4mm" viewBox="0 0 10 10" aria-hidden="true"><g fill="#2f5fd0" stroke="#1f2328" stroke-width="0.8"><circle cx="5" cy="5" r="4"/></g></svg>**Blau** | | | | ja / nein |
+- id: s.p09.13
+  kind: para
+  src: What did you find?
+  tgt: Was hast du herausgefunden?
+- id: s.p09.14
+  kind: para
+  src: 'Your guess: A, B or C? Tick it again.'
+  tgt: 'Deine Vermutung: A, B oder C? Kreuz sie noch mal an.'
+- id: s.p09.15
+  kind: para
+  src: What happened? Which pictures lit a place that the white lit too?
+  tgt: Was ist passiert? Welche Bilder beleuchteten eine Stelle, die auch Weiß beleuchtete?
+- id: s.p09.16
+  kind: para
+  src: Say it or write it. Not sure yet? That is a real answer. Look again another day.
+  tgt: Sag oder schreib es. Noch unsicher? Auch eine echte Antwort. Später wieder schauen.
+- id: s.p10.01
+  kind: para
+  src: Signora Rosa's tablet
+  tgt: Das Tablet von Signora Rosa
+- id: s.p10.02
+  kind: para
+  src: Rosa's tablet showed tiny red, green and blue dots. It showed no white ones.
+  tgt: Rosas Tablet zeigte winzige rote, grüne und blaue Punkte. Weiße zeigte es keine.
+- id: s.p10.03
+  kind: para
+  src: 'Is her white broken? Tick: broken, not broken, or not sure yet.'
+  tgt: 'Ist ihr Weiß kaputt? Kreuz an: kaputt, nicht kaputt oder noch unsicher.'
+- id: s.p10.04
+  kind: para
+  src: <span><i></i> broken</span><span><i></i> not broken</span><span><i></i> not sure yet</span>
+  tgt: <span><i></i> kaputt</span><span><i></i> nicht kaputt</span><span><i></i> noch unsicher</span>
+- id: s.p10.05
+  kind: para
+  src: Say why, or write it. Think about what you saw.
+  tgt: Sag, warum, oder schreib es auf. Denk daran, was du gesehen hast.
+- id: s.p10.06
+  kind: para
+  src: 9–12 Logbook
+  tgt: 9–12 Forscherheft
+- id: s.p10.07
+  kind: para
+  src: 'Your guess was: the white has ___ in it. What happened?'
+  tgt: 'Deine Vermutung war: Im Weiß steckt \_\_\_. Was ist passiert?'
+- id: s.p10.08
+  kind: para
+  src: '**Claim.** What did you see? ___'
+  tgt: '**Behauptung.** Was hast du gesehen? \_\_\_'
+- id: s.p10.09
+  kind: para
+  src: '**Evidence.** Say or write the places your red, green and blue pictures lit.'
+  tgt: '**Beleg.** Sag oder schreib die Stellen, die dein rotes, grünes und blaues Bild beleuchtet haben.'
+- id: s.p10.10
+  kind: para
+  src: red ________ · green ________ · blue ________ · lit by the white picture too? ________
+  tgt: Rot ________ · Grün ________ · Blau ________ · auch vom weißen Bild beleuchtet? ________
+- id: s.p10.11
+  kind: para
+  src: '**Reasoning.** Why does the white picture light the places it lights? Use your red, green and blue places. ___'
+  tgt: '**Begründung.** Warum beleuchtet das weiße Bild genau diese Stellen? Nutze deine roten, grünen und blauen Stellen. \_\_\_'
+- id: s.p11.01
+  kind: para
+  src: 'Try it another day: Try this too'
+  tgt: 'Probier es ein andermal: Probier auch das'
+- id: s.p11.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> A grown-up stays with you and holds the phone. Grown-up, first check the caps'' rims and skirts, the slit''s edge and the card''s tape; a broken bit goes in the bin. Never point the catcher at the sun and never look at the sun. Never shine the torch into anyone''s eyes. Never use a laser pointer. The lens card stays inside the eye cap. Stiff? Never force a cap: a grown-up tries a gentle push; still stiff, stop. Tired or sore eyes? Stop and rest them. A part cracks, or the lens card comes loose? Stop. Put the parts away. A grown-up bins any broken bit at once, and prints a new part or tapes the card again before the next session.'
+  tgt: '<span class="reader">Erwachsene lesen vor</span> Ein Erwachsener bleibt bei dir und hält das Handy. Erwachsene prüfen zuerst Ränder und Kragen der Deckel, die Kante des Schlitzes und das Klebeband der Karte; ein abgebrochenes Stück kommt in den Müll. Richte den Fänger nie auf die Sonne und schau nie in die Sonne. Leuchte nie mit der Taschenlampe in die Augen von jemandem. Benutze nie einen Laserpointer. Die Linsenkarte bleibt im Augendeckel. Stramm? Drück einen Deckel nie mit Gewalt: Ein Erwachsener versucht es mit sanftem Druck; immer noch stramm, aufhören. Müde oder schmerzende Augen? Aufhören und ausruhen. Ein Teil reißt oder die Linsenkarte löst sich? Aufhören. Teile wegräumen. Ein Erwachsener wirft jedes abgebrochene Stück sofort weg und druckt vor der nächsten Einheit ein neues Teil oder klebt die Karte neu fest.'
+- id: s.p11.03
+  kind: para
+  src: '**Set-up:** both caps on, both ▲ on the same side, on top. Sit at the table and hold the catcher with both hands. Rest the rim of the eye cap round one eye, gently; never press it. Close the other eye (can''t? keep both open). Hold the slit about 5 cm from the middle of the light. Keep the line in the middle of the window; move only your eye to look beside it.'
+  tgt: '**Aufbau:** beide Deckel drauf, beide ▲ auf derselben Seite, oben. Setz dich an den Tisch und halt den Fänger mit beiden Händen. Leg den Rand des Augendeckels sanft um ein Auge; drück ihn nie. Schließ das andere Auge (geht nicht? lass beide offen). Halt den Schlitz etwa 5 cm vor die Mitte des Lichts. Halt die Linie in der Mitte des Fensters; beweg nur dein Auge, um daneben zu schauen.'
+- id: s.p11.04
+  kind: para
+  src: '**6–8:** you choose the light. White paper under the phone torch, or white paper by a window?'
+  tgt: '**6–8:** Du wählst das Licht. Weißes Papier unter der Handy-Taschenlampe oder weißes Papier am Fenster?'
+- id: s.p11.05
+  kind: para
+  src: '**Torch:** lay the paper on the table; the grown-up shines the torch down onto it from the side, never towards a face. The catcher looks at the paper, never at the torch. **Window:** the grown-up holds the paper in daylight, out of any patch of sun, with the window beside you, never in front of you. The catcher points at the paper only.'
+  tgt: '**Taschenlampe:** Leg das Papier auf den Tisch; der Erwachsene leuchtet von der Seite darauf, nie in Richtung eines Gesichts. Der Fänger schaut auf das Papier, nie auf die Taschenlampe. **Fenster:** Der Erwachsene hält das Papier ins Tageslicht, nicht in einen Sonnenfleck, das Fenster neben dir, nie vor dir. Der Fänger zeigt nur auf das Papier.'
+- id: s.p11.06
+  kind: para
+  src: '**6–8:** Guess first: band or no band? Then look. Say it or write it.'
+  tgt: '**6–8:** Erst raten: Band oder kein Band? Dann schauen. Sag es oder schreib es auf.'
+- id: s.p11.07
+  kind: para
+  src: '**9–12:** choose one light and name it. Pick the yellow picture, the torch on white paper or daylight on white paper. Change only the light; never the caps or the card. Guess which places light up, then look.'
+  tgt: '**9–12:** Wähl ein Licht und nenne es: das gelbe Bild, die Taschenlampe auf weißem Papier oder Tageslicht auf weißem Papier. Ändere nur das Licht; nie die Deckel oder die Karte. Rate, welche Stellen leuchten, dann schau.'
+- id: s.p11.08
+  kind: para
+  src: '**Yellow picture:** dim the room; the grown-up sets full brightness, night mode off.'
+  tgt: '**Gelbes Bild:** Raum abdunkeln; der Erwachsene stellt volle Helligkeit ein, Nachtmodus aus.'
+- id: s.p11.09
+  kind: para
+  src: '**After:** caps off, the parts in their pot, out of reach of children under 3.'
+  tgt: '**Danach:** Deckel ab, die Teile in ihren Becher, außer Reichweite von Kindern unter 3.'
+- id: s.p12.01
+  kind: title
+  src: What to expect
+  tgt: Was zu erwarten ist
+- id: s.p12.02
+  kind: para
+  src: '**What to expect (grown-up only, printed upside down).** Model estimates, not a bench test. From a hand away: only the line. With the rim round one eye: the white picture gives a band of colours on each side of the line, blue nearest the line and red farthest. Red picture: a stripe at the far end; green: in the middle; blue: a dim stripe at the near end. Each of those places is lit with the white picture too, so Rosa''s white is her red, green and blue light together. On some older screens the green stripe is wide and its place less sharp. A fainter second band farther out is normal. Try this too, yellow picture: stripes in the middle and at the far end, none at the near end. Torch or daylight on paper: the colours in the same order, blue nearest the line (the model checks only the order).'
+  tgt: '**Was zu erwarten ist (nur für Erwachsene, auf dem Kopf gedruckt).** Modellschätzungen, kein Labortest. Aus einer Handbreite Abstand: nur die Linie. Mit dem Rand um ein Auge: Das weiße Bild gibt auf jeder Seite der Linie ein Farbband, Blau der Linie am nächsten und Rot am weitesten weg. Rotes Bild: ein Streifen am fernen Ende; Grün: in der Mitte; Blau: ein schwacher Streifen am nahen Ende. Jede dieser Stellen leuchtet auch beim weißen Bild, also ist Rosas Weiß ihr rotes, grünes und blaues Licht zusammen. Auf manchen älteren Bildschirmen ist der grüne Streifen breit und seine Stelle weniger scharf. Ein schwächeres zweites Band weiter außen ist normal. Probier auch das, gelbes Bild: Streifen in der Mitte und am fernen Ende, keiner am nahen Ende. Taschenlampe oder Tageslicht auf Papier: die Farben in derselben Reihenfolge, Blau der Linie am nächsten (das Modell prüft nur die Reihenfolge).'
+- id: s.p15.01
+  kind: title
+  src: Well done!
+  tgt: Gut gemacht!
+- id: s.p15.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> Well done, explorer! Draw the band and the three stripes in circle 18. Draw them as you saw them, or like the picture. Then colour Coil's trail to circle 19. Or tell a grown-up what to draw.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Gut gemacht, Forscherin oder Forscher! Zeichne das Band und die drei Streifen in Kreis 18. Zeichne sie, wie du sie gesehen hast, oder wie auf dem Bild. Dann mal Coils Spur bis Kreis 19 aus. Oder sag einem Erwachsenen, was er zeichnen soll.
+- id: s.p15.03
+  kind: para
+  src: '**9–12:** You may add "white = red + green + blue".'
+  tgt: '**9–12:** Du kannst „Weiß = Rot + Grün + Blau“ dazuschreiben.'
+- id: s.p15.04
+  kind: title
+  src: The science of light and colour
+  tgt: Die Wissenschaft von Licht und Farbe
+- id: s.p15.05
+  kind: para
+  src: <span class="reader">grown-up asks first</span> Say your idea first. What is white on a screen made of?
+  tgt: <span class="reader">Erwachsene fragen zuerst</span> Sag zuerst deine Idee. Woraus besteht Weiß auf einem Bildschirm?
+- id: s.p15.06
+  kind: para
+  src: The catcher **spreads white light out** into a **band of colours**. The white picture lights the **red, green and blue** places **together**.
+  tgt: Der Fänger **fächert weißes Licht auf** zu einem **Farbband**. Das weiße Bild beleuchtet die **roten, grünen und blauen** Stellen **zusammen**.
+- id: s.p15.07
+  kind: para
+  src: '**9–12:** Say or write yours first. Then check: The lens card sends each colour off at its own angle. Red goes off farthest from the line, blue the least. A screen''s white is its red, green and blue light shining together.'
+  tgt: '**9–12:** Sag oder schreib zuerst deine Idee. Dann prüfe: Die Linsenkarte schickt jede Farbe in ihrem eigenen Winkel weg. Rot geht am weitesten von der Linie weg, Blau am wenigsten. Das Weiß eines Bildschirms ist sein rotes, grünes und blaues Licht, die zusammen leuchten.'
+- id: s.p15.08
+  kind: title
+  src: Show someone (before clean-up, or another day)
+  tgt: Zeig es jemandem (vor dem Aufräumen oder ein andermal)
+- id: s.p15.09
+  kind: para
+  src: 'Caps on, both ▲ on top. Dim the room. Show them how to look: the rim gently round one eye, never pressed. Never at the sun. Wipe the rim with a clean, dry cloth before someone else looks.'
+  tgt: 'Deckel drauf, beide ▲ oben. Raum abdunkeln. Zeig, wie man schaut: den Rand sanft um ein Auge, nie drücken. Nie in die Sonne. Wisch den Rand mit einem sauberen, trockenen Tuch ab, bevor jemand anderes schaut.'
+- id: s.p15.10
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Show someone** you choose, not a child under 3. Ask them to guess what the white is made of. Then let them look at the red picture and the white picture. A grown-up holds the phone. **9–12:** explain the near end, the middle and the far end.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Zeig es jemandem**, den du auswählst, nicht einem Kind unter 3. Lass ihn raten, woraus das Weiß besteht. Dann lass ihn das rote und das weiße Bild anschauen. Ein Erwachsener hält das Handy. **9–12:** Erklär das nahe Ende, die Mitte und das ferne Ende.
+- id: s.p16.01
+  kind: para
+  src: Screens and light in everyday life
+  tgt: Bildschirme und Licht im Alltag
+- id: s.p16.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Screens.** Most screens have red, green and blue dots. Together they make every colour.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Bildschirme.** Die meisten Bildschirme haben rote, grüne und blaue Punkte. Zusammen ergeben sie jede Farbe.
+- id: s.p16.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Coloured stage lights.** Red, green and blue lamps shine on one spot. It looks white.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Farbige Bühnenlichter.** Rote, grüne und blaue Lampen leuchten auf eine Stelle. Sie sieht weiß aus.
+- id: s.p16.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Rainbows in the sky.** Raindrops spread sunlight into colours. You see it with the sun behind you.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Regenbögen am Himmel.** Regentropfen fächern Sonnenlicht in Farben auf. Du siehst einen, wenn die Sonne hinter dir steht.
+  note: "reviser: 'ihn' had no antecedent after plural heading"
+- id: s.p16.05
+  kind: para
+  src: <span class="reader">grown-up reads</span> **A music disc.** Its tiny rings spread light into colours too.
+  tgt: <span class="reader">Erwachsene lesen vor</span> **Eine CD.** Ihre winzigen Rillen fächern Licht auch in Farben auf.
+- id: s.p16.06
+  kind: para
+  src: Colour the stairwell!
+  tgt: Mal das Treppenhaus aus!
+- id: s.p16.07
+  kind: para
+  src: <span class="reader">grown-up reads</span> Colour the band on Rosa's wall. Go in order. 1 is red. 2 is orange. 3 is yellow. 4 is green. 5 is blue. 6 is violet. **9–12:** draw a dot on the stripes where your screen's red, green and blue would be.
+  tgt: <span class="reader">Erwachsene lesen vor</span> Mal das Band an Rosas Wand aus. Geh der Reihe nach. 1 ist Rot. 2 ist Orange. 3 ist Gelb. 4 ist Grün. 5 ist Blau. 6 ist Violett. **9–12:** Mal einen Punkt auf die Streifen, wo das Rot, Grün und Blau deines Bildschirms wären.
+- id: s.p16.08
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: <p class="credit" style="font-size:11pt">StemJourney · Originalwerk von The StemJourney contributors · Apache-2.0 · siehe NOTICE.md</p>
+- id: c.p01.caption
+  kind: caption
+  src: Morning sun puts a rainbow on the stairwell wall. Teo spots it.
+  tgt: Morgensonne malt einen Regenbogen an die Treppenhauswand. Teo entdeckt ihn.
+- id: c.p01.teo
+  kind: bubble
+  src: Look, Signora Rosa! A rainbow!
+  tgt: Schau, Signora Rosa! Ein Regenbogen!
+- id: c.p02.rosa
+  kind: bubble
+  src: My new tablet, from my grandson Luca!
+  tgt: Mein neues Tablet, von meinem Enkel Luca!
+- id: c.p03.teo
+  kind: bubble
+  src: Tiny red, green and blue dots!
+  tgt: Winzige rote, grüne und blaue Punkte!
+- id: c.p03.teo.2
+  kind: bubble
+  src: But no white ones!
+  tgt: Aber keine weißen!
+- id: c.p04.rosa
+  kind: bubble
+  src: Oh no. My white is broken.
+  tgt: Oh nein. Mein Weiß ist kaputt.
+- id: c.p04.rosa.2
+  kind: bubble
+  src: It goes back to the shop on Monday.
+  tgt: Am Montag bringe ich es zurück.
+- id: c.p04.teo
+  kind: bubble
+  src: Wait! Let's ask in the Hum Room.
+  tgt: Warte! Fragen wir im Summraum.
+- id: c.p05.caption
+  kind: caption
+  src: 'In the Hum Room: Mira, Pia, Signora Ines and Coil the snail.'
+  tgt: 'Im Summraum: Mira, Pia, Signora Ines und Coil, die Schnecke.'
+- id: c.p05.teo
+  kind: bubble
+  src: Is Rosa's white broken?
+  tgt: Ist Rosas Weiß kaputt?
+- id: c.p06.pia
+  kind: bubble
+  src: This tube!
+  tgt: Dieses Rohr!
+- id: c.p06.caption
+  kind: caption
+  src: Our tube with the tiny hole showed light going in straight lines.
+  tgt: 'Unser Rohr mit dem winzigen Loch zeigte: Licht geht geradeaus.'
+- id: c.p07.caption
+  kind: caption
+  src: Ines printed a slit cap and an eye cap.
+  tgt: Ines hat einen Schlitzdeckel und einen Augendeckel gedruckt.
+- id: c.p07.ines
+  kind: bubble
+  src: The lens card is inside.
+  tgt: Die Linsenkarte ist innen.
+- id: c.p07.teo
+  kind: bubble
+  src: Wait! Guess first, then Go!
+  tgt: Warte! Erst raten, dann los!
+- id: c.p08.caption
+  kind: caption
+  src: The phone can show white, red, green and blue pictures.
+  tgt: Das Handy kann weiße, rote, grüne und blaue Bilder zeigen.
+- id: c.p09.ines
+  kind: bubble
+  src: Which pictures' light is in the white?
+  tgt: Welches Licht steckt im Weiß?
+- id: c.p09.mira
+  kind: bubble
+  src: 'My guess: none. White is just white.'
+  tgt: 'Ich rate: keins. Weiß ist einfach weiß.'
+- id: c.p10.pia
+  kind: bubble
+  src: 'My guess: only the blue.'
+  tgt: 'Ich rate: nur das Blau.'
+- id: c.p10.pia.2
+  kind: bubble
+  src: Her white looks a bit blue.
+  tgt: Ihr Weiß sieht etwas bläulich aus.
+- id: c.p11.teo
+  kind: bubble
+  src: 'My guess: all three!'
+  tgt: 'Ich rate: alle drei!'
+- id: c.p11.teo.2
+  kind: bubble
+  src: I saw all three dots.
+  tgt: Ich habe alle drei Punkte gesehen.
+- id: c.p12.fx
+  kind: fx
+  src: Tap!
+  tgt: ''
+- id: c.p12.teo
+  kind: bubble
+  src: Go!
+  tgt: Los!
+- id: c.p12.caption
+  kind: caption
+  src: Your turn!
+  tgt: Du bist dran!
+- id: c.p13.caption
+  kind: caption
+  src: Teo looks in from a hand away.
+  tgt: Teo schaut aus einer Handbreite hinein.
+- id: c.p13.teo
+  kind: bubble
+  src: Only a line. No colours!
+  tgt: Nur eine Linie. Keine Farben!
+- id: c.p13.mira
+  kind: bubble
+  src: So none? Was I right?
+  tgt: Also keins? Hatte ich recht?
+- id: c.p14.ines
+  kind: bubble
+  src: Where could the colours be going?
+  tgt: Wohin könnten die Farben gehen?
+- id: c.p14.pia
+  kind: bubble
+  src: Put your eye close!
+  tgt: Geh mit dem Auge ganz nah!
+- id: c.p15.fx
+  kind: fx
+  src: Wow!
+  tgt: ''
+- id: c.p15.teo
+  kind: bubble
+  src: A band of colours on each side!
+  tgt: Ein Farbband auf jeder Seite!
+- id: c.p15.caption
+  kind: caption
+  src: Then red, green and blue, one at a time.
+  tgt: Dann Rot, Grün und Blau, eins nach dem anderen.
+- id: c.p16.teo
+  kind: bubble
+  src: Red at the far end!
+  tgt: Rot am fernen Ende!
+- id: c.p16.pia
+  kind: bubble
+  src: Each place lights up with white too!
+  tgt: Jede Stelle leuchtet auch bei Weiß!
+- id: c.p17.ines
+  kind: bubble
+  src: What did it teach you?
+  tgt: Was hat dir die Vermutung beigebracht?
+  note: "reviser: 'sie' had no antecedent in the gloss"
+- id: c.p17.mira
+  kind: bubble
+  src: Into Best Wrong Guesses it goes!
+  tgt: Ab zu den besten falschen Vermutungen!
+- id: c.p18.teo
+  kind: bubble
+  src: The catcher spreads the light out!
+  tgt: Der Fänger fächert das Licht auf!
+- id: c.p18.mira
+  kind: bubble
+  src: Each colour goes off at its own angle.
+  tgt: Jede Farbe geht in ihrem eigenen Winkel.
+- id: c.p18.mira.2
+  kind: bubble
+  src: Your white is red, green and blue together.
+  tgt: Dein Weiß ist Rot, Grün und Blau zusammen.
+- id: c.p18.rosa
+  kind: bubble
+  src: So it's not broken! I'll keep it!
+  tgt: Also nicht kaputt! Ich behalte es!
+- id: c.p19.mira
+  kind: bubble
+  src: Light and sound bounce and bend!
+  tgt: Licht und Schall prallen ab und biegen sich!
+- id: c.p19.ines
+  kind: bubble
+  src: And never point it at the sun.
+  tgt: Und richte den Fänger nie auf die Sonne.
+  note: "reviser: safety line, pronoun 'ihn' replaced by 'den Fänger'"
+- id: c.p20.caption
+  kind: caption
+  src: 'Teo: how far can a puff go?'
+  tgt: 'Teo: Wie weit kommt ein Puster?'
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.rosa
+  kind: role
+  src: neighbour
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: fig.bom.1
+  kind: label
+  src: ×1 tube
+  tgt: ×1 Rohr
+- id: fig.bom.2
+  kind: label
+  src: ×1 slit cap
+  tgt: ×1 Schlitzdeckel
+- id: fig.bom.3
+  kind: label
+  src: ×1 eye cap
+  tgt: ×1 Augendeckel
+- id: fig.bom.4
+  kind: label
+  src: ×1 lens card
+  tgt: ×1 Linsenkarte
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: 40 min (6–8) · 50 min (9–12)
+  tgt: 40 min (6–8) · 50 min (9–12)
+- id: fig.facts.3
+  kind: label
+  src: difficulty 2
+  tgt: Schwierigkeit 2
+- id: fig.facts.4
+  kind: label
+  src: print about 0.8 h, 22 g (model estimate)
+  tgt: Druck etwa 0,8 h, 22 g (Modellschätzung)
+- id: fig.facts.5
+  kind: label
+  src: 'builds on: light goes in straight lines'
+  tgt: 'baut auf: Licht geht geradeaus'
+- id: fig.facts.6
+  kind: label
+  src: 'grown-up: page 2 first'
+  tgt: ''
+- id: fig.facts.7
+  kind: label
+  src: Guess · Watch · Explain
+  tgt: Raten · Schauen · Erklären
+- id: fig.light-setups.1
+  kind: label
+  src: torch
+  tgt: Taschen-|lampe
+- id: fig.light-setups.2
+  kind: label
+  src: daylight
+  tgt: Tageslicht
+- id: fig.parts-strip.1
+  kind: label
+  src: ×1 tube
+  tgt: ×1 Rohr
+- id: fig.parts-strip.2
+  kind: label
+  src: ×1 slit cap
+  tgt: ×1 Schlitz-|deckel
+- id: fig.parts-strip.3
+  kind: label
+  src: ×1 eye cap
+  tgt: ×1 Augendeckel
+- id: fig.parts-strip.4
+  kind: label
+  src: lens card inside
+  tgt: Linsenkarte|innen
+- id: fig.parts-strip.5
+  kind: label
+  src: ×1 phone
+  tgt: ×1 Handy
+- id: fig.parts-strip.6
+  kind: label
+  src: a grown-up holds it
+  tgt: Erwachsene|halten es
+- id: fig.step-1.1
+  kind: label
+  src: ×1 slit cap
+  tgt: ×1 Schlitzdeckel
+- id: fig.step-1.2
+  kind: label
+  src: ×1 eye cap
+  tgt: ×1 Augendeckel
+- id: fig.step-2.1
+  kind: label
+  src: ×1 tube
+  tgt: ×1 Rohr
+- id: fig.step-2.2
+  kind: label
+  src: ×1 slit cap
+  tgt: ×1 Schlitzdeckel
+- id: fig.step-3.1
+  kind: label
+  src: ×1 eye cap
+  tgt: ×1 Augendeckel
+- id: fig.step-4.1
+  kind: label
+  src: no new part
+  tgt: kein neues|Teil
+- id: fig.step-4.2
+  kind: label
+  src: rim
+  tgt: Rand
+- id: fig.step-5.1
+  kind: label
+  src: no new part
+  tgt: kein neues|Teil
+- id: fig.step-6.1
+  kind: label
+  src: no new part
+  tgt: kein neues|Teil
+- id: fig.step-6.2
+  kind: label
+  src: full
+  tgt: voll
+- id: fig.try-14.1
+  kind: label
+  src: 'yes'
+  tgt: ja
+- id: fig.try-7.1
+  kind: label
+  src: about 5 cm
+  tgt: etwa 5 cm
+- id: fig.why.1
+  kind: label
+  src: green
+  tgt: Grün
+- id: fig.why.2
+  kind: label
+  src: red
+  tgt: Rot
+- id: fig.why.3
+  kind: label
+  src: near end
+  tgt: nahes Ende
+- id: fig.why.4
+  kind: label
+  src: middle
+  tgt: Mitte
+- id: fig.why.5
+  kind: label
+  src: far end
+  tgt: fernes|Ende
+- id: fig.why.w
+  kind: label
+  src: white
+  tgt: Weiß
+  note: why.svg label that is also a comic line, so it has no catalog unit; l10n.py gives it this text through by_src (worker l10n-fig-r7op3)
+- id: fig.why.b
+  kind: label
+  src: blue
+  tgt: Blau
+  note: why.svg label that is also a comic line, so it has no catalog unit; l10n.py gives it this text through by_src (worker l10n-fig-r7op3)

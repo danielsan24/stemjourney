@@ -1,0 +1,1433 @@
+{
+ "item": "FL-1",
+ "title": "A Tornado in a Bottle",
+ "station": 7,
+ "next_station": 8,
+ "panels": 20,
+ "contract_note": "Written at stage 1 by s1-FL-1 (2026-11-27) from experiments/FL-1/spec.md and experiments/FL-1/model.py, per experiments/STAGE1_SPEC_CONTRACT_BRIEF.md. Regexes fix the wording Stage 2B must use for required lines; Stage 2A fills cad/oracle.json and may correct science_statements against the model.",
+ "concept": "When water swirls as it leaves a bottle through one hole, it forms a tornado with an air tunnel down the middle, so air comes in while water goes out at the same time, and the bottle empties faster than when air and water take turns at the hole.",
+ "variable": "the swirl (none, or 5 smooth circles before holding still); the bottles, the same water, the hole and the start stay the same",
+ "explorers_question": "Does a swirl change how fast a bottle empties?",
+ "answer": {
+  "statement": "With a swirl the top bottle empties clearly faster (about 15 to 25 s) than without one (about 35 s to 2 minutes, or it stops), because a tornado forms with an air tunnel down the middle, so air comes in while water goes out.",
+  "tokens": [
+   "\\b(is|was) (much |a lot )?(faster|quicker) with (a|the) swirl",
+   "\\bwith (a|the) swirl,? it (is|was) (much |a lot )?(faster|quicker)",
+   "\\bswirl(ing)? (made|makes) it (faster|quicker|pour)",
+   "\\bwithout (a|the) swirl,? it (is|was) slower",
+   "\\b17 s\\b",
+   "\\b15, 17, 19\\b",
+   "(?s)\\b[Tt]he answer (is|was) A\\b"
+  ],
+  "mechanism_tokens": [
+   "\\btunnel\\b",
+   "\\bair (comes|goes|gets|moves|rises|is coming) (up|in)\\b",
+   "\\bround the edge\\b",
+   "\\btak(e|es|ing) turns\\b",
+   "\\bhollow\\b",
+   "\\bair core\\b",
+   "\\bway (in|up) for (the )?air\\b",
+   "\\bair (needs|has|wants|tries) to\\b",
+   "\\bas fast as (the )?air\\b"
+  ],
+  "symbols": [
+   "why.svg",
+   "why-glug",
+   "why-tornado",
+   "tornado-tunnel",
+   "result",
+   "comic-9",
+   "comic-10"
+  ],
+  "reveal_page": 9,
+  "instruction_pages_may_show": "Pages 6-8 may show the joined bottles full on top, the flip (arrow), hands holding the joined necks still, the 5-circle swirl action (a circular arrow round the top bottle) and big bubbles at the hole in the no-swirl try (the reader meets the glug first). The top bottle's contents during and after the swirl try are hidden (a '?' cloud over the bottle); no air tunnel, no tornado shape, no emptied-first bottle, no filled swirl row. Mira's worked example on p8 shows her no-swirl row only (41, 38, 44 -> 41 s); her swirl row is covered by her hand.",
+  "tokens_note": "Guesses on p5 name an option ('My guess: swirl is slower', 'My guess: the same', 'My guess: no swirl 20 s, swirl 15 s') and the Guess first! pictures are labelled 'A swirl: quicker', 'B swirl: slower', 'C the same': none matches a token. The word 'tornado' is in the title and is not a token; the tornado's air tunnel is. Grown-up checks (p2, with the expect line since pr-FL-1; p8 clean-up) are exempt."
+ },
+ "story_need": {
+  "problem": "Signora Rosa waters her fourth-floor balcony plants from big upturned plastic bottles; each goes 'glug ... glug' and takes so long that her arms get tired. Teo thinks a swirl would be slower, Pia thinks it makes no difference; nobody knows what to tell her.",
+  "resolved_by": "the child's own fair test with the joined bottles: with a swirl the top bottle empties much faster (Mira's middle values 41 s without, 17 s with); Pia tells Rosa 'Swirl it first!', Rosa swirls her bottle and it pours: 'Empty already!' (p10)",
+  "resolution_page": 10,
+  "resolution_regex": "(?is)17 s.{0,700}Swirl it first.{0,300}Empty already",
+  "setups": [
+   {
+    "id": "glug",
+    "regex": "(?i)Glug",
+    "page": 3
+   },
+   {
+    "id": "arms_tired",
+    "regex": "(?i)my arms get tired",
+    "page": 3
+   },
+   {
+    "id": "three_tries",
+    "regex": "(?i)each way three times",
+    "page": 4
+   },
+   {
+    "id": "rosa_plastic_bottle",
+    "regex": "(?i)plastic bottle",
+    "page": 3
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "the swirl is slower",
+   "reason": "it goes the long way round (surface)",
+   "form": "drawing of a long spiral path, held by Teo",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)My guess: (the )?swirl is slower"
+  },
+  {
+   "who": "pia",
+   "guess": "the same",
+   "reason": "same water, same hole (surface)",
+   "form": "thought cloud with picture C",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)My guess: the same"
+  },
+  {
+   "who": "mira",
+   "guess": "no swirl 20 s, swirl 15 s",
+   "reason": "a number, not a mechanism",
+   "form": "Logbook close-up held by Mira; rub-out beat on p10, she keeps both",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)My guess: no swirl 20 s, swirl 15 s"
+  }
+ ],
+ "recall": {
+  "sentence": "Fair needs a level start, like a balance.",
+  "regex": "(?i)fair needs a level start, like a balance",
+  "page": 4,
+  "who": "mira",
+  "note": "fx-FL-1-2 (E r2 #20, R r2 #60, rule 3.4): self-contained, one recall, no back-reference; said before 'Change only the swirl' (cause first). Was 'The balance only worked from a level start.'"
+ },
+ "next_pull": {
+  "page": 10,
+  "text": "Float, sink … or in the middle? (caption: Next time: the rain barrel.)",
+  "regex": "(?i)or in the middle\\?"
+ },
+ "parts": [
+  {
+   "id": "connector_M",
+   "name": "connector",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "connector threads",
+   "reused_from": null,
+   "bbox_mm_planned": [
+    36.0,
+    36.0,
+    46.0
+   ],
+   "grams_planned": 22,
+   "hours_planned": 1.2,
+   "marks": [
+    "one debossed 'M' letter, 5 mm tall, at mid-height on the grip (no words)"
+   ],
+   "bbox_mm": [
+    36.0,
+    36.0,
+    40.51
+   ],
+   "grams_model": 12.7,
+   "hours_model": 0.36,
+   "fits_neck": "PCO 1881 (common 28 mm fizzy-drink neck) only; the older PCO 1810 neck does not fit",
+   "as_built_note": "stage 2A: cad/parts.json; grams/hours are tools/check_mesh.py model estimates (episode total 12.7 g, 0.51 h with the plate overhead), not sliced"
+  }
+ ],
+ "variants": [
+  {
+   "id": "connector_S",
+   "name": "connector S",
+   "for": "water drips at a neck after one more turn of tape (S is tighter)",
+   "fix_regex": "connector S",
+   "qty_default": 0,
+   "as_built": "thread groove 27.85 mm (clearance +0.30 +0.15 comp.), debossed 'S', 36 x 36 x 40.3 mm"
+  },
+  {
+   "id": "connector_L",
+   "name": "connector L",
+   "for": "the connector will not screw on (L is looser)",
+   "fix_regex": "connector L",
+   "qty_default": 0,
+   "as_built": "thread groove 28.25 mm (clearance +0.70 +0.15 comp.), debossed 'L', 36 x 36 x 40.8 mm"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "clear plastic fizzy-drink bottles, 1.5-2 L, both with the common 28 mm (PCO 1881) neck (never glass)",
+    "qty": "2"
+   },
+   {
+    "item": "water (tap)",
+    "qty": "about 1 litre"
+   },
+   {
+    "item": "stretchy plastic electrical (PVC) tape, not paper tape (top-up roll, about EUR 1.20; experiments/FL-1/topups.csv)",
+    "qty": "about 60 cm"
+   },
+   {
+    "item": "timer (a clock or a phone), 9-12 only",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "measuring jug",
+    "why": "exactly 1 litre; no jug: a 1.5 L bottle about two-thirds, a 2 L bottle about half"
+   },
+   {
+    "item": "food colouring",
+    "why": "2 drops, optional: see it better"
+   },
+   {
+    "item": "pencil",
+    "why": "write the times (or say them)"
+   },
+   {
+    "item": "journey map (A3 or 2 x A4)",
+    "why": "mark circle 7"
+   },
+   {
+    "item": "coloured pencils or markers",
+    "why": "map and page 12"
+   },
+   {
+    "item": "yoghurt pot or bag",
+    "why": "keep the connector"
+   }
+  ],
+  "topup": [
+   {
+    "item": "PVC electrical insulating tape, 19 mm x 10 m",
+    "qty": "1 roll",
+    "eur": 1.19,
+    "source": "experiments/FL-1/topups.csv"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "t_swirl_p05",
+   "what": "with a swirl, time to empty about 1 litre (5th percentile of the model spread)",
+   "unit": "s",
+   "planned": 14,
+   "tolerance": 2,
+   "source": "experiments/FL-1/model.py via expected.md; Stage 2A copies into cad/oracle.json",
+   "booklet_regex": "(?i)with a swirl,? about (\\d+) to \\d+ s",
+   "page": 2
+  },
+  {
+   "id": "t_swirl_p95",
+   "what": "with a swirl, time to empty about 1 litre (95th percentile)",
+   "unit": "s",
+   "planned": 25,
+   "tolerance": 2,
+   "source": "model.py",
+   "booklet_regex": "(?i)with a swirl,? about \\d+ to (\\d+) s",
+   "page": 2
+  },
+  {
+   "id": "t_noswirl_p05",
+   "what": "without a swirl, time to empty about 1 litre if it does not stop (5th percentile)",
+   "unit": "s",
+   "planned": 35,
+   "tolerance": 2,
+   "source": "model.py",
+   "booklet_regex": "(?i)without a swirl,? about (\\d+) s to 2 minutes",
+   "page": 2
+  }
+ ],
+ "measurements_note": "Model estimates (expected.md), never results. The expect line is in the Grown-up block of p8 only. Stage 2A re-runs tools/expect.py FL-1 after setting hole_d_mm and h_end_m from the CAD.",
+ "expect_line_template": "Grown-up: with a swirl, about 15 to 25 s; without a swirl, about 35 s to 2 minutes, or it stops (model estimate; your bottles may differ).",
+ "failure_rows": [
+  {
+   "id": "stall",
+   "symptom": "Glug, glug ... then it stops (no swirl)",
+   "recovery": "That counts. Write 'stopped' (or 120+). Flip back and wait until all the water is back in one bottle, then start the next try (K r2 #2; '(or swirl)' kept out of child text before p9, rule 3.2)",
+   "fix_regex": "(?i)It stopped\\?",
+   "designed_failure": true
+  },
+  {
+   "id": "reset_stuck",
+   "symptom": "After a stall the water will not go back into one bottle",
+   "recovery": "Stuck? Tip them a little until it glugs (no swirl named before p9, rule 3.2); then the next try (K r3 #2)",
+   "fix_regex": "(?i)Stuck\\? Tip them a little until it glugs"
+  },
+  {
+   "id": "no_tornado",
+   "symptom": "No tornado with the swirl",
+   "recovery": "Hold the necks; move the top bottle round in small flat circles, do not twist; no spin: 5 more circles, a bit faster; then hold still and upright",
+   "fix_regex": "(?i)No tornado\\?"
+  },
+  {
+   "id": "drips",
+   "symptom": "Water drips at a neck",
+   "recovery": "Unscrew, dry the thread, wrap 2 new turns of tape pulled tight, screw on firmly; still drips: a grown-up prints connector S; on connector S, one turn of tape if two will not screw on (K r2 #3)",
+   "fix_regex": "(?i)drips\\?.{0,160}connector S",
+   "variant": "connector_S"
+  },
+  {
+   "id": "wont_screw",
+   "symptom": "Connector won't screw on",
+   "recovery": "Hold both necks side by side: an older, taller neck does not fit; use a fizzy-drink bottle of another brand; still stuck: a grown-up prints connector L (N r2 #27)",
+   "fix_regex": "(?i)won't screw on\\?.{0,160}connector L",
+   "variant": "connector_L"
+  },
+  {
+   "id": "times_differ",
+   "symptom": "Times very different (9-12)",
+   "recovery": "The same 5 circles each time; start when upright and still; one strange try is why we use the middle value (R r2 #14)",
+   "fix_regex": "(?i)Times very different\\?"
+  },
+  {
+   "id": "squash",
+   "symptom": "A bottle squashes or bends",
+   "recovery": "Hold the joined necks, never squeeze; use fizzy-drink bottles",
+   "fix_regex": "(?i)never squeeze"
+  },
+  {
+   "id": "spill",
+   "symptom": "Water spills",
+   "recovery": "Always flip over the sink; a grown-up wipes the floor at once",
+   "fix_regex": "(?i)over the sink"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B, HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/FL-1/",
+   "why": "BUILDER 1.7 print pack (HUMAN_DIRECTIVES 21)"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)Printing is a grown-?\\s?up job:?\\W+in a ventilated room, children away",
+   "why": "judge F9; GUIDANCE 7.1"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "judge B/F: pull off strings by hand before the session"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?is)Test fit \\(2 min.{0,120}right after printing.{0,400}connector L.{0,250}connector S",
+   "why": "judge K/N, BUILDER 1.3 and rule 17: thread fit and drip check for every variant"
+  },
+  {
+   "id": "rinse_bottles",
+   "page": 2,
+   "regex": "(?i)Rinse two plastic bottles",
+   "why": "judge N: adult prep with its time"
+  },
+  {
+   "id": "plastic_not_glass",
+   "page": 2,
+   "regex": "(?i)plastic,? never glass",
+   "why": "judge F; BUILDER rule 8 liquids"
+  },
+  {
+   "id": "hazards",
+   "page": 2,
+   "regex": "(?i)Hazards:\\W+no flame, heat, mains, magnets, batteries",
+   "why": "judge F17a"
+  },
+  {
+   "id": "not_pressurised",
+   "page": 2,
+   "regex": "(?i)Nothing is pumped, squeezed or heated",
+   "why": "judge F12: sealed but not pressurised"
+  },
+  {
+   "id": "water_sink",
+   "page": 2,
+   "regex": "(?i)Over the sink.{0,120}wipe spills at once",
+   "why": "judge F16"
+  },
+  {
+   "id": "supervision",
+   "page": 2,
+   "regex": "(?i)Stay for the whole session",
+   "why": "judge F16/F17; GUIDANCE 7.1"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "regex": "(?i)Every part is bigger than 30 mm",
+   "why": "judge F13; GUIDANCE 7.3"
+  },
+  {
+   "id": "inspect",
+   "page": 2,
+   "regex": "(?i)Each session:\\W+check the connector threads",
+   "why": "judge F13; GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 2,
+   "regex": "(?i)Bin a cracked connector at once",
+   "why": "judge F13; GUIDANCE 7.3"
+  },
+  {
+   "id": "under3",
+   "page": 2,
+   "regex": "(?i)Under-3s in the house",
+   "why": "judge F17d; GUIDANCE 7.3"
+  },
+  {
+   "id": "roles",
+   "page": 2,
+   "regex": "(?i)You do:.{0,160}The child( does)?:",
+   "why": "judge F17b/c; GUIDANCE 7.1"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential:.{0,80}Optional, another day",
+   "why": "judge N5.3, BUILDER rule 17"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)Need a pause\\?.{0,40}After Build it",
+   "why": "judge N5.3, BUILDER rule 17"
+  },
+  {
+   "id": "cleanup_keep",
+   "page": 2,
+   "regex": "(?i)Clean-up and keep:",
+   "why": "judge F17e; GUIDANCE 7.3"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 2,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "helper_prompts",
+   "page": 2,
+   "regex": "(?i)Helper prompts",
+   "why": "judge N5.1 (guess prompt, let it surprise, child explains first, link back to the balance, invite later recall)"
+  },
+  {
+   "id": "recall",
+   "page": 4,
+   "regex": "(?i)fair needs a level start, like a balance",
+   "why": "judge H; BUILDER rule 9; fx-FL-1-2: reworded self-contained (E r2 #20)"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "regex": "(?i)Guess first!",
+   "why": "BOOKLET_TEMPLATE; GUIDANCE 3.1"
+  },
+  {
+   "id": "guess_then_go",
+   "page": 5,
+   "regex": "(?i)Guess-then-Go",
+   "why": "STORY_BIBLE 5: Teo names the ritual in Arc 2"
+  },
+  {
+   "id": "try_first",
+   "page": 7,
+   "regex": "(?i)Try it: no swirl",
+   "why": "GUIDANCE 3.1: the reader meets the designed failure first"
+  },
+  {
+   "id": "stop_rule",
+   "page": 7,
+   "regex": "(?i)Not empty after 2 minutes\\?.{0,60}120\\+",
+   "why": "judge K: a stall still gives a result"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 8,
+   "regex": "(?i)If it doesn't work",
+   "why": "judge K"
+  },
+  {
+   "id": "worked_example",
+   "page": 8,
+   "regex": "(?is)41 s.{0,40}38 s.{0,40}44 s.{0,300}middle value",
+   "why": "GUIDANCE 4: fair test introduced with Mira's filled-in no-swirl row"
+  },
+  {
+   "id": "expect",
+   "page": 2,
+   "regex": "(?i)with a swirl,? about \\d+ to \\d+ s",
+   "why": "judge K5.1: what success looks like, adult block only; pr-FL-1: moved from p8 to the p2 Grown-up check, because the 9-12 child writes the guess on page 8 before the test"
+  },
+  {
+   "id": "next_pull",
+   "page": 10,
+   "regex": "(?i)or in the middle\\?",
+   "why": "GUIDANCE 3.1 Next Pull towards FL-2"
+  },
+  {
+   "id": "mark_map",
+   "page": 11,
+   "regex": "(?i)circle 7",
+   "why": "GUIDANCE 3.2"
+  },
+  {
+   "id": "show_someone",
+   "page": 11,
+   "regex": "(?i)Show someone",
+   "why": "judge C5.3"
+  },
+  {
+   "id": "fx1_food_colour",
+   "page": 2,
+   "regex": "(?i)food colouring, 2 drops",
+   "why": "fx-FL-1-1 regression ledger: F r1 #1"
+  },
+  {
+   "id": "fx1_chem",
+   "page": 2,
+   "regex": "(?i)chemicals except optional food colouring \\(2 drops\\)",
+   "why": "fx-FL-1-1 regression ledger: F r1 #1"
+  },
+  {
+   "id": "fx1_not_drunk",
+   "page": 2,
+   "regex": "(?i)Nothing is drunk: the water goes down the sink after use",
+   "why": "fx-FL-1-1 regression ledger: F r1 #1; GUIDANCE 7.1"
+  },
+  {
+   "id": "fx1_do_not_drink",
+   "page": 8,
+   "regex": "(?i)do not drink it",
+   "why": "fx-FL-1-1 regression ledger: F r1 #1"
+  },
+  {
+   "id": "fx1_caps_away",
+   "page": 2,
+   "regex": "(?i)Put both caps away, out of reach",
+   "why": "fx-FL-1-1 regression ledger: F r1 #2; fx-FL-1-4: 'You put' -> 'Put' (K r4 #5 wording)"
+  },
+  {
+   "id": "fx1_under3_caps",
+   "page": 2,
+   "regex": "(?i)Under-3s in the house: connector and bottle caps in a bag, out of reach",
+   "why": "fx-FL-1-1 regression ledger: F r1 #2"
+  },
+  {
+   "id": "fx1_tape_kind",
+   "page": 2,
+   "regex": "(?i)stretchy plastic electrical tape \\(not paper tape\\)",
+   "why": "fx-FL-1-1 regression ledger: K r1 #8, B r1 #24"
+  },
+  {
+   "id": "fx1_tape_steps",
+   "page": 6,
+   "regex": "(?is)2\\. Wrap stretchy plastic tape.{0,1200}4\\. Wrap stretchy plastic tape",
+   "why": "fx-FL-1-1 regression ledger: K r1 #8"
+  },
+  {
+   "id": "fx1_drips_row",
+   "page": 8,
+   "regex": "(?i)Drips, or bubbles coming in at a neck\\? Unscrew, dry the thread, wrap 2 new turns of tape, pulled tight",
+   "why": "fx-FL-1-1 regression ledger: K r1 #7; fx-FL-1-4: symptom widened to air bubbles (K r4 #6)"
+  },
+  {
+   "id": "fx1_no_tornado_row",
+   "page": 8,
+   "regex": "(?i)No tornado\\? Hold the necks\\. Move the top bottle round in small flat circles; do not twist\\. No spin\\? 5 more circles",
+   "why": "fx-FL-1-1 regression ledger: K r1 #9"
+  },
+  {
+   "id": "fx1_swirl_motion",
+   "page": 7,
+   "regex": "(?i)6\\. Move the top bottle round in 5 small flat circles, without twisting",
+   "why": "fx-FL-1-1 regression ledger: K r1 #9"
+  },
+  {
+   "id": "fx1_spin_check",
+   "page": 7,
+   "regex": "(?i)7\\. Hold still and upright\\. Start counting now",
+   "why": "fx-FL-1-2 (K r2 #4, M r2 #18, N r2 #26): one start moment for both bands (upright and still), replaces 'Start counting when the water spins' (K r1 #9)"
+  },
+  {
+   "id": "fx1_neck_check_p8",
+   "page": 8,
+   "regex": "(?i)Won't screw on\\?.{0,80}Compare both necks: an older, taller neck does not fit",
+   "why": "fx-FL-1-1 regression ledger: K r1 #10; fx-FL-1-4: tethered-cap check first (K r4 #5)"
+  },
+  {
+   "id": "fx1_neck_check_p2",
+   "page": 2,
+   "regex": "(?is)Test fit.{0,200}an older, taller neck does not fit.{0,120}print connector L",
+   "why": "fx-FL-1-1 regression ledger: K r1 #10"
+  },
+  {
+   "id": "fx1_gu_flip",
+   "page": 7,
+   "regex": "(?i)Heavy\\? A grown-up flips the bottles with you",
+   "why": "fx-FL-1-1 regression ledger: R r1 #17"
+  },
+  {
+   "id": "fx1_gu_small_hands",
+   "page": 7,
+   "regex": "(?i)Small hands\\? A grown-up holds the bottom bottle on the sink floor while you swirl",
+   "why": "fx-FL-1-1 regression ledger: R r1 #17"
+  },
+  {
+   "id": "fx1_gu_fiddly",
+   "page": 6,
+   "regex": "(?is)(Fiddly\\? The grown-up wraps while you hold the bottle and count the turns.{0,600}){2}",
+   "why": "fx-FL-1-1 regression ledger: R r1 #18"
+  },
+  {
+   "id": "fx1_jug_fallback_p2",
+   "page": 2,
+   "regex": "(?i)no jug\\? fill a 1\\.5 L bottle about two-thirds, a 2 L bottle about half",
+   "why": "fx-FL-1-1 regression ledger: B r1 #22"
+  },
+  {
+   "id": "fx1_jug_fallback_p6",
+   "page": 6,
+   "regex": "(?i)No jug\\? Fill a 1\\.5 L bottle about two-thirds, a 2 L bottle about half",
+   "why": "fx-FL-1-1 regression ledger: B r1 #22"
+  },
+  {
+   "id": "fx1_sl_grams",
+   "page": 2,
+   "regex": "(?i)S or L, only if the test fit asks: about 13 g, about 0\\.5 h each",
+   "why": "fx-FL-1-1 regression ledger: B r1 #23"
+  },
+  {
+   "id": "fx1_68_compare",
+   "page": 8,
+   "regex": "(?i)Ages 6–8: look at your counts on page 7\\. Which way was quicker\\?",
+   "why": "fx-FL-1-1 regression ledger: G r1 #25"
+  },
+  {
+   "id": "fx1_cer_guess",
+   "page": 11,
+   "regex": "(?i)Compare them with your guess on page 8",
+   "why": "fx-FL-1-1 regression ledger: G r1 #26"
+  },
+  {
+   "id": "fx1_cer_reasoning",
+   "page": 11,
+   "regex": "(?i)Reasoning: what did you see at the hole without a swirl, and with one\\? Then use this",
+   "why": "fx-FL-1-1 regression ledger: G r1 #26"
+  },
+  {
+   "id": "fx1_try_choice",
+   "page": 11,
+   "regex": "(?i)Change ONE thing: the way round, 1, 3 or 5 circles, or half a litre",
+   "why": "fx-FL-1-1 regression ledger: C r1 #27"
+  },
+  {
+   "id": "fx1_try_expect",
+   "page": 2,
+   "regex": "(?i)1 or 3 circles may give no tornado\\. Half a litre empties sooner either way",
+   "why": "fx-FL-1-1 regression ledger: C r1 #27"
+  },
+  {
+   "id": "fx1_map_own",
+   "page": 11,
+   "regex": "(?i)Say what you found, in your own words",
+   "why": "fx-FL-1-1 regression ledger: H r1 #33"
+  },
+  {
+   "id": "fx1_before_p9",
+   "page": 8,
+   "regex": "(?i)Before you read page 9:",
+   "why": "fx-FL-1-1 regression ledger: N r1 #34"
+  },
+  {
+   "id": "fx1_stop_if",
+   "page": 2,
+   "regex": "(?i)Stop if a neck slips",
+   "why": "fx-FL-1-1 regression ledger: N r1 #35"
+  },
+  {
+   "id": "fx1_one_question",
+   "page": 8,
+   "regex": "(?i)One question at a time, not a quiz",
+   "why": "fx-FL-1-1 regression ledger: N r1 #35 (on p8: no room on p2)"
+  },
+  {
+   "id": "fx1_expect_15",
+   "page": 2,
+   "regex": "(?i)with a swirl, about 15 to 25 s",
+   "why": "fx-FL-1-1 regression ledger: M r1 #50"
+  },
+  {
+   "id": "fx2_topup",
+   "page": 2,
+   "regex": "(?i)Top-up:\\W+1 roll of stretchy PVC electrical tape.{0,40}EUR 1\\.20",
+   "why": "fx-FL-1-2 regression ledger: B r2 #15/#16, R r2 #12"
+  },
+  {
+   "id": "fx2_needed_topup",
+   "page": 2,
+   "regex": "(?i)\\(top-up, about EUR 1\\.20\\)",
+   "why": "fx-FL-1-2 regression ledger: B r2 #15"
+  },
+  {
+   "id": "fx2_head_start",
+   "page": 2,
+   "regex": "(?is)runs out during the 5 circles.{0,40}is not counted, so swirl times are a little short",
+   "why": "fx-FL-1-2 regression ledger: K r2 #4, M r2 #17, G r2 #23, N r2 #26 (spec 13)"
+  },
+  {
+   "id": "fx2_s_one_turn_p2",
+   "page": 2,
+   "regex": "(?i)On S, wrap one turn of tape if two will not screw on",
+   "why": "fx-FL-1-2 regression ledger: K r2 #3"
+  },
+  {
+   "id": "fx2_s_one_turn_p8",
+   "page": 8,
+   "regex": "(?i)On S, wrap one turn of tape if two will not screw on",
+   "why": "fx-FL-1-2 regression ledger: K r2 #3"
+  },
+  {
+   "id": "fx2_stop_flip_back_p7",
+   "page": 7,
+   "regex": "(?is)Flip back and wait until all the water is back in one bottle, then start the next try",
+   "why": "fx-FL-1-2 regression ledger: K r2 #2"
+  },
+  {
+   "id": "fx2_stop_flip_back_p8",
+   "page": 8,
+   "regex": "(?is)It stopped\\?.{0,60}Flip back and wait until all the water is back in one bottle, then start the next try",
+   "why": "fx-FL-1-2 regression ledger: K r2 #2"
+  },
+  {
+   "id": "fx2_slowest",
+   "page": 8,
+   "regex": "(?i)A 120\\+ or stopped try counts as the slowest",
+   "why": "fx-FL-1-2 regression ledger: K r2 #5"
+  },
+  {
+   "id": "fx2_same_start_p8",
+   "page": 8,
+   "regex": "(?is)same start: upright and still \\(with a swirl, after the circles\\)",
+   "why": "fx-FL-1-2 regression ledger: M r2 #18, G r2 #23"
+  },
+  {
+   "id": "fx2_strange_try",
+   "page": 8,
+   "regex": "(?is)skips one strange try.{0,2000}skips one strange try",
+   "why": "fx-FL-1-2 regression ledger: R r2 #14 (fix box and Mira's note)"
+  },
+  {
+   "id": "fx2_cloud_key",
+   "page": 7,
+   "regex": "(?i)= you find out yourself \\(steps 7 to 9\\)",
+   "why": "fx-FL-1-2 regression ledger: D r2 #7"
+  },
+  {
+   "id": "fx2_guess_first_p7",
+   "page": 7,
+   "regex": "(?i)Ages 9.12:\\W*write a guess first, page 8",
+   "why": "fx-FL-1-2 regression ledger: C r2 #24"
+  },
+  {
+   "id": "fx2_timer_helper",
+   "page": 7,
+   "regex": "(?is)A grown-up or a brother or sister times each try with a phone.{0,40}you hold the bottles",
+   "why": "fx-FL-1-2 regression ledger: P r2 #28"
+  },
+  {
+   "id": "fx2_why_prompt",
+   "page": 11,
+   "regex": "(?is)Grown-up, before this box:.{0,30}What did you see that changed your guess, or kept it",
+   "why": "fx-FL-1-2 regression ledger: N r2 #25"
+  },
+  {
+   "id": "fx2_neck_brand_p2",
+   "page": 2,
+   "regex": "(?is)or try another brand; print connector L only if M sticks there too",
+   "why": "fx-FL-1-2 regression ledger: N r2 #27"
+  },
+  {
+   "id": "fx2_rosa_worry",
+   "page": 3,
+   "regex": "(?is)Not here!.{0,10}It may spill on my.{0,6}tomatoes",
+   "why": "fx-FL-1-2 regression ledger: R r2 #13 (comic text is in the PDF)"
+  },
+  {
+   "id": "fx3_tape_rim_p6",
+   "page": 6,
+   "regex": "(?is)(Start just below the rim, never over it.{0,900}){2}",
+   "why": "fx-FL-1-3 regression ledger: K r3 #1"
+  },
+  {
+   "id": "fx3_drips_rim_p8",
+   "page": 8,
+   "regex": "(?i)pulled tight, not over the rim",
+   "why": "fx-FL-1-3 regression ledger: K r3 #1"
+  },
+  {
+   "id": "fx3_stuck_p7",
+   "page": 7,
+   "regex": "(?i)then start the next try\\. Stuck\\? Tip them a little until it glugs",
+   "why": "fx-FL-1-3 regression ledger: K r3 #2"
+  },
+  {
+   "id": "fx3_stuck_p8",
+   "page": 8,
+   "regex": "(?is)It stopped\\?.{0,200}Stuck\\? Tip them a little until it glugs",
+   "why": "fx-FL-1-3 regression ledger: K r3 #2"
+  },
+  {
+   "id": "fx3_under3_broken",
+   "page": 2,
+   "regex": "(?i)Under-3s in the house: connector and bottle caps in a bag, out of reach; bin any broken bit",
+   "why": "fx-FL-1-3 regression ledger: precheck R1 (judge F13)"
+  },
+  {
+   "id": "fx3_no_takeover",
+   "page": 2,
+   "regex": "(?is)Let the child build and test, even if slow or messy; help only with safety.{0,60}Keep What to expect to yourself until page 9",
+   "why": "fx-FL-1-3 regression ledger: N r3 #11"
+  },
+  {
+   "id": "fx3_parts_tape_p6",
+   "page": 6,
+   "regex": "(?i)Parts:.{0,120}stretchy plastic electrical tape \\(top-up, page 2\\)",
+   "why": "fx-FL-1-3 regression ledger: B r3 #8"
+  },
+  {
+   "id": "fx4_story_world",
+   "page": 2,
+   "regex": "(?i)Story world:.{0,40}balcony \\(pages 3, 10\\): keep away from railings; rain barrel \\(page 10\\): never alone near it",
+   "why": "fx-FL-1-4 regression ledger: F r4 #1 (GUIDANCE 7.3 story-world hazards)"
+  },
+  {
+   "id": "fx4_wet_floor_1kg",
+   "page": 2,
+   "regex": "(?i)wipe spills at once: a wet floor is slippery\\. A full bottle weighs 1 kg: hold the joined necks with both hands",
+   "why": "fx-FL-1-4 regression ledger: F r4 #2"
+  },
+  {
+   "id": "fx4_tethered_p2",
+   "page": 2,
+   "regex": "(?i)Tethered cap\\? A grown-?\\s?up removes it, flush with the neck ring\\.\\s+Put both caps away, out of reach",
+   "why": "fx-FL-1-4 regression ledger: K r4 #5"
+  },
+  {
+   "id": "fx4_tethered_p8",
+   "page": 8,
+   "regex": "(?i)Won't screw on\\? Cap strip left on\\? A grown-up removes it",
+   "why": "fx-FL-1-4 regression ledger: K r4 #5"
+  },
+  {
+   "id": "fx4_air_leak_p2",
+   "page": 2,
+   "regex": "(?i)No glug without a swirl\\? Air may leak in at the thread: re-tape",
+   "why": "fx-FL-1-4 regression ledger: K r4 #6 (adult block only, the answer stays hidden)"
+  },
+  {
+   "id": "fx4_count_120",
+   "page": 7,
+   "regex": "(?i)Not empty after 2 minutes\\? Stop at 120 \\(clock or count\\), write 120\\+",
+   "why": "fx-FL-1-4 regression ledger: K r4 #20, M r4 #31, N r4 #53"
+  },
+  {
+   "id": "fx4_younger_bits",
+   "page": 2,
+   "regex": "(?i)bin any broken bit \\(snapped ridge, cracked piece\\)",
+   "why": "fx-FL-1-4 regression ledger: F r4 #14 (GUIDANCE 7.3 younger-children line)"
+  },
+  {
+   "id": "fx4_p12_kitchen",
+   "page": 12,
+   "regex": "(?i)Colour the kitchen scene",
+   "why": "fx-FL-1-4 regression ledger: F r4 #1 (scene at the sink, no bath)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "choice_set_rule": "A 'swirl: quicker', B 'swirl: slower', C 'the same': three pictures of the same joined bottles drawn alike (same size, same water level, a clock face with no hands), differing only in the label and an icon; none shows a tornado or an air tunnel.",
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover picture (no tornado, no air tunnel; '?' on the top bottle)",
+    "explorers_question",
+    "facts strip",
+    "POE icons"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom tile: connector x1 and the S/L note",
+    "needed_row",
+    "nice_row",
+    "print_pack",
+    "printer_adult",
+    "clear_prints",
+    "test_fit",
+    "rinse_bottles",
+    "plastic_not_glass",
+    "hazards",
+    "not_pressurised",
+    "water_sink",
+    "supervision",
+    "small_parts",
+    "inspect",
+    "bin_broken",
+    "under3",
+    "roles",
+    "essential_optional",
+    "pause_point",
+    "cleanup_keep",
+    "ask_dont_tell",
+    "helper_prompts",
+    "expect (with a swirl / without a swirl ranges, and the Try this too line for 9-12)",
+    "topup line (B r2 #16)",
+    "head-start line in What to expect (K/M/G/N r2)"
+   ],
+   "optional": [
+    "the food-colouring tip (food colouring stays in Nice to have, 2 drops, optional); fx-FL-1-1: the 'fizzy-drink bottles are stiffer' detail is now part of Needed (B r1 #21)"
+   ]
+  },
+  "3": {
+   "required": [
+    "4 panels",
+    "hook: Rosa, plastic bottle, Glug, my arms get tired",
+    "names spoken"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "4 panels",
+    "Teo wants to swirl now; Ines asks back",
+    "three_tries",
+    "recall",
+    "Pia's connector"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "4 panels",
+    "guess_then_go",
+    "three guesses",
+    "Guess first! box with A/B/C pictures (9-12 sentence line)",
+    "hand-off"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "build steps 1-5, one action each, parts strip xN",
+    "grown-up alternative on every step"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "try_first",
+    "try steps with pictures (result hidden)",
+    "6-8 count boxes",
+    "stop_rule"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "if_it_doesnt_work (all failure rows)",
+    "Logbook 9-12: worked_example (no-swirl row only) and the child's 6-row table",
+    "clean-up"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "4 panels",
+    "Pia's stall, 'It's blocked!'",
+    "Looker: the bubble, 'Air is coming UP!'",
+    "swirl and tornado (reveal)"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "4 panels",
+    "Mira's table 41 s / 17 s",
+    "rub-out beat, keeps both",
+    "Rosa: Swirl it first ... Empty already",
+    "next_pull"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "mark_map",
+    "The science of a bottle tornado: two diagrams, <= 2 sentences",
+    "Try this too: 6-8 1, 3 or 5 circles; 9-12 choose ONE thing to change (way round, 1/3/5 circles, half a litre), predict the middle value first",
+    "show_someone",
+    "Grown-up prompt before the science box (N r2 #25)"
+   ],
+   "optional": [
+    "9-12 CER prompt beside the diagrams (holds the G r1 #26 fix: keep it)",
+    "fx-FL-1-1: the skater / spin-keeps-the-tunnel-open sentence was cut for room (optional, lowest priority)"
+   ]
+  },
+  "12": {
+   "required": [
+    "4 everyday tiles (no claim that a swirl drains a sink or bath faster)",
+    "activity K: colour the kitchen scene (Signora Rosa, the grown-up, beside Teo within reach; Teo holds the bottles by the necks over the left basin of the kitchen sink; plughole tornado in the right basin; no bath; fx-FL-1-4, F r4 #1)",
+    "credit"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "HOLE_D (10.0 mm as built, cad/fl_1.py; unchanged from the plan)",
+   "used_in": [
+    "cad/oracle.json",
+    "expected.md",
+    "model.py hole_d_mm",
+    "p11 science figure",
+    "p2 expect line (Grown-up check; was p8 until pr-FL-1)",
+    "spec 6, 8, 13"
+   ]
+  },
+  {
+   "quantity": "thread clearance S / M / L (+0.30 / +0.50 / +0.70 mm diametral, +0.15 bought-object compensation; grooves 27.85 / 28.05 / 28.25 mm)",
+   "used_in": [
+    "p2 test fit",
+    "p8 fix box",
+    "print_notes Fits table",
+    "spec 6, 7"
+   ]
+  },
+  {
+   "quantity": "connector size (36 x 36 x 40.5 mm as built; S 40.3, L 40.8)",
+   "used_in": [
+    "A1 mini line",
+    "p2 tile",
+    "p6 step figures",
+    "spec 7",
+    "spec 8, 9 (>= 30 mm)"
+   ]
+  },
+  {
+   "quantity": "check_mesh.json grams and hours (as built: 12.7 g, 0.51 h, 1 plate; model estimate)",
+   "used_in": [
+    "p1 facts",
+    "p2 printed line",
+    "spec front matter",
+    "premise header"
+   ]
+  },
+  {
+   "quantity": "model t_swirl_p05/p95, t_noswirl_p05 (cad/oracle.json: 13.7 / 25.3 / 34.5 s)",
+   "used_in": [
+    "p2 expect line (Grown-up check; was p8 until pr-FL-1)",
+    "spec 6, 13",
+    "measurements"
+   ]
+  },
+  {
+   "quantity": "Mira's numbers (41, 38, 44 -> 41 s; 17, 15, 19 -> 17 s)",
+   "used_in": [
+    "GUIDANCE 4 (no-swirl row)",
+    "p8 worked example (no-swirl row only)",
+    "p10",
+    "premise"
+   ]
+  },
+  {
+   "quantity": "5 circles",
+   "used_in": [
+    "p7 Try it",
+    "p8 fix box",
+    "p11 Try this too (1, 3 or 5)"
+   ]
+  },
+  {
+   "quantity": "2-minute stop rule (120+)",
+   "used_in": [
+    "p7",
+    "p8 table",
+    "spec 6"
+   ]
+  },
+  {
+   "quantity": "neck: PCO 1881 only (pitch 2.7 mm); PCO 1810 does not fit",
+   "used_in": [
+    "p2 test fit",
+    "p8 fix box (same neck)",
+    "home needed row (the same neck)",
+    "spec 6, 7",
+    "print_notes Fits table"
+   ]
+  },
+  {
+   "quantity": "tape: stretchy plastic electrical (PVC) tape, about 60 cm; two turns per thread, two new turns for a drip",
+   "used_in": [
+    "p2 Needed row",
+    "p2 kit strip label",
+    "p2 test fit",
+    "p6 Parts line and steps 2, 4",
+    "p8 fix box (Drips?)",
+    "spec 7, 8",
+    "print_notes Fits, tape check, Needs a human"
+   ]
+  },
+  {
+   "quantity": "difficulty 2 (P5.5; orchestrator decision r1)",
+   "used_in": [
+    "spec front matter, 2, 3",
+    "story.md front matter",
+    "p1 facts strip (make_comic.facts)",
+    "content/map/stations.yaml, design/JOURNEY.md, release/INDEX.md (orchestrator)"
+   ]
+  }
+ ],
+ "glossary": {
+  "connector": [
+   "joiner",
+   "coupler",
+   "adapter",
+   "adaptor"
+  ],
+  "swirl": [
+   "twirl",
+   "stir",
+   "whirl it",
+   "spin it"
+  ],
+  "tornado": [
+   "vortex",
+   "whirlpool",
+   "twister",
+   "whirl"
+  ],
+  "air tunnel": [
+   "air core",
+   "chimney",
+   "air pipe"
+  ],
+  "try": [
+   "trial",
+   "attempt"
+  ],
+  "middle value": [
+   "average",
+   "the mean",
+   "median"
+  ],
+  "flip": [
+   "invert",
+   "turn upside down"
+  ],
+  "hole": [
+   "opening",
+   "orifice",
+   "gap"
+  ]
+ },
+ "glossary_note": "Banned words are checked on every page but p2. 'air tunnel' and 'tornado' (as a shape with a tunnel) appear only from p9. Page 12's rotation wording 'plughole whirl' (design/PAGE12_ROTATION.md) becomes 'the tornado at the plughole'. 'Tunnel' itself is a mechanism token before p9.",
+ "adult_prep": [
+  {
+   "id": "rinse_bottles",
+   "when": "any day before the session (5 min)",
+   "regex": "(?i)Rinse two plastic bottles"
+  },
+  {
+   "id": "print",
+   "when": "the day before",
+   "regex": "(?i)in a ventilated room"
+  },
+  {
+   "id": "clear_prints",
+   "when": "after printing, before the session",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing, so a reprint is done before session day (2 min: screw connector M on, then join both bottles with a little water and flip once over the sink)",
+   "regex": "(?i)Test fit \\(2 min"
+  },
+  {
+   "id": "sink",
+   "when": "on the day (1 min): clear the sink",
+   "regex": "(?i)Over the sink"
+  },
+  {
+   "id": "pause_point",
+   "when": "during the session",
+   "regex": "(?i)Need a pause\\?"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential:"
+  },
+  {
+   "id": "keep_parts",
+   "when": "after the session",
+   "regex": "(?i)Clean-up and keep:"
+  }
+ ],
+ "adult_prep_note": "Stage 2A adds every 'After printing' action from print_notes.md here and in the p2 Grown-up check.",
+ "science_statements": [
+  {
+   "id": "why_glug",
+   "text": "Without a swirl, water and air take turns at the hole.",
+   "true_for": [
+    "no_swirl (joined bottles)",
+    "Rosa's upturned bottle, no swirl"
+   ],
+   "false_for": [
+    "swirl, once the tornado has formed"
+   ],
+   "page": [
+    9,
+    11
+   ],
+   "note": "stage-1 text had a trailing ': glug, glug' (13 words > 12); the diagram carries the 'glug, glug' label"
+  },
+  {
+   "id": "why_swirl",
+   "text": "With a tornado, water goes down while air comes up the middle.",
+   "true_for": [
+    "swirl with a tornado, either way round (joined bottles)",
+    "Try this too: 1, 3 or 5 circles whenever a tornado forms",
+    "Rosa's bottle with a swirl"
+   ],
+   "false_for": [
+    "no_swirl"
+   ],
+   "page": [
+    9,
+    11
+   ],
+   "note": "6-8 sentence cap 12 words (BUILDER rule 10): the stage-1 text (17 words) was split by s2b-FL-1; 'while' carries 'at the same time' (false for no swirl, where they take turns); the p11 diagram labels the air tunnel; pr-FL-1 (stage 4): 'With a swirl' -> 'With a tornado', because the p11 Try this too (1, 3 or 5 circles) asks whether a tornado starts, and the swirl sentence was false for a weak swirl that gives none (BUILDER rule 18); 12 words, FK 3.0 on p11"
+  },
+  {
+   "id": "why_both_9_12",
+   "text": "Water can only leave the top bottle as fast as air gets in.",
+   "true_for": [
+    "joined bottles, both ways",
+    "Rosa's upturned bottle"
+   ],
+   "false_for": [
+    "an open bath or sink (air reaches the top surface; page 12 must not say a swirl drains a bath faster)"
+   ],
+   "page": [
+    11
+   ]
+  },
+  {
+   "id": "spin_up_9_12",
+   "text": "Water spins faster as it moves in towards the hole.",
+   "true_for": [
+    "swirl"
+   ],
+   "false_for": [
+    "no_swirl (no spin to start with)"
+   ],
+   "page": [
+    11
+   ]
+  },
+  {
+   "id": "direction_9_12",
+   "text": "Either way round, a swirl makes a tornado; the way round does not change the time here.",
+   "true_for": [
+    "swirl clockwise",
+    "swirl anticlockwise"
+   ],
+   "false_for": [],
+   "page": [
+    2
+   ],
+   "note": "Try this too (9-12); a bottle this size is far too small for the Earth's turning to matter; s2b-FL-1: moved from p11 child text to the p8 Grown-up line, because printing it next to the 9-12 Try this too would give its result before the child predicts; pr-FL-1: p8 -> p2 Grown-up check (the 9-12 child writes on page 8)"
+  }
+ ],
+ "contract_log": [
+  {
+   "utc": "2026-11-27",
+   "who": "s1-FL-1",
+   "what": "first contract, from the stage-1 spec"
+  },
+  {
+   "utc": "2026-11-27T07:48:40Z",
+   "who": "s2b-FL-1",
+   "what": "science_statements why_glug and why_swirl shortened to <= 12 words (6-8 sentence cap); direction_9_12 page 11 -> 8 (Grown-up line), so the 9-12 Try this too is not answered before the child predicts"
+  },
+  {
+   "utc": "2026-11-27T07:55:47Z",
+   "who": "s2a-FL-1",
+   "what": "as-built CAD: parts/variants unchanged in names and counts (connector_M x1; connector_S, connector_L x0); size 36 x 36 x 40.5 (was ~36 x 46), 12.7 g / 0.51 h model estimate (was 22 g / 1.2 h); mark is a debossed letter (was 'raised'); fits PCO 1881 neck only; oracle.json computes t_swirl_p05/p95 and t_noswirl_p05 from model.py with the CAD HOLE_D"
+  },
+  {
+   "utc": "2026-11-27T08:31:49Z",
+   "who": "s3-FL-1",
+   "what": "stage 3 reconciliation with the as-built CAD (no contract field changed except this log): script.md placeholders filled (oracle 13.7/25.3/34.5 s -> 14/25/35; mesh 12.7 g, 0.51 h; bed_220mm/ 1 plate, bed_180mm/ for the A1 mini, fit_variants.3mf); p2 Needed row says 'fizzy-drink bottles ... the same 28 mm neck' and the printed line 'It fits the common 28 mm fizzy-drink neck' (connector fits PCO 1881 only; print_notes say how to check); no script line, caption or figure says the lip seats on the wall (the stop is the thread on the 40-degree cone, the seal is the tape wrap); spec 9 size line set to the as-built 36 x 36 x 40.5 mm. required_lines unchanged (no line moved page). Details: scratch/FL-1/stage3_notes.md"
+  },
+  {
+   "utc": "2026-11-27",
+   "who": "pr-FL-1",
+   "what": "stage-4 pre-review: why_swirl text 'With a swirl' -> 'With a tornado' (p9 caption, p11 science; true for every Try-this-too variant); expect line and direction_9_12 moved from the p8 Grown-up box to the p2 Grown-up check (required_lines expect page 8 -> 2, page_plan 2/8), so the 9-12 child who writes the guess on page 8 does not see the expected times or the Try-this-too result; p11 9-12 Try this too back in the standard tbubble markup. Details: judges/logs/FL-1/prereview.md"
+  },
+  {
+   "utc": "2026-11-27",
+   "who": "fx-FL-1-1",
+   "what": "round-1 fixes: home kit (fizzy-drink bottles with the PCO 1881 neck, stretchy plastic electrical tape about 60 cm, food colouring 2 drops, jug fallback), failure_rows no_tornado/drips/wont_screw recoveries, next_pull wording, page_plan 2 and 11, depends_on tape and difficulty, 30 regression-ledger required_lines (fx1_*). Figure manifest rules: step-2/4 small whole bottle + zoom circle and '2 turns' (never xN); try-2 inset is the axial section with a 'hole' leader; try-6 orbit arrow and five loop marks; every step number a Sun circle (figures.json notes). CAD: lip seat on the cone not possible within the 42 deg print limit (fl_1.lip_seat_check), tape stays the seal."
+  },
+  "fx-FL-1-2 (2026-11-27): judge round 2 fixes; recall reworded (E r2 #20); fx1_spin_check now the 'Start counting now' start (K r2 #4); failure_rows stall/drips/wont_screw/times_differ updated; tape is a top-up; 16 regression lines fx2_* and figure_rules added.",
+  "fx-FL-1-3 (2026-11-27): failure row reset_stuck added (K r3 #2); regression ledger fx3_* lines and figure rules added for K r3 #1/#2, D r3 #3-#6, N r3 #11, B r3 #8 and the R1 pre-check fixes",
+  "fx-FL-1-4 (2026-11-27): rework pass 1 after round 4: page-12 scene moved to the kitchen sink (F r4 #1); required_lines fx1_caps_away/fx1_drips_row/fx1_neck_check_p8 reworded (K r4 #5/#6); ledger fx4_* lines and figure_rules fx4_p12_sink, fx4_p4_tail, fx4_p9_leader added",
+  "fx-FL-1-5 (2026-11-27): rework pass 2 after round 5: page-4 panel 1 Coil on the pot rim, 17 mm symbol, clear of the motion lines and tails; Ines's bubble below her face (D r5 #1); page-12 Teo on a step stool in front of the sink at child height, bottles held over the left basin, Pia inside the frame (D r5 #2); figure_rules fx2_p12_grownup and fx4_p4_tail updated, fx5_p4_coil and fx5_p12_child_height added",
+  "fx-FL-1-6 (2026-11-27): rework pass 3 after round 6: page-12 step stool removed, Teo on the floor at a lower worktop (F r6 #1); page-10 panel 20 Signora Ines beside Teo at the rain barrel (F r6 #2); figure_rules fx5_p12_child_height -> fx6_p12_floor, fx6_p10_barrel_grownup added"
+ ],
+ "figure_rules": [
+  {
+   "id": "fx2_p12_grownup",
+   "file": "content/FL-1/illustrations/activity.svg",
+   "rule": "a rosa-* <use> is in the scene within 30 mm of Teo, and the joined pair's x lies over the kitchen sink's left basin (between its ends), held at the necks at the basin opening with the lower bottle down in the basin (never standing on the worktop); asserted in make_comic.activity() (fx-FL-1-4: was the bath; fx-FL-1-5: held over the basin)",
+   "why": "F r2 #1"
+  },
+  {
+   "id": "fx2_try6_no_cloud",
+   "file": "content/FL-1/illustrations/try-6.svg",
+   "rule": "no '?' cloud; two ghost positions of the top bottle (opacity 0.3) and the crossed-out twist icon",
+   "why": "D r2 #6"
+  },
+  {
+   "id": "fx2_connector_scale",
+   "file": "content/FL-1/illustrations/make_comic.py",
+   "rule": "comic connector() scale equals the bottles' scale in its panel (0.11 on p4, 0.115 on p9), in a character's hand",
+   "why": "Q r2 #10, #11"
+  },
+  {
+   "id": "fx2_rosa_holds",
+   "file": "content/FL-1/illustrations/make_comic.py",
+   "rule": "every big_bottle() in a Rosa panel is placed from hand_at(rosa ...) and drawn with fist()",
+   "why": "D r2 #8"
+  },
+  {
+   "id": "fx2_air_red",
+   "file": "content/FL-1/illustrations",
+   "rule": "'air moving up' arrows are CORAL on p9 (hole_closeup), p11 (why-glug, why-tornado) and the map stamp; water arrows SKY",
+   "why": "D r2 #9"
+  },
+  {
+   "id": "fx3_guess_swirl",
+   "file": "content/FL-1/illustrations/guess-*.svg",
+   "rule": "A and B: the pair carries the swirl sign (flat orbit arc_arrow round the top bottle's top end); C: pair without the sign '=' pair with it; the hare has no speed lines",
+   "why": "D r3 #3"
+  },
+  {
+   "id": "fx3_ring_on_word",
+   "file": "content/FL-1/illustrations/make_comic.py logbook(), make_figs.py mira_log()",
+   "rule": "the red middle-value ring is centred on the circled word from figlib.text_w (font advance widths), with air (tspan dx) on both sides so it clears the commas; never a typed x",
+   "why": "D r3 #4"
+  },
+  {
+   "id": "fx3_p12_tornadoes",
+   "file": "content/FL-1/illustrations/activity.svg",
+   "rule": "the plughole tornado is drawn on the water surface inside the right basin of the kitchen sink; Teo's pair is >= 42 mm tall with the tornado in the top bottle; asserted in make_comic.activity() (fx-FL-1-4: was the bath)",
+   "why": "D r3 #5"
+  },
+  {
+   "id": "fx3_p4_no_think_marks",
+   "file": "content/FL-1/illustrations/comic-2.svg",
+   "rule": "panel 2 uses stand poses for Pia and Mira (no think-pose '?' marks clipped by hair or the panel edge)",
+   "why": "D r3 #6"
+  },
+  {
+   "id": "fx3_logbook_13pt",
+   "file": "content/FL-1/illustrations/make_comic.py",
+   "rule": "words on Logbook cards in the comic are LOG_FS = 4.6 mm (13.0 pt) or more at master scale; the card is sized from its longest line",
+   "why": "precheck comic (retro R1, BUILDER 1.6)"
+  },
+  {
+   "id": "fx3_tape_band",
+   "file": "content/FL-1/illustrations/figlib.py tape_wrap()",
+   "rule": "the tape is one band TAPE_W = 19 mm wide (the top-up roll), top edge 0.4 mm below the rim, following the neck outline; the zoom shows the open mouth above it",
+   "why": "K r3 #1"
+  },
+  {
+   "id": "fx4_p12_sink",
+   "file": "content/FL-1/illustrations/activity.svg",
+   "rule": "the page-12 scene is at a kitchen sink (two basins, worktop, cupboard front); no bath and no water deeper than a basin; asserted in make_comic.activity()",
+   "why": "F r4 #1"
+  },
+  {
+   "id": "fx4_p4_tail",
+   "file": "content/FL-1/illustrations/comic-2.svg",
+   "rule": "panel 5: Ines's bubble tail ends beside her mouth (tail lint <= 0.9 face radii); Coil sits on the plant pot's rim, clear of both tails and of the motion lines (fx-FL-1-5); Teo's bubble is higher, so it reads first",
+   "why": "D r4 #7"
+  },
+  {
+   "id": "fx4_p9_leader",
+   "file": "content/FL-1/illustrations/comic-4.svg",
+   "rule": "panel 15: the air-bubble zoom ring has a dashed leader from the connector of a small joined pair (top bottle full, held by Pia) to the ring, like every other zoom",
+   "why": "D r4 #8"
+  },
+  {
+   "id": "fx5_p4_coil",
+   "file": "content/FL-1/illustrations/comic-2.svg",
+   "rule": "panel 5: coil-idle sits on the plant pot's rim (base = bg-humroom pot rim, y 45 x 129/124), symbol h >= 17 (about 13 mm drawn), with no stroke, tail or bubble crossing it; the motion lines sit beside Teo's hands",
+   "why": "D r5 #1"
+  },
+  {
+   "id": "fx6_p12_floor",
+   "file": "content/FL-1/illustrations/activity.svg",
+   "rule": "no step stool or step anywhere in the scene: Teo stands with both feet on the floor in front of the sink unit, at child height (his head lower than Signora Rosa's), holding the joined bottles by the necks over the left basin (worktop rim 72, cupboard to the floor); Pia is fully inside the frame with her hearing aid drawn; asserted in make_comic.activity() (fx-FL-1-5 was a stool; fx-FL-1-6 removed it)",
+   "why": "D r5 #2, F r5 #13, F r6 #1"
+  },
+  {
+   "id": "fx6_p10_barrel_grownup",
+   "file": "content/FL-1/illustrations/comic-5.svg",
+   "rule": "panel 20 (Next time: the rain barrel): a grown-up (ines-* or rosa-* <use>) stands right beside Teo at the barrel, face within 30 mm of his; asserted in make_comic.py after panel 20",
+   "why": "F r6 #2"
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "zero": 0,
+ "d45_lo": 2.85,
+ "d45_hi": 6.84,
+ "d_other_lo": 1.33,
+ "d_other_hi": 3.84,
+ "ratio_45_75": 2.08,
+ "open_nose_max": 0.84,
+ "lane_len": 12,
+ "strip": 100.0,
+ "named_zero": "the launch line: a strip of tape across the ground; the bottle's front touches it; every distance is from the launch line to the rocket's nose where it stops (the marker's front edge); 9-12 heels on the line",
+ "story_numbers_from_launch_line_m": {
+  "d10_nominal": 2.53,
+  "d45_nominal": 4.55,
+  "d75_nominal": 2.18,
+  "d10_p05_p95": [
+   1.75,
+   3.84
+  ],
+  "d45_p05_p95": [
+   2.85,
+   6.84
+  ],
+  "d75_p05_p95": [
+   1.33,
+   3.31
+  ],
+  "story_circles_drawn": {
+   "near": 1.5,
+   "middle": 2.5,
+   "far": 4.5
+  },
+  "open_nose_top45": [
+   0.12,
+   0.84
+  ],
+  "farthest_any_home": 11.46,
+  "lane_len": 12,
+  "lane_width": 3,
+  "bottle_height_0.17_m": {
+   "top_10": 2.45,
+   "top_45": 4.52,
+   "top_75": 2.18
+  },
+  "bottle_height_0.23_m": {
+   "top_10": 2.6,
+   "top_45": 4.57,
+   "top_75": 2.19
+  },
+  "order_nominal": [
+   "top_45",
+   "top_10",
+   "top_75"
+  ]
+ },
+ "flight": {
+  "top_10": {
+   "time_s": 0.37,
+   "apex_m": 0.3,
+   "forward_launch_speed_m_s": 6.7
+  },
+  "top_45": {
+   "time_s": 1.01,
+   "apex_m": 1.38,
+   "forward_launch_speed_m_s": 4.8
+  },
+  "top_75": {
+   "time_s": 1.34,
+   "apex_m": 2.35,
+   "forward_launch_speed_m_s": 1.8
+  }
+ },
+ "apex_top75_most_powerful_corner_leaning_6deg_m": 5.87,
+ "planned_model_for_comparison": {
+  "top_10": {
+   "nominal": 2.52,
+   "p05": 1.74,
+   "p95": 3.83
+  },
+  "top_45": {
+   "nominal": 4.53,
+   "p05": 2.84,
+   "p95": 6.83
+  },
+  "top_75": {
+   "nominal": 2.17,
+   "p05": 1.33,
+   "p95": 3.3
+  }
+ },
+ "cad": {
+  "straw_out_mm": 75.0,
+  "socket_depth_mm": 15.0,
+  "socket_d_mm": {
+   "M": 7.05,
+   "L": 7.2
+  },
+  "straw_od_id_mm": [
+   7.0,
+   4.0
+  ],
+  "former_d_mm": 8.0,
+  "rocket_len_closed_open_mm": [
+   85.0,
+   100.0
+  ],
+  "rocket_od_mm": 8.4,
+  "head_d_h_mm": [
+   32.0,
+   18.0
+  ],
+  "cone_mm": [
+   17.5,
+   24.0,
+   20.0
+  ],
+  "taper_half_angle_deg": 9.23,
+  "lip_below_head_mm_pco1881": 6.95,
+  "straw_tip_lane_mm_bottle_0.20": {
+   "top_10": [
+    56.9,
+    0.0,
+    230.0
+   ],
+   "top_45": [
+    33.0,
+    0.0,
+    274.5
+   ],
+   "top_75": [
+    -6.6,
+    0.0,
+    295.9
+   ]
+  },
+  "model_inputs_as_built": {
+   "top_10": {
+    "tube_free_m": 0.075,
+    "head_m": 0.017,
+    "bottle_r_m": 0.017
+   },
+   "top_45": {
+    "tube_free_m": 0.075,
+    "head_m": 0.0215,
+    "bottle_r_m": 0.02
+   },
+   "top_75": {
+    "tube_free_m": 0.075,
+    "head_m": 0.0235,
+    "bottle_r_m": 0.026
+   }
+  }
+ },
+ "profile_launch": [
+  "bottle on the launch line, arrow down the lane",
+  "rocket slid on until it stops on the facet",
+  "'Lane clear?' 'Clear!'",
+  "one quick two-hand squeeze",
+  "hands off",
+  "walk to the nose, marker"
+ ],
+ "variants": [
+  {
+   "id": "l_tops",
+   "what": "socket 7.20 instead of 7.05 (+0.15); letter L on the cone's tip",
+   "files": [
+    "top_10_L",
+    "top_45_L",
+    "top_75_L"
+   ],
+   "help_row": "straw_fit",
+   "route": "test fit right after printing, or help row 'Straw loose, or won't go into its top': tight -> stop, never force; a grown-up prints the L tops"
+  },
+  {
+   "id": "tape_straw",
+   "what": "one layer of tape round the straw's end (+0.10 on the diameter)",
+   "files": [],
+   "help_row": "straw_fit",
+   "route": "help row 'Straw loose': a grown-up wraps one layer of tape round its end"
+  },
+  {
+   "id": "tape_cone",
+   "what": "one layer of tape round the cone (+0.10 on the diameter; moves the wedge line about 0.15 mm up)",
+   "files": [],
+   "help_row": "hiss",
+   "route": "help row 'Air hisses at the top, or the top slips out': push in with a twist; still loose: a grown-up wraps one layer of tape round the cone"
+  },
+  {
+   "id": "new_rocket_looser",
+   "what": "a new rocket rolled a little looser on the same former (no printed variant)",
+   "files": [],
+   "help_row": "tight_roll",
+   "route": "help row 'Rocket won't slide onto the straw'"
+  }
+ ],
+ "science_truth_table": {
+  "why_push": {
+   "top_10": true,
+   "top_45": true,
+   "top_75": true,
+   "open_nose": false,
+   "note": "with the nose closed the rocket's back end on the facet and the closed nose make the air push it; open, the air leaves through the front"
+  },
+  "why_10": {
+   "top_10": "flight 0.37 s, shortest of the three"
+  },
+  "why_75": {
+   "top_75": "flight 1.34 s (longest); forward launch speed 1.8 m/s against 6.7 (top 10)"
+  },
+  "why_45": {
+   "top_45": "farthest of the three: 4.55 m against 2.53 / 2.18 m"
+  },
+  "why_68": {
+   "top_45": true
+  },
+  "same_squeeze": {
+   "top_10": true,
+   "top_45": true,
+   "top_75": true,
+   "open_nose": true
+  }
+ },
+ "_note": "model estimate: experiments/DY-1/model.py with the CAD's straw-tip positions (socket entry E, 75 mm out, the PCO 1881 bore setting the wedge line); same seed and spread as tools/expect.py. Distances from the launch line. Not bench-tested."
+}

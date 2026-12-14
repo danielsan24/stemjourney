@@ -1,0 +1,46 @@
+# Pass lines of every judge. PROTECTED FILE: a pull request that changes it fails the gate
+# (tools/gate.py, PROTECTED) unless the maintainer merges it with review.
+# Every line is copied from a rubric; the sentence it comes from is quoted in the comment above it.
+# Read by tools/gate.py. Skills quote these lines and name this file; they never type a line by hand.
+
+english:
+  panel: [F, L, K, D, M, Q, A, R, B, E, H, G, C, N, P]   # tools/judge_plan.py PANEL
+  # judges/JUDGES.md "Pass rule": "Every judge scores 4 or 5, and judges F (Safety) and L (Licence)
+  # are checklists that must score 5." ... "A missing verdict is "not run", never a pass."
+  default: 4
+  # judges/JUDGES.md "Pass rule": "F and L at 5 are never waived."
+  checklist: {F: 5, L: 5}
+  # judges/JUDGES.md "Pass rule" (HUMAN_DIRECTIVES 27): "judges C, D, E, H and P pass at 3 or more."
+  # "... a row of theirs that is about safety or a wrong instruction is blocking whatever the score."
+  advisory: {C: 3, D: 3, E: 3, H: 3, P: 3}
+  # The same paragraph: "K, M, Q, A, R, B, N and G still need 4."
+  # tools/judge_plan.py LEGACY: the nine booklets passed under the old rule keep 4 for every judge.
+  legacy_all_at_4: [MS-1, MC-1, MC-2, MA-1, MC-3, MA-2, FL-1, FL-2, FL-3]
+  # judges/JUDGES.md "Rounds" (HUMAN_DIRECTIVES 26): "at most **3 rounds**, no rework cycle."
+  # The lines below it ("An item gets at most **4 rounds**") stay true for the nine legacy booklets.
+  max_rounds: 3
+  max_rounds_legacy: 4
+  # judges/JUDGES.md "Rounds": "After fixes, re-run the judges below the pass line plus F and L."
+  always_rerun: [F, L]
+  # judges/JUDGES.md "Rounds": "when F and L are at 5, no judge is under 3 and at most 4 judges are at 3,
+  # the episode is closed by one fixer pass, F and L once more, and one closing checker
+  # (experiments/CLOSING_CHECK_BRIEF.md) who confirms every blocking row".
+  # tools/judge_plan.py --decide: CLOSING CHECK only after round 2 or later (rs[-1] >= 2), MAX_AT_3 = 4.
+  # experiments/CLOSING_CHECK_BRIEF.md: the result line is "CLOSING CHECK: PASS".
+  closing_check:
+    min_round: 2
+    max_judges_at_3: 4
+    floor: 3
+    checklist_must_be: 5
+    not_for: legacy_all_at_4     # tools/judge_plan.py passed(): LEGACY booklets need 4 everywhere
+
+localized:
+  # judges/JUDGES_L10N.md "Pass rule": "T, E, N, R (and D, Q when they run) score 4 or 5, and F is 5."
+  bilingual: {T: 4, E: 4, N: 4, R: 4, D: 4, Q: 4, F: 5}
+  full: {T: 4, E: 4, N: 4, R: 4, D: 4, Q: 4, F: 5}
+  # judges/JUDGES_L10N.md "Variant editions (en-US)": "Pass rule: T and R score 4 or 5, F is 5"
+  variant: {T: 4, R: 4, F: 5}
+  # judges/JUDGES_L10N.md "Pass rule": "at most 5 rounds, then HELD for that locale"; en-US: "at most 5 rounds"
+  max_rounds: 5
+  # No closing check exists for a locale (JUDGES_L10N.md has none): every judge must reach its line.
+  always_rerun: [F]

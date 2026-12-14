@@ -1,0 +1,382 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "DY-3",
+  "total_grams": 58.0,
+  "total_hours": 1.92,
+  "plates": 2,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 2,
+   "total_hours": 1.92,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "chassis",
+    15.0
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/DY-3/cad/out/chassis.stl",
+   "faces": 1930,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 19.868,
+   "area_mm2": 16595.9,
+   "bodies": 1,
+   "bbox_mm": [
+    150.0,
+    58.0,
+    16.0
+   ],
+   "overhang_area_mm2": 30.023335323117077,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.83,
+    "p01_mm": 0.72,
+    "min_mm": 0.45,
+    "median_mm": 4.8
+   },
+   "est_grams": 18.9,
+   "est_hours": 0.63,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     150.0,
+     58.0
+    ],
+    "height_mm": 16.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 15.0,
+     "y": 61.0,
+     "z": 164.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-3/cad/out/chassis_L.stl",
+   "faces": 1810,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 20.267,
+   "area_mm2": 16784.3,
+   "bodies": 1,
+   "bbox_mm": [
+    150.0,
+    58.0,
+    16.0
+   ],
+   "overhang_area_mm2": 30.023335323117077,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 2.02,
+    "p01_mm": 1.5,
+    "min_mm": 0.85,
+    "median_mm": 7.4
+   },
+   "est_grams": 19.2,
+   "est_hours": 0.64,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     150.0,
+     58.0
+    ],
+    "height_mm": 16.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 15.0,
+     "y": 61.0,
+     "z": 164.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-3/cad/out/chassis_S.stl",
+   "faces": 2242,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 19.477,
+   "area_mm2": 16391.9,
+   "bodies": 1,
+   "bbox_mm": [
+    150.0,
+    58.0,
+    16.0
+   ],
+   "overhang_area_mm2": 30.023335323117077,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.68,
+    "p01_mm": 0.47,
+    "min_mm": 0.11,
+    "median_mm": 4.8
+   },
+   "est_grams": 18.7,
+   "est_hours": 0.62,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     150.0,
+     58.0
+    ],
+    "height_mm": 16.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 15.0,
+     "y": 61.0,
+     "z": 164.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-3/cad/out/gauge.stl",
+   "faces": 1232,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 3.865,
+   "area_mm2": 3683.0,
+   "bodies": 1,
+   "bbox_mm": [
+    125.0,
+    45.0,
+    3.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.32,
+    "p01_mm": 1.14,
+    "min_mm": 0.23,
+    "median_mm": 2.4
+   },
+   "est_grams": 4.1,
+   "est_hours": 0.21,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     125.0,
+     45.0
+    ],
+    "height_mm": 3.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 27.5,
+     "y": 67.5,
+     "z": 177.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-3/cad/out/hook_collar.stl",
+   "faces": 1774,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 1.741,
+   "area_mm2": 2164.3,
+   "bodies": 1,
+   "bbox_mm": [
+    32.0,
+    31.72,
+    12.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.6,
+    "p01_mm": 1.53,
+    "min_mm": 0.56,
+    "median_mm": 2.07
+   },
+   "est_grams": 2.2,
+   "est_hours": 0.16,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     32.0,
+     31.72
+    ],
+    "height_mm": 12.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 74.0,
+     "y": 74.14,
+     "z": 168.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-3/cad/out/wheel.stl",
+   "faces": 2468,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 4.178,
+   "area_mm2": 4753.7,
+   "bodies": 1,
+   "bbox_mm": [
+    59.96,
+    59.98,
+    15.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.6,
+    "p01_mm": 1.59,
+    "min_mm": 0.56,
+    "median_mm": 3.0
+   },
+   "est_grams": 5.0,
+   "est_hours": 0.24,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 4,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     59.96,
+     59.98
+    ],
+    "height_mm": 15.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 60.02,
+     "y": 60.01,
+     "z": 165.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY-3/cad/out/wheel_big.stl",
+   "faces": 2474,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 5.308,
+   "area_mm2": 6011.5,
+   "bodies": 1,
+   "bbox_mm": [
+    75.95,
+    75.98,
+    15.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.6,
+    "p01_mm": 1.59,
+    "min_mm": 0.56,
+    "median_mm": 2.99
+   },
+   "est_grams": 6.4,
+   "est_hours": 0.28,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 2,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     75.95,
+     75.98
+    ],
+    "height_mm": 15.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 52.02,
+     "y": 52.01,
+     "z": 165.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

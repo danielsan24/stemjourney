@@ -1,0 +1,28 @@
+{
+ "judge": "R",
+ "item": "LO-2",
+ "round": 2,
+ "score": 4,
+ "carried_from_round": 1,
+ "evidence": [
+  "R5.1: templates/booklet-base.css html 12pt/line-height 1.38, tables, fix boxes, kit and .reader 11pt; booklet-a4.css @page margins 14/14/16/14 mm (>=10). Body text on page-2.png to page-14.png reads at >=11 pt; only the page number (9pt) and the credit line on page-14.png (10pt) are smaller, neither is body text.",
+  "R5.2: greyscale-safe. The tag code is dark vs light filled circles (page-4.png, page-5.png, page-9.png, page-10.png, page-12.png, page-13.png), which survive desaturation and are doubled by the text 'dark = 1, light = 0' and the 1 0 1 1 digits. Guess cards on page-6.png/page-8.png differ in colour (red 1/4 turns, blue 8 turns) but each carries a count of turn icons and a bold label. Red rings on page-8.png, page-11.png, page-12.png only highlight; the digits carry the meaning. Wheel identity is by number and position (page-8.png map 1-4 + 'you' arrow; page-13.png), never by colour.",
+  "R5.3: left-aligned ragged-right text in a plain sans-serif (Avenir Next/Helvetica) on every text page (page-2.png, page-3.png, page-7.png to page-10.png, page-13.png, page-14.png); no italic or all-caps paragraphs (caps only on short labels such as 'GROWN-UP READS'); comic bubbles and captions sit on plain white/cream fields, never over busy art (page-4.png, page-5.png, page-6.png, page-11.png, page-12.png). The adult boxes use line-height 1.36 (base.css .page.bom:where(.adult)), slightly under 1.4: polish only.",
+  "R5.4: band 9-12 only (spec §1). Fine-motor demands are modest: drop four 43 mm wheels on pins and turn a 30 mm grooved knob. Alternatives are printed: page-3.png 'A child who cannot hold and turn at once turns the knob while you hold the base' and 'A child who cannot write says each 0 and 1, and you write it'; page-7.png 'Hard to line up? Your grown-up sets it'; tape and pencil-lead fixes are adult jobs (page-7.png).",
+  "R5.5: page-2.png Needed only a pencil and one sheet of paper, Top-up none, colouring 'or say it'; page-3.png moves the story's roof terrace indoors ('work at a table indoors; on a roof or balcony, only with a grown-up and away from the railing'). No garden, car or purchase is required; the car's distance counter on page-14.png is an everyday example, not a requirement.",
+  "R5.6: Who's who strip page-2.png (Mira, Teo, Pia, Coil, Signora Ines, Signora Rosa) shows varied skin tones, hair, ages (children, two older women) and roles; every child guesses, turns and reads as an ordinary participant (page-6.png, page-11.png, page-12.png); no token appearance and no disability as a plot problem. Cover page-1.png shows the full cast.",
+  "Plain English (HUMAN_DIRECTIVES 12, judged by R for non-native readers and translation): page-11.png panel 4 'Not one slower. Good wrong guess!' answers a guess nobody made in the comic (no panel states 'each wheel is one slower') and 'Good wrong guess' is an idiom-like set-up-less line; page-4.png panel 4 caption 'How can wheels that only show 0 and 1 count?' presents 0/1 wheels before any wheel showing 0 or 1 has been shown (they first appear on page-5.png panel 3), and 'Which wheels? No numbers!' is ambiguous; page-14.png heading 'Counting by twos in everyday life' means 2, 4, 6... in ordinary English and translates wrongly for this binary content.",
+  "No 'like in adventure N' back-reference: the recall on page-5.png restates the idea in one sentence ('At every pin on the lentil board... It went one of two ways')."
+ ],
+ "blocking_fixes": [
+  "content/LO-2/story.md, page 11 panel 4 (dist/preview/LO-2/page-11.png): replace Mira's 'Not one slower. Good wrong guess!' with a plain line that states the idea, e.g. 'Not one turn slower: two times slower.' (or show the 'one slower' guess in an earlier bubble so the reply has a set-up).",
+  "content/LO-2/story.md, page 4 panel 4 caption (dist/preview/LO-2/page-4.png): the caption 'How can wheels that only show 0 and 1 count?' comes before any 0/1 wheel is shown; move this question to page 5 after panel 3 (where 'Each wheel only says 0 or 1' is shown) and on page 4 use a plain caption about the tag, e.g. 'The tag has four circles, not numbers.'; change Teo's 'Which wheels? No numbers!' to 'Which wheels? The tag has no numbers!'.",
+  "page 14 tiles heading (content/LO-2/story.md or the page-14 life block; dist/preview/LO-2/page-14.png): rename 'Counting by twos in everyday life' to a literal title such as 'Counting with 0 and 1 in everyday life', since 'counting by twos' means 2, 4, 6 and translates wrongly."
+ ],
+ "non_blocking": [
+  "templates/booklet-base.css .page.bom:where(.adult) .box.grown-up line-height 1.36 and .box.grown-up.compact 1.25-1.28: raise to 1.4 where the page ladder allows (pages 2-3).",
+  "page-14.png Mira's Try this too refers to 'the paper wheel' that is only implied by Pia's 'Draw it on paper'; say 'the fifth wheel you drew on paper'.",
+  "page-6.png/page-8.png guess cards: red vs blue arrows are redundant with the labels; fine, but one ink colour would avoid any suggestion that colour means something."
+ ],
+ "confidence": "med"
+}

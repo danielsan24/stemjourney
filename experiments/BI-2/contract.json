@@ -1,0 +1,932 @@
+{
+ "item": "BI-2",
+ "title": "Window on a Seed",
+ "station": 28,
+ "next_station": 29,
+ "panels": 20,
+ "contract_note": "stage 1 run 7 (s1-r7-BI-2, 2026-12-11). Estimates only: no CAD, nothing bench-tested or grown; effect sizes modelled (experiments/BI-2/model.py). make_figs.py sets L10N_LABELS = True. No English words inside comic art: every word in a bubble, caption or label unit. Anything shown by colour also has a word or symbol (guess cards: arrow + word; day-marker clips: raised digits). Round-1 fix (fix-r7b-BI-2-r1): the third bean is the child's choice (upside down or on its side); the window is turned on day 5 or later, the day chosen by 9-12; grid = one line every 2 mm; pages 10 to 13 stay closed until day 7.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 410.5 mm, instructions 669.6 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "A soaked bean sends out its root first, and the root turns to grow down, whichever way the bean lies.",
+ "variable": "how the bean lies in the sealed pouch: the usual way, upside down, or on its side; one bean always goes upside down, the child chooses how the third bean lies (9-12 also: the window turned on its side, on a day they choose, day 5 or later)",
+ "explorers_question": "Which way up should a bean go into the soil?",
+ "answer": {
+  "statement": "Every bean's root comes out first and turns to grow down, whichever way the bean was placed; when the window is turned on its side, the root tip bends to grow down again within about a day. A shoot comes later and grows up.",
+  "tokens": [
+   "(?i)\\broots?\\b[^.?]{0,40}\\b(turn(s|ed)?|bend(s|ed)?|curl(s|ed)?|grow(s|ing)?|went|goes|point(s|ed)?)\\b[^.?]{0,20}\\bdown(wards?)?\\b(?!\\?)",
+   "(?i)\\b(always|every|all)\\b[^.?]{0,30}\\bdown(wards?)?\\b(?!\\?)",
+   "(?i)\\bany way up\\b",
+   "(?i)\\bit doesn't matter which way\\b",
+   "(?i)\\broot (comes|came) (out )?first\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bgravity\\b",
+   "(?i)\\bgravitrop\\w*",
+   "(?i)\\b(feels?|senses?|knows?) which way is down\\b",
+   "(?i)\\bpull(s|ed)? (it )?down\\b",
+   "(?i)\\bheavy\\b"
+  ],
+  "symbols": [
+   "result-roots",
+   "why-root",
+   "contrast-beans",
+   "logbook-filled",
+   "turned-window-after"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the set-up, the four beans placed (usual way, upside down, on the side) before any root, the sealed pouch in the frame, the day-marker clips, the empty table and the guess cards; the turned window before the next day; in the root-length diagram (step 11) only, the usual-way bean with its root hanging from the scar side, read on the left grid. Never the root of the upside-down or the on-its-side bean, never a filled table. The child finds the answer by looking each day."
+ },
+ "story_need": {
+  "problem": "Signora Rosa wants to plant beans in her pot in the courtyard, but a bean has no clear top: 'If I plant it upside down, will the root grow up into the sky?'",
+  "resolved_by": "the child's result: the upside-down bean's root turned and grew down, so a bean can go into the soil any way up",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)upside-down bean[^.]{0,60}\\b(turned|grew) down\\b",
+  "setups": [
+   {
+    "id": "no_top",
+    "regex": "(?i)which way is the top",
+    "page": 4
+   },
+   {
+    "id": "sky",
+    "regex": "(?i)into the sky",
+    "page": 4
+   },
+   {
+    "id": "upside_down_choice",
+    "regex": "(?i)one goes upside down",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "up",
+   "reason": "It starts pointing up. It will keep going!",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: up\\b"
+  },
+  {
+   "who": "mira",
+   "guess": "sideways",
+   "reason": "The paper is in the way. It will go along it.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: sideways"
+  },
+  {
+   "who": "pia",
+   "guess": "down",
+   "reason": "Plants have roots below.",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)my guess: down\\b"
+  }
+ ],
+ "recall": {
+  "sentence": "A round drop of water made salt grains look big.",
+  "regex": "(?i)drop of water[^.]{0,40}made salt grains look big"
+ },
+ "parts": [
+  {
+   "id": "frame",
+   "name": "window frame",
+   "qty": 1,
+   "role": "stand-up frame: 90 x 90 mm open window in a front plate, a pocket behind it 104 x 104 mm with 16 mm free depth for the sealed pouch (at most 100 x 100 mm), a cut grid in mm (0-90 mm, one line every 2 mm) up the left side (0 at the window's top edge) and along the bottom (0 at the left), an up arrow, a bean line 25 mm below the window's top edge; a flange on the right carries the day-marker clips; stands in the stand upright or on its side",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "back_plate",
+   "name": "back plate",
+   "qty": 1,
+   "role": "3 x 3 lattice plate that snaps into the back of the pocket and holds the folded paper and pouch gently towards the window; any lattice window is the finger hole; letter M; S back plate if too tight, a strip of tape on its edge if it falls out",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "clip",
+   "name": "day-marker clip",
+   "qty": 7,
+   "role": "clips 1 to 7 (raised digits, tactile, no words; number up when the pointer is in front), each 35 mm long, slide along the frame's right flange, the pointer reaches the window edge, and stay where left; marks the tallest root tip each day; bevelled flange and jaw tips, so it goes on over a tight print; no root yet = no clip that day",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "stand",
+   "name": "stand",
+   "qty": 1,
+   "role": "slot that holds any edge of the window frame: upright (bottom edge in the slot) or turned on its side (left edge down); a folded strip of paper in the slot if it rocks",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [
+  {
+   "id": "back_plate_s",
+   "name": "S back plate",
+   "for": "back plate too tight in the frame",
+   "fix_regex": "(?i)\\bS back plate\\b"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "dried beans or seeds",
+    "qty": "sold as food, never garden seed packets; a small bag: 6 for the first pouch (4 in the pouch, 2 spare, binned on set-up day), 6 more for one redo; bean check: 4 dry beans end to end are 60 mm or less on the bottom grid, each at most about 8 mm thick (limits for the soaked bean: spec section 8)"
+   },
+   {
+    "item": "water",
+    "qty": "for soaking and wetting the paper"
+   },
+   {
+    "item": "yoghurt pots",
+    "qty": "1, for soaking"
+   },
+   {
+    "item": "paper",
+    "qty": "2 sheets of kitchen roll for each pouch (+1 dry sheet behind the pouch if the beans are small); enough for one redo"
+   },
+   {
+    "item": "cling film",
+    "qty": "1 piece for each pouch, about 20 x 10 cm (the sealed pouch must be at most 10 x 10 cm); enough for one redo"
+   },
+   {
+    "item": "tape",
+    "qty": "a roll"
+   },
+   {
+    "item": "pencils",
+    "qty": "1, to mark the paper's top edge and to draw"
+   }
+  ],
+  "nice": [
+   {
+    "item": "journey map",
+    "why": "mark circle 28"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "a smartphone with torch and camera",
+    "why": "zoom in on the root"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "rate_hi",
+   "what": "expected root growth a day (upper end)",
+   "unit": "mm",
+   "tolerance": 3.0,
+   "booklet_regex": "(?i)grows about \\d+ to (\\d+) mm a day",
+   "page": 10
+  },
+  {
+   "id": "rate_lo",
+   "what": "expected root growth a day (lower end)",
+   "unit": "mm",
+   "tolerance": 2.0,
+   "booklet_regex": "(?i)grows about (\\d+) to \\d+ mm a day",
+   "page": 10
+  },
+  {
+   "id": "turn_len",
+   "what": "least root length at which the window is turned (day 5 or later, after the day-5 reading)",
+   "unit": "mm",
+   "tolerance": 5.0,
+   "booklet_regex": "(?i)root is about (\\d+) mm long",
+   "page": 9
+  },
+  {
+   "id": "window",
+   "what": "window size with the grid in mm",
+   "unit": "mm",
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)(\\d+) x \\d+ mm window",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "fuzzy white, green or grey spots (mould)",
+   "recovery": "the grown-up puts the whole pouch in the bin, unopened; wash hands; set up again with paper that does not drip",
+   "fix_regex": "(?i)whole pouch in the bin, unopened"
+  },
+  {
+   "symptom": "nothing after 5 days in any bean",
+   "recovery": "keep the window in a warm room, not on a radiator; still nothing 2 days later: the grown-up bins the pouch unopened and sets up again (soak 6 new beans, 2 spare, the evening before)",
+   "fix_regex": "(?i)bins the pouch unopened and sets up again"
+  },
+  {
+   "symptom": "the paper dried out",
+   "recovery": "never open the pouch: the grown-up bins it and sets up a new one with all four edges taped",
+   "fix_regex": "(?i)all four edges taped"
+  },
+  {
+   "symptom": "water lying at the bottom of the pouch (the designed failure, shown by Teo only)",
+   "recovery": "too wet: the grown-up bins it unopened and sets up again with paper wrung until it no longer drips",
+   "fix_regex": "(?i)wrung until it no longer drips"
+  },
+  {
+   "symptom": "the back plate snaps in the empty frame but not with the pouch (pouch too thick)",
+   "recovery": "do not press on the beans: 2 strips of tape across the plate's edge onto the frame; next pouch, fewer layers",
+   "fix_regex": "(?i)pouch is too thick"
+  },
+  {
+   "symptom": "the back plate will not snap even in the empty frame, or falls off",
+   "recovery": "S back plate, made before the next session",
+   "fix_regex": "(?i)S back plate"
+  },
+  {
+   "symptom": "numbers jump around",
+   "recovery": "always measure from the edge of the bean's coat to the root tip",
+   "fix_regex": "(?i)edge of the bean's coat to the root tip"
+  },
+  {
+   "symptom": "a part cracks",
+   "recovery": "stop; put the parts away; a new part is printed before the next session",
+   "fix_regex": "(?i)put the parts away"
+  },
+  {
+   "symptom": "only the upside-down bean has no root",
+   "recovery": "look at the third bean (the one the child chose): which way does its root go; or set up again with 2 upside-down beans",
+   "fix_regex": "(?i)set up again with 2 upside-down beans"
+  },
+  {
+   "symptom": "a bean slid or turned (page 7)",
+   "recovery": "the grown-up lays the frame face down, takes off the back plate, puts a dry sheet behind the unopened pouch, snaps the plate on; still turned: draw how it lies now",
+   "fix_regex": "(?i)a dry sheet behind the unopened pouch"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole set-up session",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*frame)(?=[^.]*back plate)(?=[^.]*stand)(?=[^.]*clips)",
+   "why": "F/N, GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away and reprint the part",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[^.]*snapped piece of a clip)",
+   "why": "F13"
+  },
+  {
+   "id": "printed_30mm",
+   "page": 3,
+   "regex": "(?i)every printed part is at least 30 mm long",
+   "why": "F13, GUIDANCE 7.3"
+  },
+  {
+   "id": "beans_adult",
+   "page": 2,
+   "regex": "(?i)beans are a choking hazard: you handle them",
+   "why": "F13, GUIDANCE 7.1 small parts handled by the adult"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "no_eating",
+   "page": 2,
+   "regex": "(?i)nothing is eaten or drunk after use in an experiment",
+   "why": "F4, GUIDANCE 7.1"
+  },
+  {
+   "id": "bean_check",
+   "page": 2,
+   "regex": "(?i)bean check",
+   "why": "LESSONS 57 (item size check)"
+  },
+  {
+   "id": "no_microbes",
+   "page": 3,
+   "regex": "(?i)no growing microbes\\. anything that might grow mould is observed sealed and thrown away unopened",
+   "why": "F7, GUIDANCE 7.1 word for word"
+  },
+  {
+   "id": "never_open",
+   "page": 3,
+   "regex": "(?i)never open the pouch",
+   "why": "F7"
+  },
+  {
+   "id": "wash_hands",
+   "page": 3,
+   "regex": "(?i)wash your hands, and your child's hands, after handling the beans and the pouch",
+   "why": "F7 hygiene (orchestrator's limit, not GUIDANCE)"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "regex": "(?i)wipe spills at once; water on the floor makes it slippery",
+   "why": "F16, GUIDANCE 7.3"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[^.]*\\. \\*?\\*?the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*frame)(?=[^.]*back plate)(?=[^.]*stand)(?=[^.]*clip)(?=[^.]*pouch)",
+   "why": "F17, LESSONS 54"
+  },
+  {
+   "id": "cannot_do",
+   "page": 3,
+   "regex": "(?i)a child who cannot slide a clip",
+   "why": "run 7 lesson"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*binned unopened",
+   "why": "F, GUIDANCE 7.3 story-world hazards"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "G"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)guess (first|before)",
+   "why": "G"
+  },
+  {
+   "id": "step_safety_7",
+   "page": 7,
+   "regex": "(?i)never open the pouch\\. the grown-up handles the beans\\. wash your hands",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "step_safety_8",
+   "page": 8,
+   "regex": "(?i)if fuzzy white, green or grey spots appear, the grown-up puts the whole pouch in the bin, unopened",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "step_safety_9",
+   "page": 9,
+   "regex": "(?i)never open the pouch\\. the grown-up handles the beans\\. wash your hands",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "root_length_def",
+   "page": 8,
+   "regex": "(?i)root length\\*?\\*? = from the edge of the bean's coat to the tip of the root",
+   "why": "run 7 lesson: define every counted unit"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show (it to )?someone",
+   "why": "GUIDANCE 3.1"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 28",
+   "why": "map"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)drop of water[^.]{0,40}made salt grains look big",
+   "why": "H"
+  },
+  {
+   "id": "stop_day1",
+   "page": 8,
+   "regex": "(?i)stop here today\\. pages 10 to 13 stay closed until day 7",
+   "why": "r1 C/N"
+  },
+  {
+   "id": "plan_day7",
+   "page": 3,
+   "regex": "(?i)day 7: 20\\s+min\\s+\\(6–8\\)\\s+or\\s+30\\s+min",
+   "why": "r1 N"
+  },
+  {
+   "id": "missed_day",
+   "page": 8,
+   "regex": "(?i)missed a day\\? leave it empty",
+   "why": "r1 P"
+  },
+  {
+   "id": "third_bean_choice",
+   "page": 7,
+   "regex": "(?i)you choose how the third bean lies",
+   "why": "r1 C/K"
+  },
+  {
+   "id": "turn_after_day5",
+   "page": 9,
+   "regex": "(?i)first write your day-5 root length",
+   "why": "r1 G/K/P"
+  },
+  {
+   "id": "no_root_no_clip",
+   "page": 8,
+   "regex": "(?i)no root yet\\? no clip today",
+   "why": "r1 K"
+  },
+  {
+   "id": "side_numbers",
+   "page": 8,
+   "regex": "(?i)read the side number at the tip",
+   "why": "r1 G/M"
+  },
+  {
+   "id": "look_closely",
+   "page": 8,
+   "regex": "(?i)like the drop of water did",
+   "why": "r1 H"
+  },
+  {
+   "id": "changed_mind",
+   "page": 3,
+   "regex": "(?i)changed your mind, or made you surer",
+   "why": "r1 N"
+  },
+  {
+   "id": "gravity",
+   "page": 13,
+   "regex": "(?i)the cause is gravity, the pull towards the ground",
+   "why": "r1 E/G/M"
+  },
+  {
+   "id": "as_you_saw",
+   "page": 13,
+   "regex": "(?i)its root, as you saw them",
+   "why": "r1 H"
+  },
+  {
+   "id": "say_or_write",
+   "page": 10,
+   "regex": "(?i)say it or write it",
+   "why": "r1 R"
+  },
+  {
+   "id": "bean_check_dry",
+   "page": 2,
+   "regex": "(?i)bean check \\(the evening before, 1 min\\), with dry beans",
+   "why": "r1 K/N"
+  },
+  {
+   "id": "topup_none",
+   "page": 2,
+   "regex": "(?i)Top-up:\\W*none",
+   "why": "B r2"
+  },
+  {
+   "id": "ask_earlier_experience",
+   "page": 3,
+   "regex": "(?i)Have you ever planted a seed",
+   "why": "N r2"
+  },
+  {
+   "id": "pouch_too_thick",
+   "page": 7,
+   "regex": "(?i)The pouch is too thick",
+   "why": "K r2"
+  },
+  {
+   "id": "step11_named_bean",
+   "page": 8,
+   "regex": "(?i)bean nearest the\\s+side numbers",
+   "why": "K r2"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/card-up.svg",
+   "illustrations/card-sideways.svg",
+   "illustrations/card-down.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover (the window frame with four beans, no roots; no arrow down)"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom (part tiles)",
+    "needed",
+    "nice",
+    "grownup: plan over 7 days, print, test fit, soak + beans adult + no eating, bean check"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "set-up day + spills + wash hands",
+    "no growing microbes + never open + supervision + who does what + cannot-do option",
+    "inspect + stop if + bin bits",
+    "younger children",
+    "where it stands",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "hook: Signora Rosa's beans, no clear top, 'into the sky?'",
+    "Explorer's Question"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "recall: the drop on the phone",
+    "the plan: a window to watch underground; the characters choose: one upside down, one on its side",
+    "Teo floods a second pouch (character only); Ines asks what else a bean needs"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses (up / sideways / down), surface reasons",
+    "reader picks a card or writes a guess"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "day 1 steps 1-7 (step 2: the child chooses how the third bean lies), full safety block, cannot-do option, set-up help (snap, bean slid, window tips)"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "guess cards",
+    "days 1-7 steps 8-11, full safety block",
+    "root length defined",
+    "the day table",
+    "stop line: pages 10 to 13 closed until day 7"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "turn the window steps 12-15 (9-12 choose the day, 5 or later), full safety block",
+    "If it doesn't work"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "What did you find",
+    "9-12 logbook (growth in a day defined, graph, CER with ruled lines, what changed your mind)",
+    "show-someone choice",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "day 3: Teo's flooded pouch, no roots, binned unopened, hands washed; Pia's clue; Teo retries with wrung paper",
+    "day 5: every root turned down"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "turned window bends down, 'It feels the pull down'; Mira's lesson about her own guess",
+    "Story Return: Rosa plants new beans any way up and washes her hands",
+    "Next Pull"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "map circle 28, stamp, show someone",
+    "everyday-life tiles (roots and shoots)"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "spot the differences: day 2 and day 6 of the bean (PAGE12_ROTATION S)",
+    "Try this too"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "window and grid size (90 x 90 mm, grid 0-90 mm, one line every 2 mm)",
+   "used_in": [
+    "page 2 bom",
+    "page 8 root length",
+    "model.py grid",
+    "page 2 bean check (60 mm on the bottom grid)"
+   ]
+  },
+  {
+   "quantity": "bean line height (25 mm below the window's top edge)",
+   "used_in": [
+    "page 7 step 3",
+    "model.py bean_top"
+   ]
+  },
+  {
+   "quantity": "pocket free depth (16 mm) and size (104 x 104 mm; pouch at most 10 x 10 cm)",
+   "used_in": [
+    "home.needed beans",
+    "home.needed cling film",
+    "page 2 bean check"
+   ]
+  },
+  {
+   "quantity": "clip length (35 mm) and count (7)",
+   "used_in": [
+    "page 3 printed_30mm",
+    "page 8 step 9"
+   ]
+  }
+ ],
+ "glossary": {
+  "root": [
+   "radicle",
+   "tail",
+   "sprout"
+  ],
+  "shoot": [
+   "stem",
+   "sprout",
+   "stalk"
+  ],
+  "pouch": [
+   "bag",
+   "packet",
+   "envelope"
+  ],
+  "window frame": [
+   "viewer",
+   "holder",
+   "box"
+  ],
+  "day-marker clip": [
+   "tag",
+   "peg"
+  ],
+  "root length": [
+   "root size",
+   "how long"
+  ],
+  "soaked": [
+   "swollen",
+   "fat"
+  ],
+  "stand": [
+   "base",
+   "foot",
+   "holder"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the days before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "test_fit_back_plate",
+   "when": "right after printing",
+   "regex": "(?i)print the S back plate"
+  },
+  {
+   "id": "soak",
+   "when": "the evening before",
+   "regex": "(?i)soak the beans \\(2 min\\), the evening before"
+  },
+  {
+   "id": "bean_check",
+   "when": "the evening before",
+   "regex": "(?i)bean check"
+  },
+  {
+   "id": "set_up_pouch",
+   "when": "the day itself",
+   "regex": "(?i)set-up day \\(10 min"
+  },
+  {
+   "id": "daily_mould_check",
+   "when": "days 2 to 7",
+   "regex": "(?i)check it each day"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 7"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)pouch in the bin unopened(?=[^.]*yoghurt pot)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)keep the frame, the back plate, the stand and the clips"
+  },
+  {
+   "id": "small_beans_filler",
+   "when": "on the day",
+   "regex": "(?i)dry (sheet of )?kitchen roll behind the pouch"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "A bean drinks water and swells. Then a root comes out first and grows down. Later, a shoot grows up.",
+   "true_for": [
+    "usual",
+    "upside_down",
+    "sideways"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_a",
+   "text": "The root tip turns to grow down, whichever way the bean lies. The cause is gravity, the pull towards the ground. The root tip senses that pull. Then one side of the root grows faster than the other, so it bends. It does not think or choose. If the bean is upside down, the root curves round and then grows down.",
+   "true_for": [
+    "usual",
+    "upside_down",
+    "sideways",
+    "turned_window"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_b",
+   "text": "When the window is turned on its side, the old part of the root stays where it was. Only the growing tip bends down.",
+   "true_for": [
+    "turned_window"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_c",
+   "text": "The bean grows on damp paper, without soil. It uses water, air and the food stored in the bean.",
+   "true_for": [
+    "usual",
+    "upside_down",
+    "sideways",
+    "turned_window"
+   ],
+   "false_for": [
+    "flooded (no air: few sprout)"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 step 6 (snapping the back plate)",
+   "part": "back plate (no load; a snap)",
+   "load_off_by": "nobody: nothing is loaded",
+   "hands_away": "fingers off the pouch while the plate snaps",
+   "hands": {
+    "child": 2,
+    "grown-up": 0
+   }
+  },
+  {
+   "where": "page 9 step 14 (standing the window frame on its left edge in the stand's slot; it lifts straight up out of the slot first)",
+   "part": "window frame (no load)",
+   "load_off_by": "nobody: nothing is loaded",
+   "hands_away": "none needed; the frame lifts out upwards only",
+   "hands": {
+    "child": 2,
+    "grown-up": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 10 What to expect",
+   "text": "The root shows on about day 2 to 4, then grows about 5 to 15 mm a day",
+   "model_output": "t0 = 2-4 day; rate = 9 mm/day nominal, p05-p95 5.5-14.5 mm/day",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "whichever way a bean lies, its root turns and grows down within about a day",
+   "model_output": "up24 = 0 deg nominal (p95 70 deg); worst case down by 48 h; within 45 deg of down by day 7 in 100 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 9 step 12",
+   "text": "one root is about 20 mm long, day 5 or later",
+   "model_output": "L5 = 18 mm nominal (9-35); L7 = 36 mm (21-64); so day 5 or 6 in most homes, later with a slow root; room below bean = 65 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "A shoot often shows later, on about day 5 to 9",
+   "model_output": "shoot = 5-9 day; shows by day 7 in 49 % of homes (booklet never needs it by day 7)",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "One bean in four may not sprout",
+   "model_output": "sprout4 = 3.4 of 4 (2.5-3.7); none sprouts in 0.3 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 Teo's flooded pouch (character only)",
+   "text": "the flooded pouch sprouts fewer beans",
+   "model_output": "flooded 0.7 of 4 vs damp 3.1 of 4; fewer in 93 % of pairs",
+   "result": "ok"
+  },
+  {
+   "where": "9-12 growth readings",
+   "text": "growth seen in the table",
+   "model_output": "two-day growth clear in 100 % of 1000 homes; one-day growth clear 66 %, marginal 34 %, not visible 0 %",
+   "result": "ok"
+  }
+ ],
+ "cad_note": "stage 2A (s2a-r7-BI-2): stand added (replaces the frame's feet); grid is cut, not raised; window 90 mm measured on the solid. Round-1 fix: grid line every 2 mm with stencil digits, clip lead-ins, stand slot 0.60 mm loose; model estimates only"
+}

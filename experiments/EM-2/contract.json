@@ -1,0 +1,847 @@
+{
+ "item": "EM-2",
+ "title": "Which Way is North?",
+ "station": 31,
+ "next_station": 32,
+ "panels": 20,
+ "contract_note": "Stage 1, build run 8 (worker s1-r8-EM-2). Changes from the prepared spec in spec.md §16 (productive failure: wand next to the bowl; control: plain float stays turned round; clips not straightened; stroking guide removed).",
+ "stage1_fit": "Pages: 14 (page ladder: adult 394.9 mm, instructions 727.1 mm); SKELETON OK on pages 2, 3, 7-10; scratch/EM-2/s1-r8-EM-2/skel.md",
+ "concept": "A steel paper clip stroked one way with a magnet becomes a weak magnet; floating on water it turns back to the same north-south line every time, unless a strong magnet is close.",
+ "variable": "the strokes: float A's clip gets 30 one-way strokes with the wand, float B's clip none",
+ "explorers_question": "Can a stroked paper clip on water show us where north is?",
+ "answer": {
+  "statement": "After every half-turn nudge, stroked float A swings back to the same north-south line (the same rim mark, within one tick); plain float B stays wherever it is turned; with the wand close, float A points at the wand instead.",
+  "tokens": [
+   "(?i)\\b(turns?|swings?|comes?) back to the same\\b",
+   "(?i)\\bpoints? (to |towards )?north\\b",
+   "(?i)\\bnorth[- –]south (line|way)\\b",
+   "(?i)\\bfloat B\\b[^.]{0,30}\\bstays?\\b",
+   "(?i)\\bpoints? at the wand\\b",
+   "(?i)\\bsame (rim )?mark (every|each) time\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bearth('s)?\\b[^.]{0,30}\\bmagnet",
+   "(?i)\\bmagnetic field\\b",
+   "(?i)\\bmagneti[sz]ed?\\b",
+   "(?i)\\btiny magnetic\\b",
+   "(?i)\\bweak magnet\\b",
+   "(?i)\\bnorth[- ]seeking\\b",
+   "(?i)\\bpoles?\\b"
+  ],
+  "symbols": [
+   "answer",
+   "float-a-north",
+   "float-b-stays",
+   "rose-needle"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the child stroking float A, floating it, the half-turn nudge (arrow on the float), float B being floated, a steel spoon brought near; the dot end is never drawn at a letter of the rim and float B is never drawn after its nudge"
+ },
+ "story_need": {
+  "problem": "Signora Ines's new signpost needs one arm pointing exactly north, to the station path, but the roof is in thick fog, the sun is hidden and nobody knows which way north is.",
+  "resolved_by": "float A's line: it always swings back to the same line; the end away from the sea side is north, so the arm is bolted along it",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)signpost[^.]{0,80}\\bfloat A\\b|\\bfloat A\\b[^.]{0,80}signpost",
+  "setups": [
+   {
+    "id": "signpost",
+    "regex": "(?i)signpost",
+    "page": 4
+   },
+   {
+    "id": "sea_south",
+    "regex": "(?i)sea is[^.]{0,20}south",
+    "page": 4
+   },
+   {
+    "id": "weathervane",
+    "regex": "(?i)weathervane",
+    "page": 4
+   },
+   {
+    "id": "wand_shelf",
+    "regex": "(?i)wand[^.]{0,40}shelf",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "It'll spin round and round. Water is slippy.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)spin[^.!?]{0,30}round[\\s\\S]{0,40}slippy"
+  },
+  {
+   "who": "pia",
+   "guess": "It'll follow the wand. The wand made it magic.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)follow the wand[\\s\\S]{0,40}magic"
+  },
+  {
+   "who": "mira",
+   "guess": "It'll turn back to the same way, like the weathervane on the chimney.",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)turn back[^.]{0,30}same way[\\s\\S]{0,40}weathervane"
+  }
+ ],
+ "recall": {
+  "sentence": "Teo remembers: the wand can pull steel without touching it.",
+  "regex": "(?i)wand can pull steel without touching"
+ },
+ "parts": [
+  {
+   "id": "bowl",
+   "name": "bowl",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "float_a",
+   "name": "float A",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "float_b",
+   "name": "float B",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "wand",
+   "name": "wand",
+   "qty": 1,
+   "role": "magnet holder",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": "EM-1"
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "paper clips",
+    "qty": "2 steel paper clips, 30 to 55 mm long, the same size"
+   },
+   {
+    "item": "water",
+    "qty": "about 200 ml"
+   },
+   {
+    "item": "tape",
+    "qty": "2 strips about 6 cm, about 2 cm wide"
+   },
+   {
+    "item": "tray",
+    "qty": "1, or a tea towel"
+   },
+   {
+    "item": "steel spoon or tin lid",
+    "qty": "1, 30 mm or bigger (step 21; check: the wand pulls it)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "journey map",
+    "why": "circle 31"
+   },
+   {
+    "item": "coloured pencils or felt pens",
+    "why": "map and last page"
+   },
+   {
+    "item": "a ruler",
+    "why": "9-12 distance test (fallback: hand widths)"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   },
+   {
+    "item": "a pencil",
+    "why": "to write the Logbook; or say it aloud"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "water_fill",
+   "what": "water to the fill line",
+   "unit": "ml",
+   "tolerance": 30,
+   "booklet_regex": "(?i)water, about (\\d+) ml",
+   "page": 2,
+   "value": 200
+  },
+  {
+   "id": "wand_far",
+   "what": "wand distance from the bowl",
+   "unit": "m",
+   "tolerance": 0,
+   "booklet_regex": "(?i)shelf, (\\d) m (away )?or more",
+   "page": 3
+  },
+  {
+   "id": "tick",
+   "what": "rim tick spacing",
+   "unit": "deg",
+   "tolerance": 0,
+   "booklet_regex": "(?i)tick every (\\d+)°",
+   "page": 9
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "float A points at the wand",
+   "recovery": "wand on its shelf, 2 m away or more",
+   "fix_regex": "(?i)(points at|turns to) the wand[\\s\\S]{0,120}shelf, 2 m"
+  },
+  {
+   "symptom": "points at a radiator or table leg",
+   "recovery": "move the bowl 2 m from steel and phones",
+   "fix_regex": "(?i)radiator[\\s\\S]{0,160}2 m from steel"
+  },
+  {
+   "symptom": "float A points anywhere and stays turned",
+   "recovery": "30 more strokes, always the same way",
+   "fix_regex": "(?i)points anywhere[\\s\\S]{0,120}30 more"
+  },
+  {
+   "symptom": "float B turns back too",
+   "recovery": "a real result; keep the wand away from float B",
+   "fix_regex": "(?i)float B turns back too[\\s\\S]{0,80}real result"
+  },
+  {
+   "symptom": "float sticks to the side",
+   "recovery": "fill to the fill line; back to the middle",
+   "fix_regex": "(?i)sticks to the side[\\s\\S]{0,60}fill line"
+  },
+  {
+   "symptom": "float tips or sinks",
+   "recovery": "dry, press the tape flat",
+   "fix_regex": "(?i)tips or sinks[\\s\\S]{0,80}tape flat"
+  },
+  {
+   "symptom": "bowl drips",
+   "recovery": "stop, sink, wipe, a new bowl is printed",
+   "fix_regex": "(?i)bowl drips[\\s\\S]{0,100}new bowl is printed"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "no_bend",
+   "page": 2,
+   "regex": "(?i)never straighten or bend a clip",
+   "why": "F14"
+  },
+  {
+   "id": "magnet_rule",
+   "page": 3,
+   "regex": "(?i)at most one magnet per build",
+   "why": "F10, GUIDANCE 7.1"
+  },
+  {
+   "id": "magnet_phones",
+   "page": 3,
+   "regex": "(?i)10 cm from phones and (bank )?cards",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "implant",
+   "page": 3,
+   "regex": "(?i)pacemaker or other implant",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "regex": "(?i)wipe spills at once[^.]*wet floor",
+   "why": "F16, GUIDANCE 7.3"
+  },
+  {
+   "id": "no_drink",
+   "page": 3,
+   "regex": "(?i)nobody drinks it",
+   "why": "F"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with the child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[\\s\\S]{0,200}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*bowl)(?=[^.]*floats)(?=[^.]*wand)",
+   "why": "F/N, GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away and reprint the part",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*bowl)(?=[^.]*float)(?=[^.]*wand)(?=[^.]*clip)",
+   "why": "F17, LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[\\s\\S]{0,80}snapped edge of a float)(?=[\\s\\S]{0,200}out of their reach)",
+   "why": "F13"
+  },
+  {
+   "id": "printed_30mm",
+   "page": 3,
+   "regex": "(?i)every printed part is bigger than 30 mm",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)never on a roof, a balcony or a window sill",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)clean-up(?=[^.]*sink)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "G"
+  },
+  {
+   "id": "magnet_p7",
+   "page": 7,
+   "regex": "(?i)one magnet only: the wand",
+   "why": "12a repeat"
+  },
+  {
+   "id": "spills_p8",
+   "page": 8,
+   "regex": "(?i)wipe spills at once",
+   "why": "12a repeat"
+  },
+  {
+   "id": "wand_far_p9",
+   "page": 9,
+   "regex": "(?i)wand stays on its shelf, 2 m away or more",
+   "why": "12a repeat"
+  },
+  {
+   "id": "hard_to_hold",
+   "page": 7,
+   "regex": "(?i)hard to hold\\?",
+   "why": "lesson 88 test 15"
+  },
+  {
+   "id": "middle_method",
+   "page": 9,
+   "regex": "(?i)put three readings in order and take the middle one",
+   "why": "worked example"
+  },
+  {
+   "id": "compare_guess",
+   "page": 10,
+   "regex": "(?i)my guess was:",
+   "why": "lesson 88 test 15"
+  },
+  {
+   "id": "stop_here",
+   "page": 10,
+   "regex": "(?i)stop here! turn the page only after your last try",
+   "why": "C: no result before the test"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 10,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "real_result",
+   "page": 10,
+   "regex": "(?i)every tick is a real result",
+   "why": "the plain float may turn back in a home"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)guess (first|before)",
+   "why": "G"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)wand can pull steel without touching",
+   "why": "H"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show (it to )?someone",
+   "why": "GUIDANCE 3.1"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 31",
+   "why": "map"
+  },
+  {
+   "id": "cause_912",
+   "page": 11,
+   "regex": "(?i)earth is a huge, weak magnet",
+   "why": "lesson 88 test 15: a cause named for 9-12"
+  },
+  {
+   "id": "r1_M_turns_not_pulls_p11",
+   "page": 11,
+   "regex": "(?i)turns the clip harder than the Earth does",
+   "why": "fix-r9-EM-2-r1, judge M r1"
+  },
+  {
+   "id": "r1_M_turns_not_pulls_p13",
+   "page": 13,
+   "regex": "(?i)turns the clip harder than the Earth does",
+   "why": "fix-r9-EM-2-r1, judge M r1"
+  },
+  {
+   "id": "r1_M_birds",
+   "page": 13,
+   "regex": "(?i)sense the Earth's magnetism",
+   "why": "fix-r9-EM-2-r1, judge M r1"
+  },
+  {
+   "id": "r1_P_prereq_cover",
+   "page": 1,
+   "regex": "(?i)adventure 21",
+   "why": "fix-r9-EM-2-r1, judge P r1 (cover facts strip, facts.svg)"
+  },
+  {
+   "id": "r1_K_clip_check",
+   "page": 2,
+   "regex": "(?i)float B's clip never touches the wand",
+   "why": "fix-r9-EM-2-r1, judge K r1"
+  },
+  {
+   "id": "r1_B_pencil_nice",
+   "page": 2,
+   "regex": "(?i)a pencil \\(to write the Logbook; or say it aloud\\)",
+   "why": "fix-r9-EM-2-r1, judge B r1"
+  },
+  {
+   "id": "r1_N_guess_right",
+   "page": 3,
+   "regex": "(?i)Was your guess right\\?",
+   "why": "fix-r9-EM-2-r1, judge N r1"
+  },
+  {
+   "id": "r1_N_dont_quiz",
+   "page": 3,
+   "regex": "(?i)Don't quiz at every pause",
+   "why": "fix-r9-EM-2-r1, judge N r1"
+  },
+  {
+   "id": "r1_G_evidence_middle",
+   "page": 10,
+   "regex": "(?i)Evidence:\\s*the middle readings",
+   "why": "fix-r9-EM-2-r1, judge G r1"
+  },
+  {
+   "id": "r1_E_floatB_not_magnet",
+   "page": 11,
+   "regex": "(?i)so it has no north end",
+   "why": "fix-r9-EM-2-r1, judge E r1"
+  },
+  {
+   "id": "r2_M_magnetic_north",
+   "page": 13,
+   "regex": "(?i)magnetic north\\. Here in Italy that is only a few degrees",
+   "why": "fix-r9-EM-2-cc, judge M r2"
+  },
+  {
+   "id": "r2_E_lie_along",
+   "page": 11,
+   "regex": "(?i)turns it to lie along the north-south line",
+   "why": "fix-r9-EM-2-cc, judge E r2"
+  },
+  {
+   "id": "r2_E_lorry_caption",
+   "page": 12,
+   "regex": "(?i)Rumble! The water shakes",
+   "why": "fix-r9-EM-2-cc, judge E r2"
+  },
+  {
+   "id": "r2_N_step10_tell",
+   "page": 8,
+   "regex": "(?i)Tell your grown-up what you think\\.[\\s\\S]{0,200}Read the first help row together",
+   "why": "fix-r9-EM-2-cc, judge N r2"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-spin.svg",
+   "illustrations/guess-wand.svg",
+   "illustrations/guess-back.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover: roof terrace in fog, signpost without arrows, bowl and two floats; no direction shown"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom (part tiles)",
+    "needed",
+    "nice",
+    "grownup: plan, print, test fit, clips"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "set-up",
+    "magnets",
+    "water",
+    "supervision + who does what",
+    "inspect + stop if + bin",
+    "younger children",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "roof, fog, Ines's signpost",
+    "the sea is to the south",
+    "weathervane on the chimney",
+    "Explorer's Question"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "recall",
+    "the wand comes down from its high shelf; two floats"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses with surface reasons",
+    "Guess first! box"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "get ready steps 1-6",
+    "magnet line",
+    "hard to hold",
+    "fair test"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "try it steps 7-14",
+    "spills line",
+    "hard to turn"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "9-12 rim reading",
+    "worked example",
+    "three tries table",
+    "choices table",
+    "compare with guess",
+    "stop here"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "Logbook",
+    "If it doesn't work",
+    "every tick is a real result"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "Teo's wand by the bowl",
+    "answer",
+    "why it works (6-8 contrast; 9-12 cause)"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "Story Return: signpost along float A's line",
+    "Next Pull"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "map circle 31",
+    "show someone",
+    "stamp"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "Try this too (another day)",
+    "page-12 rotation F: finish the compass rose"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "bowl fill ring height (about 200 ml, 17.7 mm deep)",
+   "used_in": [
+    "page 2 needed row",
+    "page 3 set-up"
+   ]
+  },
+  {
+   "quantity": "float channel length (clips 30-55 mm)",
+   "used_in": [
+    "page 2 needed row",
+    "fig step-2"
+   ]
+  },
+  {
+   "quantity": "rim tick spacing 10 deg",
+   "used_in": [
+    "page 9 rim reading",
+    "worked example"
+   ]
+  }
+ ],
+ "glossary": {
+  "strokes": [
+   "rub",
+   "scrub"
+  ],
+  "float": [
+   "boat",
+   "raft"
+  ],
+  "dot end": [
+   "tip",
+   "needle",
+   "pointer"
+  ],
+  "half-turn nudge": [
+   "twist",
+   "flip"
+  ],
+  "rim mark": [
+   "notch"
+  ],
+  "plain float": [
+   "dud"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "test_fit_bowl",
+   "when": "right after printing",
+   "regex": "(?i)fill the bowl to the fill line over the sink"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "tape_clips",
+   "when": "the day before",
+   "regex": "(?i)press one clip into each float"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)at least 2 m from radiators"
+  },
+  {
+   "id": "wand_back",
+   "when": "the day itself",
+   "regex": "(?i)put the wand back on its high shelf"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 6"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)pour the water into the sink, dry the bowl and the floats"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)compass is used again"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "strokes",
+   "text": "Stroking the clip one way, again and again, turns it into a weak magnet.",
+   "true_for": [
+    "float_a"
+   ],
+   "false_for": [
+    "float_b"
+   ]
+  },
+  {
+   "id": "earth",
+   "text": "The Earth is a huge, weak magnet. On water the clip turns easily, so the Earth turns it to lie along the north-south line.",
+   "true_for": [
+    "float_a, wand far"
+   ],
+   "false_for": [
+    "float_a, wand close",
+    "float_b"
+   ]
+  },
+  {
+   "id": "wand_close",
+   "text": "Close by, a strong magnet turns the clip harder than the Earth does. Then the clip points at the magnet.",
+   "true_for": [
+    "wand 28 cm or nearer"
+   ],
+   "false_for": [
+    "wand 2 m or more"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 steps 4-6",
+   "part": "float A under the wand",
+   "load_off_by": "child (the grown-up may hold the float)",
+   "hands_away": "no loaded part; the wand's pull on the clip is small",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 8 steps 8-14",
+   "part": "float on water",
+   "load_off_by": "none",
+   "hands_away": "hands out of the water while the float settles",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 8 step 11 and page 10 help row 1",
+   "text": "put the wand on its shelf, 2 m away or more",
+   "model_output": "defl_far = 0.16 deg (equal pull at r_wand_equal = 28 cm)",
+   "result": "ok"
+  },
+  {
+   "where": "page 8 step 7",
+   "text": "the dot swings round to the wand (wand next to the bowl)",
+   "model_output": "defl_near = 81 deg at 15 cm; > 45 deg in 93 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 9",
+   "text": "the same rim mark, give or take one tick",
+   "model_output": "spread_3 = 4.2 deg nominal; <= 20 deg in 86.8 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 11",
+   "text": "float A swings back after a half turn; float B stays",
+   "model_output": "return_margin = 27 x (7.6-99); plain_end_pref = 0",
+   "result": "ok"
+  }
+ ]
+}

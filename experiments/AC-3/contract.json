@@ -1,0 +1,1496 @@
+{
+ "item": "AC-3",
+ "title": "The Dancing Pendulums",
+ "station": 17,
+ "next_station": 18,
+ "panels": 20,
+ "contract_note": "Stage 1 run 5 (s1r5-AC-3, 2026-12-04): 14 pages, decided by tools/page_ladder.py (1 penalty point); every measured page fits (SKELETON OK) and meets the 10 % target. Draft values only: no CAD, nothing printed or bench-tested. Print tier estimate: light (about 60 g, 2.0 h, hand estimate, corrected model). Station numbers from tools/ids.py (AC-3 17, OP-3 18). Redesigned from the prepared spec: V along the row (bobs swing front to back), 10 s cycle, hook bobs, weight in Try this too (spec section 16). Stage 2A (s2a-r5-AC-3): light 64.7 g / 2.28 h, 2 plates (220 mm bed), 3 (A1 mini); pitch 35, bobs 4 mm thick, heavy bob sealed by a print pause (M8 washers, no glue), strings 45 cm, feet taped on session day. Stage 2B (s2b-r5-AC-3): guesses of Mira and Pia shortened to 8-word bubbles; recall moved to page 12; failure rows falls/cracks corrected, counts and loose added; why_short and together_10 split to the reading caps (why_68, why_912_a/b, together_10_a/b); scissors = HOME_KIT child-safe scissors (orchestrator); Try it 2 steps 10-14. Stage 2C fix (s2cfix-r5-AC-3, 2026-12-04): home string 3.5 m, ruler 30 cm best, washers at most 1.8 mm, scissors route; measurements gauge_eye_low/high; failure rows planned, lengths, slips, cracks; required lines bin_points, cleats_between, gauge_eye, gauge_eye_p7, ruler_alt_p9, stop_p13 (page 14); Try this too as a session on page 14 (page 13 keeps two bubbles), everyday tiles to page 13, show_someone to page 14; results card to page 10; the 9-12 timing to page 9 (no swinging on page 10); together_10_a/b texts; model_checks texts and two new; load_steps pages and two new entries.",
+ "stage1_fit": {
+  "pages": 14,
+  "page_ladder": "DECIDED 14 (adult 446.2 mm, instructions 634.5 mm)",
+  "limit_mm": 267,
+  "target_mm": 240.3,
+  "used_mm": {
+   "2": 231.1,
+   "3": 238.2,
+   "7": 204.2,
+   "8": 181.3,
+   "9": 153.1,
+   "10": 95.9
+  },
+  "target_missed_mm": {},
+  "note": "Draft: scratch/AC-3/s1r5-AC-3/skel.md. Page 3 has 28.8 mm free, page 2 35.9 mm: the first pages to overflow in a translation."
+ },
+ "concept": "A pendulum's swing time is set by its length: a shorter pendulum swings there and back faster, so pendulums of different lengths drift apart and, with well-chosen lengths, come back together.",
+ "variable": "The length of the string (which pendulum: bob 1, 126 mm, to bob 6, 67 mm). Everything else the same: the same bobs, the same start (ruler, about 2 cm), counted for the same 10 s.",
+ "explorers_question": "What makes one hanging thing swing faster than another?",
+ "answer": {
+  "statement": "The shorter the string, the faster the bob swings there and back: in 10 seconds bob 6 (shortest) makes about 19 swings and bob 1 (longest) about 14, so the row drifts apart and is together again after about 10 seconds.",
+  "tokens": [
+   "(?i)\\bshort(er|est)?\\b[^.]{0,40}\\b(faster|quicker|more swings)\\b",
+   "(?i)\\blong(er|est)?\\b[^.]{0,40}\\b(slower|fewer swings)\\b",
+   "(?i)\\bbob 6\\b[^.]{0,30}\\b(more swings|faster|wins|gets ahead)\\b",
+   "(?i)\\bbob 1\\b[^.]{0,30}\\b(fewer swings|slower|falls behind)\\b",
+   "(?i)\\b19 swings\\b",
+   "(?i)\\b14 swings\\b",
+   "(?i)\\btogether again (at|after) (about )?10 seconds\\b",
+   "(?i)\\bweight (doesn'?t|does not) (change|matter)\\b",
+   "(?i)\\bheavy bob[^.]{0,40}\\b(same time|keeps the same)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bsteeper\\b",
+   "(?i)\\btighter curve\\b",
+   "(?i)\\bpulled back harder\\b",
+   "(?i)\\bsquare root\\b",
+   "(?i)\\bfour times (as long|the length)\\b",
+   "(?i)\\bharder to get moving\\b",
+   "(?i)\\bgravity\\b",
+   "(?i)\\bless (far|distance) to (go|travel)\\b"
+  ],
+  "symbols": [
+   "tally-14-19",
+   "snake-result",
+   "zigzag-result",
+   "result-short-faster",
+   "lamps-same-chains"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "pages 7-10: the frame, the six bobs at rest, hands hooking bobs, the gauge on the beam, the ruler start (arrows), an empty results card and Logbook table with the lengths 126 and 67 mm; never a tally, a snake or zig-zag drawn as the result, or which bob makes more swings"
+ },
+ "story_need": {
+  "problem": "Three identical stairwell lamps on a long, a middle and a short chain swing apart after a door slam and their shades clink. Which change, asked of the caretaker, stops the clink?",
+  "resolved_by": "the child's count: the short bob makes more swings in 10 s than the long one, so the length sets the timing; the caretaker hangs all three lamps on chains of the same length and they swing together, with no clink",
+  "resolution_page": 12,
+  "resolution_regex": "(?is)same length.{0,200}(together|no clink)|(together|no clink).{0,200}same length",
+  "setups": [
+   {
+    "id": "three_chains",
+    "regex": "(?i)long,? (a )?middle and (a )?short chain",
+    "page": 4
+   },
+   {
+    "id": "lamps_same",
+    "regex": "(?i)(three lamps, all the same|all the same lamps|the lamps are all the same)",
+    "page": 4
+   },
+   {
+    "id": "clink",
+    "regex": "(?i)\\bclink",
+    "page": 4
+   },
+   {
+    "id": "caretaker_changes",
+    "regex": "(?i)caretaker can change the chains",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "bob 1 (the long one) makes more swings",
+   "reason": "it swings the biggest",
+   "right": false,
+   "page": 6,
+   "option": "A",
+   "regex": "(?i)My guess: bob 1\\.\\s+It swings the biggest"
+  },
+  {
+   "who": "mira",
+   "guess": "the same",
+   "reason": "they're all the same (the bobs look alike)",
+   "right": false,
+   "page": 6,
+   "option": "C",
+   "regex": "(?i)My guess: the same\\.\\s+They'?re all the same"
+  },
+  {
+   "who": "pia",
+   "guess": "bob 6 (the short one) makes more swings",
+   "reason": "it's nearest the beam",
+   "right": true,
+   "page": 6,
+   "option": "B",
+   "regex": "(?i)My guess: bob 6\\.\\s+It'?s nearest the beam"
+  }
+ ],
+ "recall": {
+  "sentence": "Remember the stretched band? Its shorter part wobbled faster.",
+  "regex": "(?i)Remember the stretched band\\? Its shorter part wobbled faster",
+  "page": 12,
+  "who": "mira",
+  "rests_on": "AC-2 (being built; one plain sentence, no title)"
+ },
+ "next_pull": {
+  "page": 12,
+  "text": "The next morning, sunlight through the stairwell window puts a small rainbow on the landing wall (nobody looks at the sun). Coil's antennae: ?",
+  "regex": "(?i)rainbow",
+  "sets_up": "OP-3 (station 18)"
+ },
+ "parts": [
+  {
+   "id": "stand",
+   "name": "stand",
+   "qty": 2,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    170,
+    100,
+    8
+   ],
+   "grams_planned": 10.0,
+   "note": "I-shaped plate 4.5 mm, printed flat; post at the BACK (away from the child), foot 140 mm front to back with an outward tab at each end (tape the tabs to the table on session day); head with two skewer holes 4.3 mm, 50 mm apart; the second stand is the same part turned over",
+   "bbox_mm_as_built": [
+    140.0,
+    165.47,
+    16.5
+   ],
+   "grams_as_built": 9.9
+  },
+  {
+   "id": "beam_half",
+   "name": "beam half",
+   "qty": 2,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    106,
+    60,
+    8
+   ],
+   "grams_planned": 9.0,
+   "note": "web strip with 3 pendulums: string holes 2.0 mm, 28 mm apart along the row, pitch 35 mm, a cleat 7 mm in from each hole; 5 short skewer tubes (4.3 mm teardrop holes) per side; dots on the front face (1-3; the second half, the same part turned round, shows 4-6); no tongue and notch (the skewers align the halves)",
+   "bbox_mm_as_built": [
+    105.75,
+    58.7,
+    8.7
+   ],
+   "grams_as_built": 10.9
+  },
+  {
+   "id": "bob",
+   "name": "bob",
+   "qty": 6,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    32,
+    38,
+    6
+   ],
+   "grams_planned": 2.4,
+   "note": "disc 32 x 4 mm, one piece, printed flat; bent hook slot from the rim to the seat (the loop rests 13 mm above the middle hole, lip 2 mm); middle hole 4 mm = the length mark, on the disc's mass centre; no number on it",
+   "bbox_mm_as_built": [
+    32.0,
+    32.0,
+    4.0
+   ],
+   "grams_as_built": 2.5
+  },
+  {
+   "id": "heavy_bob",
+   "name": "heavy bob",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    32,
+    38,
+    6
+   ],
+   "grams_planned": 3.2,
+   "note": "disc 32 x 7 mm, the same outline, hook slot and middle hole as a bob; two M8 washers (16 x 8.4 x 1.6 mm) sealed inside by a print pause before the 5.6 mm layer (peg 8.0, pocket 16.8 x 3.8); no glue; no washer can come out; a ring mark on one face; 7.5 g, about 3 times a bob",
+   "bbox_mm_as_built": [
+    32.0,
+    32.0,
+    7.0
+   ],
+   "grams_as_built": 3.8
+  },
+  {
+   "id": "gauge",
+   "name": "gauge",
+   "qty": 1,
+   "role": "tool",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": false,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    140,
+    20,
+    2
+   ],
+   "grams_planned": 4.5,
+   "note": "16 x 134 x 2 mm; top edge held flat under the beam; lines 1-6 at 126, 109.5, 96, 84.5, 75.5, 67 mm below it, seen through a 5 mm window over the bob's middle hole; skewer check hole 3.0 mm; up triangle",
+   "bbox_mm_as_built": [
+    16.0,
+    134.0,
+    2.0
+   ],
+   "grams_as_built": 4.3
+  }
+ ],
+ "variants": [],
+ "variants_note": "No printed fit variants (stage 2A): every fit is with a bought object and is free; the adjustable feature is tape (cad/variants.json lists the help-row routes).",
+ "home": {
+  "needed": [
+   {
+    "item": "string",
+    "qty": "about 3.5 m (one spare 45 cm piece), thin (at most 1.5 mm, through a 2.0 mm beam hole), not stretchy; cut by the grown-up into 6 pieces of 45 cm (the longest pendulum needs about 393 mm); too thick for the hole: use thinner string (2C fix, procedure row 29)"
+   },
+   {
+    "item": "wooden skewers (adult-cut)",
+    "qty": "2, straight, 3 to 4 mm thick, at least 24 cm long after the points are snipped off (the frame is 221 mm wide); must not slide through the gauge's check hole; shorter than 24 cm after snipping: use longer skewers; tight in a hole: try a thinner one (3 to 4 mm) before a reprint"
+   },
+   {
+    "item": "tape",
+    "qty": "a little (locks the strings on their cleats, a small flag on each skewer end, and 4 strips that hold the feet to the table)"
+   },
+   {
+    "item": "a ruler",
+    "qty": "1, at least 25 cm long (30 cm is best: 'one ruler-length (30 cm)'), straight (the start spans 217 mm)"
+   },
+   {
+    "item": "a clock or timer",
+    "qty": "1 (a phone timer)"
+   },
+   {
+    "item": "child-safe scissors",
+    "qty": "for the grown-up only (cut the string, snip the skewer points; the points are binned at once); HOME_KIT child-safe scissors; if they crush the skewer, kitchen scissors, never a knife (2C fixer's judgement call; orchestrator's limit, not GUIDANCE)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencils",
+    "why": "write, or say it"
+   },
+   {
+    "item": "journey map",
+    "why": "mark circle 17 (A3 or 2 x A4)"
+   },
+   {
+    "item": "markers",
+    "why": "coloured pencils or markers: map and page 14"
+   },
+   {
+    "item": "washers",
+    "why": "the heavy bob: 2 M8 washers (16 mm across, 8.4 mm hole, at most 1.8 mm thick: the pocket is 3.8 mm and the nozzle passes 0.2 mm over two 1.8 mm washers), sealed in by the grown-up during printing (Try this too)"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "n1_low",
+   "what": "bob 1 swings in 10 s, low end",
+   "unit": "swings",
+   "planned": 13,
+   "tolerance": 1,
+   "model_output": "n1 = 14.0 (13.98-14.01); counting noise about 1",
+   "booklet_regex": "(?i)bob 1 makes about (\\d+) to \\d+ swings",
+   "page": 3
+  },
+  {
+   "id": "n1_high",
+   "what": "bob 1 swings in 10 s, high end",
+   "unit": "swings",
+   "planned": 15,
+   "tolerance": 1,
+   "model_output": "n1 = 14.0",
+   "booklet_regex": "(?i)bob 1 makes about \\d+ to (\\d+) swings",
+   "page": 3
+  },
+  {
+   "id": "n6_low",
+   "what": "bob 6 swings in 10 s, low end",
+   "unit": "swings",
+   "planned": 18,
+   "tolerance": 1,
+   "model_output": "n6 = 19.0 (18.93-19.09)",
+   "booklet_regex": "(?i)bob 6 about (\\d+) to \\d+",
+   "page": 3
+  },
+  {
+   "id": "n6_high",
+   "what": "bob 6 swings in 10 s, high end",
+   "unit": "swings",
+   "planned": 20,
+   "tolerance": 1,
+   "model_output": "n6 = 19.0",
+   "booklet_regex": "(?i)bob 6 about \\d+ to (\\d+)",
+   "page": 3
+  },
+  {
+   "id": "ten1",
+   "what": "time for 10 swings, bob 1",
+   "unit": "s",
+   "planned": 7,
+   "tolerance": 0.5,
+   "model_output": "ten1 = 7.14 s",
+   "booklet_regex": "(?i)Ten swings take about (\\d+) s \\(bob 1\\)",
+   "page": 3
+  },
+  {
+   "id": "ten6",
+   "what": "time for 10 swings, bob 6",
+   "unit": "s",
+   "planned": 5,
+   "tolerance": 0.5,
+   "model_output": "ten6 = 5.25 s",
+   "booklet_regex": "(?i)and about (\\d+) s \\(bob 6\\)",
+   "page": 3
+  },
+  {
+   "id": "zigzag",
+   "what": "time of the zig-zag",
+   "unit": "s",
+   "planned": 5,
+   "tolerance": 0.5,
+   "model_output": "half = 0.51 of a swing at 5 s",
+   "booklet_regex": "(?i)zig-zag at about (\\d+) s",
+   "page": 3
+  },
+  {
+   "id": "together",
+   "what": "time when the six are together again",
+   "unit": "s",
+   "planned": 10,
+   "tolerance": 0.5,
+   "model_output": "best moment 9.7-10.3 s, median 10.0 s; together in 95 % of homes",
+   "booklet_regex": "(?i)together again at about (\\d+) s",
+   "page": 3
+  },
+  {
+   "id": "L1",
+   "what": "length of string 1, beam line to the middle of bob 1",
+   "unit": "mm",
+   "planned": 126,
+   "tolerance": 0.5,
+   "model_output": "design helper 125.95 mm for 14 swings in 10 s",
+   "booklet_regex": "(?i)bob 1's middle hangs (\\d+) mm",
+   "page": 10
+  },
+  {
+   "id": "L6",
+   "what": "length of string 6",
+   "unit": "mm",
+   "planned": 67,
+   "tolerance": 0.5,
+   "model_output": "design helper 67.24 mm for 19 swings in 10 s",
+   "booklet_regex": "(?i)bob 6's (\\d+) mm",
+   "page": 10
+  },
+  {
+   "id": "string_piece",
+   "what": "string piece length",
+   "unit": "cm",
+   "planned": 45,
+   "tolerance": 0,
+   "model_output": "longest pendulum: V 228 + loop knot 30 + hole to cleat 27 + two wraps on each 6 mm cleat 88 + tails 40 = 393 mm; 45 cm leaves 5.7 cm (stage 2A)",
+   "booklet_regex": "(?i)Cut 6 strings, each (\\d+) cm",
+   "page": 2
+  },
+  {
+   "id": "skewer_len",
+   "what": "skewer length after snipping",
+   "unit": "cm",
+   "planned": 24,
+   "tolerance": 0,
+   "model_output": "frame 4.5 + 212 + 4.5 = 221 mm wide; a 24 cm skewer sticks out 9.5 mm each side for a tape flag (stage 2A)",
+   "booklet_regex": "(?i)at least (\\d+) cm long",
+   "page": 2
+  },
+  {
+   "id": "ruler_len",
+   "what": "ruler length",
+   "unit": "cm",
+   "planned": 25,
+   "tolerance": 0,
+   "model_output": "ruler span sqrt(175^2 + 59^2) + 32 = 217 mm; middles within 6.4 mm of the ruler's line; a 250 mm ruler clears stands, beam and table (stage 2A)",
+   "booklet_regex": "(?i)a ruler, at least (\\d+) cm",
+   "page": 2
+  },
+  {
+   "id": "view",
+   "what": "viewing distance, the child's eyes to the bobs",
+   "unit": "cm",
+   "planned": 30,
+   "tolerance": 0,
+   "model_output": "view_dist 300 mm; a 2 cm swing looks 1.9 degrees wide",
+   "booklet_regex": "(?i)one ruler-length \\((\\d+) cm\\) from the bobs",
+   "page": 7
+  },
+  {
+   "id": "push",
+   "what": "ruler start, how far back",
+   "unit": "cm",
+   "planned": 2,
+   "tolerance": 1,
+   "model_output": "pull_mm 20 mm (10-30): line-up spread 0.029 of a swing; 40 mm 0.100, 60 mm 0.483",
+   "booklet_regex": "(?i)push them back about (\\d+) cm",
+   "page": 8
+  },
+  {
+   "id": "gauge_eye_low",
+   "what": "eye height for reading gauge line 1: level with the line",
+   "unit": "cm",
+   "planned": 3,
+   "tolerance": 0.5,
+   "model_output": "2C fixer, geometry from features.json and oracle beam_h_mm: line N is 156.0 - L_N mm above the table: line 1 30.0 mm, line 6 89.0 mm. The line sits 3.5-5.5 mm in front of the bob's middle plane (gauge at y -4.5, marks to the child). Eye level (within 2 cm at 20 cm away): error under 0.5 mm. From the chair (child_eyes z +144, y -302): line 1 reads about 4 mm off (4.5 x 270/298), line 6 about 3.2 mm; a 4 mm error spreads the row by about 0.3 of a swing at 10 s (procedure row 4). Stage 2A to add to oracle.json.",
+   "booklet_regex": "(?i)eye is level with line N \\(about (\\d+) to \\d+ cm above the table\\)",
+   "page": 3
+  },
+  {
+   "id": "gauge_eye_high",
+   "what": "eye height for reading gauge line 6: level with the line",
+   "unit": "cm",
+   "planned": 9,
+   "tolerance": 0.5,
+   "model_output": "line 6: 156.0 - 67.0 = 89.0 mm above the table (see gauge_eye_low)",
+   "booklet_regex": "(?i)eye is level with line N \\(about \\d+ to (\\d+) cm above the table\\)",
+   "page": 3
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "planned",
+   "symptom": "The bobs jumble and are never together again",
+   "recovery": "stop the bobs and wait until all six hang still; start all six together with the ruler, across their middle holes (right end higher), about 2 cm, ruler straight, pull it down and back towards you fast",
+   "fix_regex": "(?i)The bobs jumble and are never together again",
+   "designed_failure": true,
+   "page": 8
+  },
+  {
+   "id": "lengths",
+   "symptom": "Still not together after 10 seconds",
+   "recovery": "check each bob with the gauge (upright, triangle up, numbers facing you, top edge flat under the beam; eye level with the line); a grown-up peels the tape, slides both ends the same amount, wraps each end twice and tapes it",
+   "fix_regex": "(?i)Still not together after 10 seconds",
+   "page": 8
+  },
+  {
+   "id": "twist",
+   "symptom": "A bob twists, or swings sideways",
+   "recovery": "push back less; ruler flat on all six",
+   "fix_regex": "(?i)A bob twists",
+   "page": 8
+  },
+  {
+   "id": "knock",
+   "symptom": "A bob knocks its neighbour",
+   "recovery": "push straight back; a grown-up evens the two sides of the string",
+   "fix_regex": "(?i)A bob knocks its neighbour",
+   "page": 8
+  },
+  {
+   "id": "falls",
+   "symptom": "A bob falls off its loop",
+   "recovery": "hook it on again, the loop at the top of the slot (features.json hook_seat)",
+   "fix_regex": "(?i)A bob falls off its loop",
+   "page": 8
+  },
+  {
+   "id": "slips",
+   "symptom": "A string slips",
+   "recovery": "a grown-up resets it with the gauge, wraps it twice round its cleat and tapes it",
+   "fix_regex": "(?i)A string slips",
+   "page": 8
+  },
+  {
+   "id": "cracks",
+   "symptom": "A hook, a cleat, a stand or a beam half cracks, a skewer splinters, or a string frays",
+   "recovery": "stop; put the parts away; a grown-up bins any broken bit and prints a new part, or fits a new skewer or string, before the next session",
+   "fix_regex": "(?i)A hook, a cleat, a stand or a beam half cracks",
+   "page": 8
+  },
+  {
+   "id": "counts",
+   "symptom": "Your counts are different every time",
+   "recovery": "count out loud from Go; three times, keep the middle count",
+   "fix_regex": "(?i)Your counts are different every time",
+   "page": 8
+  },
+  {
+   "id": "loose",
+   "symptom": "The frame wobbles, or a skewer is loose",
+   "recovery": "a grown-up tapes the feet down again, or wraps one turn of tape round the skewer (variants.json tape_on_skewer)",
+   "fix_regex": "(?i)The frame wobbles, or a skewer is loose",
+   "page": 8
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Mira",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed:",
+   "why": "judge B"
+  },
+  {
+   "id": "skewer_needed",
+   "page": 2,
+   "regex": "(?i)wooden skewers: 2, straight, 3 to 4 mm thick, at least 24 cm long",
+   "why": "bought-item size (lesson of this run)"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have:",
+   "why": "judge B"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential: up to page 13",
+   "why": "judge N"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)Pause\\? After step 8",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-?up job",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "printer_away",
+   "page": 2,
+   "regex": "(?i)children stay away from the running printer",
+   "why": "GUIDANCE 7.1"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/AC-3/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "skewer_points",
+   "page": 2,
+   "regex": "(?i)Snip the points off both skewers[^.]*you do this, never the child",
+   "why": "GUIDANCE 7.1 sharp tools stay with the adult"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)Test fit \\(2 min\\),? right after printing",
+   "why": "BUILDER 1.3"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)A new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "strings_set",
+   "page": 3,
+   "regex": "(?i)line N crosses the middle of the bob'?s hole",
+   "why": "lengths within 1 mm decide the result"
+  },
+  {
+   "id": "bin_offcuts",
+   "page": 3,
+   "regex": "(?i)Bin the offcuts straight away",
+   "why": "judge F"
+  },
+  {
+   "id": "washers_adult",
+   "page": 2,
+   "regex": "(?i)You handle the loose washers, never the child",
+   "why": "GUIDANCE 7.1 small parts"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with the child for the whole session",
+   "why": "judge F"
+  },
+  {
+   "id": "you_do",
+   "page": 3,
+   "regex": "(?i)You do:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "child_does",
+   "page": 3,
+   "regex": "(?i)The child does:",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "swing_safety",
+   "page": 3,
+   "regex": "(?i)hands stay out of the frame and every face stays back one ruler-length \\(30 cm\\)",
+   "why": "orchestrator's limit, not GUIDANCE: who keeps hands and faces away, and when"
+  },
+  {
+   "id": "no_lean",
+   "page": 3,
+   "regex": "(?i)Nobody leans over the frame",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "string_neck",
+   "page": 3,
+   "regex": "(?i)String never goes round a finger or a neck",
+   "why": "orchestrator's limit, not GUIDANCE"
+  },
+  {
+   "id": "carry_stands",
+   "page": 3,
+   "regex": "(?i)Carry the frame by its two stands",
+   "why": "skewer ends"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)Check before every session(?=[^.]*hook)(?=[^.]*cleat)(?=[^.]*heavy bob)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)A broken bit: bin it straight away",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)Stop if(?=[^.]*hook)(?=[^.]*cleat)(?=[^.]*stand)(?=[^.]*beam half)(?=[^.]*skewer)(?=[^.]*heavy bob)",
+   "why": "GUIDANCE 7.3, LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)Every printed part is bigger than 30 mm",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "under3",
+   "page": 3,
+   "regex": "(?i)Younger children in the house \\(under 3\\)(?=[^.]*washers)(?=[^.]*string offcuts)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "story_hazards",
+   "page": 3,
+   "regex": "(?i)only the caretaker, a grown-up, touches them",
+   "why": "GUIDANCE 7.3 story-world hazards"
+  },
+  {
+   "id": "expect",
+   "page": 3,
+   "regex": "(?i)What to expect \\(model estimates, not a bench test\\)",
+   "why": "judge K"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)Clean-up \\(3 min\\)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "keep_parts",
+   "page": 3,
+   "regex": "(?i)Keep the parts for later episodes",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)Ask, don'?t tell",
+   "why": "judge N"
+  },
+  {
+   "id": "link_back",
+   "page": 3,
+   "regex": "(?i)Link back:",
+   "why": "judge N"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)Guess first",
+   "why": "judge C"
+  },
+  {
+   "id": "swing_safety_p8",
+   "page": 8,
+   "regex": "(?i)keep your hands out of the frame and your face back one ruler-length \\(30 cm\\)",
+   "why": "repeat, never point (HUMAN_DIRECTIVES 24)"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 8,
+   "regex": "(?i)If it doesn'?t work",
+   "why": "judge K"
+  },
+  {
+   "id": "swing_safety_p9",
+   "page": 9,
+   "regex": "(?i)keep your hands out of the frame and your face back one ruler-length \\(30 cm\\)",
+   "why": "repeat, never point"
+  },
+  {
+   "id": "swing_safety_p13",
+   "page": 14,
+   "regex": "(?i)keep your hands out of the frame and your face back one ruler-length \\(30 cm\\)",
+   "why": "Try this too repeats its own safety lines (orchestrator) (page 14 from the 2C fix: Try this too is its own session on its own page; page 13 keeps the two bubbles)"
+  },
+  {
+   "id": "heavy_bob_p13",
+   "page": 14,
+   "regex": "(?i)heavy bob[^.]*(opens|open)[^.]*(stop|grown-?up)",
+   "why": "Try this too repeats its own safety lines (page 14 from the 2C fix: Try this too is its own session on its own page; page 13 keeps the two bubbles)"
+  },
+  {
+   "id": "show_someone",
+   "page": 14,
+   "regex": "(?i)Show someone",
+   "why": "judge C; moved to page 14 with its own swing line (2C fix, safety rows 7, 24)"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 17",
+   "why": "judge H; station from tools/ids.py"
+  },
+  {
+   "id": "recall",
+   "page": 12,
+   "regex": "(?i)Remember the stretched band\\? Its shorter part wobbled faster",
+   "why": "judge H"
+  },
+  {
+   "id": "bin_points",
+   "page": 2,
+   "regex": "(?i)bin the points straight away",
+   "why": "judge F13: the snipped skewer points (2C fix, safety row 1)"
+  },
+  {
+   "id": "cleats_between",
+   "page": 3,
+   "regex": "(?i)Both cleats sit on top of the beam, between the two holes",
+   "why": "features.json cleat_NA/NB (2C fix, procedure row 1)"
+  },
+  {
+   "id": "gauge_eye",
+   "page": 3,
+   "regex": "(?i)eye is level with line N",
+   "why": "parallax: the line is 3.5-5.5 mm in front of the bob (2C fix, procedure row 4; LESSONS 68)"
+  },
+  {
+   "id": "gauge_eye_p7",
+   "page": 7,
+   "regex": "(?i)eye level with line 1",
+   "why": "repeat, never point (2C fix, procedure row 4)"
+  },
+  {
+   "id": "ruler_alt_p9",
+   "page": 9,
+   "regex": "(?i)A grown-up does the ruler start",
+   "why": "R5.4 adult alternative (2C fix, safety row 8)"
+  },
+  {
+   "id": "stop_p13",
+   "page": 14,
+   "regex": "(?i)Stop if(?=[^.]*hook)(?=[^.]*skewer splinters)(?=[^.]*string frays)",
+   "why": "class A (2C fix, procedure row 19, safety row 6) (page 14 from the 2C fix: Try this too is its own session on its own page; page 13 keeps the two bubbles)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover without the answer (bobs at rest)",
+    "explorers_question",
+    "facts"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom",
+    "needed_row",
+    "skewer_needed",
+    "nice_row",
+    "essential_optional",
+    "pause_point",
+    "printer_adult",
+    "printer_away",
+    "print_pack",
+    "clear_prints",
+    "skewer_points",
+    "test_fit",
+    "reprint_before_next",
+    "build the frame",
+    "washers_adult (with the heavy bob print pause)",
+    "heavy bob job (print pause)"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "strings_set",
+    "bin_offcuts",
+    "set-up",
+    "supervision",
+    "you_do",
+    "child_does",
+    "swing_safety",
+    "no_lean",
+    "string_neck",
+    "carry_stands",
+    "inspect",
+    "bin_broken",
+    "stop_condition",
+    "under3",
+    "small_parts",
+    "story_hazards",
+    "expect",
+    "clean_up",
+    "keep_parts",
+    "ask_dont_tell",
+    "link_back"
+   ],
+   "optional": [
+    "second line-up at 20 s in expect (priority 2)"
+   ]
+  },
+  "4": {
+   "required": [
+    "panels 1-4: slam, lamps on three chains, clink"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "panels 5-8: names spoken, caretaker can change the chains, Ines's question, the printed frame"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "panels 9-12: Prediction Moment, three guesses, Guess-then-Go",
+    "guess_first"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "reader safety line",
+    "steps 1-6",
+    "check line"
+   ],
+   "optional": [
+    "overview picture (priority 3)"
+   ]
+  },
+  "8": {
+   "required": [
+    "swing_safety_p8",
+    "steps 7-9",
+    "if_it_doesnt_work (all rows)"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "swing_safety_p9",
+    "one swing definition",
+    "fair test line",
+    "steps 10-14",
+    "guess tick row",
+    "ruler start in full with its adult alternative",
+    "forward pointer to the results card on page 10",
+    "9-12 timing (six timed tries, from a ruler start by the grown-up), written in the Logbook on page 10"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "results card (moved from page 9: the counts are used here)",
+    "What did you find?",
+    "Signora Rosa's lamps line",
+    "9-12 Logbook table and CER",
+    "no swinging on page 10 (the Logbook holds the times from page 9)"
+   ],
+   "optional": [
+    "multiply-by-itself question (priority 1)"
+   ]
+  },
+  "11": {
+   "required": [
+    "panels 13-16: Teo's start, the clue question, the ruler start, the snake, the counts"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "panels 17-20: Mira's rub-out beat, recall, equal chains, the slam, no clink, Next Pull"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "congratulations",
+    "mark_map",
+    "the science of swings",
+    "everyday life tiles (moved from page 14)",
+    "Try this too: two bubbles (heavy bob; your two bobs, the 6-8 choice), forward pointer to page 14"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "Try this too 1 (heavy bob) and 2 (your two bobs) as one session with swing_safety_p13, set-up, ruler start, Stop line and heavy_bob_p13",
+    "show_someone",
+    "activity J: join the dots, the park swing"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "zero = the beam line (underside of the beam halves where the strings come out); beam line 156.0 mm above the table with a 3.5 mm skewer (155.4-156.6)",
+   "used_in": [
+    "model.py BEAM_H",
+    "gauge top edge",
+    "bob 1 clearance 14 mm",
+    "every length",
+    "cad/oracle.json"
+   ]
+  },
+  {
+   "quantity": "gauge lines 126, 109.5, 96, 84.5, 75.5, 67 mm (model design helper, 10 s cycle)",
+   "used_in": [
+    "gauge",
+    "page 3 strings and expect",
+    "page 10 Logbook",
+    "model.py LENGTHS"
+   ]
+  },
+  {
+   "quantity": "counts 14-19 in 10 s; zig-zag 5 s; together 10 s",
+   "used_in": [
+    "page 3 expect",
+    "results card",
+    "page 11 comic",
+    "page 13 science",
+    "answer tokens"
+   ]
+  },
+  {
+   "quantity": "pitch 35 mm, holes 28 mm apart along the row, disc 32 x 4 mm (heavy bob 32 x 7), 3 mm between discs, 2.5 mm to the stands",
+   "used_in": [
+    "beam halves",
+    "ruler span 217 mm",
+    "string 45 cm",
+    "model.py PITCH, T_BOB"
+   ]
+  },
+  {
+   "quantity": "hook seat to disc middle 13 mm, lip 2 mm (loop rests at the top of the slot)",
+   "used_in": [
+    "model.py D_EYE",
+    "hooking step",
+    "fix row 'a bob falls off its loop'"
+   ]
+  },
+  {
+   "quantity": "skewer holes 4.3 mm, gauge check hole 3.0 mm, frame 221 mm wide",
+   "used_in": [
+    "skewer Needed row",
+    "test fit",
+    "skewer check",
+    "tape flags"
+   ]
+  },
+  {
+   "quantity": "string holes 2.0 mm, hook slot 2.5 mm",
+   "used_in": [
+    "string Needed row",
+    "test fit"
+   ]
+  },
+  {
+   "quantity": "heavy-bob pocket 16.8 x 3.8 mm, peg 8.0 mm, print pause before the 5.6 mm layer",
+   "used_in": [
+    "washers Nice row (M8)",
+    "heavy bob job (during printing)",
+    "print_notes"
+   ]
+  },
+  {
+   "quantity": "ruler push about 2 cm",
+   "used_in": [
+    "fix box",
+    "comic page 11",
+    "model pull_mm"
+   ]
+  },
+  {
+   "quantity": "viewing distance 30 cm",
+   "used_in": [
+    "step 6",
+    "swing safety lines",
+    "model view"
+   ]
+  },
+  {
+   "quantity": "tipping: about 0.24 N at the top tips the untaped frame; feet taped on session day",
+   "used_in": [
+    "adult_prep tape_feet",
+    "page 3 set-up",
+    "print_notes"
+   ]
+  }
+ ],
+ "glossary": {
+  "swing": [
+   "oscillation",
+   "cycle",
+   "period",
+   "beat",
+   "tick"
+  ],
+  "swing time": [
+   "period",
+   "oscillation time"
+  ],
+  "string": [
+   "thread",
+   "cord",
+   "wire"
+  ],
+  "bob": [
+   "weight",
+   "ball",
+   "mass",
+   "pendulum weight"
+  ],
+  "beam": [
+   "crossbar",
+   "bar",
+   "rail"
+  ],
+  "together": [
+   "in sync",
+   "in phase",
+   "in step",
+   "lined up"
+  ],
+  "gauge": [
+   "template",
+   "comb",
+   "length card"
+  ],
+  "middle": [
+   "median",
+   "average",
+   "mean"
+  ],
+  "push back": [
+   "pull back",
+   "amplitude"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "at least a day before",
+   "regex": "(?i)printing is a grown-?up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "skewers",
+   "when": "right after printing, before the test fit (2 min): snip the points, bin them at once; check length and the gauge's check hole",
+   "regex": "(?i)Check the skewers \\(2 min\\)"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing (2 min): skewer through each hole, string through a beam hole, a bob hooked on a loop",
+   "regex": "(?i)Test fit \\(2 min\\),? right after printing"
+  },
+  {
+   "id": "frame",
+   "when": "the day before (3 min): skewers through one stand, both beam halves (dots to the front), the other stand; a small tape flag on each skewer end",
+   "regex": "(?i)Build the frame \\(3 min\\)"
+  },
+  {
+   "id": "strings",
+   "when": "the day before (20 min), feet taped while setting, with the gauge (eye level with the line)",
+   "regex": "(?i)Set the strings \\(20 min\\)"
+  },
+  {
+   "id": "heavy_bob",
+   "when": "during printing (5 min): add a pause before the 5.6 mm layer in the slicer; when the printer stops, drop the 2 M8 washers onto the peg and resume; no glue (stage 2A)",
+   "regex": "(?i)The heavy bob \\(5 min\\)"
+  },
+  {
+   "id": "setup",
+   "when": "session day (2 min)",
+   "regex": "(?i)Session day, set-up \\(2 min\\)"
+  },
+  {
+   "id": "pause",
+   "when": "plan",
+   "regex": "(?i)Pause\\? After step 8"
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session (3 min)",
+   "regex": "(?i)Clean-up \\(3 min\\)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)Keep the parts for later episodes"
+  },
+  {
+   "id": "tape_feet",
+   "when": "session day, set-up, before any bob is hooked on: one strip of tape over each foot's end tab onto the table (4 strips); untaped, a push of about 0.24 N at the top tips the frame (stage 2A tipping check)",
+   "regex": "(?i)tape (both|the two|each of the) feet"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "shorter_faster",
+   "text": "A shorter pendulum swings there and back faster than a longer one.",
+   "true_for": [
+    "bobs 1-6",
+    "heavy bob"
+   ],
+   "false_for": [],
+   "note": "page 11 on"
+  },
+  {
+   "id": "weight_same",
+   "text": "A heavier bob on the same string keeps the same swing time.",
+   "true_for": [
+    "heavy bob vs bob 3"
+   ],
+   "false_for": [],
+   "note": "page 13 Try this too only; modelled gap 0.03 of a swing in 10 s"
+  },
+  {
+   "id": "why_weight_9_12",
+   "text": "A heavier bob is pulled harder, but it is also harder to get moving, so it keeps the same time.",
+   "true_for": [
+    "heavy bob"
+   ],
+   "false_for": [],
+   "note": "9-12, page 13"
+  },
+  {
+   "id": "sqrt",
+   "text": "The swing time grows more slowly than the length: four times the length gives twice the swing time.",
+   "true_for": [
+    "bobs 1-6 (1.88 x the length, 1.36 x the time)"
+   ],
+   "false_for": [],
+   "note": "9-12, page 13; small swings"
+  },
+  {
+   "id": "why_68",
+   "text": "A short string makes a steeper curve: the bob comes back sooner.",
+   "true_for": [
+    "bobs 1-6",
+    "heavy bob"
+   ],
+   "false_for": [],
+   "note": "6-8, page 13 (s2b: why_short split to the 12-word cap)"
+  },
+  {
+   "id": "why_912_a",
+   "text": "On a short string, the same push back makes a steeper curve.",
+   "true_for": [
+    "bobs 1-6",
+    "heavy bob"
+   ],
+   "false_for": [],
+   "note": "9-12, page 13; was why_short, split to the reading caps"
+  },
+  {
+   "id": "why_912_b",
+   "text": "So the bob is pulled back harder and comes back sooner.",
+   "true_for": [
+    "bobs 1-6",
+    "heavy bob"
+   ],
+   "false_for": [],
+   "note": "9-12, page 13"
+  },
+  {
+   "id": "together_10_a",
+   "text": "In 10 seconds the six bobs make about 14, 15, 16, 17, 18 and 19 swings.",
+   "true_for": [
+    "ruler start"
+   ],
+   "false_for": [
+    "Teo's start"
+   ],
+   "note": "9-12, page 13; oracle swings_10s"
+  },
+  {
+   "id": "together_10_b",
+   "text": "So, started together, they are together again after 10 seconds.",
+   "true_for": [
+    "ruler start"
+   ],
+   "false_for": [
+    "Teo's start"
+   ],
+   "note": "true only when all six start together; the condition is printed (2C fix, procedure row 13)"
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 2 skewers (adult)",
+   "part": "wooden skewers, snipping the points",
+   "load_off_by": "grown-up",
+   "hands_away": "the child is not at the table",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 2 heavy bob (adult)",
+   "part": "washers dropped onto the peg at the print pause",
+   "load_off_by": "grown-up",
+   "hands_away": "the child never handles loose washers; the printer is paused",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 3 session-day set-up (adult)",
+   "part": "frame (about 45 g without the bobs), carried by its two stands, before its feet are taped",
+   "load_off_by": "the table (feet taped)",
+   "hands_away": "none needed",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 7 steps 1-2",
+   "part": "bob (2.4 g) onto a string loop",
+   "load_off_by": "the string",
+   "hands_away": "none needed (bobs at rest)",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 8 step 7 (Teo's start)",
+   "part": "six swinging bobs, each pulled about 6 cm towards the child (assembly_checks 60 mm)",
+   "load_off_by": "the strings",
+   "hands_away": "everyone, from the moment a bob is let go until the ruler stops them; the starter's hand reaches in only to let go of the next bob and comes straight out; faces 30 cm back",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 8 step 9 and fix row (ruler start)",
+   "part": "six bobs pushed about 2 cm by the ruler",
+   "load_off_by": "the strings",
+   "hands_away": "everyone, from when the ruler is pulled away until the ruler stops the bobs; faces 30 cm back",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 9 steps 10-14",
+   "part": "six swinging bobs; timer",
+   "load_off_by": "the strings",
+   "hands_away": "everyone while they swing; the grown-up holds only the timer; before each new start the bobs are stopped and hang still; a grown-up may do the ruler start",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 14 Try this too (heavy bob)",
+   "part": "heavy bob (about 7.5 g) hooked in place of bob 3 (6-8) or of one bob from 2 to 5 chosen by the 9-12",
+   "load_off_by": "the string",
+   "hands_away": "everyone from when the ruler comes away until the ruler stops them; faces 30 cm back; the bob is swapped only when all six hang still",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 9 9-12 timing (Logbook on page 10)",
+   "part": "six bobs, ruler start by the grown-up; timer",
+   "load_off_by": "the strings",
+   "hands_away": "everyone from when the ruler comes away until the ruler stops them; faces 30 cm back",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 14 Your two bobs and Show someone",
+   "part": "six bobs, ruler start",
+   "load_off_by": "the strings",
+   "hands_away": "a grown-up stays; everyone, watchers aged 3 or older, keeps hands out and faces 30 cm back (same session as the heavy bob)",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "In 10 seconds bob 1 makes about 13 to 15 swings and bob 6 about 18 to 20",
+   "model_output": "n1 = 14.0 (13.98-14.01), n6 = 19.0 (18.93-19.09); counting noise 1 swing",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "Ten swings take about 7 s (bob 1) and about 5 s (bob 6)",
+   "model_output": "ten1 = 7.14 s, ten6 = 5.25 s",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "zig-zag at about 5 s and together again at about 10 s",
+   "model_output": "half = 0.51 of a swing at 5 s; best line-up 9.7-10.3 s, 95 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "Started by hand one at a time, they are almost never together at 10 s",
+   "model_output": "Teo's start together in 3 % of homes; yes/no difference seen in 92 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect / page 13",
+   "text": "The heavy bob keeps the same time as the bob it replaces",
+   "model_output": "heavy_gap = 0.033 of a swing after 10 s (0.08 at 1 mm off-centre); modelled in place of bob 3 (6-8); the 9-12 choice is bounded to bobs 2-5, away from the stands",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 Logbook",
+   "text": "Bob 1's middle hangs 126 mm below the beam, bob 6's 67 mm. 126 ÷ 67 = about 1.9",
+   "model_output": "len_ratio = 1.881",
+   "result": "ok"
+  },
+  {
+   "where": "page 13 science (9-12)",
+   "text": "four times the length gives twice the swing time; 1.36 x 1.36 is close to 1.9",
+   "model_output": "time_ratio = 1.358, squared 1.845 against 1.881",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 strings / page 2 Needed",
+   "text": "Cut 6 strings, each 45 cm long; string about 3.5 m (one spare piece)",
+   "model_output": "longest pendulum needs 393 mm; 6 x 45 = 270 cm (stage 2A); 3.5 m leaves 80 cm, one spare piece",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 Needed",
+   "text": "skewers at least 24 cm long after snipping",
+   "model_output": "frame 221 mm wide: 9.5 mm out each side (stage 2A)",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 Needed",
+   "text": "a ruler, at least 25 cm long",
+   "model_output": "ruler span 217 mm; bob middles within 6.4 mm of its line (disc radius 16 mm)",
+   "result": "ok"
+  },
+  {
+   "where": "page 7 step 6 and safety lines",
+   "text": "Sit one ruler-length (30 cm) from the bobs",
+   "model_output": "view_dist 300 mm, a 2 cm swing looks 1.9 degrees wide (1.0-2.7)",
+   "result": "ok"
+  },
+  {
+   "where": "page 7 build",
+   "text": "the longest bob hangs clear of the table",
+   "model_output": "clear1 = 14 mm (10-18 mm with beam height +-4 mm), zero = beam line",
+   "result": "ok"
+  },
+  {
+   "where": "page 8 fix box",
+   "text": "push them back about 2 cm",
+   "model_output": "pull 20 mm: spread 0.029 cycle; 30 mm 0.051; 40 mm 0.100; 60 mm 0.483",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 guesses / page 11",
+   "text": "bob 6 makes more swings than bob 1",
+   "model_output": "n6 - n1 = 5.0 swings; clear 3.6 (count noise 1), marginal 2.4 at noise 1.5",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 strings, page 7 step 4, page 8 help row, page 13 set-up",
+   "text": "Bend down until your eye is level with line N (about 3 to 9 cm above the table)",
+   "model_output": "line 1 30.0 mm, line 6 89.0 mm above the table (beam line 156.0 mm); line 3.5-5.5 mm in front of the bob; level eye error < 0.5 mm, from the chair about 3-4 mm (2C fixer geometry from features.json; stage 2A to add to oracle.json)",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 session-day set-up",
+   "text": "the row of bobs about 20 cm from the edge where the child sits",
+   "model_output": "with the child's eyes about 10 cm behind the table edge this gives view 300 mm (oracle view); the stand's foot (140 mm, centred on the row) ends about 7 cm in front of the row, inside the table (2C fixer)",
+   "result": "ok"
+  }
+ ]
+}

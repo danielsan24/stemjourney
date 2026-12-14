@@ -1,0 +1,90 @@
+{
+ "exp": "FL-2",
+ "tier": "core",
+ "batch": 2,
+ "status": "passed",
+ "steps": {
+  "spec": "done",
+  "premise": "done",
+  "cad": "done",
+  "content": "done",
+  "render": "done",
+  "gate": "done",
+  "panel": "passed"
+ },
+ "checksums": {
+  "pdf": "7578f18a966e0cd0ad1a70dedc178ccf52940ccc94e0f9f9a87bbaa38320c18f"
+ },
+ "stages": {
+  "spec": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:27:27Z",
+   "ended_utc": "2026-11-27T07:38:41Z",
+   "by": "s1-FL-2"
+  },
+  "contract": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:27:27Z",
+   "ended_utc": "2026-11-27T07:38:41Z",
+   "by": "s1-FL-2"
+  },
+  "cad": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:39:31Z",
+   "ended_utc": "2026-11-27T07:51:43Z",
+   "by": "s2a-FL-2"
+  },
+  "script": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:39:31Z",
+   "by": "s2b-FL-2",
+   "ended_utc": "2026-11-27T07:49:18Z"
+  },
+  "illustration": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:53:25Z",
+   "by": "s3-FL-2",
+   "ended_utc": "2026-11-27T08:27:22Z"
+  },
+  "render": {
+   "state": "done",
+   "started_utc": "2026-11-27T07:53:25Z",
+   "ended_utc": "2026-11-27T08:27:22Z",
+   "by": "s3-FL-2"
+  },
+  "precheck": {
+   "state": "pending"
+  },
+  "fix_r1": {
+   "state": "done",
+   "started_utc": "2026-11-27T08:58:46Z",
+   "ended_utc": "2026-11-27T12:09:49Z",
+   "by": "fx-FL-2-1"
+  },
+  "fix_r2": {
+   "state": "done",
+   "started_utc": "2026-11-27T12:42:59Z",
+   "ended_utc": "2026-11-27T16:50:52Z",
+   "by": "fx-FL-2-2"
+  },
+  "fix_r3": {
+   "state": "done",
+   "started_utc": "2026-11-27T17:42:02Z",
+   "ended_utc": "2026-11-27T18:21:21Z",
+   "by": "fx-FL-2-3"
+  },
+  "judge_r4": {
+   "state": "held",
+   "scores": "F1 L5 K4 D3 M4 A4(c3); Q R B E H G C N P not run",
+   "open_fixes": "scratch/FL-2/fixlist_r4.md"
+  },
+  "rework": {
+   "state": "passed",
+   "note": "HUMAN_DIRECTIVES 8 rework cycle: passed in round 7 (rework round 3 of 4)"
+  },
+  "judge_r7": {
+   "state": "passed",
+   "scores": "A4 B4 C4 D4 E4 F5 G4 H4 K4 L5 M4 N4 P4 Q4 R4"
+  }
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "parts": [
+  {
+   "id": "tube",
+   "name": "tube",
+   "qty": 1,
+   "bbox_mm": [
+    50.0,
+    50.0,
+    63.8
+   ],
+   "min_wall_mm": 1.2,
+   "role": "frame",
+   "load_path": false,
+   "small": false,
+   "marks": [],
+   "print_face": "either end on the bed (OP-1 file experiments/OP-1/cad/out/tube; print pack dist/print/OP-1/single_parts/tube.3mf)",
+   "est_grams_model": 18.1,
+   "est_hours_model": 0.51,
+   "note": "OP-1 tube unchanged: plain square tube 50 x 50 mm outside, 47.6 inside, 63.8 long, open both ends; the catcher's body. Not printed in OP-3; if the family has none, print it from OP-1 (model estimate 18.1 g, 0.51 h)",
+   "reused_from": "OP-1"
+  },
+  {
+   "id": "slit_cap",
+   "name": "slit cap",
+   "qty": 1,
+   "bbox_mm": [
+    52.85,
+    53.45,
+    9.2
+   ],
+   "min_wall_mm": 1.2,
+   "role": "slit",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "triangle cut 0.6 mm deep, 5 mm tall, on the +y outside pad of the skirt (the top mark; apex towards the eye)",
+    "letter 'M' cut 0.6 mm deep, 4 mm tall, beside the triangle"
+   ],
+   "print_face": "outer face (with the slit) on the bed, skirt up; as in the .stl/.3mf files",
+   "est_grams_model": 6.6,
+   "est_hours_model": 0.19,
+   "note": "upright slit 0.8 x 20 mm on the axis (thin edge: 0.4 bed chamfer, 0.4 land, 45-deg countersink inside); skirt 50.45 inside, 8 mm, two ribs (as the OP-1 lids)"
+  },
+  {
+   "id": "eye_cap",
+   "name": "eye cap",
+   "qty": 1,
+   "bbox_mm": [
+    52.85,
+    53.45,
+    21.2
+   ],
+   "min_wall_mm": 1.2,
+   "role": "grating holder and eye shade",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "triangle cut 0.6 mm deep, 5 mm tall, on the +y outside pad of the skirt (the top mark; apex towards the eye)",
+    "letter 'M' cut 0.6 mm deep, 4 mm tall, beside the triangle"
+   ],
+   "print_face": "rim on the bed, skirt mouth up (the hood's inside narrows at <= 45 deg and carries the face: no supports); as in the .stl/.3mf files",
+   "est_grams_model": 15.1,
+   "est_hours_model": 0.42,
+   "note": "window 30 x 20 mm (long side across, x); hood 12 mm, rim opening 44 x 40, rim band 3.5 mm with blunt edges; face 1.2; skirt 50.45 inside, 8 mm, two ribs; the lens card is taped inside on the face, inside the tube's bore"
+  }
+ ],
+ "variants": [
+  {
+   "id": "slit_cap_L",
+   "name": "slit cap L",
+   "qty": 0,
+   "bbox_mm": [
+    53.05,
+    53.65,
+    9.2
+   ],
+   "min_wall_mm": 1.2,
+   "role": "slit",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "triangle cut 0.6 mm deep, 5 mm tall, on the +y outside pad of the skirt (the top mark; apex towards the eye)",
+    "letter 'L' cut 0.6 mm deep, 4 mm tall, beside the triangle"
+   ],
+   "print_face": "outer face (with the slit) on the bed, skirt up; as in the .stl/.3mf files",
+   "est_grams_model": 6.7,
+   "est_hours_model": 0.19,
+   "note": "upright slit 0.8 x 20 mm on the axis (thin edge: 0.4 bed chamfer, 0.4 land, 45-deg countersink inside); skirt 50.65 inside, 8 mm, two ribs (as the OP-1 lids)",
+   "variant": true,
+   "for": "the slit cap is tight on the tube: skirt +0.20 mm",
+   "route": "test fit (page 2, right after printing) and help row 'a cap won't go on (tight fit)': a grown-up prints the slit cap L before the next session"
+  },
+  {
+   "id": "eye_cap_L",
+   "name": "eye cap L",
+   "qty": 0,
+   "bbox_mm": [
+    53.05,
+    53.65,
+    21.2
+   ],
+   "min_wall_mm": 1.2,
+   "role": "grating holder and eye shade",
+   "load_path": false,
+   "small": false,
+   "marks": [
+    "triangle cut 0.6 mm deep, 5 mm tall, on the +y outside pad of the skirt (the top mark; apex towards the eye)",
+    "letter 'L' cut 0.6 mm deep, 4 mm tall, beside the triangle"
+   ],
+   "print_face": "rim on the bed, skirt mouth up (the hood's inside narrows at <= 45 deg and carries the face: no supports); as in the .stl/.3mf files",
+   "est_grams_model": 15.2,
+   "est_hours_model": 0.42,
+   "note": "window 30 x 20 mm (long side across, x); hood 12 mm, rim opening 44 x 40, rim band 3.5 mm with blunt edges; face 1.2; skirt 50.65 inside, 8 mm, two ribs; the lens card is taped inside on the face, inside the tube's bore",
+   "variant": true,
+   "for": "the eye cap is tight on the tube: skirt +0.20 mm",
+   "route": "test fit (page 2, right after printing) and help row 'a cap won't go on (tight fit)': a grown-up prints the eye cap L before the next session"
+  }
+ ],
+ "adjustable_without_print": [
+  {
+   "what": "one layer of tape round that end of the tube",
+   "route": "help row 'a cap falls off (loose fit)'"
+  },
+  {
+   "what": "turn the slit cap until its triangle is on top",
+   "route": "help row 'colours run up and down, or smear'"
+  }
+ ],
+ "bought": [
+  {
+   "id": "lens_card",
+   "name": "lens card",
+   "qty": 1,
+   "small": false,
+   "captive_in": "eye_cap",
+   "size_mm": "at least 36 x 30, at most 46 x 46 (inside the tube's 47.6 bore, clear of the ribs); 0.3-0.6 thick"
+  }
+ ],
+ "_note": "names and counts equal contract.json parts; grams and hours are model estimates (tools/check_mesh.py), not sliced; the tube is reused from OP-1 and not printed here"
+}

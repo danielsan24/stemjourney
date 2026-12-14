@@ -1,0 +1,982 @@
+{
+ "item": "BI-4",
+ "title": "Listen to Your Heart",
+ "station": 30,
+ "next_station": 31,
+ "panels": 20,
+ "contract_note": "stage 1 run 7 (s1-r7b-BI-4, 2026-12-11). Stage 2A (s2a-r7b-BI-4): CAD built, 29.7 g, 0.98 h, 1 plate (model estimates); nothing bench-tested; effect sizes modelled (experiments/BI-4/model.py). make_figs.py sets L10N_LABELS = True; labels honour \"|\" line breaks. No English words inside comic art: every word in a bubble, caption or label unit. Anything shown by colour also has a word or symbol (guess cards: word + symbol; the cups: name label and size). The booklet gives no medical advice, prints no resting rate as normal and never compares people. Stage 2C fix (s2cf-r7b-BI-4, 2026-12-12): start of the count after the move 15 s nominal (8 to 30 s) with the new procedure; tube is the booked top-up shared with BI-3; session about 39 min (6-8) / 47 min (9-12); stage 3 (s3-r7b-BI-4) trimmed the p10 ticks to 2 min: session about 38 min (6-8) / 46 min (9-12), day 45 / 53 min. fix-r8-BI-4-r1 (2026-12-12): round-1 fixes; page-9 step icons (move-12..21.svg replace move.svg); p12 panel 17 one scene; maze without answer key; ledger lines fx1_* and figure_rules fx1_* added.",
+ "stage1_fit": "Pages: 14 (page ladder: adult 425.9 mm, instructions 890.8 mm); SKELETON OK on pages 2, 3, 7-10; see spec section 14",
+ "concept": "The heart beats faster while the body moves, and slows down again when the body rests.",
+ "variable": "what the person has just done: sat still, moved for 1 minute, or sat still again for 3 minutes",
+ "explorers_question": "What does a heartbeat do after a dance, and after a rest?",
+ "answer": {
+  "statement": "Straight after 1 minute of moving, the heart beats faster (more beats in 15 seconds) than when sitting still; after 3 minutes of sitting it has slowed down again, close to the first count.",
+  "tokens": [
+   "(?i)\\b(hearts?|heartbeats?)\\b[^.?]{0,40}\\bfaster\\b(?![^.]{0,40}\\?)",
+   "(?i)\\bmore beats\\b",
+   "(?i)\\bbeats higher\\b",
+   "(?i)\\bslow(s|ed)? down again\\b",
+   "(?i)\\bheart\\b[^.?]{0,30}\\b(really|so|very) fast\\b",
+   "(?i)\\bfast drum\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\boxygen\\b",
+   "(?i)\\bmuscles?\\b[^.?]{0,20}\\bneeds?\\b",
+   "(?i)\\bneeds? more blood\\b",
+   "(?i)\\bpumps?\\b[^.?]{0,20}\\bblood\\b"
+  ],
+  "symbols": [
+   "result-beats",
+   "why-heart",
+   "contrast-hearts",
+   "logbook-filled",
+   "recovery-graph-filled"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "the listener, where the cups go, toe taps, the clock, the cards, empty tables and an empty graph. Never two beat rows of different length, a filled table or a racing heart. The only place with the result is the grown-up's What to expect (page 10, upside down, after the counts). The child finds the answer by counting."
+ },
+ "story_need": {
+  "problem": "Signora Rosa's giant puppet sits, dances, then rests in tonight's show, and Pia must drum its heartbeat. Nobody knows which drumbeat fits each scene, and Luca will listen to his own heart to check.",
+  "resolved_by": "the children's counts: more beats just after the dance, fewer again after the rest, so the drum goes slow, fast, slow",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)giant dances[^?]{0,80}\\bdrum\\b[^?]{0,30}\\bfast",
+  "setups": [
+   {
+    "id": "three_scenes",
+    "regex": "(?i)sits,[^.]{0,20}dances,[^.]{0,20}rests",
+    "page": 4
+   },
+   {
+    "id": "drum",
+    "regex": "(?i)\\bdrum",
+    "page": 4
+   },
+   {
+    "id": "luca_checks",
+    "regex": "(?i)\\bLuca\\b",
+    "page": 4
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "faster",
+   "reason": "I puff quickly after the stairs.",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)my guess: faster\\b"
+  },
+  {
+   "who": "mira",
+   "guess": "the same",
+   "reason": "A clock ticks the same all day.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: the same\\b"
+  },
+  {
+   "who": "pia",
+   "guess": "slower",
+   "reason": "My legs go slowly when I am tired.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)my guess: slower\\b"
+  }
+ ],
+ "recall": {
+  "sentence": "A tube carried the yeast's bubbles from the pot into the water.",
+  "regex": "(?i)a tube carried the yeast.s bubbles from the pot into the water"
+ },
+ "parts": [
+  {
+   "id": "heart_cup",
+   "name": "heart cup",
+   "qty": 1,
+   "role": "round puck, 50 mm across, 24 mm thick: a 5 mm deep hollow with a smooth rounded rim goes flat on the chest; a tapered socket in the flat back takes the tube (5 to 6 mm outside), pushed in until it stops; one ring groove round the side tells it from the ear cup by touch; a 3 mm sound hole joins socket and hollow",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "ear_cup",
+   "name": "ear cup",
+   "qty": 1,
+   "role": "round puck, 40 mm across, 24 mm thick: a 5 mm deep hollow with a smooth rounded rim rests on the outside of the ear; the same tapered socket and sound hole; plain side; nothing is higher than the rim, nothing sticks out towards the ear canal",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "flexible tubing",
+    "qty": "1 clean, dry piece, 50 cm long: the piece the grown-up kept from the BI-3 top-up tube (booked top-up shared with BI-3, release/topup_ledger.csv: aquarium air tube 4/6 mm, about 3 m, EUR 9.49; never used with yeast), or a new soft piece, 5 to 6 mm wide outside, 3 to 4 mm inside; the test fit rules out a wrong size"
+   },
+   {
+    "item": "a clock or timer",
+    "qty": "1, showing seconds"
+   },
+   {
+    "item": "paper",
+    "qty": "about 8 sheets of kitchen roll"
+   },
+   {
+    "item": "water",
+    "qty": "to dampen the kitchen roll"
+   },
+   {
+    "item": "dish soap",
+    "qty": "1 drop, to wipe the cups"
+   }
+  ],
+  "nice": [
+   {
+    "item": "tape",
+    "why": "if the tube is loose"
+   },
+   {
+    "item": "pencils",
+    "why": "write, or say it"
+   },
+   {
+    "item": "journey map",
+    "why": "mark circle 30"
+   },
+   {
+    "item": "markers",
+    "why": "map and page 14"
+   },
+   {
+    "item": "yoghurt pots",
+    "why": "keep the two cups"
+   }
+  ],
+  "topup": "flexible tubing: booked top-up shared with BI-3 (release/topup_ledger.csv row BI-3, aquarium air tube 4/6 mm, about 3 m, EUR 9.49; the grown-up keeps 50 cm clean and dry for BI-4, never used with yeast)"
+ },
+ "measurements": [
+  {
+   "id": "window",
+   "what": "length of one count",
+   "unit": "s",
+   "tolerance": 0.0,
+   "booklet_regex": "(?i)a count[^.]{0,6}= the beats in (\\d+) seconds",
+   "page": 8
+  },
+  {
+   "id": "tube_len",
+   "what": "tube length",
+   "unit": "cm",
+   "tolerance": 5.0,
+   "booklet_regex": "(?i)you cut (\\d+) cm",
+   "page": 2
+  },
+  {
+   "id": "tube_out_hi",
+   "what": "widest tube (outside) the socket takes",
+   "unit": "mm",
+   "tolerance": 0.2,
+   "booklet_regex": "(?i)use one 5 to (\\d+) mm wide outside",
+   "page": 2
+  },
+  {
+   "id": "push_depth",
+   "what": "how deep the tube goes into a cup",
+   "unit": "mm",
+   "tolerance": 2.0,
+   "booklet_regex": "(?i)at least (\\d+) mm deep",
+   "page": 2
+  },
+  {
+   "id": "up_lo",
+   "what": "just after the move minus sitting still, lower end",
+   "unit": "beats in 15 s",
+   "tolerance": 2.0,
+   "booklet_regex": "(?i)about (\\d+) to \\d+ beats higher",
+   "page": 10
+  },
+  {
+   "id": "up_hi",
+   "what": "just after the move minus sitting still, upper end",
+   "unit": "beats in 15 s",
+   "tolerance": 2.0,
+   "booklet_regex": "(?i)about \\d+ to (\\d+) beats higher",
+   "page": 10
+  },
+  {
+   "id": "left",
+   "what": "after 3 minutes of sitting minus sitting still, at most",
+   "unit": "beats in 15 s",
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)within about (\\d+) beats of that middle count",
+   "page": 10
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "you hear nothing (the designed failure: the cup on a thick jumper)",
+   "recovery": "jumper off, T-shirt on; cup flat; middle of the chest, then a little to your left",
+   "fix_regex": "(?i)take off the jumper; keep the t-shirt on"
+  },
+  {
+   "symptom": "rustling",
+   "recovery": "hold the cup still, let the tube hang free, quiet room",
+   "fix_regex": "(?i)hold the cup still"
+  },
+  {
+   "symptom": "still nothing",
+   "recovery": "take the cup off your ear, then push the tube in again; the other ear, a person who says yes, or feel the beat at the wrist",
+   "fix_regex": "(?i)two fingers on the inside of your wrist"
+  },
+  {
+   "symptom": "the tube is loose in a cup (test fit)",
+   "recovery": "one turn of tape round the tube end",
+   "fix_regex": "(?i)one turn of tape round the tube end"
+  },
+  {
+   "symptom": "you lost the beat after the move",
+   "recovery": "rest 5 minutes, move 1 minute again, once only, only if you feel well",
+   "fix_regex": "(?i)once only, and only if you feel well"
+  },
+  {
+   "symptom": "hard to count the taps",
+   "recovery": "tap on the table; the grown-up says each number aloud as you tap",
+   "fix_regex": "(?i)says each number aloud as you tap"
+  },
+  {
+   "symptom": "not sure of a count",
+   "recovery": "one tap for each lub-dub; start within about 15 seconds of the move (listener held ready, sit down at once)",
+   "fix_regex": "(?i)start within about 15 seconds"
+  },
+  {
+   "symptom": "a cup comes off or cracks",
+   "recovery": "stop; push a loose cup back on; stop if a cup or the tube cracks, splits or has a sharp edge: a grown-up puts it away; reprint before the next session; go on at the wrist",
+   "fix_regex": "(?i)stop if\\W+the heart cup, the ear cup or the tube cracks"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "cut_adult",
+   "page": 2,
+   "regex": "(?i)you cut 50 cm with scissors; the child does not cut it",
+   "why": "F14, GUIDANCE 7.1 sharp tools stay with the adult"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "who_not_exercise",
+   "page": 2,
+   "regex": "(?i)anyone who is ill, or whom a doctor has told to avoid exercise, does not dance",
+   "why": "F (orchestrator's limit, not GUIDANCE)"
+  },
+  {
+   "id": "exercise_route",
+   "page": 2,
+   "regex": "(?i)that child is the listener: another person who is well and says yes dances",
+   "why": "F/K"
+  },
+  {
+   "id": "clear_floor",
+   "page": 3,
+   "regex": "(?i)on a floor that is not slippery",
+   "why": "F"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with your child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[^.]*\\.\\s*\\**the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "ears",
+   "page": 3,
+   "regex": "(?i)the ear cup rests on the outside of the ear\\. nothing goes into an ear, not even the bare tube: if a cup comes off, stop listening(?=[\\s\\S]{0,400}nobody knocks on a cup\\. nobody shouts or blows into a cup or the tube\\. the tube never goes round a neck or in a mouth)",
+   "why": "F (orchestrator's limit, not GUIDANCE)"
+  },
+  {
+   "id": "consent",
+   "page": 3,
+   "regex": "(?i)or to a person who says yes\\. no means no, at any time",
+   "why": "F"
+  },
+  {
+   "id": "hygiene",
+   "page": 3,
+   "regex": "(?i)wipe the ear cup with damp, soapy kitchen roll before another person uses it",
+   "why": "F"
+  },
+  {
+   "id": "dance_rules",
+   "page": 3,
+   "regex": "(?i)at the child's own pace, in bare feet or trainers, never in socks or boots\\. take off scarves, necklaces and cords",
+   "why": "F"
+  },
+  {
+   "id": "stop_exercise",
+   "page": 3,
+   "regex": "(?i)stop at once\\W+if anyone feels dizzy, sick or in pain, or finds it hard to breathe: sit down and rest\\. if it does not pass quickly, or you are worried, get medical help",
+   "why": "F"
+  },
+  {
+   "id": "not_medical",
+   "page": 3,
+   "regex": "(?i)this listener cannot tell if a heart is well\\. do not compare people\\. a question about a heart is a question for a doctor",
+   "why": "F/M"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*heart cup)(?=[^.]*ear cup)(?=[^.]*tube)",
+   "why": "F/N, GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away and reprint the part",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*heart cup)(?=[^.]*ear cup)(?=[^.]*tube)",
+   "why": "F17, LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house(?=[\\s\\S]{0,60}cracked piece of a cup)(?=[\\s\\S]{0,200}out of their reach)",
+   "why": "F13"
+  },
+  {
+   "id": "printed_30mm",
+   "page": 3,
+   "regex": "(?i)every printed part is at least 30 mm across",
+   "why": "F13, GUIDANCE 7.3"
+  },
+  {
+   "id": "cannot_do",
+   "page": 3,
+   "regex": "(?i)a child who cannot hear the beat, or does not want a cup at the ear, feels it with two fingers",
+   "why": "run 7 lesson"
+  },
+  {
+   "id": "hearing_aid",
+   "page": 3,
+   "regex": "(?i)with a hearing aid: use the other ear, or the wrist",
+   "why": "K/F"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)in the story,[^.]*boots(?=[\\s\\S]{0,80}no boots, no strings)",
+   "why": "F, GUIDANCE 7.3 story-world hazards"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "G"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)a tube carried the yeast.s bubbles from the pot into the water",
+   "why": "H"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)guess (first|before)",
+   "why": "G"
+  },
+  {
+   "id": "ears_p7",
+   "page": 7,
+   "regex": "(?i)the ear cup rests on the outside of the ear\\. nothing goes into an ear, not even the bare tube(?=[\\s\\S]{0,400}nobody knocks on a cup\\. nobody shouts or blows into a cup or the tube\\. the tube never goes round a neck or in a mouth)",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "ears_p8",
+   "page": 8,
+   "regex": "(?i)the ear cup rests on the outside of the ear\\. nothing goes into an ear, not even the bare tube(?=[\\s\\S]{0,400}nobody knocks on a cup\\. nobody shouts or blows into a cup or the tube\\. the tube never goes round a neck or in a mouth)",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "ears_p9",
+   "page": 9,
+   "regex": "(?i)the ear cup rests on the outside of the ear\\. nothing goes into an ear, not even the bare tube(?=[\\s\\S]{0,400}nobody knocks on a cup\\. nobody shouts or blows into a cup or the tube\\. the tube never goes round a neck or in a mouth)",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "consent_p7",
+   "page": 7,
+   "regex": "(?i)ask first: .{0,2}may i listen to your heart\\?.{0,2} no means no",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "consent_p8",
+   "page": 8,
+   "regex": "(?i)ask first: .{0,2}may i listen to your heart\\?.{0,2} no means no",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "consent_p9",
+   "page": 9,
+   "regex": "(?i)ask first: .{0,2}may i listen to your heart\\?.{0,2} no means no",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "beat_defined_p7",
+   "page": 7,
+   "regex": "(?i)that is one beat: two sounds, one beat",
+   "why": "define every counted unit"
+  },
+  {
+   "id": "count_defined",
+   "page": 8,
+   "regex": "(?i)a count = the beats in 15 seconds\\. one .{0,2}lub-dub.{0,2} is one beat and one tap",
+   "why": "define every counted unit"
+  },
+  {
+   "id": "middle_method",
+   "page": 8,
+   "regex": "(?i)put three counts in order and take the middle one",
+   "why": "method explained before the readings, with a worked example"
+  },
+  {
+   "id": "stop_p9",
+   "page": 9,
+   "regex": "(?i)dizzy, sick, in pain, or hard to breathe\\? stop at once\\. sit down\\. tell the grown-up",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "shoes_p9",
+   "page": 9,
+   "regex": "(?i)scarves, necklaces and cords off\\. bare feet or trainers on",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "no_dance_p9",
+   "page": 9,
+   "regex": "(?i)another person who is well and says yes dances\\. you listen and tap",
+   "why": "K/F"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 9,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show (it to )?someone",
+   "why": "GUIDANCE 3.1"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)circle 30",
+   "why": "map"
+  },
+  {
+   "id": "stop_here",
+   "page": 9,
+   "regex": "(?i)stop here! turn the page only after your last count",
+   "why": "C: no result before the test"
+  },
+  {
+   "id": "real_result",
+   "page": 10,
+   "regex": "(?i)every tick is a real result",
+   "why": "the drop after the rest is clear in only about 4 in 10 simulated homes; no clear change is a real result"
+  },
+  {
+   "id": "p14_safety",
+   "page": 14,
+   "regex": "(?i)a grown-up checks the heart cup, the ear cup \\(rims and sockets\\) and the tube",
+   "why": "F17, GUIDANCE 7.3 (script review safety row 8)"
+  },
+  {
+   "id": "no_move_p14",
+   "page": 14,
+   "regex": "(?i)do not dance, march or arm dance",
+   "why": "F17 (script review safety row 1)"
+  },
+  {
+   "id": "ears_p14",
+   "page": 14,
+   "regex": "(?i)the ear cup rests on the outside of the ear\\. nothing goes into an ear, not even the bare tube",
+   "why": "12a repeat, never point"
+  },
+  {
+   "id": "same_person_p8",
+   "page": 8,
+   "regex": "(?i)who will move later\\?\\W+count that person's heart",
+   "why": "K5.1 fair test (script review rows proc 3 / safety 2)"
+  },
+  {
+   "id": "fx1_glance_p2",
+   "page": 2,
+   "regex": "(?i)at a glance:\\**\\s*1 story, guess \\(p4.6\\)[\\s\\S]{0,160}5 results, science, map \\(p10.13\\)",
+   "why": "N r1 #11"
+  },
+  {
+   "id": "fx1_p9_cups",
+   "page": 9,
+   "regex": "(?i)heart cup on your best spot, ear cup at your ear",
+   "why": "K r1 #16, D r1 #2"
+  },
+  {
+   "id": "fx1_p11_teo",
+   "page": 11,
+   "regex": "(?i)again,\\s*jumper\\s*off!",
+   "why": "R r1 #5, E r1 #7"
+  },
+  {
+   "id": "fx1_p11_mira",
+   "page": 11,
+   "regex": "(?i)not a clock!\\s*i keep my\\s*wrong guess",
+   "why": "R r1 #4, E r1 #6"
+  },
+  {
+   "id": "fx1_p12_back",
+   "page": 12,
+   "regex": "(?i)back in the hum\\s*room, the map has six",
+   "why": "E r1 #8"
+  },
+  {
+   "id": "fx1_p13_shake",
+   "page": 13,
+   "regex": "(?i)a sound is a small shake of the air",
+   "why": "H r1 #10"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/card-slower.svg",
+   "illustrations/card-same.svg",
+   "illustrations/card-faster.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover: the listener lying coiled on the kitchen table next to the giant puppet and the pot drum; no beat marks"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom (part tiles)",
+    "needed",
+    "nice",
+    "grownup: plan, print, cut the tube, test fit, who should not exercise"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "get ready + floor + clothes + wipe",
+    "supervision + who does what",
+    "ears and tube",
+    "ask before you listen",
+    "the dance + stop rule",
+    "not a medical tool",
+    "inspect + stop if + bin",
+    "younger children",
+    "cannot-do options",
+    "story-world hazard",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "1 Teo, sitting still, hand on chest: something thumps in here (not out of breath, so that nothing hints at the answer)",
+    "2 Signora Rosa and Luca bring the giant puppet for tonight's show in the Hum Room",
+    "3 the giant sits, dances, then rests; Luca will check its heartbeat",
+    "4 Pia with a yoghurt-pot drum: which drumbeat fits?; Explorer's Question"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "5 recall: the tube and the yeast's bubbles; could a tube carry a sound?",
+    "6 Signora Ines brings the two cups and the tube, asks a question back",
+    "7 Ines: the ear cup stays outside the ear; ask first",
+    "8 Teo says yes, you may listen; plan: sit, dance, rest, change nothing else"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "9-11 three guesses (faster / the same / slower), surface reasons",
+    "12 hand-off; Guess first! box (card or written guess with a reason)"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "steps 1-6, full ear and consent block",
+    "one beat defined",
+    "If it doesn't work: you hear nothing"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "guess cards repeated",
+    "steps 7-11, full ear and consent block",
+    "a count defined; middle of three with worked example",
+    "table: sitting still",
+    "If it doesn't work: counting"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "stop rule + who does not dance + ear + consent block",
+    "steps 12-21 (read first, practise once, listener held ready by the chair, move, sit down at once, Go! within about 15 s)",
+    "table: just after / 1 and 2 minutes (9-12) / after 3 minutes",
+    "If it doesn't work",
+    "Stop here line before the pages that show the result"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "my counts; guess against counts in one table; what changed your mind; every tick is a real result",
+    "9-12 logbook (x 4, graph, worked CER example about a tap, CER)",
+    "What to expect (upside down)"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "13 Pia hears only Teo's jumper; 14 the good spot: lub-dub",
+    "15 counts: 21 sitting, 31 just after, 22 after the rest; Mira stops rubbing out her wrong guess",
+    "16 Teo explains; Pia compares her guess; Mira's guess goes to Best Wrong Guesses"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "17 the show: slow, fast, slow drum; 18 Luca, hand on his chest: that's right!",
+    "19 the Hum Room map: the six Kitchen Lab marks (arc close)",
+    "20 Next Pull: roof terrace, magnet wand, bowl of water: which way is north?"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "map circle 30, trail to 31, show someone (a choice of two)",
+    "the science: two heart diagrams, why 6-8 and 9-12",
+    "a last count that is still high is a real result"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "everyday-life tiles",
+    "maze: follow the tube from the heart cup to the ear cup (PAGE12_ROTATION M)",
+    "Try this too (another day), with every safety line in full"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "socket taper (takes 5 to 6 mm outside; push until it stops, at least 10 mm deep; a 5 mm tube goes 17 mm in)",
+   "used_in": [
+    "page 2 needed and test fit",
+    "page 7 steps 1-3"
+   ],
+   "source": "experiments/BI-4/cad/bi_4.py"
+  },
+  {
+   "quantity": "cup sizes (50 mm and 40 mm across, both 24 mm thick)",
+   "used_in": [
+    "page 2 bom",
+    "page 3 printed_30mm"
+   ],
+   "source": "experiments/BI-4/cad/bi_4.py"
+  },
+  {
+   "quantity": "tube length (50 cm)",
+   "used_in": [
+    "page 2 cut the tube",
+    "every drawing of the listener",
+    "model.py tube_len"
+   ]
+  }
+ ],
+ "glossary": {
+  "listener": [
+   "stethoscope (only on page 14, everyday tile)",
+   "gadget"
+  ],
+  "heart cup": [
+   "bell",
+   "funnel",
+   "chest piece"
+  ],
+  "ear cup": [
+   "earpiece",
+   "earphone"
+  ],
+  "beat": [
+   "pulse",
+   "thump (after page 4)"
+  ],
+  "count": [
+   "rate",
+   "score"
+  ],
+  "middle count": [
+   "median",
+   "average"
+  ],
+  "tube": [
+   "pipe",
+   "hose"
+  ],
+  "the move": [
+   "workout",
+   "exercise (child text)"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before",
+   "regex": "(?i)printing is a grown-up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)clear the prints"
+  },
+  {
+   "id": "cut_tube",
+   "when": "the day before",
+   "regex": "(?i)you cut 50 cm"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)push one end of the tube into each cup"
+  },
+  {
+   "id": "test_fit_tight",
+   "when": "right after printing (only if the tube is hard to push in)",
+   "regex": "(?i)drop of water on the tube end"
+  },
+  {
+   "id": "listen_first",
+   "when": "right after printing",
+   "regex": "(?i)listen to your own heart through a t-shirt"
+  },
+  {
+   "id": "who_exercises",
+   "when": "the day before",
+   "regex": "(?i)who should not exercise\\?"
+  },
+  {
+   "id": "get_ready",
+   "when": "the day itself",
+   "regex": "(?i)get ready \\(4 min\\)"
+  },
+  {
+   "id": "wipe_cups",
+   "when": "the day itself",
+   "regex": "(?i)wipe both cups with damp, soapy kitchen roll"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 6"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)wipe both cups as before and dry them"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)keep the heart cup, the ear cup and the tube"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_68",
+   "text": "Your heart pushes blood round your body. When you dance, your moving muscles need more blood. So your heart beats faster. When you rest, it slows down again.",
+   "true_for": [
+    "dance",
+    "march",
+    "arm dance"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_a",
+   "text": "Your moving muscles need more oxygen and food. Blood carries both. So the heart beats faster and sends more blood each minute.",
+   "true_for": [
+    "dance",
+    "march",
+    "arm dance"
+   ],
+   "false_for": [
+    "sitting still"
+   ]
+  },
+  {
+   "id": "why_912_b",
+   "text": "When you stop, your heart does not slow down all at once. It slows quickly at first, then more slowly.",
+   "true_for": [
+    "after any move"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_912_c",
+   "text": "Each beat makes two sounds as small doors in the heart close. A sound is a small shake of the air. The cup catches the shake, and the tube keeps it together so it reaches your ear.",
+   "true_for": [
+    "all"
+   ],
+   "false_for": [
+    "feeling the beat at the wrist (one push, no sound)"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 steps 4-6, page 8 steps 8-11 and page 9 steps 13 and 17-21 (listening)",
+   "part": "listener (no load)",
+   "load_off_by": "nobody: nothing is loaded",
+   "hands_away": "none needed",
+   "hands": {
+    "child": 2,
+    "grown-up": 1,
+    "note": "child: one hand on each cup, toes tap; grown-up: the clock. Listening to another person: that person holds the heart cup on their own chest, the child holds the ear cup and may tap with the free hand"
+   }
+  },
+  {
+   "where": "page 9 steps 14-15 (the move)",
+   "part": "none: the grown-up holds the listener ready by the chair (step 14)",
+   "load_off_by": "nobody",
+   "hands_away": "nobody holds or wears the listener while moving",
+   "hands": {
+    "child": 0,
+    "grown-up": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 10 What to expect",
+   "text": "about 4 to 13 beats higher; a clear rise in about 8 in 10 homes",
+   "model_output": "up15 = 8.6 beats nominal at a 15 s start, p05-p95 4.8-13.1; clear in 78.4 %, marginal 21.4 %, not visible 0.1 % of 4000 simulated homes (start 8 to 30 s)",
+   "result": "ok"
+  },
+  {
+   "where": "page 10 What to expect",
+   "text": "after 3 minutes of sitting, within about 3 beats; the drop from just after is clear in about 4 in 10 homes, small in most others, no clear change in a few",
+   "model_output": "left15 = 0.6 nominal, p05-p95 0.1-2.1; down15 clear 39.2 %, marginal 58.1 %, not visible 2.6 %; last count not lower than just after in 1.4 %, lower by under 3 beats in 8.8 % of simulated homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 11 panel 15",
+   "text": "Teo: 21 sitting, 30 just after, 22 after 3 minutes",
+   "model_output": "rest15 = 21.3, after15 = 29.9 (15 s start), late15 = 21.8",
+   "result": "ok"
+  },
+  {
+   "where": "page 13 why_912_b",
+   "text": "slows quickly at first, then more slowly",
+   "model_output": "after15 29.9, m1 25.3, m2 22.7, late15 21.8 (falls 4.6, then 2.6, then 0.9)",
+   "result": "ok"
+  },
+  {
+   "where": "page 9 steps 13-18 and fix row",
+   "text": "'Go!' within about 15 seconds of the move",
+   "model_output": "up15 at start 8 / 15 / 30 s = 9.7 / 8.6 / 6.7 beats; at 45 / 60 s (reviewer) 5.2 / 4.1; the procedure (practise, listener held ready, sit down at once) aims at 15 s",
+   "result": "ok"
+  },
+  {
+   "where": "page 7 step 5 (planned failure)",
+   "text": "through the jumper the beat is often too faint",
+   "model_output": "hear_jumper = -3 dB, too faint in 83 % of simulated homes; hear_tee = 17 dB, too faint in 0 %",
+   "result": "ok; the story's answer does not rest on it"
+  },
+  {
+   "where": "page 14 Try this too",
+   "text": "two moves compared; 9-12 change only the move",
+   "model_output": "the model has one rise for every move at the child's own pace, so two moves may come out nearly equal; the page says 'Nearly the same number? That is a real result.' The dropped choice 'how long you sit' (3 against 5 minutes) gave 0.55 against 0.07 beats left, under the noise of 2.8",
+   "result": "ok: no claim of a difference"
+  }
+ ],
+ "figure_rules": [
+  {
+   "id": "fx1_p14_maze",
+   "file": "content/BI-4/illustrations/activity.svg",
+   "rule": "maze drawn with key=False (no answer key fragment); the exit tube runs from the grid's right edge into the ear cup icon (make_figs.activity ear_end); everything inside the 182 x 27 box",
+   "why": "D r1 #1, Q r1 #28, R r1 #33"
+  },
+  {
+   "id": "fx1_p9_icons",
+   "file": "content/BI-4/illustrations/move-12.svg .. move-21.svg",
+   "rule": "every step 12-21 on page 9 has its own 16 x 9.6 mm picture beside it (make_figs.step_icons); 13 and 17 show both CAD cups (heart cup on the T-shirt, ear cup outside the ear); 14 and 16 the grown-up's hand holding the listener by the chair; text in the icons >= 11 pt",
+   "why": "D r1 #2"
+  },
+  {
+   "id": "fx1_p12_onescene",
+   "file": "content/BI-4/illustrations/comic-5.svg",
+   "rule": "panel 17 is one scene (no internal split line); humroom background pans 0.0 (panel 17) and 0.7 (panel 18) so no background shape is cut at the gutter between them; 'Boom!' inside the frame",
+   "why": "D r1 #3"
+  }
+ ]
+}

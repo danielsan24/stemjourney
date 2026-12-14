@@ -1,0 +1,195 @@
+{
+ "lift_line": 5,
+ "box_rise_low": 25,
+ "box_rise_high": 29,
+ "thin_push_low": 38,
+ "thin_push_high": 44,
+ "wide_push_low": 15,
+ "wide_push_high": 17,
+ "bubble_low": 3,
+ "bubble_high": 4,
+ "tube_len_mm": 350.0,
+ "tube_len_cm": 35,
+ "tube_id_mm": 4.0,
+ "tube_id_range_mm": [
+  3.9,
+  4.1
+ ],
+ "printed_g_estimate": 64.5,
+ "printed_h_estimate": 1.96,
+ "printed_g_rounded": 65,
+ "printed_h_rounded": 2.0,
+ "model_nominal": {
+  "lift_thin": 4.92,
+  "lift_wide": 4.91,
+  "lift_diff": 0.01,
+  "rise_thin": 27.11,
+  "rise_wide": 27.05,
+  "travel_thin": 41.4,
+  "travel_wide": 16.4,
+  "push_thin": 7.38,
+  "push_wide": 16.53,
+  "dp": 27.98,
+  "stays_up_thin": 10.93,
+  "stays_up_wide": 9.69,
+  "stall_thin": 248.42,
+  "stall_wide": 98.42,
+  "tube_air": 4.4,
+  "fail_bubble": 3.45,
+  "fail_short": 0.95,
+  "tip_jug": 2.27,
+  "tip_alone": 0.26
+ },
+ "model_p05_p95": {
+  "lift_thin": [
+   4.73,
+   4.96
+  ],
+  "lift_wide": [
+   4.73,
+   4.95
+  ],
+  "lift_diff": [
+   -0.07,
+   0.07
+  ],
+  "rise_thin": [
+   24.71,
+   29.19
+  ],
+  "rise_wide": [
+   24.7,
+   29.22
+  ],
+  "travel_thin": [
+   37.99,
+   43.87
+  ],
+  "travel_wide": [
+   15.26,
+   17.48
+  ],
+  "push_thin": [
+   5.27,
+   10.4
+  ],
+  "push_wide": [
+   12.53,
+   23.25
+  ],
+  "dp": [
+   18.42,
+   43.56
+  ],
+  "stays_up_thin": [
+   7.66,
+   15.26
+  ],
+  "stays_up_wide": [
+   7.26,
+   13.6
+  ],
+  "stall_thin": [
+   227.93,
+   263.23
+  ],
+  "stall_wide": [
+   91.58,
+   104.9
+  ],
+  "tube_air": [
+   4.2,
+   4.6
+  ],
+  "fail_bubble": [
+   3.04,
+   3.78
+  ],
+  "fail_short": [
+   0.67,
+   1.34
+  ],
+  "tip_jug": [
+   2.18,
+   2.39
+  ],
+  "tip_alone": [
+   0.26,
+   0.26
+  ]
+ },
+ "cad_inputs": {
+  "box_g": 7.8,
+  "rail_half_mm": 50.0,
+  "stand_kit_g": 77.5,
+  "top_mm": 148.6
+ },
+ "model_py_inputs": {
+  "box_g": 8.0,
+  "rail_half_mm": 50.0,
+  "stand_kit_g": 65.0
+ },
+ "top_mm_assumption": 150.0,
+ "tipping_cad_N": {
+  "with_jug_least": 1.94,
+  "no_jug_least": 0.2
+ },
+ "top_bar_line": 8.0,
+ "top_bar_line_range": [
+  6.29,
+  9.55
+ ],
+ "evidence_rows": [
+  {
+   "hand": "thin",
+   "ml_pushed": 5,
+   "plunger_mm": [
+    37.99,
+    43.87
+   ],
+   "lift_line": [
+    4.73,
+    4.96
+   ],
+   "push_N": [
+    5.27,
+    10.4
+   ]
+  },
+  {
+   "hand": "wide",
+   "ml_pushed": 5,
+   "plunger_mm": [
+    15.26,
+    17.48
+   ],
+   "lift_line": [
+    4.73,
+    4.95
+   ],
+   "push_N": [
+    12.53,
+    23.25
+   ]
+  }
+ ],
+ "profile_push": [
+  "hand plunger goes in",
+  "water moves along the tube",
+  "lift's seal and the box rise",
+  "they stop when the push stops"
+ ],
+ "profile_let_go": [
+  "the box may stay up (seal friction)"
+ ],
+ "profile_pull_back": [
+  "hand plunger pulled back to line 5",
+  "the box comes down to line 0"
+ ],
+ "profile_dry_tube": [
+  "air goes first into the lift",
+  "a bubble shows under the lift's seal",
+  "the push feels springy"
+ ],
+ "_note": "Computed by experiments/FL-4/cad/fl_4.py with model.py's functions, the model's assumption ranges (2000 runs, seed 20261126) and the CAD's box grams, rail half-width, stand + box + syringe grams and box-top height at line 5. Tube: about 35 cm long, 4 mm inside (aquarium air tube; build run 8, Q-053 (a)); bubble_low/high are fail_bubble p05 (floor) and p95 (rounded). printed_g/h_estimate: tools/check_mesh.py summary (check_mesh.json), not a slicer. Booklet values are rounded as the measurement regexes read them; model_* holds two decimals. Model estimate: not sliced, printed or bench-tested."
+}

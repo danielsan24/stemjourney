@@ -1,0 +1,367 @@
+[
+ {
+  "id": "flow_strip",
+  "name": "test strip",
+  "qty": 1,
+  "bbox_mm": [
+   100.0,
+   20.0,
+   15.0
+  ],
+  "min_wall_mm": 0.45,
+  "role": "adult print test for LW-PLA flow (target wall about 0.45 mm)",
+  "load_path": false,
+  "small": false,
+  "marks": [],
+  "print_face": "open end on the bed",
+  "infill": "0 % (single wall, vase-like)",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "LW-PLA (adult only): ~245 \u00b0C active-foaming, flow ~0.6 (tune on the test strip), 1 wall, 0.28 mm layers, part fan <= 30 %; measure the wall with a ruler or calliper, adjust flow, then print the wings"
+ },
+ {
+  "id": "wing_l",
+  "name": "wing panel",
+  "qty": 1,
+  "bbox_mm": [
+   95.0,
+   165.0,
+   7.1
+  ],
+  "min_wall_mm": 0.56,
+  "role": "wing L (LW-PLA set, default)",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "arrow on the root block, tip on the 32 % chord line, 0.6 deep",
+   "letter L 4 mm, 0.6 deep"
+  ],
+  "print_face": "skin on the bed",
+  "infill": "0 % (1 wall: skin, ribs and spar are solid walls)",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "LW-PLA (adult only): ~245 \u00b0C active-foaming, flow ~0.6 (tune on the test strip), 1 wall, 0.28 mm layers, part fan <= 30 %",
+  "set": "lw"
+ },
+ {
+  "id": "wing_l_pla",
+  "name": "wing panel",
+  "qty": 0,
+  "bbox_mm": [
+   95.0,
+   165.0,
+   7.1
+  ],
+  "min_wall_mm": 0.4,
+  "role": "wing L (PLA set, fallback)",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "same arrow and letter"
+  ],
+  "print_face": "skin on the bed",
+  "infill": "0 % (1 wall, 0.20 mm layers)",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "PLA set: 1 wall, 0.20 mm layers, 2 layers of skin (0.40 mm); print instead of the LW-PLA panel",
+  "set": "pla"
+ },
+ {
+  "id": "wing_r",
+  "name": "wing panel",
+  "qty": 1,
+  "bbox_mm": [
+   95.0,
+   165.0,
+   7.1
+  ],
+  "min_wall_mm": 0.56,
+  "role": "wing R (LW-PLA set, default)",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "arrow on the root block, tip on the 32 % chord line, 0.6 deep",
+   "letter R 4 mm, 0.6 deep"
+  ],
+  "print_face": "skin on the bed",
+  "infill": "0 % (1 wall: skin, ribs and spar are solid walls)",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "LW-PLA (adult only): ~245 \u00b0C active-foaming, flow ~0.6 (tune on the test strip), 1 wall, 0.28 mm layers, part fan <= 30 %",
+  "set": "lw"
+ },
+ {
+  "id": "wing_r_pla",
+  "name": "wing panel",
+  "qty": 0,
+  "bbox_mm": [
+   95.0,
+   165.0,
+   7.1
+  ],
+  "min_wall_mm": 0.4,
+  "role": "wing R (PLA set, fallback)",
+  "load_path": false,
+  "small": false,
+  "marks": [
+   "same arrow and letter"
+  ],
+  "print_face": "skin on the bed",
+  "infill": "0 % (1 wall, 0.20 mm layers)",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "PLA set: 1 wall, 0.20 mm layers, 2 layers of skin (0.40 mm); print instead of the LW-PLA panel",
+  "set": "pla"
+ },
+ {
+  "id": "tail",
+  "name": "tail",
+  "qty": 1,
+  "bbox_mm": [
+   45.0,
+   110.0,
+   2.0
+  ],
+  "min_wall_mm": 0.56,
+  "role": "flat tailplane (LW-PLA set)",
+  "load_path": false,
+  "small": false,
+  "marks": [],
+  "print_face": "skin on the bed",
+  "infill": "0 % (1 wall)",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "LW-PLA (adult only): ~245 \u00b0C active-foaming, flow ~0.6 (tune on the test strip), 1 wall, 0.28 mm layers, part fan <= 30 %",
+  "set": "lw"
+ },
+ {
+  "id": "fin",
+  "name": "fin",
+  "qty": 1,
+  "bbox_mm": [
+   50.0,
+   45.0,
+   2.0
+  ],
+  "min_wall_mm": 0.56,
+  "role": "upright fin (LW-PLA set)",
+  "load_path": false,
+  "small": false,
+  "marks": [],
+  "print_face": "skin on the bed",
+  "infill": "0 % (1 wall)",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "LW-PLA (adult only): ~245 \u00b0C active-foaming, flow ~0.6 (tune on the test strip), 1 wall, 0.28 mm layers, part fan <= 30 %",
+  "set": "lw"
+ },
+ {
+  "id": "tail_pla",
+  "name": "tail",
+  "qty": 0,
+  "bbox_mm": [
+   45.0,
+   110.0,
+   2.0
+  ],
+  "min_wall_mm": 0.4,
+  "role": "flat tailplane (PLA set)",
+  "load_path": false,
+  "small": false,
+  "marks": [],
+  "print_face": "skin on the bed",
+  "infill": "0 % (1 wall, 0.20 mm layers)",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "PLA set: 1 wall, 0.20 mm layers",
+  "set": "pla"
+ },
+ {
+  "id": "fin_pla",
+  "name": "fin",
+  "qty": 0,
+  "bbox_mm": [
+   50.0,
+   45.0,
+   2.0
+  ],
+  "min_wall_mm": 0.4,
+  "role": "upright fin (PLA set)",
+  "load_path": false,
+  "small": false,
+  "marks": [],
+  "print_face": "skin on the bed",
+  "infill": "0 % (1 wall, 0.20 mm layers)",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "PLA set: 1 wall, 0.20 mm layers",
+  "set": "pla"
+ },
+ {
+  "id": "joiner",
+  "name": "joiner",
+  "qty": 1,
+  "bbox_mm": [
+   62.2,
+   8.52,
+   12.0
+  ],
+  "min_wall_mm": 3.5,
+  "role": "V joiner, 2 x 6 deg dihedral, keyed tongues (M)",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "size letter M 5 mm, 0.6 deep"
+  ],
+  "print_face": "V profile on the bed",
+  "infill": "stock (15 %)",
+  "brim": false,
+  "print_pause": null
+ },
+ {
+  "id": "joiner_S",
+  "name": "joiner",
+  "qty": 0,
+  "bbox_mm": [
+   62.19,
+   8.37,
+   12.0
+  ],
+  "min_wall_mm": 1.44,
+  "role": "V joiner, 2 x 6 deg dihedral, keyed tongues (S)",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "size letter S 5 mm, 0.6 deep"
+  ],
+  "print_face": "V profile on the bed",
+  "infill": "stock (15 %)",
+  "brim": false,
+  "print_pause": null
+ },
+ {
+  "id": "joiner_L",
+  "name": "joiner",
+  "qty": 0,
+  "bbox_mm": [
+   62.22,
+   8.67,
+   12.0
+  ],
+  "min_wall_mm": 3.5,
+  "role": "V joiner, 2 x 6 deg dihedral, keyed tongues (L)",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "size letter L 5 mm, 0.6 deep"
+  ],
+  "print_face": "V profile on the bed",
+  "infill": "stock (15 %)",
+  "brim": false,
+  "print_pause": null
+ },
+ {
+  "id": "clamp",
+  "name": "clamp",
+  "qty": 1,
+  "bbox_mm": [
+   61.8,
+   17.0,
+   10.0
+  ],
+  "min_wall_mm": 2.0,
+  "role": "slides on the skewer; saddle for the joiner; two band hooks (4-6 cm band)",
+  "load_path": true,
+  "small": false,
+  "marks": [],
+  "print_face": "on its side",
+  "infill": "stock (15 %)",
+  "brim": false,
+  "print_pause": null
+ },
+ {
+  "id": "tail_holder",
+  "name": "tail holder",
+  "qty": 1,
+  "bbox_mm": [
+   37.0,
+   26.0,
+   7.0
+  ],
+  "min_wall_mm": 1.6,
+  "role": "clip on the skewer's back end; tail slots -3/0/+3 deg; fin slot",
+  "load_path": true,
+  "small": false,
+  "marks": [],
+  "print_face": "on its side",
+  "infill": "stock (15 %)",
+  "brim": false,
+  "print_pause": null
+ },
+ {
+  "id": "cap_1",
+  "name": "cap 1",
+  "qty": 1,
+  "bbox_mm": [
+   28.8,
+   28.0,
+   32.0
+  ],
+  "min_wall_mm": 1.2,
+  "role": "nose cap, 1 dot(s); mass 7.47 g (model) from a hidden pocket of 18.07 mm",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "1 raised dot(s) on the side"
+  ],
+  "print_face": "back face on the bed, dome up",
+  "infill": "100 %",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "infill 100 % (the mass sets the balance point; do not change it)"
+ },
+ {
+  "id": "cap_2",
+  "name": "cap 2",
+  "qty": 1,
+  "bbox_mm": [
+   28.76,
+   28.0,
+   32.0
+  ],
+  "min_wall_mm": 1.2,
+  "role": "nose cap, 2 dot(s); mass 10.74 g (model) from a hidden pocket of 12.59 mm",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "2 raised dot(s) on the side"
+  ],
+  "print_face": "back face on the bed, dome up",
+  "infill": "100 %",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "infill 100 % (the mass sets the balance point; do not change it)"
+ },
+ {
+  "id": "cap_3",
+  "name": "cap 3",
+  "qty": 1,
+  "bbox_mm": [
+   28.8,
+   28.0,
+   32.0
+  ],
+  "min_wall_mm": 1.2,
+  "role": "nose cap, 3 dot(s); mass 20.54 g (model) from a hidden pocket of 0.0 mm",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "3 raised dot(s) on the side"
+  ],
+  "print_face": "back face on the bed, dome up",
+  "infill": "100 %",
+  "brim": false,
+  "print_pause": null,
+  "print_note": "infill 100 % (the mass sets the balance point; do not change it)"
+ }
+]

@@ -1,0 +1,1625 @@
+{
+ "item": "FL-5",
+ "title": "Water Walks Uphill",
+ "station": 11,
+ "next_station": 12,
+ "panels": 20,
+ "contract_note": "Stage 1 run 5 (s1r5-FL-5, 2026-12-03): 14 pages, decided by tools/page_ladder.py (1 penalty point); every measured page fits (SKELETON OK). Draft values only: no CAD, nothing printed or bench-tested. Print tier estimate: light (about 70 g, 2.3 h, hand model). Station numbers from tools/ids.py. Re-laid out to 16 pages (s2b2-r5-FL-5, 2026-12-03): the page ladder moved one step up because pages 7, 8 and 9 of the fixed 14-page script did not fit; page numbers here follow tools/booklet_format.py FL-5 (16 pages). Stage 2A words folded in: the pins for 25 and for 45 (not \"two stops\"), the kerb in front of the jug, the cup's not-for-drinking symbol, flag H read from in front. fx-r5-FL-5-1 (2026-12-04, judge round 1): help rows 9 (creep added, the turning cause folded into the rocks row); Try this too moved to page 16 and to another day; required_lines regression ledger and regression_figure_rules added; electric line on page 2.",
+ "stage1_fit": {
+  "pages": 14,
+  "page_ladder": "DECIDED 14 (adult 449.6 mm, instructions 951.0 mm)",
+  "limit_mm": 267,
+  "target_mm": 240.3,
+  "used_mm": {
+   "2": 238.7,
+   "3": 210.9,
+   "7": 231.5,
+   "8": 241.3,
+   "9": 261.7,
+   "10": 216.5
+  },
+  "target_missed_mm": {
+   "8": 1.0,
+   "9": 21.4
+  },
+  "note": "Run 5: Try it 2 and Try it 3 have four pictured steps each in place of six (count until the water runs over the rim is one step; 'do it again' is a line, not a step). Page 9 has 5.3 mm free: the first page to overflow in a longer translation."
+ },
+ "concept": "A tilted, turning screw lifts water in pockets: a gentle tilt lifts more water in each turn, and a steep tilt lifts it higher.",
+ "variable": "the screw's tilt (25 or 45 degrees); two results are read at each tilt: turns to fill the cup, and whether the spout is above flag H",
+ "explorers_question": "Can a turning spiral lift water uphill? Is there one best tilt?",
+ "answer": {
+  "statement": "25 fills the cup in fewer turns, but its spout is below flag H; 45 needs more turns, but its spout is above flag H. So the best tilt depends on how high the water must go.",
+  "tokens": [
+   "(?i)\\bbest tilt depends on\\b",
+   "(?i)\\bonly 45\\b",
+   "(?i)\\b25 (fills|filled|needs|needed|gives|gave)\\b",
+   "(?i)\\b45 (reach(es|ed)|needs|needed|lifts)\\b",
+   "(?i)\\b(fewer|more) turns at (25|45)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bpockets?\\b",
+   "(?i)\\b(water|it) slides back\\b",
+   "(?i)\\bcarr(y|ies) the water up\\b"
+  ],
+  "symbols": [
+   "card-filled",
+   "spout-flag"
+  ],
+  "reveal_page": 13,
+  "instruction_pages_may_show": "the stand, the window and the top seat, both arrows, flag H (tagged H) and an empty card; the cup full to its rim at the stop state of steps 15 and 23 (the stop, not the result). Step pictures hide where the spout is beside flag H. No counts and no winner, except in the upside-down What to expect box"
+ },
+ "story_need": {
+  "problem": "Which tilt lifts water to the high seed tray as well as the low one?",
+  "resolved_by": "the child's results: 25 fills the cup in fewer turns, but only at 45 is the spout above flag H, which is as high as the high tray's edge",
+  "resolution_page": 14,
+  "resolution_regex": "(?is)high tray.{0,200}\\b45\\b|\\b45\\b.{0,200}high tray",
+  "setups": [
+   {
+    "id": "two_trays",
+    "regex": "(?i)high tray",
+    "page": 4
+   },
+   {
+    "id": "low_tray",
+    "regex": "(?i)low tray",
+    "page": 4
+   },
+   {
+    "id": "plank",
+    "regex": "(?i)plank",
+    "page": 4
+   },
+   {
+    "id": "flag",
+    "regex": "(?i)flag H",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "mira",
+   "guess": "25 for both trays",
+   "reason": "the smaller number",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: 25 for both"
+  },
+  {
+   "who": "pia",
+   "guess": "45 for both trays",
+   "reason": "it points higher up",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)My guess: 45 for both"
+  },
+  {
+   "who": "teo",
+   "guess": "one tilt for each tray",
+   "reason": "two trays, two tilts",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)My guess: one tilt for each"
+  }
+ ],
+ "recall": {
+  "sentence": "Fair test: change one thing each time.",
+  "regex": "(?i)Fair test: change one thing each time",
+  "page": 5,
+  "who": "mira",
+  "rests_on": "FL-1 (passed); nothing rests on FL-4"
+ },
+ "next_pull": {
+  "page": 14,
+  "text": "The wall clock has stopped; a slow drip falls into a jar.",
+  "regex": "(?i)drip"
+ },
+ "parts": [
+  {
+   "id": "screw",
+   "name": "screw",
+   "qty": 1,
+   "role": "screw",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    39,
+    39,
+    148
+   ],
+   "bbox_mm": [
+    39.0,
+    39.0,
+    147.0
+   ]
+  },
+  {
+   "id": "stand",
+   "name": "stand",
+   "qty": 1,
+   "role": "stand",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    140,
+    166,
+    99
+   ],
+   "bbox_mm": [
+    166.73,
+    160.0,
+    105.6
+   ]
+  },
+  {
+   "id": "crank",
+   "name": "crank",
+   "qty": 1,
+   "role": "crank",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    41,
+    16,
+    34
+   ],
+   "bbox_mm": [
+    38.0,
+    14.0,
+    17.0
+   ]
+  },
+  {
+   "id": "cup",
+   "name": "cup",
+   "qty": 1,
+   "role": "cup",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "bbox_mm_planned": [
+    62,
+    26,
+    17
+   ],
+   "bbox_mm": [
+    42.4,
+    34.9,
+    17.2
+   ]
+  }
+ ],
+ "variants": [],
+ "variants_note": "Two fits, each with its own built-in spring: the slotted crank clip and the two horns of the top seat. No S/L sizes. The test fit checks both; a part that fails is printed again. Not shown to work: there is no CAD.",
+ "home": {
+  "needed": [
+   {
+    "item": "water",
+    "qty": "tap water about 3 cm deep (28 mm, to the fill line) in the kitchen sink (or a plastic washing-up bowl), never glass: flat bottom inside at least 260 x 200 mm, sides 80-200 mm. The kitchen sink or a plastic washing-up bowl is in HOME_KIT (HUMAN_DIRECTIVES 25, Q-042.2)"
+   },
+   {
+    "item": "a measuring jug",
+    "qty": "1, plastic, 1 litre or more with a 1 litre mark, base 80-110 mm across, no taller than 200 mm (fills the sink; full, it keeps the stand steady)"
+   },
+   {
+    "item": "a yoghurt pot",
+    "qty": "1 (to top up to the fill line, or scoop a little out; steps 5 and 20; in HOME_KIT craft). 2C rows: the jug is the ballast and never comes off the rails to pour"
+   },
+   {
+    "item": "paper",
+    "qty": "kitchen paper or old newspaper, a few sheets (spills; for safety)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencil",
+    "why": "write (or say)"
+   },
+   {
+    "item": "a clock or timer",
+    "why": "the time cap"
+   },
+   {
+    "item": "journey map (A3 or 2 x A4)",
+    "why": "mark circle 11"
+   },
+   {
+    "item": "coloured pencils or markers",
+    "why": "map and page 16"
+   },
+   {
+    "item": "more yoghurt pots",
+    "why": "store the parts"
+   }
+  ],
+  "nice_note": "No step stool (judge B, round 1: not a HOME_KIT item). Page 2: 'Sink too high? Use the bowl on a table: no step needed.' The page 3 step line stays as a safety line."
+ },
+ "measurements": [
+  {
+   "id": "t25_min",
+   "what": "turns to fill the cup at 25, carry 0.95",
+   "unit": "turns",
+   "planned": 5,
+   "tolerance": 1,
+   "booklet_regex": "(?i)25:\\s+about\\s+(\\d+)\\s+to",
+   "page": 8
+  },
+  {
+   "id": "t25_max",
+   "what": "turns to fill the cup at 25, carry 0.25",
+   "unit": "turns",
+   "planned": 18,
+   "tolerance": 1,
+   "booklet_regex": "(?i)25:\\s+about\\s+\\d+\\s+to\\s+(\\d+)\\s+turns",
+   "page": 8
+  },
+  {
+   "id": "t45_min",
+   "what": "turns to fill the cup at 45, carry 0.95",
+   "unit": "turns",
+   "planned": 14,
+   "tolerance": 1,
+   "booklet_regex": "(?i)45:\\s+about\\s+(\\d+)\\s+to",
+   "page": 8
+  },
+  {
+   "id": "t45_max",
+   "what": "turns to fill the cup at 45, carry 0.25",
+   "unit": "turns",
+   "planned": 55,
+   "tolerance": 1,
+   "booklet_regex": "(?i)45:\\s+about\\s+\\d+\\s+to\\s+(\\d+)\\s+turns",
+   "page": 8
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "wrong_way",
+   "symptom": "No water the way arrow 1 points (the planned failure)",
+   "recovery": "Keep that result, then turn the way arrow 2 points",
+   "fix_regex": "(?i)No water after 10 turns the way arrow 1 points",
+   "designed_failure": true
+  },
+  {
+   "id": "no_water",
+   "symptom": "No water the way arrow 2 points",
+   "recovery": "The child lets go and keeps hands away; a grown-up checks that the mouth touches the two pins for its tilt, then brings the water to the fill line, never above it",
+   "fix_regex": "(?i)No water the way arrow 2 points",
+   "designed_failure": false
+  },
+  {
+   "id": "seat",
+   "symptom": "Screw rubs, jumps or won't click into the top seat (seat fit)",
+   "recovery": "A grown-up lifts it out, wipes both seats, puts it back; still wrong: a new stand before the next session",
+   "fix_regex": "(?i)won't click into the top seat",
+   "designed_failure": false
+  },
+  {
+   "id": "crank",
+   "symptom": "Crank slips or won't click on (crank fit)",
+   "recovery": "Never force it; a new crank before the next session",
+   "fix_regex": "(?i)The crank slips or won't click on",
+   "designed_failure": false
+  },
+  {
+   "id": "cup",
+   "symptom": "Water misses the cup, or the cup won't slide",
+   "recovery": "Wait until the screw stops, slide the cup in; if it won't slide, a new cup before the next session",
+   "fix_regex": "(?i)Water misses the cup",
+   "designed_failure": false
+  },
+  {
+   "id": "rocks",
+   "symptom": "Stand rocks or slides, or moves while the child turns",
+   "recovery": "Let go; turn slowly round, without pushing sideways; still moving: a grown-up checks the full jug is on both rails, lifts out the screw, then the jug, finds a flatter place, and sets up the stand, then the full jug, then the screw; the child stays back until the full jug is on the rails again",
+   "fix_regex": "(?i)The stand rocks or slides",
+   "designed_failure": false
+  },
+  {
+   "id": "vary",
+   "symptom": "Counts at one tilt are very different",
+   "recovery": "One steady turn a second, water at the line; do all the tries at that tilt again",
+   "fix_regex": "(?i)counts at one tilt are very different",
+   "designed_failure": false
+  },
+  {
+   "id": "creep",
+   "symptom": "Water runs down the outside of the screw, not into the cup (45, creep)",
+   "recovery": "Let go; when the screw has stopped, a grown-up dries the top rim and the tube's outside with kitchen paper; one steady turn a second. Bench test item (cad/print_notes.md Needs a human)",
+   "fix_regex": "(?i)Water runs down the outside of the screw",
+   "designed_failure": false
+  },
+  {
+   "id": "wet",
+   "symptom": "Water on the table or floor",
+   "recovery": "Stop; a grown-up wipes it up at once",
+   "fix_regex": "(?i)Water on the table or floor",
+   "designed_failure": false
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "whoswho",
+   "page": 2,
+   "regex": "(?i)Who's who",
+   "why": "HUMAN_DIRECTIVES 12 (in the who's-who picture, not drawn yet)"
+  },
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "Needed",
+   "why": "judge B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "Nice to have",
+   "why": "judge B"
+  },
+  {
+   "id": "essential_optional",
+   "page": 2,
+   "regex": "(?i)Essential: up to page 15",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "pause_point",
+   "page": 2,
+   "regex": "(?i)Pause\\? After Try it 1 \\(lift the screw out; empty the jug, the cup, the screw and the sink or bowl first\\)",
+   "why": "judges N and F; 2C safety row 5: every container that holds water is emptied at the pause"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-?\\s?up job",
+   "why": "judge F"
+  },
+  {
+   "id": "printer_away",
+   "page": 2,
+   "regex": "(?i)children stay away from the running printer",
+   "why": "judge F"
+  },
+  {
+   "id": "print_pack",
+   "page": 2,
+   "regex": "dist/print/FL-5/",
+   "why": "HUMAN_DIRECTIVES 21"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Clear the prints",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?is)Test fit \\(2 min\\), right after printing.{0,200}crank.{0,200}both positions.{0,300}cup must slide",
+   "why": "judge N/K: every fit"
+  },
+  {
+   "id": "no_force",
+   "page": 2,
+   "regex": "(?i)never force, cut or sand it",
+   "why": "judge F: no blade, no sanding"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "session_setup",
+   "page": 3,
+   "regex": "(?is)Session day, set-up.{0,200}away from the plughole.{0,200}bowl stands steady on a table",
+   "why": "BUILDER rule 17"
+  },
+  {
+   "id": "electric",
+   "page": 2,
+   "regex": "(?i)phones, cables and plugs away from the water",
+   "why": "judge F; fx-r5-FL-5-1: on page 2, where the set-up paragraph starts (page 3 column balance)"
+  },
+  {
+   "id": "step",
+   "page": 3,
+   "regex": "(?is)stands on a wide, steady one, and you stay within arm's reach",
+   "why": "judge F: height at a sink"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay beside the water for the whole session",
+   "why": "judge F"
+  },
+  {
+   "id": "not_alone",
+   "page": 3,
+   "regex": "(?i)Never leave a child alone with the water",
+   "why": "judge F"
+  },
+  {
+   "id": "water_rules",
+   "page": 3,
+   "regex": "(?i)nobody drinks it\\. Sink or bowl: plastic or metal, never glass",
+   "why": "judge F"
+  },
+  {
+   "id": "spill",
+   "page": 3,
+   "regex": "(?i)Wipe spills at once: a wet floor is slippery",
+   "why": "judge F16"
+  },
+  {
+   "id": "you_do",
+   "page": 3,
+   "regex": "(?i)You do:",
+   "why": "judge F17"
+  },
+  {
+   "id": "child_does",
+   "page": 3,
+   "regex": "(?i)The child does:",
+   "why": "judge F17"
+  },
+  {
+   "id": "jug",
+   "page": 3,
+   "regex": "(?is)full jug keeps the stand steady.{0,250}Never turn the crank without the full jug",
+   "why": "tipping: 3.0 N with the jug, 0.1 N without it"
+  },
+  {
+   "id": "rotating",
+   "page": 3,
+   "regex": "(?is)The crank and the screw turn.{0,30}Keep fingers, hair, sleeves and strings away",
+   "why": "judge F"
+  },
+  {
+   "id": "reach",
+   "page": 3,
+   "regex": "(?i)Nobody reaches for the cup while the screw turns",
+   "why": "judge F"
+  },
+  {
+   "id": "tilt_change",
+   "page": 3,
+   "regex": "(?is)To change the tilt.{0,80}all other hands stay away.{0,60}lift the screw right out with two hands",
+   "why": "LESSONS 53"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)Check before every session: the screw, stand, crank and cup",
+   "why": "judge F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)broken bit: bin it",
+   "why": "judge F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)Stop if(?=[^.:]*\\bscrew\\b)(?=[^.:]*\\bstand\\b)(?=[^.:]*\\bcrank\\b)(?=[^.:]*\\bcup\\b)(?=[^.:]*\\bjug\\b)(?=[^.:]*\\bbowl\\b)",
+   "why": "LESSONS 54: one lookahead per name, ends at the colon"
+  },
+  {
+   "id": "under3",
+   "page": 3,
+   "regex": "(?i)Younger children in the house \\(under 3\\)[^.]*broken[^.]*out of their reach",
+   "why": "judge F13"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)Every whole part is longer than 30 mm; there are no other small parts",
+   "why": "judge F; CAD must confirm; 2C procedure row 24 (the cup is 26 x 17 mm across, so the claim is the length)"
+  },
+  {
+   "id": "story_hazards",
+   "page": 3,
+   "regex": "(?is)In the story,.{0,10}Ines stands beside the rain tub.{0,160}water butt",
+   "why": "judge F; page 16 shows a water butt"
+  },
+  {
+   "id": "story_printer",
+   "page": 3,
+   "regex": "(?i)The story's printer runs with children away from it",
+   "why": "judge F"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?is)Clean-up.{0,90}empty(?=[^.;]*\\bjug\\b)(?=[^.;]*\\bcup\\b)(?=[^.;]*\\bscrew\\b)[^.;]*;[^.;]*;(?=[^.;]*\\bsink\\b)(?=[^.;]*\\bbowl\\b)",
+   "why": "LESSONS 54: every item that held water"
+  },
+  {
+   "id": "keep_parts",
+   "page": 3,
+   "regex": "(?i)Keep the printed parts",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)Ask, don't tell",
+   "why": "judge N"
+  },
+  {
+   "id": "explain_first",
+   "page": 3,
+   "regex": "(?i)let the child explain first",
+   "why": "judges G and N"
+  },
+  {
+   "id": "link_back",
+   "page": 3,
+   "regex": "(?i)In a fair test, what stays the same",
+   "why": "judges H and N; FL-1"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)Fair test: change one thing each time",
+   "why": "judge H"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)Guess first",
+   "why": "judge G"
+  },
+  {
+   "id": "jug_8",
+   "page": 8,
+   "regex": "(?i)Never turn the crank without the full jug on the rails",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "stop_7",
+   "page": 7,
+   "regex": "(?i)Stop if[^:.]*jug slips or tips[^:.]*bowl leaks",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "stop_8",
+   "page": 8,
+   "regex": "(?i)Stop if[^:.]*jug slips or tips[^:.]*bowl leaks",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "jug_9",
+   "page": 9,
+   "regex": "(?i)Never turn the crank without the full jug on the rails",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "stop_9",
+   "page": 9,
+   "regex": "(?i)Stop if[^:.]*jug slips or tips[^:.]*bowl leaks",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "jug_10",
+   "page": 10,
+   "regex": "(?i)Never turn the crank without the full jug on the rails",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "stop_10",
+   "page": 10,
+   "regex": "(?i)Stop if[^:.]*jug slips or tips[^:.]*bowl leaks",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "jug_11",
+   "page": 11,
+   "regex": "(?i)Never turn the crank without the full jug on the rails",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "stop_11",
+   "page": 11,
+   "regex": "(?i)Stop if[^:.]*jug slips or tips[^:.]*bowl leaks",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "alone_7",
+   "page": 7,
+   "regex": "(?i)Never leave a child alone with the water",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "alone_8",
+   "page": 8,
+   "regex": "(?i)Never leave a child alone with the water",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "rotating_9",
+   "page": 9,
+   "regex": "(?i)The crank and the screw turn\\.\\s+Keep fingers, hair, sleeves and strings\\s+away",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "cup_wait_10",
+   "page": 10,
+   "regex": "(?i)wait until the screw stops\\s+before you touch the cup",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "rotating_10",
+   "page": 10,
+   "regex": "(?i)The crank and the screw turn\\.\\s+Keep fingers, hair, sleeves and strings\\s+away",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "rotating_11",
+   "page": 11,
+   "regex": "(?i)The crank and the screw turn\\.\\s+Keep fingers, hair, sleeves and strings\\s+away",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "cup_wait_11",
+   "page": 11,
+   "regex": "(?i)wait until the screw stops\\s+before you touch the cup",
+   "why": "repeated at its step"
+  },
+  {
+   "id": "try_first",
+   "page": 9,
+   "regex": "(?i)Try it:\\s+turn the\\s+crank 10 times,\\s+the\\s+way arrow 1 points",
+   "why": "planned failure"
+  },
+  {
+   "id": "say_or_write",
+   "page": 10,
+   "regex": "(?i)Say your\\s+number or write it",
+   "why": "HUMAN_DIRECTIVES 12"
+  },
+  {
+   "id": "tilt_change_11",
+   "page": 11,
+   "regex": "(?i)Everyone lets go of the crank and keeps their hands away",
+   "why": "LESSONS 53"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 8,
+   "regex": "(?i)If it doesn't work",
+   "why": "judge K (moved/reworded by fx-r5-FL-5-2, round 2)"
+  },
+  {
+   "id": "not_sure",
+   "page": 12,
+   "regex": "(?i)Not sure yet",
+   "why": "no more certainty than the tries give; on page 12 beside the child's own copy of the two results (2C procedure row 7: the comparison sits where the numbers are; 16-page re-layout)"
+  },
+  {
+   "id": "expect",
+   "page": 8,
+   "regex": "(?i)What to expect",
+   "why": "judges K and N; page 8, before the tries (16-page re-layout: the results page needed the room for the which-tilt question)"
+  },
+  {
+   "id": "show_someone",
+   "page": 15,
+   "regex": "(?i)Show (it to )?someone",
+   "why": "judge C"
+  },
+  {
+   "id": "mark_map",
+   "page": 15,
+   "regex": "(?i)circle 11",
+   "why": "GUIDANCE 3.2; tools/ids.py"
+  },
+  {
+   "id": "k1_turn_10",
+   "page": 10,
+   "regex": "(?i)The stand moves while you turn\\?",
+   "why": "judge K r1 #1 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "k1_turn_11",
+   "page": 11,
+   "regex": "(?i)The stand moves while you turn\\?",
+   "why": "judge K r1 #1 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "k1_turn_12",
+   "page": 8,
+   "regex": "(?i)rocks or slides, or moves while you turn",
+   "why": "judge K r1 #1 (fx-r5-FL-5-1 regression ledger) (moved/reworded by fx-r5-FL-5-2, round 2)"
+  },
+  {
+   "id": "k2_creep",
+   "page": 9,
+   "regex": "(?i)Water runs down the outside of the screw",
+   "why": "judge K r1 #2 (fx-r5-FL-5-1 regression ledger) (moved/reworded by fx-r5-FL-5-2, round 2)"
+  },
+  {
+   "id": "m10_units_6",
+   "page": 6,
+   "regex": "25° and 45° \\(degrees\\)",
+   "why": "judge M r1 #10 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "m10_units_15",
+   "page": 15,
+   "regex": "45° than at 25°",
+   "why": "judge M r1 #10 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "m10_units_5",
+   "page": 5,
+   "regex": "(?i)25 or 45 degrees",
+   "why": "judge M r1 #10 (comic p5 panel 6) (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "b13_no_step",
+   "page": 2,
+   "regex": "(?i)Sink too high\\? Use the bowl on a table",
+   "why": "judge B r1 #13 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "b14_printed",
+   "page": 2,
+   "regex": "(?i)about 77 g PLA \\(4 parts\\)",
+   "why": "judge B r1 #14 (fx-r5-FL-5-1 regression ledger) (moved/reworded by fx-r5-FL-5-2, round 2)"
+  },
+  {
+   "id": "e15_pull",
+   "page": 14,
+   "regex": "(?i)Can drips tell the time",
+   "why": "judge E r1 #15, R #29 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "e16_arrow2_14",
+   "page": 14,
+   "regex": "(?i)Arrow 2 points the way that lifts pockets",
+   "why": "judge E r1 #16, R #30 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "e16_arrow2_15",
+   "page": 15,
+   "regex": "(?i)Turn the screw the way arrow 2 points\\. It moves the pockets",
+   "why": "judge E r1 #16 (fx-r5-FL-5-1 regression ledger) (moved/reworded by fx-r5-FL-5-2, round 2)"
+  },
+  {
+   "id": "e17_keep",
+   "page": 14,
+   "regex": "(?i)I keep my guess for the low tray",
+   "why": "judge E r1 #17 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "r31_depends",
+   "page": 14,
+   "regex": "(?i)It depends on how high the water goes",
+   "why": "judge R r1 #31 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "c18_slow",
+   "page": 16,
+   "regex": "(?i)one turn every two seconds",
+   "why": "judge C r1 #18 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "c19_plan",
+   "page": 2,
+   "regex": "(?i)never after Try it 3",
+   "why": "judges C, N, P r1 #19, #20, #25 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "p25_cap",
+   "page": 3,
+   "regex": "(?i)Try this too: never in the same session as Try it 3",
+   "why": "judge P r1 #25 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "p25_box",
+   "page": 16,
+   "regex": "(?i)Try this too, another day \\(never after Try it 3\\)",
+   "why": "judges C, N, P r1 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n21_resume_2",
+   "page": 2,
+   "regex": "(?is)To go on:\\s+another\\s+day.{0,40}step\\s+13",
+   "why": "judge N r1 #21 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n21_resume_3",
+   "page": 3,
+   "regex": "(?i)another day, set up, do steps 1–8, then go on from step 17",
+   "why": "judge N r1 #21 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n21_resume_9",
+   "page": 9,
+   "regex": "(?i)Another day: set up, do steps 1–8, then start at step 13",
+   "why": "judge N r1 #21 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n21_resume_10",
+   "page": 10,
+   "regex": "(?i)Another day: set up, do steps 1–8, then start at step 17",
+   "why": "judge N r1 #21 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n22_beat_6",
+   "page": 6,
+   "regex": "(?i)Don't say which is right",
+   "why": "judge N r1 #22 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n22_beat_9",
+   "page": 9,
+   "regex": "(?i)ask \"What do you notice\\?\" before any hint",
+   "why": "judge N r1 #22 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n22_beat_12",
+   "page": 12,
+   "regex": "(?i)Which number made you think again",
+   "why": "judge N r1 #22 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n22_beat_15",
+   "page": 15,
+   "regex": "(?i)let the child explain first, then read",
+   "why": "judge N r1 #22 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n23_quiz",
+   "page": 3,
+   "regex": "(?i)One question at a time",
+   "why": "judge N r1 #23 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "n23_both",
+   "page": 3,
+   "regex": "(?i)Both tilts can be right",
+   "why": "judge N r1 #23 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "clean_up_end",
+   "page": 15,
+   "regex": "(?is)Clean-up \\(5 min\\), now.{0,40}lift the screw out",
+   "why": "judge N r1 #24 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "h33_cover",
+   "page": 1,
+   "regex": "(?i)Adventure 11 · Water Upstairs",
+   "why": "judge H r1 #33 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "h34_follow",
+   "page": 15,
+   "regex": "(?i)Follow one pocket as the screw turns",
+   "why": "judge H r1 #34 (fx-r5-FL-5-1 regression ledger) (moved/reworded by fx-r5-FL-5-2, round 2)"
+  },
+  {
+   "id": "g36_goal",
+   "page": 6,
+   "regex": "(?i)Best tilt: first, the water must get up to the tray's edge\\. Then: fewer turns is better",
+   "why": "judge G r1 #36 (fx-r5-FL-5-1 regression ledger) (moved/reworded by fx-r5-FL-5-2, round 2)"
+  },
+  {
+   "id": "g37_why",
+   "page": 9,
+   "regex": "(?i)What do you see\\? Why, do you think\\?",
+   "why": "judge G r1 #37 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "g38_spout_first",
+   "page": 10,
+   "regex": "(?is)step 14\\):\\W*the spout is the lowest point",
+   "why": "judge G r1 #38 (fx-r5-FL-5-1 regression ledger)"
+  },
+  {
+   "id": "k2r2_centre_7",
+   "page": 7,
+   "regex": "(?i)stand the full jug in the middle of both rails",
+   "why": "judge K r2 #2 (fx-r5-FL-5-2 regression ledger)"
+  },
+  {
+   "id": "k2r2_centre_8",
+   "page": 8,
+   "regex": "(?i)full jug stands in the middle of both rails",
+   "why": "judge K r2 #2 (fx-r5-FL-5-2 regression ledger)"
+  },
+  {
+   "id": "k2r2_centre_3",
+   "page": 3,
+   "regex": "(?i)in the middle of the two long side rails",
+   "why": "judge K r2 #2 (fx-r5-FL-5-2 regression ledger)"
+  },
+  {
+   "id": "b8r2_fallback",
+   "page": 2,
+   "regex": "(?i)1\\.5 litre plastic bottle, full and capped",
+   "why": "judges B r2 #8, R r2 #14 (fx-r5-FL-5-2 regression ledger)"
+  },
+  {
+   "id": "n9r2_fix_before",
+   "page": 9,
+   "regex": "(?i)If it doesn't work, continued",
+   "why": "judge N r2 #9: every recovery before the step that needs it (fx-r5-FL-5-2 regression ledger)"
+  },
+  {
+   "id": "c20r2_flag_choice",
+   "page": 12,
+   "regex": "(?i)Is the spout above flag H\\? If not, that tilt can't reach the high tray",
+   "why": "judge C r2 #20 (fx-r5-FL-5-2 regression ledger)"
+  },
+  {
+   "id": "g19r2_reasoning",
+   "page": 12,
+   "regex": "(?i)Why did your counts and flag H lead to your choice",
+   "why": "judge G r2 #19 (fx-r5-FL-5-2 regression ledger)"
+  },
+  {
+   "id": "k28r2_creep_last",
+   "page": 9,
+   "regex": "(?i)Still running down\\? Keep counting",
+   "why": "judge K r2 #28 (fx-r5-FL-5-2 regression ledger)"
+  },
+  {
+   "id": "n10r2_trigger_10",
+   "page": 10,
+   "regex": "(?i)Past minute 27 \\(6–8\\) or 30 \\(9–12\\)\\? Stop here today",
+   "why": "judge N r2 #10 (fx-r6-FL-5-3 regression ledger)"
+  },
+  {
+   "id": "n10r2_trigger_11",
+   "page": 11,
+   "regex": "(?i)No new try after minute 30 \\(6–8\\) or 38 \\(9–12\\)",
+   "why": "judge N r2 #10 (fx-r6-FL-5-3 regression ledger)"
+  },
+  {
+   "id": "e15r2_payoff",
+   "page": 14,
+   "regex": "(?i)No more mugs",
+   "why": "judge E r2 #15 (fx-r6-FL-5-3 regression ledger)"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "title",
+    "cover without the answer",
+    "explorers_question",
+    "facts"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "needed_row",
+    "nice_row",
+    "essential_optional",
+    "pause_point",
+    "printer_adult",
+    "printer_away",
+    "print_pack",
+    "clear_prints",
+    "test_fit",
+    "no_force",
+    "reprint_before_next",
+    "bom",
+    "electric"
+   ],
+   "optional": []
+  },
+  "3": {
+   "required": [
+    "session_setup",
+    "step",
+    "supervision",
+    "not_alone",
+    "water_rules",
+    "spill",
+    "you_do",
+    "child_does",
+    "jug",
+    "rotating",
+    "reach",
+    "tilt_change",
+    "inspect",
+    "bin_broken",
+    "stop_condition",
+    "under3",
+    "small_parts",
+    "story_hazards",
+    "story_printer",
+    "clean_up",
+    "keep_parts",
+    "ask_dont_tell",
+    "explain_first",
+    "link_back"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "panels 1-4: low tray, high tray on a plank, tub, names"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "recall",
+    "panels 5-8: recall, flag H"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "guess_first",
+    "panels 9-12: three guesses"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "stop_7",
+    "alone_7",
+    "build steps 1-5 (the jug pours first, then is the ballast behind the kerb)"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "jug_8",
+    "stop_8",
+    "alone_8",
+    "build steps 6-8, marks 25 and 45",
+    "expect"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "jug_9",
+    "stop_9",
+    "rotating_9",
+    "try_first",
+    "Try it 1, steps 9-12"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "jug_10",
+    "stop_10",
+    "rotating_10",
+    "cup_wait_10",
+    "say_or_write",
+    "Try it 2 (25), steps 13-16",
+    "middle value",
+    "results card"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "jug_11",
+    "stop_11",
+    "rotating_11",
+    "cup_wait_11",
+    "tilt_change_11",
+    "change the tilt, steps 17-20",
+    "Try it 3 (45), steps 21-24"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "if_it_doesnt_work",
+    "my choice",
+    "9 help rows",
+    "9-12 Logbook (CER)",
+    "my results (own spaces)",
+    "not_sure",
+    "which tilt needed fewer turns"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "panels 13-16: wrong way, results, rub-out"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "panels 17-20: high tray at 45, Next Pull"
+   ],
+   "optional": []
+  },
+  "15": {
+   "required": [
+    "show_someone",
+    "mark_map",
+    "science",
+    "clean_up_end"
+   ],
+   "optional": []
+  },
+  "16": {
+   "required": [
+    "activity F: finish the screw",
+    "Try this too (another day)",
+    "four everyday-life tiles"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "screw: L 130, outside radius 16.5, inside radius 15.3, pitch 36 (right-hand), core radius 4, drip-rim radius 19.5, spiral sloping 45 deg down to the wall towards the mouth, starting 2.5 mm above the mouth; 8.0 D-shaft with a click groove (cad/fl_5.py)",
+   "used_in": [
+    "model.py",
+    "spout heights",
+    "pockets",
+    "mass",
+    "cup size",
+    "arrows 1 and 2",
+    "pages 7-13"
+   ]
+  },
+  {
+   "quantity": "saddle edge 8 mm from the mouth, 11 mm under the fill line (17 mm above the stand's bottom); two stops each side (a 25-degree pin and a 45-degree pin); window seat corners at x 72 (y +-10, 54.3 mm up), top seat corners at x 72 (93.8 mm up) with two horn catches; tilts 25 and 45",
+   "used_in": [
+    "model.py",
+    "mouth depth",
+    "window clearance",
+    "pages 7-11"
+   ]
+  },
+  {
+   "quantity": "cup rim 22 mm above the fill line (50 mm above the bottom); flag H top edge 50 mm above the fill line (78 mm above the bottom), centred at x 145 and at the spout's depth (y 0), so it is read from straight in front at any eye height; cup 15 ml, 40 mm long; not-for-drinking symbol on the cup",
+   "used_in": [
+    "model.py (x_flag 145, set in the 16-page re-layout)",
+    "stand",
+    "story trays' edges",
+    "What to expect",
+    "pages 8-12"
+   ]
+  },
+  {
+   "quantity": "stand 167 x 160 x 106 mm; fill line 28 mm above the bottom; full 1 litre jug on two rails (base 80-110 mm, centre 40 mm right of the saddle and 96 mm behind the screw), kerb in front of it; knob's highest point 149 mm above the bottom at 45",
+   "used_in": [
+    "tipping estimate (cad/assembly_checks.json)",
+    "sink and jug sizes",
+    "pages 2, 3, 7-11"
+   ]
+  }
+ ],
+ "glossary": {
+  "screw": [
+   "helix",
+   "auger"
+  ],
+  "tilt": [
+   "slope",
+   "lean"
+  ],
+  "cup": [
+   "beaker",
+   "pot (except the yoghurt pot: storing the parts, topping up or scooping out water; always the full name 'yoghurt pot')"
+  ],
+  "spout": [
+   "outlet",
+   "chute"
+  ],
+  "mouth": [
+   "inlet"
+  ],
+  "flag H": [
+   "mark H"
+  ],
+  "sink or bowl": [
+   "dish",
+   "basin"
+  ],
+  "middle value": [
+   "average",
+   "mean",
+   "median"
+  ],
+  "the top seat's two horns": [
+   "seat tip",
+   "seat tips",
+   "prongs"
+  ],
+  "the pins for 25": [
+   "the two stops",
+   "low seat"
+  ],
+  "the pins for 45": [
+   "the two stops"
+  ],
+  "the kerb": [
+   "lip",
+   "ridge",
+   "edge strip"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "print",
+   "when": "the day before",
+   "regex": "(?i)printing is a grown-?\\s?up job"
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear the prints"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing (2 min): crank clip, both seats, cup",
+   "regex": "(?i)Test fit \\(2 min\\), right after printing"
+  },
+  {
+   "id": "setup",
+   "when": "session day, before the start (6 min)",
+   "regex": "(?i)Session day, set-up"
+  },
+  {
+   "id": "must_do_extra",
+   "when": "planning",
+   "regex": "(?i)Essential: up to page 15"
+  },
+  {
+   "id": "pause_point",
+   "when": "after Try it 1",
+   "regex": "(?i)Pause\\?"
+  },
+  {
+   "id": "tilt_change",
+   "when": "between Try it 2 and Try it 3",
+   "regex": "(?i)To change the tilt"
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session (5 min)",
+   "regex": "(?is)Clean-up.{0,90}empty(?=[^.;]*\\bjug\\b)(?=[^.;]*\\bcup\\b)(?=[^.;]*\\bscrew\\b)[^.;]*;[^.;]*;(?=[^.;]*\\bsink\\b)(?=[^.;]*\\bbowl\\b)"
+  },
+  {
+   "id": "keep_parts",
+   "when": "after the session",
+   "regex": "(?i)Keep the printed parts"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why_pockets",
+   "text": "Water sits in little pockets. Turn the screw the way arrow 2 points. It moves the pockets up.",
+   "true_for": [
+    "25, arrow 2",
+    "45, arrow 2"
+   ],
+   "false_for": [
+    "arrow 1: the pockets move down"
+   ],
+   "note": "only beside the arrow 2 pictures; the sentence names arrow 2 itself (2C procedure row 13). fx-r5-FL-5-1 (judge E): plain imperative in place of 'Turned the way arrow 2 points'"
+  },
+  {
+   "id": "why_smaller",
+   "text": "In this screw, each pocket holds less water at 45° than at 25°.",
+   "true_for": [
+    "25",
+    "45"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_depends",
+   "text": "At 25, each turn lifts more water. At 45, the water goes higher. The best tilt depends on how high the water must go.",
+   "true_for": [
+    "25 and 45, arrow 2"
+   ],
+   "false_for": [
+    "arrow 1: no water comes out"
+   ],
+   "note": "only beside the arrow 2 pictures"
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 steps 3-4 (fill the jug, stand it on the rails)",
+   "part": "full 1 litre jug (about 1.1 kg)",
+   "load_off_by": "the grown-up carries it",
+   "hands_away": "the child's hands stay off the stand until it is down",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 8 step 7",
+   "part": "screw going through the window",
+   "load_off_by": "the grown-up carries it",
+   "hands_away": "the child's hands stay away until the grown-up's hands are off the screw",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 7 step 5 and page 11 step 20 (top up or scoop out)",
+   "part": "water (yoghurt pot)",
+   "load_off_by": "the grown-up, with the crank let go; the full jug stays on the rails",
+   "hands_away": "the child's hands stay off the stand and the screw",
+   "hands": {
+    "grown-up": 1,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 9 steps 9 and 11, page 10 step 15",
+   "part": "screw and crank (turning)",
+   "load_off_by": "the child stops and lets go of the crank",
+   "hands_away": "fingers, hair, sleeves and strings stay off the screw, seats, window and open end; nobody touches the cup until the screw has stopped",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 11 step 23",
+   "part": "screw and crank (turning)",
+   "load_off_by": "the child stops and lets go of the crank",
+   "hands_away": "fingers, hair, sleeves and strings stay off the screw, seats, window and open end; nobody touches the cup until the screw has stopped",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 11 steps 17-19",
+   "part": "screw out of the window and into the top seat",
+   "load_off_by": "the grown-up, with the crank let go",
+   "hands_away": "everyone lets go first; the child comes back when the grown-up says the screw is in place",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 12 row: no water the way arrow 2 points",
+   "part": "screw",
+   "load_off_by": "the child lets go; the grown-up checks the mouth against the pins for its tilt",
+   "hands_away": "the child's hands stay away until the grown-up has finished",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 12 row: screw rubs, jumps or won't click",
+   "part": "screw",
+   "load_off_by": "the grown-up, after the child lets go",
+   "hands_away": "the child's hands stay away until the screw is back",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 12 row: crank slips or won't click",
+   "part": "crank",
+   "load_off_by": "the child lets go; nothing turns",
+   "hands_away": "no turning until a new crank is fitted",
+   "hands": {
+    "grown-up": 1,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 12 row: water misses the cup",
+   "part": "cup",
+   "load_off_by": "the child lets go of the crank",
+   "hands_away": "nobody touches the cup until the screw has stopped",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 12 row: stand rocks or slides",
+   "part": "screw first, then the full jug",
+   "load_off_by": "the grown-up, after the child lets go",
+   "hands_away": "the child stays back until the full jug is in place again",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "p1 question",
+   "text": "is there one best tilt?",
+   "model_output": "turns_25 = 9.0 and turns_45 = 27.3 turns; spout 14.2 mm below and 21.1 mm above flag H",
+   "result": "ok"
+  },
+  {
+   "where": "p4/p14 trays",
+   "text": "the low tray's edge is as high as the cup's rim; the high tray's edge is as high as flag H",
+   "model_output": "cup rim 22 and flag H 50 mm above the fill line. Fixed at 22 and 50 mm above the water: 25 clears the low edge by at least 2.9 mm and stays at least 2.8 mm below the high one; 45 clears the high one by at least 11.4 mm",
+   "result": "ok by the model; the two 25-degree margins are small. Flag against spout on the stand: at least 9.7 mm"
+  },
+  {
+   "where": "p9 step 9 and p12 help row",
+   "text": "arrow 1: no water",
+   "model_output": "backwards = 0 ml at both tilts, set by the model's rule (reversed pockets move down), not simulated",
+   "result": "ok by direction; bench test"
+  },
+  {
+   "where": "p10/p11 counts",
+   "text": "100 turns are enough, or write 100+",
+   "model_output": "25: 2.9-52.1; 45: 7.5-250.9 turns over all combinations of range ends",
+   "result": "ok: 100+ is allowed for 45"
+  },
+  {
+   "where": "p12",
+   "text": "fewer turns to fill the cup means more water in each turn",
+   "model_output": "turns = cup_ml / ml per turn; ml_25 = 1.67, ml_45 = 0.55",
+   "result": "ok"
+  },
+  {
+   "where": "p8 expect",
+   "text": "25: about 5 to 18 turns; 45: about 14 to 55 turns",
+   "model_output": "carry high / low: 4.7 / 17.9 and 14.4 / 54.7",
+   "result": "ok"
+  },
+  {
+   "where": "p8 expect",
+   "text": "If several things are off at once, counts can be 3 to 100+",
+   "model_output": "2.9 to 250.9 over all combinations of range ends",
+   "result": "ok"
+  },
+  {
+   "where": "p8 expect",
+   "text": "25: spout below flag H; 45: spout above flag H",
+   "model_output": "at least 9.7 mm below and 16.3 mm above",
+   "result": "ok"
+  },
+  {
+   "where": "p12 help row",
+   "text": "adds water to the fill line, never above it",
+   "model_output": "mouth_45: 1.3-10.9 mm of the mouth stays above the water; model.py does not simulate the air",
+   "result": "ok at every range end (mouth above the water at the fill line); 1.3 mm is thin; bench test. The air claim was dropped (2C procedure row 14)"
+  },
+  {
+   "where": "p13/p14",
+   "text": "25 needs fewer turns than 45",
+   "model_output": "6-8 (two tries added): ratio 4.8, at least 4.1 with one assumption off, 3.1 with all of them off at once. 9-12 (middle of three): 5.1, 4.3 and 3.3",
+   "result": "ok: clear"
+  },
+  {
+   "where": "p12 Not sure yet",
+   "text": "say Not sure yet if a try at 25 needed as many turns as a try at 45, or more",
+   "model_output": "nominal 0.0 % (6-8) and 0.2 % (9-12) of families; all assumptions at their worst together: 4.6 % and 8.7 %",
+   "result": "ok"
+  },
+  {
+   "where": "p14/p15 why_pockets",
+   "text": "Water sits in little pockets. Turn the screw the way arrow 2 points. It moves the pockets up.",
+   "model_output": "pocket geometry check: separate pockets exist at 25 and 45; model.py does not simulate the motion",
+   "result": "ok by geometry, not a model.py output"
+  },
+  {
+   "where": "p15 why_smaller",
+   "text": "In this screw, each pocket holds less water at 45 than at 25.",
+   "model_output": "pocket table: 5.55 ml at 25 and 1.55 ml at 45 (geometric limits); ml per turn 1.67 and 0.55",
+   "result": "ok"
+  },
+  {
+   "where": "p14/p15 why_depends",
+   "text": "At 25, each turn lifts more water. At 45, the water goes higher.",
+   "model_output": "ml per turn 1.67 and 0.55; spout 36.1 and 71.4 mm above the water",
+   "result": "ok"
+  },
+  {
+   "where": "session minutes",
+   "text": "43 min (6-8) and 57 min (9-12)",
+   "model_output": "spec section 7 estimates (not a model.py output)",
+   "result": "ok against the 45 and 60 min caps"
+  },
+  {
+   "where": "p16 Try this too (6-8, another day)",
+   "text": "turn slowly, one turn every two seconds; guess: more, fewer or the same turns as on the card",
+   "model_output": "model.py: turns = cup_ml / ml per turn; the pockets are closed (the spiral is fused to the tube), so ml per turn does not depend on the turning speed at these slow speeds",
+   "result": "ok: the booklet states no result; expected about the same count (not printed)"
+  }
+ ],
+ "regression_figure_rules": [
+  {
+   "id": "d3_q11_flag_in_view",
+   "page": [
+    10,
+    11
+   ],
+   "why": "judges D, Q r1 #3, #11, #56",
+   "figure rule": "try-14.svg and try-22.svg: flag H and its top edge are outside the '?' cloud, tagged 'H' with a leader; the look line ends on the flag's top edge; the cloud covers the screw's top end (rim, spout, crank) and reaches 5 mm above and below the flag's top line (make_figs.py front_look stops the build otherwise)"
+  },
+  {
+   "id": "d4_stop_state",
+   "page": [
+    10,
+    11
+   ],
+   "why": "judge D r1 #4",
+   "figure rule": "try-15.svg and try-23.svg: the cup full to its rim with one drop over its edge, no cloud on the cup, the arrow-2 badge inside the frame; no count drawn"
+  },
+  {
+   "id": "d5_cup_side",
+   "page": 7,
+   "why": "judge D r1 #5",
+   "figure rule": "step-1.svg: a green ghost cup on its plates and a 'you' arrow from the front"
+  },
+  {
+   "id": "d6_pins",
+   "page": [
+    8,
+    11
+   ],
+   "why": "judge D r1 #6",
+   "figure rule": "step-7.svg and try-18.svg: a round close-up of the mouth on the two pins, the pins ringed in coral, labelled 25 / 45; step-6.svg shows the arrow numbers 1 and 2 beside the crank's outer face"
+  },
+  {
+   "id": "d7_cards",
+   "page": 6,
+   "why": "judge D r1 #7",
+   "figure rule": "comic-3.svg panels 10-12: each guess card hangs below the hands (faces in view); bubble tails avoid the cards"
+  },
+  {
+   "id": "d8_pockets",
+   "page": 13,
+   "why": "judge D r1 #8",
+   "figure rule": "comic-4.svg panel 15: the close-up is cad-pockets25.svg, a side cut-away with water in pockets"
+  },
+  {
+   "id": "d9_tiles",
+   "page": 16,
+   "why": "judge D r1 #9",
+   "figure rule": "four everyday-life tiles in one row; tile 1's farmer is a filled neutral silhouette"
+  },
+  {
+   "id": "r32_hatch",
+   "page": [
+    13,
+    15
+   ],
+   "why": "judge R r1 #32",
+   "figure rule": "why.svg and cad-pockets25.svg: pocket water has an Ink outline and a hatch (pattern whatch)"
+  }
+ ]
+}
