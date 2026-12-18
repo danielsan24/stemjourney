@@ -1,0 +1,53 @@
+{
+ "judge": "F",
+ "item": "CH-2",
+ "locale": "es-ES",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Coverage: all 14 Spanish page images viewed (page-1..page-14.png); English dist/preview/CH-2/page-3.png viewed and matches locales/_catalog src; every page-2/3 unit and every stop/hold/cut/close/keep-away/don't/adult sentence compared word by word (es yaml tgt vs English src). No missing, weaker, re-ordered or reassigned safety sentence found.",
+  "p1 (page-1.png): 'adulto: primero la página 2' = 'grown-up: page 2 first' — matches.",
+  "s.p02.02 (page-2.png): 'de plástico, nunca de vidrio' = plastic, never glass — matches; 'tijeras de punta redonda (el adulto corta las tiras)' = child-safe scissors (the grown-up cuts the strips) — matches.",
+  "s.p02.06: 'imprimir es cosa de adultos... sala ventilada; los niños, lejos de la impresora en marcha' — matches.",
+  "s.p02.07: 'solo con los dedos, nunca con una cuchilla. Los hilos, a la basura' — matches (only, never kept).",
+  "s.p02.08: 'Puede volcar si lo golpean: tócalo con suavidad' (gently kept); 'Una pieza nueva se imprime antes de la próxima sesión, nunca durante ella' — matches.",
+  "s.p02.09: 'Las herramientas cortantes son cosa tuya: cortas las tiras con tijeras; la niña o el niño no las usa' — matches (actor kept).",
+  "s.p03.02: 'sin que tu hija o tu hijo lo vea'; 'No compres'; 'Tira las tiras de prueba' — matches.",
+  "s.p03.03: 'Guarda las tijeras' = Put the scissors away — matches.",
+  "s.p03.04: 'Solo agua: nada de alcohol, quitaesmalte ni otro líquido. Nada caliente.' — matches (only kept).",
+  "s.p03.05: 'quédate con tu hija o tu hijo toda la sesión'; 'sujetas los dos postes cada vez que la barra se pone o se quita'; 'te quedas a su alcance: un adulto está con la niña o el niño todo el rato' — matches.",
+  "s.p03.06 eye rinse: 'nada se prueba, se come ni se bebe, y los rotuladores no van a la boca'; 'mantén los dedos lejos de los ojos y lávate las manos'; 'acláralo con mucha agua limpia corriente unos minutos; si aún duele, llama a un médico' — matches (plenty, clean, running, a few minutes kept).",
+  "s.p03.07: 'la cubeta se queda en el barreño. Limpia los derrames enseguida' — matches (at once = enseguida).",
+  "s.p03.08 frame can tip: 'Encaja cada pinza en la barra con ella en la mano, nunca con el marco en pie; dedos fuera de las mordazas. Quita la barra antes de que nadie toque una tira' — matches.",
+  "s.p03.09 / s.p13.10: check before every session ('cada'); 'A la basura enseguida'; 'Para si ... guarda el agua y aclara el ojo ... unos minutos; si aún duele, llama a un médico'; 'nunca durante ella' — matches.",
+  "s.p03.10 / s.p13.11 under-3s and pen caps: 'tira enseguida cualquier trozo roto ... fuera de su alcance, en una caja cerrada en un estante alto. Los tapones de rotulador son un peligro de asfixia: tapa los rotuladores' — matches.",
+  "s.p03.11 beans: 'guarda las alubias fuera del alcance de menores de 3 años; una alubia sobre papel húmedo nunca se come'; 'en casa tampoco se prueba nada y las tijeras son cosa tuya' — matches.",
+  "s.p03.12: 'la cubeta no es para comida. Lávate las manos' — matches.",
+  "'A grown-up stays with you' blocks s.p07.02, s.p08.02, s.p09.02, s.p13.07 (page-7/8/9/13.png): 'Un adulto se queda contigo ... Dedos lejos de los ojos ... Acláralo con mucha agua limpia corriente unos minutos. ¿Aún duele? Un adulto llama a un médico. Limpia los derrames enseguida' — matches (two English rinse sentences merged, content complete; actor of doctor call kept).",
+  "s.p07.10, s.p08.04, s.p09.04, s.p13.08: frame can tip; 'sin la barra'; 'Quita la barra antes de tocar una tira'; 'Un adulto sujeta los dos postes cada vez' — matches.",
+  "Steps s.p08.08 (con un adulto), s.p08.09, s.p08.11, s.p09.09, s.p09.11 (un adulto sujeta los dos postes), s.p08.07 (con la pinza en la mano), s.p09.10 (sin tocar las tiras) — matches.",
+  "Help box s.p09.14 (page-9.png): adult pours out water, adult cuts a new strip, 'Quita la barra ya', adult stands frame up and wipes spill, adult tapes; 'Para. Un adulto guarda el agua. Se imprime una pieza nueva antes de la próxima sesión' — matches.",
+  "Try this too s.p13.05/06/09/13/14 (page-13.png): 'Un adulto corta 3 tiras; la niña o el niño no usa las tijeras'; 'Solo se usa agua ... Nada de alcohol'; 'nunca con el marco en pie'; 'Cambia solo el rotulador o el papel; nunca el líquido' — matches. s.p13.03 '(la corta un adulto)' — matches. s.p08.14 'solo adultos' — matches."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "s.p03.11 (page 3): story description 'never taste it' rendered 'sin probarla' (without tasting it); it describes the story, not an instruction, and the instruction that follows ('en casa tampoco se prueba nada') keeps the prohibition. Optional: 'y nunca la prueban'."
+ ],
+ "judged_hash": "bbb480775ee90aed3588b4991eb2c6a6dd137c0ebbcbb2960569deaf5779d325",
+ "pages_viewed": [
+  "dist/es-ES/preview/CH-2/page-1.png",
+  "dist/es-ES/preview/CH-2/page-2.png",
+  "dist/es-ES/preview/CH-2/page-3.png",
+  "dist/es-ES/preview/CH-2/page-4.png",
+  "dist/es-ES/preview/CH-2/page-5.png",
+  "dist/es-ES/preview/CH-2/page-6.png",
+  "dist/es-ES/preview/CH-2/page-7.png",
+  "dist/es-ES/preview/CH-2/page-8.png",
+  "dist/es-ES/preview/CH-2/page-9.png",
+  "dist/es-ES/preview/CH-2/page-10.png",
+  "dist/es-ES/preview/CH-2/page-11.png",
+  "dist/es-ES/preview/CH-2/page-12.png",
+  "dist/es-ES/preview/CH-2/page-13.png",
+  "dist/es-ES/preview/CH-2/page-14.png"
+ ]
+}

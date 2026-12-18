@@ -1,0 +1,43 @@
+{
+ "judge": "T",
+ "item": "CH-2",
+ "locale": "es-ES",
+ "round": 1,
+ "score": 2,
+ "evidence": [
+  "Coverage: pages viewed page-1..page-14.png (all); units compared: all 220 units of locales/es/CH-2.yaml against the English src, including every para on page 2 (s.p02.02-s.p02.09) and every comic unit (c.p01-c.p20).",
+  "s.p03.06, s.p03.09, s.p07.02, s.p08.02, s.p09.02, s.p13.07, s.p13.10 (pages 3, 7, 8, 9, 13): English 'rinse it with plenty of clean running water'; Spanish 'acláralo con mucha agua limpia (unos minutos)' everywhere: the qualifier 'running' (corriente) is dropped in every eye-rinse safety sentence.",
+  "page-10.png: the guess row label prints in English 'My guess:' beside the Spanish 'se queda / solo marrón / cambia'; no catalog unit carries it.",
+  "Cover test (T5) on pages 4-5, 11-12 (comic pages; pages 6 top too): the lines under the panels alone tell the story (cat drawing, pens A/B, mystery note, guesses, dot too low, black hides colours, note matches B, Rosa drew it, bean teaser). Pass.",
+  "Gloss rule (T6): every bubble and caption has its line under its panel, in reading order, speaker named in bold, body size, not grey, not italic (pages 4, 5, 6, 11, 12). Pass.",
+  "T2: glossary terms used (predicción, ¡Primero adivina!, Signora Rosa, un adulto, cinta adhesiva, banda). T4: decimal comma (1,9 h; 0,75), division ':' (60 : 80), «» quotes. Pass.",
+  "Condensations checked (s.p02.02, s.p02.05, s.p09.04, s.p09.14): no needed information lost apart from the findings below."
+ ],
+ "blocking_fixes": [
+  "s.p03.06, s.p03.09, s.p07.02, s.p08.02, s.p09.02, s.p13.07, s.p13.10 (pages 3, 7, 8, 9, 13), critical (safety qualifier dropped, automatic fail): 'acláralo con mucha agua limpia unos minutos' omits 'running'. Fix: 'acláralo con mucha agua limpia corriente unos minutos' (and 'aclara el ojo con mucha agua limpia corriente unos minutos') in every occurrence.",
+  "page 10 (fig.find-rows / guess row label), major (T5: instruction label not in the target language): 'My guess:' prints in English. Fix: translate it as 'Mi predicción:' (add the missing label unit to the catalog/language file if needed)."
+ ],
+ "non_blocking": [
+  "fig.bom.1 and the label on pages 2/7/8: 'nivel' vs 'línea de llenado' in steps and text (T2, minor). Prefer 'línea de llenado' or 'línea' if it fits.",
+  "page 11 comic panel art shows strip label 'Br' while steps and page 14 use 'M' (minor; art label).",
+  "c.p12.pia.2 'Mi rotulador manchó mi mano mojada': 'smudged' is better 'Mi rotulador se corrió en mi mano mojada' (T3, minor). c.p12.pia 'el negro cambia mojado' stiff: 'el negro cambia en papel mojado'.",
+  "s.p09.04 'Prueba justa: mismo papel, agua, línea y tiempo' drops 'for every strip' (minor)."
+ ],
+ "judged_hash": "8e2ecade53619b9e1d518419655af7852aa65914726c5809900d1d0eb28ea991",
+ "pages_viewed": [
+  "dist/es-ES/preview/CH-2/page-1.png",
+  "dist/es-ES/preview/CH-2/page-2.png",
+  "dist/es-ES/preview/CH-2/page-3.png",
+  "dist/es-ES/preview/CH-2/page-4.png",
+  "dist/es-ES/preview/CH-2/page-5.png",
+  "dist/es-ES/preview/CH-2/page-6.png",
+  "dist/es-ES/preview/CH-2/page-7.png",
+  "dist/es-ES/preview/CH-2/page-8.png",
+  "dist/es-ES/preview/CH-2/page-9.png",
+  "dist/es-ES/preview/CH-2/page-10.png",
+  "dist/es-ES/preview/CH-2/page-11.png",
+  "dist/es-ES/preview/CH-2/page-12.png",
+  "dist/es-ES/preview/CH-2/page-13.png",
+  "dist/es-ES/preview/CH-2/page-14.png"
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "judge": "T",
+ "item": "CH-2",
+ "locale": "es-ES",
+ "round": 3,
+ "judged_hash": "bbb480775ee90aed3588b4991eb2c6a6dd137c0ebbcbb2960569deaf5779d325",
+ "pages_viewed": [
+  "dist/es-ES/preview/CH-2/page-1.png",
+  "dist/es-ES/preview/CH-2/page-2.png",
+  "dist/es-ES/preview/CH-2/page-3.png",
+  "dist/es-ES/preview/CH-2/page-4.png",
+  "dist/es-ES/preview/CH-2/page-5.png",
+  "dist/es-ES/preview/CH-2/page-6.png",
+  "dist/es-ES/preview/CH-2/page-7.png",
+  "dist/es-ES/preview/CH-2/page-8.png",
+  "dist/es-ES/preview/CH-2/page-9.png",
+  "dist/es-ES/preview/CH-2/page-10.png",
+  "dist/es-ES/preview/CH-2/page-11.png",
+  "dist/es-ES/preview/CH-2/page-12.png",
+  "dist/es-ES/preview/CH-2/page-13.png",
+  "dist/es-ES/preview/CH-2/page-14.png"
+ ],
+ "score": 4,
+ "evidence": [
+  "Coverage: pages viewed page-1..page-14.png (es-ES) against dist/preview/CH-2; units compared 62: every para on p2 (s.p02.02-09) and p3 (s.p03.01-13), all 37 comic units (c.p01-c.p20 captions and bubbles), title, explorer question, p10 tables and guess row, p11 science text.",
+  "T1: page 2/3 safety sentences carry every restricting word: 'nunca de vidrio', 'solo con los dedos, nunca con una cuchilla', 'nunca durante ella', 'la niña o el niño no las usa', 'toda la sesión', 'todo el rato', 'nunca con el marco en pie; dedos fuera de las mordazas', under-3 note with 'caja cerrada en un estante alto', choking hazard of caps; stop condition s.p03.09 complete. Numbers (10 strips 20 x 120 mm, 15 mm, 5 mm, 50 ml, 17 x 12 cm, 25/5/35/50 min) all match.",
+  "T2: glossary terms used: banda, Signora Rosa (fixed, untranslated), cinta adhesiva, pinza, mordazas consistent across step text, figure labels (p8 'mordazas') and troubleshooting.",
+  "T4: decimal comma (1,9 h; 0,75), Spanish quotation marks «», no brands. Report note s.p14.09 is the 'NOTICE.md' filename, not a decimal: false positive.",
+  "T5 cover test: captions under p4, p5, p6, p11, p12 alone tell the story (mystery cat, two black pens, mystery strip, predictions, dot too low, black hides colours, note matches B, Rosa drew it, next: bean). Every instruction, quantity and warning on pp. 7-10, 13 is Spanish.",
+  "T6: every bubble and caption glossed under its panel, in reading order, speaker named in bold, same type size, not grey or italic (checked on all 20 panels).",
+  "T7/labels: all figure labels Spanish (p2 tray 'cubeta, poste, barra sup., pinza, nivel, escala 0 a 100, posiciones 1 a 5'; p7 'nivel, barreño, escala hacia ti, números arriba, mesa, extremo bajo, línea de salida'; p8 'extremo bajo, mordazas, posición 1, nivel, 1 min'; p10 guess row 'se queda / solo marrón / cambia / no sé', 'siguió negro / cambió'; p11 'antes, después, amarillo, rosa, azul'). No overflow."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "s.p03.13, p3, minor T1/T3: 'After the practice dot, before you help' rendered 'Tras el punto de práctica' without 'before you help'; suggest 'Tras el punto de práctica, antes de ayudar: «¿Qué le pasó al punto?»'.",
+  "c.p12.pia, p6, minor T3: 'el negro cambia mojado' drops 'paper' and reads stiffly; suggest 'el negro cambia en papel mojado'.",
+  "p9 step 15 figure, minor T7: labels 'A', 'B marrón ★' run together under four strips; 'B' and 'marrón' read as one label. Spacing or 'B · marrón' would help.",
+  "p7 step 2 label 'escala hacia ti' touches the second upright; legible."
+ ]
+}
