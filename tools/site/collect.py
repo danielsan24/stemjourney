@@ -198,6 +198,10 @@ def main():
         d = load(p)
         return {u["id"]: u for u in d["units"]}, d.get("meta", {}).get("stage")
 
+    # A localized edition is offered only when it passed in its language AND the release holds its files: the site links
+    # every edition to .../releases/latest/download/<name>, and build_site.py stops on a name the manifest lacks. An
+    # edition that passes between two releases is merged with its verdicts and goes live with the next release.
+    released = json.load(open(os.path.join(ROOT, "release", "assets.json"), encoding="utf-8")).get("episodes_offered", {})
     out = {"fit_gauge": fit_gauge(), "languages": {}}
     counts = {"judged": 0, "missing": 0}
     missing = {}     # lang -> [(ep, field, english)]
@@ -223,8 +227,8 @@ def main():
         for s in core:
             ep = s["id"]
             units, stage = lang_units(srcdir, ep) if srcdir else (None, None)
-            if d in ("fr", "es", "de") and stage != "passed":
-                continue            # offered only when the booklet passed in that language
+            if d in ("fr", "es", "de") and (stage != "passed" or ep not in released.get(L["locale"], [])):
+                continue            # offered only when the booklet passed in that language and is in the release
             if d == "it" and stage != "passed":
                 sys.exit(f"collect: it/{ep} is not passed")
             cu = cat[ep]
