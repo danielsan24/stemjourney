@@ -1,0 +1,46 @@
+{
+ "judge": "F",
+ "item": "BI-3",
+ "locale": "fr-FR",
+ "round": 2,
+ "score": 1,
+ "evidence": [
+  "Coverage: all 14 French page images viewed (page-1..page-14.png); English page-8.png and page-9.png viewed for comparison; every unit of pages 2, 3, 7, 8, 9, 10 (restart box), 14 and the comic units compared word by word, locales/fr/BI-3.yaml against locales/_catalog/BI-3.yaml.",
+  "Page 2 (page-2.png): s.p02.02 matches; s.p02.03 matches (adult cuts 50 cm, keep clean and dry, 'ne les utilise jamais avec la levure', 'Puis il coupe' = the grown-up); s.p02.04 matches (plastique jamais en verre, seringue sans aiguille, ciseaux à bouts ronds, bouchon 30 mm au moins, pas de levure chimique); s.p02.07 matches (pause after step 6, tout rangé en sécurité, levure mouillée va jusqu'au bout); s.p02.08 matches (travail d'adulte, pièce aérée, enfants loin de l'imprimante en marche, aux doigts seulement, jamais avec une lame); s.p02.09 matches (jamais pendant); s.p02.10 matches ('Garde les outils coupants', tu coupes/perces, 'enroule serré').",
+  "Page 3 (page-3.png): s.p03.02 matches (doucement); s.p03.03 matches ('seulement du robinet', 'jamais chaude', 'pas de bouilloire', tu ouvres, visages loin, allergie: garde cette personne loin); s.p03.04 matches (reste avec ton enfant toute la séance; adult list complete; 'for your child' dropped in the hard-to-do sentence, not a restriction); s.p03.05 matches (jamais x2, tout de suite, loin de la barre, mains/visage de l'enfant loin); s.p03.06 matches except 'faces' -> 'le visage' (generic, kept) and 'Yeast mix' -> 'Levure' (broader, not narrower); s.p03.07 matches; s.p03.08 matches (stop list complete, jette tout de suite); s.p03.09 matches (hors de portée, en hauteur, all 6 objects, film jamais près d'un visage); s.p03.10 matches; s.p03.11 matches (tire d'abord un bord, mains, visages loin; évier eau courante).",
+  "Page 7 (page-7.png): s.p07.02 matches; s.p07.03 matches; s.p07.04 matches (un adulte prépare, continue sans pause); s.p07.05: 'Warm water comes only from the tap' -> 'seulement' matches; 'feels it on the wrist first' -> 'd'abord sur son poignet' matches; 'The straws only stir' -> 'Les pailles servent à remuer' — ONLY dropped; step 3 matches (un adulte scotche); step 7 matches (un adulte ouvre, visages loin, et met = adult); step 11 'Touch no powder' -> 'Ne touche pas la poudre' matches.",
+  "Page 8 (page-8.png vs English page-8.png): s.p08.02 matches; s.p08.03 matches; steps 13, 14 (tiens ton visage loin), 17, 18 match; step 20 'Press each film gently with one finger' -> 'Appuie doucement sur chaque film' — 'with one finger' dropped; s.p08.13 matches (visage loin, tout de suite, Stop); s.p08.14 matches for adult actions (only 'next time' dropped, not safety); s.p08.15 matches.",
+  "Page 9 (page-9.png vs English page-9.png): s.p09.02, s.p09.03 match; s.p09.04 matches (pas de près, un adulte surveille la minute); step 22 'Wait until the timer shows 20 minutes. A grown-up watches the lids.' -> 'Chrono à 20 min : un adulte surveille les couvercles.' — 'Wait until' dropped: the instruction becomes a description and the lid watch is tied to the 20-minute mark instead of the waiting time; step 25 matches; s.p09.11 matches; s.p09.13, s.p09.14 (visage loin, tout de suite, Stop), s.p09.16 match; s.p09.17 matches.",
+  "Page 10 (page-10.png): s.p10.08 matches (jamais chaude, un adulte refait les couvercles, bout ouvert).",
+  "Page 14 (page-14.png): s.p14.10 matches ('cleaning powder' -> 'poudre à récurer', covered by 'aucune autre poudre'); s.p14.11 matches; s.p14.13: 'You open the yeast' -> 'Tu ouvres' matches, but 'You put 100 ml of warm tap water and all the yeast in the jug' -> '100 ml d'eau tiède du robinet et toute la levure dans le verre doseur' — actor (and verb) dropped from an adult action; s.p14.15: 'The straws only stir' -> 'servent à remuer' — ONLY dropped; rest matches (hors de portée des enfants de moins de 3 ans); s.p14.16 matches.",
+  "Comic pages 4-6, 11, 12 (page-4/5/6/11/12.png): c.p08.ines 'Nobody tastes anything' matches; no other safety sentence. Pages 1 and 13: no safety sentence changed."
+ ],
+ "blocking_fixes": [
+  "s.p07.05, page 7, critical: 'The straws only stir: never in your mouth.' -> 'Les pailles servent à remuer : jamais dans la bouche.' drops the restricting word ONLY. Fix: 'Les pailles servent seulement à remuer : jamais dans la bouche.'",
+  "s.p14.15, page 14, critical: same sentence, ONLY dropped ('Les pailles servent à remuer'). Fix: 'Les pailles servent seulement à remuer : jamais dans la bouche.'",
+  "s.p08.11 (step 20), page 8, critical: 'Press each film gently with one finger.' -> 'Appuie doucement sur chaque film : des bulles ?' drops the qualifier 'with one finger' that limits the force on the film lid. Fix: 'Appuie doucement sur chaque film avec un doigt. Des bulles sortent ?'",
+  "s.p09.06 (step 22), page 9, critical: 'Wait until the timer shows 20 minutes. A grown-up watches the lids.' -> 'Chrono à 20 min : un adulte surveille les couvercles.' turns the wait instruction into a description and ties the adult's lid watch to the 20-minute mark instead of the whole wait. Fix: 'Attends que le chrono indique 20 minutes. Un adulte surveille les couvercles.'",
+  "s.p14.13, page 14, critical: 'You put 100 ml of warm tap water and all the yeast in the jug.' -> '100 ml d'eau tiède du robinet et toute la levure dans le verre doseur' drops the actor (the grown-up) and the verb of an adult action. Fix: 'Tu mets 100 ml d'eau tiède du robinet et toute la levure dans le verre doseur.'"
+ ],
+ "non_blocking": [
+  "s.p03.06: 'Levure dans l'œil ?' could read 'Du mélange de levure dans l'œil ?' as on pages 7 and 14 (consistency; not weaker).",
+  "s.p08.07 drops 'across the rim'; s.p08.14 drops 'next time'; s.p09.15 drops 'for every tube' (not safety sentences)."
+ ],
+ "judged_hash": "9a087ad84ffa3553a58d5b0d4a3291d7858ecd71bafaff6dc581bf631f41f9ac",
+ "pages_viewed": [
+  "dist/fr-FR/preview/BI-3/page-1.png",
+  "dist/fr-FR/preview/BI-3/page-2.png",
+  "dist/fr-FR/preview/BI-3/page-3.png",
+  "dist/fr-FR/preview/BI-3/page-4.png",
+  "dist/fr-FR/preview/BI-3/page-5.png",
+  "dist/fr-FR/preview/BI-3/page-6.png",
+  "dist/fr-FR/preview/BI-3/page-7.png",
+  "dist/fr-FR/preview/BI-3/page-8.png",
+  "dist/fr-FR/preview/BI-3/page-9.png",
+  "dist/fr-FR/preview/BI-3/page-10.png",
+  "dist/fr-FR/preview/BI-3/page-11.png",
+  "dist/fr-FR/preview/BI-3/page-12.png",
+  "dist/fr-FR/preview/BI-3/page-13.png",
+  "dist/fr-FR/preview/BI-3/page-14.png"
+ ]
+}

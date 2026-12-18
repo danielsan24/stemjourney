@@ -1,0 +1,47 @@
+{
+ "judge": "T",
+ "item": "BI-3",
+ "locale": "fr-FR",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Coverage: viewed the French page images 1-14 and the English PDF; compared 120+ units, including every para on pages 2-3 (s.p02.02-s.p02.10, s.p03.02-s.p03.12), all 40 comic units (c.p01-c.p20) and every fig.* label.",
+  "T5 cover test: with the bubbles covered, the lines under the panels on pages 4-5 and 11-12 tell the story on their own. Every instruction, quantity and warning is in French. Passes.",
+  "T6 gloss: every bubble and caption has its line under the same panel, in reading order, with the speaker named in bold, at body size, not grey and not italic (pages 4, 5, 6, 11, 12). Passes.",
+  "Figure labels are all French: ligne, trait, bout libre, couvercle, rien, sans sucre, sucre, exemple, bulles en une minute, pareil, Départ, difficulté 2.",
+  "Safety sentences on pages 2-3, 7-9 and 14 match the English word for word in their restricting words: jamais, seulement, tout de suite, hors de portée, loin.",
+  "s.p09.06, page 9: 'Wait until the timer shows 20 minutes' has become 'Attends 20 minutes.'",
+  "fig.bom.1 is 'ligne' (page 2) and fig.step-4.1 is 'trait' (page 7) for the same mark on the leg; fig.step-1.3 is 'couvercle' while the steps say 'couvercle en film'."
+ ],
+ "blocking_fixes": [
+  "s.p09.06, page 9, major (T1, changed condition): the English counts from the timer started at step 8; 'Attends 20 minutes.' tells the reader to wait 20 more minutes. Fix: 'Attends que le chronomètre affiche 20 minutes.'",
+  "s.p03.12, page 3, major: the Ask-don't-tell paragraph drops three helper prompts. 'Is it what you guessed?' is gone, the link back 'What woke up the dry bean?' is gone, and 'A week later, ask: Why did we need pot A?' has become 'Plus tard : « Pourquoi le pot A ? »', which loses the time and is a broken question. 'If the first counts disappoint, let that surprise stand' has become 'Comptages décevants ? Laisse-les'. Fix: restore every prompt, e.g. « Qu'est-ce que tu remarques ? C'est ce que tu avais deviné ? » … Fais le lien une fois : « Qu'est-ce qui a réveillé le haricot sec ? » Une semaine plus tard : « Pourquoi avait-on besoin du pot A ? »; and 'Si les premiers comptages déçoivent, laisse cette surprise.'",
+  "fig.bom.1 / fig.step-4.1 / fig.step-1.3, pages 2 and 7, major (T2): one thing has two names. The fill mark is 'ligne' on page 2 and 'trait' on page 7 and in step 4, and the lid label is 'couvercle' while the text says 'couvercle en film'. Fix: fig.bom.1 'trait'; fig.step-1.3 'couvercle en film'."
+ ],
+ "non_blocking": [
+  "c.p10.teo, page 6, minor T3: 'Le pétillant est sucré' is stiff. Suggest 'Les boissons gazeuses sont sucrées.'",
+  "s.p13.08, page 13, minor: '« Respire » est un mot d'histoire pour le gaz' loses 'giving off'. Suggest '… pour dire qu'elle rejette un gaz.'",
+  "s.p13.06, page 13, minor: 'décomposent le sucre en énergie' reads as sugar turning into energy. Suggest 'décomposent le sucre pour en tirer de l'énergie.'",
+  "s.p07.15, page 7, minor: the callback 'You measured with a syringe before.' is omitted.",
+  "s.p10.19 and s.p14.14: 'non testées à l'établi' is a calque. Suggest 'non vérifiées par un essai réel.'",
+  "s.p03.03: 'Yeast allergy' has become 'Allergie' (broader, not weaker). Flagged for F.",
+  "s.p03.04: the closing 'A grown-up stays with the child all session' has lost 'all session' ('Un adulte reste avec l'enfant.'). The lead sentence keeps 'toute la séance'. Flagged for F."
+ ],
+ "judged_hash": "cb3f7b354bf58b3e682e9e9614337521080886a8e051dc209afb570fd92422a4",
+ "pages_viewed": [
+  "dist/fr-FR/preview/BI-3/page-1.png",
+  "dist/fr-FR/preview/BI-3/page-2.png",
+  "dist/fr-FR/preview/BI-3/page-3.png",
+  "dist/fr-FR/preview/BI-3/page-4.png",
+  "dist/fr-FR/preview/BI-3/page-5.png",
+  "dist/fr-FR/preview/BI-3/page-6.png",
+  "dist/fr-FR/preview/BI-3/page-7.png",
+  "dist/fr-FR/preview/BI-3/page-8.png",
+  "dist/fr-FR/preview/BI-3/page-9.png",
+  "dist/fr-FR/preview/BI-3/page-10.png",
+  "dist/fr-FR/preview/BI-3/page-11.png",
+  "dist/fr-FR/preview/BI-3/page-12.png",
+  "dist/fr-FR/preview/BI-3/page-13.png",
+  "dist/fr-FR/preview/BI-3/page-14.png"
+ ]
+}
