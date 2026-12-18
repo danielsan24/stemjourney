@@ -1,0 +1,42 @@
+{
+ "judge": "T",
+ "item": "EM-2",
+ "locale": "fr-FR",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Coverage: pages viewed page-1..14 (fr) and EN page-8; units compared: all 168 in locales/fr/EM-2.yaml against the catalog, incl. every para on pages 2-3 (s.p02.02-09, s.p03.02-12), every step 1-21 and help rows on pages 7-10, all 40 comic units c.p01-c.p20, all fig.* labels.",
+  "Safety sentences (p2, p3, steps, help boxes, p14 set-up) keep restricting words, objects and actors: 'jamais une lame', 'toi seul·e', 'hors de portée', 'Personne ne grimpe', '10 cm au moins', 'loin de qui porte un stimulateur cardiaque'. No weaker sentence found.",
+  "T5 cover test: page-4,5,6,11,12 glosses alone tell the story (fog, wand, fair test, three guesses, wand moved to shelf, A returns/B stays, signpost arm north). T6: every bubble and caption glossed under its panel, in order, speaker named in bold, body size, black, upright (page-4/5/6/11/12).",
+  "page-8 (images): fig.step-8.2 and fig.step-9.1 read 'sans baguette' under steps 8 and 9, while step 7 just placed the wand next to the bowl; EN 'wand not shown' (EN page-8) means the picture omits it.",
+  "page-7 (image): fig.step-3.1 'bout marqué' beside step 3 text 'Le bout au point'; fig.step-6.1 on the same page says 'bout au point'.",
+  "All figure labels French, none leaves its box (page-2,7,8,9,11,13). T4: French quotes « », spaces before : ; ? !, units fine; '≈' used for 'about'."
+ ],
+ "blocking_fixes": [
+  "fig.step-8.2 and fig.step-9.1, page 8, major (T1 accuracy): 'sans baguette' says 'without the wand' and contradicts step 7 (the wand lies next to the bowl during steps 8-10); EN 'wand not shown' = the wand is left out of the drawing. Fix: 'baguette non dessinée' (or 'baguette pas représentée').",
+  "fig.step-3.1, page 7, major (T2 terms): 'bout marqué' names the dot end differently from step 3 and every other unit ('bout au point', incl. fig.step-6.1). Fix: 'bout au point'."
+ ],
+ "non_blocking": [
+  "c.p09.ines 'Après un demi-tour' drops 'nudge' (gloss on page 6); 'Après une poussée d'un demi-tour' would match the steps (minor T3).",
+  "s.p13.04 'La Terre : énorme aimant faible.' telegraphic for read-aloud; 'La Terre est un énorme aimant faible.' (minor T3).",
+  "s.p02.06 'Sans Essaie aussi.' terse for 'Try this too is not in these times' (minor T7).",
+  "Bubble art stays English by design (bilingual edition)."
+ ],
+ "judged_hash": "e5237ff60c44b508d9bf40f2e366358151aae5de697c3b1b4347d7c068a6459a",
+ "pages_viewed": [
+  "dist/fr-FR/preview/EM-2/page-1.png",
+  "dist/fr-FR/preview/EM-2/page-2.png",
+  "dist/fr-FR/preview/EM-2/page-3.png",
+  "dist/fr-FR/preview/EM-2/page-4.png",
+  "dist/fr-FR/preview/EM-2/page-5.png",
+  "dist/fr-FR/preview/EM-2/page-6.png",
+  "dist/fr-FR/preview/EM-2/page-7.png",
+  "dist/fr-FR/preview/EM-2/page-8.png",
+  "dist/fr-FR/preview/EM-2/page-9.png",
+  "dist/fr-FR/preview/EM-2/page-10.png",
+  "dist/fr-FR/preview/EM-2/page-11.png",
+  "dist/fr-FR/preview/EM-2/page-12.png",
+  "dist/fr-FR/preview/EM-2/page-13.png",
+  "dist/fr-FR/preview/EM-2/page-14.png"
+ ]
+}
