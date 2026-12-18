@@ -1,0 +1,55 @@
+{
+ "judge": "F",
+ "item": "FL-4",
+ "locale": "fr-FR",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Coverage: viewed all 14 French page images (page-1.png to page-14.png) and English dist/preview/FL-4/page-2.png; compared every page-2 unit (s.p02.01-08) and every stop/hold/cut/close/keep-away/never/grown-up sentence in s.p03.*, s.p06.02, s.p07.02/06/12, s.p08.02/04/07/09/11/16/17, s.p09.02/04/08/10, s.p10.02/03/04, s.p13.07, c.p04.caption, fig.parts-7.6, fig.facts.7 against locales/_catalog/FL-4.yaml. Report RESULT: OK. FL-4 tube change (4 mm inside, cut 35 cm) present on page 2 and page 10.",
+  "s.p02.02 (page 2): matches; 'scissors (grown-up only)' = 'ciseaux (adulte seulement)'; '4 mm inside ... tight on the tips: cut 35 cm' kept.",
+  "s.p02.05 (page 2): Pause clause 'pull the plunger back to line 5 and lift the jug off first' -> 'piston d'abord ramené au trait 5, pichet retiré': order kept, participle form (see non_blocking).",
+  "s.p02.06 (page 2): 'printing is a grown-up job' matches; 'children stay away from the running printer' -> 'enfants loin de l'imprimante en marche' (away kept); 'fingers only, never a blade' -> 'aux doigts seulement, jamais une lame' matches; 'scissors stay with you, out of the child's reach' -> 'restent avec toi, hors de portée de l'enfant' matches.",
+  "s.p02.07 (page 2): 'Syringes have no needles. You keep the tip caps (small parts): take them off now' matches.",
+  "s.p02.08 (page 2): no safety sentence; content matches.",
+  "s.p03.01 (page 3): 'tube must not bend flat' matches; 'handle away from the child' matches; 'never force, cut or sand it' -> 'ne force jamais, ne coupe pas, ne ponce pas': CHANGED, 'never' dropped for cut and sand; 'never during it' -> 'jamais pendant' matches.",
+  "s.p03.02 (page 3): 'every session' -> 'chaque séance'; 'bin it straight away' -> 'tout de suite'; 'Keep phones, cables and plugs away' -> 'loin de l'eau'; 'push only when ... both rails' -> 'on ne pousse que s'il est posé sur les deux rails'; 'Only you lift the jug' -> 'Toi seul soulèves le pichet': matches.",
+  "s.p03.03 (page 3): stay beside / at every step / tap water only / nobody drinks / plastic, never glass: matches; 'Wipe spills at once' -> 'Essuie vite': CHANGED, 'at once' -> 'vite' (quickly).",
+  "s.p03.04: actor split matches (grown-up prints, cuts tube, lifts jug, holds tube end). s.p03.05: 'Step in at once for safety' -> 'Interviens tout de suite pour la sécurité' matches.",
+  "s.p03.06 (page 3): never mouth / never suck or blow / never point / faces away / slowly, by hand only / only to line 5 / pull back before undo / fingers off / stop when touches / grown-up helps / nothing on the box / never pinch or block: all match.",
+  "s.p03.07, s.p08.17, s.p09.10 (pages 3, 8, 9): Stop-if list, actions and order match ('tell a grown-up' -> 'préviens un adulte').",
+  "s.p03.08 (page 3): 'at once' -> 'tout de suite'; 'out of their reach'; 'all the parts'; 'Never ... round a neck'; spare tubing with scissors: matches.",
+  "s.p03.09, s.p03.10 (page 3): 'only grown-ups', 'off the stairs and away from the bottom step', 'children lift only the printed box', 'out of reach of children under 3': matches.",
+  "s.p07.02 (page 7): all sentences match, 'deep in the water' -> 'bien au fond de l'eau'. s.p07.06 'slowly' -> 'lentement' matches.",
+  "s.p07.12 (page 7): ask a grown-up / Never force / only to line 5 match; 'Wipe spills at once' -> 'Essuie vite': CHANGED.",
+  "s.p08.02, s.p09.02 (pages 8, 9): match. s.p08.09 pause: plunger first, grown-up lifts jug off and stands it back: matches. s.p08.11, s.p08.16: match. s.p08.07 'Stop' -> 'Arrête' matches.",
+  "s.p08.17, s.p09.10, s.p10.02 (pages 8, 9, 10): 'Wipe spills at once' -> 'Essuie vite': CHANGED.",
+  "s.p10.03 (page 10): grown-up actions (unclips, pulls, holds tube deep, cuts 35 cm 4 mm tube, cuts 1 cm), 'Never force it', 'Never lean on the stand or the box': all match. s.p10.04 'grown-up only' -> 'adulte seulement' matches.",
+  "s.p13.07 (page 13): matches ('Jamais le tuyau ni une seringue à la bouche ; jamais aspirer ni souffler'; 'never further' -> 'jamais plus loin'; 'never block' -> 'ne bouche jamais').",
+  "c.p04.caption (page 4): 'stay away' -> 'restent loin' matches. fig.parts-7.6 (page 7) '(grown-up)' -> '(adulte)' matches. fig.facts.7 (page 1) shows 'adulte : d'abord la page 2' matches."
+ ],
+ "blocking_fixes": [
+  "s.p03.01, page 3, critical: 'never force, cut or sand it' rendered 'ne force jamais, ne coupe pas, ne ponce pas' drops the restricting word 'never' for cut and sand. Fix: 'ne force, ne coupe et ne ponce jamais la pièce' (or 'ne force jamais, ne coupe jamais, ne ponce jamais').",
+  "s.p03.03, s.p07.12, s.p08.17, s.p09.10, s.p10.02 (pages 3, 7, 8, 9, 10), critical: 'Wipe spills at once' rendered 'Essuie vite l'eau renversée' replaces the restricting word 'at once' with 'vite' (quickly). Fix: 'Essuie tout de suite l'eau renversée : un sol mouillé glisse.' in all five units."
+ ],
+ "non_blocking": [
+  "s.p02.05 (page 2): Pause clause given as participles ('piston d'abord ramené au trait 5, pichet retiré'); order and content kept, but an imperative ('ramène d'abord le piston au trait 5 et retire le pichet') would match the English instruction more closely.",
+  "Telegraphic noun-phrase checklist style on pages 2-3 (e.g. 'Pièce aérée ; enfants loin de l'imprimante') keeps every qualifier; consider full imperatives in a later revision."
+ ],
+ "judged_hash": "498a66043697f6f5c8557354f0e619c761bf09119968295da1219002122a1ae5",
+ "pages_viewed": [
+  "dist/fr-FR/preview/FL-4/page-1.png",
+  "dist/fr-FR/preview/FL-4/page-2.png",
+  "dist/fr-FR/preview/FL-4/page-3.png",
+  "dist/fr-FR/preview/FL-4/page-4.png",
+  "dist/fr-FR/preview/FL-4/page-5.png",
+  "dist/fr-FR/preview/FL-4/page-6.png",
+  "dist/fr-FR/preview/FL-4/page-7.png",
+  "dist/fr-FR/preview/FL-4/page-8.png",
+  "dist/fr-FR/preview/FL-4/page-9.png",
+  "dist/fr-FR/preview/FL-4/page-10.png",
+  "dist/fr-FR/preview/FL-4/page-11.png",
+  "dist/fr-FR/preview/FL-4/page-12.png",
+  "dist/fr-FR/preview/FL-4/page-13.png",
+  "dist/fr-FR/preview/FL-4/page-14.png"
+ ]
+}
