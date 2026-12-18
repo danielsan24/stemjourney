@@ -46,8 +46,6 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   the map's hover titles. Words drawn into the comic art stay English too (`Q-017`).
 - Long translated part names do not fit the page-2 parts tray in older booklets (`Q-015`). The en-US page number is
   6 pt (`Q-026`).
-- [content/map/stations.yaml](../content/map/stations.yaml) still lists DY-1 (week 24) as `status: held`, although
-  DY-1 is passed in English, it-IT and en-US.
 
 ## 4. Fonts
 
