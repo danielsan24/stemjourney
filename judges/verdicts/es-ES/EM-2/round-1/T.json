@@ -1,0 +1,44 @@
+{
+ "judge": "T",
+ "item": "EM-2",
+ "locale": "es-ES",
+ "round": 1,
+ "judged_hash": "f1bfb5188a1eb739f66cbbf3d8a5b414d49df62d53ccf01eb36f543079c39cd0",
+ "score": 1,
+ "pages_viewed": [
+  "dist/es-ES/preview/EM-2/page-1.png",
+  "dist/es-ES/preview/EM-2/page-2.png",
+  "dist/es-ES/preview/EM-2/page-3.png",
+  "dist/es-ES/preview/EM-2/page-4.png",
+  "dist/es-ES/preview/EM-2/page-5.png",
+  "dist/es-ES/preview/EM-2/page-6.png",
+  "dist/es-ES/preview/EM-2/page-7.png",
+  "dist/es-ES/preview/EM-2/page-8.png",
+  "dist/es-ES/preview/EM-2/page-9.png",
+  "dist/es-ES/preview/EM-2/page-10.png",
+  "dist/es-ES/preview/EM-2/page-11.png",
+  "dist/es-ES/preview/EM-2/page-12.png",
+  "dist/es-ES/preview/EM-2/page-13.png",
+  "dist/es-ES/preview/EM-2/page-14.png"
+ ],
+ "evidence": [
+  "Coverage: viewed all 14 Spanish page images; compared 168 units, including every para on pages 2 and 3 (s.p02.02-09, s.p03.02-12), every step s.p07.03-s.p09.09, every comic unit c.p01-c.p20 (41 units), the Who's who and every fig.* label against the image.",
+  "Automatic fail: s.p07.02 safety instruction turned into a description (see blocking fix 1).",
+  "T1 otherwise accurate: numbers (2 m, 10 cm, 30-55 mm, 200 ml, 30 strokes, 80°, readings), conditions and order preserved; condensations in s.p02.06, s.p03.10, s.p09.12 lose no information.",
+  "T2: glossary terms consistent (flotador, varita, cuenco, pasadas, toque de media vuelta, extremo del punto, marca de llenado). Exception: compass figures on page-11.png and page-13.png print 'W' while s.p14.06 tells the child to write 'E, S y O'.",
+  "T5/T6: page-4,5,6,11,12.png: every bubble and caption has its Spanish line under its panel, in reading order, speaker named in bold, body size, not grey or italic; with bubbles covered the lines tell the story.",
+  "T7: page-7.png label fig.parts-7.5 'agua en una jarra' and page-8.png label fig.step-10.1 '¿cerca del cuenco?' run off the figure: the label box loses its right border and the last letters touch the edge (English 'water in a jug' sits in a closed box).",
+  "T4: comma locale respected, «» quotes, no brand names in story text; the precheck note on s.p14.07 is the licence name 'Apache-2.0', not a number."
+ ],
+ "blocking_fixes": [
+  "1. s.p07.02 (page 7, reads-aloud safety line before steps 1-6) critical: the English instruction 'Keep float B in its pot, 2 m from the wand.' became a description, 'El flotador B se queda en su vasito, a 2 m de la varita.' (the actor and the imperative are gone: an instruction turned into a description, JUDGES_L10N 'weaker' rule). Fix in locales/es/EM-2.yaml s.p07.02: 'Deja el flotador B en su vasito, a 2 m de la varita.'",
+  "2. page-11.png (fig.contrast) and page-13.png (fig.why) major T2: the compass rims are labelled N/E/S/W, but the Spanish text (s.p14.06 'escribe E, S y O') uses O for oeste. Localize the W on those figures to O (or otherwise make figures and text agree).",
+  "3. page-7.png fig.parts-7.5 and page-8.png fig.step-10.1 major T7: labels 'agua en una jarra' and '¿cerca del cuenco?' are clipped at the right edge of the figure (box border cut off). Shorten (e.g. 'agua y jarra', '¿qué hay cerca?') or let the label box fit inside the figure."
+ ],
+ "non_blocking": [
+  "s.p03.12 'interviene solo por clips' is the usted form in a tú text: 'intervén solo para los clips, el agua y la varita'.",
+  "s.p06.05 / c.p12.mira 'girar de vuelta' is calque-like; 'volver a su sitio' / 'volverá a girar hacia el mismo lado' reads more naturally.",
+  "c.p20.caption '¡Rumble!' is English onomatopoeia; Spanish '¡Brrrum!' or '¡Retumba!'.",
+  "s.p02.09 'Quedan pegados desde entonces' drops 'in the floats': 'Los clips quedan pegados en los flotadores desde entonces.'"
+ ]
+}

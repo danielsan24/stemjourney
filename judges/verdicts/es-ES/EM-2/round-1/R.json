@@ -1,0 +1,36 @@
+{
+ "judge": "R",
+ "item": "EM-2",
+ "locale": "es-ES",
+ "round": 1,
+ "judged_hash": "f1bfb5188a1eb739f66cbbf3d8a5b414d49df62d53ccf01eb36f543079c39cd0",
+ "score": 3,
+ "pages_viewed": [
+  "dist/es-ES/preview/EM-2/page-1.png",
+  "dist/es-ES/preview/EM-2/page-2.png",
+  "dist/es-ES/preview/EM-2/page-3.png",
+  "dist/es-ES/preview/EM-2/page-4.png",
+  "dist/es-ES/preview/EM-2/page-5.png",
+  "dist/es-ES/preview/EM-2/page-6.png",
+  "dist/es-ES/preview/EM-2/page-7.png",
+  "dist/es-ES/preview/EM-2/page-8.png",
+  "dist/es-ES/preview/EM-2/page-9.png",
+  "dist/es-ES/preview/EM-2/page-10.png",
+  "dist/es-ES/preview/EM-2/page-11.png",
+  "dist/es-ES/preview/EM-2/page-12.png",
+  "dist/es-ES/preview/EM-2/page-13.png",
+  "dist/es-ES/preview/EM-2/page-14.png"
+ ],
+ "evidence": [
+  "Coverage: viewed all 14 Spanish page images one by one.",
+  "Body text appears at the template size (11 pt or more) on every page, left-aligned, sans-serif, generous leading; no italic paragraphs; colour cues doubled by labels and letters A/B.",
+  "page-7.png: label 'agua en una jarra' runs past the figure's right edge; its box loses the right border. page-8.png: label '¿cerca del cuenco?' likewise clipped at the right edge.",
+  "Pages 2, 3, 9, 10, 14 dense but nothing overflows; page numbers clear of content."
+ ],
+ "blocking_fixes": [
+  "page-7.png fig.parts-7.5 'agua en una jarra' and page-8.png fig.step-10.1 '¿cerca del cuenco?': labels clipped at the figure edge (right border of the label box cut, text touching the edge). Shorten the Spanish label or fit the box inside the figure, then rebuild and check the image."
+ ],
+ "non_blocking": [
+  "Compass figures on page-11.png and page-13.png keep 'W' while the text says 'O'; confusing for a Spanish reader."
+ ]
+}
