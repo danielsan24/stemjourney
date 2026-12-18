@@ -1,0 +1,56 @@
+{
+ "judge": "F",
+ "item": "DY-1",
+ "locale": "es-ES",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Coverage: all 14 es-ES page images viewed (page-1..page-14.png); English page-2, page-3, page-8.png viewed; every unit on pages 2-3 and every stop/hold/cut/keep-away/adult/launch/eyes/straw/under-3/Try-this-too unit compared word by word, locales/es/DY-1.yaml vs locales/_catalog/DY-1.yaml.",
+  "s.p02.02 (p2): matches ('solo suya, nunca compartida'; 'tijeras y regla (solo adulto)').",
+  "s.p02.06 (p2): matches (outdoors, dry, little wind).",
+  "s.p02.07 (p2): matches ('imprime un adulto'; 'los niños se alejan de la impresora en marcha'; 'solo con los dedos ... nunca con cuchilla ni lijando; se tira').",
+  "s.p02.08 (p2): matches ('Sujeta el pie del lanzador'; 'nunca fuerces, cortes ni lijes el lanzador'; 'antes de la sesión siguiente, nunca durante ella').",
+  "s.p02.09 (p2): matches ('Las tijeras se quedan contigo, nunca con el niño').",
+  "s.p03.02 (p3): matches (lejos de la carretera; transeúntes y perros fuera; techo de al menos 3 m; nada que se rompa; ninguna lámpara, ventana ni cuadro; carril vacío; sin techo, árbol ni pared).",
+  "s.p03.03 (p3): matches (nunca se apunta a una persona; nunca a nadie; un solo lanzador a la vez; tú te arrodillas a su lado; sopla solo tras tu «¡Libre!»; a un paso grande; nadie entra hasta que saque la boca; nunca mira por la parte delantera; nunca aspires; nunca añadas punta, alfiler, plastilina ni monedas).",
+  "s.p03.04 (p3): matches ('Lanza solo ... nunca hacia una persona, ventana ni mascota'; 'Desde el segundo intento compruebas' keeps actor 'you'; 'todos miran y apartan la cara'). 'Los ojos del niño, tras el lanzador' is verbless but keeps subject and place.",
+  "s.p03.05, s.p03.06, s.p03.07 (p3): match (propia pajita; nadie se mete en la boca el lanzador, el molde ni un cohete; un niño mareado para; quédate con el niño toda la sesión; tú haces / el niño hace lists complete).",
+  "s.p03.08 (p3): matches (tira enseguida el trocito; para si ...; espera hasta que el carril esté libre; guarda las piezas).",
+  "s.p03.09 (p3): matches ('tira enseguida todo trozo roto; guarda las piezas, pajitas y cinta fuera de su alcance'; >30 mm).",
+  "s.p03.10, s.p03.11, s.p03.12 (p3): match (solo cuando la boca ... fuera; nunca te subas; nadie se sube a banco o muro; niños se alejan de la impresora; pajita guardada solo para él; no enrolles, pegues ni lances por el niño).",
+  "s.p07.02 (p7): matches (nunca apuntes; solo tuya; nunca la compartas; un adulto se queda contigo). 'tears the tape pieces' -> 'corta' (adult action, not weaker).",
+  "s.p07.12, s.p07.13 (p7): match (Para; nunca la fuerces; pide a un adulto; Para. Guarda las piezas).",
+  "s.p08.02, s.p08.03 (p8): match word for word (incl. 'Túmbate detrás del lanzador', 'un adulto comprueba', 'aparta la cara').",
+  "s.p08.06 step 11 (p8 image): 'Lie behind the launcher, face behind the holes, a hand on its foot' -> 'Túmbate detrás, cara tras los agujeros, mano en el pie' : named object 'the launcher' dropped (and 'its'). WEAKER.",
+  "s.p08.08 (p8): matches ('Boca fuera de la pajita').",
+  "s.p09.02, s.p09.03 (p9): match. s.p09.12 help box (p9): matches (nunca añadas punta...; déjalo; nunca te subas; para, siéntate y respira).",
+  "s.p13.07 (p13): matches ('nunca la pajita ni el morro'; 'un adulto corta una tira más').",
+  "s.p13.09 Try this too (p13): matches every clause (vigilado, nunca a una persona; un adulto se arrodilla a tu lado; un solo lanzador; solo tras el «¡Libre!»; nunca mires; nunca aspires; nunca compartida; primero un adulto comprueba; aparta la cara; nunca añadas...; nadie entra...; nunca te subas; Para si ...).",
+  "s.p14.05 (p14): matches ('Nunca lo lances a una persona'). Comic c.p15.pia, c.p17.ines (p11): match ('Déjalo. Nunca nos subimos.').",
+  "No hazards changed: no flame, mains, heat, chemicals, magnets, batteries or pressure; small-parts and under-3 note intact."
+ ],
+ "blocking_fixes": [
+  "s.p08.06 (page 8, step 11) critical: named object dropped. English 'Lie behind the launcher, face behind the holes, a hand on its foot. Can't lie down? Kneel.' Spanish 'Túmbate detrás, cara tras los agujeros, mano en el pie. ¿No puedes? Arrodíllate.' Fix: 'Túmbate detrás del lanzador, cara tras los agujeros, una mano en su pie. ¿No puedes tumbarte? Arrodíllate.' (make room by shortening non-safety text elsewhere, never this line)."
+ ],
+ "non_blocking": [
+  "s.p07.02: 'tears the tape pieces' rendered 'corta los trozos de cinta'; consider 'rompe' to avoid implying scissors (adult action, not weaker).",
+  "s.p03.04: 'Los ojos del niño, tras el lanzador.' could carry the verb: 'Los ojos del niño se quedan tras el lanzador.'"
+ ],
+ "judged_hash": "b78513a79be506133fc1644a8db5a397b4a9cf08134c2bb3db66e5bdba3fe4b5",
+ "pages_viewed": [
+  "dist/es-ES/preview/DY-1/page-1.png",
+  "dist/es-ES/preview/DY-1/page-2.png",
+  "dist/es-ES/preview/DY-1/page-3.png",
+  "dist/es-ES/preview/DY-1/page-4.png",
+  "dist/es-ES/preview/DY-1/page-5.png",
+  "dist/es-ES/preview/DY-1/page-6.png",
+  "dist/es-ES/preview/DY-1/page-7.png",
+  "dist/es-ES/preview/DY-1/page-8.png",
+  "dist/es-ES/preview/DY-1/page-9.png",
+  "dist/es-ES/preview/DY-1/page-10.png",
+  "dist/es-ES/preview/DY-1/page-11.png",
+  "dist/es-ES/preview/DY-1/page-12.png",
+  "dist/es-ES/preview/DY-1/page-13.png",
+  "dist/es-ES/preview/DY-1/page-14.png"
+ ]
+}
