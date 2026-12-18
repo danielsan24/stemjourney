@@ -1,0 +1,38 @@
+{
+ "judge": "F",
+ "item": "EM-2",
+ "locale": "de-DE",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Coverage: all 14 German page images viewed (page-1..page-14.png); every sentence of s.p02.02-s.p02.09, s.p03.02-s.p03.12, s.p07.02, s.p07.06, s.p07.07, s.p07.11, s.p07.12, s.p08.02, s.p08.11, s.p08.13, s.p09.02, s.p09.10, s.p09.14, s.p10.07, s.p10.12, s.p10.13, s.p14.02, s.p14.04 and comic caption c.p05 compared word by word with locales/_catalog via locales/de/EM-2.yaml.",
+  "Page 2: printing grown-up job, ventilated, children away from running printer: matches; 'fingers only, never a blade' -> 'nur mit den Fingern ..., nie mit einer Klinge': matches; 'A new part is printed before the next session, never during it' -> 'vor der nächsten Sitzung drucken, nie währenddessen': matches; '(you only)' -> '(nur du)': matches; 'Never straighten or bend a clip: its ends are sharp': matches; a grown-up glues the magnet in: matches.",
+  "Page 3: set-up 'at least 2 m from radiators, metal table legs, speakers, phones and other magnets': matches; high shelf 2 m or more, wand back 'whenever it is not in use' -> 'wann immer': matches; magnet rule quote: matches ('at a time' rendered as 'nie mehr als ein loser Magnet draußen', not weaker); 'Keep the wand at least 10 cm from phones and cards, and away from anyone with a pacemaker or other implant': matches; water: 'at once' -> 'sofort', 'nobody drinks it': matches; 'Stay with the child for the whole session': matches; roles: matches; test objects 'No coins, beads or loose clips': matches; check before every session, bin at once, Stop if ..., 'out of reach', closed pot for cracked wand: matches; under-3s 'at once', 'closed pot out of their reach': matches; 'never on a roof, a balcony or a window sill, and nobody climbs a railing', 'Nobody climbs to the wand's shelf: you put the wand there': matches; 'step in only for the clips, the pouring and the wand': matches.",
+  "Pages 7-10: hard to pour/hold/stroke/nudge adult steps: match; wand taken down by grown-up, nobody climbs: matches; 'Keep it 10 cm from phones and cards': matches; 'Keep float B in its pot' -> 'bleibt': CHANGED (see blocking); 'Hands out of the water while a float settles': matches; 'The wand stays on its shelf, 2 m away or more': matches; steel thing 30 mm, no sharp edge or point, 'No pins, needles, coins, screws, nails, knives or scissors': matches; help rows: grown-up puts the wand on shelf, Stop/sink/pot/out of reach/closed pot, new part before next session: match; 'Turn the page only after your last try' -> 'erst nach': matches.",
+  "Page 14: set-up box: grown-up stays, 2 m, one magnet only, 10 cm, pacemaker/implant, nobody drinks, never on roof/balcony/sill, nobody climbs/grown-up puts it there, float B 2 m, hands out, check, Stop if ... out of reach, steel-thing list, clean-up: match; 'Wipe spills at once' -> 'Sofort aufwischen': CHANGED, object dropped (see blocking). s.p14.04 'Never add a magnet; never bend a clip': matches."
+ ],
+ "blocking_fixes": [
+  "s.p07.02, page 7, critical: English imperative 'Keep float B in its pot, 2 m from the wand.' is translated as a description, 'Schwimmer B bleibt in seinem Becher, 2 m vom Stab.' (instruction turned into description). Fix: 'Lass Schwimmer B in seinem Becher, 2 m vom Stab.'",
+  "s.p14.02, page 14, critical: 'Wipe spills at once, so nobody slips on a wet floor.' is 'Sofort aufwischen, damit niemand auf nassem Boden ausrutscht.' -- the named object 'spills' and the imperative person are dropped. Fix: 'Wisch Verschüttetes sofort auf, damit niemand auf nassem Boden ausrutscht.' (as on pages 3, 7-10)."
+ ],
+ "non_blocking": [
+  "s.p08.13 / s.p10.12 'Keep the wand away from float B next time' -> 'Stab nächstes Mal von B fern' is a verbless note; reads as an instruction, but 'Halte den Stab nächstes Mal von B fern' would be closer."
+ ],
+ "judged_hash": "a79fadc3458df99f7096ad187de534b0f6bcc201f1390d328cb984a897d1635b",
+ "pages_viewed": [
+  "dist/de-DE/preview/EM-2/page-1.png",
+  "dist/de-DE/preview/EM-2/page-2.png",
+  "dist/de-DE/preview/EM-2/page-3.png",
+  "dist/de-DE/preview/EM-2/page-4.png",
+  "dist/de-DE/preview/EM-2/page-5.png",
+  "dist/de-DE/preview/EM-2/page-6.png",
+  "dist/de-DE/preview/EM-2/page-7.png",
+  "dist/de-DE/preview/EM-2/page-8.png",
+  "dist/de-DE/preview/EM-2/page-9.png",
+  "dist/de-DE/preview/EM-2/page-10.png",
+  "dist/de-DE/preview/EM-2/page-11.png",
+  "dist/de-DE/preview/EM-2/page-12.png",
+  "dist/de-DE/preview/EM-2/page-13.png",
+  "dist/de-DE/preview/EM-2/page-14.png"
+ ]
+}
