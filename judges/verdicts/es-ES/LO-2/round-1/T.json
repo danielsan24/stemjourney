@@ -1,0 +1,38 @@
+{
+ "judge": "T",
+ "item": "LO-2",
+ "locale": "es-ES",
+ "round": 1,
+ "score": 2,
+ "evidence": [
+  "Coverage: pages viewed 1-14 (page-1.png to page-14.png, every one as an image); units compared: all 238 units of locales/es/LO-2.yaml against the English src and dist/pdf-a4/LO-2.pdf",
+  "T1 sample: all page-2/3 paras and every comic unit compared; numbers, conditions and order preserved except the safety sentence below.",
+  "T2: glossary terms vuelta, pomo, eje, predicción, adulto, ¡Primero adivina!, rueda used consistently in figures, steps and text.",
+  "T4: decimal comma (1,6 h), «» quotes, no brand names. T5/T6: pages 4-6, 11-12 every bubble and caption glossed under its panel, speakers named, readable without the English.",
+  "Automatic fail: s.p03.04 safety sentence weaker (page-3.png)."
+ ],
+ "blocking_fixes": [
+  "s.p03.04, page 3 (Control del adulto (cont.), 'Giro'), critical: EN 'Before a wheel is lifted, the crank stops and no hand is on the knob.' ES 'Antes de sacar una rueda, para la manivela y quita la mano del pomo.' The restricting word 'no' (no hand, neither the child's nor the adult's) became 'la mano' (the hand): weaker under the JUDGES_L10N 'weaker' rule. Fix: 'Antes de sacar una rueda, para la manivela y que ninguna mano quede en el pomo.' (as on pages 8 and 14: 'no dejes ninguna mano en el pomo')."
+ ],
+ "non_blocking": [
+  "c.p14.pia page 11: 'Vaya. Salida injusta.' is stiff for a child; e.g. '¡Uy! Así no vale empezar.'",
+  "s.p03.11 page 3: 'Que explique antes de la ciencia' drops 'page'; 'antes de la página de ciencia' is clearer."
+ ],
+ "judged_hash": "6f38e3e2afa57e9b9d8398b54209b602fa0af8a18bde63bf1a80bb5c4d051cd0",
+ "pages_viewed": [
+  "dist/es-ES/preview/LO-2/page-1.png",
+  "dist/es-ES/preview/LO-2/page-2.png",
+  "dist/es-ES/preview/LO-2/page-3.png",
+  "dist/es-ES/preview/LO-2/page-4.png",
+  "dist/es-ES/preview/LO-2/page-5.png",
+  "dist/es-ES/preview/LO-2/page-6.png",
+  "dist/es-ES/preview/LO-2/page-7.png",
+  "dist/es-ES/preview/LO-2/page-8.png",
+  "dist/es-ES/preview/LO-2/page-9.png",
+  "dist/es-ES/preview/LO-2/page-10.png",
+  "dist/es-ES/preview/LO-2/page-11.png",
+  "dist/es-ES/preview/LO-2/page-12.png",
+  "dist/es-ES/preview/LO-2/page-13.png",
+  "dist/es-ES/preview/LO-2/page-14.png"
+ ]
+}
