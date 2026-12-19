@@ -1,0 +1,25 @@
+{
+ "judge": "T",
+ "item": "MA-3",
+ "locale": "fr-FR",
+ "round": 1,
+ "score": 2,
+ "evidence": [
+  "Coverage: pages viewed page-1.png to page-14.png of dist/fr-FR/preview/MA-3/ as images; English dist/pdf-a4/MA-3.pdf compared page by page (text of pages 2-14); units compared: all of page 2-3 paras, every comic unit (p4-6, p11-12), every step and troubleshooting unit, p10-14 (>40 units)",
+  "T1/automatic fail: three safety sentences weaker than English (see F findings), so T cannot score above 3.",
+  "T5/T6: glosses present under every panel on p4,5,6,11,12, in reading order, speakers named, same size, not grey; covering bubbles, the story of p4-5 and 11-12 still reads.",
+  "T4: decimal comma (1,5 l, 2,5 h), French guillemets « », spaces before : ; ? ! as expected; no brands."
+ ],
+ "blocking_fixes": [
+  "T automatic fail (critical): p7, p8, p9, p14 safety banner (and p3 GC is fine) — critical — English '6–8: you and your grown-up turn it together.' became '6–8 : retournez-la ensemble.': the named actors (you and your grown-up) are dropped, so 'vous' can be read as two children; p10 keeps them ('toi et ton adulte, retournez-la ensemble'). Fix: '6–8 : toi et ton adulte, retournez-la ensemble.' on every banner",
+  "T automatic fail (critical): p3 Younger children (under 3) — critical — English 'keep the board, the jar of lentils and any broken bit out of their reach, and store them out of reach after the session' became 'planche, bocal de lentilles et morceau cassé restent hors de leur portée, aussi après la séance': an instruction turned into a description and 'store them' dropped. Fix: 'garde la planche, le bocal de lentilles et tout morceau cassé hors de leur portée, et range-les hors de portée après la séance.'",
+  "T automatic fail (critical): p2 Plan/Pause — critical — English 'After step 8: leave the board standing in its feet, out of reach of small children' became 'Après l'étape 8 : planche debout sur ses pieds, hors de portée des petits': instruction turned into a noun phrase and 'small children' generalised to 'petits'. Fix: 'Après l'étape 8 : laisse la planche debout sur ses pieds, hors de portée des jeunes enfants'"
+ ],
+ "non_blocking": [
+  "p14 Try this too 9-12 — minor T3 — 'Que change-t-il ?' (EN 'What changed?') is awkward; 'Qu'est-ce qui a changé ?'",
+  "p2 Needed — minor T1 — 'un livre d'env. 2 cm' drops 'thick': 'un livre d'env. 2 cm d'épaisseur'",
+  "p9 troubleshooting — minor T7 — 'glisse du papier sous le pied bas : l'aiguille doit être sur la marque du milieu' loses 'until'; 'jusqu'à ce que l'aiguille soit sur la marque du milieu'",
+  "p13 — minor T1 — 'Il devine d'abord.' (EN 'Ask them to guess first.') : 'Demande-lui de deviner d'abord.'"
+ ],
+ "judged_hash": "f1052c132dcfc2345e0df95dd8802968c84704d38b8c6cae4708734482cb9811"
+}
