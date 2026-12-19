@@ -294,6 +294,8 @@ def regen_figs(wr, exp, ill, labels):
     import json
     cad = os.path.join(ROOT, "experiments", exp, "cad")
     out = os.path.join(cad, "out")
+    listing = lambda: {os.path.join(d, f) for d, _, fs in os.walk(out) for f in fs} if os.path.isdir(out) else set()
+    before, had_out = listing(), os.path.isdir(out)
     if not any(f.endswith(".stl") for f in (os.listdir(out) if os.path.isdir(out) else [])):
         # the figures are drawn from the episode's meshes, which are built files (git-ignored, absent in a clean
         # checkout such as CI): make them first with the episode's CAD script, as `make cad EP=<id>` does
@@ -322,8 +324,16 @@ def regen_figs(wr, exp, ill, labels):
             open(os.path.join(wr, f"{exp}.cad.log"), "w", encoding="utf-8").write(c.stdout + c.stderr)
             if c.returncode:
                 sys.exit(f"{exp}: the CAD script {script[0]} failed (see {os.path.join(wr, exp + '.cad.log')})")
-    r = subprocess.run([PY, path], cwd=wr, capture_output=True, text=True,
-                       env=dict(os.environ, L10N_LABELS=json.dumps(labels, ensure_ascii=False)))
+    try:
+        r = subprocess.run([PY, path], cwd=wr, capture_output=True, text=True,
+                           env=dict(os.environ, L10N_LABELS=json.dumps(labels, ensure_ascii=False)))
+    finally:
+        # the meshes made here are removed again: cad/out is git-ignored but tools/gate.py hash counts what is there,
+        # so a mesh left behind changes the edition's hash against a clean checkout (DY-1, 2026-12-19)
+        for f in listing() - before:
+            os.remove(f)
+        if not had_out and os.path.isdir(out):
+            shutil.rmtree(out, ignore_errors=True)
     open(os.path.join(wr, f"{exp}.make_figs.log"), "w", encoding="utf-8").write(r.stdout + r.stderr)
     if r.returncode:
         sys.exit(f"{exp}: make_figs.py with translated labels failed (see {os.path.join(wr, exp + '.make_figs.log')})")
