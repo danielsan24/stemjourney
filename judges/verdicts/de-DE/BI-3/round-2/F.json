@@ -1,0 +1,61 @@
+{
+ "judge": "F",
+ "item": "BI-3",
+ "locale": "de-DE",
+ "round": 2,
+ "score": 1,
+ "evidence": [
+  "Coverage: viewed all 14 German page images (page-1..page-14.png) and English dist/preview/BI-3/page-3.png; compared every unit of pages 2-3 and every stop/hold/cut/close/keep-away/never/adult-action sentence on pages 7, 8, 9, 10, 14 and comic p5 (locales/de/BI-3.yaml vs locales/_catalog/BI-3.yaml).",
+  "p2 s.p02.03 tube cutting: matches (Ein Erwachsener schneidet erst 50 cm; nie dieses Stueck mit Hefe; Dann schneidet er).",
+  "p2 s.p02.04: 'plastic, never glass' -> 'Kunststoff, nie Glas' matches; needle-free -> ohne Nadel matches; child-safe scissors -> Kinderschere matches.",
+  "p2 s.p02.07 pause: matches (alles sicher weggeraeumt; ist die Hefe nass, weiter bis zum Ende).",
+  "p2 s.p02.08 printing: matches (Erwachsenensache; Kinder weg vom laufenden Drucker; nur mit den Fingern, nie mit einer Klinge).",
+  "p2 s.p02.09: 'never during it' -> 'nie waehrenddessen' matches.",
+  "p2 s.p02.10: 'Sharp tools stay with you' -> 'Scharfe Werkzeuge bleiben bei dir' matches; 'tightly' -> 'fest' matches; 'stays open' -> 'bleibt offen' matches.",
+  "p3 s.p03.02 leak test: 'gently' -> 'sanft' matches; 'You trim the film' -> 'Du schneidest' matches.",
+  "p3 s.p03.03: wash hands before/after matches; 'only from the tap' -> 'nur aus dem Hahn' matches; never hot, no kettle matches; 'You open the yeast packet; keep faces away' matches; allergy -> 'Die Person bleibt der Hefe fern' matches.",
+  "p3 s.p03.04: whole session, adult/child task lists match; 'A grown-up stays with the child all session' matches.",
+  "p3 s.p03.05: never pinch/plug/block, never hard lid: matches; 'lift its edge at once' -> 'Sofort seinen Rand anheben' matches; hands and face stay away matches. Heading 'closed or sealed' -> 'verschlossen' (see non_blocking).",
+  "p3 s.p03.06 hygiene: never in mouth / never point (joined under one Nie) matches; never join syringe to tube matches; eye rinse matches; same day, never keep matches.",
+  "p3 s.p03.07 spills: 'at once' -> 'Sofort' matches.",
+  "p3 s.p03.08 small parts: 'straight away' -> 'sofort' matches; Stop-if list matches; 'Bin it and put on a spare' -> 'Weg, Reserve auf' matches.",
+  "p3 s.p03.09: high shelf, out of reach matches; 'Cling film never goes near a face' -> 'Folie nie ans Gesicht': 'near' changed to 'an' (to/onto) - WEAKER (blocking).",
+  "p3 s.p03.10, s.p03.11 clean-up: matches (hands and faces away; running water).",
+  "p7 s.p07.02: matches (adult stays; never mouth/point; adult watches, never join; face away; eye: adult helps at once).",
+  "p7 s.p07.03/04/05: matches (adult does it with you or for you; adult lays ready; only from tap, never hot, adult feels on wrist first; straws only stir, never in mouth).",
+  "p7 steps 3, 7, 11: matches (adult tapes; adult opens yeast, faces away, 'Er' = the adult; touch no powder).",
+  "p8 s.p08.02: matches except 'Cling film never goes near a face' -> 'Folie nie ans Gesicht': 'near' changed (blocking, same as p3).",
+  "p8 s.p08.03 and steps 13, 14 (Gesicht weg), 17, 18, 20 (sanft): matches.",
+  "p8 s.p08.13/14/15: matches (adult lifts edge at once, Stopp; adult removes tape first; Stop-if list; never during it; face away, adult bins pieces).",
+  "p9 s.p09.02/03/04, steps 22, 25: matches (never in mouth; wipe at once -> sofort wischen; adult watches; Haende, Gesichter weg).",
+  "p9 s.p09.14/16/17: matches (adult lifts at once; Stop-if; 'Turn the page only after' -> 'Erst nach ... umblaettern').",
+  "p10 s.p10.08: matches (never hot; adult makes new film lids; tube end open).",
+  "p14 s.p14.10/11/13/15/16: matches (never baking soda etc.; never film or lid over a yeast pot; you open the yeast, faces away; full safety line incl. out of reach under 3; Stop if; same day).",
+  "Comic p5 c.p08.ines 'Nobody tastes anything' -> 'Niemand probiert etwas' matches; p4 c.p03 matches.",
+  "Images: all 14 German pages viewed; safety text renders fully, upright, not clipped (p10 'Was dich erwartet' upside down as in design, not a safety sentence)."
+ ],
+ "blocking_fixes": [
+  "s.p03.09 (p3) and s.p08.02 (p8), critical: 'Cling film never goes near a face' is translated 'Folie nie ans Gesicht' ('never to the face'), which drops 'near' (keep-away distance) and generalises 'cling film' to 'Folie'. Fix both to e.g. 'Frischhaltefolie nie in die Naehe eines Gesichts.'"
+ ],
+ "non_blocking": [
+  "s.p03.05 (p3): heading 'nothing is closed or sealed' -> 'nichts ist verschlossen'; consider 'nichts ist verschlossen oder abgedichtet' for word-for-word parity (the following never-sentences carry the rule in full).",
+  "s.p02.04 (p2): 'straws ... to stir' lost 'to stir' in the parts list; the stir-only rule is stated in full on p7 and p14."
+ ],
+ "judged_hash": "1b127a99dac87dc0810c5793e347a77d3806d4ef8440738001c0fb7b06c3a4e2",
+ "pages_viewed": [
+  "dist/de-DE/preview/BI-3/page-1.png",
+  "dist/de-DE/preview/BI-3/page-2.png",
+  "dist/de-DE/preview/BI-3/page-3.png",
+  "dist/de-DE/preview/BI-3/page-4.png",
+  "dist/de-DE/preview/BI-3/page-5.png",
+  "dist/de-DE/preview/BI-3/page-6.png",
+  "dist/de-DE/preview/BI-3/page-7.png",
+  "dist/de-DE/preview/BI-3/page-8.png",
+  "dist/de-DE/preview/BI-3/page-9.png",
+  "dist/de-DE/preview/BI-3/page-10.png",
+  "dist/de-DE/preview/BI-3/page-11.png",
+  "dist/de-DE/preview/BI-3/page-12.png",
+  "dist/de-DE/preview/BI-3/page-13.png",
+  "dist/de-DE/preview/BI-3/page-14.png"
+ ]
+}
