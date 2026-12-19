@@ -1,0 +1,43 @@
+{
+ "judge": "T",
+ "item": "DY-1",
+ "locale": "de-DE",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Coverage: pages viewed as images 1-14 (dist/de-DE/preview/DY-1/page-1.png ... page-14.png); English dist/pdf-a4/DY-1.pdf text compared page by page with dist/de-DE/pdf-a4/DY-1.pdf; language file locales/de/DY-1.yaml (145/145 units, report RESULT: OK).",
+  "T1 units compared (>40): all page-2 paras, all page-3 paras, every comic bubble and caption on pages 4-6, 11-12, every step 1-23, troubleshooting rows, page 10, page 13 science and Try this too. Numbers (5/45/80, 100 × 60 mm, 1,5-4,5 m, 0,4-2 m, 2,4 m, 10 × 3 m, 3 m, 30 mm, times) all match.",
+  "T2: glossary Strohhalm, Bahn, Erwachsene, Vermutung used; Rampe/Wickelstab/Startlinie/Marke/'Bahn frei?'/'Frei!' consistent across figures (page-2, page-7, page-8), steps and text.",
+  "T4: decimal comma (1,6 h; 1,5 m), German quotation marks „…“, × kept, metric; no brand names.",
+  "T5/T6 (page-4,5,6,11,12.png): every bubble and caption has its line under the same panel, speaker named, at body size, black, not italic; story of pages 4-5 and 11-12 readable from the gloss lines alone."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "Page 10 (s.p10 expectation), minor T1: 'Mit offener Nase fällt die Rakete etwa einen halben Meter von der Rampe entfernt' loses 'within' (English: drops within about half a metre). Fix: '… fällt die Rakete höchstens etwa einen halben Meter von der Rampe entfernt.'",
+  "Page 10, minor T3 grammar: 'Warum, glaubst du, hat die Rakete bei diesem Loch am weitesten geflogen?' → '… ist die Rakete … am weitesten geflogen?'",
+  "Page 13, minor T3 grammar: 'Loch 45 teilt den Schubs auf hoch und vor auf' (doubled 'auf') → 'Loch 45 teilt den Schubs auf hoch und vor: am weitesten.'",
+  "Page 5 gloss, minor T6/T3: 'Teo: Ein Schubs auf eine Spritze ging durch Wasser Teo: und hob eine Kiste!' splits one sentence with a repeated speaker label mid-sentence. Fix: one line 'Teo: Ein Schubs auf eine Spritze ging durch Wasser und hob eine Kiste!'",
+  "Page 3, minor T3: 'Wie dort: Kinder weg vom laufenden Drucker' — unclear referent. Fix: 'Wie beim Drucker in der Geschichte: Kinder weg vom laufenden Drucker.'",
+  "Page 9 vs page 10, minor T3: 'den zwei Löchern, deren Marken am nächsten liegen' vs 'den zwei nächsten Löchern' — same English 'the two closest holes' rendered two ways, the second ambiguous. Use the page-9 form on page 10.",
+  "Page 2, minor T7: 'keine da? Kaufen (5–7 mm, Plastik/PLA, etwa 3 EUR): gerade gehen nicht' drops 'a pack of bendy straws' as the object; still recoverable from context. Optional: 'Eine Packung Knickstrohhalme kaufen …; gerade Strohhalme gehen nicht.'",
+  "Page 13 science 9-12, minor T3: telegraphic ('Loch 5: meist vor, doch tief gestartet, bald am Boden.') is stiffer than the English full sentences.",
+  "Known limits recorded, not failed: page 12 board art still reads 'hole 5' (art text); comic bubbles in English by bilingual design."
+ ],
+ "judged_hash": "9a282349e6857f54fb888c1bce022eb6350ac1f20c8007e556bc9d52cf7402ad",
+ "pages_viewed": [
+  "dist/de-DE/preview/DY-1/page-1.png",
+  "dist/de-DE/preview/DY-1/page-2.png",
+  "dist/de-DE/preview/DY-1/page-3.png",
+  "dist/de-DE/preview/DY-1/page-4.png",
+  "dist/de-DE/preview/DY-1/page-5.png",
+  "dist/de-DE/preview/DY-1/page-6.png",
+  "dist/de-DE/preview/DY-1/page-7.png",
+  "dist/de-DE/preview/DY-1/page-8.png",
+  "dist/de-DE/preview/DY-1/page-9.png",
+  "dist/de-DE/preview/DY-1/page-10.png",
+  "dist/de-DE/preview/DY-1/page-11.png",
+  "dist/de-DE/preview/DY-1/page-12.png",
+  "dist/de-DE/preview/DY-1/page-13.png",
+  "dist/de-DE/preview/DY-1/page-14.png"
+ ]
+}
