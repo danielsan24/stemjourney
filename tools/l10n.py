@@ -952,6 +952,10 @@ OBJ = {   # hazard objects named in safety lines: English -> per-language stems
     "pond": {"it": "stagn|laghett", "fr": "mare|étang", "es": "estanque", "de": "teich"},
     "under 3": {"it": "3", "fr": "3", "es": "3", "de": "3"},
 }
+# English trigger, where the bare word is too wide. "socket" in the masters (AC-1, BI-4, CH-2, MS-2) is a printed part's
+# hole, never a mains socket; the check asks for a mains-socket word only when the English names a mains socket
+# (lesson 98, parity run 2026-12-18). The target words are unchanged; a part-hole word never stands for a mains socket.
+OBJ_EN = {"socket": r"\b(?:wall|mains|power|plug|electric\w*)[ -]sockets?\b"}
 
 
 def safety_ids(exp):
@@ -987,7 +991,7 @@ def safety_issues(u, lang):
         if n and k in ("never", "must not", "only") and len(re.findall(NEG_TGT[lang][k], t)) < 1:
             out.append(f"negation '{k}' of the English is missing")
     for obj, tr in OBJ.items():
-        if re.search(r"\b" + re.escape(obj) + r"s?\b", s) and not re.search(tr[lang], t):
+        if re.search(OBJ_EN.get(obj, r"\b" + re.escape(obj) + r"s?\b"), s) and not re.search(tr[lang], t):
             out.append(f"named object '{obj}' of the English is missing")
     return out
 
