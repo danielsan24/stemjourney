@@ -1,0 +1,919 @@
+# LO-1 — translation units for 'fr'. Fill tgt; never edit id or src (they come from the English master).
+# Rules: locales/TRANSLATOR_BRIEF.md. Terms: locales/glossary.csv. Refresh after a master change: tools/l10n.py init LO-1 fr
+meta:
+  exp_id: LO-1
+  lang: fr
+  revised: true
+  read_aloud: false
+  stage: passed
+units:
+- id: s.title
+  kind: title
+  src: The Secret Wheel
+  tgt: La roue secrète
+  note: pre-filled from locales/fr/map.yaml title.LO-1 (binding title)
+- id: s.p01.01
+  kind: para
+  src: <p class="adv">Adventure 33 · The Rooftop · LO-1 Logic and codes</p>
+  tgt: '<p class="adv">Aventure 33 · Le toit · LO-1 Logique et codes</p>'
+- id: s.p01.02
+  kind: para
+  src: The Secret Wheel
+  tgt: La roue secrète
+  note: pre-filled from locales/fr/map.yaml title.LO-1 (binding title)
+- id: s.p01.03
+  kind: title
+  src: Explorer's Question
+  tgt: ''
+- id: s.p01.04
+  kind: para
+  src: The note is coded with a wheel. Which way do we turn a wheel to read a code?
+  tgt: 'Le billet est codé avec une roue. Dans quel sens tourne-t-on une roue pour lire un code ?'
+- id: s.p01.05
+  kind: para
+  src: <p class="poe">Guess · Watch · Explain</p>
+  tgt: '<p class="poe">Devine · Observe · Explique</p>'
+- id: s.p02.01
+  kind: para
+  src: What you need
+  tgt: ''
+- id: s.p02.02
+  kind: para
+  src: '**Needed:** a pencil · paper, 1 A4 or Letter sheet, for the codes, the reply and a small folded scrap for the key (you tear the scrap off; no scissors needed). **Top-up:** none; nothing has to be bought.'
+  tgt: '**Nécessaire :** crayon · papier, 1 feuille A4 ou Letter (codes, réponse, bout plié pour la clé : déchire-le, sans ciseaux). **Complément :** aucun ; rien à acheter.'
+- id: s.p02.03
+  kind: para
+  src: '**Nice to have:** tape, one short piece (only if the pin falls out) · coloured pencils (or say it) · journey map, A3 or 2 × A4 (mark circle 33) · markers (map and page 14) · a yoghurt pot (keep the parts).'
+  tgt: '**En option :** ruban adhésif, un court bout (seulement si l''axe tombe) · crayons de couleur (ou dis-le) · carte du voyage, A3 ou 2 × A4 (marque le cercle 33) · feutres (carte, page 14) · pot de yaourt (pour garder les pièces).'
+- id: s.p02.04
+  kind: title
+  src: Grown-up check
+  tgt: ''
+- id: s.p02.05
+  kind: para
+  src: '**Plan.** Essential: up to page 13, in one session. Another day: page 14 with Try this too (never essential). Pause? After step 8: leave the wheel on the table as it is, out of reach of small children; after the pause, go on with step 9. **Times:** print a day ahead, about 1.6 h, about 52 g; a reprint: inner disc about 16 g / 0.5 h, pin about 6 g / 0.2 h (model estimates); the day before 5 min; get ready 2 min; session 30 min (6–8) or 45 min (9–12); clean-up 2 min.'
+  tgt: '**Plan.** Essentiel : jusqu''à la page 13, en une séance. Un autre jour : page 14, Essaie aussi (jamais essentiel). Pause ? Après l''étape 8 : laisse la roue telle quelle sur la table, hors de portée des petits enfants ; après la pause, étape 9. **Durées :** impression la veille, env. 1,6 h, env. 52 g ; réimpression : disque intérieur env. 16 g / 0,5 h, axe env. 6 g / 0,2 h (estimations du modèle) ; la veille 5 min ; préparation 2 min ; séance 30 (6–8) ou 45 min (9–12) ; rangement 2 min.'
+- id: s.p02.06
+  kind: para
+  src: '**The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: `dist/print/LO-1/`. Bed 220 mm or more: `bed_220mm/`, 1 plate. A1 mini: `bed_180mm/`, 2 plates. One colour only? Print the inner disc in another colour, or run a marker over the two start dots, the star and the ring.'
+  tgt: '**La veille : imprimer est un travail d''adulte.** Imprime dans une pièce aérée ; les enfants restent loin de l''imprimante en marche. Fichiers : `dist/print/LO-1/`. Plateau de 220 mm ou plus : `bed_220mm/`, 1 plaque. A1 mini : `bed_180mm/`, 2 plaques. Une couleur seulement ? Imprime le disque intérieur dans une autre couleur, ou repasse au feutre les deux points de départ, l''étoile et l''anneau.'
+- id: s.p02.07
+  kind: para
+  src: '**Clear the prints (2 min):** peel off loose strings with your fingers only, never a blade. The letters must feel smooth, and the two spring arms of the inner disc move freely in their slots.'
+  tgt: '**Nettoie les impressions (2 min) :** enlève les fils lâches avec les doigts seulement, jamais avec une lame. Les lettres doivent être lisses, et les deux bras à ressort du disque intérieur doivent bouger librement dans leurs fentes.'
+- id: s.p02.08
+  kind: para
+  src: '**Test fit (3 min), right after printing,** so a reprint is done before session day. Lay the inner disc on the hub of the outer disc, letters up. Knob up, push the pin through both centres until it clicks. Turn the inner disc: it clicks 26 times in one full turn and stays put between clicks. Slips past clicks or turns with no click: print the inner disc L (L cut in its top) before the session. Then pull the knob straight up; the pin comes out, and the child lays the discs on the day. Will not turn, or clicks too hard for your child''s finger: print the inner disc S (S cut in its top). Pin will not go in: print pin S. Pin falls out: one turn of tape round the pin''s shaft, or print pin L (letter on the knob). **A new part is printed before the next session, never during it.** A reprinted S or L part gets this same test fit before the session.'
+  tgt: '**Essai d''ajustement (3 min), juste après l''impression,** pour réimprimer avant le jour de la séance. Pose le disque intérieur sur le moyeu du disque extérieur, lettres en haut. Bouton en haut, pousse l''axe dans les deux centres jusqu''au clic. Tourne le disque intérieur : 26 clics par tour complet, et il reste en place entre deux clics. Il saute des clics ou tourne sans clic : imprime le disque intérieur L (L découpé dessus) avant la séance. Puis tire le bouton droit vers le haut ; l''axe sort, et l''enfant pose les disques le jour même. Il ne tourne pas, ou clics trop durs pour le doigt de l''enfant : imprime le disque intérieur S (S découpé dessus). L''axe n''entre pas : imprime l''axe S. L''axe tombe : un tour de ruban adhésif autour de sa tige, ou imprime l''axe L (lettre sur le bouton). **Une pièce neuve s''imprime avant la prochaine séance, jamais pendant.** Une pièce S ou L réimprimée subit le même essai avant la séance.'
+- id: s.p03.01
+  kind: title
+  src: Grown-up check, continued
+  tgt: 'Contrôle de l''adulte, suite'
+- id: s.p03.02
+  kind: para
+  src: '**Get ready (2 min), on the day.** Clear a table indoors. Put out the three parts, a pencil and the paper. Do not tell the child which way to turn.'
+  tgt: '**Préparation (2 min), le jour même.** Dégage une table, à l''intérieur. Sors les trois pièces, un crayon et le papier. Ne dis pas à l''enfant dans quel sens tourner.'
+- id: s.p03.03
+  kind: para
+  src: '**Check before every session:** the outer disc, the inner disc, its two spring arms and the pin with its split shaft. If a piece has cracked or snapped off, bin the small piece straight away and reprint the part.'
+  tgt: '**Vérifie avant chaque séance :** disque extérieur, disque intérieur, ses deux bras à ressort, axe à tige fendue. Pièce fendue ou morceau cassé : jette le petit morceau tout de suite et réimprime la pièce.'
+- id: s.p03.04
+  kind: para
+  src: '**Stay with your child for the whole session;** a grown-up stays with the child at every step. **You do:** print the parts, push the pin in, read the steps aloud (6–8), ask questions and put the wheel away. **The child does:** lays the discs, sets the start, counts the clicks, codes and reads the words, and writes the reply.'
+  tgt: '**Reste avec l''enfant toute la séance :** un adulte est là à chaque étape. **Toi :** imprimer, enfoncer l''axe, lire les étapes (6–8) à voix haute, questionner, ranger la roue. **L''enfant :** pose les disques, règle le départ, compte les clics, code et lit, écrit la réponse.'
+- id: s.p03.05
+  kind: para
+  src: '**Turning.** One hand holds the outer disc flat on the table; the other turns the inner disc by its finger hole. Fingers stay off the edge where the two discs meet. Keep the child''s fingers away from the centre while you push the pin.'
+  tgt: '**Tourner.** Une main tient le disque extérieur à plat sur la table ; l''autre tourne le disque intérieur par son trou à doigt. Les doigts restent loin du bord où les disques se touchent. Garde les doigts de l''enfant loin du centre quand tu enfonces l''axe.'
+- id: s.p03.06
+  kind: para
+  src: '**Stop if** the outer disc, the inner disc, a spring arm or the pin cracks, or the pin comes loose: take the wheel off the table and put it away out of reach. A new part is printed before the next session, never during it.'
+  tgt: '**Arrête si** le disque extérieur ou intérieur, un bras à ressort ou l''axe se fend, ou si l''axe se détache : ôte la roue de la table, range-la hors de portée. Une pièce neuve s''imprime avant la prochaine séance, jamais pendant.'
+- id: s.p03.07
+  kind: para
+  src: '**Younger children in the house (under 3):** a snapped spring arm or a cracked piece of the pin''s split shaft is a choking danger: bin it at once, and keep the wheel and any broken bit out of their reach, on the table during the session, then away in a pot. Only you take the pin out. Every printed part is at least 30 mm across.'
+  tgt: '**Enfants de moins de 3 ans à la maison :** un bras à ressort cassé ou un morceau cassé de la tige fendue de l''axe est un risque d''étouffement : jette-le tout de suite, et garde la roue et tout morceau cassé hors de leur portée, sur la table en séance, puis dans un pot. Toi seul retires l''axe. Toute pièce imprimée fait au moins 30 mm de large.'
+- id: s.p03.08
+  kind: para
+  src: '**Another way in.** A child who cannot hold and turn at once turns while you hold the outer disc. A child who cannot write says each letter, and you write it. A child who loses count says each click out loud with you.'
+  tgt: '**Autres façons.** L''enfant qui ne peut pas tenir et tourner tourne pendant que tu tiens le disque extérieur. Celui qui ne peut pas écrire dit chaque lettre, tu l''écris. Celui qui perd le compte dit chaque clic à voix haute avec toi.'
+- id: s.p03.09
+  kind: para
+  src: '**Secrets are for fun.** Coded notes go between friends and family; no child keeps a secret from their grown-ups.'
+  tgt: '**Les secrets, c''est un jeu.** Les billets codés vont entre amis et en famille ; aucun enfant ne cache de secret à ses adultes.'
+- id: s.p03.10
+  kind: para
+  src: '**In the story,** the children work on the roof terrace with Signora Ines. At home: work at a table indoors; on a roof or balcony, only with a grown-up and away from the railing. In the story, Signora Rosa brings tea: hot drinks stay with a grown-up, away from the table where children work. Lentils and other small food bits stay closed in their plastic jar (never glass), with a grown-up, away from children under 3.'
+  tgt: '**Dans l''histoire,** les enfants travaillent sur la terrasse avec Signora Ines ; Signora Rosa apporte du thé. À la maison : à une table, à l''intérieur ; sur un toit ou un balcon, seulement avec un adulte et loin de la rambarde. Les boissons chaudes restent avec un adulte, loin de la table des enfants. Lentilles et petits bouts de nourriture restent fermés dans leur pot en plastique (jamais en verre), avec un adulte, loin des moins de 3 ans.'
+- id: s.p03.11
+  kind: para
+  src: '**Clean-up (2 min):** turn the inner disc back to the start, with the two dots together, and keep the wheel in one piece, with the pin in, in a pot out of reach. Next time, start at step 4; only you take the pin out. Keep the coded notes. Broken bits go in the bin.'
+  tgt: '**Rangement (2 min) :** remets le disque intérieur au départ, les deux points ensemble ; garde la roue d''un seul tenant, axe en place, dans un pot hors de portée. Prochaine fois : commence à l''étape 4 ; toi seul retires l''axe. Garde les billets codés. Morceaux cassés : poubelle.'
+- id: s.p03.12
+  kind: para
+  src: '**Ask, don''t tell.** Let the child turn and read; do not take over. Before the test, ask: "Which way will read it, and why?" A surprise? Let it surprise; smallest hint: "Did you start at the dots?" Let the child explain first, before the science page. Link back: "What did a full turn of the gears do?" Next week, ask: "How would you read a code someone sends you?"'
+  tgt: '**Demande, ne dis pas.** Laisse l''enfant tourner et lire ; ne prends pas sa place. Avant l''essai : « Quel sens va le lire, et pourquoi ? » Une surprise ? Laisse-la faire ; plus petit indice : « Tu es parti des points ? » L''enfant explique d''abord, avant la page de science. Lien : « Qu''a fait un tour complet des engrenages ? » La semaine suivante : « Comment lirais-tu un code qu''on t''envoie ? »'
+- id: s.p06.01
+  kind: title
+  src: Guess first!
+  tgt: ''
+- id: s.p06.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> To read SLD, which way do you turn the 3 clicks? Point at a card. Say it or write it.
+  tgt: '<span class="reader">l''adulte lit</span> Pour lire SLD, dans quel sens tournes-tu les 3 clics ? Montre une carte. Dis-le ou écris-le.'
+- id: s.p06.03
+  kind: para
+  src: ☐ star way
+  tgt: '☐ sens de l''étoile'
+- id: s.p06.04
+  kind: para
+  src: ☐ ring way
+  tgt: '☐ sens de l''anneau'
+- id: s.p06.05
+  kind: para
+  src: ☐ either way
+  tgt: '☐ dans les deux sens'
+- id: s.p06.06
+  kind: para
+  src: '**9–12:** "My guess: ___ way, because ___."'
+  tgt: '**9–12 :** « Ma prévision : sens ___, parce que ___. »'
+- id: s.p07.01
+  kind: para
+  src: Build the secret wheel
+  tgt: 'Construis la roue secrète'
+- id: s.p07.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you. **One hand holds the outer disc flat on the table; the other turns the inner disc by its finger hole. Fingers stay off the edge where the two discs meet.**
+  tgt: '<span class="reader">l''adulte lit</span> Un adulte reste avec toi. **Une main tient le disque extérieur à plat sur la table ; l''autre tourne le disque intérieur par son trou à doigt. Les doigts restent loin du bord où les disques se touchent.**'
+- id: s.p07.03
+  kind: para
+  src: '**Grown-up: stop if** the outer disc, the inner disc, a spring arm or the pin cracks, or the pin comes loose: take the wheel off the table and put it away out of reach. A new part is printed before the next session, never during it.'
+  tgt: '**Adulte : arrête si** le disque extérieur ou intérieur, un bras à ressort ou l''axe se fend, ou si l''axe se détache : retire la roue de la table et range-la hors de portée. Une pièce neuve s''imprime avant la prochaine séance, jamais pendant.'
+- id: s.p07.04
+  kind: para
+  src: '**1.** Lay the outer disc flat on the table, letters up.'
+  tgt: '**1.** Pose le disque extérieur à plat sur la table, lettres en haut.'
+- id: s.p07.05
+  kind: para
+  src: '**2.** Drop the inner disc over the round hub in the middle, letters up.'
+  tgt: '**2.** Dépose le disque intérieur sur le moyeu rond, lettres en haut.'
+- id: s.p07.06
+  kind: para
+  src: '**3.** The grown-up pushes the pin, knob up, through the hub until it clicks under the outer disc. Hands away.'
+  tgt: '**3.** L''adulte pousse l''axe, bouton en haut, dans le moyeu jusqu''au clic sous le disque extérieur. Mains écartées.'
+- id: s.p07.07
+  kind: para
+  src: '**4.** Turn the inner disc until the two raised dots meet: A next to A. This is the start.'
+  tgt: '**4.** Tourne le disque intérieur : les deux points en relief se rejoignent, A à côté de A. C''est le départ.'
+- id: s.p07.08
+  kind: para
+  src: '**5.** Turn the inner disc one click: you hear and feel it.'
+  tgt: '**5.** Tourne le disque intérieur d''un clic : tu l''entends et tu le sens.'
+- id: s.p07.09
+  kind: para
+  src: '**6.** Count the clicks for one full turn, back to the dots: ___ clicks.'
+  tgt: '**6.** Compte les clics d''un tour complet, jusqu''aux points : ___ clics.'
+- id: s.p07.10
+  kind: para
+  src: '**Two ways to turn.** **Star way:** push the finger hole towards the star. **Ring way:** push it towards the ring.'
+  tgt: '**Sens de l''étoile :** pousse le trou à doigt vers l''étoile. **Sens de l''anneau :** vers l''anneau.'
+- id: s.p07.11
+  kind: para
+  src: Clicks too hard for your finger? Ask a grown-up; before the next session the grown-up prints the inner disc S. Hard to hold and turn at once? The grown-up holds the outer disc; you turn.
+  tgt: 'Clics trop durs pour ton doigt ? Demande à un adulte : il imprimera le disque intérieur S avant la prochaine séance. Dur de tenir et tourner ? L''adulte tient le disque extérieur ; tu tournes.'
+- id: s.p07.12
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p07.13
+  kind: para
+  src: |-
+    - **Letters sit between two others?** Turn on to the next click; letters line up only at a click.
+    - **The pin falls out?** The grown-up pulls the knob straight up, puts one turn of tape round the pin's shaft and pushes it back in, knob up. Hands away. Or: pin L, printed before the next session.
+    - **The wheel will not turn?** The grown-up turns the inner disc a few full turns by hand. Still stiff? Stop for today. Before the next session the grown-up prints the inner disc S (S cut in its top).
+    - **No click, or the wheel slips on by itself?** Stop. Before the next session the grown-up prints the inner disc L (L cut in its top).
+    - **Lost count?** Go back to the start: the two dots meet. Count every click out loud.
+  tgt: |-
+    - **Des lettres entre deux autres ?** Tourne jusqu'au clic suivant ; elles ne s'alignent qu'à un clic.
+    - **L'axe tombe ?** L'adulte tire le bouton droit vers le haut, met un tour de ruban adhésif sur la tige de l'axe et le renfonce, bouton en haut. Mains écartées. Ou : axe L, avant la prochaine séance.
+    - **La roue ne tourne pas ?** L'adulte tourne le disque intérieur quelques tours. Encore dur ? Arrête pour aujourd'hui. Avant la prochaine séance, l'adulte imprime le disque intérieur S.
+    - **Pas de clic, ou la roue glisse toute seule ?** Arrête. Avant la prochaine séance, l'adulte imprime le disque intérieur L (L découpé dessus).
+    - **Compte perdu ?** Reviens au départ, points ensemble. Compte chaque clic à voix haute.
+- id: s.p08.01
+  kind: para
+  src: 'Try it: code your name'
+  tgt: 'Essaie : code ton prénom'
+- id: s.p08.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you. **One hand holds the outer disc flat on the table; the other turns the inner disc by its finger hole. Fingers stay off the edge where the two discs meet.**
+  tgt: '<span class="reader">l''adulte lit</span> Un adulte reste avec toi. **Une main tient le disque extérieur à plat sur la table ; l''autre tourne le disque intérieur par son trou à doigt. Les doigts restent loin du bord où les disques se touchent.**'
+- id: s.p08.03
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Grown-up: stop if** the outer disc, the inner disc, a spring arm or the pin cracks, or the pin comes loose: take the wheel off the table and put it away out of reach. A new part is printed before the next session, never during it.'
+  tgt: '<span class="reader">l''adulte lit</span> **Adulte : arrête si** le disque extérieur ou intérieur, un bras à ressort ou l''axe se fend, ou si l''axe se détache : retire la roue de la table et range-la hors de portée. Une pièce neuve s''imprime avant la prochaine séance, jamais pendant.'
+- id: s.p08.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> **The rule, every time:** find the letter on the outer disc. Write the inner letter next to it.
+  tgt: '<span class="reader">l''adulte lit</span> **La règle, à chaque fois :** trouve la lettre sur le disque extérieur. Écris la lettre intérieure à côté.'
+- id: s.p08.05
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Choose your key: 1 to 25 clicks.** Write it in the table.'
+  tgt: '<span class="reader">l''adulte lit</span> **Choisis ta clé : de 1 à 25 clics.** Écris-la dans le tableau.'
+- id: s.p08.06
+  kind: para
+  src: '**7.** Start: turn until the two raised dots meet.'
+  tgt: '**7.** Départ : tourne jusqu''à ce que les deux points en relief se rejoignent.'
+- id: s.p08.07
+  kind: para
+  src: '**8.** Turn your key the star way.'
+  tgt: '**8.** Tourne autant de clics que ta clé, dans le sens de l''étoile.'
+- id: s.p08.08
+  kind: para
+  src: '**9.** Find the first letter of your name on the outer disc.'
+  tgt: '**9.** Trouve la première lettre de ton prénom sur le disque extérieur.'
+- id: s.p08.09
+  kind: para
+  src: '**10.** Write the inner letter in the table, under your name letter.'
+  tgt: '**10.** Écris la lettre intérieure dans le tableau, sous la lettre de ton prénom.'
+- id: s.p08.10
+  kind: para
+  src: |-
+    | my key: ___ clicks, star way | | | | | | | | |
+    |---|---|---|---|---|---|---|---|---|
+    | **my name** | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+    | **my code** | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+  tgt: |-
+    | ma clé : ___ clics, sens de l'étoile | | | | | | | | |
+    |---|---|---|---|---|---|---|---|---|
+    | **mon prénom** | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+    | **mon code** | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; | &nbsp; |
+- id: s.p08.11
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Each next letter: steps 9 and 10 again, on this page. Tick each letter you have done.'
+  tgt: '<span class="reader">l''adulte lit</span> Pour chaque lettre suivante : étapes 9 et 10 encore, sur cette page. Coche chaque lettre faite.'
+- id: s.p08.12
+  kind: para
+  src: <span class="reader">grown-up reads</span> Does your code look like a real word? Say it out loud.
+  tgt: '<span class="reader">l''adulte lit</span> Ton code ressemble-t-il à un vrai mot ? Dis-le à voix haute.'
+- id: s.p08.13
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Pia coded her name the same way: key 3, star way. She got **SLD**. Now Mira must read it.'
+  tgt: '<span class="reader">l''adulte lit</span> Pia a codé son prénom de la même façon : clé 3, sens de l''étoile. Elle a obtenu **SLD**. Maintenant Mira doit le lire.'
+- id: s.p08.14
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Lost count? Go back to the start: the two dots meet. Count every click out loud.'
+  tgt: '<span class="reader">l''adulte lit</span> Compte perdu ? Reviens au départ : les deux points se rejoignent. Compte chaque clic à voix haute.'
+- id: s.p09.01
+  kind: para
+  src: 'Try it: read Pia''s code'
+  tgt: 'Essaie : lis le code de Pia'
+- id: s.p09.02
+  kind: para
+  src: <span class="reader">grown-up reads</span> A grown-up stays with you. **One hand holds the outer disc flat on the table; the other turns the inner disc by its finger hole. Fingers stay off the edge where the two discs meet.**
+  tgt: '<span class="reader">l''adulte lit</span> Un adulte reste avec toi. **Une main tient le disque extérieur à plat sur la table ; l''autre tourne le disque intérieur par son trou à doigt. Les doigts restent loin du bord où les disques se touchent.**'
+- id: s.p09.03
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **Grown-up: stop if** the outer disc, the inner disc, a spring arm or the pin cracks, or the pin comes loose: take the wheel off the table and put it away out of reach. A new part is printed before the next session, never during it.'
+  tgt: '<span class="reader">l''adulte lit</span> **Adulte : arrête si** le disque extérieur ou intérieur, un bras à ressort ou l''axe se fend, ou si l''axe se détache : retire la roue de la table et range-la hors de portée. Une pièce neuve s''imprime avant la prochaine séance, jamais pendant.'
+- id: s.p09.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> **The rule, every time:** find the letter on the outer disc. Write the inner letter next to it.
+  tgt: '<span class="reader">l''adulte lit</span> **La règle, à chaque fois :** trouve la lettre sur le disque extérieur. Écris la lettre intérieure à côté.'
+- id: s.p09.05
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Your guess: star way, ring way or either way? Point at your card again.'
+  tgt: '<span class="reader">l''adulte lit</span> Ta prévision : sens de l''étoile, sens de l''anneau ou les deux ? Montre ta carte.'
+- id: s.p09.06
+  kind: para
+  src: '**11.** From the dots, turn 3 clicks the star way.'
+  tgt: '**11.** Depuis les points, tourne de 3 clics dans le sens de l''étoile.'
+- id: s.p09.07
+  kind: para
+  src: '**12.** Write what the rule gives for S, L and D in the table.'
+  tgt: '**12.** Écris dans le tableau ce que la règle donne pour S, L et D.'
+- id: s.p09.08
+  kind: para
+  src: '**13.** From the dots again, turn 3 clicks the ring way.'
+  tgt: '**13.** Depuis les points de nouveau, tourne de 3 clics dans le sens de l''anneau.'
+- id: s.p09.09
+  kind: para
+  src: '**14.** Write what the rule gives for S, L and D in the table.'
+  tgt: '**14.** Écris dans le tableau ce que la règle donne pour S, L et D.'
+- id: s.p09.10
+  kind: para
+  src: |-
+    | SLD | star way, 3 clicks | ring way, 3 clicks |
+    |---|---|---|
+    | **I got** | &nbsp; | &nbsp; |
+  tgt: |-
+    | SLD | sens de l'étoile, 3 clics | sens de l'anneau, 3 clics |
+    |---|---|---|
+    | **J'ai obtenu** | &nbsp; | &nbsp; |
+- id: s.p09.11
+  kind: para
+  src: '<span class="reader">grown-up reads</span> **15.** Read the rooftop note: 3 clicks the way that read SLD. It was coded with key 3, star way. Front: **KHOOR IURP WKH URRI**. Back: **WHD DW IRXU**.'
+  tgt: '<span class="reader">l''adulte lit</span> **15.** Lis le billet du toit : 3 clics dans le sens qui a lu SLD. Il est codé avec la clé 3, sens de l''étoile. Recto : **KHOOR IURP WKH URRI**. Verso : **WHD DW IRXU**.'
+- id: s.p09.12
+  kind: para
+  src: '<span class="reader">9–12 reads alone</span> **9–12: crack it.** A second note has no key: **GWNSL F UJSHNQ**. Start at the dots. Turn 1 click the way that read SLD. Read the first word. Turn 1 more click and read it again. Count your clicks. Which key gives a real word? Read the rest.'
+  tgt: '<span class="reader">9–12 lisent seuls</span> **9–12 : décode.** Un deuxième billet sans clé : **GWNSL F UJSHNQ**. Pars des points. Tourne de 1 clic dans le sens qui a lu SLD ; lis le premier mot. Encore 1 clic ; relis. Compte tes clics. Quelle clé donne un vrai mot ? Lis la suite.'
+- id: s.p09.13
+  kind: title
+  src: If it doesn't work
+  tgt: ''
+- id: s.p09.14
+  kind: para
+  src: |-
+    - **Nonsense?** Does each click hold the letters still? No: stop; the grown-up prints the inner disc L before the next session. Yes: did you start at the dots? Did you count every click out loud? Then try the other cards too.
+    - **One letter wrong?** Read one letter, write it, tick it.
+    - **Letters sit between two others?** Turn on to the next click.
+    - **Lost count?** Go back to the start: the two dots meet.
+  tgt: |-
+    - **Du charabia ?** Chaque clic tient-il les lettres en place ? Non : arrête ; l'adulte imprime le disque intérieur L avant la prochaine séance. Oui : es-tu parti des points ? As-tu compté chaque clic à voix haute ? Essaie les autres cartes.
+    - **Une lettre fausse ?** Lis une lettre, écris-la, coche-la.
+    - **Des lettres entre deux autres ?** Tourne jusqu'au clic suivant.
+    - **Compte perdu ?** Reviens au départ : les deux points se rejoignent.
+- id: s.p10.01
+  kind: para
+  src: What did you find?
+  tgt: 'Qu''as-tu trouvé ?'
+- id: s.p10.02
+  kind: para
+  src: |-
+    | to read SLD, I turn… | star way | ring way | either way |
+    |---|---|---|---|
+    | **my guess (tick it again)** | ☐ | ☐ | ☐ |
+    | **what I saw (tick)** | ☐ | ☐ | ☐ |
+  tgt: |-
+    | pour lire SLD, je tourne… | sens de l'étoile | sens de l'anneau | dans les deux sens |
+    |---|---|---|---|
+    | **ma prévision (coche encore)** | ☐ | ☐ | ☐ |
+    | **ce que j'ai vu (coche)** | ☐ | ☐ | ☐ |
+- id: s.p10.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> You guessed ___. What happened? Was your card right?
+  tgt: '<span class="reader">l''adulte lit</span> Tu avais deviné ___. Que s''est-il passé ? Ta carte avait-elle raison ?'
+- id: s.p10.04
+  kind: para
+  src: <span class="reader">grown-up reads</span> "Not sure yet" is a real answer. Try both ways again with a new word.
+  tgt: '<span class="reader">l''adulte lit</span> « Pas sûr encore » est une vraie réponse. Essaie encore les deux sens avec un nouveau mot.'
+- id: s.p10.05
+  kind: para
+  src: Your reply
+  tgt: 'Ta réponse'
+- id: s.p10.06
+  kind: title
+  src: Grown-up reads aloud
+  tgt: 'L''adulte lit à voix haute'
+- id: s.p10.07
+  kind: para
+  src: A grown-up stays with you. **One hand holds the outer disc flat on the table; the other turns the inner disc by its finger hole. Fingers stay off the edge where the two discs meet.**
+  tgt: 'Un adulte reste avec toi. **Une main tient le disque extérieur à plat sur la table ; l''autre tourne le disque intérieur par son trou à doigt. Les doigts restent loin du bord où les disques se touchent.**'
+- id: s.p10.08
+  kind: para
+  src: '**Grown-up: stop if** the outer disc, the inner disc, a spring arm or the pin cracks, or the pin comes loose: take the wheel off the table and put it away out of reach. A new part is printed before the next session, never during it.'
+  tgt: '**Adulte : arrête si** le disque extérieur ou intérieur, un bras à ressort ou l''axe se fend, ou si l''axe se détache : retire la roue de la table et range-la hors de portée. Une pièce neuve s''imprime avant la prochaine séance, jamais pendant.'
+- id: s.p10.09
+  kind: para
+  src: Choose a new key and a short message. Write your message on your paper. Start at the dots. Turn your key the star way.
+  tgt: 'Choisis une nouvelle clé et un court message. Écris ton message sur ton papier. Pars des points. Tourne autant de clics que ta clé, dans le sens de l''étoile.'
+- id: s.p10.10
+  kind: para
+  src: '**The rule, every time:** find the letter on the outer disc. Write the inner letter next to it.'
+  tgt: '**La règle, à chaque fois :** trouve la lettre sur le disque extérieur. Écris la lettre intérieure à côté.'
+- id: s.p10.11
+  kind: para
+  src: Write the key on a small scrap of paper and fold it.
+  tgt: 'Écris la clé sur un petit bout de papier et plie-le.'
+- id: s.p10.12
+  kind: para
+  src: '**Show someone.** Choose one: send a person your coded name. Show them how to read it. Or let them guess the way first.'
+  tgt: '**Montre à quelqu''un.** Choisis : envoie ton prénom codé à une personne. Montre-lui comment le lire. Ou laisse-la deviner le sens d''abord.'
+- id: s.p10.13
+  kind: para
+  src: '<span class="reader">9–12 reads alone</span> **9–12 Logbook.** Full turn: ___ clicks. SLD, star way: ___. SLD, ring way: ___. Rooftop note, front: ___. Back: ___. Second note, key: ___ clicks.'
+  tgt: '<span class="reader">9–12 lisent seuls</span> **Carnet 9–12.** Tour complet : ___ clics. SLD, sens de l''étoile : ___. SLD, sens de l''anneau : ___. Billet du toit, recto : ___. Verso : ___. Deuxième billet, clé : ___ clics.'
+- id: s.p10.14
+  kind: para
+  src: <p class="ans"><b>Claim:</b> What did you see? To read a code, I turn ___</p>
+  tgt: '<p class="ans"><b>Affirmation :</b> Qu''as-tu vu ? Pour lire un code, je tourne ___</p>'
+- id: s.p10.15
+  kind: para
+  src: <p class="ans"><b>Evidence:</b> Look at your two SLD words. Which one is a name? ___</p>
+  tgt: '<p class="ans"><b>Preuves :</b> Regarde tes deux mots SLD. Lequel est un prénom ? ___</p>'
+- id: s.p10.16
+  kind: para
+  src: <p class="ans"><b>Reasoning:</b> Compare the key Pia used with the clicks that read it, and the way. ___</p>
+  tgt: '<p class="ans"><b>Raisonnement :</b> Compare la clé de Pia avec les clics qui l''ont lu, et le sens. ___</p>'
+- id: s.p10.17
+  kind: title
+  src: What to expect (grown-up only, upside down; read it after the tries)
+  tgt: 'À quoi s''attendre (adulte seulement, à l''envers ; à lire après les essais)'
+- id: s.p10.18
+  kind: para
+  src: 'One full turn is 26 clicks. Star way again gives VOG; ring way gives PIA. The rooftop note reads HELLO FROM THE ROOF on the front and TEA AT FOUR on the back. For the second note, the key is 5 clicks: BRING A PENCIL.'
+  tgt: 'Un tour complet fait 26 clics. De nouveau dans le sens de l''étoile : VOG ; dans le sens de l''anneau : PIA. Le billet du toit se lit HELLO FROM THE ROOF au recto et TEA AT FOUR au verso. Pour le deuxième billet, la clé est de 5 clics : BRING A PENCIL.'
+- id: s.p11.01
+  kind: title
+  src: Why it works
+  tgt: 'Pourquoi ça marche'
+- id: s.p11.02
+  kind: para
+  src: '<span class="reader">9–12 reads alone</span> **9–12:** A shift code moves every letter the same number of places round 26 letters; after Z comes A. Turning the other way by the same key moves each letter back to where it was. Turning the same way again moves the letters further on: 3 and 3 more. So the word gets a new nonsense spelling.'
+  tgt: '<span class="reader">9–12 lisent seuls</span> **9–12 :** Un code par décalage déplace chaque lettre du même nombre de places sur 26 lettres ; après Z vient A. Tourner dans l''autre sens de la même clé remet chaque lettre où elle était. Tourner encore dans le même sens pousse les lettres plus loin : 3 et 3 de plus. Le mot prend alors une nouvelle orthographe absurde.'
+- id: s.p11.03
+  kind: para
+  src: 'Your numbers: Pia''s key was 3 clicks. How many clicks, and which way, read it?'
+  tgt: 'Tes nombres : la clé de Pia était de 3 clics. Combien de clics, et dans quel sens, l''ont lu ?'
+- id: s.p13.01
+  kind: title
+  src: Well done!
+  tgt: 'Bravo !'
+- id: s.p13.02
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Find circle 33 on your journey map. In it, draw two circles, one inside the other. Add a turn arrow and your own key. My key: ___ clicks (write it again). Colour the trail to circle 34.'
+  tgt: '<span class="reader">l''adulte lit</span> Trouve le cercle 33 sur ta carte. Dessines-y deux cercles, l''un dans l''autre. Ajoute une flèche de rotation et ta clé. Ma clé : ___ clics (écris-la encore). Colorie le chemin jusqu''au cercle 34.'
+- id: s.p13.03
+  kind: para
+  src: <span class="reader">grown-up reads</span> **Show someone** your wheel. Code a word for a grown-up to crack.
+  tgt: '<span class="reader">l''adulte lit</span> **Montre ta roue à quelqu''un.** Code un mot qu''un adulte devra décoder.'
+- id: s.p13.04
+  kind: para
+  src: The science of the secret wheel
+  tgt: 'La science de la roue secrète'
+- id: s.p13.05
+  kind: para
+  src: '<span class="reader">grown-up reads</span> Every click moves each inner letter one place along. Turn the same number of clicks the other way. Every letter moves back, and the word comes back. Look: P shows S. Then S shows P. Try it.'
+  tgt: '<span class="reader">l''adulte lit</span> Chaque clic avance chaque lettre intérieure d''une place. Tourne d''autant de clics dans l''autre sens : chaque lettre recule, le mot revient. Regarde : P montre S, puis S montre P. Essaie.'
+- id: s.p13.06
+  kind: para
+  src: '**9–12:** Each click is one notch, like one gear tooth. So 26 clicks bring every letter back to the start. There are only 25 keys to try. So a shift code is easy to crack. That is why it is a game, not a safe. With SLD, the star way gave ___ and the ring way gave ___. Which one reads a code? Does that match what you saw?'
+  tgt: '**9–12 :** Un clic = une encoche, comme une dent d''engrenage ; 26 clics ramènent chaque lettre au départ. Il n''y a que 25 clés à essayer : un code par décalage se craque facilement. C''est un jeu, pas un coffre-fort. Avec SLD, le sens de l''étoile a donné ___ et celui de l''anneau ___. Lequel lit un code ? Ça colle à ce que tu as vu ?'
+- id: s.p14.01
+  kind: para
+  src: Codes in everyday life
+  tgt: 'Codes du quotidien'
+- id: s.p14.02
+  kind: para
+  src: <span class="reader">grown-up reads</span>
+  tgt: '<span class="reader">l''adulte lit</span>'
+- id: s.p14.03
+  kind: para
+  src: '**Roman code.** Julius Caesar, a Roman, moved each letter 3 places. It is the same code as yours.'
+  tgt: '**Code romain.** Jules César décalait chaque lettre de 3 places, comme ton code.'
+- id: s.p14.04
+  kind: para
+  src: '**Lock dial.** A lock dial clicks round from 0 to 9. After 9 comes 0 again.'
+  tgt: '**Cadenas à code.** Il clique de 0 à 9 ; après 9 revient 0.'
+- id: s.p14.05
+  kind: para
+  src: '**Clock face.** The short hand goes round from 1 to 12. Then it comes back to 1.'
+  tgt: '**Horloge.** La petite aiguille va de 1 à 12, puis revient à 1.'
+- id: s.p14.06
+  kind: para
+  src: The secret path
+  tgt: 'Le chemin secret'
+- id: s.p14.07
+  kind: para
+  src: <span class="reader">grown-up reads</span> Find the path from the letter to Signora Rosa's post box. The right path spells a secret word. What is it?
+  tgt: '<span class="reader">l''adulte lit</span> Suis le chemin de la lettre à la boîte de Signora Rosa : le bon épelle un mot secret. Lequel ?'
+- id: s.p14.08
+  kind: title
+  src: Try this too, another day (grown-up reads aloud)
+  tgt: 'Essaie aussi, un autre jour (l''adulte lit à voix haute)'
+- id: s.p14.09
+  kind: para
+  src: A grown-up stays with you. **One hand holds the outer disc flat on the table; the other turns the inner disc by its finger hole. Fingers stay off the edge where the two discs meet.**
+  tgt: 'Un adulte reste avec toi. **Une main tient le disque extérieur à plat sur la table ; l''autre tourne le disque intérieur par son trou à doigt. Les doigts restent loin du bord où les disques se touchent.**'
+- id: s.p14.10
+  kind: para
+  src: '**Grown-up: stop if** the outer disc, the inner disc, a spring arm or the pin cracks, or the pin comes loose: take the wheel off the table and put it away out of reach. A new part is printed before the next session, never during it.'
+  tgt: '**Adulte : arrête si** le disque extérieur ou intérieur, un bras à ressort ou l''axe se fend, ou si l''axe se détache : retire la roue de la table et range-la hors de portée. Une pièce neuve s''imprime avant la prochaine séance, jamais pendant.'
+- id: s.p14.11
+  kind: para
+  src: 'Set up: start at the dots. **The rule, every time:** find the letter on the outer disc. Write the inner letter next to it.'
+  tgt: 'Départ : pars des points. **La règle, à chaque fois :** trouve la lettre sur le disque extérieur ; écris la lettre intérieure à côté.'
+- id: s.p14.12
+  kind: para
+  src: '**Try this too. 6–8:** <span class="reader">grown-up reads</span> Pick a key: 1 click or 25 clicks. Code CAT the star way. Guess first: will your code look close to CAT? Look.'
+  tgt: '**Essaie aussi. 6–8 :** <span class="reader">l''adulte lit</span> Clé au choix : 1 ou 25 clics. Code CAT, sens de l''étoile. Devine d''abord : ton code ressemblera-t-il à CAT ? Regarde.'
+- id: s.p14.13
+  kind: para
+  src: '**Try this too. 9–12:** Choose one thing to change, and name it yourself. Change only the key (1 to 25) or the message. Never change the wheel. A long note: **TLLA TL IF AOL WVZA IVELZ DOLU AOL ILSS YPUNZ**. Count each letter. The commonest letter in English is often E. Which key, turned the way that read SLD, turns it into E?'
+  tgt: '**Essaie aussi. 9–12 :** Choisis une chose à changer et nomme-la. Change seulement la clé (1 à 25) ou le message. Ne change jamais la roue. Long billet : **TLLA TL IF AOL WVZA IVELZ DOLU AOL ILSS YPUNZ**. Compte chaque lettre. La lettre la plus fréquente en anglais est souvent E. Quelle clé, tournée dans le sens qui a lu SLD, la change en E ?'
+- id: s.p14.14
+  kind: para
+  src: <p class="credit" style="font-size:11pt">StemJourney · original work by The StemJourney contributors · Apache-2.0 · see NOTICE.md</p>
+  tgt: '<p class="credit" style="font-size:11pt">StemJourney · œuvre originale des contributeurs StemJourney · Apache-2.0 · voir NOTICE.md</p>'
+- id: art.note_front
+  kind: label
+  src: KHOOR IURP|WKH URRI
+  tgt: 'KHOOR IURP|WKH URRI'
+- id: c.p01.caption
+  kind: caption
+  src: Pia holds up the bench note.
+  tgt: 'Pia brandit le billet de l''établi.'
+- id: c.p01.pia
+  kind: bubble
+  src: Strange letters! And a little wheel.
+  tgt: 'Des lettres bizarres ! Et une petite roue.'
+- id: c.p02.caption
+  kind: caption
+  src: Teo turns it upside down.
+  tgt: 'Teo le met à l''envers.'
+- id: c.p02.teo
+  kind: bubble
+  src: No help.
+  tgt: 'Ça n''aide pas.'
+- id: art.note_back
+  kind: label
+  src: WHD DW|IRXU
+  tgt: 'WHD DW|IRXU'
+- id: c.p03.caption
+  kind: caption
+  src: Mira turns the note over. Coil sits on it.
+  tgt: 'Mira retourne le billet. Coil est assis dessus.'
+- id: c.p03.mira
+  kind: bubble
+  src: Somebody wants to tell us something.
+  tgt: 'Quelqu''un veut nous dire quelque chose.'
+- id: c.p03.mira.2
+  kind: bubble
+  src: But who? And when?
+  tgt: 'Mais qui ? Et quand ?'
+- id: c.p04.ines
+  kind: bubble
+  src: A code! I have a wheel for codes.
+  tgt: 'Un code ! J''ai une roue pour les codes.'
+- id: c.p04.caption
+  kind: caption
+  src: A wheel made this code. Which way do we turn to read it?
+  tgt: 'Une roue a fait ce code. Dans quel sens tourne-t-on pour le lire ?'
+- id: c.p05.caption
+  kind: caption
+  src: A full turn brings a wheel back, tooth by tooth.
+  tgt: 'Un tour complet ramène une roue, dent après dent.'
+- id: c.p06.fx
+  kind: fx
+  src: Click!
+  tgt: ''
+- id: c.p06.caption
+  kind: caption
+  src: 'Signora Ines brings the printed wheel: two discs, A to Z.'
+  tgt: 'Signora Ines apporte la roue imprimée : deux disques, de A à Z.'
+- id: c.p06.pia
+  kind: bubble
+  src: 26 clicks in one full turn!
+  tgt: '26 clics en un tour complet !'
+- id: art.pia
+  kind: label
+  src: PIA
+  tgt: 'PIA'
+- id: art.sld
+  kind: label
+  src: SLD
+  tgt: 'SLD'
+- id: c.p07.pia
+  kind: bubble
+  src: Key 3, star way. PIA is now SLD!
+  tgt: 'Clé 3, sens de l''étoile. PIA devient SLD !'
+- id: c.p08.caption
+  kind: caption
+  src: Teo, Mira and Pia look at SLD.
+  tgt: 'Teo, Mira et Pia regardent SLD.'
+- id: c.p08.mira
+  kind: bubble
+  src: Now I must read it. Which way?
+  tgt: 'Maintenant je dois le lire. Dans quel sens ?'
+- id: c.p09.teo
+  kind: bubble
+  src: Wait! Guess first! Nobody touch it.
+  tgt: 'Attends ! Devine d''abord ! Personne n''y touche.'
+- id: c.p09.teo.2
+  kind: bubble
+  src: 'My guess: star way. Same way as Pia!'
+  tgt: 'Ma prévision : sens de l''étoile. Comme Pia !'
+- id: c.p10.pia
+  kind: bubble
+  src: 'My guess: either way.'
+  tgt: 'Ma prévision : dans les deux sens.'
+- id: c.p10.pia.2
+  kind: bubble
+  src: Is 3 clicks back like 3 clicks on?
+  tgt: '3 clics en arrière, c''est comme 3 clics en avant ?'
+- id: c.p11.mira
+  kind: bubble
+  src: 'My guess: ring way.'
+  tgt: 'Ma prévision : sens de l''anneau.'
+- id: c.p11.mira.2
+  kind: bubble
+  src: I always pick the opposite of Teo!
+  tgt: 'Je prends toujours l''inverse de Teo !'
+- id: c.p12.teo
+  kind: bubble
+  src: Your turn. Guess first!
+  tgt: 'À toi. Devine d''abord !'
+- id: art.vog
+  kind: label
+  src: VOG
+  tgt: 'VOG'
+- id: c.p13.fx
+  kind: fx
+  src: Click!
+  tgt: ''
+- id: c.p13.teo
+  kind: bubble
+  src: 'Star way again: VOG!'
+  tgt: 'Sens de l''étoile encore : VOG !'
+- id: c.p13.pia
+  kind: bubble
+  src: My name sounds like a sneeze!
+  tgt: 'Mon prénom sonne comme un éternuement !'
+- id: c.p14.mira
+  kind: bubble
+  src: Back to the dots. 3 clicks, ring way.
+  tgt: 'Retour aux points. 3 clics, sens de l''anneau.'
+- id: c.p14.pia
+  kind: bubble
+  src: That's me!
+  tgt: 'C''est moi !'
+- id: c.p15.caption
+  kind: caption
+  src: 3 clicks one way, 3 clicks back. Past Z comes A.
+  tgt: '3 clics dans un sens, 3 clics en retour. Après Z vient A.'
+- id: c.p15.teo
+  kind: bubble
+  src: The ring way moves every letter back!
+  tgt: 'Le sens de l''anneau fait reculer chaque lettre !'
+- id: c.p16.mira
+  kind: bubble
+  src: I was right. But for a silly reason!
+  tgt: 'J''avais raison. Mais pour une raison idiote !'
+- id: c.p16.pia
+  kind: bubble
+  src: Write my either-way guess down too.
+  tgt: 'Note aussi ma prévision « dans les deux sens ».'
+- id: c.p16.mira.2
+  kind: bubble
+  src: Yes. Every guess, right or wrong.
+  tgt: 'Oui. Chaque prévision, juste ou fausse.'
+- id: art.hello
+  kind: label
+  src: HELLO FROM THE ROOF
+  tgt: 'HELLO FROM THE ROOF'
+- id: art.tea
+  kind: label
+  src: TEA AT FOUR
+  tgt: 'TEA AT FOUR'
+- id: c.p17.caption
+  kind: caption
+  src: 'Ring way, 3 clicks: HELLO FROM THE ROOF. TEA AT FOUR.'
+  tgt: 'Sens de l''anneau, 3 clics : HELLO FROM THE ROOF. TEA AT FOUR.'
+- id: c.p17.teo
+  kind: bubble
+  src: Here, at four!
+  tgt: 'Ici, à quatre heures !'
+- id: c.p18.caption
+  kind: caption
+  src: At four o'clock, Signora Rosa comes with tea.
+  tgt: 'À quatre heures, Signora Rosa arrive avec du thé.'
+- id: c.p18.rosa
+  kind: bubble
+  src: You read my note!
+  tgt: 'Vous avez lu mon billet !'
+- id: c.p19.caption
+  kind: caption
+  src: The club codes a reply with a new key.
+  tgt: 'Le club code une réponse avec une nouvelle clé.'
+- id: c.p19.mira
+  kind: bubble
+  src: We wrote back with key 7!
+  tgt: 'On a répondu avec la clé 7 !'
+- id: c.p20.caption
+  kind: caption
+  src: Signora Rosa brings lentils and a board of pegs.
+  tgt: 'Signora Rosa apporte des lentilles et une planche à chevilles.'
+- id: c.p20.rosa
+  kind: bubble
+  src: 'Next time: where do lentils land? Guess first!'
+  tgt: 'La prochaine fois : où tombent les lentilles ? Devine d''abord !'
+- id: ww.title
+  kind: role
+  src: Who's who
+  tgt: ''
+- id: ww.role.mira
+  kind: role
+  src: measures
+  tgt: ''
+- id: ww.role.teo
+  kind: role
+  src: notices
+  tgt: ''
+- id: ww.role.pia
+  kind: role
+  src: builds
+  tgt: ''
+- id: ww.role.coil
+  kind: role
+  src: the snail
+  tgt: ''
+- id: ww.role.ines
+  kind: role
+  src: workshop keeper
+  tgt: ''
+- id: ww.role.rosa
+  kind: role
+  src: neighbour
+  tgt: ''
+- id: art.facts_ages
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: art.facts_difficulty
+  kind: label
+  src: difficulty 1
+  tgt: 'difficulté 1'
+- id: art.facts_time
+  kind: label
+  src: 30 min (6–8), 45 min (9–12)
+  tgt: '30 min (6–8), 45 min (9–12)'
+- id: art.facts_print
+  kind: label
+  src: print about 1.6 h, about 52 g (model estimates)
+  tgt: 'impression env. 1,6 h, env. 52 g (estimations)'
+- id: art.facts_place
+  kind: label
+  src: 'a table indoors; builds on: Gear Teeth Count (MC-1): a full turn brings a wheel back'
+  tgt: 'à table, dedans ; suite de MC-1 (Compter les dents des engrenages) : un tour ramène une roue'
+- id: art.facts_grownup
+  kind: label
+  src: 'grown-up: start with the Grown-up check'
+  tgt: 'adulte : commence par le Contrôle de l''adulte'
+- id: art.act_start
+  kind: label
+  src: letter
+  tgt: 'lettre'
+- id: art.act_end
+  kind: label
+  src: post box
+  tgt: 'boîte'
+- id: fig.activity.1
+  kind: label
+  src: letter
+  tgt: 'lettre'
+- id: fig.activity.2
+  kind: label
+  src: post box
+  tgt: 'boîte'
+- id: fig.bom.1
+  kind: label
+  src: ×1 outer disc
+  tgt: '×1 disque extérieur'
+- id: fig.bom.2
+  kind: label
+  src: ×1 inner disc
+  tgt: '×1 disque intérieur'
+- id: fig.bom.3
+  kind: label
+  src: ×1 pin
+  tgt: '×1 axe'
+- id: fig.bom.4
+  kind: label
+  src: 120 mm
+  tgt: '120 mm'
+- id: fig.bom.5
+  kind: label
+  src: 92 mm
+  tgt: '92 mm'
+- id: fig.bom.6
+  kind: label
+  src: knob
+  tgt: 'bouton'
+- id: fig.bom.7
+  kind: label
+  src: 36 mm
+  tgt: '36 mm'
+- id: fig.card-either.1
+  kind: label
+  src: either way
+  tgt: 'dans les deux sens'
+- id: fig.card-ring.1
+  kind: label
+  src: ring way
+  tgt: 'sens de l''anneau'
+- id: fig.card-star.1
+  kind: label
+  src: star way
+  tgt: 'sens de l''étoile'
+- id: fig.cards.1
+  kind: label
+  src: star way
+  tgt: 'sens de l''étoile'
+- id: fig.cards.2
+  kind: label
+  src: ring way
+  tgt: 'sens de l''anneau'
+- id: fig.cards.3
+  kind: label
+  src: either way
+  tgt: 'dans les deux sens'
+- id: fig.cover.1
+  kind: label
+  src: KHOOR IURP
+  tgt: 'KHOOR IURP'
+- id: fig.cover.2
+  kind: label
+  src: WKH URRI
+  tgt: 'WKH URRI'
+- id: fig.facts.1
+  kind: label
+  src: ages 6–8 and 9–12
+  tgt: ''
+- id: fig.facts.2
+  kind: label
+  src: difficulty 1
+  tgt: 'difficulté 1'
+- id: fig.facts.3
+  kind: label
+  src: 30 min (6–8), 45 min (9–12)
+  tgt: '30 min (6–8), 45 min (9–12)'
+- id: fig.facts.4
+  kind: label
+  src: print about 1.6 h, about 52 g (model estimates)
+  tgt: 'impression env. 1,6 h, env. 52 g (estimations)'
+- id: fig.facts.5
+  kind: label
+  src: 'a table indoors; builds on: Gear Teeth Count (MC-1): a full turn brings a wheel back'
+  tgt: 'à table, dedans ; suite de MC-1 (Compter les dents des engrenages) : un tour ramène une roue'
+- id: fig.facts.6
+  kind: label
+  src: 'grown-up: start with the Grown-up check'
+  tgt: 'adulte : commence par le Contrôle de l''adulte'
+- id: fig.step-1.1
+  kind: label
+  src: letters up
+  tgt: 'lettres en haut'
+- id: fig.step-1.2
+  kind: label
+  src: ×1 outer disc
+  tgt: '×1 disque extérieur'
+- id: fig.step-10.1
+  kind: label
+  src: my table
+  tgt: 'mon tableau'
+- id: fig.step-12.1
+  kind: label
+  src: star way
+  tgt: 'sens de l''étoile'
+- id: fig.step-14.1
+  kind: label
+  src: ring way
+  tgt: 'sens de l''anneau'
+- id: fig.step-2.1
+  kind: label
+  src: ×1 inner disc
+  tgt: '×1 disque intérieur'
+- id: fig.step-2.2
+  kind: label
+  src: over the hub
+  tgt: 'moyeu'
+- id: fig.step-3.1
+  kind: label
+  src: ×1 pin
+  tgt: '×1 axe'
+- id: fig.step-3.2
+  kind: label
+  src: grown-up
+  tgt: 'adulte'
+- id: fig.step-4.1
+  kind: label
+  src: start
+  tgt: 'départ'
+- id: fig.step-5.1
+  kind: label
+  src: click
+  tgt: 'clic'
+- id: fig.step-5.2
+  kind: label
+  src: '? = a letter you read'
+  tgt: '? = une lettre que tu lis'
+- id: fig.step-7.1
+  kind: label
+  src: start
+  tgt: 'départ'
+- id: fig.why-ring.1
+  kind: label
+  src: ring way, 3 clicks
+  tgt: 'sens de l''anneau, 3 clics'
+- id: fig.why-ring.2
+  kind: label
+  src: S shows P
+  tgt: 'S montre P'
+- id: fig.why-star.1
+  kind: label
+  src: star way, 3 clicks
+  tgt: 'sens de l''étoile, 3 clics'
+- id: fig.why-star.2
+  kind: label
+  src: P shows S
+  tgt: 'P montre S'
