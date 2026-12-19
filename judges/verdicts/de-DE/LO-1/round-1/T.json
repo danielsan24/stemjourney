@@ -1,0 +1,25 @@
+{"judge": "T", "item": "LO-1", "locale": "de-DE", "round": 1, "score": 2,
+ "evidence": [
+  "Coverage: pages viewed 1-14 (de-DE page images) plus English page-1.png; units compared: all 188 units of locales/de/LO-1.yaml against the English src (every para on pages 2-3, every comic unit, every figure label).",
+  "T1: s.p07.07 (page-7.png) drops 'This is the start.' - the sentence that names the start position later steps rely on; s.p07.13 drops 'letters line up only at a click' and '(S cut in its top)/(L cut in its top)' (page-7.png); s.p03.10 'other small food bits' -> 'kleine Essensreste' (page-3.png).",
+  "Automatic fail (safety): s.p07.13 'pulls the knob straight up' -> 'zieht den Knauf hoch' (page-7.png); s.p03.10 named object changed (page-3.png).",
+  "T7: page-1.png facts row shows raw '|' separators ('Tisch drinnen; baut auf:|Zahnräder: Zähne zählen (MC-1):|eine Umdrehung bringt ein Rad zurüc') and the line is clipped at the right edge ('zurüc'); the English page 1 shows the full line.",
+  "T2: Sternrichtung/Ringrichtung/egal wie herum, äußere/innere Scheibe, Stift, Knauf, Nabe used consistently in figures, steps and explanation (pages 2, 6, 7, 9, 10, 13).",
+  "T4: decimal comma (1,6 h; 0,5 h), German quotes „…“, mm/g, no brands (pages 1, 2, 6, 10).",
+  "T5/T6: pages 4, 5, 6, 11, 12: every bubble and caption has its German line under the panel, speakers named in bold, same size, not grey, not italic; the coded English messages are marked '(Englisch)' / 'Botschaft: Englisch'.",
+  "T3: bubbles read naturally ('Hilft nicht.', 'Komische Buchstaben!', 'Mein Name klingt wie ein Niesen!'); minor stiffness in s.p11.03 'lasen ihn?', s.p10.16 'mit den lesenden Klicks', s.p03.09 'hält ein Geheimnis vor'."
+ ],
+ "blocking_fixes": [
+  "s.p07.13, page 7, critical (safety): 'Der Erwachsene zieht den Knauf hoch' drops 'straight'. Fix: 'Der Erwachsene zieht den Knauf gerade hoch, ...'.",
+  "s.p03.10, page 3, critical (safety): 'Linsen und kleine Essensreste' changes the named object. Fix: 'Linsen und andere kleine Lebensmittel bleiben in ihrer Plastikdose (nie Glas) verschlossen, ...'.",
+  "art.facts_place / fig.facts.5, page 1, major (T7): the '|' line breaks print as literal pipes and the line is clipped ('zurüc'). Fix: shorten to one line that fits, e.g. 'Tisch drinnen; baut auf: Zahnräder (MC-1): eine Umdrehung bringt ein Rad zurück' without '|', or make the facts row honour the breaks.",
+  "s.p07.07, page 7, major (T1 omission): 'This is the start.' is missing. Fix: '... A neben A. Das ist der Start.'"
+ ],
+ "non_blocking": [
+  "s.p07.13, page 7, minor (T7): restore 'Buchstaben stehen nur bei einem Klick in einer Linie' and the '(S-Kerbe oben)' / '(L-Kerbe oben)' identifiers.",
+  "s.p11.03, page 11, minor (T3): 'Wie viele Klicks, und in welche Richtung, lasen ihn?' -> 'Mit wie vielen Klicks und in welcher Richtung hast du ihn gelesen?'.",
+  "s.p10.16, page 10, minor (T3): 'mit den lesenden Klicks' -> 'mit den Klicks, mit denen du ihn gelesen hast'.",
+  "s.p03.09, page 3, minor (T3): 'hält ein Geheimnis vor' -> 'hat Geheimnisse vor'."
+ ],
+ "judged_hash": "c6cde51bea6f6c8e4cb4c14ee6e87bee0eda44d680ad902b810dccb11160025b",
+ "pages_viewed": ["dist/de-DE/preview/LO-1/page-1.png", "dist/de-DE/preview/LO-1/page-2.png", "dist/de-DE/preview/LO-1/page-3.png", "dist/de-DE/preview/LO-1/page-4.png", "dist/de-DE/preview/LO-1/page-5.png", "dist/de-DE/preview/LO-1/page-6.png", "dist/de-DE/preview/LO-1/page-7.png", "dist/de-DE/preview/LO-1/page-8.png", "dist/de-DE/preview/LO-1/page-9.png", "dist/de-DE/preview/LO-1/page-10.png", "dist/de-DE/preview/LO-1/page-11.png", "dist/de-DE/preview/LO-1/page-12.png", "dist/de-DE/preview/LO-1/page-13.png", "dist/de-DE/preview/LO-1/page-14.png"]}

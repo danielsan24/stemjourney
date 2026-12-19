@@ -1,0 +1,17 @@
+{"judge": "R", "item": "LO-1", "locale": "de-DE", "round": 1, "score": 3,
+ "evidence": [
+  "Coverage: pages viewed 1-14 (de-DE page images, each opened as an image) plus English page-1.png for comparison.",
+  "page-1.png: the facts line 'Tisch drinnen; baut auf:|Zahnräder: Zähne zählen (MC-1):|eine Umdrehung bringt ein Rad zurüc' prints literal '|' characters and runs off the right edge, clipped at 'zurüc'; the English page 1 fits on one line.",
+  "page-7.png: the step-2 label 'auf Nabe' butts against the '×1 innere Scheibe' tile with no gap (minor).",
+  "page-14.png: in 'Codes im Alltag', the Zahlenschloss column wraps to a fourth line ('0.') that sits on the box's bottom border (minor).",
+  "Body text, glosses and badges look at the master's size on every page; text left-aligned, no colour-only cues (cards carry star/ring shapes and labels, pages 6, 9, 13); comic glosses not grey or italic (pages 4, 5, 11, 12)."
+ ],
+ "blocking_fixes": [
+  "art.facts_place / fig.facts.5, page 1, major: text clipped at the right edge and raw '|' separators shown. Fix: a German line that fits without '|' (e.g. 'Tisch drinnen; baut auf: Zahnräder (MC-1): eine Umdrehung bringt ein Rad zurück'), or have the facts row turn '|' into line breaks; rebuild and check page 1."
+ ],
+ "non_blocking": [
+  "fig.step-2.2, page 7, minor: move or shorten 'auf Nabe' so it clears the tile.",
+  "s.p14.04, page 14, minor: shorten the Zahlenschloss text (e.g. 'Ein Zahlenschloss klickt von 0 bis 9. Nach 9 kommt wieder 0.') so it stays inside the box."
+ ],
+ "judged_hash": "c6cde51bea6f6c8e4cb4c14ee6e87bee0eda44d680ad902b810dccb11160025b",
+ "pages_viewed": ["dist/de-DE/preview/LO-1/page-1.png", "dist/de-DE/preview/LO-1/page-2.png", "dist/de-DE/preview/LO-1/page-3.png", "dist/de-DE/preview/LO-1/page-4.png", "dist/de-DE/preview/LO-1/page-5.png", "dist/de-DE/preview/LO-1/page-6.png", "dist/de-DE/preview/LO-1/page-7.png", "dist/de-DE/preview/LO-1/page-8.png", "dist/de-DE/preview/LO-1/page-9.png", "dist/de-DE/preview/LO-1/page-10.png", "dist/de-DE/preview/LO-1/page-11.png", "dist/de-DE/preview/LO-1/page-12.png", "dist/de-DE/preview/LO-1/page-13.png", "dist/de-DE/preview/LO-1/page-14.png"]}

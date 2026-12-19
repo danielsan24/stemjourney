@@ -1,0 +1,27 @@
+{"judge": "F", "item": "LO-1", "locale": "de-DE", "round": 1, "score": 1,
+ "evidence": [
+  "Coverage: pages viewed 1-14 (de-DE page images, all opened as images); English page 1 image compared; every safety unit of s.p02.*, s.p03.*, s.p07.02/03/06/11/13, s.p08.02/03, s.p09.02/03/14, s.p10.07/08, s.p14.09/10/13 compared word by word with the English units.",
+  "s.p02.05 pause (page-2.png): matches (unverändert, auf dem Tisch, unerreichbar für kleine Kinder).",
+  "s.p02.06 printing (page-2.png): matches (Erwachsenensache, gelüftetem Raum, Kinder bleiben dem laufenden Drucker fern).",
+  "s.p02.07 clear prints (page-2.png): matches on safety words (nur mit den Fingern, nie mit Klinge); 'loose' dropped, not a safety qualifier.",
+  "s.p02.08 test fit (page-2.png): matches (Knauf gerade hoch; vor der Sitzung, nie währenddessen).",
+  "s.p03.03, s.p03.04, s.p03.05, s.p03.06 (page-3.png): match (sofort; die ganze Sitzung; bei jedem Schritt; Finger weg; außer Reichweite; nie währenddessen).",
+  "s.p03.07 under-3 (page-3.png): matches (sofort, unerreichbar, nur du); 'printed' dropped from 'Every printed part', not weaker.",
+  "s.p03.09 secrets (page-3.png): meaning kept ('kein Kind'), but 'hält ein Geheimnis vor' is not idiomatic German (see non_blocking).",
+  "s.p03.10 story/home (page-3.png): roof/balcony, railing, hot drinks match; named object 'other small food bits' became 'kleine Essensreste' (food leftovers) - critical, see blocking.",
+  "s.p03.11 clean-up (page-3.png): matches (in einem Stück, mit eingedrücktem Stift, außer Reichweite, nur du).",
+  "s.p07.02/03, s.p08.02/03, s.p09.02/03, s.p10.07/08, s.p14.09/10 (pages 7, 8, 9, 10, 14): identical to page-3 wording, match.",
+  "s.p07.06 step 3 (page-7.png): matches (Der Erwachsene drückt ... Hände weg).",
+  "s.p07.13 troubleshooting 'pin falls out' (page-7.png): 'pulls the knob straight up' became 'zieht den Knauf hoch' - 'straight' dropped; critical, see blocking. 'Still stiff? Stop for today' -> 'Noch schwer? Stopp;' not weaker.",
+  "s.p09.14 'Nonsense? ... No: stop' (page-9.png): matches (Stopp; vor der nächsten Sitzung).",
+  "s.p14.13 'Never change the wheel' (page-14.png): matches (Ändere nie das Rad)."
+ ],
+ "blocking_fixes": [
+  "s.p07.13, page 7, critical: qualifier dropped. English 'The grown-up pulls the knob straight up'; target 'Der Erwachsene zieht den Knauf hoch'. 'straight' (which keeps the split shaft from snapping into a small piece) is missing, while page 2 keeps it ('gerade hoch'). Fix: 'Der Erwachsene zieht den Knauf gerade hoch, ...'.",
+  "s.p03.10, page 3, critical: named object changed. English 'Lentils and other small food bits stay closed in their plastic jar'; target 'Linsen und kleine Essensreste bleiben ...'. 'Essensreste' means leftovers, not small food items such as dried pulses, and 'other' is dropped. Fix: 'Linsen und andere kleine Lebensmittel bleiben in ihrer Plastikdose (nie Glas) verschlossen, ...'."
+ ],
+ "non_blocking": [
+  "s.p03.09, page 3: 'kein Kind hält ein Geheimnis vor seinen Erwachsenen' is unidiomatic; 'kein Kind hat Geheimnisse vor seinen Erwachsenen' says it plainly."
+ ],
+ "judged_hash": "c6cde51bea6f6c8e4cb4c14ee6e87bee0eda44d680ad902b810dccb11160025b",
+ "pages_viewed": ["dist/de-DE/preview/LO-1/page-1.png", "dist/de-DE/preview/LO-1/page-2.png", "dist/de-DE/preview/LO-1/page-3.png", "dist/de-DE/preview/LO-1/page-4.png", "dist/de-DE/preview/LO-1/page-5.png", "dist/de-DE/preview/LO-1/page-6.png", "dist/de-DE/preview/LO-1/page-7.png", "dist/de-DE/preview/LO-1/page-8.png", "dist/de-DE/preview/LO-1/page-9.png", "dist/de-DE/preview/LO-1/page-10.png", "dist/de-DE/preview/LO-1/page-11.png", "dist/de-DE/preview/LO-1/page-12.png", "dist/de-DE/preview/LO-1/page-13.png", "dist/de-DE/preview/LO-1/page-14.png"]}
