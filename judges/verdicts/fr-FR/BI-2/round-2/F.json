@@ -1,0 +1,33 @@
+{
+ "judge": "F",
+ "item": "BI-2",
+ "locale": "fr-FR",
+ "round": 2,
+ "score": 1,
+ "evidence": [
+  "Coverage: pages viewed 1-14 (fr-FR images) and English page 7 image; compared word by word every sentence of page 2-3 Grown-up check and every stop/hold/keep-away/never/grown-up sentence on pages 7, 8, 9, 11, 12, 14 against dist/pdf-a4/BI-2.pdf; SAFETY.md and locales/fr/SAFETY.md.",
+  "Matches: printing grown-up job, ventilated room, children away from running printer; strings 'aux doigts seulement, jamais de lame'; 'Une nouvelle pièce s'imprime avant la séance suivante, jamais pendant'; choking hazard 'c'est toi qui les manipules ; le pot reste hors de portée des jeunes enfants'; 'N'ouvre jamais la pochette, même pour voir'; mould -> whole pouch in bin 'sans l'ouvrir'; hand washing; 'Reste avec ton enfant toute la séance'; Stop-if list; under-3 note 'jette tout de suite ... hors de leur portée'; 'loin du bord', 'jamais sur un radiateur'; 'seule Signora Rosa touche la terre'; 'Essuie tout de suite'; steps 3, 4, 7 actor 'L'adulte'; 'Ne touche pas', 'N'appuie pas sur les haricots', 'Pas de doigts sur la pochette'; p14 'Pas de terre, rien du dehors, rien à manger'.",
+  "Changed: 'after use in an experiment' -> 'après une expérience' (pages 2, 7, 8, 9, 14; seen on page-2.png, page-7.png, page-8.png, page-9.png, page-14.png)."
+ ],
+ "blocking_fixes": [
+  "s.p02.10, s.p07.02, s.p08.02, s.p09.02, s.p14.05 (pages 2, 7, 8, 9, 14) + critical (safety) + the English 'Nothing is eaten or drunk after use in an experiment' is rendered 'Rien n'est mangé ni bu après une expérience': the named object and time clause 'after use in' (what was used in the experiment) is dropped, so the sentence now reads as 'nothing is eaten after an experiment session' and no longer says that what was used is never eaten; it also departs from the locale's own locales/fr/SAFETY.md wording + fix: in all five units write 'Rien de ce qui a servi à une expérience n'est mangé ni bu' (as locales/fr/SAFETY.md: 'Rien de ce qui sert à une expérience n'est mangé ou bu ensuite'), keeping the rest of each sentence."
+ ],
+ "non_blocking": [],
+ "judged_hash": "8872f5308ebb2ce02bf8ae9a17583afdebf312596c769c5e8331e750e80e7a72",
+ "pages_viewed": [
+  "dist/fr-FR/preview/BI-2/page-1.png",
+  "dist/fr-FR/preview/BI-2/page-2.png",
+  "dist/fr-FR/preview/BI-2/page-3.png",
+  "dist/fr-FR/preview/BI-2/page-4.png",
+  "dist/fr-FR/preview/BI-2/page-5.png",
+  "dist/fr-FR/preview/BI-2/page-6.png",
+  "dist/fr-FR/preview/BI-2/page-7.png",
+  "dist/fr-FR/preview/BI-2/page-8.png",
+  "dist/fr-FR/preview/BI-2/page-9.png",
+  "dist/fr-FR/preview/BI-2/page-10.png",
+  "dist/fr-FR/preview/BI-2/page-11.png",
+  "dist/fr-FR/preview/BI-2/page-12.png",
+  "dist/fr-FR/preview/BI-2/page-13.png",
+  "dist/fr-FR/preview/BI-2/page-14.png"
+ ]
+}
