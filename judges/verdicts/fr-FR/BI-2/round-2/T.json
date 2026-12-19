@@ -1,0 +1,40 @@
+{
+ "judge": "T",
+ "item": "BI-2",
+ "locale": "fr-FR",
+ "round": 2,
+ "score": 2,
+ "evidence": [
+  "Coverage: pages viewed 1-14; units compared: all page 2-3 paras, all comic units p4-6 and p11-12, all steps p7-9, p10, p13, p14 (>100 units) against the English PDF and locales/_catalog/BI-2.yaml; glossary, locales.yaml conventions.",
+  "T4 ok: 2,7 h, 2,5 cm, « » quotes, no brands. T6 ok: every bubble/caption glossed under its panel with speaker named. T5 ok: lines alone tell pp. 4-6, 11-12 story.",
+  "Automatic fail under 'T — Translation': a weaker safety sentence (see blocking fix)."
+ ],
+ "blocking_fixes": [
+  "s.p02.10, s.p07.02, s.p08.02, s.p09.02, s.p14.05 (pages 2, 7, 8, 9, 14) + critical (safety) + the English 'Nothing is eaten or drunk after use in an experiment' is rendered 'Rien n'est mangé ni bu après une expérience': the named object and time clause 'after use in' (what was used in the experiment) is dropped, so the sentence now reads as 'nothing is eaten after an experiment session' and no longer says that what was used is never eaten; it also departs from the locale's own locales/fr/SAFETY.md wording + fix: in all five units write 'Rien de ce qui a servi à une expérience n'est mangé ni bu' (as locales/fr/SAFETY.md: 'Rien de ce qui sert à une expérience n'est mangé ou bu ensuite'), keeping the rest of each sentence."
+ ],
+ "non_blocking": [
+  "fig.step-5.3 and s.p07.09 (page 7) minor T2: 'graines' for beans ('graines en bas', label 'graines') while every other place says 'haricots'; use 'haricots'.",
+  "fig.lie.2/3 (page 7) minor T7: labels 'sens normal' and 'tête en bas' touch, reading 'normalen bas' on page-7.png; shorten or re-space.",
+  "s.p03.11 (page 3) minor T1: the beat cues 'Before the guess:' / 'At the guess:' are dropped; the prompts stand without their moment. Add 'Avant la prévision :' / 'Pendant :'.",
+  "c.p12 Mira (page 12) minor T1: 'It feels the pull down' -> 'Elle sent la force qui tire' loses 'down'; 'la force qui tire vers le bas'.",
+  "page 10 Preuves minor T3: 'les racines deux jours différents' has no verb; 'qu'ont fait les racines deux jours différents, et après le quart de tour ?'.",
+  "page 6 Pia minor: 'Racines en bas.' drops 'Plants have'; 'Les plantes ont leurs racines en bas.'"
+ ],
+ "judged_hash": "8872f5308ebb2ce02bf8ae9a17583afdebf312596c769c5e8331e750e80e7a72",
+ "pages_viewed": [
+  "dist/fr-FR/preview/BI-2/page-1.png",
+  "dist/fr-FR/preview/BI-2/page-2.png",
+  "dist/fr-FR/preview/BI-2/page-3.png",
+  "dist/fr-FR/preview/BI-2/page-4.png",
+  "dist/fr-FR/preview/BI-2/page-5.png",
+  "dist/fr-FR/preview/BI-2/page-6.png",
+  "dist/fr-FR/preview/BI-2/page-7.png",
+  "dist/fr-FR/preview/BI-2/page-8.png",
+  "dist/fr-FR/preview/BI-2/page-9.png",
+  "dist/fr-FR/preview/BI-2/page-10.png",
+  "dist/fr-FR/preview/BI-2/page-11.png",
+  "dist/fr-FR/preview/BI-2/page-12.png",
+  "dist/fr-FR/preview/BI-2/page-13.png",
+  "dist/fr-FR/preview/BI-2/page-14.png"
+ ]
+}
