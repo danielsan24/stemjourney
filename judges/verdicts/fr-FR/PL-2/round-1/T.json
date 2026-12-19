@@ -1,0 +1,42 @@
+{
+ "judge": "T",
+ "item": "PL-2",
+ "locale": "fr-FR",
+ "round": 1,
+ "judged_hash": "dc976722f93a0f40f36ba5598db3c162340e0a55dbfcf71e50891df757695c71",
+ "score": 3,
+ "evidence": [
+  "Coverage: pages viewed page-1.png to page-14.png (dist/fr-FR/preview/PL-2/), compared with dist/pdf-a4/PL-2.pdf text page by page; units compared: all page-2/3 paras, all comic units pp.4-6, 11-12, steps pp.7-9, pp.10, 13, 14 (well over 40 units).",
+  "Cover test pp.4-5, 9-10 comic pages: lines under panels carry the story with speaker named (page-4.png, page-5.png, page-11.png, page-12.png); glosses in reading order, not grey/italic.",
+  "Locale: comma decimals (0,8 h; 2,9 à 61,8 mm, page-10.png), « » quotes, 24h times; no brands.",
+  "page-14.png 'Vieux cadrans solaires' unit: English 'In some places the gap is under an hour. In others, the gap is over two hours.' rendered as 'moins d'une heure ici, plus de deux ailleurs' (changed meaning).",
+  "page-8.png step 9: English 'Look straight down at the number' rendered as 'Lis le nombre' (condition dropped)."
+ ],
+ "blocking_fixes": [
+  "page 14, 'Vieux cadrans solaires' para (s.p14.*), major T1: 'moins d'une heure ici, plus de deux ailleurs' says the gap is under an hour *here* (false for most of France in summer) where the English says 'in some places'. Fix: 'À certains endroits, l'écart est de moins d'une heure ; ailleurs, de plus de deux heures.'",
+  "page 8, step 9 (9–12 measuring), major T1 (lost condition): English 'Look straight down at the number; it goes in your table.' became 'Lis le nombre ; il va dans ton tableau.' Fix: 'Regarde le nombre bien d'en haut ; il va dans ton tableau.' Also restore 'middle' in 'bosse du milieu du support'."
+ ],
+ "non_blocking": [
+  "page 2 Who's who: 'la loupe : la Loupe' reads as a repetition; e.g. 'sa loupe, la Loupe'.",
+  "page 10/13: glossary cer gives 'Preuves' (plural), booklet uses 'Preuve'.",
+  "page 10: '« Pas encore sûr »' could be '« Pas encore sûr·e »' or '« Je ne sais pas encore »' for any child.",
+  "page 12, panel 2: the label 'midi solaire' is clipped by the panel's right edge ('midi solair'); see page-12.png.",
+  "page 3: 'une brise' for 'a light breeze' (minor, not safety)."
+ ],
+ "pages_viewed": [
+  "dist/fr-FR/preview/PL-2/page-1.png",
+  "dist/fr-FR/preview/PL-2/page-2.png",
+  "dist/fr-FR/preview/PL-2/page-3.png",
+  "dist/fr-FR/preview/PL-2/page-4.png",
+  "dist/fr-FR/preview/PL-2/page-5.png",
+  "dist/fr-FR/preview/PL-2/page-6.png",
+  "dist/fr-FR/preview/PL-2/page-7.png",
+  "dist/fr-FR/preview/PL-2/page-8.png",
+  "dist/fr-FR/preview/PL-2/page-9.png",
+  "dist/fr-FR/preview/PL-2/page-10.png",
+  "dist/fr-FR/preview/PL-2/page-11.png",
+  "dist/fr-FR/preview/PL-2/page-12.png",
+  "dist/fr-FR/preview/PL-2/page-13.png",
+  "dist/fr-FR/preview/PL-2/page-14.png"
+ ]
+}

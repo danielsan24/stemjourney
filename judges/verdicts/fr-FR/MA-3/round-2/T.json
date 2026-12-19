@@ -1,0 +1,39 @@
+{
+ "judge": "T",
+ "item": "MA-3",
+ "locale": "fr-FR",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "Coverage: pages viewed as images page-1.png to page-14.png (dist/fr-FR/preview/MA-3/); units compared against src in locales/fr/MA-3.yaml and the English catalog; sample of 60+ units incl. every para on p2-3 and every comic gloss on pages 4-6, 11-12.",
+  "T1: no omission of information found in the sample; comic glosses on page-4/5/6/11/12.png render every bubble and caption, speaker named, normal weight, under the same panel.",
+  "T4: « » with spaces, decimal comma (1,5 l; 2,5 h), no brand names. Report note s.p14.14 is 'Apache-2.0', a licence name: not a defect.",
+  "T5 cover test passes on pages 4-5 and 11-12; T6 glosses complete; T7 no overflow on any page image.",
+  "T2: glossary row 'guess (noun)' -> fr 'prévision' (status house, note 'In instructions and Grown-up check') is rendered 'idée' throughout: s.p03.13, s.p08.04, s.p08.13 table row 'mon idée (9–12)', s.p10 table 'mon idée (coche)'."
+ ],
+ "blocking_fixes": [
+  "T2 major: glossary term 'guess (noun)' (house, fr 'prévision', scope: instructions and Grown-up check) is replaced by 'idée' in s.p03.13 ('a changé ton idée'), s.p08.04 ('Ton idée : ...'), the 9-12 table row 'mon idée (9–12)' (p8, s.p08.13 / table unit) and the p10 table row 'mon idée (coche)'. Fix: use 'prévision' as written (e.g. 'ma prévision', 'Ta prévision : un grand tas, plat ou une colline ?', 'Qu'est-ce qui a changé ta prévision, ou l'a gardée ?'), or raise a glossary change in its own PR; comic bubbles may keep spoken 'Mon idée était fausse'."
+ ],
+ "non_blocking": [
+  "T2 note: glossary 'pin' -> 'axe' and 'board' -> 'plaque' are house rows of a different sense (axle pin, base plate); the booklet uses 'picot' and 'planche' (standard 'planche de Galton'), consistently. Recommend adding ma3.pin/ma3.board fr rows rather than changing the text.",
+  "T1 minor: s.p02.06 drops the label 'Print files:' before the path; s.p14.11 drops 'à son ergot' after 'raccroche l'aiguille'.",
+  "T3 minor: s.p14.13 'Que change-t-il ?' has no clear antecedent; 'Qu'est-ce qui change ?' reads better."
+ ],
+ "judged_hash": "4117e20a3a8a43efd8fd329f268178ae26e14c8a3f934545939c4016b09d5033",
+ "pages_viewed": [
+  "dist/fr-FR/preview/MA-3/page-1.png",
+  "dist/fr-FR/preview/MA-3/page-2.png",
+  "dist/fr-FR/preview/MA-3/page-3.png",
+  "dist/fr-FR/preview/MA-3/page-4.png",
+  "dist/fr-FR/preview/MA-3/page-5.png",
+  "dist/fr-FR/preview/MA-3/page-6.png",
+  "dist/fr-FR/preview/MA-3/page-7.png",
+  "dist/fr-FR/preview/MA-3/page-8.png",
+  "dist/fr-FR/preview/MA-3/page-9.png",
+  "dist/fr-FR/preview/MA-3/page-10.png",
+  "dist/fr-FR/preview/MA-3/page-11.png",
+  "dist/fr-FR/preview/MA-3/page-12.png",
+  "dist/fr-FR/preview/MA-3/page-13.png",
+  "dist/fr-FR/preview/MA-3/page-14.png"
+ ]
+}
