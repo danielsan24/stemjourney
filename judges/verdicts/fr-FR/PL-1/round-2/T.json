@@ -1,0 +1,45 @@
+{
+ "judge": "T",
+ "item": "PL-1",
+ "locale": "fr-FR",
+ "round": 2,
+ "judged_hash": "a2e5e9e95b4ea7ee1f949e334bfecc907cdafe6330a854f623d3a3f770e3ab0d",
+ "score": 4,
+ "evidence": [
+  "Coverage: pages viewed page-1.png to page-14.png as images; units compared 140+ including every para on pages 2-3 (s.p02.02-09, s.p03.02-13), every step on pages 7-10 (steps 1-16, s.p07.09, s.p07.11, s.p08.08-12, s.p09.08-12, s.p10.02-14), every comic unit (c.p01-c.p20 captions and bubbles, 34 units) and all figure labels (fig.*, art.*).",
+  "T1: no omission, addition, changed number or lost condition found in safety, steps or comic, except the condensation of step 15 (below). Numbers (13-15 mm, 14,5 cm, 50 g, 50 cm, 50 mm, 2 cm, 3 s, 2,1 h, 63 g, 10-30 mm, 3 mm, 14 swings) all match.",
+  "T2: glossary terms used: prévision (guess), Devine d'abord !, adulte, ruban adhésif, couvercle, feutre; pendule/socle/arche/dessine-secousses/bande/guide-papier/traits d'accroche/élastique consistent between figure labels (p2, p7) and text.",
+  "T4: decimal comma (14,5 cm; 2,1 h), division sign ':' (s.p10.09 'ton nombre : 10'), « » quotes, non-breaking space before ? ! : all as locales.yaml fr-FR.",
+  "T5 cover test (p4-5, p11-12): the lines under the panels alone tell the story (pots at edge, wind vs fan, shake-drawer, guesses, A zigzag vs B straight, fan box off, cloth, secret note). Every instruction, quantity and warning is in French.",
+  "T6 (p4, p5, p6, p11, p12 viewed): every bubble and caption has its line under the same panel, in reading order, speaker named in bold (Rosa, Aldo, Ines, Mira, Pia, Teo), body size, black, upright.",
+  "T7: no overflow on any page; labels inside their boxes (p2 Who's who, BOM tags, p7 step labels, p10 table, p14 petite/grande). Notes 'kept short' (petite/grande, prévu/vu) lose no needed information.",
+  "T3: bubbles read naturally aloud ('Ça peut nous dire qui a raison ?', 'Rapide, c'est plus fort : le trait est plus large.'). Grown-up check is telegraphic but clear."
+ ],
+ "blocking_fixes": [
+  "s.p03.09, page 3, minor (T4, brand name; glossary.csv row 'tape' says no brand names, 'scotch'): 'Le pendule reste fermé, couvercle scotché.' uses the brand-derived 'scotché'. Fix: 'Le pendule reste fermé, couvercle fermé au ruban adhésif.' (keep 'reste fermé'; re-run F on the changed page)."
+ ],
+ "non_blocking": [
+  "s.p09.07, page 9, minor (T7): 'It goes about a hand's width, as you count to 5' became ': une main en 5 secondes' - 'une main' is unclear for a distance, 'about' and the counting method are lost; step 9 on page 8 has the full form. Suggest: 'Elle avance d'environ une largeur de main, le temps de compter jusqu'à 5.' Same in s.p09.08 '(5 secondes)' for 'as you count to 5'.",
+  "Page 9 step 15 image: the colon of ': une main' begins a line; use a non-breaking space before it.",
+  "ww.role.rosa / fig.whoswho.4 / art.ww_aldo_role, page 2, minor (T3): 'voisin(e)' under both Signora Rosa and Signor Aldo reads like a form; 'voisine' / 'voisin' if the shared label can be split.",
+  "s.p03.07, page 3, minor (T3): 'Laisse tomber' is also the idiom 'never mind'; 'Laisse-le tomber' is unambiguous. 'hors de sous l'arche' (pages 3, 8, 9, 10, 14) is stiff; e.g. 'Les doigts ne vont jamais sous l'arche' keeps the rule.",
+  "Minor (T2): 'pièces' means both coins and printed parts in this booklet (p2 'peser les pièces', 'ranger les pièces'; p3 'recompte les pièces'); context resolves it, 'pièces de monnaie' at first use per box would be clearer.",
+  "s.p02.05, page 2: 'préparation 5 ; ... rangement 3' drop the unit 'min'."
+ ],
+ "pages_viewed": [
+  "dist/fr-FR/preview/PL-1/page-1.png",
+  "dist/fr-FR/preview/PL-1/page-2.png",
+  "dist/fr-FR/preview/PL-1/page-3.png",
+  "dist/fr-FR/preview/PL-1/page-4.png",
+  "dist/fr-FR/preview/PL-1/page-5.png",
+  "dist/fr-FR/preview/PL-1/page-6.png",
+  "dist/fr-FR/preview/PL-1/page-7.png",
+  "dist/fr-FR/preview/PL-1/page-8.png",
+  "dist/fr-FR/preview/PL-1/page-9.png",
+  "dist/fr-FR/preview/PL-1/page-10.png",
+  "dist/fr-FR/preview/PL-1/page-11.png",
+  "dist/fr-FR/preview/PL-1/page-12.png",
+  "dist/fr-FR/preview/PL-1/page-13.png",
+  "dist/fr-FR/preview/PL-1/page-14.png"
+ ]
+}

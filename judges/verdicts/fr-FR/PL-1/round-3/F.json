@@ -1,0 +1,51 @@
+{
+ "judge": "F",
+ "item": "PL-1",
+ "locale": "fr-FR",
+ "round": 3,
+ "score": 1,
+ "evidence": [
+  "Coverage: pages viewed page-1.png to page-14.png as images; compared locales/fr/PL-1.yaml against locales/_catalog/PL-1.yaml word by word for every sentence on pages 2 and 3 and every stop/hold/wait/cut/close/keep-away/do-not/adult sentence on pages 7-10 and 14; SAFETY.md read.",
+  "p2 s.p02.02: 'sealed in the bob by you' -> 'que tu scelles dans le pendule' matches; 'scissors, for the grown-up' -> 'ciseaux, pour l'adulte' matches.",
+  "p2 s.p02.05: 'cap the marker' / 'out of small children's reach' -> 'capuchon sur le feutre' / 'hors de portée des petits enfants' matches.",
+  "p2 s.p02.06: 'printing is a grown-up job', 'ventilated room', 'children stay away from the running printer' -> all present, matches.",
+  "p2 s.p02.07: 'with your fingers only, never a blade' -> 'aux doigts seulement, jamais à la lame' matches.",
+  "p2 s.p02.08: 'A new part is printed before the next session, never during it' -> 'avant la séance suivante, jamais pendant' matches.",
+  "p2 s.p02.09: 'The bob stays tied to the arch from now on' -> 'reste attaché à l'arche dès maintenant' matches.",
+  "p3 s.p03.02: 'Coins are small parts: you handle them, the child does not' -> 'tu les manipules, pas l'enfant' matches; 'gently' -> 'doucement' matches; 'nothing rattles out' -> 'rien ne cliquette' (stricter, not weaker); 'Put the spare coins away' matches.",
+  "p3 s.p03.03: 'the child does not cut them' -> 'pas l'enfant' matches; '9-12 ... child-safe scissors, with you there' -> 'ciseaux à bouts ronds pour enfant, avec toi' matches.",
+  "p3 s.p03.04: 'Keep drinks off the table' -> 'Écarte les boissons' matches; 'cap comes off only while drawing' -> 'ôté seulement pour dessiner' matches.",
+  "p3 s.p03.05: 'bin the small piece straight away and reprint' matches.",
+  "p3 s.p03.06: 'Stay with your child for the whole session ... at every step' matches; adult/child task lists match, coins and scissors put away by adult.",
+  "p3 s.p03.07: 'holds the base by its two end grips' matches; 'Never lift it' -> 'Il ne le soulève jamais' matches; 'Fingers stay out from under the arch while the bob swings' matches (awkward 'hors de sous'); 'The string never goes round a neck' matches; 'If it tips, let it fall; you stand it up' -> 'Renversé ? Laisse tomber : tu le redresses' CHANGED: 'laisse tomber' (idiom 'never mind'), condition moved after the fall -> weaker, critical.",
+  "p3 s.p03.08: 'Stop if ... hold the bob, lift the arch out ... bob still tied on, put the bob away closed and count the coins back ... never during it' matches.",
+  "p3 s.p03.09: 'choking danger; keep them out of their reach', 'bob stays closed with its lid taped', listed items out of reach, 'Bin any broken bit straight away', '30 mm' matches ('across' dropped, harmless).",
+  "p3 s.p03.10, s.p03.11: adult does fiddly steps; 'only with a grown-up and away from the railing'; 'only Signora Ines ... only when it is switched off'; 'children leave fans and their plugs alone' -> 'ne touchent ni aux ventilateurs ni à leurs prises' matches.",
+  "p3 s.p03.12, s.p03.13: clean-up 'out of reach', 'Broken bits go in the bin', 'Do step in for safety' matches.",
+  "p7 s.p07.02, 07.03, 07.04, 07.06, 07.09, 07.11 (grown-up holds bob, lets go, closes rubber band, pushes marker, checks, tapes feet, wraps marker) matches.",
+  "p8 s.p08.02 'never lift it' / fingers / grips matches; 08.06, 08.07 'Stop when the grown-up says Stop' matches.",
+  "p9 s.p09.02 matches incl. 'The coins stay inside the bob'; 09.03, 09.08, 09.09 adult steps (marker up, tip off table, pulls bob 1 cm, lets go, hand out) match; s.p09.12 stop bullet and 'grown-up cuts a new strip' match.",
+  "p10 s.p10.05 matches. p14 s.p14.07, 14.08 (actor kept: 'l'adulte ... le range fermé'), 14.09, 14.12 'The grown-up moves one tape mark', 14.13 'Never change the coins' match. p12 c.p18 'Fan box off' matches."
+ ],
+ "blocking_fixes": [
+  "s.p03.07, page 3, critical: 'If it tips, let it fall; you stand it up.' is rendered 'Renversé ? Laisse tomber : tu le redresses.' 'Laisse tomber' reads idiomatically as 'never mind / forget it', and 'Renversé ?' (once tipped over) moves the condition to after the fall, so the instruction not to catch the falling shake-drawer (hands near the swinging bob and arch) is lost: an instruction turned into a remark, condition re-ordered. Fix: 'S'il bascule, laisse-le tomber ; tu le redresses.' (keep 'Il ne le soulève jamais', 'La ficelle ne passe jamais autour d'un cou' as they are)."
+ ],
+ "non_blocking": [],
+ "judged_hash": "1a4e8490d4eb2c1b94942da99c88a0ee3d671208601469a282385cd4e1e81d71",
+ "pages_viewed": [
+  "dist/fr-FR/preview/PL-1/page-1.png",
+  "dist/fr-FR/preview/PL-1/page-2.png",
+  "dist/fr-FR/preview/PL-1/page-3.png",
+  "dist/fr-FR/preview/PL-1/page-4.png",
+  "dist/fr-FR/preview/PL-1/page-5.png",
+  "dist/fr-FR/preview/PL-1/page-6.png",
+  "dist/fr-FR/preview/PL-1/page-7.png",
+  "dist/fr-FR/preview/PL-1/page-8.png",
+  "dist/fr-FR/preview/PL-1/page-9.png",
+  "dist/fr-FR/preview/PL-1/page-10.png",
+  "dist/fr-FR/preview/PL-1/page-11.png",
+  "dist/fr-FR/preview/PL-1/page-12.png",
+  "dist/fr-FR/preview/PL-1/page-13.png",
+  "dist/fr-FR/preview/PL-1/page-14.png"
+ ]
+}

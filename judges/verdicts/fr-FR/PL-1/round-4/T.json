@@ -1,0 +1,38 @@
+{
+ "judge": "T",
+ "item": "PL-1",
+ "locale": "fr-FR",
+ "round": 4,
+ "judged_hash": "c00d7f9ab81a18dcdfe16f5199d084de0d820db8e4cdf1c8e4a1f82a25696a9b",
+ "score": 2,
+ "evidence": [
+  "Coverage: pages viewed dist/fr-FR/preview/PL-1/page-1.png to page-14.png (each opened as an image); units compared: every safety, stop, hold, keep, adult and page-2/3 unit of locales/fr/PL-1.yaml against its English src; about 60 units incl. every page-2 para and every comic gloss on pages 4-6, 11-12",
+  "Automatic fail: a safety sentence is weaker (s.p09.12) and 'coins' is rendered with the glossary word for 'part' (T2 term clash)",
+  "Glosses under panels on pages 4, 5, 6, 11, 12 present, speakers named, normal weight (T5, T6 hold)",
+  "s.p14.14 decimal-point note is a false positive (NOTICE.md)"
+ ],
+ "blocking_fixes": [
+  "s.p09.12, page 9, troubleshooting box, critical (safety, weaker): English 'Shake a little faster and stay between the marks.' -> target 'Secoue un peu plus vite.' The restriction 'stay between the marks' (the tape marks that bound the base's movement) is dropped. Fix: 'Secoue un peu plus vite et reste entre les repères.'",
+  "s.p07.02, s.p09.02, s.p10.05 (pages 7, 9, 10 safety lines) and s.p03.08, s.p09.12 ('recompte les pièces'), critical (safety, named object generalised): English 'The coins stay inside the bob' -> target 'Les pièces restent dans le pendule'. In this booklet 'pièce' is the glossary term for 'part' (glossary.csv part,pièce) and is used for printed parts on the same pages ('une pièce se fissure'), so the named object 'coins' becomes ambiguous; page 14 (s.p14.07) already says 'pièces de monnaie'. Fix: 'Les pièces de monnaie restent dans le pendule' and 'recompte les pièces de monnaie' in every listed unit."
+ ],
+ "non_blocking": [
+  "s.p09.12 also drops 'Watch the bob:' (minor T1)",
+  "s.p03.04/s.p03.11 condensed into noun fragments ('Table dégagée, en intérieur') - minor T3"
+ ],
+ "pages_viewed": [
+  "dist/fr-FR/preview/PL-1/page-1.png",
+  "dist/fr-FR/preview/PL-1/page-2.png",
+  "dist/fr-FR/preview/PL-1/page-3.png",
+  "dist/fr-FR/preview/PL-1/page-4.png",
+  "dist/fr-FR/preview/PL-1/page-5.png",
+  "dist/fr-FR/preview/PL-1/page-6.png",
+  "dist/fr-FR/preview/PL-1/page-7.png",
+  "dist/fr-FR/preview/PL-1/page-8.png",
+  "dist/fr-FR/preview/PL-1/page-9.png",
+  "dist/fr-FR/preview/PL-1/page-10.png",
+  "dist/fr-FR/preview/PL-1/page-11.png",
+  "dist/fr-FR/preview/PL-1/page-12.png",
+  "dist/fr-FR/preview/PL-1/page-13.png",
+  "dist/fr-FR/preview/PL-1/page-14.png"
+ ]
+}

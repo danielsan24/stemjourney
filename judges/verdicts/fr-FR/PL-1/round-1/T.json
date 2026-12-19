@@ -1,0 +1,28 @@
+{
+ "judge": "T",
+ "item": "PL-1",
+ "locale": "fr-FR",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Coverage: viewed as images dist/fr-FR/preview/PL-1/page-1.png to page-14.png; compared locales/fr/PL-1.yaml tgt against locales/_catalog/PL-1.yaml src (all 206 units listed with src). Sample >40 units: every para on pages 2-3 (s.p02.02-s.p03.13), every step s.p07.03-s.p09.08 and s.p09.09, s.p10.*, every comic unit c.p01-c.p20 and fig labels.",
+  "T1: units otherwise faithful; numbers (50 g, 50 cm, 2 cm, 3 s, 3/s, 10-30 mm, 14 in 10 s) kept. Automatic fail: s.p03.07 'never' lost; s.p03.03/s.p14.08 'child-safe' lost.",
+  "T5 cover test pages 4-6, 11-12 (images): lines under the panels tell the story alone (fan vs wind, guesses, strip A zigzag, B straight, fan box it was, secret note); every instruction/quantity on pages 2-3, 6-10, 13-14 is French.",
+  "T6: every bubble and caption of pages 4-6, 11-12 has its line under the same panel, in reading order, speaker named in bold, body size, not grey, not italic.",
+  "T7: no overflow on any page; figure labels French and inside their boxes, except the pipe on page 7. Labels 'petite'/'grande' (p14) and 'prévu :'/'vu :' (p10) are short but read correctly in context.",
+  "T4: decimal comma (2,1 h), « » quotes with spaces, ':' as division sign (p10 'ton nombre : 10'), A4/Letter kept, no brands."
+ ],
+ "blocking_fixes": [
+  "s.p03.07, page 3, critical: 'Never lift it.' became 'sans le soulever' inside a description of what the child does; the restricting word 'never' and the instruction are lost (target: 'L'enfant tient le socle aux deux poignées de bout et le déplace sur la table entre les repères de ruban, sans le soulever.'). Fix: restore a separate rule sentence with 'jamais', e.g. '... entre les repères de ruban. Il ne le soulève jamais.'",
+  "s.p03.03 and s.p14.08, pages 3 and 14, critical: 'child-safe scissors' became 'ciseaux d'enfant'; the safety qualifier is dropped. Fix: 'ciseaux à bouts ronds pour enfant' (or 'ciseaux de sécurité pour enfant') in both units, and in s.p14.08 keep 'peut' ('un enfant de 9–12 peut utiliser ..., avec l'adulte').",
+  "fig.step-1.1, page 7, minor (T7): the figure label prints a literal pipe, 'traits d'accroche|vers toi'. Fix: make the pipe a line break as in the other two-line labels (or write 'traits d'accroche vers toi')."
+ ],
+ "non_blocking": [
+  "glossary.csv term.bob fr = 'poids' (proposed); the booklet uses 'pendule' throughout. Consistent inside the booklet; align the glossary or the text.",
+  "ww.role.rosa / fig.whoswho.4 'voisin(e)' under Signor Aldo and Signora Rosa (page 2): use 'voisin' for Aldo and 'voisine' for Rosa if the layout allows.",
+  "c.p11.mira.2 'Rapide, c'est plus fort' : 'fort' reads as 'strong' as much as 'loud'; 'plus bruyant' would keep Mira's (wrong) reason clear.",
+  "s.p03.07 'Laisse tomber' reads as the idiom 'forget it'; 'Laisse-le tomber'.",
+  "s.p09.07 'une main en 5 secondes' is compressed from 'about a hand's width, as you count to 5'; 'environ une largeur de main, le temps de compter jusqu'à 5' as in s.p08.06."
+ ],
+ "judged_hash": "e66f4fbb79a3c33b3ef22e366ec87c5aab09ee1f5f241d9ef2843570b01d5aa0"
+}

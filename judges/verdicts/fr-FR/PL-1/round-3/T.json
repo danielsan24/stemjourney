@@ -1,0 +1,44 @@
+{
+ "judge": "T",
+ "item": "PL-1",
+ "locale": "fr-FR",
+ "round": 3,
+ "score": 3,
+ "evidence": [
+  "Coverage: pages 1-14 viewed (page-1.png..page-14.png); 70+ units compared: every para on pages 2-3 (s.p02.02-09, s.p03.01-13), every step s.p07.03-09, s.p08.04-10, s.p09.03-09, s.p10.02-12, all comic units c.p01-c.p20, figure labels fig.step-*, fig.bom-*, fig.cards-*, fig.find-table-*, fig.facts-*, whoswho.",
+  "T1: numbers, conditions and actors kept throughout; s.p09.07 compresses 'It goes about a hand's width, as you count to 5' to 'une main en 5 secondes' (unclear, see non-blocking).",
+  "T2: 'adulte', 'feutre', 'élastique', 'ruban adhésif' as glossary; 'pendule' and 'dessine-secousses' used consistently in figure, step and explanation.",
+  "T4: decimal comma (2,1 h), division ':' (s.p10.09), « » quotes, no brand names; 'Letter' paper name kept.",
+  "T5: with bubbles covered, glosses under panels pages 4-6 and 11-12 tell the story; all instructions, quantities and warnings in French.",
+  "T6: every bubble and caption glossed under its panel, speaker named, same size, not grey/italic (pages 4, 5, 6, 11, 12).",
+  "T7: no overflow; figure labels French and inside their boxes (p7 'traits d'accroche vers toi', 'guide-papier', 'la pointe touche juste', 'immobile'; p10 table; p14 'petite'/'grande').",
+  "Automatic fail: s.p03.07 safety sentence weakened (see blocking)."
+ ],
+ "blocking_fixes": [
+  "s.p03.07, page 3, critical (T automatic fail): 'If it tips, let it fall; you stand it up.' is rendered 'Renversé ? Laisse tomber : tu le redresses.' 'Laisse tomber' reads idiomatically as 'never mind / forget it', and 'Renversé ?' (once tipped over) moves the condition to after the fall, so the instruction not to catch the falling shake-drawer (hands near the swinging bob and arch) is lost: an instruction turned into a remark, condition re-ordered. Fix: 'S'il bascule, laisse-le tomber ; tu le redresses.' (keep 'Il ne le soulève jamais', 'La ficelle ne passe jamais autour d'un cou' as they are)."
+ ],
+ "non_blocking": [
+  "s.p09.07 p9 minor T1/T7: 'une main en 5 secondes' loses 'a hand's width'; suggest 'Elle avance d'environ une largeur de main, le temps de compter jusqu'à 5.' as in s.p08.06.",
+  "p6 Teo gloss and p9 step 15: colon wraps to line start ('prévision\\n:', 'lentement\\n:'); use a no-break space before ':' (T4 minor).",
+  "p3 s.p03.10: 'Vas-y' breaks across lines as 'Vas-/y'; use a non-breaking hyphen.",
+  "'hors de sous l'arche' (s.p03.07, 08.02, 09.02, 10.05, 14.07) is stiff; 'les doigts ne passent jamais sous l'arche' would read naturally — only if every occurrence keeps the same restriction.",
+  "glossary term.bob fr 'poids' (proposed) vs 'pendule' used here; record pl1.bob fr = pendule."
+ ],
+ "judged_hash": "1a4e8490d4eb2c1b94942da99c88a0ee3d671208601469a282385cd4e1e81d71",
+ "pages_viewed": [
+  "dist/fr-FR/preview/PL-1/page-1.png",
+  "dist/fr-FR/preview/PL-1/page-2.png",
+  "dist/fr-FR/preview/PL-1/page-3.png",
+  "dist/fr-FR/preview/PL-1/page-4.png",
+  "dist/fr-FR/preview/PL-1/page-5.png",
+  "dist/fr-FR/preview/PL-1/page-6.png",
+  "dist/fr-FR/preview/PL-1/page-7.png",
+  "dist/fr-FR/preview/PL-1/page-8.png",
+  "dist/fr-FR/preview/PL-1/page-9.png",
+  "dist/fr-FR/preview/PL-1/page-10.png",
+  "dist/fr-FR/preview/PL-1/page-11.png",
+  "dist/fr-FR/preview/PL-1/page-12.png",
+  "dist/fr-FR/preview/PL-1/page-13.png",
+  "dist/fr-FR/preview/PL-1/page-14.png"
+ ]
+}
