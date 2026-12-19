@@ -1,0 +1,39 @@
+{
+ "judge": "T",
+ "item": "LO-1",
+ "locale": "es-ES",
+ "round": 1,
+ "score": 2,
+ "evidence": [
+  "Coverage: pages viewed page-1.png to page-14.png (dist/es-ES/preview/LO-1/), every one as an image; English dist/pdf-a4/LO-1.pdf compared page by page; units compared: all page 2–3 paras, every comic unit (pages 4–6, 11–12), steps and boxes on pages 7–10, 13–14 (well over 40).",
+  "T6: every bubble and caption has its line under the panel, in reading order, speaker named, body size, not grey or italic (page-4/5/6/11/12.png). T5: the lines alone tell pages 4–5 and 11–12.",
+  "T4: decimal comma (1,6 h; 0,5 h), «» quotes, vosotros ('Habéis leído') as es-ES.",
+  "T1 automatic fail: s.p07.11 drops the actor of a safety/printing instruction (see blocking)."
+ ],
+ "blocking_fixes": [
+  "s.p07.11, page 7, critical (safety): the English names the actor for a reprint — 'Ask a grown-up; before the next session the grown-up prints the inner disc S.' Target: '¿Clics muy duros para tu dedo? Pide a un adulto: antes de la próxima sesión imprime el disco interior S.' The subject 'the grown-up' is dropped; in a child-facing line 'imprime' reads as a tú imperative to the child, so a printing (grown-up-only) task is given to the child. Fix: 'Pide a un adulto: antes de la próxima sesión el adulto imprime el disco interior S.'"
+ ],
+ "non_blocking": [
+  "s.p13 (page 13), minor T3: 'Mira: P muestra S.' — 'Mira' is also a character's name and reads as a speaker tag; use 'Fíjate: P muestra S.'",
+  "s.p07 step 1 (page 7), minor T1: 'Lay the outer disc flat on the table' → 'Pon el disco exterior plano' drops 'on the table'; 'Pon el disco exterior plano en la mesa, letras arriba.'",
+  "s.p11 (page 11), minor T3: 'Así la palabra queda con otra grafía sin sentido' is stiff; e.g. 'Así la palabra se escribe de otra forma, sin sentido.'",
+  "s.p13 (page 13), minor T3: 'Cada letra retrocede y vuelve la palabra' — 'y la palabra vuelve' reads more naturally."
+ ],
+ "judged_hash": "a77d98039d96ec177035e9e543beb54433c404fa5f73ab72675e5a8407420778",
+ "pages_viewed": [
+  "dist/es-ES/preview/LO-1/page-1.png",
+  "dist/es-ES/preview/LO-1/page-2.png",
+  "dist/es-ES/preview/LO-1/page-3.png",
+  "dist/es-ES/preview/LO-1/page-4.png",
+  "dist/es-ES/preview/LO-1/page-5.png",
+  "dist/es-ES/preview/LO-1/page-6.png",
+  "dist/es-ES/preview/LO-1/page-7.png",
+  "dist/es-ES/preview/LO-1/page-8.png",
+  "dist/es-ES/preview/LO-1/page-9.png",
+  "dist/es-ES/preview/LO-1/page-10.png",
+  "dist/es-ES/preview/LO-1/page-11.png",
+  "dist/es-ES/preview/LO-1/page-12.png",
+  "dist/es-ES/preview/LO-1/page-13.png",
+  "dist/es-ES/preview/LO-1/page-14.png"
+ ]
+}
