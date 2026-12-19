@@ -1,0 +1,37 @@
+{
+ "judge": "T",
+ "item": "LO-2",
+ "locale": "de-DE",
+ "round": 1,
+ "judged_hash": "9b28aecdba0021176e9a2e441e83d0c4e52ad86ddfdb1383f491357aabfc1177",
+ "score": 2,
+ "evidence": [
+  "Coverage: pages viewed page-1.png to page-14.png; units compared: all page-2/3 paras, all comic bubbles and captions (pages 4-6, 11-12), steps 1-15, troubleshooting boxes, pages 10, 13, 14 (more than 40 units) against locales/_catalog/LO-2.yaml and dist/pdf-a4/LO-2.pdf.",
+  "Glosses (T6): every bubble and caption on pages 4, 5, 6, 11, 12 has its German line under the panel, in reading order, speaker named, regular weight; cover test (T5) holds: the German lines alone tell the story.",
+  "T4: decimal comma '1,6 h', German quotes „…“, no brand names.",
+  "Automatic fail: page-3.png s.p03.03 weakens a safety sentence (supervised person dropped)."
+ ],
+ "blocking_fixes": [
+  "s.p03.03, page 3, critical: English 'Stay with your child for the whole session. A grown-up stays with the child at every step.' is rendered 'Bleib die ganze Sitzung dabei. Ein Erwachsener bleibt bei jedem Schritt.' Both sentences drop the person supervised ('with your child' / 'with the child'): the supervision sentence no longer names whom the grown-up stays with (rule: drops the named object). Fix: 'Bleib die ganze Sitzung bei deinem Kind. Ein Erwachsener bleibt bei jedem Schritt beim Kind.'"
+ ],
+ "non_blocking": [
+  "s.p10.14, page 10, minor T3: 'kopfüber' (head first) for 'upside down'; use 'auf dem Kopf gedruckt' or 'steht auf dem Kopf'.",
+  "s.p11/s.p13 'Jedes Rad wechselt einmal bei zwei Wechseln des Rads davor', minor T3: stiff; e.g. 'Jedes Rad wechselt einmal, während das Rad davor zweimal wechselt.'"
+ ],
+ "pages_viewed": [
+  "dist/de-DE/preview/LO-2/page-1.png",
+  "dist/de-DE/preview/LO-2/page-2.png",
+  "dist/de-DE/preview/LO-2/page-3.png",
+  "dist/de-DE/preview/LO-2/page-4.png",
+  "dist/de-DE/preview/LO-2/page-5.png",
+  "dist/de-DE/preview/LO-2/page-6.png",
+  "dist/de-DE/preview/LO-2/page-7.png",
+  "dist/de-DE/preview/LO-2/page-8.png",
+  "dist/de-DE/preview/LO-2/page-9.png",
+  "dist/de-DE/preview/LO-2/page-10.png",
+  "dist/de-DE/preview/LO-2/page-11.png",
+  "dist/de-DE/preview/LO-2/page-12.png",
+  "dist/de-DE/preview/LO-2/page-13.png",
+  "dist/de-DE/preview/LO-2/page-14.png"
+ ]
+}
