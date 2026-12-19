@@ -1,0 +1,40 @@
+{
+ "judge": "T",
+ "item": "CH-2",
+ "locale": "de-DE",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Coverage: pages viewed page-1.png to page-14.png; units compared: all paras on pages 2–3 (s.p02.02–09, s.p03.02–13), all comic glosses on pages 4–6, 11–12, s.p07–s.p10 steps and boxes, s.p13.*, s.p14.* (well over 40 units).",
+  "s.p03.13 page-3.png: 'Ask, don't tell' paragraph loses content: 'don't take over' dropped; 'Which colour is highest now?' dropped; 'Did you change your mind? What on the strips made you change it?' reduced to 'Was hat dich umdenken lassen?'; no note field explains it.",
+  "page-10.png: the guess row label reads 'My guess:' in English; no unit in locales/de/CH-2.yaml covers it.",
+  "Glosses (T6) on pages 4–6, 11–12 present under each panel, speaker named, same size, not grey/italic; cover test (T5) holds for pages 4–5 and 11–12.",
+  "T4: decimal comma '0,75', '1,9 h', German quotes „…“, ratio ':' used for division: matches locales.yaml. Credit line s.p14.09 has no decimal (build note is a false positive).",
+  "T3 minor: spoken Präteritum sounds stiff in German bubbles: 'Ich malte sie als Dank' (c.p12), 'Was geschah mit dem Punkt?' (s.p03.13); 'Pia: … Pia: …' repeated speaker labels on page 5."
+ ],
+ "blocking_fixes": [
+  "s.p03.13 page 3, major (T1 omission): restore the lost content: 'Lass das Kind aufbauen und beobachten; übernimm nicht.' and in the wait 'Was bewegt sich zuerst? Welche Farbe ist jetzt am höchsten?' and after the strips 'Hast du deine Meinung geändert? Was auf den Streifen hat dich umdenken lassen?'",
+  "page 10 guess row label, major (T5: text left in English): 'My guess:' must read 'Meine Vermutung:'; add the unit to the language file / catalog so it is translated."
+ ],
+ "non_blocking": [
+  "T3: prefer Perfekt in speech: 'Ich habe sie als Dank gemalt', 'Was ist mit dem Punkt passiert?'.",
+  "page 5: merge 'Pia: Ein Streifen für jeden Stift. Und der Notiz-Streifen.' if the layout allows one speaker label."
+ ],
+ "judged_hash": "e17f6420ed111b576640cccdfcc4d6a04a77942d6fb6d6f14902a837af06285b",
+ "pages_viewed": [
+  "dist/de-DE/preview/CH-2/page-1.png",
+  "dist/de-DE/preview/CH-2/page-2.png",
+  "dist/de-DE/preview/CH-2/page-3.png",
+  "dist/de-DE/preview/CH-2/page-4.png",
+  "dist/de-DE/preview/CH-2/page-5.png",
+  "dist/de-DE/preview/CH-2/page-6.png",
+  "dist/de-DE/preview/CH-2/page-7.png",
+  "dist/de-DE/preview/CH-2/page-8.png",
+  "dist/de-DE/preview/CH-2/page-9.png",
+  "dist/de-DE/preview/CH-2/page-10.png",
+  "dist/de-DE/preview/CH-2/page-11.png",
+  "dist/de-DE/preview/CH-2/page-12.png",
+  "dist/de-DE/preview/CH-2/page-13.png",
+  "dist/de-DE/preview/CH-2/page-14.png"
+ ]
+}
