@@ -1,0 +1,40 @@
+{
+ "judge": "T",
+ "item": "BI-4",
+ "locale": "es-ES",
+ "round": 1,
+ "judged_hash": "b3586d96d45483ec806635759fb08a909ec4ae82ed2c2f1ef4bf17c249dba336",
+ "pages_viewed": [
+  "dist/es-ES/preview/BI-4/page-1.png",
+  "dist/es-ES/preview/BI-4/page-2.png",
+  "dist/es-ES/preview/BI-4/page-3.png",
+  "dist/es-ES/preview/BI-4/page-4.png",
+  "dist/es-ES/preview/BI-4/page-5.png",
+  "dist/es-ES/preview/BI-4/page-6.png",
+  "dist/es-ES/preview/BI-4/page-7.png",
+  "dist/es-ES/preview/BI-4/page-8.png",
+  "dist/es-ES/preview/BI-4/page-9.png",
+  "dist/es-ES/preview/BI-4/page-10.png",
+  "dist/es-ES/preview/BI-4/page-11.png",
+  "dist/es-ES/preview/BI-4/page-12.png",
+  "dist/es-ES/preview/BI-4/page-13.png",
+  "dist/es-ES/preview/BI-4/page-14.png"
+ ],
+ "score": 3,
+ "evidence": [
+  "Coverage: pages viewed page-1..page-14.png; all 188 units compared (every para on pages 2-3, every comic unit c.*, all figure labels).",
+  "page-7.png step-1 and step-2 figures: both cup labels print '×1 copa' only; the ear cup and heart cup carry the same label (fig.step-1.1 tgt '×1 copa|del corazón' shows only its first line; fig.step-2.1 likewise). page-2.png BOM: fig.bom.1 and fig.bom.4 are both '×1 copa'.",
+  "fig.step-6.1 'T-shirt' rendered 'ropa' (clothes) on page-7.png.",
+  "Comics page-4,5,6,11,12: every bubble and caption has its gloss under the panel, speaker named, same size; cover test holds."
+ ],
+ "blocking_fixes": [
+  "fig.bom.1, fig.bom.4 (page 2) and fig.step-1.1, fig.step-2.1 (page 7) — major T2/T7: two different parts carry the identical label '×1 copa' on the image (the second line 'del corazón'/'del oído' of the step labels does not print). Fix: label them '×1 copa del corazón' and '×1 copa del oído' (short form 'copa corazón'/'copa oído' as in fig.step-2.2) so each fits on one line, and rebuild."
+ ],
+ "non_blocking": [
+  "fig.step-6.1 'ropa' → 'camiseta' (English 'T-shirt'), minor T1.",
+  "s.p02.04 drops '(if the tube is loose)' and '(write, or say it)' and 'plastic' from yoghurt pot: minor condensations; restore if space allows.",
+  "s.p03.13 drops \"don't take over\", 'in the kitchen' and 'Next week': minor T1 in a facilitation line; restore «no lo hagas por ella o él».",
+  "c.p12.fx 'Guess-then-Go!' has no gloss (empty tgt) on page-6.png; add «¡Adivina y ya!» under the panel.",
+  "s.p03.06 'sentaos' (vosotros) where the rest addresses one adult: 'que se siente y descanse'."
+ ]
+}

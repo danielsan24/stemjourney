@@ -1,0 +1,38 @@
+{
+ "judge": "F",
+ "item": "BI-4",
+ "locale": "es-ES",
+ "round": 2,
+ "score": 1,
+ "evidence": [
+  "Coverage: pages viewed page-1.png to page-14.png (each opened as an image); compared word by word against dist/pdf-a4/BI-4.pdf every page-2 sentence (s.p02.*), the Grown-up check on pp2-3, the warning blocks on pp7, 8, 9 and 14, and every stop/hold/cut/keep-away/adult-does line",
+  "page-2.png s.p02.04: EN 'plastic yoghurt pot (1, to keep the two cups)' -> ES 'vasito de yogur (1, para las copas)': the named object loses 'plastic' (glass yoghurt pots are common in Spain)",
+  "pp2-3 Grown-up check: printing adult-only, ventilated room, children away from printer; never a blade; adult cuts tube; who should not exercise; ears and tube; ask first / No es no, siempre; socks/boots; stop at once + medical help; not a medical tool; stop if cracked; under-3 out of reach; story railing/magnet wand; clean-up: all match",
+  "page-7.png, page-8.png warning blocks: match (Un adulto se queda contigo; un adulto la encaja otra vez; un adulto lo guarda)",
+  "page-9.png: stop/medical lines match; 'A grown-up stays with you' -> 'Un adulto está contigo' (stays -> is; see non_blocking); trouble box matches",
+  "page-14.png Try this too: every warning matches, including 'Máximo dos movimientos al día, 1 minuto cada uno' and 'fuera del alcance de los niños pequeños'"
+ ],
+ "blocking_fixes": [
+  "s.p02.04, page 2, critical (safety, named object generalised): 'vasito de yogur' drops 'plastic'. Fix: 'vasito de yogur de plástico (1, para guardar las dos copas)'"
+ ],
+ "non_blocking": [
+  "page 9 (block before step 12): 'Un adulto está contigo' -> 'Un adulto se queda contigo', as on pp7-8, to keep 'stays'"
+ ],
+ "judged_hash": "2d246aaf9cc602d77e8a16175c97df42d3b2b73e8c6b0248945413c9cd999c8a",
+ "pages_viewed": [
+  "dist/es-ES/preview/BI-4/page-1.png",
+  "dist/es-ES/preview/BI-4/page-2.png",
+  "dist/es-ES/preview/BI-4/page-3.png",
+  "dist/es-ES/preview/BI-4/page-4.png",
+  "dist/es-ES/preview/BI-4/page-5.png",
+  "dist/es-ES/preview/BI-4/page-6.png",
+  "dist/es-ES/preview/BI-4/page-7.png",
+  "dist/es-ES/preview/BI-4/page-8.png",
+  "dist/es-ES/preview/BI-4/page-9.png",
+  "dist/es-ES/preview/BI-4/page-10.png",
+  "dist/es-ES/preview/BI-4/page-11.png",
+  "dist/es-ES/preview/BI-4/page-12.png",
+  "dist/es-ES/preview/BI-4/page-13.png",
+  "dist/es-ES/preview/BI-4/page-14.png"
+ ]
+}
