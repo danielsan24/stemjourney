@@ -310,7 +310,8 @@ def regen_figs(wr, exp, ill, labels):
                 for f in fs:
                     keep[os.path.join(d, f)] = open(os.path.join(d, f), "rb").read()
             try:
-                c = subprocess.run([PY, os.path.join(cad, script[0])], cwd=ROOT, capture_output=True, text=True)
+                c = subprocess.run([PY, os.path.join(cad, script[0])], cwd=ROOT, capture_output=True, text=True,
+                                   env=dict(os.environ, PYTHONUTF8="1"))   # PL-2 prints non-ASCII; CI has no UTF-8 locale
             finally:
                 for f, b in keep.items():
                     if not os.path.exists(f) or open(f, "rb").read() != b:
