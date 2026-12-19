@@ -1,0 +1,42 @@
+{
+ "judge": "T",
+ "item": "LO-2",
+ "locale": "fr-FR",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Coverage: pages viewed as images: dist/fr-FR/preview/LO-2/page-1.png, dist/fr-FR/preview/LO-2/page-2.png, dist/fr-FR/preview/LO-2/page-3.png, dist/fr-FR/preview/LO-2/page-4.png, dist/fr-FR/preview/LO-2/page-5.png, dist/fr-FR/preview/LO-2/page-6.png, dist/fr-FR/preview/LO-2/page-7.png, dist/fr-FR/preview/LO-2/page-8.png, dist/fr-FR/preview/LO-2/page-9.png, dist/fr-FR/preview/LO-2/page-10.png, dist/fr-FR/preview/LO-2/page-11.png, dist/fr-FR/preview/LO-2/page-12.png, dist/fr-FR/preview/LO-2/page-13.png, dist/fr-FR/preview/LO-2/page-14.png; units compared: all 238 (every page-2/3 para, every comic caption/bubble, every figure label).",
+  "T1: no omission/number change found; s.p10.15, s.p11.03, s.p13.06 numbers match.",
+  "T2: glossary terms axe (pin), bouton (knob), prévision (guess), Devine d'abord !, l'adulte lit, Carnet, Affirmation/Preuves/Raisonnement, ruban adhésif, tour used consistently in figures, steps and science; planche à lentilles consistent with MA-3.",
+  "T4: decimal comma (1,6 h), « » quotes, spaces before : ; ? ! present.",
+  "T5: pages 4–5 and 11–12 lines under panels tell the story without the English bubbles.",
+  "T6: every bubble/caption glossed under its panel in reading order with speaker named, roman, not grey."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "pages 4 and 11 (gloss lines c.p04.teo, c.p15.pia.2): a lone '!' wraps onto its own line because the space before French '!' is breakable; use a narrow no-break space (U+202F) before ! ? : ;",
+  "page 1 facts row (fig.facts.4/5): '(estimations du modèle)à la maison' — the two facts touch with no gap",
+  "s.p08.06 page 8 step 9: 'chacune tournée jusqu'à 0 à la flèche : elle tombe' turns 'until 0 is at the arrow and it drops' into a stated result; prefer '… jusqu'à ce que le 0 soit à la flèche et qu'elle tombe'",
+  "s.p02.07 page 2: 'la veille 7 min (2 + 5)' drops the labels (clear the prints 2, test fit 5); prefer '(nettoyage 2, essai 5)'",
+  "s.p03.02 / s.p03.09 page 3: 'dedans' for 'indoors' is colloquial; 'à l'intérieur' reads more naturally",
+  "s.p13.02 page 13: 'sur ta carte' drops 'journey' (carte du voyage)",
+  "s.p14.09 page 14 'Retire une roue ?' vs page 8 'Tu retires une roue ?': align"
+ ],
+ "judged_hash": "57f48b81949eee1a93bb79449d0e4e212b8d0c4daf1ece45434aff2a6e172cf2",
+ "pages_viewed": [
+  "dist/fr-FR/preview/LO-2/page-1.png",
+  "dist/fr-FR/preview/LO-2/page-2.png",
+  "dist/fr-FR/preview/LO-2/page-3.png",
+  "dist/fr-FR/preview/LO-2/page-4.png",
+  "dist/fr-FR/preview/LO-2/page-5.png",
+  "dist/fr-FR/preview/LO-2/page-6.png",
+  "dist/fr-FR/preview/LO-2/page-7.png",
+  "dist/fr-FR/preview/LO-2/page-8.png",
+  "dist/fr-FR/preview/LO-2/page-9.png",
+  "dist/fr-FR/preview/LO-2/page-10.png",
+  "dist/fr-FR/preview/LO-2/page-11.png",
+  "dist/fr-FR/preview/LO-2/page-12.png",
+  "dist/fr-FR/preview/LO-2/page-13.png",
+  "dist/fr-FR/preview/LO-2/page-14.png"
+ ]
+}
