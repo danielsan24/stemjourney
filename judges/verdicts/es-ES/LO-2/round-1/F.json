@@ -1,0 +1,33 @@
+{
+ "judge": "F",
+ "item": "LO-2",
+ "locale": "es-ES",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Coverage: pages viewed 1-14 (page-1.png to page-14.png, every one as an image); units compared: all 238 units of locales/es/LO-2.yaml against the English src and dist/pdf-a4/LO-2.pdf",
+  "Safety sentences word by word: s.p02.06 matches; s.p02.08 matches (adults print, children away from running printer, ventilated room); s.p02.09 matches (solo con los dedos, nunca con cuchilla); s.p02.10 'never during it' matches; s.p03.03 matches; s.p03.04 'no hand is on the knob' -> 'quita la mano' CHANGED (see blocking); s.p03.05 matches; s.p03.06/s.p07.12/s.p09.09/s.p14.10 Stop-if matches; s.p03.07 matches (bin at once, out of reach, in its pot, 30 mm); s.p03.08 matches; s.p03.09 matches (solo con un adulto y lejos de la barandilla); s.p03.10 matches; s.p07.02/s.p08.02/s.p09.02/s.p14.09 matches; s.p07.10 matches (nunca empujes fuerte); s.p08.09 and s.p14.09 'No hand on the knob' -> 'no dejes ninguna mano en el pomo' matches; s.p14.12 matches; s.p14.14 'Never change the printed parts' matches.",
+  "page-3.png: Giro paragraph reads 'para la manivela y quita la mano del pomo'."
+ ],
+ "blocking_fixes": [
+  "s.p03.04, page 3 (Control del adulto (cont.), 'Giro'), critical: EN 'Before a wheel is lifted, the crank stops and no hand is on the knob.' ES 'Antes de sacar una rueda, para la manivela y quita la mano del pomo.' The restricting word 'no' (no hand, neither the child's nor the adult's) became 'la mano' (the hand): weaker under the JUDGES_L10N 'weaker' rule. Fix: 'Antes de sacar una rueda, para la manivela y que ninguna mano quede en el pomo.' (as on pages 8 and 14: 'no dejes ninguna mano en el pomo')."
+ ],
+ "non_blocking": [],
+ "judged_hash": "6f38e3e2afa57e9b9d8398b54209b602fa0af8a18bde63bf1a80bb5c4d051cd0",
+ "pages_viewed": [
+  "dist/es-ES/preview/LO-2/page-1.png",
+  "dist/es-ES/preview/LO-2/page-2.png",
+  "dist/es-ES/preview/LO-2/page-3.png",
+  "dist/es-ES/preview/LO-2/page-4.png",
+  "dist/es-ES/preview/LO-2/page-5.png",
+  "dist/es-ES/preview/LO-2/page-6.png",
+  "dist/es-ES/preview/LO-2/page-7.png",
+  "dist/es-ES/preview/LO-2/page-8.png",
+  "dist/es-ES/preview/LO-2/page-9.png",
+  "dist/es-ES/preview/LO-2/page-10.png",
+  "dist/es-ES/preview/LO-2/page-11.png",
+  "dist/es-ES/preview/LO-2/page-12.png",
+  "dist/es-ES/preview/LO-2/page-13.png",
+  "dist/es-ES/preview/LO-2/page-14.png"
+ ]
+}
