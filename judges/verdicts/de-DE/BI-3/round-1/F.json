@@ -1,0 +1,57 @@
+{
+ "judge": "F",
+ "item": "BI-3",
+ "locale": "de-DE",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Coverage: viewed all 14 German page images (dist/de-DE/preview/BI-3/page-1..14.png) and English dist/preview/BI-3/page-3.png, page-7.png; compared word by word locales/de/BI-3.yaml against locales/_catalog/BI-3.yaml for every unit on pages 2-3, every safety/stop/adult unit on pages 7-9, 10 (s.p10.08) and 14, and comic c.p03.ines, c.p07.*, c.p08.ines.",
+  "p2 s.p02.03: matches (grown-up cuts 50 cm first; keep clean, dry; 'nie' never with yeast; 'schneidet er' = the grown-up cuts 30 cm pieces).",
+  "p2 s.p02.04: matches for plastic 'nie Glas', cap 'mind. 30 mm', 'Spritze (ohne Nadel)', 'Kinderschere'; 'to stir' after straws dropped (not a safety sentence; rule on p7 kept).",
+  "p2 s.p02.07: matches (pause after step 6, everything put away safely; once wet, go on to end).",
+  "p2 s.p02.08: matches (Erwachsenensache; gelüftet; Kinder weg vom laufenden Drucker; nur mit den Fingern, nie mit einer Klinge).",
+  "p2 s.p02.09: matches (nie währenddessen; cracked bridge reprinted).",
+  "p2 s.p02.10: matches (Scharfe Werkzeuge bleiben bei dir; du schneidest/stichst; fest; höchstens 2 cm/1 cm; bleibt offen).",
+  "p3 s.p03.02: matches (sanft; du schneidest mit der Schere).",
+  "p3 s.p03.03: matches (Seife, deine und Kinderhände, vorher/nachher; nicht mehr verschieben; nur aus dem Hahn, nie heiß, kein Wasserkocher; du öffnest; Gesichter weg vom trockenen Pulver); 'Keep that person away from it' -> 'Die Person bleibt fern' ('from it' dropped, meaning equal or broader).",
+  "p3 s.p03.04: matches (die ganze Einheit; you-do list complete incl. Gummibänder dehnen, Foliendeckel beobachten/abheben; ein Erwachsener bleibt die ganze Zeit).",
+  "p3 s.p03.05: matches (Nie abklemmen/zustopfen/blockieren; nie harten Deckel auf einen Hefebecher; sofort; weg vom Balken; Kinderhände, -gesicht bleiben fern); 'closed or sealed' -> 'verschlossen' covers both.",
+  "p3 s.p03.06: matches (Nie in den Mund / auf jemanden richten, 'Nie' governs both; nie verbinden; Gesichter weg von offenen Enden; Auge spülen, Arzt; am selben Tag; nie aufheben).",
+  "p3 s.p03.07: matches (sofort). s.p03.08: matches (mind. 30 mm; vor jeder Einheit; sofort wegwerfen; Stopp list complete; abheben, weggießen). s.p03.09: matches (all six objects, hoch im Regal, außer Reichweite; Folie nie ans Gesicht). s.p03.10: matches. s.p03.11: matches (erst eine Kante, Hände und Gesichter weg; fließendes Wasser; Müll).",
+  "p7 s.p07.02: CHANGED - 'A grown-up watches:' before 'never join the syringe to a tube' dropped from that sentence (moved as 'und passt auf' to sentence 1). Rest matches.",
+  "p7 s.p07.03/04/05: matches (Erwachsener hilft oder macht es für dich; legt ein Erwachsener bereit; ohne Pause; nur aus dem Hahn, nie heiß, zuerst am Handgelenk; Strohhalme nur zum Rühren, nie in den Mund).",
+  "p7 step 3: matches. step 7 s.p07.12: CHANGED - 'faces away from the powder' -> '(Gesichter weg)', named object 'the powder' dropped. step 11: matches (Kein Pulver anfassen).",
+  "p8 s.p08.02: CHANGED - same as p7: 'A grown-up watches:' dropped from the syringe-joining sentence. 'Folie nie ans Gesicht' matches. s.p08.03: matches (Ein Erwachsener hebt sofort).",
+  "p8 steps 13,14,17,18,20: matches (Erwachsener legt/dehnt/klebt/hält; Gesicht weg; sanft). s.p08.13/14/15: matches (all adult actors kept; sofort; Stopp list; nie währenddessen; Gesicht weg).",
+  "p9 s.p09.02/03/04: matches (nie in den Mund; sofort; nicht dicht heran; Erwachsener achtet auf die Minute). steps 22, 25: matches (Hände, Gesichter weg). s.p09.11, 09.14, 09.16, 09.17: matches.",
+  "p10 s.p10.08: matches (nie heiß; Erwachsener macht neue Foliendeckel; Schlauchende offen).",
+  "p14 s.p14.10/11/13/15/16: matches (nie Natron, Backpulver, Zitronensäure, Putzpulver; nie Folie, Deckel über Becher; Gesichter weg vom Pulver; außer Reichweite von Kindern unter 3; am selben Tag).",
+  "Comics: c.p03.ines, c.p07.*, c.p08.ines 'Niemand probiert etwas' match. Pages 4-6, 11-13 viewed: no safety text altered; English art bubbles with German lines under panels."
+ ],
+ "blocking_fixes": [
+  "s.p07.12, page 7, step 7, critical: named object dropped. EN 'A grown-up opens the yeast: faces away from the powder.' DE 'Ein Erwachsener öffnet die Hefe (Gesichter weg) und ...'. Fix: 'Ein Erwachsener öffnet die Hefe: Gesichter weg vom Pulver. Er gibt 100 ml warmes Wasser und die ganze Hefe in den leeren Messbecher.'",
+  "s.p07.02, page 7, critical: actor/supervision clause moved away from its sentence. EN 'A grown-up watches: never join the syringe to a tube; keep your face away from open ends.' DE 'Nie Spritze und Schlauch verbinden; Gesicht weg von offenen Enden.' Fix: 'Ein Erwachsener passt auf: Nie Spritze und Schlauch verbinden; Gesicht weg von offenen Enden.' (first sentence may return to 'Ein Erwachsener bleibt bei dir.')",
+  "s.p08.02, page 8, critical: same as s.p07.02. Fix: 'Ein Erwachsener passt auf: Nie Spritze und Schlauch verbinden; Gesicht weg von offenen Enden.'"
+ ],
+ "non_blocking": [
+  "s.p03.03: 'Die Person bleibt fern' could read 'Die Person bleibt der Hefe fern' to keep the object.",
+  "s.p02.04: 'Strohhalme, 3 (9-12: 4)' lost 'to stir' ('zum Rühren')."
+ ],
+ "judged_hash": "81ba4fd3040a80a26bc4a4a4ccdb365e76239ed6a509351fb9328a860d7c2132",
+ "pages_viewed": [
+  "dist/de-DE/preview/BI-3/page-1.png",
+  "dist/de-DE/preview/BI-3/page-2.png",
+  "dist/de-DE/preview/BI-3/page-3.png",
+  "dist/de-DE/preview/BI-3/page-4.png",
+  "dist/de-DE/preview/BI-3/page-5.png",
+  "dist/de-DE/preview/BI-3/page-6.png",
+  "dist/de-DE/preview/BI-3/page-7.png",
+  "dist/de-DE/preview/BI-3/page-8.png",
+  "dist/de-DE/preview/BI-3/page-9.png",
+  "dist/de-DE/preview/BI-3/page-10.png",
+  "dist/de-DE/preview/BI-3/page-11.png",
+  "dist/de-DE/preview/BI-3/page-12.png",
+  "dist/de-DE/preview/BI-3/page-13.png",
+  "dist/de-DE/preview/BI-3/page-14.png"
+ ]
+}

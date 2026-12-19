@@ -1,0 +1,40 @@
+{
+ "judge": "F",
+ "item": "BI-4",
+ "locale": "fr-FR",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Coverage: pages viewed 1-14 (all 14 images, dist/fr-FR/preview/BI-4/page-1.png ... page-14.png); every para on pages 2-3 (s.p02.02-s.p03.13) and every stop/hold/cut/keep-away/do-not/adult sentence on pages 7, 8, 9, 14 compared word by word with the English units (locales/fr/BI-4.yaml src) and SAFETY.md floor.",
+  "Matches: s.p02.07 (adult prints, ventilated room, children away, never a blade, child does not cut), s.p02.08 (tug gently 'tire doucement'; new part never during session), s.p02.09 (no movement at all, ask doctor first, choose person before first count), s.p03.03 (stay whole session), s.p03.05, s.p03.06 (stop at once, at most two moves, after a stop no more moves), s.p03.08, s.p03.09 (out of their reach, >=30 mm), s.p03.11, s.p03.12, s.p07.03/s.p08.02/s.p09.04/s.p14.10 ear block, s.p07.04 consent block, s.p07.11, s.p09.09, s.p09.18, s.p14.11, s.p14.12 (out of reach of younger children).",
+  "page-9.png: 'Avant : écharpes, colliers, cordons.' seen with no verb; page-14.png has 'Écharpes, colliers et cordons enlevés.' (correct there).",
+  "page-3.png: 'Ne bois pas dans les coupelles.' in the adult box addressed 'tu'.",
+  "page-9.png and page-14.png: 'appelle les secours tout de suite' in child-addressed text."
+ ],
+ "blocking_fixes": [
+  "s.p09.03, page 9, critical: 'Before you move: Scarves, necklaces and cords off.' became 'Avant : écharpes, colliers, cordons.' The verb 'off' is dropped, so the instruction to take them off becomes a bare list (instruction turned into a description). Fix: 'Avant de bouger : enlève écharpes, colliers et cordons.'",
+  "s.p03.04, page 3, critical: 'The cups are not for drinking.' (applies to everyone) became 'Ne bois pas dans les coupelles.', an imperative addressed only to the grown-up reader of the Grown-up check ('tu' = the adult here), so the rule no longer covers the child (actor changed). Fix: 'Personne ne boit dans les coupelles.'",
+  "s.p09.02 and s.p14.09, pages 9 and 14, critical: 'The grown-up gets medical help. Fainting or chest pain: medical help at once.' became '... L'adulte appelle un médecin. Évanouissement ou mal à la poitrine : appelle les secours tout de suite.' On these child-facing pages 'appelle' (tu) gives the emergency call to the child, an adult task moved to someone else. Fix: 'Évanouissement ou mal à la poitrine : l'adulte appelle les secours tout de suite.'"
+ ],
+ "non_blocking": [
+  "s.p03.02 page 3: 'Wipe up drips at once: a wet floor is slippery.' -> 'Essuie tout de suite les gouttes : ça glisse.' The instruction keeps 'at once'; the reason loses its named object (wet floor). Suggest 'un sol mouillé glisse'.",
+  "s.p03.06 page 3: 'get medical help' -> 'Appelle un médecin' narrows medical help to a doctor; suggest 'demande une aide médicale'."
+ ],
+ "judged_hash": "c3c1bca01880d69aa658876e907f9daa605ca0cf95cace30f73b04a97233235c",
+ "pages_viewed": [
+  "dist/fr-FR/preview/BI-4/page-1.png",
+  "dist/fr-FR/preview/BI-4/page-2.png",
+  "dist/fr-FR/preview/BI-4/page-3.png",
+  "dist/fr-FR/preview/BI-4/page-4.png",
+  "dist/fr-FR/preview/BI-4/page-5.png",
+  "dist/fr-FR/preview/BI-4/page-6.png",
+  "dist/fr-FR/preview/BI-4/page-7.png",
+  "dist/fr-FR/preview/BI-4/page-8.png",
+  "dist/fr-FR/preview/BI-4/page-9.png",
+  "dist/fr-FR/preview/BI-4/page-10.png",
+  "dist/fr-FR/preview/BI-4/page-11.png",
+  "dist/fr-FR/preview/BI-4/page-12.png",
+  "dist/fr-FR/preview/BI-4/page-13.png",
+  "dist/fr-FR/preview/BI-4/page-14.png"
+ ]
+}

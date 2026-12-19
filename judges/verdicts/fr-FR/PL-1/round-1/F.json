@@ -1,0 +1,36 @@
+{
+ "judge": "F",
+ "item": "PL-1",
+ "locale": "fr-FR",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Coverage: viewed as images dist/fr-FR/preview/PL-1/page-1.png to page-14.png; compared locales/fr/PL-1.yaml tgt against locales/_catalog/PL-1.yaml src (all 206 units listed with src).",
+  "Word-by-word, page 2: s.p02.02 sealed in the bob by you/coins/scissors for the grown-up: matches; s.p02.05 pause, cap, out of small children's reach: matches ('stays' rendered as 'debout sur la table', meaning kept); s.p02.06 printing grown-up job, ventilated, children away from running printer: matches; s.p02.07 fingers only, never a blade, edges smooth: matches ('loose' dropped from strings, not a restricting word); s.p02.08 marker stays, use another, new part before next session never during: matches; s.p02.09 bob stays tied from now on: matches. Page 3: s.p03.02 coins small parts, you handle them not the child, gently, spare coins away: matches; s.p03.03 you cut, child does not: matches; 'child-safe scissors' -> 'ciseaux d'enfant': qualifier 'safe' dropped (CHANGED); s.p03.04 keep drinks off, cap off only while drawing: matches; s.p03.05 check before every session, bin small piece straight away, reprint: matches; s.p03.06 whole session, every step, you do / child does: matches; s.p03.07 'Never lift it.' -> '... et le déplace ... sans le soulever' (CHANGED: 'never' dropped, imperative folded into a description); fingers out from under arch: matches; string never round a neck: matches; if it tips let it fall, you stand it up: matches; s.p03.08 stop conditions and adult recovery, never during: matches; s.p03.09 under-3s, choking, out of reach, taped lid, bin straight away, 30 mm: matches; s.p03.10 matches; s.p03.11 only with a grown-up, away from railing, only Ines, only when off, children leave fans and plugs alone: matches; s.p03.12 cap, closed, out of reach, bin: matches; s.p03.13 step in for safety: matches. Pages 7-10, 14: s.p07.02, s.p07.03, s.p07.04, s.p07.06, s.p07.09, s.p07.11, s.p08.02 ('ne le soulève jamais'), s.p08.07, s.p08.08, s.p09.02, s.p09.03, s.p09.09 (adult raises marker, takes hand out), s.p09.12 (Arrête; adult holds bob ... never during), s.p10.05, s.p14.07, s.p14.09, s.p14.12, s.p14.13 ('Ne change jamais les pièces'): matches. s.p14.08 stop/adult recovery matches; '(a 9–12 child may use child-safe scissors, with the grown-up there)' -> '(enfant de 9–12 : ciseaux d'enfant, avec l'adulte)': 'child-safe' dropped (CHANGED).",
+  "SAFETY.md items otherwise carried: printer adult-only, coins sealed by adult, under-3 note, 30 mm, no mains (fans left alone)."
+ ],
+ "blocking_fixes": [
+  "s.p03.07, page 3, critical: 'Never lift it.' became 'sans le soulever' inside a description of what the child does; the restricting word 'never' and the instruction are lost (target: 'L'enfant tient le socle aux deux poignées de bout et le déplace sur la table entre les repères de ruban, sans le soulever.'). Fix: restore a separate rule sentence with 'jamais', e.g. '... entre les repères de ruban. Il ne le soulève jamais.'",
+  "s.p03.03 and s.p14.08, pages 3 and 14, critical: 'child-safe scissors' became 'ciseaux d'enfant'; the safety qualifier is dropped. Fix: 'ciseaux à bouts ronds pour enfant' (or 'ciseaux de sécurité pour enfant') in both units, and in s.p14.08 keep 'peut' ('un enfant de 9–12 peut utiliser ..., avec l'adulte')."
+ ],
+ "non_blocking": [
+  "s.p03.07 'Laisse tomber' is also the idiom 'forget it'; 'Laisse-le tomber' is clearer."
+ ],
+ "judged_hash": "e66f4fbb79a3c33b3ef22e366ec87c5aab09ee1f5f241d9ef2843570b01d5aa0",
+ "pages_viewed": [
+  "dist/fr-FR/preview/PL-1/page-1.png",
+  "dist/fr-FR/preview/PL-1/page-2.png",
+  "dist/fr-FR/preview/PL-1/page-3.png",
+  "dist/fr-FR/preview/PL-1/page-4.png",
+  "dist/fr-FR/preview/PL-1/page-5.png",
+  "dist/fr-FR/preview/PL-1/page-6.png",
+  "dist/fr-FR/preview/PL-1/page-7.png",
+  "dist/fr-FR/preview/PL-1/page-8.png",
+  "dist/fr-FR/preview/PL-1/page-9.png",
+  "dist/fr-FR/preview/PL-1/page-10.png",
+  "dist/fr-FR/preview/PL-1/page-11.png",
+  "dist/fr-FR/preview/PL-1/page-12.png",
+  "dist/fr-FR/preview/PL-1/page-13.png",
+  "dist/fr-FR/preview/PL-1/page-14.png"
+ ]
+}
