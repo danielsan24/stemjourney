@@ -1,0 +1,42 @@
+{
+ "judge": "T",
+ "item": "DY-1",
+ "locale": "fr-FR",
+ "round": 1,
+ "score": 2,
+ "evidence": [
+  "Coverage: pages viewed 1-14 as images (dist/fr-FR/preview/DY-1/page-1.png ... page-14.png); units compared: all 145 units of locales/fr/DY-1.yaml against their English src; sample covers every para on pages 2-3 and every comic unit",
+  "Automatic fail: safety sentence s.p03.02 weaker (see blocking).",
+  "T5 cover test on page-4.png, page-5.png, page-6.png, page-11.png, page-12.png: lines under panels tell the story alone; T6: every bubble/caption glossed under its panel, speaker named, not grey/italic.",
+  "T2: lanceur, mandrin, ruban-nom, repère, ligne de départ, piste consistent across figures (page-2.png, page-7.png, page-8.png) and steps.",
+  "T4: decimal comma (1,6 h; 2,4 m), guillemets used; but no non-breaking space before ? ! » so punctuation is orphaned at line starts on page-3.png ('« Piste libre ?' / '»'), page-4.png ('lointain' / '?'), page-6.png ('partez' / '!'), page-11.png ('Par devant' / '!'), page-13.png ('Libre' / '!')."
+ ],
+ "blocking_fixes": [
+  "s.p03.02, page 3, critical (safety): the indoor-hall condition 'nothing breakable, no lamp, window or picture within reach of a rocket' is rendered 'rien de cassable, lampe, fenêtre, tableau, à portée de fusée.' The restricting word 'no' before lamp, window, picture is dropped; the list reads as an apposition that can be taken as things that are present within reach. Weaker sentence (drops a restricting word). Fix: 'rien de cassable, ni lampe, ni fenêtre, ni tableau à portée de fusée.'",
+  "s.p03.12, page 3, major (T1 omission): the link-back prompt 'A push went through water in a tube. What does it go through here?' becomes 'Lien : « Que traverse la poussée ? »'; the reference to the earlier water-in-a-tube push is lost, so the prompt no longer links back. Fix: 'Lien : « Une poussée a traversé l'eau d'un tube. Ici, que traverse-t-elle ? »'",
+  "s.p09.12, page 9, major (T1 lost condition): 'Markers far apart for one hole?' -> 'Repères très éloignés ?' drops 'for one hole'; markers of different holes are meant to be far apart, so the help row now misdirects. Fix: '**Repères d'un même trou très éloignés ?**'"
+ ],
+ "non_blocking": [
+  "Missing non-breaking spaces before ? ! » and after « cause orphaned punctuation on pages 3, 4, 6, 11, 13 (T4/T7 minor); use U+202F/U+00A0.",
+  "s.p08.09 'Rocket dropped by the launcher?' -> 'Fusée tombée près ?' (près de quoi ?); suggest 'Fusée tombée près du lanceur ?'.",
+  "s.p09.12 'Rocket won't slide onto the straw?' -> 'La fusée coince ?' is vague; suggest 'La fusée ne glisse pas sur la paille ?'.",
+  "s.p10.03 '2 trous' vs 'deux trous' on page 9: harmonise."
+ ],
+ "judged_hash": "dcf48688d00952abd36b877a44d4391352c4fa311f5cce418041133178f2962e",
+ "pages_viewed": [
+  "dist/fr-FR/preview/DY-1/page-1.png",
+  "dist/fr-FR/preview/DY-1/page-2.png",
+  "dist/fr-FR/preview/DY-1/page-3.png",
+  "dist/fr-FR/preview/DY-1/page-4.png",
+  "dist/fr-FR/preview/DY-1/page-5.png",
+  "dist/fr-FR/preview/DY-1/page-6.png",
+  "dist/fr-FR/preview/DY-1/page-7.png",
+  "dist/fr-FR/preview/DY-1/page-8.png",
+  "dist/fr-FR/preview/DY-1/page-9.png",
+  "dist/fr-FR/preview/DY-1/page-10.png",
+  "dist/fr-FR/preview/DY-1/page-11.png",
+  "dist/fr-FR/preview/DY-1/page-12.png",
+  "dist/fr-FR/preview/DY-1/page-13.png",
+  "dist/fr-FR/preview/DY-1/page-14.png"
+ ]
+}
