@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — French, Spanish and German editions complete
+
+- fr-FR, es-ES and de-DE now have all 36 Core episodes (11 more each, including the former drafts of BI-2), each judged by the localization panel; the English, en-US and it-IT editions are unchanged.
+- Release assets regenerated: 320 files (booklets, print packs, journey maps, safety pages, bundles, fit coupon), with SHA-256 sums (`release/ASSETS.md`).
+- Tool fixes #12, #14, #16 and #18.
+- Family website and the localization status regenerated for the 36 of 36 editions.
+- Known limits are in `release/GAPS.md`.
+
 ## 0.1.0 — first public release
 
 - 36 Core episodes passed by the judging panel in English (A4), en-US (Letter) and Italian (bilingual); 25 of them also in French, Spanish and German.

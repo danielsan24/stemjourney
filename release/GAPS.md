@@ -1,6 +1,6 @@
 # Known gaps and limits
 
-State of 2026-12-14. Each line names the file where you can check it. Keys such as `Q-027` are explained in
+State of 2026-12-19. Each line names the file where you can check it. Keys such as `Q-027` are explained in
 [docs/how-this-was-made.md](../docs/how-this-was-made.md).
 
 ## 1. Nothing is built or tested yet
@@ -35,12 +35,14 @@ None of these is a safety finding; each was left open as non-blocking by the jud
 
 ## 3. Languages
 
-- English, it-IT and en-US have all 36 episodes. fr-FR, es-ES and de-DE have 25 of the 36. DY-1, CH-2, BI-3, BI-4,
-  EM-2, PL-1, LO-1, MA-3, LO-2 and PL-2 have no edition in those three languages ([STATUS.md](../locales/STATUS.md)).
-- BI-2 in fr-FR, es-ES and de-DE are drafts that were never judged. They are not offered.
-- FL-4 in fr-FR, es-ES and de-DE still describes the earlier tube: 1 m of silicone tube about 3 mm inside, cut to
-  50 cm. English and it-IT use 4 mm aquarium air tube, cut to 35 cm (`locales/fr/FL-4.yaml`,
-  `content/FL-4/story.md`).
+- All six editions (English, en-US, it-IT, fr-FR, es-ES, de-DE) have all 36 Core episodes ([STATUS.md](../locales/STATUS.md)).
+- The French editions passed before the brand rule was applied to them (AC-3, EM-1, FL-2, BI-3, EM-2) still use
+  "scotcher" or "scotché", a word derived from a brand name. The judges scored it minor there; PL-1 fr was fixed. A
+  cross-edition fix needs fresh verdicts and is left to the maintainer (`locales/fr/`).
+- The catalog labels of CH-2, BI-2 and BI-4 are missing in the fr-FR, es-ES and de-DE editions; they are to be
+  added per language (minor).
+- Pinned comic in-art labels "midi solaire", "mediodía" and "Hochsonne" are only partly covered in PL-2 page 12.
+- LO-1: the cipher art in the comic still shows English plaintext in the localized editions.
 - No native speaker has read any translation aloud: `meta.read_aloud` is false in every language file.
 - The alt text of pictures (the `<title>` of each figure) is still English in every localized edition, and so are
   the map's hover titles. Words drawn into the comic art stay English too (`Q-017`).
