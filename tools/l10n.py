@@ -292,6 +292,36 @@ def regen_figs(wr, exp, ill, labels):
             if not os.path.lexists(os.path.join(dst, name)):
                 os.symlink(os.path.join(src, name), os.path.join(dst, name))
     import json
+    cad = os.path.join(ROOT, "experiments", exp, "cad")
+    out = os.path.join(cad, "out")
+    if not any(f.endswith(".stl") for f in (os.listdir(out) if os.path.isdir(out) else [])):
+        # the figures are drawn from the episode's meshes, which are built files (git-ignored, absent in a clean
+        # checkout such as CI): make them first with the episode's CAD script, as `make cad EP=<id>` does
+        script = sorted(f for f in os.listdir(cad) if re.fullmatch(r"[a-z][a-z0-9_]*\.py", f)) if os.path.isdir(cad) else []
+        if script:
+            # the script also rewrites its own records (oracle.json ...): only the meshes are wanted, so every file of
+            # the CAD folder outside out/ is put back byte for byte afterwards
+            keep = {}
+            for d, _, fs in os.walk(cad):
+                if os.path.relpath(d, cad).split(os.sep)[0] in ("out", "__pycache__"):
+                    continue
+                for f in fs:
+                    keep[os.path.join(d, f)] = open(os.path.join(d, f), "rb").read()
+            try:
+                c = subprocess.run([PY, os.path.join(cad, script[0])], cwd=ROOT, capture_output=True, text=True)
+            finally:
+                for f, b in keep.items():
+                    if not os.path.exists(f) or open(f, "rb").read() != b:
+                        open(f, "wb").write(b)
+                for d, _, fs in os.walk(cad):
+                    if os.path.relpath(d, cad).split(os.sep)[0] in ("out", "__pycache__"):
+                        continue
+                    for f in fs:
+                        if os.path.join(d, f) not in keep:
+                            os.remove(os.path.join(d, f))
+            open(os.path.join(wr, f"{exp}.cad.log"), "w", encoding="utf-8").write(c.stdout + c.stderr)
+            if c.returncode:
+                sys.exit(f"{exp}: the CAD script {script[0]} failed (see {os.path.join(wr, exp + '.cad.log')})")
     r = subprocess.run([PY, path], cwd=wr, capture_output=True, text=True,
                        env=dict(os.environ, L10N_LABELS=json.dumps(labels, ensure_ascii=False)))
     open(os.path.join(wr, f"{exp}.make_figs.log"), "w", encoding="utf-8").write(r.stdout + r.stderr)
