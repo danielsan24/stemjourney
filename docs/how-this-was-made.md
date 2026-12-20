@@ -18,7 +18,7 @@ Research came first: two research files and an example booklet provided for anal
 
 Every stage and every judge score under 4 was recorded as a trace (`tools/trace.py`). Findings that recur became lessons in `traces/LESSONS.md`; a retrospective after each episode applied at most 10 of them to briefs and tools, with proof that already-passed outputs did not change. Rubric changes were never applied without the owner.
 
-Result: 36 Core episodes passed in English (A4), it-IT and en-US; 25 of them also in fr-FR, es-ES and de-DE.
+Result: 36 Core episodes passed in English (A4), it-IT and en-US; all of them also in fr-FR, es-ES and de-DE.
 
 **Honest limits.**
 - Nothing has been sliced, printed or built by an adult from the released files in a recorded test. Every episode is "not built or tested" until that happens.

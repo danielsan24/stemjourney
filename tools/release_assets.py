@@ -24,7 +24,7 @@ RULES (decisions, see release/ASSETS.md):
   * English master: all Core episodes. en-US: all Core episodes (the Core year
     passed in en-US; its STATUS cells for later episodes read "word table").
   * it-IT, fr-FR, es-ES, de-DE: only the episodes whose STATUS cell says
-    "passed" (BI-2 in fr/es/de is "translated" and is not offered).
+    "passed".
   * Zips are deterministic: sorted entries, fixed timestamp, fixed modes,
     deflate level 9. Same inputs, same bytes.
   * Every packed file is scanned for personal data first (PDF metadata and
@@ -517,8 +517,7 @@ def write_outputs(out: Path, assets, version, scan: Scanner, off, missing, check
           "## Episodes offered per edition", ""]
     for loc in LOCALES:
         md.append(f"- {loc} ({LABEL[loc]}): {len(off[loc])} of 36")
-    md += ["", "BI-2 in fr-FR, es-ES and de-DE is only translated, not passed, and is not offered. "
-           "Fr/es/de offer 25 episodes (the episodes whose locales/STATUS.md cell says passed).", "",
+    md += ["", "A locale offers an episode only when its locales/STATUS.md cell says passed.", "",
            "## Rules", "",
            "- Names use ASCII letters, digits, `-` and `.` only and carry no version.",
            "- Zips are deterministic (sorted entries, fixed timestamp, fixed deflate level): the same inputs give the same bytes.",
