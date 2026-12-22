@@ -164,11 +164,11 @@ Effect size modelled, not bench-tested. Sliced (39.7 g, 1.82 h), not printed. **
 | sentence | small, hole 15 | small, hole 30 | big, hole 30, ½ turn | big, 1 turn |
 |---|---|---|---|---|
 | "Each gear tooth pushes one bar tooth along. The slot and pins keep the bar straight." | true | false | true | true until the end stop |
-| "Teeth touching? One turn from 0 always slides the bar equally far." | true | false | — | — |
+| "Small gear touching? One turn from 0 always slides the bar equally far." | true | false | — | — |
 | "Count the teeth that go past. Multiply by 6.28 mm: 15 × 6.28 mm is about 94 mm." | true | false (no teeth go past) | true | false (stops at 120 mm) |
 
 ## 14. Page plan
-Blocks per page, with the required lines: `contract.json` (`page_plan`, `required_lines`). Last-page activity: type F, finish the drawing (the missing teeth of a sliding gate's bar), courtyard gate scene; it differs from MC-1's type M. Map: an Optional episode has a 12 mm dot, no circle and no trail; the child marks the small dot MC+2 above station 2 (the map has five dots there).
+Blocks per page, with the required lines: `contract.json` (`page_plan`, `required_lines`). Last-page activity: type F, finish the drawing (the missing teeth of a sliding gate's bar), courtyard gate scene; it differs from MC-1's type M. Map: an Optional episode has a 12 mm dot, no circle and no trail; the child marks the small dot MC+2 above station 2 (the map has five dots there). Easier, printed on page 13: one arrow only, or the child says it and a grown-up draws.
 
 `tools/page_skeleton.py` on the drafted text, every repeated safety line in full:
 
@@ -181,7 +181,7 @@ Blocks per page, with the required lines: `contract.json` (`page_plan`, `require
 | 9 | 225.8 | 41.2 | 15.4 | yes | met |
 | 10 | 206.9 | 60.1 | 22.5 | yes | met |
 
-SKELETON OK (stage 1 draft). As built after stage 4, free: page 2 8.2 %, 3 8.1 %, 7 9.5 %, 8 7.5 %, 9 3.0 %, 10 4.7 %, 13 4.8 %. Page 9 is the first to watch. After the round 1 fixes: page 2 5.1 %, 3 2.3 %, 7 10 %, 8 4 %, 9 4.5 %, 10 3.6 %, 13 5.4 %; page 3 is now the first to watch. Read from page 1 to 14, nothing sends the reader back.
+SKELETON OK (stage 1 draft). As built after stage 4, free: page 2 8.2 %, 3 8.1 %, 7 9.5 %, 8 7.5 %, 9 3.0 %, 10 4.7 %, 13 4.8 %. Page 9 is the first to watch. After the round 1 fixes: page 2 5.1 %, 3 2.3 %, 7 10 %, 8 4 %, 9 4.5 %, 10 3.6 %, 13 5.4 %; page 3 is now the first to watch. After the round 2 fixes, measured in the page images: page 3 1.6 mm, 9 5.7 mm, 11 4.9 mm, 13 4.9 mm; add no line to page 3. Read from page 1 to 14, nothing sends the reader back.
 
 ## 15. What depends on what
 Layout, mm, in the board's plane; y = 0 is the bar's pitch line, the gears are at +y, the gear holes at x = 0. **This table is the interface for stage 2A.**

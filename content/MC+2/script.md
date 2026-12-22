@@ -5,7 +5,7 @@ stage: 2B script; 2C review and fixes (2026-12-22, stage 2C notes)
 reading_scope: all-read-aloud (6–8 hears every caption, bubble and [6-8] line; [9-12] lines are read alone)
 pages: 14   # booklet_format.py MC+2
 panels: 20   # 12 before the instructions (p4-6, 4 each), 8 after (p11-12, 4 each)
-source: experiments/MC+2/contract.json, spec.md, expected.md; content/MC+2/premise.md; draft wording scratch/MC+2/s1/skel.md. 2C fixes follow cad/features.json, oracle.json and print_notes.md.
+source: experiments/MC+2/contract.json, spec.md, expected.md; content/MC+2/premise.md; 2C fixes follow cad/features.json, oracle.json and print_notes.md.
 ---
 
 # MC+2 — story script
@@ -46,7 +46,7 @@ budget: required: title, cover without a reading, Explorer's Question, facts str
 
 Blocks:
 - **Who's who** strip: Mira — measures · Teo — notices · Pia — builds · Coil — the snail · Signora Ines — workshop keeper.
-- Part tiles (from `parts.json`): board ×1 · bar ×1 · handle ×1 · small gear ×1 · big gear ×1 · pin ×3 · knob ×1. Labels with lines, inside the tiles: board: pointer, guide holes, triangle; bar: slot, teeth; pin: flat side, tail tips; handle: key, point; gears: arrow.
+- Part tiles (from `parts.json`): board ×1 · bar ×1 · handle ×1 · small gear ×1 · big gear ×1 · pin ×3 · knob ×1. Labels with lines, inside the tiles: board: pointer, guide holes, triangle; bar: slot, teeth; pin: flat side, tail tips; handle: key, point, knob hole; gears: arrow.
 
 [adult] **Printed for this booklet:** board ×1, bar ×1, handle ×1. **Already made at the gear station:** small gear (15 teeth) ×1, big gear (30 teeth) ×1, pins ×3, knob ×1. No gears yet? Print these from `dist/print/MC-1/single_parts/`: gear15 ×1, gear30 ×1, crank (the knob) ×1, pin_M ×3 (about 18 g and about 0.7 h more, model estimate).
 [adult] **Needed:** nothing from home; only a flat table with 40 cm clear from side to side.
@@ -69,7 +69,7 @@ budget: required: who's who, part tiles, needed, nice, sizes, Plan, print, print
 
 ## Page 3 — Grown-up check, continued (adult helper)
 
-[adult] **Test fit, the big gear.** Slide the bar back to 0, then do the same with the big gear in hole 30, its arrow at triangle 30 and the knob in its own small round hole: half a turn is enough. Never force the bar at its end. Stiff? Use S pins. Loose? Use L pins. Both are in the gear station's print pack, in `fit_variants.3mf`. **A new part is printed before the next session, never during it.** Then take everything apart: the child builds it.
+[adult] **Test fit, the big gear.** Slide the bar to 0. Lift off the handle and knob, squeeze the gear pin's tail tips under the board and pull it out. Test the same with the big gear in hole 30, its arrow at triangle 30 and the knob in its own small round hole: half a turn is enough. Never force the bar at its end. Stiff? Use S pins. Loose? Use L pins. Both are in the gear station's print pack, in `fit_variants.3mf`. **A new part is printed before the next session, never during it.** Then take everything apart: the child builds it.
 [adult] **One colour only?** Go over the bar's numbers and marks, the gears' arrows and the board's numbers, triangles and pointer with a marker.
 [adult] **Session day, set-up (2 min).** Put the board on a flat indoor table, its pointer nearest the child, with 40 cm clear from side to side: the bar slides out past both ends of the board. Lay out the parts. No cups or plants beside the board.
 [adult] **Stay with the child for the whole session.** **You do:** print, test the fits, hold the board flat while the child pushes or pulls a pin and all the time the child turns the knob, pull out a stiff pin. **The child does:** guesses, builds, chooses the hole, turns the knob, reads the mark, says or writes what they see. **Hold the board** at its back edge, by triangle 30, clear of the gear and the bar: a light push on the knob can tip it. A child who cannot turn the knob tells you which way and when to stop, and you turn it.
@@ -237,7 +237,7 @@ budget: required: safety line, parts strip, steps 1–6, hard to push, gear firs
 [adult] **Bar or gear stiff?** Ask a grown-up for the S pins. **A pin wobbles or lifts out?** Ask a grown-up for the L pins.
 [adult] **Something cracks, or the bar jams hard?** Stop: hands off. Tell your grown-up. The grown-up takes the knob out and puts the part away, out of reach. A new part is printed before the next session, never during it.
 
-note: the planned failure (small gear in hole 30) is the reader's own; steps 7 to 14 never say which hole works. The help row says "the other hole", never its number. Pictures: 7 from straight above, both triangles and the gear's whole arrow; 8 to 11 and 13 one real start pose as an example (the triangle in view from step 9 on, its number under a question mark); 9 the arrow uncovered, the handle beside it with its key and a dashed line; 11 a curved arrow round the knob, the bar cropped away; 12 an eye at the pointer, the bar's marks there covered by a question mark, both ends of the bar out of the picture, which ends above the bar's teeth, so no gear hole is seen; 11 also the board held at its back edge by a grown-up's hand; 13 the pointer at 0. Steps to check against the CAD: 7, 8, 9, 10.
+note: the planned failure (small gear in hole 30) is the reader's own; steps 7 to 14 never say which hole works. The help row says "the other hole", never its number. Pictures: 7 from straight above, both triangles and the gear's whole arrow; 8 to 11 and 13 one real start pose as an example (the triangle in view, its number under a question mark), 8, 10, 11 and 13 seen from the side; 9 the arrow uncovered, the handle beside it with its key and a dashed line; 11 a curved arrow round the knob, the bar cropped away; 12 an eye at the pointer, the bar's marks there covered by a question mark, both ends of the bar out of the picture, which ends above the bar's teeth, so no gear hole is seen; 11 also the board held at its back edge by a grown-up's hand; 13 the pointer at 0. Steps to check against the CAD: 7, 8, 9, 10.
 
 words: 0 story words.
 
@@ -247,13 +247,13 @@ budget: required: safety line, steps 7–14, hard to push or turn, help box (7 r
 
 ## Page 9 — Try it: small gear, big gear (9–12; steps 15–22)
 
-[adult] A grown-up stays with you **and holds the board flat at its back edge while you turn. Turn by the knob, slowly. Fingers stay off the teeth and out of the slot.** Keep the table clear on both sides: the bar slides out past the board.
+[adult] A grown-up stays with you **and holds the board flat at its back edge while you turn. Turn by the knob, slowly. Fingers stay off the teeth and out of the slot. When the bar stops, stop turning: never force it.** Keep the table clear on both sides: the bar slides out past the board.
 
 ### Predict first, then turn
 [9-12] The bar has a number every 30 mm, a short mark every 5 mm. Read it at the pointer. Two short marks past 1 is 40 mm. Bar teeth are 6.28 mm apart.
 [9-12] Row 1: write your guess from before you built. Guess rows 2 and 3 now, before you turn. Start each row at 0, point or arrow at its triangle. Turn clockwise.
 [9-12] **When the bar stops, stop turning: never force it.**
-- Table: columns gear | turns | my guess (mm) | I measured (mm). Rows: 1 small, hole 15 | 1 · 2 big, hole 30 | ½ · 3 big, hole 30 | 1 · 4 my choice: ___ | ___. All guess and measure cells are empty.
+- Table: columns gear | turns | my guess (mm) | I measured (mm). Rows: 1 small, back in hole 15 | 1 · 2 big, hole 30 | ½ · 3 big, hole 30 | 1 · 4 my choice: ___ | ___. All guess and measure cells are empty.
 [adult] **Row 1:** one turn. Write the mark. **Then swap gears.** A grown-up tips the board up for step 16:
 
 ### Steps (2 rows of 4, pictures 42 × 25 mm)
@@ -291,7 +291,7 @@ budget: required: safety line, how to read the bar, table with my choice, never 
 ### 9–12 Logbook
 [9-12] **Mira's example.** Claim: two gears that touch turn opposite ways. Evidence: the big one turned left, the small one right. Reasoning: where they touch, both teeth go the same way.
 [9-12] **Claim:** What did you see? How far does one turn of the small gear slide the bar? ___
-[9-12] **Evidence:** small gear, 1 turn: ___ mm. Big gear, ½ turn: ___ mm. Big gear, 1 turn: ___ mm.
+[9-12] **Evidence:** small gear, 1 turn: ___ mm. Big gear, ½ turn: ___ mm; until it stops: ___ mm.
 [9-12] **Reasoning:** Count the teeth: small gear ___, big gear ___. Teeth past the bar: small gear, 1 turn ___; big gear, half a turn ___.
 [9-12] Compare small gear, 1 turn, with big gear, ½ turn. What do the teeth tell you? ___ Was my guess close? What changed my mind? ___
 
@@ -342,7 +342,7 @@ caption: "Mira wants to hide her 60."
 ### Why it works (strip under panel 16; 9–12 alone)
 - Contrast picture: left, teeth apart, bar still; right, teeth touching, bar with a straight arrow.
 [9-12] Mira's 60 mm went over and back across the gear. Once round it, where the teeth meet, is about 94 mm.
-[9-12] The big gear has 30 teeth. Half a turn sends 15 teeth past the bar: 94 mm again.
+[9-12] The big gear has 30 teeth. Half a turn sends 15 teeth past the bar: 94 mm again. A whole turn needs a longer bar.
 
 note: the failure (13), the clue (14, Teo the noticer), the fix and the result (15), the kept wrong guess (16). π × 30 mm = 94.2 mm: "where the teeth meet" is the pitch circle, not the tips. The gap in panel 14 is 11.8 mm. The first words that say how it works are Teo's, after he has seen it.
 
@@ -387,14 +387,14 @@ budget: required: the big gear goes too far, the small gear goes into the cupboa
 ### Well done! (grown-up reads aloud to 6–8, 9–12 alone)
 - Picture (about 62 × 32 mm, right of the text): Pia points at the journey map. Above the circle of station 2 there is a small dot, labelled MC+2 (the map shows five dots there). Worked example, drawn large in a zoom circle: a tiny gear in the dot, a curly arrow over it, a straight arrow under it, pointing left like the bar's slide.
 [6-8] Find the small dot MC+2 above station 2.
-[6-8] Draw a tiny gear and an arrow.
+[6-8] Draw a tiny gear and an arrow. Or draw one arrow, or say it and a grown-up draws.
 [9-12] 9–12: write your own number: "15 teeth = about ___ mm".
 [6-8] **Show someone.** They guess first. Turn the knob once. A grown-up holds the board flat.
 
 ### The science of the sliding bar
 - Two pictures side by side (27 mm high): left, the small gear and the bar, teeth touching, curved arrow on the gear, straight arrow on the bar; right, the bar before and after one turn, twice, with two arrows of the same length.
 [6-8] Each **gear tooth** pushes one **bar tooth** along. The slot and pins keep the bar **straight**.
-[6-8] Teeth touching? One turn from 0 always slides the bar equally far.
+[6-8] Small gear touching? One turn from 0 always slides the bar equally far.
 [9-12] Count the teeth that go past. Multiply by 6.28 mm:
 [9-12] 15 × 6.28 mm is about 94 mm.
 
@@ -439,9 +439,9 @@ budget: required: four tiles, activity F with its safety line, answer key. Optio
 
 ## Self-check
 1. **Story need.** Page 12, panel 18: "The small gear goes into the cupboard. One turn…", then Mira: "More than 2. Less than 4!" The small gear is chosen because its slide lies between 2 and 4 snail-lengths. If one turn had given 1 (Teo) or 2 (Mira's 60 mm), the door would stay shut and this ending would not work.
-2. **Answer leak before page 11.** Cover: pointer and marks behind the Logbook, gear in no hole. Panel 8: Teo pushes the bar by hand, no gear on the board, marks behind his sleeve. Panel 11: the bar's numbers face away. Panel 12: bar at 0. Guess pictures: plain arrows over Coils; C goes on in dots to the edge. Step 6: both holes drawn alike. Steps 7 and 8: both triangles, hole number cropped. Steps 11, 12, 22: marks at the pointer cropped or under a question mark. Page 10: empty bar strip. Hole 15 is first named to the child as a place for the small gear in the page 9 table, after the help row on page 8. Page 3 holds the numbers, for the grown-up only.
+2. **Answer leak before page 11.** Cover: pointer and marks behind the Logbook, gear in no hole. Panel 8: Teo pushes the bar by hand, no gear on the board, marks behind his sleeve. Panel 11: the bar's numbers face away. Panel 12: bar at 0. Guess pictures: plain arrows over Coils; C goes on in dots to the edge. Step 6: both holes drawn alike. Step 7: both triangles alike. Step 8: an example pose, its number under a question mark. Steps 11, 12, 22: marks at the pointer cropped or under a question mark. Page 10: empty bar strip. Hole 15 is first named to the child as a place for the small gear in the page 9 table, after the help row on page 8. Page 3 holds the numbers, for the grown-up only.
 3. **Guesses.** Teo, panel 9, a little bit: answered in panel 15. Mira, panel 10, 60 mm: compared in panel 16, kept, explained in the page 11 strip. Pia, panel 11, really far: right for a surface reason (the long bar); the real cause is Teo's sentence in panel 15 and page 13. The reader's guess (page 6) is ticked again on page 10.
 4. **Words** (`wordcount.py` after 2C, 6–8 / 9–12): p1 11/0 · p4 60/0 (at the cap) · p5 55/0 · p6 53/12 · p9 0/118 · p10 0/69 · p11 59/39 · p12 55/0 · p13 77/64 · p14 75/15. Adult: p2 421, p3 759 (WARN only; the fit is in mm). WORDCOUNT OK. Round 1 fixes: `reading_check.py` counts in story.md are the current ones.
-5. **Budget** (`page_skeleton.py` after 2C, `scratch/MC+2/s2c/skel.md`; used mm of 267): p2 249.9 · p3 248.5 · p7 259.3 · p8 259.1 · p9 260.3 · p10 260.6 · p13 262.9. All fit with these picture sizes: p7 56 × 44, p8 42 × 31, p9 42 × 25, p13 map 62 × 32 and science 27 high. The 10 % target is missed on all seven (8 to 23 mm). Estimates: p1 65, p4 80, p5 80, p6 85, p11 85, p12 75, p14 80 %. Cut order: p10 cupboard question; p6 caption of panel 12; p14 9–12 line; p13 9–12 map line; p2 one colour only. No safety line is in this list.
+5. **Budget** (`page_skeleton.py` after 2C; used mm of 267): p2 249.9 · p3 248.5 · p7 259.3 · p8 259.1 · p9 260.3 · p10 260.6 · p13 262.9. All fit with these picture sizes: p7 56 × 44, p8 42 × 31, p9 42 × 25, p13 map 62 × 32 and science 27 high. The 10 % target is missed on all seven (8 to 23 mm). Estimates: p1 65, p4 80, p5 80, p6 85, p11 85, p12 75, p14 80 %. Cut order: p10 cupboard question; p6 caption of panel 12; p14 9–12 line; p13 9–12 map line; p2 one colour only. No safety line is in this list.
 6. **Judge tensions.** D-vs-E: pictures before page 11 show the action, never the reading. H-vs-R: one recall sentence (panel 7), no booklet named; the link-back prompt is on page 3. K-vs-N: numbers and tolerance only on page 3; the planned failure is the reader's own, and its help row asks "what does the gear touch?" first.
 7. **No back and forth.** Page numbers printed: p2 "up to page 13", "page 14" (twice); p3 "Page 14", "page 11". All point forward. Steps 1–6: safety, hard to push and Stop line on page 7. Steps 7–14: safety, never force, help and Stop line on page 8. Steps 15–22: safety, never force, hard to push and Stop line on page 9; stiff, loose, one-way and tip-the-board rows in view on page 8. Page 10: the turning line stands in its help box. Page 10 prints the guess pictures, the cupboard's rule and its own number spaces. Try this too prints how to build it again, safety, check and Stop lines on page 13.

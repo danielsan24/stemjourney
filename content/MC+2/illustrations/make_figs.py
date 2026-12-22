@@ -65,6 +65,12 @@ def tri_leader(Fr, num, x, y, off=4.6):
     return C.leader(x, y, m[0] + (x - m[0]) * k, m[1] + (y - m[1]) * k, dot=False)
 
 
+def hole_shade(Fr, centre, r=3.1):
+    """the inside of the handle's small hole, in shadow: at a slant its near-white wall would read as a closed disc"""
+    q = [Fr.w((centre[0] + r * math.cos(k * math.pi / 18), centre[1] + r * math.sin(k * math.pi / 18), centre[2])) for k in range(36)]
+    return '<path d="M' + " L".join(f"{a:.2f},{b:.2f}" for a, b in q) + f' Z" fill="{C.INK}" fill-opacity="0.62"/>'
+
+
 def np_mid(a, b):
     return tuple((a + b) / 2)
 
@@ -98,26 +104,30 @@ def bom():
     lab(74, 4.6, "teeth", *Fr.w(it[0].pt((-20.75, 1.4, 5.2))), dy=0.7)
     lab(101, 4.6, "slot", *Fr.w(it[0].pt((41, -11, 5.2))), dy=0.7)
     # handle
-    tile(56, 25, 32, 18.7, "handle", 1)
+    tile(56, 25, 44, 18.7, "handle", 1)      # seen from above at a slant: both holes open, the key hangs below
     it = [C.Item("handle")]
-    Fr = C.frame(it, (57.4, 26.6, 15.6, 10.4), view=(14, -30))
-    o.append(Fr.draw(lw=0.3))
-    lab(75.6, 30.0, "point", *Fr.w((16.6, 0, 3.6)), anchor="start", dx=-0.5, dy=-1.3)
-    lab(75.6, 35.8, "key", *Fr.w((10, -1.4, -3.4)), anchor="start", dx=-0.5, dy=-1.3)
+    Fr = C.frame(it, (65.4, 26.0, 22.6, 12.4), view=(33, 158), pad=0.3)
+    o.append(Fr.draw(lw=0.3) + hole_shade(Fr, (-15, 0, 5)))
+    lab(57.2, 29.6, "point", *Fr.w((16.2, 0, 5)), anchor="start", dx=9.6, dy=0.4)
+    lab(57.2, 37.4, "key", *Fr.w((9.4, 1.6, -4.0)), anchor="start", dx=7.2, dy=-1.3)
+    k = Fr.w((-15, 0, 5))
+    o.append(C.leader(89.8, 31.2, k[0] + 1.5, k[1] + 0.2, dot=False))
+    o.append(C.text(98.8, 33.4, "knob", anchor="end", weight=500) + C.text(98.8, 37.4, "hole", anchor="end", weight=500))
     # pin: the flat side to the reader, tail tips down
-    tile(89.7, 25, 26.3, 18.7, "pin", 3)
+    tile(101.7, 25, 26.3, 18.7, "pin", 3)
     it = [C.Item("pin", rz=90)]
-    Fr = C.frame(it, (91.4, 26.0, 6, 12.6), view=(28, 14))
+    Fr = C.frame(it, (103.4, 26.0, 6, 12.6), view=(28, 14))
     o.append(Fr.draw(lw=0.3))
-    lab(100.2, 30.2, "flat side", *Fr.w((3.6, -2.7, -1.6)), anchor="start", dx=-0.4, dy=-1.2)
-    lab(100.2, 35.2, "tail tips", *Fr.w((0.8, 0, -28)), anchor="start", dx=-0.4, dy=-1.2)
+    lab(112.2, 30.2, "flat side", *Fr.w((3.6, -2.7, -1.6)), anchor="start", dx=-0.4, dy=-1.2)
+    lab(112.2, 35.2, "tail tips", *Fr.w((0.8, 0, -28)), anchor="start", dx=-0.4, dy=-1.2)
     # small gear, knob, big gear
     tile(117.7, 0.3, 34.6, 23.2, "small gear", 1)
     Fr = C.frame([C.Item("gear15", rz=90)], (132, 2.6, 17, 14.8), view=(62, 0))
     o.append(Fr.draw(lw=0.3))
-    lab(119.4, 6.4, "arrow", *Fr.w((-1, 11.6, 6)), anchor="start", dx=11.0, dy=-1.2)
-    tile(117.7, 25, 34.6, 18.7, "knob", 1)
-    Fr = C.frame([C.Item("knob")], (130, 26.2, 10, 12.2), view=(28, 0))
+    t = Fr.w((-1.9, 10.4, 6))                 # the line ends beside the arrow: its tip stays uncovered
+    o.append(C.leader(130.4, 5.2, *t, dot=False) + C.text(119.4, 6.4, "arrow", anchor="start", weight=500))
+    tile(129.7, 25, 22.6, 18.7, "knob", 1)
+    Fr = C.frame([C.Item("knob")], (136, 26.2, 10, 12.2), view=(28, 0))
     o.append(Fr.draw(lw=0.3))
     tile(154, 0.3, 27.7, 43.4, "big gear", 1)
     Fr = C.frame([C.Item("gear30", rz=90)], (155.2, 9.5, 25.3, 24), view=(66, 0))
@@ -125,7 +135,7 @@ def bom():
     lab(161, 5.6, "arrow", *Fr.w((0, 23, 6)), dx=2, dy=1.0)
     allp = ["board", "bar", "handle", "pin", "gear15", "gear30", "knob"]
     save("bom.svg", W, H, "".join(o), "The seven kinds of printed parts, each drawn alone with its number of pieces. Board: triangles, two guide holes and the "
-         "pointer. Bar: a row of teeth on one side, a long slot, numbers 0 to 4. Handle: a point at one end, a key underneath. Three pins: a flat "
+         "pointer. Bar: a row of teeth on one side, a long slot, numbers 0 to 4. Handle: a large hole in the middle, a small round knob hole at one end, a point at the other end, a key underneath. Three pins: a flat "
          "side, tail tips. Small gear and big gear, each with an arrow. Knob.", frame=False, page=2, kind="bom",
          parts_in_state=allp, parts_drawn=allp, new_parts=new(("board", 1), ("bar", 1), ("handle", 1), ("pin", 3), ("gear15", 1), ("gear30", 1), ("knob", 1)),
          arrows=[], shows_answer=False)
@@ -406,18 +416,18 @@ def qnum(Fr, r=2.6):
 
 def step8():
     lift = 23.5
-    P = C.Proj(C.board() + C.gear(15, H30, POSE, lift=lift, layer=20), (48, 0))
+    P = C.Proj(C.board() + C.gear(15, H30, POSE, lift=lift, layer=20), SIDE)
     h0 = P.p((0, H30[1], TOP))
-    s = 0.64
-    Fr = C.Frame(P, (h0[0] - 34, h0[1] - 5.6 / s, h0[0] - 34 + TW / s, h0[1] + (TH - 5.6) / s), (0, 0, TW, TH))
+    s = 0.56
+    Fr = C.Frame(P, (h0[0] - 13.0 / s, h0[1] - 5.6 / s, h0[0] + (TW - 13.0) / s, h0[1] + (TH - 5.6) / s), (0, 0, TW, TH))
     o = Fr.draw()
     h = Fr.w((0, H30[1], TOP))
     e = Fr.w((0, H30[1], TOP + lift - 21))
     o += f'<path d="M{h[0]:.2f},{e[1]:.2f} L{h[0]:.2f},{h[1]:.2f}" stroke="{C.INK}" stroke-width="0.5" stroke-dasharray="1 0.8"/>'
-    o += C.arrow(37.0, 10.0, 37.0, 21.0, w=1.4, hs=4.4) + click(8.6, 26.0, 5.0)
-    save("step-8.svg", TW, TH, o, "Step 8, close up: the gear's pin comes down into a hole of the board, the gear's arrow pointing the way it will sit. Click!", page=8, kind="try", step="8",
+    o += C.arrow(37.4, 2.6, 37.4, 12.6, w=1.4, hs=4.4) + click(33.0, 27.5, 5.0) + qnum(Fr, 2.3)
+    save("step-8.svg", TW, TH, o, "Step 8, close up from the side: the gear's pin comes down into a hole of the board. The gear's arrow points at the triangle, and the triangle points at the hole. Click!", page=8, kind="try", step="8",
          parts_in_state=["board", "gear15", "pin"], parts_drawn=["board", "gear15", "pin"], arrows=[{"target": "board.the chosen hole (beside it)", "tip_gap_mm": 1.5}],
-         shows_answer=False, hides="which hole works: an example pose, its number and triangle behind the gear; the bar is not in view")
+         shows_answer=False, hides="which hole works: an example pose, its number under a question mark; the bar is not in view")
 
 
 def step9():
@@ -442,39 +452,42 @@ def step9():
          shows_answer=False, hides="which hole works: an example pose, its number under a question mark; the bar is outside the picture")
 
 
+SIDE = (38, 55)             # steps 8, 10, 11 and 13: the same pose, seen from the side: the triangle stays in view, and the knob covers neither the pin's head nor the handle's point
+
+
 def step10():
-    rot, lift = POSE, 20
-    P = C.Proj(C.board() + C.gear(15, H30, rot) + C.handle(H30, rot) + C.knob(H30, rot, lift=lift, layer=30), (68, 0))
+    rot, lift = POSE, 22.5
+    P = C.Proj(C.board() + C.gear(15, H30, rot) + C.handle(H30, rot) + C.knob(H30, rot, lift=lift, layer=30), SIDE)
     s = 0.50
-    y1 = P.p((0, 77, TOP))[1]
-    Fr = C.Frame(P, (-61, y1 - TH / s, -61 + TW / s, y1), (0, 0, TW, TH))
-    o = Fr.draw()
-    a = math.radians(rot + 180)
-    hx, hy = H30[0] + 15 * math.cos(a), H30[1] + 15 * math.sin(a)
-    t = Fr.w((hx, hy, TOP + 11))
-    b = Fr.w((hx, hy, TOP + 11 + lift - 5.4))
-    o += C.arrow(b[0], b[1] + 0.2, t[0], t[1], w=1.0, hs=2.8)
-    o += C.chip(1.0, 1.0, 1, "knob", C.PLUM)[0] + qnum(Fr, 2.3)
-    save("step-10.svg", TW, TH, o, "Step 10, close up: the knob, its thin peg down, drops into the small round hole at the end of the handle. The handle's point aims at the triangle.", page=8, kind="try", step="10",
-         parts_in_state=["board", "gear15", "pin", "handle", "knob"], parts_drawn=["board", "gear15", "pin", "handle", "knob"], arrows=[{"target": "handle.hole for the knob", "tip_gap_mm": 0.0}],
+    hole = (H30[0], H30[1] - 15, TOP + 11)          # the handle's small hole: 15 mm from the gear's axis, opposite the point
+    x, y = P.p(hole)
+    Fr = C.Frame(P, (x - 11.5 / s, y - 7.0 / s, x - 11.5 / s + TW / s, y - 7.0 / s + TH / s), (0, 0, TW, TH))
+    o = Fr.draw() + hole_shade(Fr, hole)
+    t = Fr.w(hole)
+    b = Fr.w((hole[0], hole[1], hole[2] + lift - 4.5))
+    tip = (t[0], t[1] - 1.4)                        # just above the hole's rim: the hole stays uncovered
+    o += C.arrow(b[0], b[1] + 2.0, *tip, w=0.9, hs=2.2)
+    o += chip_r(TW - 1.0, 1.0, 1, "knob", C.PLUM) + qnum(Fr, 2.3)
+    save("step-10.svg", TW, TH, o, "Step 10, close up from the side: the knob hangs in the air, its thin peg down, over the small round hole at the end of the handle. An arrow goes down and ends just above the hole. The handle's large hole has the pin's head in it. The handle's point aims at the triangle.", page=8, kind="try", step="10",
+         parts_in_state=["board", "gear15", "pin", "handle", "knob"], parts_drawn=["board", "gear15", "pin", "handle", "knob"], arrows=[{"target": "handle.hole for the knob (just above it)", "tip_gap_mm": gap(tip, Fr, hole)}],
          shows_answer=False, hides="which hole works: an example pose, its number under a question mark; the bar is outside the picture")
 
 
 def turning(cx, cy, r, clockwise=True, hand=True):
     """round close-up: gear, handle and knob in the start pose, the handle's point at its triangle, an arrow round them, the child's hand on the knob"""
     rot = POSE
-    P = C.Proj(C.board() + C.gear(15, H30, rot) + C.handle(H30, rot) + C.knob(H30, rot), (62, 0))
-    x, y = P.p((H30[0], H30[1] + 12, TOP + 8))
-    k = 32.0
+    P = C.Proj(C.board() + C.gear(15, H30, rot) + C.handle(H30, rot) + C.knob(H30, rot), SIDE)
+    x, y = P.p((H30[0], H30[1] + 6, TOP + 11))
+    k = 34.0
     Fr = C.Frame(P, (x - k, y - k, x + k, y + k), (cx - r, cy - r, 2 * r, 2 * r))
     o = Fr.draw(lw=0.3)
     c = (H30[0], H30[1], TOP + 11)
-    a0, a1 = (285, -22) if clockwise else (-65, 235)
+    a0, a1 = (293, -22) if clockwise else (-60, 188)
     o += C.turn_arrow(Fr, c, 24.0, a0, a1, w=1.1, hs=3.8) + qnum(Fr, 2.3)
     if hand:
         a = math.radians(rot + 180)
         kx, ky = Fr.w((H30[0] + 15 * math.cos(a), H30[1] + 15 * math.sin(a), TOP + 36))
-        o += C.hand(kx + 0.4, ky + 0.4, 0.62, -38, "pinch", cuff=CHILD)
+        o += C.hand(kx + 0.4, ky + 0.4, 0.62, 222, "pinch", cuff=CHILD)
     return C.zoom(cx, cy, r, o, fill=BG)
 
 
@@ -488,7 +501,7 @@ def step11():
     e = Fr.w((-34, 74, TOP + 2))
     o += turning(26.6, 16.4, 13.4)
     o += C.hand(e[0], e[1] + 1.2, 0.68, 68, "flat", cuff=GROWN)
-    save("step-11.svg", TW, TH, o, "Step 11: a grown-up's hand holds the board flat at its back edge. In the round close-up a child's hand turns the knob; a curved arrow goes once round, clockwise. The handle's point aims at its triangle.",
+    save("step-11.svg", TW, TH, o, "Step 11: a grown-up's hand holds the board flat at its back edge. In the round close-up, from the side as in step 10, a child's hand turns the knob; a curved arrow goes once round, clockwise. The handle's point aims at its triangle.",
          page=8, kind="try", step="11", parts_in_state=["board", "gear15", "pin", "handle", "knob"], parts_drawn=["board", "gear15", "pin", "handle", "knob"],
          arrows=[{"target": "crank (the arrow runs round the knob's way)", "tip_gap_mm": 1.0}], shows_answer=False, hides="the bar is outside the picture; the round close-up lies over the holes")
 
