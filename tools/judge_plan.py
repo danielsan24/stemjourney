@@ -71,11 +71,31 @@ def plan(i, touched):
     return rs[-1] + 1, run, carry, "; ".join(why)
 
 
+def unfinished(i, rs):
+    """judges of the latest round whose verdict is not final (LESSONS 95: MA-3 and LO-1 were decided while K and Q were
+    still writing): a verdict marked provisional or without evidence, or no verdict from a judge that was under its
+    line when the round began while others of its kind have reported (its older score would be used silently). A round
+    of F and L alone is the normal step before a closing check: nothing is missing from it."""
+    cur, before = verdicts(i, rs[-1]), {}
+    for r in rs[:-1]:
+        before.update(verdicts(i, r))
+    out = [f"{j} (provisional)" for j, v in cur.items() if v.get("provisional")]
+    out += [f"{j} (no evidence yet)" for j, v in cur.items() if not v.get("provisional") and v.get("carried_from_round") is None and not v.get("evidence")]
+    if any(j not in CHECKLIST and v.get("carried_from_round") is None for j, v in cur.items()):
+        out += [f"{j} (no verdict in round {rs[-1]})" for j in PANEL
+                if j in before and j not in cur and j not in CHECKLIST and not passed(j, before[j])]
+    return out
+
+
 def decide(i):
     rs = rounds(i)
     if not rs:
         print(f"{i}: ROUND 1: the full panel")
         return 0
+    wait = unfinished(i, rs)
+    if wait:
+        print(f"{i} round {rs[-1]}: WAIT: not decided, these judges are not finished: " + ", ".join(wait))
+        return 1
     last = {}
     for r in rs:
         last.update(verdicts(i, r))

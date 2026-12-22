@@ -356,6 +356,8 @@ def layout(target, brim=()):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
+        sys.exit(__doc__ or "a1mini.py <id> [--brim part,part]")
     t = sys.argv[1]
     br = set(sys.argv[sys.argv.index("--brim") + 1].split(",")) if "--brim" in sys.argv else set()
     s = layout(t, br)

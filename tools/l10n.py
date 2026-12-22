@@ -1204,6 +1204,9 @@ def precheck(exp, locale, edition, cfg, pdf, stats, ctx, warn, units, k, clipped
                 r7b.append(f"safety: {u['id']}: {n} characters, its first translation had {n0} ({100 * n / n0:.0f} %, floor 85 %): "
                            "restore it and shorten coaching or list units instead (LESSONS 85)")
     r7b += [f"figure label clipped: {c}" for c in clipped]
+    for i, page in enumerate(doc, 1):                      # LESSONS 92: the figure does not break this label
+        fail += [f"p{i}: a literal '|' is printed in {ln.strip()[:60]!r}: this figure does not break lines there; use a space"
+                 for ln in page.get_text().splitlines() if "|" in ln]
     for u in units.values():
         fail += [f"markup: {u['id']}: {m}" for m in markup_issues(u, locale)]
         notes += [f"number: {u['id']}: {m}" for m in number_issues(u)]

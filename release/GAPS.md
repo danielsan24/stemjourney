@@ -1,6 +1,6 @@
 # Known gaps and limits
 
-State of 2026-12-19. Each line names the file where you can check it. Keys such as `Q-027` are explained in
+State of 2026-12-22. Each line names the file where you can check it. Keys such as `Q-027` are explained in
 [docs/how-this-was-made.md](../docs/how-this-was-made.md).
 
 ## 1. Nothing is built or tested yet
@@ -18,6 +18,11 @@ State of 2026-12-19. Each line names the file where you can check it. Keys such 
 None of these is a safety finding; each was left open as non-blocking by the judges.
 
 - **MS-1:** the en-US page 2 names the English map file, because the longer path does not fit (`Q-027`).
+- **Print settings:** the `.3mf` files carry shapes only. The settings 15 episodes need are in the read-me of each print
+  download since 0.2.1 (`print/settings.yaml`). CH-1 and CH-2 do not name theirs in the booklet.
+- **DY-4 (all editions):** page 2 says 100 % infill and 0.12 mm layers "as the files are set". The files do not set them;
+  the download's read-me says so. Wording for the next judged edition: "set by you in the slicer, so they weigh the same;
+  deck down, belly up". It needs the full panel, so it waits for the corrections of the first real builds.
 - **MC-1:** translators read "it does not snap" in two ways (`Q-016`).
 - **MA-2, FL-1, FL-2** (and the five booklets before them): page 2 has no "children stay away from the running
   printer" line, which later booklets carry (`content/<id>/story.md`).
@@ -43,6 +48,10 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   added per language (minor).
 - Pinned comic in-art labels "midi solaire", "mediodía" and "Hochsonne" are only partly covered in PL-2 page 12.
 - LO-1: the cipher art in the comic still shows English plaintext in the localized editions.
+- Safety text of the four translations was compared with the English again on 2026-12-22, after DY-2 de-DE was found to
+  have lost one set-up line (fixed in 0.2.1): the 360 passages that were flagged, much shorter or at least one sentence
+  shorter. No other lost rule was found. AI readers did this; a clause lost inside a sentence could still be missed.
+- MC-3 (it-IT): "porta bloccata" for "door wedged" can be read as "locked"; "bloccata con un cuneo" is clearer.
 - No native speaker has read any translation aloud: `meta.read_aloud` is false in every language file.
 - The alt text of pictures (the `<title>` of each figure) is still English in every localized edition, and so are
   the map's hover titles. Words drawn into the comic art stay English too (`Q-017`).
@@ -60,12 +69,12 @@ differently. Whether the embedded subsets may be published under those fonts' li
 
 From [CONTRIBUTING.md, Known limits](../CONTRIBUTING.md#known-limits):
 
-- In the eight episodes with `story_src.md`, `fill_story.py` needs a built file that a fresh checkout does not have,
-  so it stops with `FileNotFoundError`.
-- The `.gitignore` entry `cad/out/` matches only at the root, so built meshes in `experiments/<id>/cad/out/` show up
-  in `git status`.
+- In the eight episodes with `story_src.md`, run `make story EP=<id>`, not `fill_story.py` itself: it first builds the
+  print pack that a fresh checkout does not have.
 - Running `make cad-check` without the episode's options, or regenerating figures in another folder, changes
   checked files and makes the gate ask for judges.
+- One-letter figure labels are not translated: EM-2 shows W for west in the Italian, French and Spanish editions
+  (`traces/LESSONS.md`, lesson 93).
 
 ## 6. Limits of the evidence
 

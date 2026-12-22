@@ -1,0 +1,47 @@
+{
+ "judge": "T",
+ "item": "DY-2",
+ "locale": "de-DE",
+ "round": 2,
+ "judged_hash": "fb05bcd210a245554c9c8f28e1a4dc4c568a3641e34f228705933f4aff964007",
+ "score": 4,
+ "evidence": [
+  "Coverage: all 14 German page images viewed (page-1.png to page-14.png). All 14 English page images (dist/preview/DY-2/) viewed too. Units compared: all units of the language file against the English, including every para on pages 2-3 and every comic unit.",
+  "T1: no reversed comparison, changed number or lost safety condition. 60 cm, 30 cm, 1,3 h, 41 g, 14 g, 8 mm, 18 turns, 5-20 s / 15-50 s and all session times match. Only small detail losses on pages 9 and 14 (non_blocking).",
+  "T2: Kreisel, Achse, Starter, Rille, Wickellinie, feste Schlaufe, mittlerer Wert, Kartondeckel used throughout; Masse only for grams (s.p10.05). 'Lauf 1-3' in the page 10 figure is allowed by glossary row dy.race.",
+  "T3: glosses are speakable ('Schon wieder still!', 'Dick gewinnt!', 'Coil will auch mal!').",
+  "T4: decimal comma, German quotation marks and units correct; the report's decimal-point note on s.p14.09 is 'Apache-2.0', a false positive.",
+  "T5/T6: pages 4-6 and 11-12: every bubble and caption has its line under its own panel, speaker named in bold, 11.3 pt, upright and black; the lines alone tell the story. The report's note on c.p20.teo.2 is harmless: 'sein Zug' follows 'ein Magnet' in the line before.",
+  "T7: no page overflows."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "art.bwg page 12 minor T2: 'Beste Fehltipps:' is not the glossary form (term.best_wrong_guesses 'Beste falsche Vermutungen'); suggest 'Beste falsche|Vermutungen:' if the board holds it.",
+  "s.p09.04 page 9 minor: 'über Kreisel A' drops 'just' (just above the top); suggest 'dicht über Kreisel A'.",
+  "s.p09.05-06 page 9 minor: step 12 drops 'prongs' ('Starter … aufschieben'); suggest 'Zinken des Starters über der Wickellinie aufschieben, Griff flach.'",
+  "s.p09.17 page 9 minor: 'Tisch mit Bleistift prüfen' drops 'round' (a six-sided pencil may not roll on a tilted table); pages 3 and 8 say it in full. Suggest 'Tisch mit rundem Bleistift prüfen'.",
+  "s.p09.17 page 9 minor: 'Ganz herausziehen, ohne Ruck' drops 'in one steady pull' (step 15 keeps it).",
+  "s.p09.04-06, s.p09.09 page 9 minor: steps 10, 11, 12 and 15 are clipped infinitives ('Schnurende über Kreisel A an die Achse halten.') while 13, 16 and 17 speak to the child ('Stell …', 'Heb …', 'Schreib …'). Suggest 'Halt das Schnurende dicht über Kreisel A an die Achse.', 'Wickle in Pfeilrichtung …', 'Schieb den Starter …', 'Zieh seitlich …'.",
+  "s.p14.06 page 14 minor: 'Mal Punkte hinein.' does not say into what; suggest 'Mal Punkte in jeden Kreisel.'",
+  "fig.step-7.1 page 8 minor: table head 'Schnips' is not the noun used in the table below ('Schnipsen'); suggest 'Schnipsen'.",
+  "c.p20.caption / c.p20.teo page 12 minor: the same card is 'Karte' and then 'Karton'; suggest 'Karton unter dem Magneten.'",
+  "s.p14.04 page 14 minor: 'Ein Karussell' drops 'playground'; suggest 'Ein Spielplatz-Karussell'.",
+  "s.p10.02 page 10 minor: 'Welcher Kreisel …? Kreuz es an.' should be 'Kreuz ihn an.'"
+ ],
+ "pages_viewed": [
+  "dist/de-DE/preview/DY-2/page-1.png",
+  "dist/de-DE/preview/DY-2/page-2.png",
+  "dist/de-DE/preview/DY-2/page-3.png",
+  "dist/de-DE/preview/DY-2/page-4.png",
+  "dist/de-DE/preview/DY-2/page-5.png",
+  "dist/de-DE/preview/DY-2/page-6.png",
+  "dist/de-DE/preview/DY-2/page-7.png",
+  "dist/de-DE/preview/DY-2/page-8.png",
+  "dist/de-DE/preview/DY-2/page-9.png",
+  "dist/de-DE/preview/DY-2/page-10.png",
+  "dist/de-DE/preview/DY-2/page-11.png",
+  "dist/de-DE/preview/DY-2/page-12.png",
+  "dist/de-DE/preview/DY-2/page-13.png",
+  "dist/de-DE/preview/DY-2/page-14.png"
+ ]
+}

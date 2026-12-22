@@ -807,6 +807,16 @@ def main():
                     say("FAIL", "steps", f"adult prep step '{ap['id']}' from the spec or print notes is not {ON_ADULT}")
             if "adult_prep" not in K:
                 say("WARN", "steps", "contract has no adult_prep list (every adult action in spec §7 and print_notes 'After printing' must be " + ON_ADULT + ")")
+            # LESSONS 94: the contract must not ban a word that its own headings, required lines or fix rows need
+            own = [(h, h) for h in ("Try it", "Try this too", "Build it", "What you need", "Needed", "Nice to have", "My results",
+                                    "Grown-up check", "If it doesn't work", "Who's who", "Print files")]
+            own += [(f"required line '{r.get('id')}'", r.get("regex", "")) for r in K.get("required_lines") or [] if r.get("page") not in (2, 3)]
+            own += [(f"failure row '{r.get('id')}'", r.get("fix_regex") or "") for r in K.get("failure_rows") or []]
+            for term, banned in (K.get("glossary") or {}).items():
+                for b in banned:
+                    hit = [n for n, t in own if re.search(r"(?i)\b" + re.escape(b) + r"\b", t)]
+                    if hit:
+                        say("FAIL", "steps", f"the contract bans '{b}' (glossary '{term}') but needs it itself: {', '.join(hit[:3])}")
             if "glossary" not in K:
                 say("WARN", "steps", "contract has no glossary (one word per idea; banned synonyms)")
             sn = K.get("story_need", {})

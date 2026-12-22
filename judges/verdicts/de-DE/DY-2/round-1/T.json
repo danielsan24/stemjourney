@@ -1,0 +1,47 @@
+{
+ "judge": "T",
+ "item": "DY-2",
+ "locale": "de-DE",
+ "round": 1,
+ "judged_hash": "a36951b619f6baf056720ab709335073d40e227b6924786f830839a3509991e1",
+ "score": 3,
+ "evidence": [
+  "Coverage: pages viewed dist/de-DE/preview/DY-2/page-1.png to page-14.png, compared with dist/preview/DY-2/page-2.png to page-14.png; units compared: all 217 in locales/de/DY-2.yaml, including every para on pages 2-3 and every comic unit.",
+  "T1: numbers, times and quantities match (60 cm, 30 cm, 1,3 h, 41 g, 14 g, 8 mm, 18-mal, 5-20 s / 15-50 s). Losses found on pages 2 and 14, see blocking_fixes.",
+  "T2: Kreisel, Achse, Starter, Rille, Wickellinie, feste Schlaufe, mittlerer Wert, Schnipsen are used as in the glossary; the exception is \"Beste Irrtümer\" on page 12.",
+  "T5/T6: pages 4-6 and 11-12 have a line under each panel for every bubble and caption, in order, speaker named, 11.3 pt, black, upright. The lines alone tell the story.",
+  "T4: decimal comma, „…“ quotes and metric units are right."
+ ],
+ "blocking_fixes": [
+  "s.p14.08, page 14, critical (T1, automatic fail: safety text missing and weaker): \"wie die Schnur-Rennen: 18-mal wickeln, je drei Rennen.\" omits \"The box lid on a flat table\", \"to the winding line\", \"one steady pull\", \"a timer\" and \"with the string starter\"; \"seitlich am Tisch\" loses \"along\"; \"der Deckel reißt\" generalises \"the box lid\". Fix: restore the set-up (\"mit dem Schnurstarter, etwa 18-mal bis zur Wickellinie, ein ruhiger Zug, je drei Rennen, ein Timer. Der Kartondeckel auf einem ebenen Tisch.\"), \"seitlich, am Tisch entlang\" and \"der Kartondeckel reißt\".",
+  "s.p02.08, page 2, critical: \"Mittleres Loch jedes Kreisels: kein Plastikfaden darin.\" drops the instruction \"Look into\". Fix: \"Schau in das mittlere Loch jedes Kreisels: kein Plastikfaden darin.\"",
+  "s.p02.11, page 2, major: \"Hängt an einem noch Brim oder Plastikfaden?\" turns the instruction \"check that no brim or string of plastic is left\" into a question. Fix: \"Prüf, dass an keinem noch Brim oder Plastikfaden hängt.\"",
+  "art.bwg, page 12 panel 1, major (T2): \"Beste Irrtümer:\" is not the glossary term (term.best_wrong_guesses). Fix: \"Beste falsche|Vermutungen:\", checked for fit on the board."
+ ],
+ "non_blocking": [
+  "s.p07.02, page 7, T3: \"ist es hart für kleine Hände\" is a calque; use \"ist es zu schwer für kleine Hände\".",
+  "s.p14.04, page 14: \"Ein Karussell\" reads as a fairground ride; the English is a playground roundabout. Use \"Ein Karussell auf dem Spielplatz\".",
+  "s.p14.06, page 14: \"Such den ähnlichsten Kreisel\" drops \"printed\", so it is unclear that the child picks A or B. Use \"Such den gedruckten Kreisel, der ihm am ähnlichsten ist\".",
+  "Page 10 figure prints \"gleich\" for the third guess; unit fig.find-rows.3 and page 6 say \"gleich lang\".",
+  "c.p20.caption / c.p20.teo, page 12: the same card is \"Karte\" in the caption and \"Karton\" in the bubble line; use one word.",
+  "s.p09.17, page 9: \"Ganz herausziehen, ohne Ruck\" drops \"in one steady pull\".",
+  "s.p13.07, page 13: \"benenne sie\" drops \"yourself\"; use \"benenne sie selbst\".",
+  "T7, page 10: \"Rennen 2\" and \"Rennen 3\" run into the tick boxes; page 8: \"Schnipsen\" leaves its table cell."
+ ],
+ "pages_viewed": [
+  "dist/de-DE/preview/DY-2/page-1.png",
+  "dist/de-DE/preview/DY-2/page-2.png",
+  "dist/de-DE/preview/DY-2/page-3.png",
+  "dist/de-DE/preview/DY-2/page-4.png",
+  "dist/de-DE/preview/DY-2/page-5.png",
+  "dist/de-DE/preview/DY-2/page-6.png",
+  "dist/de-DE/preview/DY-2/page-7.png",
+  "dist/de-DE/preview/DY-2/page-8.png",
+  "dist/de-DE/preview/DY-2/page-9.png",
+  "dist/de-DE/preview/DY-2/page-10.png",
+  "dist/de-DE/preview/DY-2/page-11.png",
+  "dist/de-DE/preview/DY-2/page-12.png",
+  "dist/de-DE/preview/DY-2/page-13.png",
+  "dist/de-DE/preview/DY-2/page-14.png"
+ ]
+}

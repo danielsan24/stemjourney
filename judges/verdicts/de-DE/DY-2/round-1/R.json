@@ -1,0 +1,41 @@
+{
+ "judge": "R",
+ "item": "DY-2",
+ "locale": "de-DE",
+ "round": 1,
+ "judged_hash": "a36951b619f6baf056720ab709335073d40e227b6924786f830839a3509991e1",
+ "score": 3,
+ "evidence": [
+  "Coverage: pages viewed dist/de-DE/preview/DY-2/page-1.png to page-14.png, compared with dist/preview/DY-2/page-2.png to page-14.png; greyscale copies of all 14 German pages viewed; pages 8 and 10 viewed enlarged from the PDF; type sizes read from dist/de-DE/pdf-a4/DY-2.pdf.",
+  "page-10.png: the labels \"Rennen 2\" and \"Rennen 3 (9–12)\" are printed over the right part of the tick boxes for Kreisel B of races 1 and 2. In dist/preview/DY-2/page-10.png the same boxes and labels are clear of each other.",
+  "page-8.png, figure of step 7: the header \"Schnipsen\" is wider than its cell and crosses both cell borders; in English \"flick\" fits.",
+  "R5.1: body text 11 to 12 pt, glosses 11.3 pt; the page number is 9 pt as in the master.",
+  "R5.2: in greyscale A and B stay apart by letter, shape and label. R5.3: ragged right, sans serif, no text over busy art. R5.4: adult help for flicking, winding and a stiff push is kept (pages 7, 8, 9)."
+ ],
+ "blocking_fixes": [
+  "fig.find-rows (page 10), major: \"Rennen 2\" and \"Rennen 3 (9–12)\" overlap the tick boxes of Kreisel B for races 1 and 2, so it is unclear which race a box belongs to. Fix: move the race groups apart, or use a shorter label that clears the boxes.",
+  "fig.step-7.1 (page 8, figure of step 7), major: \"Schnipsen\" runs over both borders of its table cell. Fix: widen the first column, or use a label that fits."
+ ],
+ "non_blocking": [
+  "fig.step-6.1, page 8: \"Rand berührt den Deckel\" runs 0.4 mm past the figure edge (build report); it is not cut on the page. A line break would remove the risk.",
+  "fig.parts-7.4, page 7: the \"×1 Deckel\" tag covers a corner of the box lid drawing; in English it stands clear.",
+  "Board text in the comic art on pages 6 and 12 (\"gleich, je 20 s\", \"Beste Irrtümer:\") is 10.4 pt at the 0.80 comic scale (13 pt in the master): the known scale limit.",
+  "Page 6 panel 3: the three bubbles touch and the tail of \"My guess: top B.\" is hidden; the line below names Pia."
+ ],
+ "pages_viewed": [
+  "dist/de-DE/preview/DY-2/page-1.png",
+  "dist/de-DE/preview/DY-2/page-2.png",
+  "dist/de-DE/preview/DY-2/page-3.png",
+  "dist/de-DE/preview/DY-2/page-4.png",
+  "dist/de-DE/preview/DY-2/page-5.png",
+  "dist/de-DE/preview/DY-2/page-6.png",
+  "dist/de-DE/preview/DY-2/page-7.png",
+  "dist/de-DE/preview/DY-2/page-8.png",
+  "dist/de-DE/preview/DY-2/page-9.png",
+  "dist/de-DE/preview/DY-2/page-10.png",
+  "dist/de-DE/preview/DY-2/page-11.png",
+  "dist/de-DE/preview/DY-2/page-12.png",
+  "dist/de-DE/preview/DY-2/page-13.png",
+  "dist/de-DE/preview/DY-2/page-14.png"
+ ]
+}
