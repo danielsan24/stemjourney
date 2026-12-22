@@ -122,6 +122,9 @@ def _station_no(item):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args:
+        print(__doc__)
+        return 0
     item = args[0]
     only = None
     if "--only" in sys.argv:
@@ -345,7 +348,7 @@ def main():
                 say("FAIL", "need", "the recall sentence of the earlier idea is missing (judge H needs one)")
         child_all = " ".join(strip_adult(md) for md in spages)
         # 2026-11-27: the booklet's own number ("Adventure 7" on the cover, BOOKLET_TEMPLATE page 1) is not a back-reference
-        own = str(_station_no(item))
+        own = "" if "+" in item else str(_station_no(item))     # an Optional episode has no number (tools/ids.py)
         m = next((x for x in re.finditer(r"\badventures?\s+(\d+|one|two|three|four|five|six)\b|\blike last time\b|\bremember (when|adventure)\b", child_all, flags=re.I)
                   if not (x.group(1) and x.group(1) == own)), None)
         if m:
@@ -425,8 +428,11 @@ def main():
         else:
             bits = [re.sub(r"<[^>]+>", "", b).strip() for b in adv.group(1).split("·")]
             mn = re.search(r"(?i)\b(?:adventure|station)\s+(\d+)", adv.group(1))
-            own_no = _IDS.station_no(item)
-            if not mn:
+            own_no = None if _IDS.is_optional(item) else _IDS.station_no(item)
+            if own_no is None:
+                if mn or not re.search(r"(?i)side-quest", adv.group(1)):
+                    say("FAIL", "need", f"the cover line '{adv.group(1).strip()}' of an Optional episode says 'Side-quest', and no number")
+            elif not mn:
                 say(R7, "need", f"the cover line '{adv.group(1).strip()}' has no 'Adventure {own_no}'")
             elif int(mn.group(1)) != own_no:
                 say(R7, "need", f"the cover says '{mn.group(0)}' but the station number of {item} is {own_no} (tools/ids.py, not the week)")

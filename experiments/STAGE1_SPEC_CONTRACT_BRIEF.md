@@ -1,13 +1,13 @@
 # Stage 1 brief: spec, premise and contract — adopted 2026-11-20 (generator-only)
 
-Read `experiments/BUILDER_BRIEF.md` §0–§1 first. Page numbers here are for a **14-page booklet** (every episode except the nine in `PAGES_12_IDS`); the one source is `tools/booklet_format.py` (`$P tools/booklet_format.py <ID>` prints the plan). You write three files and nothing else:
+Read `experiments/BUILDER_BRIEF.md` §0–§1 first. Page numbers here are for a **14-page booklet** (every episode except the nine in `PAGES_12_IDS`); the one source is `tools/booklet_format.py` (`$P tools/booklet_format.py <ID>` prints the plan). You write three files, plus the ones decisions 10d and the page ladder ask for (`model.py`, `expected.md`, `pages.json`), and nothing else:
 `experiments/<ID>/spec.md`, `content/<ID>/premise.md`, `experiments/<ID>/contract.json`.
 One pass, target 15–20 minutes of wall-clock.
 
 ## Read
 - `experiments/selection.json` (your item), its triage line in `experiments/triage.jsonl`, its source candidate in `research/candidates.jsonl`
 - `experiments/SPEC_TEMPLATE.md` 
-- `design/GUIDANCE.md` §3, §4, §5, §7 and §7.3; `design/STORY_BIBLE.md` (cast, growth stage for this week, rituals); `design/JOURNEY.md` (this item's row, the items before and after); `design/BOOKLET_TEMPLATE.md`; `design/PAGE12_ROTATION.md` (your row); `HUMAN_DIRECTIVES.md` 9, 11, 12, 24
+- `design/GUIDANCE.md` §3, §4, §5, §7 and §7.3; `design/STORY_BIBLE.md` (cast, growth stage for this week, rituals); `design/JOURNEY.md` (this item's row, the items before and after); `design/BOOKLET_TEMPLATE.md`; `design/PAGE12_ROTATION.md` (your row); `HUMAN_DIRECTIVES.md` (private: read the one-line rules in `docs/how-this-was-made.md`) 9, 11, 12, 24
 - `print/fit_coupon/print_notes.md`; the frozen interfaces you reuse (for gears and pins: the parameter block at the top of `experiments/MC-1/cad/mc_1.py`)
 - `judges/JUDGES.md`: skim the 5-anchors of K, M, F, B, G and N only, to know what "reproducible", "accurate", "safe" and "minimal" mean here.
 
@@ -48,7 +48,7 @@ One pass, target 15–20 minutes of wall-clock.
    - **Repeat, never point.** If a step needs a safety line from an earlier page, print the line again, in full, where the step is. No required safety sentence is cut, weakened, shortened or shrunk for this, and the first one stays on its page too.
    - Allowed: short pointers forward, such as "Essential: up to page 13" in the adult planning text. Write "up to page 13", not a range that starts at an earlier page. `precheck --only flow` (`tools/check_pointers.py`) fails every pointer to an earlier page in the text, the pictures and the PDF.
 13. **Re-rate difficulty** (LESSONS 24; FL-1 r1 P, MA-2 r2 P): whenever this stage adds a pedagogical device, a fine-motor skill (wrapping tape, screwing a thread, holding a marker upright) or a new method (timing, the middle of three, weighing) that the selection record did not have, re-rate the difficulty against the comparable Optional items in `experiments/selection.json` and the skills thread in `design/JOURNEY.md`, write the new rating and its reason in spec §3, and report the change (old → new) in your reply. Stage 1 does not edit `stations.yaml`, `selection.json`, JOURNEY or INDEX; the orchestrator updates them the same day.
-14. **Station numbers** (LESSONS 46): `contract.station` and `contract.next_station` come from `station_no()` in `tools/ids.py`, for this episode and the next Core station (after the last Core station, `next_station` is 0). Never use the week: FL-3 is station 9 but week 10. The map circle and the trail use the same two numbers; `precheck --only need` checks them in the contract, `story.md` and the PDF of Core episodes.
+14. **An Optional episode** (`+` in its id) has no station: `contract.station` is null, `contract.next_station` is the Core station after the one it branches from, its map mark is the small dot beside the branch station (12 mm: one dot of colour, no drawing in a 32 mm circle and no trail), and the cover says "Side-quest", not "Adventure N". Its page-12 activity is any type that differs from its branch station's (`design/PAGE12_ROTATION.md`). **Core station numbers** (LESSONS 46): `contract.station` and `contract.next_station` come from `station_no()` in `tools/ids.py`, for this episode and the next Core station (after the last Core station, `next_station` is 0). Never use the week: FL-3 is station 9 but week 10. The map circle and the trail use the same two numbers; `precheck --only need` checks them in the contract, `story.md` and the PDF of Core episodes.
 
 ## `contract.json` (the schema `tools/precheck.py` reads)
 ```json
@@ -99,7 +99,8 @@ Half a page on the episode template: header line (time, prep, materials), Hook, 
 - Does `spec.md` have the `page_skeleton.py` table for pages 2, 3 and 7 to 10, and did `tools/page_ladder.py` decide the page count, and does every page of that plan fit 267 mm? Did you report each missed 10 % target with its mm? (LESSONS 47, 51; HUMAN_DIRECTIVES 24)
 - Read the page plan from 1 to 14 as the family would: does anything send them back to an earlier page?
 - Do the station numbers come from `tools/ids.py`, and are `load_steps`, `model_checks`, `stop_condition`, `reprint_before_next` and, with water, `clean_up` filled in wherever they apply? (LESSONS 46, 53 to 55)
-- Does every household item sit in HOME_KIT under its exact name?
+- Does every household item sit in the home kit (HOME_KIT, the paragraph in `design/GUIDANCE.md` §5.4) under its exact name? The journey map is always allowed in Nice to have.
+- Does the spec reuse another episode's part? Read that part's CAD source, not its spec; `make cad EP=<other id>` makes its meshes (they are not in the repository). Try the assembly order in your head: what goes on before what?
 - Is the JSON valid (`$P -c "import json;json.load(open('experiments/<ID>/contract.json'))"`)?
 
 Reply in ≤ 8 lines: concept, answer, story need, parts with planned grams, anything in the selection record you changed and why, and any difficulty re-rating (old → new, the device, skill or method that caused it).

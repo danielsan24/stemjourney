@@ -238,8 +238,10 @@ need an agent that can view images. Skill: `wording-fix` for a small figure or l
 
 All 98 planned ids already have a spec folder: the 36 Core episodes are passed, and the 62 Optional side-quests
 (`MC+1` … `LO+5`) are **prepared** (spec and premise written, `experiments/<id>/status.json` says `prepared`). So a
-new episode usually means **building a prepared Optional one**: start from its `experiments/<id>/spec.md` and
-`content/<id>/premise.md`, at stage 2 below. `make new-episode` refuses an id that already has a folder.
+new episode usually means **building a prepared Optional one**. Start at **stage 1**: a prepared folder has a spec and a
+premise, but no `contract.json`, `model.py`, `expected.md` or `pages.json`, which stages 2A and 2B read. Prepared specs were
+written before any CAD existed and never checked against the parts they reuse: check every reused part against its real
+source (`experiments/<other id>/cad/*.py`) and correct the spec first (MC+2's could not be built as written). `make new-episode` refuses an id that already has a folder.
 
 Status words in `experiments/<id>/status.json`: `planned` (a skeleton, nothing written yet), `prepared` (spec and
 premise written), `built` (booklet rendered, being judged), `passed`, `held`.

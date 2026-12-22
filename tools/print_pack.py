@@ -79,6 +79,25 @@ def std_plates(i, out_dir, brim, dst):
     return res
 
 
+def clear_plates(i, dst):
+    """take the parts of print/settings.yaml `off_plates` off every ready plate (DY-5's flow strip: a 0.45 mm wall has no
+    first layer with the stock profile, and one such part stops the slicer for the whole plate)"""
+    import glob
+    import trimesh
+    off = set(PS.off_plates(i))
+    for f in glob.glob(os.path.join(dst, "bed_*", "plate_*.3mf")) if off else []:
+        sc = trimesh.load(f)
+        gone = [n for n in list(sc.graph.nodes_geometry) if str(n).split("#")[0] in off or str(sc.graph[n][1]).split("#")[0] in off]
+        if gone:
+            keep = trimesh.Scene()
+            for n in sc.graph.nodes_geometry:
+                if n not in gone:
+                    T, g = sc.graph[n]
+                    keep.add_geometry(sc.geometry[g], node_name=n, geom_name=g, transform=T)
+            keep.export(f)
+            print(f"{i}: {os.path.relpath(f, dst)}: {', '.join(gone)} left off the plate")
+
+
 def title(i):
     try:
         m = re.search(r'^title:\s*"?(.*?)"?\s*$', open(os.path.join(ROOT, "content", i, "story.md"), encoding="utf-8").read(), re.M)
@@ -166,6 +185,7 @@ def pack(i):
         name = p["file"].replace("variants", "fit_variants") if p["kind"] == "variants" else p["file"]
         shutil.copy(os.path.join(a1, p["file"]), os.path.join(d180, name))
         small.append((name, p["kind"], p["parts"]))
+    clear_plates(i, dst)
     singles = sorted(f for f in os.listdir(out_dir) if f.endswith(".3mf"))
     for f in singles:
         shutil.copy(os.path.join(out_dir, f), os.path.join(dst, "single_parts", f))

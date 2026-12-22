@@ -27,6 +27,7 @@ Stages 1 to 5 are the table of `CONTRIBUTING.md` section 5 and the list `make ne
 ## Checks between stages
 
 - `.venv/bin/python tools/booklet_format.py <id>` prints the page plan; the page count comes from `tools/page_ladder.py`.
+- After 1: `.venv/bin/python tools/contract_check.py <id> [draft pages]` (the pre-check needs the finished booklet).
 - After 2A: `make cad EP=<id>` and `make cad-check EP=<id>`.
 - After 3: `make build EP=<id>` (booklet and page images in `dist/`), then `make check EP=<id>` must pass. View every
   page image before the pre-review.

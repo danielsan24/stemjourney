@@ -7,9 +7,14 @@ State of 2026-12-22. Each line names the file where you can check it. Keys such 
 
 - No adult has built any episode, and no family has tried one. "Passed" means passed by the review panel
   (section 6), not tested in a home.
-- Nothing has been sliced or printed. Every print time and gram figure in the booklets and in
-  [YEAR_BOM.md](YEAR_BOM.md) is an estimate from a volume model (`Q-004`, `Q-007`). No plate file has been opened in
-  a slicer.
+- **Sliced, not printed** (2026-12-22, `tools/slice_check.py`, `release/slicer.json`): every ready plate of the 36 episodes
+  opens and slices with the stock PLA profiles of the Bambu Lab A1, P2S and A1 mini (OrcaSlicer 2.5.4), and the 220 mm plates
+  with the Prusa CORE One (PrusaSlicer 2.9.8). Two slicers agree on the grams within about 5 % at equal settings. The Creality K3 was not
+  tried: Orca has no profile for it. Nothing has been printed in a recorded test.
+- The booklets print the older volume-model figures. In grams they are about 6 % high over the year (1942 g against 1821 g sliced), in
+  hours about 20 % low (61.5 h against 76.3 h). Worst: DY-1 1.63 h against 3.7 h, FL-3 0.75 against 1.6, DY-2 1.03 against
+  2.1, FL-5 2.3 against 4.6, FL-4 1.96 against 3.5, MS-1 2.3 against 3.8. The site and the download show the slicer's figures.
+- DY-1 and FL-5: the slicer suggests support for faces at exactly 45 degrees. The geometry does not need it; a print has to confirm.
 - No model value has been bench-tested: friction values, noise figures and effect sizes are assumptions (`Q-005`).
   Each episode lists its bench checks under "Needs a human" in `experiments/<id>/cad/print_notes.md`.
 

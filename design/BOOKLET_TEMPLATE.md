@@ -25,7 +25,7 @@ A4 portrait, printed at home: 14 sheets single-sided or 7 double-sided (12 pages
 - Panels: rounded rectangles, white gutters, 4 per page; each panel has one clear action, the speaker's bubble tail ends at their mouth; characters keep their fixed traits (STORY_BIBLE §3; Pia's hearing aid on her LEFT ear; never mirror characters with a negative x-scale).
 - The **Guess first!** box always comes before the reader learns the answer; Try It lets the reader meet the failure before the characters explain it.
 - Age bands: one booklet serves both bands; 9–12 blocks are tagged.
-- Supervision line, Grown-up check, safety floor (GUIDANCE §3.4) unchanged.
+- Supervision line, Grown-up check, safety floor (GUIDANCE §7) unchanged.
 - **Page fit:** the stop is that every page really fits its 267 mm, measured with all required text at full type size (`tools/page_skeleton.py` before the art). 10 % free (240.3 mm used) is a target: a miss is reported with its mm and is not a stop.
 - `tools/check_pdf.py` checks the exact page count of the episode (14, or 12 for the nine) and the minimum text size: every text span ≥ 11 pt, bubbles, captions and figure labels included (page numbers and the licence footer exempt; fx2-10). `tools/reading_check.py <EXP>` measures every child-facing block and writes the `reading_check:` front matter.
 - Line spacing (judge R): body text is 1.38 in templates/booklet-base.css; the dense Grown-up check box (p2, and p3 in a 14-page booklet) must be ≥ 1.35 (set it in the item's story.md style hook if the shared 1.25 is in force), trimming optional words (never a safety line) rather than shrinking type.

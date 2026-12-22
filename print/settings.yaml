@@ -7,9 +7,12 @@
 # every episode whose booklet or print notes ask for more than the stock profile (2 wall loops, 5 top and 3 bottom shell
 # layers, 15 % infill, 0.2 mm, no brim). `optional_brim` lists episodes whose notes lay out a brim but do not ask for it.
 optional_brim: [MS-1]   # print_notes.md: only if the top of the pan's bail wobbles on your machine
+# `slicer`: the same settings for tools/slice_check.py, as groups; a group without `parts` is the whole episode. Print pauses are
+# not in it: they do not change grams, and a person does them.
 episodes:
   AC-3:
     source: booklet
+    slicer: []
     en: ['Only if you make the heavy bob (it needs 2 M8 washers): add a pause before the 5.6 mm layer. What to do at the pause is in the booklet''s grown-up pages.']
     it: ['Solo se fai il peso zavorrato (servono 2 rondelle M8): aggiungi una pausa prima dello strato a 5,6 mm. Che cosa fare durante la pausa è nelle pagine per i grandi del libretto.']
     fr: ['Seulement si tu fais le poids lourd (il faut 2 rondelles M8) : ajoute une pause avant la couche de 5,6 mm. Ce qu''il faut faire pendant la pause est dans les pages de l''adulte du livret.']
@@ -17,6 +20,7 @@ episodes:
     de: ['Nur für das schwere Gewicht (dafür brauchst du 2 M8-Scheiben): eine Pause vor der Schicht bei 5,6 mm einfügen. Was in der Pause zu tun ist, steht auf den Seiten für Erwachsene im Heft.']
   BI-2:
     source: print notes
+    slicer: [{walls: 3, top: 5, bottom: 4}]
     en: ['Whole plate: wall loops 3, top shell layers 5, bottom shell layers 4.']
     it: ['Tutto il piatto: 3 perimetri, 5 strati sopra, 4 strati sotto.']
     fr: ['Tout le plateau : 3 parois, 5 couches dessus, 4 couches dessous.']
@@ -24,6 +28,7 @@ episodes:
     de: ['Ganze Platte: 3 Wandlinien, 5 obere Schichten, 4 untere Schichten.']
   BI-3:
     source: print notes
+    slicer: [{walls: 3, top: 5, bottom: 4}]
     en: ['Whole plate: wall loops 3, top shell layers 5, bottom shell layers 4.']
     it: ['Tutto il piatto: 3 perimetri, 5 strati sopra, 4 strati sotto.']
     fr: ['Tout le plateau : 3 parois, 5 couches dessus, 4 couches dessous.']
@@ -31,6 +36,7 @@ episodes:
     de: ['Ganze Platte: 3 Wandlinien, 5 obere Schichten, 4 untere Schichten.']
   BI-4:
     source: print notes
+    slicer: [{walls: 3, top: 5, bottom: 4}]
     en: ['Whole plate: wall loops 3, top shell layers 5, bottom shell layers 4.']
     it: ['Tutto il piatto: 3 perimetri, 5 strati sopra, 4 strati sotto.']
     fr: ['Tout le plateau : 3 parois, 5 couches dessus, 4 couches dessous.']
@@ -38,6 +44,7 @@ episodes:
     de: ['Ganze Platte: 3 Wandlinien, 5 obere Schichten, 4 untere Schichten.']
   CH-1:
     source: print notes
+    slicer: [{walls: 3, top: 6, bottom: 6}]
     en: ['Whole plate: wall loops 3, top shell layers 6, bottom shell layers 6.']
     it: ['Tutto il piatto: 3 perimetri, 6 strati sopra, 6 strati sotto.']
     fr: ['Tout le plateau : 3 parois, 6 couches dessus, 6 couches dessous.']
@@ -45,6 +52,7 @@ episodes:
     de: ['Ganze Platte: 3 Wandlinien, 6 obere Schichten, 6 untere Schichten.']
   CH-2:
     source: print notes
+    slicer: [{walls: 3, top: 5, bottom: 6}]
     en: ['Whole plate: wall loops 3, top shell layers 5, bottom shell layers 6.']
     it: ['Tutto il piatto: 3 perimetri, 5 strati sopra, 6 strati sotto.']
     fr: ['Tout le plateau : 3 parois, 5 couches dessus, 6 couches dessous.']
@@ -52,6 +60,8 @@ episodes:
     de: ['Ganze Platte: 3 Wandlinien, 5 obere Schichten, 6 untere Schichten.']
   DY-1:
     source: print notes
+    slicer_note: the launcher has faces at exactly 45 degrees (hole roofs, z 99 to 104), so the slicer suggests support; none is needed by the geometry, a print has not confirmed it
+    slicer: [{parts: [former], brim: 5}]
     en: ['The former (the tall rod on a knob): 5 mm brim.']
     it: ['La forma (former), l''asta alta con il pomello: brim di 5 mm.']
     fr: ['Le mandrin (former), la tige haute avec un bouton : bordure de 5 mm.']
@@ -59,6 +69,7 @@ episodes:
     de: ['Der Wickelstab (former), der hohe Stab mit dem Knauf: 5 mm Brim.']
   DY-2:
     source: booklet; the brim from the print notes
+    slicer: [{parts: [top_a, top_b], infill: 100}, {parts: [spindle, spindle_S], brim: 5}]
     en: ['Top A and top B: 100 % infill (solid), so they weigh the same.', 'The spindles: 5 mm brim.']
     it: ['Trottola A e trottola B: riempimento 100 % (piene), così pesano uguale.', 'I perni (spindle): brim di 5 mm.']
     fr: ['Toupie A et toupie B : remplissage 100 % (pleines), pour qu''elles pèsent pareil.', 'Les tiges (spindle) : bordure de 5 mm.']
@@ -66,6 +77,7 @@ episodes:
     de: ['Kreisel A und Kreisel B: 100 % Füllung (massiv), damit sie gleich viel wiegen.', 'Die Achsen (spindle): 5 mm Brim.']
   DY-4:
     source: booklet
+    slicer: [{infill: 100, layer: 0.12}]
     en: ['Both spinners: 100 % infill and 0.12 mm layers, so they weigh the same. The files do not set this for you.']
     it: ['Entrambe le trottole: riempimento 100 % e strati da 0,12 mm, così pesano uguale. I file non lo impostano da soli.']
     fr: ['Les deux toupies : remplissage 100 % et couches de 0,12 mm, pour qu''elles pèsent pareil. Les fichiers ne le règlent pas pour toi.']
@@ -73,15 +85,18 @@ episodes:
     de: ['Beide Kreisel: 100 % Füllung und 0,12 mm Schichten, damit sie gleich viel wiegen. Die Dateien stellen das nicht für dich ein.']
   DY-5:
     source: booklet; caps and wall count from the print notes
+    slicer: [{parts: [cap_1, cap_2, cap_3], infill: 100}, {parts: [wing_l_pla, wing_r_pla, tail_pla, fin_pla], walls: 1, infill: 0}]
     # the read-me lists these files instead of the plates (which mix two filaments): the PLA set, one of each
+    off_plates: [flow_strip]     # its 0.45 mm wall stops the slicer for the whole plate at stock settings (slice_check.py, 2026-12-22)
     print_files: [wing_l_pla, wing_r_pla, tail_pla, fin_pla, joiner, clamp, tail_holder, cap_1, cap_2, cap_3]
-    en: ['The plates mix two kinds of filament. Print each kind as its own job from single_parts; the PLA set (names ending in _pla) is the default.', 'Caps 1, 2 and 3: 100 % infill.', 'Wing panels, tail and fin: 1 wall, 0 % infill.']
-    it: ['I piatti mescolano due tipi di filamento. Stampa ogni tipo da solo, dai file in single_parts; il set PLA (nomi che finiscono in _pla) è quello normale.', 'Tappi 1, 2 e 3 (cap): riempimento 100 %.', 'Ali, coda e deriva (wing, tail, fin): 1 perimetro, riempimento 0 %.']
-    fr: ['Les plateaux mélangent deux sortes de filament. Imprime chaque sorte à part, avec les fichiers de single_parts ; le jeu PLA (noms en _pla) est le choix normal.', 'Embouts 1, 2 et 3 (cap) : remplissage 100 %.', 'Ailes, queue et dérive (wing, tail, fin) : 1 paroi, remplissage 0 %.']
-    es: ['Las placas mezclan dos tipos de filamento. Imprime cada tipo por separado con los archivos de single_parts; el juego PLA (nombres que acaban en _pla) es el normal.', 'Tapones 1, 2 y 3 (cap): relleno 100 %.', 'Alas, cola y deriva (wing, tail, fin): 1 perímetro, relleno 0 %.']
-    de: ['Die Platten mischen zwei Filamentarten. Drucke jede Art einzeln mit den Dateien aus single_parts; das PLA-Set (Namen mit _pla am Ende) ist der Normalfall.', 'Kappen 1, 2 und 3 (cap): 100 % Füllung.', 'Flügel, Leitwerk und Finne (wing, tail, fin): 1 Wandlinie, 0 % Füllung.']
+    en: ['The plates mix two kinds of filament. Print each kind as its own job from single_parts; the PLA set (names ending in _pla) is the default.', 'Caps 1, 2 and 3: 100 % infill.', 'Wing panels, tail and fin: 1 wall, 0 % infill.', 'Only for the LW-PLA set, the flow-test strip: first-layer line width 0.45 mm, or the slicer refuses it.']
+    it: ['I piatti mescolano due tipi di filamento. Stampa ogni tipo da solo, dai file in single_parts; il set PLA (nomi che finiscono in _pla) è quello normale.', 'Tappi 1, 2 e 3 (cap): riempimento 100 %.', 'Ali, coda e deriva (wing, tail, fin): 1 perimetro, riempimento 0 %.', 'Solo per il set LW-PLA, la striscia di prova (flow_strip): larghezza di linea del primo strato 0,45 mm, altrimenti lo slicer la rifiuta.']
+    fr: ['Les plateaux mélangent deux sortes de filament. Imprime chaque sorte à part, avec les fichiers de single_parts ; le jeu PLA (noms en _pla) est le choix normal.', 'Embouts 1, 2 et 3 (cap) : remplissage 100 %.', 'Ailes, queue et dérive (wing, tail, fin) : 1 paroi, remplissage 0 %.', 'Seulement pour le jeu LW-PLA, la bande de test (flow_strip) : largeur de ligne de la première couche 0,45 mm, sinon le trancheur la refuse.']
+    es: ['Las placas mezclan dos tipos de filamento. Imprime cada tipo por separado con los archivos de single_parts; el juego PLA (nombres que acaban en _pla) es el normal.', 'Tapones 1, 2 y 3 (cap): relleno 100 %.', 'Alas, cola y deriva (wing, tail, fin): 1 perímetro, relleno 0 %.', 'Solo para el juego LW-PLA, la tira de prueba (flow_strip): ancho de línea de la primera capa 0,45 mm; si no, el laminador la rechaza.']
+    de: ['Die Platten mischen zwei Filamentarten. Drucke jede Art einzeln mit den Dateien aus single_parts; das PLA-Set (Namen mit _pla am Ende) ist der Normalfall.', 'Kappen 1, 2 und 3 (cap): 100 % Füllung.', 'Flügel, Leitwerk und Finne (wing, tail, fin): 1 Wandlinie, 0 % Füllung.', 'Nur für das LW-PLA-Set, der Teststreifen (flow_strip): Linienbreite der ersten Schicht 0,45 mm, sonst lehnt der Slicer ihn ab.']
   EM-1:
     source: booklet; the brim from the print notes
+    slicer: [{parts: [rim_frame], brim: 5}]
     en: ['The plate with the wand and the capsules: add a pause at 6.2 mm. Without it the magnet and the capsules cannot be sealed. A grown-up does this alone: read the booklet''s grown-up pages before you start the print.', 'The rim frame: 5 mm brim.']
     it: ['Il piatto con la bacchetta e le capsule: aggiungi una pausa a 6,2 mm. Senza la pausa il magnete e le capsule non si possono sigillare. Lo fa solo un adulto: leggi le pagine per i grandi del libretto prima di avviare la stampa.', 'Il telaio (rim_frame): brim di 5 mm.']
     fr: ['Le plateau avec la baguette et les capsules : ajoute une pause à 6,2 mm. Sans elle, on ne peut pas enfermer l''aimant ni remplir les capsules. Seul un adulte le fait : lis les pages de l''adulte du livret avant de lancer l''impression.', 'Le cadre (rim_frame) : bordure de 5 mm.']
@@ -89,6 +104,7 @@ episodes:
     de: ['Die Platte mit dem Stab und den Kapseln: eine Pause bei 6,2 mm einfügen. Ohne sie lassen sich der Magnet und die Kapseln nicht verschließen. Das macht nur ein Erwachsener: Lies die Seiten für Erwachsene im Heft, bevor du den Druck startest.', 'Der Rahmen (rim_frame): 5 mm Brim.']
   FL-2:
     source: booklet; the shells from the print notes
+    slicer: [{walls: 5, infill: 100, top: 10, bottom: 10, seam: back}]
     en: ['Whole plate: wall loops 5, infill 100 %, top and bottom shell layers 10, seam at the back. The tube and the cap must hold water.']
     it: ['Tutto il piatto: 5 perimetri, riempimento 100 %, 10 strati sopra e sotto, cucitura dietro. Il tubo e il tappo devono tenere l''acqua.']
     fr: ['Tout le plateau : 5 parois, remplissage 100 %, 10 couches dessus et dessous, couture au dos. Le tube et le capuchon doivent être étanches à l''eau.']
@@ -96,6 +112,7 @@ episodes:
     de: ['Ganze Platte: 5 Wandlinien, 100 % Füllung, 10 obere und untere Schichten, Naht hinten. Rohr und Deckel müssen wasserdicht sein.']
   FL-3:
     source: booklet; shells and seam from the print notes
+    slicer: [{walls: 5, infill: 100, top: 10, bottom: 10, seam: back, brim: 5}]
     en: ['Whole plate: wall loops 5, infill 100 %, top and bottom shell layers 10, seam at the back, brim 5 mm. No air may leak through the divers'' walls.']
     it: ['Tutto il piatto: 5 perimetri, riempimento 100 %, 10 strati sopra e sotto, cucitura dietro, brim 5 mm. L''aria non deve passare dalle pareti dei sub (diver).']
     fr: ['Tout le plateau : 5 parois, remplissage 100 %, 10 couches dessus et dessous, couture au dos, bordure 5 mm. L''air ne doit pas passer à travers les parois des ludions (diver).']
@@ -103,6 +120,8 @@ episodes:
     de: ['Ganze Platte: 5 Wandlinien, 100 % Füllung, 10 obere und untere Schichten, Naht hinten, Brim 5 mm. Durch die Wände der Taucher (diver) darf keine Luft dringen.']
   FL-5:
     source: booklet
+    slicer_note: the stand has 261 mm2 of faces at exactly 45 degrees and 0.3 mm ceilings of mark cuts, the screw one 8.4 mm bridge at z 2.5, so the slicer suggests support; none is needed by the geometry, a print has not confirmed it
+    slicer: [{parts: [screw], brim: 5}]
     en: ['The screw: 5 mm brim. It stands up, mouth on the bed, as placed.']
     it: ['La vite: brim di 5 mm. Sta in piedi, bocca sul piatto, come è già messa.']
     fr: ['La vis : bordure de 5 mm. Elle est debout, entrée sur le plateau, comme déjà placée.']
@@ -110,6 +129,7 @@ episodes:
     de: ['Die Schraube: 5 mm Brim. Sie steht aufrecht, Öffnung aufs Bett, so wie sie schon liegt.']
   MS-2:
     source: booklet
+    slicer: [{walls: 5, top: 5, bottom: 5, seam: back}]
     en: ['Whole plate: wall loops 5, top and bottom shell layers 5, seam at the back. The tank and the float must hold water.']
     it: ['Tutto il piatto: 5 perimetri, 5 strati sopra e sotto, cucitura dietro. Il serbatoio e il galleggiante devono tenere l''acqua.']
     fr: ['Tout le plateau : 5 parois, 5 couches dessus et dessous, couture au dos. La cuve et le flotteur doivent être étanches à l''eau.']

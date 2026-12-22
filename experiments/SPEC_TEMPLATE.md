@@ -63,7 +63,7 @@ Two to three sentences: the puzzle in the world and the place in the arc. The fu
 ## 9. Safety notes (feeds the Grown-up check)
 Give one table: every printed part (including parts reused from another booklet and optional parts) and every home item × smallest dimension class (≥ 30 mm / captive in … / adult-only) × thin or loaded (inspect each session: yes/no) × pinch or rotating point. The Grown-up check sentences are generated from this table.
 
-Cover every hazard under §3.4 rules 17–22: magnets, small parts, launched or rotating parts, water, and tools. For each, say what the adult does and what the child does.
+Cover every hazard under rules 17–22 (`docs/how-this-was-made.md`; the full text is `design/GUIDANCE.md` §7): magnets, small parts, launched or rotating parts, water, and tools. For each, say what the adult does and what the child does.
 
 ## 10. Curriculum fit
 - **Indicazioni Nazionali:** the area or the goal it supports.

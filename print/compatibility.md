@@ -28,7 +28,7 @@ The smallest verified bed is the Prusa CORE One+: 250 × 220 × 270. Minus 20 mm
 
 Parts are designed for these stock profiles at **0.20 mm layers and the profile's default walls**. Where `print_notes.md` asks for anything else (infill %, orientation, a brim), it says why.
 
-**No slicer is installed in the build environment.** Print time and grams in every `print_notes.md` come from the volume model in `tools/check_mesh.py`: 0.85 mm solid skin over the whole surface (revised 2026-10-27; earlier: an effective 0.6 mm), 20 % infill, 8 mm³/s, plus 0.15 h per plate. The model is not a slicer, so every episode is designed to stay within **90 % of the caps** (≤ 72 g, ≤ 3.6 h). Slicing a reference set in Bambu Studio for the A1 is a human step, recorded as `QUESTIONS.md` Q-004.
+**A slicer is optional for contributors:** `tools/slice_check.py` runs OrcaSlicer over the ready plates and writes `release/slicer.json`. Without it, print time and grams in every `print_notes.md` come from the volume model in `tools/check_mesh.py`: 0.85 mm solid skin over the whole surface (revised 2026-10-27; earlier: an effective 0.6 mm), 20 % infill, 8 mm³/s, plus 0.15 h per plate. The model is not a slicer, so every episode is designed to stay within **90 % of the caps** (≤ 72 g, ≤ 3.6 h). Slicing a reference set in Bambu Studio for the A1 is a human step, recorded as `QUESTIONS.md` Q-004.
 
 ## LW-PLA / foaming PLA (flight parts only, adult-handled)
 Vendor guidance comes from the Bambu Lab wiki article on printing RC models with foaming PLA. It covers both active foaming filaments (e.g. ColorFabb LW-PLA, eSun eLW-PLA, Bambu PLA Aero) and passive (pre-expanded) ones:

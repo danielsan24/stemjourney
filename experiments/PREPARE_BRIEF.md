@@ -3,7 +3,7 @@
 Project root: `.`. Write only inside it.
 
 ## Read first
-- `HUMAN_DIRECTIVES.md`
+- `HUMAN_DIRECTIVES.md` (private: read the one-line rules in `docs/how-this-was-made.md`)
 - `design/GUIDANCE.md`, all of it: home kit, printing, safety, pedagogy and the episode template
 - `design/STORY_BIBLE.md`: the cast, its rituals and the arcs
 - `design/JOURNEY.md`: week, arc and what each Core episode builds on

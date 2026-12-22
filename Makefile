@@ -10,7 +10,7 @@ EP     ?=
 PDF     = dist/pdf-a4/$(EP).pdf
 
 .DEFAULT_GOAL := help
-.PHONY: help setup doctor need-ep render-ep check build build-locale judge-plan cad cad-check print-pack story figures new-episode gate gate-test unchanged codeowners skills skills-check site site-check qr qr-check assets linkcheck no-built-files ci
+.PHONY: help setup doctor need-ep render-ep check build build-locale judge-plan cad cad-check print-pack slice story figures new-episode gate gate-test unchanged codeowners skills skills-check site site-check qr qr-check assets linkcheck no-built-files ci
 
 help:
 	@echo "StemJourney commands (details: docs/commands.md)"; echo
@@ -24,6 +24,7 @@ help:
 	 'make cad EP=<id>' 'export the CAD meshes (optional)' \
 	 'make cad-check EP=<id>' 'mesh checks of the exported meshes (after make cad); result in cad/out/, WRITE=1 to update cad/check_mesh.json' \
 	 'make print-pack EP=<id>' 'build dist/print/<id>/ (plates and HOW_TO_PRINT.md; runs make cad first when there are no meshes)' \
+	 'make slice EP=<id>' 'slice the print pack with OrcaSlicer (install it, or set ORCA=<program>); WRITE=1 updates release/slicer.json' \
 	 'make story EP=<id>' 'rewrite content/<id>/story.md from illustrations/story_src.md or story_template.md (needs the print pack: builds it)' \
 	 'make figures EP=<id>' 'regenerate the comic figures (optional; they are committed)' \
 	 'make new-episode EP=<id> TITLE="..."' 'write the skeleton of a new episode (id must be in design/topic_codes.yaml)' \
@@ -89,6 +90,11 @@ print-pack: need-ep
 	@ls experiments/$(EP)/cad/out/*.3mf >/dev/null 2>&1 || $(MAKE) --no-print-directory cad EP=$(EP)
 	$(PY) tools/a1mini.py $(EP) $(shell $(PY) tools/setup_check.py --cad-opts $(EP) | grep -o -e '--brim [^ ]*')
 	$(PY) tools/print_pack.py $(EP)
+
+# optional: needs OrcaSlicer, and the network once for the printer profiles
+slice: need-ep
+	@test -d dist/print/$(EP) || $(MAKE) --no-print-directory print-pack EP=$(EP)
+	$(PY) tools/slice_check.py $(EP) $(if $(WRITE),--write)
 
 # Episodes with content/<id>/illustrations/fill_story.py (story_src.md or story_template.md): story.md is written from them.
 story: need-ep
