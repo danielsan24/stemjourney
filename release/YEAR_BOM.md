@@ -21,7 +21,7 @@ Every episode uses only the home kit (`design/GUIDANCE.md` §5.4) plus printed p
 
 ## Filament and print time
 
-Built items so far: **1821 g, 76.3 h** (plus the Week 1 fit coupon, about 33 g and 1.2 h).
+Built items so far: **1861 g, 78.2 h** (plus the Week 1 fit coupon, about 33 g and 1.2 h).
 
 Prepared items carry spec estimates. Estimates made before the mass model was corrected (QUESTIONS.md Q-009) under-count by about 25 %, so the **corrected g** column shows estimate × 1.25 and the **corrected h** column estimate × 1.22 for them (the built items' hours rose by 20–24 % under the corrected model). A row is flagged **mass at risk** when that corrected value exceeds the 72 g design margin or the spec sets `mass_at_risk: true` (re-planned on the corrected model, not yet confirmed by CAD). Flagged rows are not within caps until their CAD passes `tools/check_mesh.py`.
 
@@ -70,7 +70,7 @@ Flagged rows: **45** (6 Core, 39 Optional).
 | core | LO-2 | 44 | Counting Without Fingers | passed | 46.8 | 2.09 | 46.8 | 2.09 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | core | PL-2 | 45 | Telling Time with the Sun | passed | 21.7 | 0.99 | 21.7 | 0.99 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | MC+1 | MC-1 | The Click-Click Crane | prepared | 60 | 2.0 | 60.0 | 2.0 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | MC+2 | MC-1 | Turn It, Slide It | prepared | 46 | 2.2 | 57.5 | 2.68 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
+| optional | MC+2 | MC-1 | Turn It, Slide It | passed | 39.7 | 1.82 | 39.7 | 1.82 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | MC+3 | MC-1 | The Screw That Turns a Wheel | prepared | 52 | 2.6 | 65.0 | 3.17 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | MC+4 | MC-1 | Two Wheels, Two Speeds | prepared | 62 | 2.2 | 62.0 | 2.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | MC+5 | MC-1 | The Floating Tower | prepared | 54 | 2.4 | 67.5 | 2.93 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
@@ -179,7 +179,7 @@ Each Core week's corrected hours plus any other print in the same week (the Week
 
 A side-quest is printed and done in a buffer (rest-stop) week, or in a Core week only if that week's Core hours plus the side-quest hours stay ≤ 5 h (JOURNEY §4). **Headroom** = 5 h − the Core week total above (corrected Core hours plus any same-week extra print). Each side-quest is listed under the Core week of the station it branches from. **fits in its week**: its corrected hours are within that headroom. **buffer week only**: within the 90 g / 5 h caps but over the headroom, so it goes in a buffer week (or any later Core week whose headroom covers it). **not shippable until re-planned**: its corrected value is over 90 g or 5 h, so it is not printed in any week until its spec is re-planned.
 
-Side-quests: **41 fit in their week**, **21 buffer week only**, **0 not shippable until re-planned**.
+Side-quests: **42 fit in their week**, **20 buffer week only**, **0 not shippable until re-planned**.
 
 | week | station | Core week total h | headroom h | side-quest | corrected g | corrected h | check |
 |---|---|---|---|---|---|---|---|
@@ -189,7 +189,7 @@ Side-quests: **41 fit in their week**, **21 buffer week only**, **0 not shippabl
 | 1 | MS-1 | 5.01 | -0.01 | MS+4 The Clicking Measuring Wheel | 51.0 | 1.8 | buffer week only |
 | 1 | MS-1 | 5.01 | -0.01 | MS+5 How Tall Is the Courtyard Tree? | 70.0 | 3.17 | buffer week only |
 | 2 | MC-1 | 2.83 | 2.17 | MC+1 The Click-Click Crane | 60.0 | 2.0 | fits in its week |
-| 2 | MC-1 | 2.83 | 2.17 | MC+2 Turn It, Slide It | 57.5 | 2.68 | buffer week only |
+| 2 | MC-1 | 2.83 | 2.17 | MC+2 Turn It, Slide It | 39.7 | 1.82 | fits in its week |
 | 2 | MC-1 | 2.83 | 2.17 | MC+3 The Screw That Turns a Wheel | 65.0 | 3.17 | buffer week only |
 | 2 | MC-1 | 2.83 | 2.17 | MC+4 Two Wheels, Two Speeds | 62.0 | 2.2 | buffer week only |
 | 2 | MC-1 | 2.83 | 2.17 | MC+5 The Floating Tower | 67.5 | 2.93 | buffer week only |
