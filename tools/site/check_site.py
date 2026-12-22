@@ -5,7 +5,7 @@
 
 Covers: no script, no external request, size budgets, images, language and headings, contrast of both colour
 schemes, QR display rules, internal links and anchors, download names against release/assets.json, strings parity,
-plain-words rule for the placeholder text, and that site/ equals what build_site.py generates.
+plain-words rule for the placeholder text, the issue forms the site links to, and that site/ equals what build_site.py generates.
 """
 import os, sys
 
@@ -121,7 +121,27 @@ def ratio(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
+def form_problems(name, txt):
+    """problems of one issue form that make GitHub refuse it: an option or a label that YAML reads as something else
+    than text (an unquoted Yes, No or a number)"""
+    out = []
+    for b in (yaml.safe_load(txt) or {}).get("body") or []:
+        at = b.get("attributes") or {}
+        for o in at.get("options") or []:
+            v = o.get("label") if isinstance(o, dict) else o
+            if not isinstance(v, str):
+                out.append(f"{name}: field {b.get('id')!r}: option {v!r} is not text: put it in quotes")
+        if "label" in at and not isinstance(at["label"], str):
+            out.append(f"{name}: field {b.get('id')!r}: the label is not text: put it in quotes")
+    return out
+
+
 def main():
+    forms = os.path.join(ROOT, ".github", "ISSUE_TEMPLATE")
+    for f in sorted(os.listdir(forms)):
+        if f.endswith(".yml") and f != "config.yml":
+            for m in form_problems(f, open(os.path.join(forms, f), encoding="utf-8").read()):
+                fail(m)
     cfg = yaml.safe_load(open(os.path.join(ROOT, "site-src", "site.yaml")))
     repo = cfg["repo"]
     prot = yaml.safe_load(open(os.path.join(ROOT, ".github", "protected.yaml"), encoding="utf-8"))["repo"]
@@ -143,6 +163,11 @@ def main():
 
     # external references anywhere in site/**.html (also q/ and qr/): only the repository, the issue form and download links
     allowed = {f"https://github.com/{repo}", f"https://github.com/{repo}/issues/new?template=built-it.yml"}
+    form = cfg.get("report_form") or ""       # the owner's form for a build report without an account (site.yaml, protected)
+    if form and not re.fullmatch(r"https://(?!github\.com/)[a-z0-9.-]+\.[a-z]{2,}/[A-Za-z0-9/_-]+", form):
+        fail(f"site.yaml report_form must be a plain https address without a query, not on github.com: {form!r}")
+    elif form:
+        allowed.add(form)
     for dp, dn, fn in os.walk(SITE):
         for f in sorted(fn):
             if not f.endswith(".html"):
@@ -252,7 +277,7 @@ def main():
                         fail(f"{pg}: download link is not one safe asset name after {dl_base}: {href}")
                     elif n not in assets:
                         fail(f"{pg}: download {n} not in release/assets.json")
-                elif not href.startswith(f"https://github.com/{repo}"):
+                elif href != form and not href.startswith(f"https://github.com/{repo}"):
                     fail(f"{pg}: external link {href}")
                 continue
             if re.sub(r"[\s\x00-\x1f]", "", href).lower().startswith(("mailto:", "tel:", "javascript:", "data:", "vbscript:", "/")):

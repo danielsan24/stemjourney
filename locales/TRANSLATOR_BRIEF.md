@@ -35,6 +35,10 @@ End with: units translated / total; what you condensed and where; glossary rows 
 
 **Scratch work** (helper scripts, notes, copies) goes only in `scratch/<id>/<your worker id>/`: never in a shared `scratch/<id>/` path, never in `/tmp` or a tool scratchpad. Twice, a helper script in a shared path was overwritten by another agent and run on the wrong language file (LESSONS 43, 44). **Never run `git`** (stash, checkout, reset, commit): other agents are writing at the same time, and only the orchestrator commits (LESSONS 33).
 
+## First draft at the length of the English (LESSONS 96)
+
+Write the first full draft of every unit at 1.0 to 1.1 times the length of the English. The first build records the length of every safety unit as its floor (85 %): a long first draft locks the safety lines long and forces cuts everywhere else.
+
 ## Safety units are never condensed (LESSONS 81, 2026-12-10)
 
 A safety unit is any unit on an adult page (pages 2 and 3), in a Grown-up check box, in a GROWN-UP READS step, or marked `<!-- safety -->`. Never condense a safety unit to make a page fit: trim the story and non-safety lines instead (rule 4). Keep every negation of the English ("never", "must not", "only" and your language's counterparts) and every named object (sun, blade, scissors, mouth, eyes, magnets, washers, printer, glue ...). `tools/l10n.py build` FAILs a safety unit that loses one (`FAIL safety:` in the report) for episodes judged after build run 7; for the earlier ones it is a note that a reviser checks.

@@ -27,6 +27,7 @@ Stages 1 to 5 are the table of `CONTRIBUTING.md` section 5 and the list `make ne
 ## Checks between stages
 
 - `.venv/bin/python tools/booklet_format.py <id>` prints the page plan; the page count comes from `tools/page_ladder.py`.
+- After 1: `.venv/bin/python tools/contract_check.py <id> [draft pages]` (the pre-check needs the finished booklet).
 - After 2A: `make cad EP=<id>` and `make cad-check EP=<id>`.
 - After 3: `make build EP=<id>` (booklet and page images in `dist/`), then `make check EP=<id>` must pass. View every
   page image before the pre-review.
@@ -34,6 +35,11 @@ Stages 1 to 5 are the table of `CONTRIBUTING.md` section 5 and the list `make ne
 - Safety (`SAFETY.md`, `design/GUIDANCE.md` §7) is checked at stage 1, not discovered at judging.
 - Licence: original parts and characters; outside material only under the allowed licences, with a `NOTICE.md` row.
 - Before the pull request: `make ci` (the local equivalent of CI).
+
+## Language
+
+An Optional episode (`+` in its id) is made in English only until the maintainer says otherwise: stop after the English
+judging. No en-US edition, no translation. A Core episode also gets its editions (`design/L10N.md`).
 
 ## Stop conditions
 

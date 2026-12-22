@@ -53,8 +53,11 @@ means the maintainer runs the AI safety judge again and reads its verdict.
     text or its verdicts. If the English is wrong, fix the English (with its verdicts) first.
 11. **Printing is a grown-up task.** Every part prints without supports and fits its bed; every fit is a named
     parameter; parts a child handles are at least 30 mm or captive. Never claim a part was printed, sliced or
-    tested when it was not: print times and grams are model estimates, and no episode has a recorded adult build.
-12. **Rule references** in rubrics, briefs and specs (`rule N`, `HUMAN_DIRECTIVES N`, `MASTER_PROMPT §N`,
+    tested when it was not: "sliced" needs a run of `tools/slice_check.py`,
+    "printed" a recorded print; no episode has a recorded adult build.
+12. **Optional episodes are English only.** Until the maintainer says otherwise, an Optional episode (`+` in its id) has the
+    English master and no other edition: no en-US, no translation, no localization judges (`HUMAN_DIRECTIVES 33`).
+13. **Rule references** in rubrics, briefs and specs (`rule N`, `HUMAN_DIRECTIVES N`, `MASTER_PROMPT §N`,
     `LESSONS N`, `Q-NNN`) are resolved in `docs/how-this-was-made.md`. The files they come from are private and
     not in this repository; do not look for them, and do not treat their absence as a missing rule.
 
@@ -99,7 +102,7 @@ Run from the repository root. `make` lists them; details in `docs/commands.md`.
 | `make assets` | build the release assets |
 | `make linkcheck` | check every relative link in Markdown and HTML |
 
-Also: `make cad EP=<id>` and `make cad-check EP=<id>` (meshes, part previews, mesh checks), `make doctor`.
+Also: `make slice EP=<id>` (needs OrcaSlicer), `make cad EP=<id>` and `make cad-check EP=<id>` (meshes, part previews, mesh checks), `make doctor`.
 
 ## Which skill for which task
 

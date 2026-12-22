@@ -398,7 +398,9 @@ def print_entries(plan: Plan, ep: str, bed: str | None, prefix: str, langs=ALL_L
 def fit_coupon_entries(plan: Plan, prefix: str, langs=ALL_LANGS):
     fc = plan.dist.parent / "print" / "fit_coupon"
     out = []
-    for rel, arc in [("out/a1mini/plate_1.3mf", "all-three-on-one-plate.3mf"),
+    # tools/a1mini.py writes out/bed_180mm/; out/a1mini/ is the folder name of coupons built before 0.2.0
+    plate = "out/bed_180mm/plate_1.3mf" if (fc / "out/bed_180mm/plate_1.3mf").is_file() else "out/a1mini/plate_1.3mf"
+    for rel, arc in [(plate, "all-three-on-one-plate.3mf"),
                      ("out/coupon_marble.3mf", "coupon_marble.3mf"),
                      ("out/coupon_straw.3mf", "coupon_straw.3mf"),
                      ("out/coupon_syringe.3mf", "coupon_syringe.3mf")]:

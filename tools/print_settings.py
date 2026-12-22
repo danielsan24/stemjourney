@@ -47,6 +47,14 @@ HEAD = "**Set these in the slicer first** (the files do not carry them; everythi
 
 def with_block(how, ep):
     """HOW_TO_PRINT.md with the episode's settings above the plates; unchanged when it has none or holds them already"""
+    try:
+        with open(os.path.join(ROOT, "release", "slicer.json"), encoding="utf-8") as f:
+            s = json.load(f)["episodes"].get(ep)
+    except OSError:
+        s = None
+    if s:
+        how = re.sub(r"about [\d.]+ g of filament and [\d.]+ h on the reference printer\. Grams and hours are estimates from a volume model, not from a slicer",
+                     f"about {s['grams']:g} g of filament and {s['hours']:g} h on a Bambu Lab A1, by a slicer; nobody has weighed or timed it", how)
     own = lines(ep)
     if not own or HEAD in how:
         return how
@@ -54,6 +62,11 @@ def with_block(how, ep):
     if how.count(mark) != 1:
         raise SystemExit(f"{ep}: HOW_TO_PRINT.md has no line {mark!r}: cannot place its print settings")
     return how.replace(mark, "\n".join([HEAD, ""] + [f"- {t}" for t in own] + ["", mark]))
+
+
+def off_plates(ep):
+    """parts that must not sit on a ready plate (they need settings that would stop the whole plate from slicing)"""
+    return list((load().get(ep) or {}).get("off_plates") or [])
 
 
 def numbers(texts):

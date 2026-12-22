@@ -21,7 +21,7 @@ Every stage and every judge score under 4 was recorded as a trace (`tools/trace.
 Result: 36 Core episodes passed in English (A4), it-IT and en-US; all of them also in fr-FR, es-ES and de-DE.
 
 **Honest limits.**
-- Nothing has been sliced, printed or built by an adult from the released files in a recorded test. Every episode is "not built or tested" until that happens.
+- Every plate has been sliced (2026-12-22, `release/slicer.json`); nothing has been printed or built by an adult from the released files in a recorded test. Every episode is "not built or tested" until that happens.
 - No edition has been read aloud by a native speaker.
 - Print times and grams are volume-model estimates, not slicer output.
 - Rendered PDFs embed subsets of macOS system fonts; no font file is in the repository.
@@ -33,7 +33,7 @@ Numbers are exact. Where a later directive replaced an earlier rule, the row giv
 
 ### Numbered rules of the master prompt
 
-A bare `rule N` means the master prompt rule below. Several published briefs have their own numbered rules: "BUILDER rule N" is `experiments/BUILDER_BRIEF.md` §8, "FIXER template rule N" is `experiments/FIXER_BRIEF_TEMPLATE.md`, and rules in `locales/TRANSLATOR_BRIEF.md`, `locales/MAP_BRIEF.md`, `locales/SAFETY_BRIEF.md`, `design/L10N.md` §5 and `tools/page_ladder.py --help` are numbered inside those files. Read those in place.
+A bare `rule N` means the master prompt rule below. Several published briefs have their own numbered rules: "BUILDER rule N" is `experiments/BUILDER_BRIEF.md` §1.1, "FIXER template rule N" is `experiments/FIXER_BRIEF_TEMPLATE.md`, and rules in `locales/TRANSLATOR_BRIEF.md`, `locales/MAP_BRIEF.md`, `locales/SAFETY_BRIEF.md`, `design/L10N.md` §5 and `tools/page_ladder.py --help` are numbered inside those files. Read those in place.
 
 | Key | Rule |
 |---|---|
@@ -126,6 +126,7 @@ A bare `rule N` means the master prompt rule below. Several published briefs hav
 | `HUMAN_DIRECTIVES 30` | A pre-check failure in a file the running agent does not own is fixed by the orchestrator or a named fixer; only a change to a safety line, or money above the 40 EUR cap, goes to the owner. |
 | `HUMAN_DIRECTIVES 31` | (from 2026-12-12) Every non-printed item is a standard item findable in ordinary shops in every project country; booklets name items by what they are and their size, never by shop or brand; a top-up price is typical across sellers; an item from one shop or a lab catalogue is a judge B score-1 finding. |
 | `HUMAN_DIRECTIVES 32` | Locale priority (it-IT and en-US first, others paused until the Core year passed). Run management, not a content rule. |
+| `HUMAN_DIRECTIVES 33` | (from 2026-12-22) Optional episodes are developed in English only, until the owner says otherwise: the British English master, no en-US edition, no translation. |
 
 Directives 1, 5, 6, 7 and 13 are run management (how the orchestrator was operated), not content rules.
 
@@ -138,7 +139,7 @@ Directives 1, 5, 6, 7 and 13 are run management (how the orchestrator was operat
 | `Q-004` | No slicer has been run; grams and hours are volume-model estimates. Open. |
 | `Q-005` | Bench test of a printed MS-1 balance. Open; nothing printed. |
 | `Q-006` | Rework cycle for held items. Superseded (`HUMAN_DIRECTIVES 26`). |
-| `Q-007` | Judge A needs sliced and printed parts for a 5; on design evidence it gives at most 4. Open: no recorded slicer run or test print. |
+| `Q-007` | Judge A needs sliced and printed parts for a 5; on design evidence it gives at most 4. Slicer run recorded on 2026-12-22 (`release/slicer.json`). Open: no recorded test print. |
 | `Q-008` | Does adult preparation count inside the 45 / 60-minute session cap? Open; booklets disclose prep separately ("+10 prep"). |
 | `Q-009` | The grams estimator was optimistic; corrected to 0.85 mm skin + 20 % infill. Answered by `HUMAN_DIRECTIVES 9`. |
 | `Q-010` | Extra round for held items. Superseded by new judging cycles. |
@@ -210,7 +211,7 @@ Directives 1, 5, 6, 7 and 13 are run management (how the orchestrator was operat
 
 ## Open questions that remain
 
-- **Slicer check.** No part has been sliced; every gram and hour is a volume-model estimate.
+- **Slicer check.** Done on 2026-12-22 for all 36 episodes with `tools/slice_check.py`; the booklets still carry the volume-model estimate.
 - **Physical test prints.** No recorded adult has printed and built an episode from the released files; fits, water-tightness, stability and visible effects are unconfirmed.
 - **Fonts.** Rendered PDFs embed macOS system font subsets; a bundled, permissively licensed font would make renders identical everywhere.
 - **Native read-aloud.** No edition has been read aloud by a native speaker or tested with a child.

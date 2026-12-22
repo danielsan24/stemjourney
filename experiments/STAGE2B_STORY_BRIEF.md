@@ -4,7 +4,7 @@ Read `experiments/BUILDER_BRIEF.md` §0–§1 first. Page numbers here are for a
 
 ## Read
 - `experiments/<ID>/spec.md`, `content/<ID>/premise.md`, `experiments/<ID>/contract.json`
-- `design/BOOKLET_TEMPLATE.md`, `design/STORY_BIBLE.md` (§3 cast, the growth stage for this week, rituals, humour register), `design/GUIDANCE.md` §3, §4, §7.3 (the standard Grown-up check lines), `design/PAGE12_ROTATION.md` (your row), `HUMAN_DIRECTIVES.md` 11–12 and 24
+- `design/BOOKLET_TEMPLATE.md`, `design/STORY_BIBLE.md` (§3 cast, the growth stage for this week, rituals, humour register), `design/GUIDANCE.md` §3, §4, §7.3 (the standard Grown-up check lines), `design/PAGE12_ROTATION.md` (your row), `HUMAN_DIRECTIVES.md` (private: read the one-line rules in `docs/how-this-was-made.md`) 11–12 and 24
 - Reference for structure and density only: `content/MC-1/story.md` (front matter, block syntax `:::`, `+++ page`, reader tags) and its `dist/preview/MC-1/page-2.png`, `page-7.png` and `page-11.png` (look at how full they are; MC-1 is a 12-page booklet that sends the reader back, so do not copy its page order or its page pointers)
 - `judges/JUDGES.md`: anchors of C, E, G, M, N, R only.
 

@@ -6,7 +6,7 @@ The judges in this project are AI models following the written rubrics in `judge
 
 ## Words
 
-- **Booklet**: one episode in one edition. `LO-2` is the English master (A4); `LO-2@it-IT` is the Italian bilingual edition. An episode is a booklet when `content/<id>/story.md` exists. Its editions: English and en-US always (en-US is made from the word table); it-IT, fr-FR, es-ES, de-DE when `locales/<lang>/<id>.yaml` exists.
+- **Booklet**: one episode in one edition. `LO-2` is the English master (A4); `LO-2@it-IT` is the Italian bilingual edition. An episode is a booklet when `content/<id>/story.md` exists. Its editions: English only for an Optional episode (`+` in the id, `HUMAN_DIRECTIVES 33`); for a Core episode English and en-US always (en-US is made from the word table); it-IT, fr-FR, es-ES, de-DE when `locales/<lang>/<id>.yaml` exists.
 - **Changed**: what the pull request holds in git relative to the merge base with the base branch: committed or
   staged files. Untracked and unstaged files are never counted; the gate names them in one `WARNING` line (for
   example the `locales/_first_pass/` file a locale build leaves behind). Commit before you run the gate.

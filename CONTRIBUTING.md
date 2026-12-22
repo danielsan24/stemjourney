@@ -238,8 +238,10 @@ need an agent that can view images. Skill: `wording-fix` for a small figure or l
 
 All 98 planned ids already have a spec folder: the 36 Core episodes are passed, and the 62 Optional side-quests
 (`MC+1` … `LO+5`) are **prepared** (spec and premise written, `experiments/<id>/status.json` says `prepared`). So a
-new episode usually means **building a prepared Optional one**: start from its `experiments/<id>/spec.md` and
-`content/<id>/premise.md`, at stage 2 below. `make new-episode` refuses an id that already has a folder.
+new episode usually means **building a prepared Optional one**. Start at **stage 1**: a prepared folder has a spec and a
+premise, but no `contract.json`, `model.py`, `expected.md` or `pages.json`, which stages 2A and 2B read. Prepared specs were
+written before any CAD existed and never checked against the parts they reuse: check every reused part against its real
+source (`experiments/<other id>/cad/*.py`) and correct the spec first (MC+2's could not be built as written). `make new-episode` refuses an id that already has a folder.
 
 Status words in `experiments/<id>/status.json`: `planned` (a skeleton, nothing written yet), `prepared` (spec and
 premise written), `built` (booklet rendered, being judged), `passed`, `held`.
@@ -272,7 +274,8 @@ It writes `spec.md`, `status.json` (status `planned`), a CAD stub, `premise.md` 
 prints the stages below. It does not register the episode on the map or in the index: add it to
 `content/map/stations.yaml` (Core) or `experiments/selection.json`, then run `.venv/bin/python tools/build_index.py`.
 On the bare skeleton `make check` fails (missing `check_mesh.json`, figures, Grown-up boxes): that is expected until
-stage 3. `make gate` asks for the full panel and T F R on en-US from the start.
+stage 3. `make gate` asks for the full panel from the start, and for a Core episode also T F R on en-US. **Optional episodes are
+English only for now** (`HUMAN_DIRECTIVES 33`): no en-US, no translation; the gate refuses a language file for one.
 
 ### Stages, in order (one agent or fresh context per stage; skill `new-episode`)
 
@@ -296,14 +299,15 @@ Between stages: `make cad` and `make cad-check` after 2A; `make build` then `mak
 
 ### What the pull request must contain, and what "passed" means
 
-The full panel of 15 judges (A B C D E F G H K L M N P Q R) on the English booklet, plus T F R on its en-US edition,
+The full panel of 15 judges (A B C D E F G H K L M N P Q R) on the English booklet and, for a Core episode only, T F R on its en-US edition,
 which the gate counts from the start. Passed means every judge at or above its line in `judges/pass_lines.yaml`
 (F and L at 5) within the round cap, or the closing check ([docs/quality-gate.md](docs/quality-gate.md)). The full
 record of one passed episode is in `examples/judged-episode/LO-2/`.
 
 **Without a printer** you can still write specs, CAD, stories, figures and translations: every check here runs
 without printing. What stays "Needs a human": slicing and printing the parts, an adult building the episode and
-reporting it with the "I built it" form, and a native speaker reading a translation aloud. Never claim any of these
+reporting it with the "I built it" form, and a native speaker reading a translation aloud
+([guide](docs/native-reader.md)). Never claim any of these
 was done when it was not.
 
 ---

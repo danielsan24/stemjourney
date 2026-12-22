@@ -182,6 +182,8 @@ def new(old_id):
 def station_no(i):
     """The station number (1 to 36) of a Core experiment: its position on the journey, as printed in the journey
     map's number badge. From design/topic_codes.yaml; equal to its place in content/map/stations.yaml."""
+    if is_optional(i):
+        raise ValueError(f"{i} is an Optional episode: it has no station (contract.station is null); it branches from {info(i).get('branches_from')}")
     return info(i)["station"]
 
 

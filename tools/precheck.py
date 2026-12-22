@@ -122,6 +122,9 @@ def _station_no(item):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args:
+        print(__doc__)
+        return 0
     item = args[0]
     only = None
     if "--only" in sys.argv:
@@ -345,7 +348,7 @@ def main():
                 say("FAIL", "need", "the recall sentence of the earlier idea is missing (judge H needs one)")
         child_all = " ".join(strip_adult(md) for md in spages)
         # 2026-11-27: the booklet's own number ("Adventure 7" on the cover, BOOKLET_TEMPLATE page 1) is not a back-reference
-        own = str(_station_no(item))
+        own = "" if "+" in item else str(_station_no(item))     # an Optional episode has no number (tools/ids.py)
         m = next((x for x in re.finditer(r"\badventures?\s+(\d+|one|two|three|four|five|six)\b|\blike last time\b|\bremember (when|adventure)\b", child_all, flags=re.I)
                   if not (x.group(1) and x.group(1) == own)), None)
         if m:
@@ -425,8 +428,11 @@ def main():
         else:
             bits = [re.sub(r"<[^>]+>", "", b).strip() for b in adv.group(1).split("·")]
             mn = re.search(r"(?i)\b(?:adventure|station)\s+(\d+)", adv.group(1))
-            own_no = _IDS.station_no(item)
-            if not mn:
+            own_no = None if _IDS.is_optional(item) else _IDS.station_no(item)
+            if own_no is None:
+                if mn or not re.search(r"(?i)side-quest", adv.group(1)):
+                    say("FAIL", "need", f"the cover line '{adv.group(1).strip()}' of an Optional episode says 'Side-quest', and no number")
+            elif not mn:
                 say(R7, "need", f"the cover line '{adv.group(1).strip()}' has no 'Adventure {own_no}'")
             elif int(mn.group(1)) != own_no:
                 say(R7, "need", f"the cover says '{mn.group(0)}' but the station number of {item} is {own_no} (tools/ids.py, not the week)")
@@ -807,6 +813,16 @@ def main():
                     say("FAIL", "steps", f"adult prep step '{ap['id']}' from the spec or print notes is not {ON_ADULT}")
             if "adult_prep" not in K:
                 say("WARN", "steps", "contract has no adult_prep list (every adult action in spec §7 and print_notes 'After printing' must be " + ON_ADULT + ")")
+            # LESSONS 94: the contract must not ban a word that its own headings, required lines or fix rows need
+            own = [(h, h) for h in ("Try it", "Try this too", "Build it", "What you need", "Needed", "Nice to have", "My results",
+                                    "Grown-up check", "If it doesn't work", "Who's who", "Print files")]
+            own += [(f"required line '{r.get('id')}'", r.get("regex", "")) for r in K.get("required_lines") or [] if r.get("page") not in (2, 3)]
+            own += [(f"failure row '{r.get('id')}'", r.get("fix_regex") or "") for r in K.get("failure_rows") or []]
+            for term, banned in (K.get("glossary") or {}).items():
+                for b in banned:
+                    hit = [n for n, t in own if re.search(r"(?i)\b" + re.escape(b) + r"\b", t)]
+                    if hit:
+                        say("FAIL", "steps", f"the contract bans '{b}' (glossary '{term}') but needs it itself: {', '.join(hit[:3])}")
             if "glossary" not in K:
                 say("WARN", "steps", "contract has no glossary (one word per idea; banned synonyms)")
             sn = K.get("story_need", {})

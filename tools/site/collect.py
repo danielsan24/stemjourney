@@ -12,7 +12,7 @@ Sources, per field (first that has the field wins):
   buy          the "Top-up" line of the booklet's What-you-need box (same files), only where release/INDEX.md lists a price
   ages, week   content/map/stations.yaml
   session      release/INDEX.md
-  parts, grams, hours   experiments/<id>/cad/print_notes.md (the estimate model; nothing was sliced)
+  parts, grams, hours   experiments/<id>/cad/print_notes.md (the estimate model), or release/slicer.json when it has the episode
   places       locales/<lang>/map.yaml (place.N, theme.N)
 For en-US the word table of locales/en-US/shared.yaml is applied to English text (tools/l10n.py word_table).
 """
@@ -158,6 +158,11 @@ def parse_print_notes(ep):
             parts += int(m.group())
     if total is None or not parts:
         sys.exit(f"collect: cannot read parts/grams/hours from {p}")
+    sl = os.path.join(ROOT, "release", "slicer.json")       # a slicer's figures win over the estimate model
+    if os.path.exists(sl):
+        row = json.load(open(sl, encoding="utf-8"))["episodes"].get(re.search(r"experiments/([^/]+)/", p.replace(os.sep, "/")).group(1))
+        if row:
+            total = (row["grams"], row["hours"])
     return {"parts": parts, "grams": total[0], "hours": total[1]}
 
 

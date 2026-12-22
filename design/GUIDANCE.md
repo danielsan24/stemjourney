@@ -364,7 +364,7 @@ conservative choice is correct.
 7. **Licence check**: attribution lines and `NOTICE.md` rows for anything adapted; nothing from
    a non-allowed source; no trademarks in names or story.
 8. **Submit for judging**: the gate (A, B, F, K, L), then the full panel (`judges/JUDGES.md`);
-   apply each blocking fix; at most four rounds. Log rounds in `judge_log.md`.
+   apply each blocking fix; at most three rounds (`HUMAN_DIRECTIVES 26`), then `tools/judge_plan.py --decide`. Log rounds in `judge_log.md`.
 9. **Place it on the map**: add a station to `content/map/stations.yaml` and re-render the map.
 
 ### 7.3 Standard lines every Grown-up check contains

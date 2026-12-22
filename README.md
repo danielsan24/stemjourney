@@ -38,8 +38,10 @@ editions in five more locales. Everything here (sources, CAD, tools, booklets) i
 
 > **Status: read this before you print.**
 > - Every booklet was reviewed by a panel of AI judges (15 for English, a translation panel for each locale). That is
->   a review, not a test: **no episode has yet been built and tested by an adult**, and nothing has been sliced or printed.
-> - Print times and grams are **estimates** from a volume model, not slicer figures.
+>   a review, not a test: **no episode has yet been built and tested by an adult**, and nothing has been printed in a
+>   recorded test. Every plate has been **sliced** (two slicers, four printers), so the files open and are printable on paper.
+> - Print times and grams on the site come from a slicer ([release/slicer.json](release/slicer.json)). The booklets still print an
+>   older volume-model estimate: the real print can take up to twice as long (FL-5, DY-1, FL-3, DY-2).
 > - The translations have **not been read aloud by a native speaker** yet.
 > - The PDFs embed subsets of macOS system fonts (Avenir Next, Arial, Menlo, Lucida Grande and others). They are not Apache-2.0, and whether redistributing them inside PDFs is allowed has not been reviewed by a lawyer. No font file is in this repository; see "Open point: fonts" in [NOTICE.md](NOTICE.md).
 > - Safety page: [English](https://danielsan24.github.io/stemjourney/en/safety/) ([source](SAFETY.md)).
