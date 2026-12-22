@@ -10,7 +10,7 @@ EP     ?=
 PDF     = dist/pdf-a4/$(EP).pdf
 
 .DEFAULT_GOAL := help
-.PHONY: help setup doctor need-ep render-ep check build build-locale judge-plan cad cad-check print-pack slice story figures new-episode gate gate-test unchanged codeowners skills skills-check site site-check qr qr-check assets linkcheck no-built-files ci
+.PHONY: help setup doctor need-ep need-exp render-ep check build build-locale judge-plan cad cad-check print-pack slice story figures new-episode gate gate-test unchanged codeowners skills skills-check site site-check qr qr-check assets linkcheck no-built-files ci
 
 help:
 	@echo "StemJourney commands (details: docs/commands.md)"; echo
@@ -58,6 +58,11 @@ need-ep:
 	@test -n "$(EP)" || { echo "give the episode: make <target> EP=MS-1"; exit 2; }
 	@test -f content/$(EP)/story.md || { echo "no such episode: content/$(EP)/story.md"; exit 2; }
 
+# the CAD targets work from stage 2A on, before there is a booklet
+need-exp:
+	@test -n "$(EP)" || { echo "give the episode: make <target> EP=MS-1"; exit 2; }
+	@ls experiments/$(EP)/cad/*.py >/dev/null 2>&1 || { echo "no CAD source in experiments/$(EP)/cad/"; exit 2; }
+
 render-ep: need-ep
 	@mkdir -p dist/pdf-a4
 	$(PY) tools/render.py booklet content/$(EP)/story.md --format pdf-a4 --out $(PDF)
@@ -78,21 +83,21 @@ judge-plan: need-ep
 # optional: the CAD model script writes experiments/<id>/cad/out/ and oracle.json; cad-check then measures the meshes.
 # cad-check reads the quantities and the options (brim, minwall, flight) the judged check_mesh.json was made with, and writes its
 # result to cad/out/check_mesh.json; WRITE=1 overwrites the committed cad/check_mesh.json (a judged file). CAD_ARGS="--minwall lid=0.8" wins over the recorded options.
-cad: need-ep
+cad: need-exp
 	$(PY) experiments/$(EP)/cad/$$(ls experiments/$(EP)/cad | grep -E '^[a-z][a-z0-9_]*\.py$$' | head -1)
 
-cad-check: need-ep
+cad-check: need-exp
 	$(PY) tools/cad_check.py $(EP) '$(shell $(PY) tools/setup_check.py --cad-qty $(EP))' $(CAD_ARGS) $(shell $(PY) tools/setup_check.py --cad-opts $(EP)) $(if $(WRITE),,--out experiments/$(EP)/cad/out/check_mesh.json)
 
 # The plate counts a story needs (fill_story.py reads them from dist/print/<id>/HOW_TO_PRINT.md) come from the CAD meshes:
 # make cad, then the 180 mm plate layout (tools/a1mini.py, with the brim parts recorded in cad/check_mesh.json), then the pack.
-print-pack: need-ep
+print-pack: need-exp
 	@ls experiments/$(EP)/cad/out/*.3mf >/dev/null 2>&1 || $(MAKE) --no-print-directory cad EP=$(EP)
 	$(PY) tools/a1mini.py $(EP) $(shell $(PY) tools/setup_check.py --cad-opts $(EP) | grep -o -e '--brim [^ ]*')
 	$(PY) tools/print_pack.py $(EP)
 
 # optional: needs OrcaSlicer, and the network once for the printer profiles
-slice: need-ep
+slice: need-exp
 	@test -d dist/print/$(EP) || $(MAKE) --no-print-directory print-pack EP=$(EP)
 	$(PY) tools/slice_check.py $(EP) $(if $(WRITE),--write)
 
