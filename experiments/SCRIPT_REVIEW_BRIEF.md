@@ -59,3 +59,10 @@ Scratch work goes only in `scratch/<ID>/<worker-id>/`. Never run `git`. Heartbea
 - **Page fit is measured again after the fixes** (LESSONS 47, 51): the 2C fixer measures pages 2, 3 and 7 to 10 of the fixed script with `tools/page_skeleton.py` (`STAGE1_SPEC_CONTRACT_BRIEF.md`, decision 6a) and puts its table in `script_review_fixes.md` and its reply. **If a page does not fit 267 mm at full type size, stage 3 does not start** and the orchestrator decides. 10 % free (240.3 mm used) is a target: a miss is reported with its mm and does not stop stage 3 (HUMAN_DIRECTIVES 24). Safety text is never dropped, shortened or weakened, and type is never made smaller, to make a page fit.
 - Stage 3 starts only after that file exists. If a blocking row changes a part, a count or a size, stage 2A is told before stage 3 starts.
 - The orchestrator traces the stage as `stage2c` (review) and `stage2c-fix`, and records each blocking row class that a brief or check could prevent as a finding with `--judge script-review --round 0 --caught-by prereview`.
+
+## For a contributor in the public repository
+
+- The two reviews and the fixes are three separate contexts (sub-agents or fresh sessions). Alone, with one context: do the reviews first, write both logs, then fix, and say in the pull request that the review was not independent.
+- Logs go in `scratch/<id>/s2c/`; `judges/logs/` belongs to the private run.
+- Check every step that names a side, a direction or a way round against `cad/features.json`: no tool does it.
+- Smallest step picture that still reads: about 42 × 25 mm. Below that, cut words instead.

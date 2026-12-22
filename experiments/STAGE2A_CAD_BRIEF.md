@@ -83,3 +83,4 @@ Above 72 g or 3.6 h on the estimate (medium tier): one shrink pass (windows, few
 - A fit that works across ±0.15 mm without adjustment needs no S/M/L variant: say so in the Fits table. Parts held by gravity are allowed where the spec says so and nothing can fall on a child.
 - Settings beyond the stock profile go in `print/settings.yaml` (all five languages; `tools/print_settings.py --check`).
 - The part previews hardly show shallow cut marks: check marks on a height-shaded top view or a slice.
+- With OrcaSlicer, finish 2A with `make slice EP=<id> WRITE=1` and put its grams and hours in the spec's front matter, §7 and §8. Every later text says "about N h, about N g (slicer estimate)". Without a slicer, the volume model's figures stand and are called "(model estimate)".

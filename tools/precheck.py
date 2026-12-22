@@ -541,6 +541,12 @@ def main():
         if m and pm_mins and sorted(int(x) for x in m.groups() if x) != pm_mins[:len([x for x in m.groups() if x])]:
             say(R6, "premise", f"premise.md says '{m.group(0)}' but spec session_minutes is {pm_sm.group(1).strip()}")
         pm_og = oracle.get("printed_g_estimate")
+        # 2026-12-22: a slicer's figures (make slice EP=<id> WRITE=1) replace the volume model in the spec's front matter
+        sl = (load(os.path.join(ROOT, "release", "slicer.json")) or {}).get("episodes", {}).get(item) if "+" in item else None
+        if sl:
+            pm_og = None
+            if pg is None or abs(pg - sl["grams"]) > 1.5 or ph is None or abs(ph - sl["hours"]) > 0.15:
+                say("FAIL", "premise", f"spec front matter says {pg} g, {ph} h but release/slicer.json has {sl['grams']} g, {sl['hours']} h")
         if isinstance(pm_og, (int, float)) and pg is not None and abs(pm_og - pg) > 1.5:
             say(R6, "premise", f"oracle.json printed_g_estimate {pm_og} but spec filament_grams is {pg}")
 
