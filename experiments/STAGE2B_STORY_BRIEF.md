@@ -87,6 +87,6 @@ The Grown-up check names the print files once, as the print pack: "Print files: 
 ## For a contributor in the public repository
 
 - Worked examples of a finished script: `content/DY-2/script.md` and `content/EM-2/script.md` (both age bands), `content/LO-2/script.md` (9-12 only). MC-1 and MC-3 have no script. Page images are built, not committed: `make build EP=MC-1` makes `dist/preview/MC-1/`.
-- An Optional episode: cover line "Side-quest from station N"; the map page marks the small dot beside that station, no circle and no trail. When it reuses another episode's parts, the page-2 path of that print pack needs `<!-- plain-ok -->` in `story.md` (else the reading check calls it a back-reference).
+- An Optional episode: cover line "Side-quest from station N"; the map page marks the small dot with the episode's id beside that station, no circle and no trail. When it reuses another episode's parts, the page-2 path of that print pack needs `<!-- plain-ok -->` in `story.md` (else the reading check calls it a back-reference).
 - `tools/contract_check.py <id> <draft> --pages ...` checks the measured pages against the contract.
 - Heartbeat files, `PROGRESS.md` and the reply length belong to the private run: skip them.

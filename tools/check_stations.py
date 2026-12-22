@@ -189,8 +189,8 @@ def main(argv):
         if ids.is_optional(item):                       # no circle, no trail: the page names the dot beside its branch station
             f, n = os.path.join(ROOT, "content", item, "story.md"), ids.station_no(ids.info(item)["branches_from"])
             txt = re.sub(r"<[^>]+>|\*", "", open(f, encoding="utf-8").read()) if os.path.exists(f) else ""
-            ok = bool(re.search(rf"(?i)\bdot\b[^.!?]{{0,40}}\bstation {n}\b", txt))
-            print(f"{item}: " + (f"OK (side-quest dot beside station {n})" if ok else f"FAIL story.md does not name the small dot beside station {n}"))
+            ok = bool(re.search(rf"(?i)\bdot {re.escape(item)}[^.!?]{{0,40}}\bstation {n}\b", txt))      # a station can have five dots
+            print(f"{item}: " + (f"OK (side-quest dot {item} beside station {n})" if ok else f"FAIL story.md does not name 'the small dot {item}' beside station {n} (a station can have several dots)"))
             bad += not ok
             continue
         out = check(item)
