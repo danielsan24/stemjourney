@@ -4,7 +4,7 @@
  "station": null,
  "next_station": 3,
  "panels": 20,
- "contract_note": "Stage 1. Optional side-quest: no station number (tools/ids.py station_no has none for a '+' id), so station is null and next_station is the next Core station after its branch MC-1 (MC-2, 3). The child marks the small dot beside station 2. English only. Changes from the prepared spec: spec.md section 16. Stage 2C changes: the stage notes",
+ "contract_note": "Stage 1. Optional side-quest: no station number (tools/ids.py station_no has none for a '+' id), so station is null and next_station is the next Core station after its branch MC-1 (MC-2, 3). The child marks the small dot MC+2 above station 2 (the map has five dots there). English only. Changes from the prepared spec: spec.md section 16. Stage 2C changes: the stage notes",
  "stage1_fit": "Pages: 14 (page ladder: adult 416.0 mm, instructions 893.1 mm); SKELETON OK on pages 2, 3, 7-10",
  "concept": "A gear whose teeth touch a straight toothed bar turns round-and-round motion into straight-line motion, and the bar slides the same distance for every whole turn of the same gear.",
  "variable": "6-8: which hole the small gear sits in (touching the bar or not); 9-12: how many teeth go past (gear and turns)",
@@ -37,7 +37,7 @@
   "instruction_pages_may_show": "every build state with the bar at 0 (steps 1 to 3: 34 mm short of it, before any gear is in the picture, so that step 4 has something to slide); the knob being turned (curved arrow) with the bar's marks at the pointer hidden or cropped; page 9 half a turn of the big gear without the reading; the bar never drawn at mark 3 or 4 beside the pointer; hole 15 never drawn as the right choice before the help row"
  },
  "story_need": {
-  "problem": "The old tool cupboard in the Hum Room is shut: the gear behind its knob is broken. The knob turns once and then locks. The hidden bolt is a toothed bar like the children's. It must slide more than 2 and less than 4 snail-lengths: too little and the door stays shut, too far and the bolt jams. The plate behind the knob's cover has two holes for the knob's rod, one near the bolt and one farther away, so either gear can reach the bolt. Which gear goes in, the small one or the big one?",
+  "problem": "The old tool cupboard in the Hum Room is shut: the gear behind its knob is broken. The knob turns only once and then stops. The hidden bolt is a toothed bar like the children's. It must slide more than 2 and less than 4 snail-lengths: too little and the door stays shut, too far and the bolt jams. The plate behind the knob's cover has two holes for the knob's rod, one near the bolt and one farther away, so either gear can reach the bolt. Which gear goes in, the small one or the big one?",
   "resolved_by": "one turn of the small gear slides the bar more than 2 and less than 4 snail-lengths, so the small gear goes in the cupboard (9-12: the big gear would need 188 mm and jams at the end)",
   "resolution_page": 12,
   "resolution_regex": "(?i)small gear[\\s\\S]{0,160}(cupboard|bolt)|(cupboard|bolt)[\\s\\S]{0,160}small gear",
@@ -88,8 +88,8 @@
   }
  ],
  "recall": {
-  "sentence": "Two gears that touch turn opposite ways.",
-  "regex": "(?i)two gears that touch turn opposite ways"
+  "sentence": "At the gear station, two gears that touch turned opposite ways.",
+  "regex": "(?i)two gears that touch turned opposite ways"
  },
  "parts": [
   {
@@ -219,7 +219,7 @@
    },
    {
     "item": "coloured pencils or markers",
-    "why": "map, last page"
+    "why": "map, last page, marks of one-colour prints"
    },
    {
     "item": "yoghurt pot with cling film",
@@ -266,8 +266,8 @@
   {
    "id": "no_drop",
    "symptom": "the gear won't drop down onto the board",
-   "recovery": "bar to 0, arrow at the triangle, push again; the big gear only fits hole 30",
-   "fix_regex": "(?i)gear won't drop down\\?[\\s\\S]{0,160}hole 30"
+   "recovery": "bar to 0, arrow at the triangle; teeth on teeth: do not push, turn the gear a tiny bit until it drops in, then push the pin; the big gear only fits hole 30",
+   "fix_regex": "(?i)gear won't drop down\\?[\\s\\S]{0,120}do not push[\\s\\S]{0,140}drops in[\\s\\S]{0,60}hole 30"
   },
   {
    "id": "one_way",
@@ -436,7 +436,7 @@
   {
    "id": "recall",
    "page": 5,
-   "regex": "(?i)two gears that touch turn opposite ways",
+   "regex": "(?i)two gears that touch turned opposite ways",
    "why": "H"
   },
   {
@@ -532,7 +532,7 @@
   {
    "id": "mark_map",
    "page": 13,
-   "regex": "(?i)small dot (beside|next to) station 2",
+   "regex": "(?i)small dot MC\\+2 above station 2",
    "why": "map: an Optional episode has a 12 mm dot, no circle"
   },
   {
@@ -632,10 +632,10 @@
    "why": "12a repeat"
   },
   {
-   "id": "three_tries_p9",
+   "id": "row1_own_guess_p9",
    "page": 9,
-   "regex": "(?i)do it three times, each from 0\\. write the middle number",
-   "why": "G: 9-12, three tries and the middle value"
+   "regex": "(?i)write your guess from before you built[\\s\\S]{0,60}before you turn",
+   "why": "G r1: no guess after its result; the middle of three is first taught in FL-1, step 14 repeats the turn"
   },
   {
    "id": "read_example_p9",
@@ -660,6 +660,78 @@
    "page": 13,
    "regex": "(?i)stop if(?=[^.]*bar)(?=[^.]*board)",
    "why": "A"
+  },
+  {
+   "id": "teeth_on_teeth_p2",
+   "page": 2,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "teeth_on_teeth_p8",
+   "page": 8,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "teeth_on_teeth_p9",
+   "page": 9,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "teeth_on_teeth_p10",
+   "page": 10,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "teeth_on_teeth_p13",
+   "page": 13,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "single_parts_p2",
+   "page": 2,
+   "regex": "(?i)gear15 ×1, gear30 ×1, crank \\(the knob\\) ×1, pin_M ×3",
+   "why": "N r1"
+  },
+  {
+   "id": "which_hole_ask_p3",
+   "page": 3,
+   "regex": "(?i)do not say which hole works[\\s\\S]{0,120}what would happen in hole 30",
+   "why": "N r1"
+  },
+  {
+   "id": "under3_table_p3",
+   "page": 3,
+   "regex": "(?i)stay away from the table while the loose pins and knob are out",
+   "why": "F r1"
+  },
+  {
+   "id": "hold_push_p7",
+   "page": 7,
+   "regex": "(?i)holds the board flat while you push a pin\\. no hand under the hole",
+   "why": "F r1"
+  },
+  {
+   "id": "cer_example_p10",
+   "page": 10,
+   "regex": "(?i)mira's example\\.[\\s\\S]{0,20}claim:[\\s\\S]{0,80}evidence:[\\s\\S]{0,80}reasoning:",
+   "why": "G r1"
+  },
+  {
+   "id": "compare_pair_p10",
+   "page": 10,
+   "regex": "(?i)compare small gear, 1 turn, with big gear, ½ turn",
+   "why": "E/G/M r1"
+  },
+  {
+   "id": "own_number_p13",
+   "page": 13,
+   "regex": "(?i)write your own number",
+   "why": "H r1"
   }
  ],
  "choice_sets": [
@@ -708,7 +780,7 @@
   "4": {
    "required": [
     "hook: the shut cupboard, its broken gear",
-    "the knob turns once, then locks",
+    "the knob turns only once, then stops",
     "the bolt must slide more than 2 and less than 4 snail-lengths",
     "Explorer's Question"
    ],
@@ -796,7 +868,7 @@
   },
   "13": {
    "required": [
-    "mark the small dot beside station 2",
+    "mark the small dot MC+2 above station 2",
     "the science",
     "two Try this too bubbles",
     "show someone",
@@ -969,7 +1041,7 @@
  "science_statements": [
   {
    "id": "push",
-   "text": "Each gear tooth pushes one bar tooth. So the bar slides straight.",
+   "text": "Each gear tooth pushes one bar tooth along. The slot and pins keep the bar straight.",
    "true_for": [
     "small gear, hole 15",
     "big gear, hole 30"
@@ -980,7 +1052,7 @@
   },
   {
    "id": "same_turn",
-   "text": "One turn of the small gear always slides the bar equally far.",
+   "text": "Teeth touching? One turn from 0 always slides the bar equally far.",
    "true_for": [
     "small gear, hole 15"
    ],
@@ -991,7 +1063,7 @@
   },
   {
    "id": "teeth_912",
-   "text": "The slide is the number of teeth that go past times 6.28 mm: 15 × 6.28 mm is about 94 mm.",
+   "text": "Count the teeth that go past. Multiply by 6.28 mm: 15 × 6.28 mm is about 94 mm.",
    "true_for": [
     "small gear, 1 turn",
     "big gear, half a turn"

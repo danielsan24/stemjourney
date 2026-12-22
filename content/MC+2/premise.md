@@ -1,9 +1,9 @@
 # MC+2 — Turn It, Slide It · premise
 
-**Arc 1, The Hum Room · Optional side-quest off MC-1 (Gear Teeth Count) · bands 6–8 and 9–12 · difficulty 1**
+**Arc 1, The Hum Room · Optional side-quest off MC-1 (Gear Teeth Count) · bands 6–8 and 9–12 · difficulty 2**
 **Planned times:** print about 1.8 h, about 40 g (slicer estimate); grown-up test fit 5 min the day before; session 35 min (6–8) or 45 min (9–12), then 3 min tidying. **Materials:** three printed parts (board, bar, handle) and the small gear, big gear, three pins and knob already made for MC-1. Nothing needed from home.
 
-**Hook.** The old tool cupboard in the Hum Room won't open. Ines opens the small cover round its knob, and Teo looks with the Looker: the gear behind the knob has lost its teeth. The knob must turn once, and then it locks. A hidden bolt has to slide: more than 2 snail-lengths, or the door stays shut; less than 4, or the bolt jams. The plate behind the cover has two holes for the knob's rod, one near the bolt and one farther away, so both of the club's gears from the gear station fit, the small one and the big one. "Which one?" asks Pia.
+**Hook.** The old tool cupboard in the Hum Room won't open. Ines opens the small cover round its knob, and Teo looks with the Looker: the gear behind the knob has lost its teeth. The knob turns only once, and then it stops. A hidden bolt has to slide: more than 2 snail-lengths, or the door stays shut; less than 4, or the bolt jams. The plate behind the cover has two holes for the knob's rod, one near the bolt and one farther away, so both of the club's gears from the gear station fit, the small one and the big one. "Which one?" asks Pia.
 
 **Explorer's Question:** How far does the bar slide when the gear turns once?
 
@@ -15,6 +15,6 @@
 
 **Story Return.** The small gear slides the bar more than 2 and less than 4 snail-lengths, so the small gear goes in the cupboard. One turn, and the door swings open. The big gear would have jammed the bolt. Inside stands an old microscope stand with no lens in it. Teo turns the little knob on its side and the tube slides straight up. "There's a gear and a bar in there too!"
 
-**Stamp Moment.** On the map, the child marks the small dot beside station 2: a tiny gear in the dot and a straight arrow next to it (9–12 may add "15 teeth = 94 mm" beside it).
+**Stamp Moment.** On the map, the child marks the small dot MC+2 above station 2: a tiny gear in the dot and a straight arrow (9–12 may add their own number: "15 teeth = about ___ mm").
 
 **Next Pull.** Coil has arrived last, on top of the microscope tube. Teo turns the knob to and fro: Coil goes up and down. Antennae: "?" Pia asks if turning only one way can do that. What could make something go up and down while the knob keeps turning one way? (Back on the trail: station 3.)

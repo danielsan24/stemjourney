@@ -34,8 +34,8 @@ Clearances are across the diameter or the width. The ±0.15 mm column is the pri
 | pin click under the board | snap | MC-1 `DETENT_INTERF`, `BOARD_T` 4.0 | each tine closes 0.25 mm of 0.40; strain 0.84 % (limit 3 % along the layers) | passes at both | undone by squeezing the tail tips under the board |
 | gear on its pin | free, MC-1 unchanged | `PIN_NOM`, `GEAR_FREE` | +0.45 | +0.30 / +0.60 | pins S / M / L |
 | gear teeth on the bar's teeth | running clearance | `BACKLASH`, `RACK_THIN`, `TIP_RELIEF`, `SLOT_W` | least gap 0.12 mm; the slot lets the bar move 0.225 mm away | both parts 0.15 mm fat: the bar backs off 0.07 mm, the slot allows 0.15 | S pins give the bar more room |
-| handle's hole over the pin head | free | `HEAD_HOLE` = `PIN_HEAD_D` + `HEAD_CLEAR` | 12.45 on 12.0 = +0.45 | +0.30 / +0.60 | none needed: it goes on by hand at both ends of the range |
-| handle's key in the small gear's arrow | free | `KEY_SIDE` 0.20 a side, `KEY_L` 5.0 | +0.40; turns 1.4° before it pushes | +0.25 / +0.55 | none needed: it goes in and drives the gear at both ends of the range |
+| handle's hole over the pin head | free | `HEAD_HOLE` = `PIN_HEAD_D` + `HEAD_CLEAR` | 12.45 on 12.0 = +0.45 | +0.30 / +0.60 | goes on by hand at both ends of the range; tight: export the handle again with `HEAD_CLEAR` 0.60 |
+| handle's key in the small gear's arrow | free | `KEY_SIDE` 0.20 a side, `KEY_L` 5.0 | +0.40; turns 1.4° before it pushes | +0.25 / +0.55 | goes in and drives the gear at both ends of the range; loose: one turn of thin tape round the key; tight: export the handle again with `KEY_SIDE` 0.25 |
 | knob in the handle | slip (+0.25…+0.35), MC-1 unchanged | `CRANK_HOLE`, `CRANK_PEG` | 6.30 on 6.0 = +0.30 | +0.15 / +0.45 | one turn of tape round the peg, or MC-1's `crank_L` |
 
 No part holds a bought object. No new S / M / L variant: MC-1's pins adjust the fits that decide whether the bar runs.
@@ -44,7 +44,7 @@ No part holds a bought object. No new S / M / L variant: MC-1's pins adjust the 
 1. **Bar on the board**, numbers up, teeth towards holes 15 and 30, number edge towards the pointer.
 2. **Two guide pins** through the slot into the two guide holes. These holes are D-shaped: a guide pin goes in only with **the flat side of its head towards the pointer** (towards the reader). This keeps the round side of the pin where the slot pushes on it; the other way round the bar could move 1.6 mm away from the gear.
 3. **Bar to 0:** slide it to the right until it stops. The pointer stands at 0.
-4. **Gear on the third pin first**, arrow side up, then the pin into hole 15 or 30 (round holes: the pin goes in any way round). The small gear's arrow points at triangle 15 (150°), the big gear's at triangle 30 (90°). In both, a tooth points straight at the bar, and the same bar position (0) fits both gears.
+4. **Gear on the third pin first**, arrow side up, then the pin into hole 15 or 30 (round holes: the pin goes in any way round). The small gear's arrow points at triangle 15 (150°), the big gear's at triangle 30 (90°). In both, a tooth points straight at the bar, and the same bar position (0) fits both gears. The gear drops between the bar's teeth only within about 1° of this angle: if teeth sit on teeth, do not push; turn the gear a tiny bit until it drops in, then push the pin.
 5. **Handle** over the pin head, key into the small gear's arrow. It fits one way only; its point and the triangle on its top show where the arrow points. Then the **knob** in the handle's small hole. The big gear takes the knob directly.
 6. **Turn clockwise** (seen from above): the bar slides to the left, 94.0 mm for one turn of the small gear and for half a turn of the big gear. After 120 mm the slot's end meets a pin; the big gear has then done 0.64 turn.
 7. **Planned mistake:** the small gear in hole 30 stays 11.8 mm away from the bar at every angle; the bar does not move. The big gear cannot go into hole 15: it would overlap the bar.

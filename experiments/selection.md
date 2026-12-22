@@ -75,7 +75,7 @@ These are the top 5 KEEP or MODIFY items per matrix row with a triage score of a
 | id | branches from | title (source) | row | bands | diff. | top-up € |
 |---|---|---|---|---|---|---|
 | MC+1 | MC-1 | Pulley Crane / Motorized Winch (CAND-036) | R01 | 6-8,9-12 | 2 | 0 |
-| MC+2 | MC-1 | Rack-and-Pinion Motion Converter (CAND-126) | R01 | 6-8,9-12 | 1 | 0 |
+| MC+2 | MC-1 | Rack-and-Pinion Motion Converter (CAND-126) | R01 | 6-8,9-12 | 2 | 0 |
 | MC+3 | MC-1 | Worm-and-Wheel Reduction Demonstrator (CAND-130) | R01 | 9-12 | 2 | 0 |
 | MC+4 | MC-1 | Public-Domain Differential (CAND-138) | R01 | 9-12 | 3 | 0 |
 | MC+5 | MC-1 | Triangle Tensegrity Structure (CAND-144) | R01 | 6-8,9-12 | 2 | 0 |

@@ -472,7 +472,7 @@ teo.arm("l", teo.at(97, 146)).arm("r", teo.at(110, 137))
 p.raw("".join(f'<path d="M{teo.at(a, 150)[0]:.2f},{teo.at(a, 140)[1]:.2f} q{s * 1.6},2 0,4" fill="none" stroke="{INK}" stroke-width="0.5" stroke-linecap="round"/>' for a, s in ((78, -1), (122, 1))))
 pia = Person(p, "pia", 73, 128, 62, "open", "l")
 pia.arm("r").arm("l", pia.at(60, 92), point=(-1, -0.6))
-p.caption("The old cupboard won't open.")
+p.caption("The cupboard won't open.")
 say(p, "pia", "What's inside, Signora Ines?", 66, 25, w=38)
 say(p, "ines", "What do you hope?", 35, 41, w=26)
 say(p, "teo", "Biscuits!", 57, 122, w=24)
@@ -495,7 +495,7 @@ nk = teo.at(94, 114)
 p.raw(f'<path d="M{nk[0]:.2f},{nk[1]:.2f} Q{nk[0] - 6:.2f},{ly + 6:.2f} {lx:.2f},{ly:.2f}" fill="none" stroke="{MIST}" stroke-width="0.9"/>')
 p.raw(f'<path d="M{lx:.2f},{ly:.2f} l-3.4,-5" stroke="{INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M{lx:.2f},{ly:.2f} l-3.4,-5" stroke="{MIST}" stroke-width="1.6" stroke-linecap="round"/>'
       f'<circle cx="{lx - 6:.2f}" cy="{ly - 9:.2f}" r="5" fill="#ffffff" fill-opacity="0.85" stroke="{INK}" stroke-width="1.1"/>')
-p.caption("The knob must turn once, then locks.")
+p.caption("The knob turns only once. Then it stops.")
 say(p, "teo", "The gear lost its teeth. Like me!", 68, 32, w=36)
 
 p = pg.panel(2).alt("The open cover, closer. Behind it runs the edge of the hidden bolt: a straight iron bar with teeth. The plate has two round holes for the knob's rod, one near the bolt "
@@ -582,7 +582,7 @@ pia.arm("l", (14, 80.5)).arm("r", (36, 80.5))
 p.caption("Signora Ines printed a bar with teeth, like the bolt.", w=60)
 say(p, "pia", "Bar, board, handle. And our gears!", 17.4, 34, w=32)
 
-p = pg.panel(2).alt("On the bench lie the big gear and the small gear, teeth touching. Mira turns the big one with a finger; two curved arrows show that the gears turn opposite ways. Beside them Pia "
+p = pg.panel(2).alt("On the bench lie the big gear and the small gear, teeth touching. Mira turns the big one by its spokes, fingers off the teeth; two curved arrows show that the gears turn opposite ways. Beside them Pia "
                     "holds the straight bar and looks puzzled. The bar does not touch the gears.")
 room(p, 118, 1.2, 80)
 mira = Person(p, "mira", 24, 110, 80, "smile", "r")
@@ -591,10 +591,10 @@ bench(p, 84, 32)
 at = put(p, "cad-pair.svg", 33, 113, w=50)
 c30, c15 = at("c30"), at("c15")
 p.raw(arc(c30[0], c30[1], 19.6, 14.2, 215, 325, w=1.3, hs=4.2) + arc(c15[0], c15[1], 11.6, 8.6, 325, 215, w=1.3, hs=4.2))
-mira.arm("l").arm("r", (c30[0] + 4, c30[1] - 7.5), point=(-0.4, 1))
+mira.arm("l", (3, 85), elbow="down").arm("r", (c30[0] + 1, c30[1] - 4.5), point=(-0.4, 1))
 put(p, "cad-bar-back.svg", 66, 85, w=44)
 pia.arm("l", (52, 81)).arm("r", (80, 81))
-p.caption("Two gears that touch turn opposite ways.", w=58)
+p.caption("At the gear station, two gears that touch turned opposite ways.", w=72)
 say(p, "pia", "But a gear and a bar?", 34, 32, w=26)
 
 p = pg.panel(3).alt("The bar lies on its board on two pins; no gear is on the board. Teo, in front of the bench, has pushed the bar with one finger and it has shot out far past the board. "
@@ -918,22 +918,22 @@ def cover():
 
 # ================================================================ map picture (page 13)
 def mapmark():
-    """the map's real places (content/map/stations.yaml, build_map.py): the small dashed dot beside station 2; no circle to draw in, no trail"""
+    """the map's real places (content/map/stations.yaml, build_map.py): the small dashed dot MC+2 above station 2; no circle to draw in, no trail"""
     pg = ComicPage("Mark the map", h=32, w=62, rows=1, cols=1, first=0)
-    p = pg.panel(0).alt("Pia points at the journey map. Beside the circle of station 2 there is one small dot. In a round zoom picture, drawn large, is the worked example: in the dot a tiny gear with a curly arrow over it and a straight arrow next to it.")
+    p = pg.panel(0).alt("Pia points at the journey map. Above the circle of station 2 there is a small dot, MC+2. In a round zoom picture, drawn large, is the worked example: in the dot a tiny gear with a curly arrow over it and a straight arrow under it, pointing left.")
     p.tint("#f3ead9")
-    p.raw(f'<path d="M13,2 L61,1.4 L61,31 L12,30.6 Z" fill="#ffffff" stroke="{MIST}" stroke-width="0.6"/><circle cx="15" cy="3.6" r="0.8" fill="{CORAL}"/><path d="M14,24 Q22,28 28,18" fill="none" stroke="#e3e8ee" stroke-width="2.6"/>')
-    p.raw(f'<circle cx="24.6" cy="9.4" r="5" fill="#fff1c2" stroke="{INK}" stroke-width="0.7"/>' + T(24.6, 11.4, "2", size=5.4))
-    dx, dy = 25.6, 22.4
-    p.raw(f'<circle cx="{dx}" cy="{dy}" r="2.2" fill="#ffffff" stroke="{INK}" stroke-width="0.6" stroke-dasharray="0.9 0.6"/>')
+    p.raw(f'<path d="M13,2 L61,1.4 L61,31 L12,30.6 Z" fill="#ffffff" stroke="{MIST}" stroke-width="0.6"/><circle cx="15" cy="3.6" r="0.8" fill="{CORAL}"/><path d="M20,25 L25,10" fill="none" stroke="{MIST}" stroke-width="0.6" stroke-dasharray="1 0.8"/>')
+    p.raw(f'<circle cx="27.4" cy="25" r="4.6" fill="#fff1c2" stroke="{INK}" stroke-width="0.7"/>' + T(27.4, 26.9, "2", size=5.4))
+    dx, dy = 25.6, 13.4
+    p.raw(f'<circle cx="{dx}" cy="{dy}" r="2.2" fill="#ffffff" stroke="{INK}" stroke-width="0.6" stroke-dasharray="0.9 0.6"/>' + T(24.4, 8.8, "MC+2", size=4.5))
     zx, zy, zr = 46.4, 16, 12.6
-    gx, gy, r = zx - 3.4, zy + 2.2, 3.7
+    gx, gy, r = zx, zy - 0.2, 3.7
     teeth = "M" + " L".join(f"{gx + (r if (i % 4) in (1, 2) else r * .72) * math.cos(math.radians(i * 9)):.2f},{gy + (r if (i % 4) in (1, 2) else r * .72) * math.sin(math.radians(i * 9)):.2f}" for i in range(40)) + " Z"
     p.raw(f'<path d="M{dx + 2},{dy - .8} L{zx - zr + 1},{zy + 4}" stroke="{INK}" stroke-width="0.4" stroke-dasharray="1 0.7"/><circle cx="{zx}" cy="{zy}" r="{zr}" fill="#ffffff" stroke="{INK}" stroke-width="0.9" stroke-dasharray="2.4 1.4"/>'
           f'<path d="{teeth}" fill="#f6c9bf" stroke="{CORAL}" stroke-width="0.8" stroke-linejoin="round"/><circle cx="{gx}" cy="{gy}" r="1" fill="#ffffff" stroke="{CORAL}" stroke-width="0.6"/>'
-          + arc(gx, gy, 6.2, 6.2, 160, 25, w=1.0, hs=2.9, col=PLUM) + arrow(gx + 5.2, gy + 1.4, gx + 13.0, gy + 1.4, w=1.2, hs=3.2, col=SKY))
+          + arc(gx, gy, 6.2, 6.2, 160, 25, w=1.0, hs=2.9, col=PLUM) + arrow(gx + 5.4, gy + 7.0, gx - 5.4, gy + 7.0, w=1.2, hs=3.2, col=CORAL))
     pia = Person(p, "pia", 9, 40, 36, "cheer", "r")
-    pia.arm("l").arm("r", (19.2, 23.6), elbow="down", point=(1, -0.05))
+    pia.arm("l").arm("r", (20.6, 16.6), elbow="down", point=(1, -0.6))
     pg.save(F("mapmark.svg"))
 
 
@@ -953,7 +953,7 @@ def tiles():
     I5 = f'stroke="{INK}" stroke-width="0.5"'
     # a car's steering from above: wheel, gear, bar, two front wheels
     car = (f'<path d="M6,12 L50,12" stroke="{INK}" stroke-width="1.2"/>'
-           f'<rect x="3" y="5" width="5" height="14" rx="1.6" fill="#3b3f46" {I5} transform="rotate(-14 5.5 12)"/><rect x="48" y="5" width="5" height="14" rx="1.6" fill="#3b3f46" {I5} transform="rotate(-14 50.5 12)"/>'
+           f'<rect x="3" y="5" width="5" height="14" rx="1.6" fill="#3b3f46" {I5} transform="rotate(14 5.5 12)"/><rect x="48" y="5" width="5" height="14" rx="1.6" fill="#3b3f46" {I5} transform="rotate(14 50.5 12)"/>'
            f'<path d="{rack_path(16, 40, 11, 2.0, 1.4, 3)}" fill="{SUN}" {I5}/>' + cog(28, 6.6, 4.0, 10, CORAL, rot=4)
            + f'<path d="M28,6.6 L36,21" stroke="{INK}" stroke-width="2"/><path d="M28,6.6 L36,21" stroke="{IRON}" stroke-width="1.2"/><ellipse cx="37" cy="21" rx="7" ry="3.6" fill="none" stroke="{INK}" stroke-width="2.2"/><ellipse cx="37" cy="21" rx="7" ry="3.6" fill="none" stroke="{SKY}" stroke-width="1.2"/>'
            + arc(28, 6.6, 5.6, 5.6, 150, 30, w=0.8, hs=2.2) + arrow(16, 17.6, 8.5, 17.6, w=0.9, hs=2.6))
@@ -983,7 +983,7 @@ def tiles():
 # ================================================================ facts strip (cover)
 def facts():
     cells = [(["icon-band-6-8", "icon-band-9-12"], "ages 6–8 and 9–12", 3, 1),
-             (["icon-difficulty-1"], "difficulty 1", 66, 1),
+             (["icon-difficulty-2"], "difficulty 2", 66, 1),
              (["icon-clock"], "35 min (6–8), 45 min (9–12)", 108, 1),
              (["icon-print-hours"], "print about 1.8 h, about 40 g (slicer estimate)", 3, 9),
              (["icon-warning"], "grown-up: start with the Grown-up check", 3, 25)]

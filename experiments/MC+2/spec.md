@@ -8,7 +8,7 @@ arc: 1
 branches_from: MC-1
 row: R01
 bands: [6-8, 9-12]
-difficulty: 1
+difficulty: 2
 session_minutes: {6-8: 35, 9-12: 45}
 print_hours: 1.8
 filament_grams: 40
@@ -35,7 +35,7 @@ Science note (judge M): the slide is exact for touching teeth, with no slip; abo
 ## 2. Bands and what differs
 | | 6–8 | 9–12 |
 |---|---|---|
-| child's role | builds, chooses the hole, turns the knob once, reads the bar's mark at the pointer | the same, then predicts and measures: small gear 1 turn (three times, the middle number counts), big gear ½ turn, big gear 1 turn (the bar stops early), and one row of their own choice |
+| child's role | builds, chooses the hole, turns the knob once, reads the bar's mark at the pointer | the same, then predicts and measures: small gear 1 turn, big gear ½ turn, big gear 1 turn (the bar stops early), and one row of their own choice |
 | reading | read-aloud by the adult | reads alone |
 | steps the child does | steps 1–14 (section 13) | steps 1–22 |
 | prediction form | pick a picture A, B or C | sentence + reason: "One turn of the small gear will slide the bar __ mm, because…" |
@@ -47,16 +47,18 @@ Science note (judge M): the slide is exact for touching teeth, with no slip; abo
 - **CER (9–12):** page 10, with the child's own numbers; introduced in MC-1.
 - **Productive failure:** step 6 lets the child choose hole 15 or 30. In hole 30 the small gear does not reach the bar: the gear turns and the bar stays still. 9–12 also: a whole turn of the big gear does not fit.
 - **Dialogic prompts:** "What does the gear touch?", "How many teeth went past?" (MS-1 helper section).
+- **A worked Claim–Evidence–Reasoning example (9–12):** page 10, by Mira, on a result the family already knows (two gears turn opposite ways), before the blanks.
+- **Repeating a turn:** step 14 repeats steps 11 and 12 ("Is it the same mark?"). Three trials and the middle number are not used: they are first taught in FL-1, and this side-quest can come before it.
 - **Guided discovery:** steps fully pictured (Arc 1).
 - **Snail-lengths:** the bar has a number every 30 mm, one snail-length (MS-1).
-- **Difficulty:** stays 1. Comparable: MC-1 (difficulty 1) has the same pins and gears. Reading a pointer against a printed scale is new here but coarse (one number every 30 mm). The guess ritual is not named "Guess-then-Go": that name comes in Arc 2.
+- **Difficulty:** 2 (round 1, judge P; was 1). New beyond MC-1: the toothed bar with its handle, a gear that must drop between the bar's teeth, and a reading taken at a pointer. The guess ritual is not named "Guess-then-Go": that name comes in Arc 2.
 
 ## 4. Builds on
 - **Earlier episodes:** MC-1: the 15T and 30T gears, three axle pins, the crank knob, turning from a start triangle. MS-1: snail-lengths, estimate then measure.
-- **Prerequisites for an optional entry:** the MC-1 parts. A family without them prints them from MC-1's print pack (gear15, gear30, 3 pins, crank: 17.8 g by MC-1's print notes, model estimate).
+- **Prerequisites for an optional entry:** the MC-1 parts. A family without them prints them from MC-1's print pack (gear15, gear30, 3 pins, crank, from `single_parts/`: 17.8 g and about 0.7 h by MC-1's print notes, 0.51 h for the six pieces plus 0.15 h for the plate, model estimate).
 
 ## 5. Episode premise
-The Hum Room's tool cupboard is shut: its knob turns once, and its hidden bolt must slide more than 2 and less than 4 snail-lengths. The children build a toothed bar to find out how far one turn slides it, and so which gear goes in. Full premise: `content/MC+2/premise.md`.
+The Hum Room's tool cupboard is shut: its knob turns only once, and its hidden bolt must slide more than 2 and less than 4 snail-lengths. The children build a toothed bar to find out how far one turn slides it, and so which gear goes in. Full premise: `content/MC+2/premise.md`.
 
 ## 6. Predicted result, failure modes and recoveries
 - **Expected observation:** small gear in hole 15, one turn: the bar slides about 94 mm, a little past its mark 3. Turning back returns it to 0. Big gear in hole 30, half a turn: the same. Big gear, a whole turn: would need 188.5 mm; the bar stops at 120 mm, after 0.64 turn.
@@ -65,7 +67,7 @@ The Hum Room's tool cupboard is shut: its knob turns once, and its hidden bolt m
 | symptom | cause | recovery |
 |---|---|---|
 | The bar stays still | small gear in hole 30: it does not touch the bar | look at what the gear touches; pin out, bar to 0, other hole |
-| The gear won't drop down onto the board | teeth meet teeth, or the big gear is over hole 15 (it would overlap the bar by about 15 mm) | bar to 0, arrow at the triangle, push again; the big gear only fits hole 30 |
+| The gear won't drop down onto the board | teeth meet teeth, or the big gear is over hole 15 (it would overlap the bar by about 15 mm) | bar to 0, arrow at the triangle; teeth on teeth: do not push, turn the gear a tiny bit (two fingertips on top of it) until it drops in, then push the pin; the big gear only fits hole 30 |
 | The knob turns only one way | the bar is at an end stop | turn the other way |
 | The bar stops before the big gear's turn is done | 188.5 mm does not fit in 120 mm (planned) | stop turning; write where it stopped |
 | The handle lifts off | it is held by its key and by gravity | key back in the arrow; press lightly |
@@ -97,8 +99,9 @@ Mass, model estimate (`cad/check_mesh.json`): bar 11.4 g, board 31.4 g, handle 1
 **Reused from MC-1, not printed again:** small gear (`gear15`) ×1, big gear (`gear30`) ×1, pin (`pin_M`, or the size that fitted) ×3, knob (`crank`) ×1.
 
 **Home kit, Needed:** none. (A flat table, 40 cm clear from side to side.)
-**Home kit, Nice to have:** pencil (write the Logbook, or say it) · ruler (check the marks) · tape (loose knob peg) · journey map, A3 (mark the dot) · coloured pencils or markers (map, last page) · yoghurt pot with cling film (keeps the parts).
+**Home kit, Nice to have:** pencil (write the Logbook, or say it) · ruler (check the marks) · tape (loose knob peg) · journey map, A3 (mark the dot) · coloured pencils or markers (map, last page, marks of one-colour prints) · yoghurt pot with cling film (keeps the parts).
 **Top-up:** none.
+**Replacements (model estimate):** a new board 31.4 g, bar 11.4 g, handle 1.5 g; a set of three S or L pins about 4 g (MC-1 pack). The tape remedy for a loose knob peg is not bench-tested.
 
 **Every part earns its place.** The two guides are MC-1 pins, so no guide rail is printed. MC-1's own board cannot serve: no pair of its holes leaves the other two at 15 + d and 30 + d mm from the guide line on one side (checked for all six pairs).
 
@@ -134,7 +137,7 @@ How they are met: the gears turn only by hand, slowly, by the knob; fingers stay
 - **Give-away list:** 94 mm; "past mark 3"; "three snail-lengths and a bit"; "the same 15 teeth"; "as far as the gear is round"; the bar drawn at mark 3 or 4 beside the pointer; hole 15 shown as the right choice. The part names state no result.
 - **Story need:** the cupboard's knob turns once; the bolt must slide more than 2 and less than 4 snail-lengths. The child's reading for the small gear resolves which gear goes in (page 12). Without the experiment nobody can choose, and a wrong choice jams the bolt.
 - **Guesses:** Teo, "A little bit. The gear is so small." (wrong). Mira, "60 mm. The gear is 30 mm wide: over and back." (wrong). Pia, "What if it goes really far? The bar is so long." (right, for a surface reason).
-- **Recall sentence:** "Two gears that touch turn opposite ways."
+- **Recall sentence:** "At the gear station, two gears that touch turned opposite ways."
 - **Next Pull:** what makes something go up and down while the knob keeps turning one way? (station 3, MC-2)
 
 ## 13. Measurement procedure and expected values
@@ -160,12 +163,12 @@ Effect size modelled, not bench-tested. Sliced (39.7 g, 1.82 h), not printed. **
 
 | sentence | small, hole 15 | small, hole 30 | big, hole 30, ½ turn | big, 1 turn |
 |---|---|---|---|---|
-| "Each gear tooth pushes one bar tooth. So the bar slides straight." | true | false | true | true until the end stop |
-| "One turn of the small gear always slides the bar equally far." | true | false | — | — |
-| "The slide is the number of teeth that go past times 6.28 mm: 15 × 6.28 mm is about 94 mm." | true | false (no teeth go past) | true | false (stops at 120 mm) |
+| "Each gear tooth pushes one bar tooth along. The slot and pins keep the bar straight." | true | false | true | true until the end stop |
+| "Teeth touching? One turn from 0 always slides the bar equally far." | true | false | — | — |
+| "Count the teeth that go past. Multiply by 6.28 mm: 15 × 6.28 mm is about 94 mm." | true | false (no teeth go past) | true | false (stops at 120 mm) |
 
 ## 14. Page plan
-Blocks per page, with the required lines: `contract.json` (`page_plan`, `required_lines`). Last-page activity: type F, finish the drawing (the missing teeth of a sliding gate's bar), courtyard gate scene; it differs from MC-1's type M. Map: an Optional episode has a 12 mm dot, no circle and no trail; the child marks the small dot beside station 2.
+Blocks per page, with the required lines: `contract.json` (`page_plan`, `required_lines`). Last-page activity: type F, finish the drawing (the missing teeth of a sliding gate's bar), courtyard gate scene; it differs from MC-1's type M. Map: an Optional episode has a 12 mm dot, no circle and no trail; the child marks the small dot MC+2 above station 2 (the map has five dots there).
 
 `tools/page_skeleton.py` on the drafted text, every repeated safety line in full:
 
@@ -178,7 +181,7 @@ Blocks per page, with the required lines: `contract.json` (`page_plan`, `require
 | 9 | 225.8 | 41.2 | 15.4 | yes | met |
 | 10 | 206.9 | 60.1 | 22.5 | yes | met |
 
-SKELETON OK (stage 1 draft). As built after stage 4, free: page 2 8.2 %, 3 8.1 %, 7 9.5 %, 8 7.5 %, 9 3.0 %, 10 4.7 %, 13 4.8 %. Page 9 is the first to watch. Read from page 1 to 14, nothing sends the reader back.
+SKELETON OK (stage 1 draft). As built after stage 4, free: page 2 8.2 %, 3 8.1 %, 7 9.5 %, 8 7.5 %, 9 3.0 %, 10 4.7 %, 13 4.8 %. Page 9 is the first to watch. After the round 1 fixes: page 2 5.1 %, 3 2.3 %, 7 10 %, 8 4 %, 9 4.5 %, 10 3.6 %, 13 5.4 %; page 3 is now the first to watch. Read from page 1 to 14, nothing sends the reader back.
 
 ## 15. What depends on what
 Layout, mm, in the board's plane; y = 0 is the bar's pitch line, the gears are at +y, the gear holes at x = 0. **This table is the interface for stage 2A.**
