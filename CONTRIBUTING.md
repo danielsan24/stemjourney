@@ -303,7 +303,8 @@ record of one passed episode is in `examples/judged-episode/LO-2/`.
 
 **Without a printer** you can still write specs, CAD, stories, figures and translations: every check here runs
 without printing. What stays "Needs a human": slicing and printing the parts, an adult building the episode and
-reporting it with the "I built it" form, and a native speaker reading a translation aloud. Never claim any of these
+reporting it with the "I built it" form, and a native speaker reading a translation aloud
+([guide](docs/native-reader.md)). Never claim any of these
 was done when it was not.
 
 ---

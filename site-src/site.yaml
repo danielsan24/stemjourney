@@ -26,6 +26,15 @@ assets:
   all180: "stemjourney-{locale}-bed180.zip"
   fitgauge: "fit-coupon.zip"          # one file for every plate size
 
+# Three adventures offered as a first try. build_site.py refuses one that has something to buy, prints for more than
+# start_max_hours, is not offered in a language, or needs slicer settings of its own (print/settings.yaml).
+start_with: [MA-2, OP-2, BI-1]
+start_max_hours: 1.5
+
+# A build report without an account: the https address of a form that the owner runs (what to ask: docs/build-report-form.md).
+# Empty: the site offers only the project's own "I built it" form. This is the only outside address the site may link to.
+report_form: ""
+
 # The six places of the journey, by arc number (the names come from locales/<lang>/map.yaml)
 places: [1, 2, 3, 4, 5, 6]
 

@@ -100,6 +100,7 @@ class Ctx:
             die("site/qr/index.json is missing: run tools/qr/make_qr.py first")
         self.qrinfo = {q["code"]: q for q in json.load(open(qi, encoding="utf-8"))}
         self.repo_url = f"https://github.com/{self.repo}"
+        self.report_form = self.cfg.get("report_form") or ""
         self.issue_url = f"{self.repo_url}/issues/new?template=built-it.yml"
         self.dl_base = f"{self.repo_url}/releases/latest/download/"
 
@@ -315,6 +316,23 @@ def episode_card(c, S, lang, path, ep, n, opened=False):
             f'<div class="btns">{"".join(btns)}</div></div></details>')
 
 
+def start_block(c, S, lang, eps):
+    """the three adventures offered as a first try; every claim of the text is checked against the data"""
+    by_id = {e["id"]: e for e in eps}
+    ps = os.path.join(ROOT, "print", "settings.yaml")
+    own = load_yaml(ps)["episodes"] if os.path.exists(ps) else {}
+    items = []
+    for i in c.cfg["start_with"]:
+        e = by_id.get(i)
+        if e is None:
+            die(f"start_with {i}: not offered in {lang['dir']}")
+        if e["to_buy_eur"] or e["hours"] > c.cfg["start_max_hours"] or i in own:
+            die(f"start_with {i}: has something to buy, prints too long or needs its own slicer settings")
+        items.append(f'<li><a href="#{i}">{esc(field(c, S, lang, e, "title"))}</a><br>{esc(field(c, S, lang, e, "discovery"))}</li>')
+    return (f'<h2 id="first-try">{esc(S("start.title"))}</h2><p>{esc(S("start.text", hours=num(c.cfg["start_max_hours"], lang["decimal"], 1)))}</p>'
+            f'<ul>{"".join(items)}</ul><p class="muted">{esc(S("start.note"))}</p>')
+
+
 def lang_page(c, lang):
     S = c.strings[lang["dir"]]
     d = lang["dir"]
@@ -331,7 +349,8 @@ def lang_page(c, lang):
     # honest line
     out.append(f'<div class="note" role="note"><p><strong>{esc(S("honest.line"))}</strong></p><p>{esc(S("honest.good_to_know"))}</p>'
                f'{btn(rel(path, d + "/safety/"), S("honest.safety_button"))}'
-               f'<p><a href="{esc(c.issue_url)}">{esc(S("honest.built_link"))}</a></p></div>')
+               f'<p><a href="{esc(c.issue_url)}">{esc(S("honest.built_link"))}</a></p>'
+               + (f'<p><a href="{esc(c.report_form)}">{esc(S("honest.built_link_open"))}</a></p>' if c.report_form else "") + '</div>')
     # steps
     mp = c.asset("map", lang)
     mp2 = c.asset("map2", lang)
@@ -340,6 +359,7 @@ def lang_page(c, lang):
     out.append(f'<li><h3>{esc(S("steps.1.title"))}</h3><p>{esc(S("steps.1.text"))}</p>{btn(mp2[0], S("steps.1.button_2", size=size_text(mp2[1], S, dec)))}{btn(mp[0], S("steps.1.button", size=size_text(mp[1], S, dec)), alt=True)}</li>')
     out.append(f'<li><h3>{esc(S("steps.2.title"))}</h3><p>{esc(S("steps.2.text"))}</p>{btn(fg[0], S("steps.2.button", size=size_text(fg[1], S, dec)))}</li>')
     out.append(f'<li><h3>{esc(S("steps.3.title"))}</h3><p>{esc(S("steps.3.text"))}</p>{btn("#" + eps[0]["id"], S("steps.3.button"), alt=True)}</li></ol>')
+    out.append(start_block(c, S, lang, eps))
     # map
     img = f"img/map-{d}.jpg"
     w, h = jpeg_size(os.path.join(SRC, "img", f"map-{d}.jpg"))

@@ -3,6 +3,9 @@
 ## Unreleased
 
 - Print downloads: the read-me (five languages) and `HOW_TO_PRINT.md` now name the slicer settings an episode needs (15 episodes, `print/settings.yaml`). Before, only the booklet or the CAD notes named them. DY-5's read-me lists the PLA files to print, not the plates that mix two filaments. The files in release 0.2.0 do not have this yet.
+- Family site: "Not sure where to begin?" offers three adventures that need no shopping, no special slicer settings and at most 1.5 h of printing (MA-2, OP-2, BI-1).
+- Family site: can link to a build-report form that needs no account (`report_form` in `site-src/site.yaml`, empty for now; `docs/build-report-form.md`).
+- `docs/native-reader.md`: how a native speaker reads an edition aloud and reports it.
 
 ## 0.2.0 — French, Spanish and German editions complete
 
