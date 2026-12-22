@@ -430,8 +430,9 @@ def main():
             mn = re.search(r"(?i)\b(?:adventure|station)\s+(\d+)", adv.group(1))
             own_no = None if _IDS.is_optional(item) else _IDS.station_no(item)
             if own_no is None:
-                if mn or not re.search(r"(?i)side-quest", adv.group(1)):
-                    say("FAIL", "need", f"the cover line '{adv.group(1).strip()}' of an Optional episode says 'Side-quest', and no number")
+                branch = _IDS.info(item).get("branches_from")
+                if not re.search(rf"(?i)side-quest from station {_IDS.station_no(branch)}\b", adv.group(1)) or re.search(r"(?i)adventure\s+\d", adv.group(1)):
+                    say("FAIL", "need", f"the cover line '{adv.group(1).strip()}' of an Optional episode says 'Side-quest from station {_IDS.station_no(branch)}' and no adventure number")
             elif not mn:
                 say(R7, "need", f"the cover line '{adv.group(1).strip()}' has no 'Adventure {own_no}'")
             elif int(mn.group(1)) != own_no:
