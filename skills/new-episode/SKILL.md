@@ -35,6 +35,11 @@ Stages 1 to 5 are the table of `CONTRIBUTING.md` section 5 and the list `make ne
 - Licence: original parts and characters; outside material only under the allowed licences, with a `NOTICE.md` row.
 - Before the pull request: `make ci` (the local equivalent of CI).
 
+## Language
+
+An Optional episode (`+` in its id) is made in English only until the maintainer says otherwise: stop after the English
+judging. No en-US edition, no translation. A Core episode also gets its editions (`design/L10N.md`).
+
 ## Stop conditions
 
 A stage brief's own stop rules (a page that does not fit, a part over the bed, a hazard that cannot be designed out).

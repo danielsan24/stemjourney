@@ -218,6 +218,20 @@ def test_locale_needs_its_own_verdicts(t):
 
 
 @case
+def test_optional_is_english_only(t):
+    for top in ("content", "experiments"):                # LO-1 stands in for a finished Optional episode
+        shutil.copytree(os.path.join(t.root, top, "LO-1"), os.path.join(t.root, top, "LO+9"))
+    t.git("add", "-A")
+    code, out = t.check()
+    assert "LO+9: " in out and "LO+9@" not in out, out     # the English panel, and no other edition
+    os.makedirs(os.path.join(t.root, "locales", "it"), exist_ok=True)
+    open(os.path.join(t.root, "locales", "it", "LO+9.yaml"), "w").write("units: []\n")
+    t.git("add", "-A")
+    code, out = t.check()
+    assert code == 1 and "ENGLISH ONLY locales/it/LO+9.yaml" in re.sub(r" +", " ", out), out
+
+
+@case
 def test_bad_fields(t):
     wording_fix(t)
     t.all_pass("LO-2")

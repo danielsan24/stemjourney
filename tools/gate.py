@@ -166,9 +166,17 @@ def booklet_ids():
     return sorted(i for i in os.listdir(d) if is_booklet(i))
 
 
+def english_only(i):
+    """HUMAN_DIRECTIVES 33: an Optional episode (its id has '+', tools/ids.py) has the English master and no other edition
+    until the owner says otherwise. Lifting the rule: return False here and in tools/l10n.py english_only()."""
+    return "+" in i
+
+
 def editions(i):
     """[None, 'en-US', 'it-IT', ...]: None is the English master"""
     out = [None]
+    if english_only(i):
+        return out
     for loc, cfg in registry().items():
         if cfg["edition"] == "variant" or os.path.isfile(os.path.join(ROOT, "locales", cfg["lang"], f"{i}.yaml")):
             out.append(loc)
@@ -616,6 +624,10 @@ def cmd_check(base, maintainer):
             print(f"NOTE       {p}: protected ({what}); accepted with --maintainer")
         else:
             probs.add("PROTECTED", p, f"{what}: only the maintainer can change it (merge with review; docs/quality-gate.md)")
+    for p in paths:
+        m = re.match(r"^locales/(?!_catalog/)(?:_first_pass/)?[^/]+/([^/]+)\.(?:yaml|json)$", p)
+        if m and english_only(m.group(1)) and os.path.exists(os.path.join(ROOT, p)):
+            probs.add("ENGLISH ONLY", p, "Optional episodes are developed in English only for now (HUMAN_DIRECTIVES 33): leave this file out")
     for k in sorted(hit):
         i, _, loc = k.partition("@")
         req = check_booklet(i, loc or None, hit[k], probs)

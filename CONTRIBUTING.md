@@ -272,7 +272,8 @@ It writes `spec.md`, `status.json` (status `planned`), a CAD stub, `premise.md` 
 prints the stages below. It does not register the episode on the map or in the index: add it to
 `content/map/stations.yaml` (Core) or `experiments/selection.json`, then run `.venv/bin/python tools/build_index.py`.
 On the bare skeleton `make check` fails (missing `check_mesh.json`, figures, Grown-up boxes): that is expected until
-stage 3. `make gate` asks for the full panel and T F R on en-US from the start.
+stage 3. `make gate` asks for the full panel from the start, and for a Core episode also T F R on en-US. **Optional episodes are
+English only for now** (`HUMAN_DIRECTIVES 33`): no en-US, no translation; the gate refuses a language file for one.
 
 ### Stages, in order (one agent or fresh context per stage; skill `new-episode`)
 
@@ -296,7 +297,7 @@ Between stages: `make cad` and `make cad-check` after 2A; `make build` then `mak
 
 ### What the pull request must contain, and what "passed" means
 
-The full panel of 15 judges (A B C D E F G H K L M N P Q R) on the English booklet, plus T F R on its en-US edition,
+The full panel of 15 judges (A B C D E F G H K L M N P Q R) on the English booklet and, for a Core episode only, T F R on its en-US edition,
 which the gate counts from the start. Passed means every judge at or above its line in `judges/pass_lines.yaml`
 (F and L at 5) within the round cap, or the closing check ([docs/quality-gate.md](docs/quality-gate.md)). The full
 record of one passed episode is in `examples/judged-episode/LO-2/`.

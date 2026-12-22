@@ -1315,6 +1315,11 @@ def status():
     print("\n".join(rows))
 
 
+def english_only(exp):
+    """HUMAN_DIRECTIVES 33: Optional episodes have no edition besides the English master (also tools/gate.py english_only)"""
+    return IDS.is_optional(exp)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1326,6 +1331,8 @@ def main():
     a = sub.add_parser("enus-check"); a.add_argument("only", nargs="*"); a.add_argument("--out-dir")
     a = sub.add_parser("scale"); a.add_argument("exp")
     a = ap.parse_args()
+    if getattr(a, "exp", None) and a.cmd in ("init", "build") and english_only(a.exp):
+        sys.exit(f"l10n.py: {a.exp} is an Optional episode: English only until the owner says otherwise (HUMAN_DIRECTIVES 33)")
     if getattr(a, "exp", None):   # added in the id rename (2026-11-26): a clear message instead of a missing-file error
         why = IDS.explain(a.exp)
         if why:

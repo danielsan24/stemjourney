@@ -126,6 +126,7 @@ A bare `rule N` means the master prompt rule below. Several published briefs hav
 | `HUMAN_DIRECTIVES 30` | A pre-check failure in a file the running agent does not own is fixed by the orchestrator or a named fixer; only a change to a safety line, or money above the 40 EUR cap, goes to the owner. |
 | `HUMAN_DIRECTIVES 31` | (from 2026-12-12) Every non-printed item is a standard item findable in ordinary shops in every project country; booklets name items by what they are and their size, never by shop or brand; a top-up price is typical across sellers; an item from one shop or a lab catalogue is a judge B score-1 finding. |
 | `HUMAN_DIRECTIVES 32` | Locale priority (it-IT and en-US first, others paused until the Core year passed). Run management, not a content rule. |
+| `HUMAN_DIRECTIVES 33` | (from 2026-12-22) Optional episodes are developed in English only, until the owner says otherwise: the British English master, no en-US edition, no translation. |
 
 Directives 1, 5, 6, 7 and 13 are run management (how the orchestrator was operated), not content rules.
 
