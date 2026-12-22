@@ -48,3 +48,16 @@ These nine keep their 12 pages and passed before the reading rule above, so `che
 | 9–10 | **Comic, part 2 (8–12 panels, 4 per page)** | The built device used in the story; the wrong guess (e.g. Mira's rub-out beat), the retry, the result explained in the characters' words; **Next Pull** as the last panel. Total panels part 1 + part 2: **20–24**. |
 | 11 | **Congratulations + mark the map** (top half) and **The science of …** (bottom half) | Congratulations: a character points to the station circle; the child draws their own mark in circle N on the A3 map and colours the trail to N+1 (worked example drawn). Science: two side-by-side diagrams, a ≤ 2-sentence "why" with bold key words, and two **Try this too** bubbles (one gives the 6–8 child a real choice, not a fully prescribed variant), plus a **Show someone** line: the child chooses someone, shows the device and asks them to guess first (judge C, C5.3). |
 | 12 | **… in everyday life** (top ~60 %) and **an activity** (bottom ~40 %) | 4 tiles linking the principle to real machines, nature or the body (accurate, no brand names, no unsafe imitation). Activity: the type `design/PAGE12_ROTATION.md` assigns (join-the-dots, maze, spot the differences, design your own, finish the drawing, find and count, colour a scene), line art, built with `tools/activities.py` (HUMAN_DIRECTIVES 12). |
+
+## Block syntax of `story.md`
+
+- A page starts with `+++ page <classes>` (page 2 `+++ page bom adult`, page 3 `+++ page bom adult adult2`).
+- A box is `::: <kind> <Title>` ... `:::` on lines of their own. Kinds in use: `grown-up` (the Grown-up check), `question` (Explorer's
+  Question), `predict` (Guess first!), `fix` (If it doesn't work), `why` (Why it works), `stamp` (map page). Older booklets also use
+  `count`, `show`, `record`, `colour`, `try`, `find`: do not add new kinds.
+- `<span class="reader">grown-up reads</span>` marks text a grown-up reads aloud as an instruction: it counts for sentence length, not for
+  the 6-8 story total of the page. Text in a `grown-up` box is adult text and never counts for the child.
+- Inside a block, "6-8:", "9-12:" and "Everyone:" switch the age band of everything after them until the next marker or the end.
+- `<!-- plain-ok -->` after a phrase tells the reading check that it is meant (a path, a name), not a back-reference.
+- An Optional episode: the cover line is "Side-quest from station N · place · id" and "builds on" names what to bring from that station.
+- The rules behind this are in `tools/reading_check.py` (its docstring lists every block and its band).
