@@ -218,6 +218,16 @@ def test_locale_needs_its_own_verdicts(t):
 
 
 @case
+def test_built_meshes_do_not_change_the_hash(t):
+    def h():
+        return run([sys.executable, "-I", "tools/gate.py", "hash", "LO-1"], t.root).stdout.strip()
+    before = h()
+    os.makedirs(os.path.join(t.root, "experiments", "LO-1", "cad", "out"), exist_ok=True)
+    open(os.path.join(t.root, "experiments", "LO-1", "cad", "out", "x.stl"), "w").write("solid x")
+    assert before and h() == before, "a built mesh changed the hash"
+
+
+@case
 def test_optional_is_english_only(t):
     for top in ("content", "experiments"):                # LO-1 stands in for a finished Optional episode
         shutil.copytree(os.path.join(t.root, top, "LO-1"), os.path.join(t.root, top, "LO+9"))
