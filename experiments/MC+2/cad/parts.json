@@ -1,0 +1,137 @@
+[
+ {
+  "id": "board",
+  "name": "board",
+  "qty": 1,
+  "bbox_mm": [
+   130.0,
+   114.0,
+   22.8
+  ],
+  "min_wall_mm": 4.0,
+  "role": "frame",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "triangle cut through at hole 15 (150 deg) with the number 15",
+   "triangle cut through at hole 30 (90 deg) with the number 30",
+   "pointer: triangle cut through, its tip at the bar's scale edge",
+   "numbers 5 mm tall, 1.0 mm deep",
+   "the two guide holes are D-shaped: flat side towards the pointer"
+  ],
+  "print_face": "face down, feet up (numbers print on the first layer)"
+ },
+ {
+  "id": "bar",
+  "name": "bar",
+  "qty": 1,
+  "bbox_mm": [
+   163.36,
+   25.83,
+   5.2
+  ],
+  "min_wall_mm": 1.85,
+  "role": "moving",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "numbers 0 1 2 3 4 every 30 mm, 3.6 mm tall, 0.8 mm deep, on the top face",
+   "a mark every 5 mm, 3.0 mm long, 0.8 mm wide (1.4 at a number), 0.8 mm deep; each runs down the bar's scale edge"
+  ],
+  "print_face": "flat, numbers up"
+ },
+ {
+  "id": "handle",
+  "name": "handle",
+  "qty": 1,
+  "bbox_mm": [
+   38.2,
+   17.0,
+   10.0
+  ],
+  "min_wall_mm": 1.83,
+  "role": "moving",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "triangle 5.5 mm long, 0.8 mm deep, in the top, pointing at the handle's point"
+  ],
+  "print_face": "top face down, key up"
+ },
+ {
+  "id": "gear15",
+  "name": "small gear",
+  "qty": 1,
+  "bbox_mm": [
+   32.97,
+   33.15,
+   6.0
+  ],
+  "min_wall_mm": 1.6,
+  "role": "moving",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "see experiments/MC-1/cad/print_notes.md"
+  ],
+  "print_face": "MC-1 file experiments/MC-1/cad/out/gear15, unchanged; not printed here",
+  "reused_from": "MC-1"
+ },
+ {
+  "id": "gear30",
+  "name": "big gear",
+  "qty": 1,
+  "bbox_mm": [
+   63.18,
+   63.01,
+   6.0
+  ],
+  "min_wall_mm": 2.5,
+  "role": "moving",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "see experiments/MC-1/cad/print_notes.md"
+  ],
+  "print_face": "MC-1 file experiments/MC-1/cad/out/gear30, unchanged; not printed here",
+  "reused_from": "MC-1"
+ },
+ {
+  "id": "pin_M",
+  "name": "pin",
+  "qty": 3,
+  "bbox_mm": [
+   30.0,
+   12.0,
+   8.6
+  ],
+  "min_wall_mm": 3.6,
+  "role": "pin",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "see experiments/MC-1/cad/print_notes.md"
+  ],
+  "print_face": "MC-1 file experiments/MC-1/cad/out/pin_M, unchanged; not printed here",
+  "reused_from": "MC-1"
+ },
+ {
+  "id": "crank",
+  "name": "knob",
+  "qty": 1,
+  "bbox_mm": [
+   12.0,
+   12.0,
+   31.5
+  ],
+  "min_wall_mm": 6.0,
+  "role": "knob",
+  "load_path": true,
+  "small": false,
+  "marks": [
+   "see experiments/MC-1/cad/print_notes.md"
+  ],
+  "print_face": "MC-1 file experiments/MC-1/cad/out/crank, unchanged; not printed here",
+  "reused_from": "MC-1"
+ }
+]
