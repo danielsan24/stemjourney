@@ -134,7 +134,8 @@ otherwise one fresh session or cleared context per judge.
 
 - Everything built goes to `dist/` (booklets `dist/pdf-a4/`, page images `dist/preview/<id>/`, editions
   `dist/<locale>/`) or to `experiments/<id>/cad/out/`. Both are git-ignored and never committed.
-- Scratch work goes in `scratch/` (git-ignored), in a subfolder of your own.
+- Scratch work and stage logs go in `scratch/` (git-ignored), in a subfolder of your own. `judges/logs/`, which some briefs
+  name, belongs to the private run: use `scratch/<id>/` instead.
 - Never hand-edit a generated file (a generated `story.md`, figures, tables, `skills/judge-*`): change its source
   and regenerate it.
 - The booklets are laid out with macOS system fonts. A build on another system is a draft: its pages can wrap

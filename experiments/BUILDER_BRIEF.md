@@ -76,7 +76,7 @@ The trial was built with constraints 1–12 and still failed five judges. Each r
 | Labels on the part vs labels off the part | D vs Q | The label is where the CAD puts the mark; make the mark bigger in the CAD rather than moving the label in the picture. |
 
 ### 1.3 Human-only evidence
-No slicer and no physical print exist in this environment. Never write "verified", "tested" or "printed" for a fit, a mass or a time. Write "model estimate" and add a line in `print_notes.md` under **Needs a human** (slicer run, bench test). Add a 2-minute **adult test fit** line to the Grown-up check ("Before the session: push one pin into one hole; if tight print the L pin, if loose the S pin"). It is a `required` line in the contract. (MS-1 r5 A, r17 K, r18 N; MC-3 r1, r2 B)
+There is no physical print, and a slicer only if you installed one (`make slice EP=<id>`). Never write "verified", "tested" or "printed" for a fit, a mass or a time. Write "slicer estimate" for grams and hours from `release/slicer.json`, otherwise "model estimate" and add a line in `print_notes.md` under **Needs a human** (slicer run, bench test). Add a 2-minute **adult test fit** line to the Grown-up check ("Before the session: push one pin into one hole; if tight print the L pin, if loose the S pin"). It is a `required` line in the contract. (MS-1 r5 A, r17 K, r18 N; MC-3 r1, r2 B)
 
 ### 1.4 Book-keeping
 - Heartbeat: every 2 minutes overwrite `workers/<id>.heartbeat` with `utc, step, items_done, note`. Every 15 minutes append one line to `PROGRESS.md`: `[UTC] U4.6c <ID> <stage> — <what> — elapsed — ETA`. Take the elapsed time from `date -u`, never from an estimate: self-reported times in batch 1 were 3–8 times the real ones. Create `workers/<id>.done` at the end.
