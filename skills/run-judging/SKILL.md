@@ -46,7 +46,9 @@ judges, then one fixer, and read what the tools say. Rules come from `judges/JUD
 
 ## Finish
 
-1. If any judged file changed after a verdict, that verdict is STALE: judge again on the final files.
+1. If any judged file changed after a verdict, that verdict is STALE: judge again on the final files. For a **new
+   episode** the gate needs all 15 verdicts on the final files, so a carried score is not enough: run the `run:` judges of
+   `judge_plan.py` first; when they pass, run the `carry:` judges too, in the same round folder, before you change anything.
 2. Commit the verdict files with the change; `make gate` must print `GATE: PASS` and `make ci` must pass
    (`docs/quality-gate.md`).
 
