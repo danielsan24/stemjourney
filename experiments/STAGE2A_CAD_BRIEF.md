@@ -64,6 +64,7 @@ Copy MC-1's section order: parts table (generated) and total; estimates paragrap
 
 ## 4a. Hand back to the contract (added after TRIAL-003 round 1)
 - **Adult prep**: every action your print notes ask of the adult ("After printing", "One colour only?", any test of a fit) is added to `contract.adult_prep` with *when* and a regex, **one test per fit that has a variant**. In the trial the notes asked for a drop test, lip removal and marker on the scale; none of them had a contract entry, and all three were missing from page 2 (K 3, N blocking).
+- **Untested fallbacks** (LESSONS 91): every fallback fit or setting that nobody has tried (a taped thinner item, a tip that only just touches) gets a grown-up check the day before, in `contract.adult_prep`, and a line under "Needs a human" in the print notes and spec §13. A desk review cannot give a bench test, so judges K and B check that these two lines exist.
 - **Science statements**: check each `contract.science_statements` entry against the model for every variant and correct its truth table; add "from the hole", "from the axle" or the like wherever a distance is named (M 3).
 - **Evidence for the 9–12 reasoning**: export in `oracle.json` the quantities the Claim–Evidence–Reasoning refers to (for example the near and far distance of each variant), so the booklet can print them for the child to compare with the child's own table (G 3).
 
