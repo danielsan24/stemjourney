@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Print downloads: the read-me (five languages) and `HOW_TO_PRINT.md` now name the slicer settings an episode needs (15 episodes, `print/settings.yaml`). Before, only the booklet or the CAD notes named them. DY-5's read-me lists the PLA files to print, not the plates that mix two filaments. The files in release 0.2.0 do not have this yet.
+
 ## 0.2.0 — French, Spanish and German editions complete
 
 - fr-FR, es-ES and de-DE now have all 36 Core episodes (11 more each, including the former drafts of BI-2), each judged by the localization panel; the English, en-US and it-IT editions are unchanged.

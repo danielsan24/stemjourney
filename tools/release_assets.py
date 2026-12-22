@@ -264,6 +264,18 @@ README_FILES = {"it": "LEGGIMI-it.txt", "en": "README-en.txt", "fr": "LISEZMOI-f
 README_LANG_OF_LOCALE = {"en": "en", "en-US": "en", "it-IT": "it", "fr-FR": "fr", "es-ES": "es", "de-DE": "de"}
 ALLOW_TODO = False
 _STR = {}
+_PS = None
+
+
+def print_settings():
+    """tools/print_settings.py, loaded by its path (this script may run isolated: python -I)"""
+    global _PS
+    if _PS is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("print_settings", ROOT / "tools" / "print_settings.py")
+        _PS = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_PS)
+    return _PS
 
 
 def zip_strings(lang):
@@ -283,8 +295,8 @@ def zip_strings(lang):
     return _STR[lang]
 
 
-def readme_text(lang, kind, names, bed=None):
-    """kind: print | fit | bundle. names: file names inside the folder the read-me sits in (relative paths)."""
+def readme_text(lang, kind, names, bed=None, ep=None):
+    """kind: print | fit | bundle. ep: the episode of a print read-me (its slicer settings). names: file names inside the folder the read-me sits in (relative paths)."""
     flat, term = zip_strings(lang)
     todo = [k for k, v in flat.items() if "TODO-WRITER" in str(v)]
     if todo and not ALLOW_TODO:
@@ -295,13 +307,23 @@ def readme_text(lang, kind, names, bed=None):
     out = []
     if kind == "print":
         plates = sorted(n for n in names if re.fullmatch(rf"{re.escape(bed_folder)}/plate_\d+\.3mf", n))
-        out += [f("print.title"), "", f("print.intro"), ""]
-        out += [f("print.step", n=i + 1, file=n) for i, n in enumerate(plates)]
+        out += [f("print.title"), ""]
+        own = print_settings().lines(ep, lang) if ep else []
+        if own:      # before the list of files: a plate sliced with the stock profile would be a wasted print
+            out += [f("print.settings")] + [f"- {t}" for t in own] + [""]
+        else:
+            out += [f("print.stock"), ""]
+        out += [f("print.intro"), ""]
+        singles = print_settings().print_files(ep) if ep else []
+        gone = [n for n in singles if n not in names]
+        if gone:
+            raise SystemExit(f"{ep}: print/settings.yaml print_files not in the pack: {gone}")
+        out += [f("print.step", n=i + 1, file=n) for i, n in enumerate(singles or plates)]
         out.append("")
         fv = [n for n in names if n.endswith("fit_variants.3mf")]
         if fv:
             out += [f("print.fitvariants", file=fv[0]), ""]
-        if any(n.startswith("single_parts/") for n in names):
+        if not singles and any(n.startswith("single_parts/") for n in names):
             out += [f("print.single", folder="single_parts"), ""]
         out += [f("print.names"), "", f("print.english")]
     elif kind == "fit":
@@ -313,10 +335,10 @@ def readme_text(lang, kind, names, bed=None):
     return ("\n".join(out) + "\n").encode("utf-8")
 
 
-def with_readmes(entries, prefix, kind, langs, bed=None):
+def with_readmes(entries, prefix, kind, langs, bed=None, ep=None):
     """entries of one folder (arc names start with prefix) plus the read-me files"""
     names = [a[len(prefix):] for a, _ in entries]
-    extra = [(prefix + README_FILES[l], readme_text(l, kind, names, bed)) for l in langs]
+    extra = [(prefix + README_FILES[l], readme_text(l, kind, names, bed, ep)) for l in langs]
     return entries + extra
 
 
@@ -361,7 +383,7 @@ def print_entries(plan: Plan, ep: str, bed: str | None, prefix: str, langs=ALL_L
     ents = []
     how = plan.need(f"print/{ep}/HOW_TO_PRINT.md", f"{ep} HOW_TO_PRINT")
     if how:
-        ents.append((f"{prefix}HOW_TO_PRINT.md", how))
+        ents.append((f"{prefix}HOW_TO_PRINT.md", print_settings().with_block(how.read_text(encoding="utf-8"), ep).encode("utf-8")))
     folder = BEDS[bed]
     plates = sorted((base / folder).glob("*.3mf")) if (base / folder).is_dir() else []
     if not plates:
@@ -370,7 +392,7 @@ def print_entries(plan: Plan, ep: str, bed: str | None, prefix: str, langs=ALL_L
         ents.append((f"{prefix}{folder}/{p.name}", p))
     for p in sorted((base / "single_parts").glob("*.3mf")) if (base / "single_parts").is_dir() else []:
         ents.append((f"{prefix}single_parts/{p.name}", p))
-    return with_readmes(ents, prefix, "print", langs, bed)
+    return with_readmes(ents, prefix, "print", langs, bed, ep)
 
 
 def fit_coupon_entries(plan: Plan, prefix: str, langs=ALL_LANGS):
@@ -587,7 +609,7 @@ def main() -> int:
     ap.add_argument("--extra", action="append", default=[], metavar="NAME=PATH",
                     help="add an input that is not in dist/; only safety-<locale>.pdf is accepted (repeatable)")
     ap.add_argument("--check", action="store_true", help="verify --out against release/assets.json")
-    ap.add_argument("--names", action="store_true", help="only check that every name in release/assets.json is one safe URL segment (no dist needed)")
+    ap.add_argument("--names", action="store_true", help="only check that every name in release/assets.json is one safe URL segment, and print/settings.yaml (no dist needed)")
     ap.add_argument("--allow-todo", action="store_true", help="pack read-me files even if their strings still say TODO-WRITER (a test build only)")
     a = ap.parse_args()
     global ALLOW_TODO
@@ -604,7 +626,11 @@ def main() -> int:
         for n in bad:
             print(f"NAME    {n!r}: not one URL segment matching {ASSET_NAME.pattern}")
         print(f"names: {len(names)} assets, {len(bad)} bad")
-        return 1 if bad else 0
+        unsaid = print_settings().check()
+        for m in unsaid:
+            print(f"SETTING {m}")
+        print(f"print settings: {len(print_settings().load())} episodes with their own, {len(unsaid)} problems")
+        return 1 if bad or unsaid else 0
     if a.check:
         return do_check(out)
     if not dist.is_dir():
