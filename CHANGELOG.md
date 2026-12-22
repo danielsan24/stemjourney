@@ -3,14 +3,17 @@
 ## 0.2.1 — print settings in the downloads, a first-try path
 
 - Print downloads: the read-me (five languages) and `HOW_TO_PRINT.md` now name the slicer settings an episode needs (15 episodes, `print/settings.yaml`). Before, only the booklet or the CAD notes named them. DY-5's read-me lists the PLA files to print, not the plates that mix two filaments. Print downloads from 0.1.0 and 0.2.0 lack them: download again before you print.
-- Family site: "Not sure where to begin?" offers three adventures that need no shopping, no special slicer settings and at most 1.5 h of printing (MA-2, OP-2, BI-1).
+- Family site: "Not sure where to begin?" offers three adventures that need no shopping, no special slicer settings and at most 2 h of printing (MA-2, OP-2, BI-1).
 - Family site: can link to a build-report form that needs no account (`report_form` in `site-src/site.yaml`, empty for now; `docs/build-report-form.md`).
 - `docs/native-reader.md`: how a native speaker reads an edition aloud and reports it.
 - The "I built it" form works: GitHub had refused it since 0.1.0 (unquoted Yes and No). `make site-check` now checks every form.
 - DY-2 de-DE corrected and judged again (T4 E4 F5 N4 R4): page 14 had lost the safety set-up line "The box lid on a flat table"; a stray `|` on page 8 and two overlapping figure labels are fixed. Every other booklet is unchanged.
 - Tools: a localized build fails on a printed `|`; the pre-check fails on a contract that bans its own words; `judge_plan.py --decide` waits for unfinished judges; `a1mini.py --help` no longer makes a folder.
 - Lessons 32, 34, 35, 91, 92 and 94 to 100 are applied; 17 older or larger ones are still open (`traces/LESSONS.md`). `release/GAPS.md` is up to date.
-- Not verified, as before: nothing has been sliced, printed or built by an adult in a recorded test.
+- **Every plate has been sliced** for the first time (OrcaSlicer on Bambu Lab A1, P2S and A1 mini; PrusaSlicer on CORE One): `tools/slice_check.py`, `release/slicer.json`. The site and the print downloads show the slicer's grams and hours. The booklets still print the older estimate, which is often too short (`release/GAPS.md`).
+- DY-5: a test strip on plate 1 stopped the whole plate from slicing. It is off the ready plates; its setting is in the read-me.
+- Optional episodes are English only for now (enforced by the gate), and can be built from this repository: `tools/contract_check.py`, briefs and pre-check corrected after a contributor test.
+- Not verified: nothing has been printed or built by an adult in a recorded test.
 
 ## 0.2.0 — French, Spanish and German editions complete
 
