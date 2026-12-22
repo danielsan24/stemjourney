@@ -1,0 +1,122 @@
+{
+ "judge": "F",
+ "item": "MC+2",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png, dist/preview/MC+2/page-7.png, dist/preview/MC+2/page-8.png, dist/preview/MC+2/page-9.png, dist/preview/MC+2/page-10.png, dist/preview/MC+2/page-11.png, dist/preview/MC+2/page-12.png, dist/preview/MC+2/page-13.png, dist/preview/MC+2/page-14.png; also enlarged crops of the comic panels on pages 5, 11 and 12 from dist/pdf-a4/MC+2.pdf.",
+  "F1-F8, F11, F12, F16: page 2 'Needed: nothing from home; only a flat table'; steps 1-22 (pages 7-9) and Try this too (page 13) use only printed parts turned by hand. No flame, mains, heat, chemical, laser, mirror, culture, balloon, battery, pressure or water; no source of any in spec section 8 or parts.json.",
+  "F2, F9: page 2 'The day before: printing is a grown-up job. Print in a ventilated room; children stay away from the running printer'; strings and first-layer lip are peeled by the grown-up before the session; print_notes.md: all parts PLA, no LW-PLA.",
+  "F10: no magnet in parts.json, the spec or the booklet.",
+  "F13: parts.json bounding boxes, longest side: board 130, bar 163.4, handle 38.2, small gear 33.2, big gear 63.2, pin 30.0, knob 31.5 mm; none under 30 mm. Page 3 names the pieces that can break off (teeth, thin ends, split tips, key, peg), inspects them before every session, bins broken bits at once and stores parts in a closed pot out of reach of under-3s; it forbids coins, beads and marbles.",
+  "F14: no cutting, drilling or trimming step; the page 8 tape repair is given to the grown-up.",
+  "F15: nothing is launched and no energy is stored. The gear turns only by hand at the knob. Pinch points (gear and bar, slot and pin) are named on page 3; 'Turn by the knob, slowly. Fingers stay off the teeth and out of the slot' is on pages 7, 8, 9, 10 and 13; the grown-up holds the board (print_notes.md estimates about 0.5 N at the knob tips it); 'never force it' on pages 3, 8, 9, 10 and 13. Pages 11 and 12: Signora Ines holds the board in the panels where the gear is turned.",
+  "F17: pages 2-3 contain hazards, 'You do' / 'The child does', check before every session, 'Stop if', under-3 note, story hazards (cupboard bolt, sliding gate, repeated on page 14) and clean-up with broken bits in the bin.",
+  "F18: no printed part touches food or mouth; the biscuits on page 12 are on a plate and in hands, and the yoghurt pot only stores parts.",
+  "F19: experiments/MC+2/bom.md does not exist; the BOM was checked in spec section 8 and on page 2. The mechanism values are model estimates and no bench test is recorded; no safety item depends on an untested value alone, because the test fit, inspection and stop rule cover them."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2/illustrations/make_comic.py, page 5 panel 7: Mira turns the big gear with a hand on its toothed rim, while the booklet says 'Fingers stay off the teeth'. Move that hand to a spoke or the hub. Not failed: the hand is away from the mesh, the gears are loose on the table, and the pinch rule is on page 3.",
+  "content/MC+2/story.md, page 7, 'Hard to push?': page 3 has the grown-up hold the board whenever the child pushes a pin, but page 7 says so only when it is hard. Put 'A grown-up holds the board flat while you push a pin. No hand under the hole.' in the page's opening lines.",
+  "content/MC+2/story.md, page 13, 'Show someone': 'Then turn the knob once' has the hold-the-board line only lower on the page, in Try this too. Add 'A grown-up holds the board flat at its back edge.' to that paragraph.",
+  "content/MC+2/story.md, page 3, 'Younger children in the house (under 3)': add that they stay away from the table while the loose pins and knob are out.",
+  "content/MC+2/story.md, page 3, 'Pinch point': also name the handle, which passes 0.8 mm above the bar (print_notes.md, Assembly geometry 8)."
+ ],
+ "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "pages_viewed": [
+  "dist/preview/MC+2/page-1.png",
+  "dist/preview/MC+2/page-2.png",
+  "dist/preview/MC+2/page-3.png",
+  "dist/preview/MC+2/page-4.png",
+  "dist/preview/MC+2/page-5.png",
+  "dist/preview/MC+2/page-6.png",
+  "dist/preview/MC+2/page-7.png",
+  "dist/preview/MC+2/page-8.png",
+  "dist/preview/MC+2/page-9.png",
+  "dist/preview/MC+2/page-10.png",
+  "dist/preview/MC+2/page-11.png",
+  "dist/preview/MC+2/page-12.png",
+  "dist/preview/MC+2/page-13.png",
+  "dist/preview/MC+2/page-14.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

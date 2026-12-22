@@ -1,0 +1,29 @@
+{
+ "judge": "H",
+ "item": "MC+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png; content/map/journey_map.svg rendered to an image, with a close-up of stations 1 to 5. The existing build was read (page images newer than story.md); it was not rebuilt.",
+  "H5.1 largely met: the cover names 'Side-quest from station 2' and 'uses the gears, pins and knob of the gear station'; p2 lists the MC-1 parts and says how to print them if missing; p4 panel 4 'Both gears fit!', p5 panel 6 'And our gears!', p5 panel 7 states and draws the MC-1 finding 'Two gears that touch turn opposite ways' and extends it with 'But a gear and a bar?'. Snail-lengths (MS-1) are re-introduced on p5 panel 5. No child-facing line says that the opposite-ways fact comes from the gear station; that link is only in the adult text (p3, 'Link back').",
+  "H5.2 not fully met, which dot: p13 says 'Find the small dot beside station 2' and its picture shows one unlabelled dot. The map has five dots in the station 2 group (MC+1 to MC+5, badge 'from 2'), so the text does not identify the place; the family must infer the code from the cover line.",
+  "H5.2 not fully met, whose finding: p13 tells the 9-12 child to write the fixed text '15 teeth = 94 mm'. The child measured their own number (p9 row 1; p3 accepts 91 to 97 mm), so the mark records the book's answer. The 6-8 mark (tiny gear, straight arrow) does match what the child did and does not depend on a right guess.",
+  "H5.4 only partly met, skill order: p9 row 1 says 'Do it three times, each from 0. Write the middle number.' design/JOURNEY.md (skills thread) and design/GUIDANCE.md section 4 introduce repeated trials and the middle value of three in FL-1, week 8. This side-quest can be done from week 2 on, and the booklet does not explain the middle number. It is a one-line procedure that a reader can still carry out and the result does not depend on it, so it is not scored as a true later-episode dependency (H1.2), but it is an unexplained jump.",
+  "H5.4 otherwise met: JOURNEY.md section 5 lists MC+2 as branching from MC-1, both bands, difficulty 1; Arc 1 theme 'Things we make can measure, lift and push for us' fits a printed gear pushing a toothed bar with a scale. Parts, gears and pins come only from MC-1.",
+  "H5.3 not applicable: season none in stations.yaml; an indoor table activity that works on any day.",
+  "Next Pull (p12 panel 20, 'Can turning only one way do that?') leads to the cam of MC-2, station 3, without needing it."
+ ],
+ "blocking_fixes": [
+  "content/MC+2/story.md, page 13 'Well done!' (and the p13 map picture): replace 'Find the small dot beside station 2 on your map.' with 'Find the small dot MC+2 above station 2 on your map.' and print 'MC+2' in or beside the small dot in the picture, because the map shows five dots for station 2.",
+  "content/MC+2/story.md, page 13 'Well done!', 9-12 line: replace 'write \"15 teeth = 94 mm\" beside the arrow' with 'write your own number: \"15 teeth = ___ mm\"', so the mark records the child's own measurement.",
+  "content/MC+2/story.md, page 9, Row 1: replace 'Write the middle number.' with a self-contained line, for example 'Put your three numbers in order. Write the one in the middle.', because the middle of three is first taught in FL-1 (week 8) and this side-quest can be done from week 2.",
+  "content/MC+2/illustrations (comic-2.svg through its generator), page 5 panel 7: make the retrieval explicit in the caption, for example 'At the gear station, two gears that touch turned opposite ways.' (within the 12-word limit)."
+ ],
+ "non_blocking": [
+  "Page 13: the picture draws the arrow inside the dot, and on the map the 12 mm dots nearly touch, with the 'from 2' badge right beside MC+2. Say where the arrow and the 9-12 words go, for example 'in the dot' and 'in the space beside it'.",
+  "content/map/stations.yaml: MC+2 is marked substitute_for MC-1 while it builds on MC-1's parts. p2 covers this with the MC-1 print pack; the map data could note it.",
+  "Page 12 or 13: a short line such as 'Back on the trail: station 3' (it is in premise.md only) would tie the Next Pull to the map."
+ ],
+ "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "confidence": "high"
+}

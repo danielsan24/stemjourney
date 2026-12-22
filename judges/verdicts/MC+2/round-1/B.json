@@ -1,0 +1,25 @@
+{
+ "judge": "B",
+ "item": "MC+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png. Text of dist/pdf-a4/MC+2.pdf also read. The existing build was judged; it was not rebuilt.",
+  "Q1: page 2 'Needed: nothing from home; only a flat table with 40 cm clear'. The Nice to have items (pencil, ruler, tape, journey map, coloured pencils or markers, yoghurt pot with cling film) are home-kit names of GUIDANCE 5.4, plus the map that BOOKLET_TEMPLATE requires. No undeclared object is used in steps 1-22 (pages 7-9), Try this too (page 13) or page 14.",
+  "Q2: no top-up, no experiments/MC+2/topups.csv, no MC+2 row in release/topup_ledger.csv; spec section 8 says 'Top-up: none'. No shop or brand of bought material is named.",
+  "Q3: the ledger running total is 32.70 EUR (last row DY-1), within 40 EUR, and this episode adds 0. The page 2 box and spec section 8 agree line by line: board, bar, handle x1 each; reused small gear x1, big gear x1, pins x3, knob x1; the same Nice to have list.",
+  "Filament: cover and page 2 say about 1.8 h, about 40 g; spec section 7 gives 1.82 h, 39.7 g sliced. The gear-station parts for a family without them are declared on page 2 (about 18 g more; spec section 4: 17.8 g). No experiment consumable is used up.",
+  "Breakage and fit: page 3 gives the reprint route, the S and L pins and their file (fit_variants.3mf); pages 8 and 10 repeat the S/L remedy. The filament of a replacement or of the spare pins is not stated in the booklet, and spec section 8 gives per-part grams for the three new parts only. This is why B5.1 is met except for minor polish: 4, not 5.",
+  "B5.2: no household substitute for a part is offered. The only improvised fix is one turn of tape round a loose knob peg (pages 2, 8), an optional home-kit remedy; the spec records no test of it.",
+  "Total burden: three new parts on one plate, the rest reused from MC-1, 5 min test fit and 2 min set-up, no adult fabrication."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2/story.md, page 2 'Printed for this booklet' and experiments/MC+2/spec.md section 4: beside 'about 18 g more', add the print time of the gear-station parts, so a family without them can plan the whole print.",
+  "experiments/MC+2/spec.md section 8: add a line 'Replacements' with the grams of a reprinted bar, board and handle (11.4, 31.4, 1.5 g, model estimate) and of one S or L pin set; on page 3 of the booklet, after 'reprint the part', the largest figure is enough (board, about 31 g).",
+  "content/MC+2/story.md, page 2 'Nice to have': the markers are listed for 'map and page 14' only, but page 3 'One colour only?' also uses a marker on the bar and gears. Add 'and the bar's marks, if printed in one colour'; same words in experiments/MC+2/spec.md section 8.",
+  "experiments/MC+2/spec.md section 8: state that the tape remedy for a loose knob peg is not bench-tested, or record the test."
+ ],
+ "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "confidence": "med"
+}
