@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ids as IDS
 import a1mini as A
 import booklet_format as BF
+import print_settings as PS
 
 STD = {"name": "standard bed", "bed_mm": (220.0, 220.0), "height_mm": 220.0, "keep_free": []}   # smallest side of the reference beds
 
@@ -218,7 +219,7 @@ def pack(i):
     o += ["", "**One part broke or went missing?** Print it alone from `single_parts/`.", "",
           f"The booklet, the safety page and the parametric source are in the project: `dist/pdf-a4/{i}.pdf`, `SAFETY.md`, "
           f"`experiments/{i}/cad/`.", ""]
-    open(os.path.join(dst, "HOW_TO_PRINT.md"), "w", encoding="utf-8").write("\n".join(o))
+    open(os.path.join(dst, "HOW_TO_PRINT.md"), "w", encoding="utf-8").write(PS.with_block("\n".join(o), i))
     print(f"{i}: dist/print/{i}/  bed_220mm {n220} plate(s), bed_180mm {n180} plate(s){' (separate 180 mm design)' if separate else ''}, {len(singles)} single parts")
 
 
