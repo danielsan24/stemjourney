@@ -478,6 +478,34 @@ def test_new_episode_stages_match_contributing():
     assert '"status": "planned"' in src, "a bare skeleton must say planned, not prepared"
 
 
+def test_every_tool_compiles_and_new_episode_runs():
+    """tools/new_episode.py shipped with a syntax error in 0.1.0 to 0.2.1: nothing ever ran it"""
+    import glob
+    for f in glob.glob(os.path.join(REPO, "tools", "**", "*.py"), recursive=True):
+        compile(open(f, encoding="utf-8").read(), f, "exec")
+    os.makedirs(os.path.join(REPO, "scratch"), exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix="new-episode-", dir=os.path.join(REPO, "scratch"))
+    try:
+        for d in ("tools", "design", "experiments/SPEC_TEMPLATE.md", "content/map"):
+            src, dst = os.path.join(REPO, d), os.path.join(tmp, d)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if os.path.isdir(src):
+                shutil.copytree(src, dst, ignore=shutil.ignore_patterns("__pycache__"))
+            else:
+                shutil.copy2(src, dst)
+        y = os.path.join(tmp, "design", "topic_codes.yaml")
+        t = open(y, encoding="utf-8").read()
+        t2 = re.sub(r"(?m)^experiments:[^\n]*\n", lambda m: m.group(0) + "  MC+99: {was: null, topic: MC, tier: optional, branches_from: MC-1, row: R01}\n", t, count=1)
+        assert t2 != t
+        open(y, "w", encoding="utf-8").write(t2)
+        r = run([sys.executable, "tools/new_episode.py", "MC+99", "--title", "A Test"], tmp)
+        assert r.returncode == 0, r.stdout + r.stderr
+        story = open(os.path.join(tmp, "content", "MC+99", "story.md"), encoding="utf-8").read()
+        assert "Side-quest from station 2" in story, story[:900]
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def test_requirements_agree():
     """one environment: every pin of tools/qr/requirements.txt is the same in requirements.txt"""
     def pins(rel):
