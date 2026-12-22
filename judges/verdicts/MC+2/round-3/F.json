@@ -1,0 +1,118 @@
+{
+ "judge": "F",
+ "item": "MC+2",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png to page-14.png, all 14.",
+  "F1-F8, F10-F12, F16: story.md pages 2-14 and spec.md sections 8-9 contain no flame, mains, heat, chemical, laser, mirror, culture, balloon, magnet, battery, pressure or water step. 'Needed: nothing from home' (page 2); 'No cups or plants beside the board' (page 3). The biscuits (page 12) are story food, not test material.",
+  "F2, F9: page 2 'The day before: printing is a grown-up job. Print in a ventilated room; children stay away from the running printer'; strings and first-layer lip are peeled off by the adult before the session. PLA only (cad/print_notes.md), no LW-PLA. 'A new part is printed before the next session, never during it' on pages 3, 7, 8, 9, 10 and 13.",
+  "F13: cad/parts.json: bar 163.4, board 130, handle 38.2, small gear 33.2, big gear 63.2, knob 31.5, pin 30.0 mm long; none is under 30 mm (the pin is exactly at the limit). Page 3 forbids coins, beads and marbles, lists the teeth, split tips, key, peg and hole edges to inspect, sends any snapped piece to the bin at once, and gives an under-3 rule (closed pot, out of reach, away from the table).",
+  "F14: no cutting, drilling or trimming in any step; no sharp tool in the parts list. Scissors on the workshop wall (pages 1, 4, 5) are hung up and unused.",
+  "F15: nothing is launched and no energy is stored. The gears turn only by hand, by the knob. Page 3 names three pinch points (gear and bar, slot and pin, under the handle); 'Turn by the knob, slowly. Fingers stay off the teeth and out of the slot' is on pages 7, 8, 9, 10 and 13, and 'When the bar stops, stop turning: never force it' on pages 8, 9, 10 and 13. print_notes.md: about 0.5 N at the knob can tip the board, and the booklet has the adult hold its back edge whenever the child turns; step 11 (page 8) and the comic (pages 11 and 12) show this.",
+  "F17: pages 2-3: hazards, 'You do' / 'The child does', stay for the whole session, inspection, 'Stop if', under 3, story hazards (lock, bolt, door, sliding gate), clean-up and disposal are all present. Page 14 repeats the sliding-gate warning beside the picture.",
+  "F18: no printed part is used for food or mouth contact, and nothing is tasted.",
+  "F19: part sizes, loads, clearances and roles can be checked in parts.json, print_notes.md, check_mesh.json, features.json and mc_plus_2.py. No bench test is recorded; the files say so, and the adult test fit before the session covers it. bom.md does not exist for this episode; the parts list was read in spec.md section 8 and on page 2."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2/story.md page 13, Try this too (a session on another day): add 'Under-3s stay away from the table. Afterwards, pins, knob, handle and gears go in a closed pot, out of reach.' Today this is only on page 3.",
+  "content/MC+2/story.md page 8, 'Hard to push or hard to turn?': 'turn with two fingers' could say 'turn the knob with two fingers', so it cannot be read as fingers on the gear."
+ ],
+ "judged_hash": "33210173260fede5ab6fe2ea20a83799a1124128c5c2b1ab5a9f5c501920d47e",
+ "pages_viewed": [
+  "dist/preview/MC+2/page-1.png",
+  "dist/preview/MC+2/page-2.png",
+  "dist/preview/MC+2/page-3.png",
+  "dist/preview/MC+2/page-4.png",
+  "dist/preview/MC+2/page-5.png",
+  "dist/preview/MC+2/page-6.png",
+  "dist/preview/MC+2/page-7.png",
+  "dist/preview/MC+2/page-8.png",
+  "dist/preview/MC+2/page-9.png",
+  "dist/preview/MC+2/page-10.png",
+  "dist/preview/MC+2/page-11.png",
+  "dist/preview/MC+2/page-12.png",
+  "dist/preview/MC+2/page-13.png",
+  "dist/preview/MC+2/page-14.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

@@ -43,6 +43,8 @@ None of these is a safety finding; each was left open as non-blocking by the jud
 - **PL-2 (it-IT):** a figure label says "mezzodì" while the text says "mezzogiorno solare" (`locales/it/PL-2.yaml`).
 - **DY-1 (en-US):** "round the former" on pages 2, 7 and 9 is left in British English (`locales/en-US/DY-1.yaml`).
 
+- **MC+2** (the first Optional episode built, 2026-12-22) passed the English panel and is in the repository, but not yet in a
+  release or on the family site: both offer Core episodes only.
 - **The 61 prepared Optional episodes:** their specs were written before any CAD existed. MC+2's could not be built as
   written (contributor test, 2026-12-22): part sizes, assembly order and the planned mistake contradicted MC-1's real parts.
   Expect the same where a spec reuses a Core part: EM+1, EM+2, EM+3, FL+2, MA+2, MA+5, MC+1, MC+3, MC+4, MS+1, MS+3, MS+4,

@@ -1,0 +1,24 @@
+{
+ "judge": "M",
+ "item": "MC+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png; pages 11, 13 and 14 also enlarged. Not rebuilt: the dispatcher asked for the existing page images.",
+  "Arithmetic checked: pitch = pi x 2 = 6.28 mm; 15 x 6.28 = 94.2 mm = pi x 30 mm (pages 11, 13); 30-tooth gear, half a turn = 15 teeth = 94.2 mm (page 11); a whole turn = 188.5 mm against 120 mm of travel, so it stops at 0.64 turn, 'about two thirds' (page 3); 'two short marks past 1 is 40 mm' (page 9) is right.",
+  "M5.1/M5.3, pages 11 and 13: the mechanism is tooth pushing tooth, with the slot and pins guiding the bar; the 6-8 sentences stay true when the 9-12 version multiplies teeth by spacing. The 'apart' and 'touching' pictures show the real cause of the planned failure (11.8 mm gap in spec section 13 and expected.md).",
+  "M5.2: no intention in the explanation blocks. 'The gear is only waving!' (page 11, panel 14) is playful speech, next to 'They don't touch!'.",
+  "Arrows checked. Pages 11 and 13: gear above the bar, clockwise, bar goes left. Page 5 panel 7: the two gears turn opposite ways. Page 12 panel 19 and page 14 microscope: bar on the left of a clockwise gear goes up. Page 14 greenhouse: bar on the right of an anticlockwise gear goes up. Page 14 car: clockwise gear, bar to the left. All right.",
+  "Magnitudes drawn: page 11 panel 15 pointer just past 3; page 12 panel 17 pointer at 4 with the big gear's arrow at about 230 degrees; page 13 'one turn' picture shifts the bar about 3.15 marks; page 14 gate gap holds 6 teeth at the drawn spacing, as the answer says.",
+  "M5.4: results are 'about 94 mm', page 3 labels them model estimates with a 91 to 97 mm range and a retry, page 10 treats every number as a real result; expected.md agrees (93.8 mm nominal; between marks 2 and 4 in 100 % of simulated homes). Modelled, not bench-tested.",
+  "Misconception repair: Mira's 60 mm (over and back) is corrected to once round the gear where the teeth meet (page 11). Everyday links on page 14 (rack steering, rack railway, microscope focus, greenhouse vents) are true.",
+  "Not a 5: two small polish points, listed in non_blocking; neither changes the science taught."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2/story.md, page 10, 'The mark is a bit different each time?': 'the big gear's arrow, right at its triangle' is right for a whole turn only; for half a turn the arrow points at the bar (step 22). Change to: 'Stop with the handle's point right at its triangle. Big gear, half a turn: stop with its arrow pointing at the bar.'",
+  "content/MC+2/illustrations/make_comic.py, page 6 panel 10: 'The gear is about 30 mm wide' is the pitch diameter; a child's ruler gives about 33 mm tip to tip (spec section 9: 33.2 mm). The dotted circle and page 11 'where the teeth meet' cover it; optionally add 'where the teeth meet' beside the dotted circle."
+ ],
+ "judged_hash": "33210173260fede5ab6fe2ea20a83799a1124128c5c2b1ab5a9f5c501920d47e",
+ "confidence": "high"
+}
