@@ -21,11 +21,11 @@ Every episode uses only the home kit (`design/GUIDANCE.md` §5.4) plus printed p
 
 ## Filament and print time
 
-Built items so far: **1861 g, 78.2 h** (plus the Week 1 fit coupon, about 33 g and 1.2 h).
+Built items so far: **2007 g, 83.2 h** (plus the Week 1 fit coupon, about 33 g and 1.2 h).
 
 Prepared items carry spec estimates. Estimates made before the mass model was corrected (QUESTIONS.md Q-009) under-count by about 25 %, so the **corrected g** column shows estimate × 1.25 and the **corrected h** column estimate × 1.22 for them (the built items' hours rose by 20–24 % under the corrected model). A row is flagged **mass at risk** when that corrected value exceeds the 72 g design margin or the spec sets `mass_at_risk: true` (re-planned on the corrected model, not yet confirmed by CAD). Flagged rows are not within caps until their CAD passes `tools/check_mesh.py`.
 
-Flagged rows: **45** (6 Core, 39 Optional).
+Flagged rows: **43** (6 Core, 37 Optional).
 
 **Optional side-quests over the hard caps (90 g or 5 h, corrected model): none.**
 
@@ -81,12 +81,12 @@ Flagged rows: **45** (6 Core, 39 Optional).
 | optional | MA+5 | MA-1 | The Oval-Drawing Machine | prepared | 39 | 1.3 | 39.0 | 1.3 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | MS+1 | MS-1 | The Swinging-Pointer Scale | prepared | 44 | 2.2 | 55.0 | 2.68 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | MS+2 | MS-1 | The Overflow Can Detective | prepared | 36 | 1.2 | 36.0 | 1.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | MS+3 | MS-1 | The Stretchy Weighing Scale | prepared | 39 | 1.3 | 39.0 | 1.3 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | MS+3 | MS-1 | The Stretchy Weighing Scale | passed | 15.6 | 0.68 | 15.6 | 0.68 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | MS+4 | MS-1 | The Clicking Measuring Wheel | prepared | 51 | 1.8 | 51.0 | 1.8 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | MS+5 | MS-1 | How Tall Is the Courtyard Tree? | prepared | 56 | 2.6 | 70.0 | 3.17 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | FL+1 | FL-1 | The Water-Muscle Arm | prepared | 68 | 2.2 | 68.0 | 2.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | FL+2 | FL-1 | The Claw Game | prepared | 65 | 2.1 | 65.0 | 2.1 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | FL+3 | FL-1 | Beetle Boats | prepared | 63 | 1.9 | 63.0 | 1.9 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | FL+3 | FL-1 | Beetle Boats | passed | 63.4 | 1.94 | 63.4 | 1.94 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | FL+4 | FL-1 | The Squeeze Pump | prepared | 55 | 2.8 | 68.8 | 3.42 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | FL+5 | FL-1 | Three Fish, Three Depths | prepared | 67 | 2.2 | 67.0 | 2.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | OP+1 | OP-1 | The Turn-Dark Window | prepared | 32 | 1.6 | 40.0 | 1.95 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
@@ -98,7 +98,7 @@ Flagged rows: **45** (6 Core, 39 Optional).
 | optional | AC+2 | AC-1 | Three Sizes of Whistle | prepared | 42 | 2.4 | 52.5 | 2.93 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | AC+3 | AC-1 | The String Telephone | prepared | 43 | 1.4 | 43.0 | 1.4 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | AC+4 | AC-1 | Tubes That Sing When You Blow | prepared | 43 | 1.4 | 43.0 | 1.4 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | AC+5 | AC-1 | The Copycat Comb | prepared | 50 | 2.4 | 62.5 | 2.93 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
+| optional | AC+5 | AC-1 | The Copycat Comb | passed | 67.5 | 2.4 | 67.5 | 2.4 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | EM+1 | EM-1 | How Far Does the Magnet Reach? | prepared | 33 | 1.1 | 33.0 | 1.1 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | EM+2 | EM-1 | Weighing an Invisible Pull | prepared | 58 | 1.8 | 58.0 | 1.8 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | EM+3 | EM-1 | What Stops the Magnet's Pull? | prepared | 56 | 2.3 | 70.0 | 2.81 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
@@ -185,7 +185,7 @@ Side-quests: **42 fit in their week**, **20 buffer week only**, **0 not shippabl
 |---|---|---|---|---|---|---|---|
 | 1 | MS-1 | 5.01 | -0.01 | MS+1 The Swinging-Pointer Scale | 55.0 | 2.68 | buffer week only |
 | 1 | MS-1 | 5.01 | -0.01 | MS+2 The Overflow Can Detective | 36.0 | 1.2 | buffer week only |
-| 1 | MS-1 | 5.01 | -0.01 | MS+3 The Stretchy Weighing Scale | 39.0 | 1.3 | buffer week only |
+| 1 | MS-1 | 5.01 | -0.01 | MS+3 The Stretchy Weighing Scale | 15.6 | 0.68 | buffer week only |
 | 1 | MS-1 | 5.01 | -0.01 | MS+4 The Clicking Measuring Wheel | 51.0 | 1.8 | buffer week only |
 | 1 | MS-1 | 5.01 | -0.01 | MS+5 How Tall Is the Courtyard Tree? | 70.0 | 3.17 | buffer week only |
 | 2 | MC-1 | 2.83 | 2.17 | MC+1 The Click-Click Crane | 60.0 | 2.0 | fits in its week |
@@ -200,7 +200,7 @@ Side-quests: **42 fit in their week**, **20 buffer week only**, **0 not shippabl
 | 4 | MA-1 | 2.17 | 2.83 | MA+5 The Oval-Drawing Machine | 39.0 | 1.3 | fits in its week |
 | 8 | FL-1 | 0.73 | 4.27 | FL+1 The Water-Muscle Arm | 68.0 | 2.2 | fits in its week |
 | 8 | FL-1 | 0.73 | 4.27 | FL+2 The Claw Game | 65.0 | 2.1 | fits in its week |
-| 8 | FL-1 | 0.73 | 4.27 | FL+3 Beetle Boats | 63.0 | 1.9 | fits in its week |
+| 8 | FL-1 | 0.73 | 4.27 | FL+3 Beetle Boats | 63.4 | 1.94 | fits in its week |
 | 8 | FL-1 | 0.73 | 4.27 | FL+4 The Squeeze Pump | 68.8 | 3.42 | fits in its week |
 | 8 | FL-1 | 0.73 | 4.27 | FL+5 Three Fish, Three Depths | 67.0 | 2.2 | fits in its week |
 | 16 | OP-1 | 2.05 | 2.95 | OP+1 The Turn-Dark Window | 40.0 | 1.95 | fits in its week |
@@ -212,7 +212,7 @@ Side-quests: **42 fit in their week**, **20 buffer week only**, **0 not shippabl
 | 18 | AC-1 | 1.17 | 3.83 | AC+2 Three Sizes of Whistle | 52.5 | 2.93 | fits in its week |
 | 18 | AC-1 | 1.17 | 3.83 | AC+3 The String Telephone | 43.0 | 1.4 | fits in its week |
 | 18 | AC-1 | 1.17 | 3.83 | AC+4 Tubes That Sing When You Blow | 43.0 | 1.4 | fits in its week |
-| 18 | AC-1 | 1.17 | 3.83 | AC+5 The Copycat Comb | 62.5 | 2.93 | fits in its week |
+| 18 | AC-1 | 1.17 | 3.83 | AC+5 The Copycat Comb | 67.5 | 2.4 | fits in its week |
 | 24 | DY-1 | 3.73 | 1.27 | DY+1 Two Paths to the Target | 56.0 | 1.9 | buffer week only |
 | 24 | DY-1 | 3.73 | 1.27 | DY+2 The Counterweight Thrower | 55.0 | 1.7 | buffer week only |
 | 24 | DY-1 | 3.73 | 1.27 | DY+3 The Geared Top Launcher | 67.0 | 2.1 | buffer week only |

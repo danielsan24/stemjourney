@@ -53,7 +53,9 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   - **MC+2:** the bar runs smoothly on MC-1's pins, and the handle's key fits the small gear's arrow.
 - **Notes the judges left open on the cards** (none blocks; in the last round's verdicts): MC+2, the big gear half covers
   triangle 30 in two pictures; AC+5, page 2 should say that the arch is set up and taped before the grown-up's try, and
-  one close-up shows its loop edge-on; FL+3, the title is close to its source lesson's title.
+  one close-up shows its loop edge-on; MS+3, a family that has cut 40 cm
+  from its 60 cm of string needs a new piece when the paper reaches into the pot (have 1 m ready), and it needs a syringe or
+  another way to measure 40 ml; FL+3, the title is close to its source lesson's title.
 - **The other 58 prepared Optional episodes:** their specs were written before any CAD existed. The triage
   (`experiments/OPTIONAL_TRIAGE.md`) says which to build, simplify, merge or hold. Eleven of the 13 that were known to reuse
   Core parts name wrong sizes, so check the real CAD first (`experiments/CARD_A_BRIEF.md`).
