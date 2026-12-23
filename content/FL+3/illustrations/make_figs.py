@@ -130,7 +130,7 @@ def stream(x0, y0, x1, y1, w=1.8):
 
 
 BOATS = ["round_boat", "pointed_boat"]
-S = (57, 40)                              # a step picture, three to a row
+S = (57, 39)                              # a step picture, three to a row
 
 
 # ---------------------------------------------------------------- page 1
@@ -170,7 +170,7 @@ def adult_fit():
         sc.put(k + "_boat", at=(x, 0, 0))
         for u, v in SEATS[k]:
             sc.put("beetle", at=(x + u, v, FLOOR[k]))
-    pic = C.Picture("adult-fit", "From above: three beetles lie flat side by side in the round boat, two in the pointed boat.", size=(82, 36), page=2, kind="inset",
+    pic = C.Picture("adult-fit", "From above: three beetles lie flat side by side in the round boat, two in the pointed boat.", size=(82, 32), page=2, kind="inset",
                     state=BOATS + ["beetle"], shows_answer=False, hides="the first layer only")
     pic.scene(sc, (90, 0))
     return pic
@@ -180,7 +180,7 @@ def adult_setup():
     sc = C.Scene(P)
     bowl(sc, True)
     water(sc, "bowl", [])
-    pic = C.Picture("adult-setup", "The bowl stands on a towel. It is at least 25 cm across inside and the water is about 5 cm deep.", size=(82, 41), page=2, kind="inset",
+    pic = C.Picture("adult-setup", "The bowl stands on a towel. It is at least 25 cm across inside and the water is about 5 cm deep.", size=(82, 37), page=2, kind="inset",
                     state=[], shows_answer=False, hides="no boats")
     fr = pic.scene(sc, (9, 0), region=(-200, -34, 200, 152))
     a, b = fr.w((-147, 0, BOWL_H)), fr.w((147, 0, BOWL_H))
@@ -259,7 +259,7 @@ def step3():
 
 def step4():
     pic, fr, b, q, t = load("step-4", "pointed", 3, "Step 4: a second layer goes on top of the first. A child's hand lowers a beetle. The round close-up, from the side, shows the rim of the boat just above the water.",
-                            ((-12, 0, LEVEL + 22), 75), step=4, new=[("beetle", 2)], hides="four beetles, not a full boat")
+                            ((-12, 0, LEVEL + 22), 75), step=4, new=[], no_new_parts_reason="the label says more beetles: the number is for the child to find", hides="four beetles, not a full boat")
     pic.arrow(fr, q.pt((0, -16, 0)), (t[0], t[1] - 10, t[2]), "beetle.top, second layer, right")
     x, y = fr.w(q.pt((14, 0, 2)))
     pic.add(C.hand(x, y, 0.95, 24, "pinch"))
@@ -269,20 +269,20 @@ def step4():
     tip = zb.pt((-51.6, 0, RIM))
     zf = pic.zoom(None, (tip[0] + 7, 0, LEVEL), 13, (11, 18), 9.5, sc=z, view=(0, 0), ring=False)
     zx, zy = zf.w((tip[0] + 6, 0, tip[2] - 0.3))
-    pic.add(C.leader(12, 12.2, zx, zy), C.boxed(12, 12.2, "rim"))
+    pic.add(C.leader(12, 12.2, zx, zy), C.boxed(12, 12.2, "rim"), C.boxed(16.8, 4.6, "more beetles"))
     return pic
 
 
 def step5():
     sc = C.Scene(P)
-    b, bs = boat(sc, "pointed", 7, tilt=[("y", 4.0)], deep=11.5)
+    b, bs = boat(sc, "pointed", 7, deg=4.0, deep=11.5)
     bowl(sc)
     water(sc, "sink", [], flood=[b] + bs)
-    pic = C.Picture("step-5", "Step 5: the pointed boat leans and its right end is under water. Water runs in over the rim. A question mark covers the beetles.", size=S, page=3, kind="try", step=5,
+    pic = C.Picture("step-5", "Step 5: the pointed boat leans to the left, where the last beetle lies, and its left end is under water. Water runs in over the rim. A question mark covers the beetles.", size=S, page=3, kind="try", step=5,
                     state=["pointed_boat", "beetle"], new=[], no_new_parts_reason="the last beetle is aboard; no new part", shows_answer=False, hides="the pile of beetles is covered by a question mark")
-    fr = pic.scene(sc, VIEW, crop=((18, 0, LEVEL + 8), 74))
-    pic.arrow(fr, (80, -26, LEVEL), (45, -1, LEVEL), "pointed_boat.tip_right (water runs in)", bend=2.0)
-    x, y = fr.w((-4, 0, LEVEL + 10))
+    fr = pic.scene(sc, VIEW, crop=((-18, 0, LEVEL + 8), 74))
+    pic.arrow(fr, (-82, -20, LEVEL), (-45, 0, LEVEL), "pointed_boat.tip_left (water runs in)", bend=-2.0)
+    x, y = fr.w((4, 0, LEVEL + 10))
     pic.add(C.boxed(x, y, "?", size=11))
     return pic
 
@@ -292,8 +292,8 @@ def step6():
     bowl(sc)
     water(sc, "bowl", [])
     b = sc.put("pointed_boat", at=(10, 0, LEVEL + 50), tilt=[("x", 105)])
-    pic = C.Picture("step-6", "Step 6: a child's hand holds the empty pointed boat over the bowl and tips it. The water runs back into the bowl. The beetles are out of the boat.", size=S, page=3, kind="try", step=6,
-                    state=["pointed_boat"], new=[], no_new_parts_reason="the boat is emptied", shows_answer=False, hides="no beetles in the boat")
+    pic = C.Picture("step-6", "Step 6: a child's hand holds the empty pointed boat over the bowl and tips it. The water runs back into the bowl. The round close-up shows the boat and two of its beetles drying on a towel.", size=S, page=3, kind="try", step=6,
+                    state=["pointed_boat", "beetle"], new=[], no_new_parts_reason="the boat is emptied", shows_answer=False, hides="no full count: two beetles stand for all")
     fr = pic.scene(sc, VIEW, crop=((6, 0, LEVEL + 24), 78))
     for dx in (-22, 0, 22):
         x, y = fr.w(b.pt((dx, -18.5, 12)))
@@ -301,16 +301,23 @@ def step6():
         pic.add(stream(x, y, u, v, 1.3))
     x, y = fr.w(b.pt((48, 0, 8)))
     pic.add(C.hand(x - 1, y, 0.95, 8, "pinch"))
+    z = C.Scene(P)
+    z.put("towel", at=(0, 0, -4))
+    z.put("pointed_boat", at=(0, 24, 0))
+    for dx in (-19, 19):
+        z.put("beetle", at=(dx, -20, 0))
+    zf = pic.zoom(None, (0, 2, 0), 57, (11.3, 28.6), 10, sc=z, view=(50, 0), ring=False)
+    pic.frames.append(zf)
     return pic
 
 
 def step7():
     pic, fr, b, q, t = load("step-7", "round", 2, "Step 7: two beetles lie in the round boat. A child's hand lowers a third one beside them. The round close-up shows all three from above, side by side.",
-                            ((-6, 0, LEVEL + 24), 70), step=7, new=[], no_new_parts_reason="the same beetles, now in the round boat", hides="the first layer only")
+                            ((-14, 0, LEVEL + 26), 76), step=7, new=[("beetle", 3)], hides="the first layer only")
     pic.arrow(fr, q.pt((0, -16, 0)), (t[0], t[1] - 6, t[2]), "round_boat.seat_3")
     x, y = fr.w(q.pt((14, 0, 2)))
     pic.add(C.hand(x, y, 0.95, 24, "pinch"))
-    top_view(pic, "round", 3, (11, 11.2), 9.2, 39)
+    top_view(pic, "round", 3, (11, 18), 9.2, 39)
     return pic
 
 
@@ -323,9 +330,9 @@ def guess(letter):
         sc.put("round_boat", at=(72, 0, 0))
     else:
         sc.put(st[0])
-    pic = C.Picture("guess-" + letter, names[letter], size=(57, 24), page=3, kind="guess", state=st, shows_answer=False, hides="three guesses, drawn alike; no beetles")
-    k = 0.27 if letter != "c" else 0.24
-    fr = pic.scene(sc, (50, 0), region=(-28.5 / k, 4 - 12 / k, 28.5 / k, 4 + 12 / k), box=(0, 0, 57, 24))
+    pic = C.Picture("guess-" + letter, names[letter], size=(57, 20), page=3, kind="guess", state=st, shows_answer=False, hides="three guesses, drawn alike; no beetles")
+    k = 0.235
+    fr = pic.scene(sc, (50, 0), region=(-28.5 / k, 4 - 10 / k, 28.5 / k, 4 + 10 / k), box=(0, 0, 57, 20))
     if letter == "c":
         x, y = fr.w((14.4, 0, 0))
         pic.add(C.text(x, y + 2.8, "=", 8))
@@ -335,14 +342,19 @@ def guess(letter):
 # ---------------------------------------------------------------- page 4
 def science():
     sc = C.Scene(P)
-    a, _ = boat(sc, "pointed", 6, at=(-44, 0))
-    b, _ = boat(sc, "round", 9, at=(56, 0))
+    a, sa = boat(sc, "pointed", 6, at=(-44, 0))
+    b, sb = boat(sc, "round", 9, at=(56, 0))
     water(sc, "science", [a, b], size=(260, 300, 40))
     pic = C.Picture("science", "Both boats float with their full load. The water stands just under the rim of each boat. The pointed boat carries about 6 beetles, the wider round boat about 9.",
-                    size=(66, 38), page=4, kind="science", state=BOATS + ["beetle"], shows_answer=True)
-    fr = pic.scene(sc, (42, 0), crop=((-3, 0, LEVEL + 16), 101))
-    pic.pointer(fr, 17.5, 5.4, "about 6", a.pt((-16, 0, 13.8)))
-    pic.pointer(fr, 51, 5.4, "about 9", b.pt((0, 14, 13.2)))
+                    size=(66, 33), page=4, kind="science", state=BOATS + ["beetle"], shows_answer=True)
+    fr = pic.scene(sc, (42, 0), crop=((-3, 0, LEVEL + 18.5), 102))
+    for bt, load6, t in ((a, sa, "about 6"), (b, sb, "about 9")):
+        xs = [fr.w((q.at[0] + dx, q.at[1], q.at[2] + BT))[0] for q in load6 for dx in (-16, 16)]
+        top = min(fr.w((q.at[0], q.at[1] + 16, q.at[2] + BT))[1] for q in load6) - 1.6
+        x0, x1 = min(xs), max(xs)
+        d = f"M{x0:.2f},{top:.2f}v-2.2H{x1:.2f}v2.2M{(x0 + x1) / 2:.2f},{top - 2.2:.2f}v-3"
+        pic.add(f'<path d="{d}" fill="none" stroke="#ffffff" stroke-width="1.7"/><path d="{d}" fill="none" stroke="{C.INK}" stroke-width="0.6"/>',
+                C.boxed((x0 + x1) / 2, top - 7.4, t))
     return pic
 
 
@@ -358,7 +370,7 @@ def scale():
         return Pos(0, 20, 18 + 1.25) * extrude(M.inside("round"), 8.5)
     sc.water(fill, name="fill")
     s = sc.put("spoon", at=(8, 20, 62), rz=20)
-    pic = C.Picture("scale", "The round boat stands on a kitchen scale on a dry towel. A child's hand fills it with water from a small spoon.", size=(54, 48), page=4, kind="try",
+    pic = C.Picture("scale", "The round boat stands on a kitchen scale on a dry towel. A child's hand fills it with water from a small spoon.", size=(46, 46), page=4, kind="try",
                     state=["round_boat"], shows_answer=True)
     fr = pic.scene(sc, (36, -14), crop=((26, 0, 34), 108))
     x, y = fr.w((0, -64, 18.6))

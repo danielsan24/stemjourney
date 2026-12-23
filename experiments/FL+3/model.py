@@ -2,7 +2,8 @@
 Read by tools/expect.py and by cad/fl_plus_3.py, which asserts that INPUTS equal the CAD solids. Standard library only.
 
 A floating boat pushes aside water of its own total mass: draft d = (boat + beetles) / (outline area x water density).
-Freeboard = rim height - draft - the tilt at the far edge when the top layer is not full (small-angle, metacentric height).
+Freeboard = rim height - draft - the tilt at the edge that dips more (small-angle, metacentric height): lengthwise, when the top
+layer is not full and the load lies off the middle, or sideways, when the load lies off the middle (matters for the narrow boat).
 Water comes over when the freeboard falls below -bulge: the water surface stands a little above a dry plastic rim before
 it runs in (surface tension), less when a hand makes ripples. "Carried" is the last number that still floats.
 """
@@ -11,15 +12,19 @@ import math
 META = {
     "exp": "FL+3", "title": "Beetle Boats",
     "response": "number of beetles a boat carries before it sinks (the one that sinks it does not count)", "unit": "beetles",
-    "booklet_says": "The pointed boat carries about 4 to 8 beetles, the round boat about 7 to 12, and in one home the round boat at least 3 more.",
+    "booklet_says": "The pointed boat carries about 4 to 8 beetles, the round boat about 7 to 12, usually about 3 more.",
 }
 INPUTS = {   # from the CAD (asserted by cad/fl_plus_3.py)
     "area_round": {"value": 4139.6, "unit": "mm2", "note": "outline of the round boat"},
     "area_pointed": {"value": 2733.1, "unit": "mm2", "note": "outline of the pointed boat"},
     "ix_round": {"value": 1.36368e6, "unit": "mm4", "note": "second moment of the outline, lengthwise tilt"},
     "ix_pointed": {"value": 1.51896e6, "unit": "mm4", "note": "second moment of the outline, lengthwise tilt"},
+    "iy_round": {"value": 1.36368e6, "unit": "mm4", "note": "second moment of the outline, sideways tilt"},
+    "iy_pointed": {"value": 2.37401e5, "unit": "mm4", "note": "second moment of the outline, sideways tilt"},
     "edge_round": {"value": 36.3, "unit": "mm", "note": "centre to rim"},
     "edge_pointed": {"value": 51.6, "unit": "mm", "note": "centre to tip"},
+    "side_round": {"value": 36.3, "unit": "mm", "note": "centre to rim"},
+    "side_pointed": {"value": 18.5, "unit": "mm", "note": "centre to the long side"},
     "off_round": {"value": 18.6, "unit": "mm", "note": "centre of a beetle to the boat's centre, 3 in a layer"},
     "off_pointed": {"value": 16.1, "unit": "mm", "note": "centre of a beetle to the boat's centre, 2 in a layer"},
     "vol_round": {"value": 7955.3, "unit": "mm3", "note": "plastic in the round boat"},
@@ -42,7 +47,7 @@ NOISE = {"one beetle more or less from try to try": {"sd": 0.7, "unit": "beetles
 
 
 def freeboard(p, boat, n):
-    """(draft, tilt at the far edge, freeboard) in mm with n beetles aboard."""
+    """(draft, tilt at the edge that dips more, freeboard) in mm with n beetles aboard."""
     per = 3 if boat == "round" else 2
     A, Ix = p["area_" + boat], p["ix_" + boat]
     mb = p["vol_beetle"] * p["density"] / 1000; m0 = p["vol_" + boat] * p["density"] / 1000
@@ -51,6 +56,9 @@ def freeboard(p, boat, n):
     gm = d / 2 + Ix / (m * 1000) - zs / m
     moment = (mb * p["off_" + boat] if n % per else 0.0) + n * mb * p["slip"]
     tilt = moment / (m * gm) * p["edge_" + boat]
+    gm_side = d / 2 + p["iy_" + boat] / (m * 1000) - zs / m                # the whole load lies `slip` to one side instead
+    side = n * mb * p["slip"] / (m * gm_side) * p["side_" + boat] if gm_side > 0 else p["rim"]
+    tilt = max(tilt, side)
     return d, tilt, p["rim"] - d - tilt
 
 

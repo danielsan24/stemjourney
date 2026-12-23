@@ -169,12 +169,7 @@
    "pointed_boat",
    "beetle"
   ],
-  "new_parts": [
-   {
-    "id": "beetle",
-    "qty": 2
-   }
-  ],
+  "new_parts": [],
   "arrows": [
    {
     "target": "beetle.top, second layer, right",
@@ -182,6 +177,7 @@
    }
   ],
   "shows_answer": false,
+  "no_new_parts_reason": "the label says more beetles: the number is for the child to find",
   "hides": "four beetles, not a full boat"
  },
  {
@@ -201,7 +197,7 @@
   "new_parts": [],
   "arrows": [
    {
-    "target": "pointed_boat.tip_right (water runs in)",
+    "target": "pointed_boat.tip_left (water runs in)",
     "tip_gap_mm": 0.0
    }
   ],
@@ -216,16 +212,18 @@
   "kind": "try",
   "step": "6",
   "parts_in_state": [
-   "pointed_boat"
+   "pointed_boat",
+   "beetle"
   ],
   "parts_drawn": [
-   "pointed_boat"
+   "pointed_boat",
+   "beetle"
   ],
   "new_parts": [],
   "arrows": [],
   "no_new_parts_reason": "the boat is emptied",
   "shows_answer": false,
-  "hides": "no beetles in the boat"
+  "hides": "no full count: two beetles stand for all"
  },
  {
   "file": "step-7.svg",
@@ -241,7 +239,12 @@
    "round_boat",
    "beetle"
   ],
-  "new_parts": [],
+  "new_parts": [
+   {
+    "id": "beetle",
+    "qty": 3
+   }
+  ],
   "arrows": [
    {
     "target": "round_boat.seat_3",
@@ -249,7 +252,6 @@
    }
   ],
   "shows_answer": false,
-  "no_new_parts_reason": "the same beetles, now in the round boat",
   "hides": "the first layer only"
  },
  {

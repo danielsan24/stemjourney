@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FL+3 Beetle Boats: parametric parts (build123d).
 
-Two open boats with the same rim height, the same length of wall and the same amount of plastic; only the outline differs
+Two open boats with the same rim height, the same length of wall and about the same amount of plastic; only the outline differs
 (round, pointed). Twelve solid Ø32 beetles are the cargo: flat discs, so they stack; wing line, head line and spots are cut in.
 No part meets another part except beetle in boat (free fit). Nothing is hollow, sealed or smaller than 32 mm.
 
@@ -115,8 +115,8 @@ def seats(kind):
     return [(-x, 0.0), (x, 0.0)]
 
 
-def _second_moment(kind):
-    """integral of x^2 over the outline"""
+def _second_moment(kind, axis=0):
+    """integral of x^2 (axis 0) or y^2 (axis 1) over the outline"""
     from shapely.geometry import Polygon as SP
     pts = []
     w = outline(kind).faces()[0].outer_wire()
@@ -126,7 +126,8 @@ def _second_moment(kind):
         pts.append((q.X, q.Y))
     s = 0.0
     for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
-        s += (x0 * x0 + x0 * x1 + x1 * x1) * (x0 * y1 - x1 * y0) / 12
+        a, b = (x0, x1) if axis == 0 else (y0, y1)
+        s += (a * a + a * b + b * b) * (x0 * y1 - x1 * y0) / 12
     assert abs(SP(pts).area / outline(kind).area - 1) < 1e-3
     return abs(s)
 
@@ -185,6 +186,8 @@ def main():
         bbox[n] = [round(float(x), 2) for x in m.bounds[1] - m.bounds[0]]
     cad = {"area_round": outline("round").area, "area_pointed": outline("pointed").area,
            "ix_round": _second_moment("round"), "ix_pointed": _second_moment("pointed"),
+           "iy_round": _second_moment("round", 1), "iy_pointed": _second_moment("pointed", 1),
+           "side_round": ROUND_D / 2, "side_pointed": POINT_W / 2,
            "edge_round": ROUND_D / 2, "edge_pointed": POINT_L / 2,
            "off_round": math.hypot(*seats("round")[0]), "off_pointed": seats("pointed")[1][0],
            "vol_round": P["round_boat"].volume, "vol_pointed": P["pointed_boat"].volume, "vol_beetle": P["beetle"].volume,
