@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "FL+3",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "L1/L2/L11: experiments/FL+3/spec.md §10 names both sources of CAND-196 by title and URL ('Boat and the Beetle', tryengineering.org/teacher/boat-and-beetle; 'Clay Boats', teachengineering.org/activities/cub_clayboats), states 'Not an allowed licence: read for understanding and cited by URL only' and 'Redesign from concept'. Both URLs are in research/url_ledger.csv (lines 89 and 901, HTTP 200, read). The episode declares no adapted asset and none was found, so no attribution line or own NOTICE.md row is due.",
+  "L3/L9: experiments/FL+3/cad/fl_plus_3.py is the full parametric build123d source: circle, solved six-sided outline, discs with cut lines and spots, all from named parameters; no mesh or CAD import of outside geometry. Its header and cad/print_notes.md 'Licence' state original design, Apache-2.0, no outside geometry; this covers all three parts (round boat, pointed boat, beetle).",
+  "L3/L7: viewed dist/preview/FL+3/page-1.png, page-2.png, page-3.png and page-4.png: pictures of the project's own boats, beetles, bowl, scale and hand; no outside photo, logo, panel, character or quotation. content/FL+3/illustrations/make_figs.py draws every figure from the CAD and simple primitives; the 16 SVGs hold no <image> or embedded data, and the PDF has no raster image.",
+  "L7/L9: viewed experiments/FL+3/cad/out/preview/beetle.png, pointed_boat.png and round_boat.png (side by side in one sheet): plain generic shapes; the beetle is a generic spotted disc, no known mascot.",
+  "L4: no file in experiments/FL+3 or content/FL+3 contains the word 'quarantine'.",
+  "L5/L6: the only product name in the booklet is 'A1 mini' in the print instructions of page 2, a factual bed-size statement. Printer names otherwise stand in spec.md §7 (printing), cad/print_notes.md (compatibility) and the a1-mini tech-specs URL in check_mesh.json and plates.json. None in the title, child text, illustrations or file names; no endorsement implied.",
+  "L8: design/STORY_BIBLE.md §8 and §8.2 keep the distinctiveness table, every row DISTINCT with a reason, with dated provenance; design/comparison_set.md is present. The card uses no characters.",
+  "L10: repository-run item; here LICENSE is Apache-2.0 and NOTICE.md exists, with fonts and third-party facts listed with their own scope. The font question in NOTICE.md is a repository-wide open point, not specific to this card.",
+  "Limit: the source pages were not re-fetched; the no-copying finding rests on the files' own provenance statements and on the inspected source code, text and pictures."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/FL+3/story.md front matter and page 1: the title 'Beetle Boats' is close to the source lesson's title 'Boat and the Beetle' (spec.md §10). It is a short descriptive title and no text is copied, so it passes; a title further away would remove the echo."
+ ],
+ "judged_hash": "098bce1d3ae2249d193c9205f80f5f2a170898b90f3ae36f859d2fcd1fa2efe3",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}
