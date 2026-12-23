@@ -20,6 +20,15 @@ You own `content/<id>/` and `experiments/<id>/pages.json`. You may correct a wro
 One script, `make_figs.py`, with `tools/cadfig.py`; it also writes `figures.json`. Needed: the finished thing (page 1, the best picture of the card), the parts with their names, one picture per step, three guess pictures that differ in shape, a picture for "why it works". Each step picture shows the state after the step, at one constant viewpoint, with one arrow and a close-up where a detail decides. Hands only where they explain. Text in pictures is 11 pt or more. Household items are drawn simply and to scale.
 If the helper lacks something every card would need, say so in the report; do not copy it.
 
+**What the judges of the first four cards found** (every one cost a round):
+- *Every step is done by real hands.* Say how to let go, what to hold still, where exactly to stand or put a thing, and what to do before a second try. A step that needs fine fingers has its easier way beside it ("Tricky? Point. The grown-up does it.").
+- *Every way a part can refuse has a help row,* with the cure for this session first and the reprint last. A row that sends the child back to an action repeats that action's safety line.
+- *Say how to read every number* a child reads ("Number 1 is 30 mm. Each short mark is 5 mm more.").
+- *A picture shows the true state of its step.* Pose it with the model's numbers; hide an answer behind a "?", never draw it in a wrong place. Load, lean and arrow agree. A part counts once in the "new in this step" badges; no badge states a number the child is to find.
+- *Zoom in on every leader end and arrow tip* (render the SVG 1600 px wide): the dot lies on the part, not in the gap beside it, and no arrow covers the thing it explains.
+- *The explanation has no missing link.* From what the child saw to the reason in short true steps; "about" where the result varies.
+- Leave 4 % of a page free: fixes add lines.
+
 ## 4. Build and look
 `make build EP=<id>`, then open every page of `dist/preview/<id>/` as an image. Fix, build, look again until each page is calm, full but not crowded, with nothing clipped, overlapping or stranded, and no large empty space. Too full at 11 pt? First take out words that are not safety, then ask whether a step can go, then use six pages (`pages.json`). Never shrink type, tighten lines or touch a safety line. Then `make check EP=<id>` until PRECHECK PASS with every WARN read.
 

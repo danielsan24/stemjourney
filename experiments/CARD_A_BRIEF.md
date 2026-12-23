@@ -11,6 +11,7 @@ You own `experiments/<id>/`, and in `print/settings.yaml` only the entry of `<id
 - Try the assembly in your head, in order: what goes on before what, which hand holds what, how it comes apart again.
 - Compare every reused dimension with the CAD that made it. A spec is a plan, not a fact.
 - Work out the effect with a small model (`experiments/<id>/model.py`; `tools/expect.py` when the child measures a number): is it visible with a child's reading error, over the range of real household items? A question whose answer cannot be seen is redesigned now.
+- **Prove the effect against the kitchen, not against the ideal.** Vary every assumption at once (material, damping, bands, string, bowls, a child's hands) over many simulated homes, and compare two or three arrangements. The first four cards: a comb on strings that worked in 0 % of homes became one that works in 96 %; a scale promised three to seven times the real stretch. Report the share of homes, and what the grown-up tries once the day before.
 - **Simplify.** One idea, one thing to change, as few parts as possible, at most about 9 pictured steps for both ages. Drop what the triage says. A hazard is designed out before it is warned about.
 
 ## 3. Make
