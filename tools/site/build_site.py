@@ -553,7 +553,7 @@ def main():
     # same keys in every strings file (the per-episode block excepted, and the English-only extras page)
     base = sorted(k for k in flat_keys(c.strings["en"].d) if not k.startswith(("episodes.", "extras_page.")))
     for d, S in c.strings.items():
-        ks = sorted(k for k in flat_keys(S.d) if not k.startswith("episodes."))
+        ks = sorted(k for k in flat_keys(S.d) if not k.startswith(("episodes.", "extras_page.")))
         if ks != base:
             die(f"strings/{d}.yaml and strings/en.yaml do not have the same keys: {sorted(set(ks) ^ set(base))[:5]}")
     files = render_all(c)
