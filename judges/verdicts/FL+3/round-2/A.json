@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "FL+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "tools/cad_check.py FL+3 run on the exported meshes (output sent to a scratch file): beetle x12, pointed_boat, round_boat all ok=True, no problems; 65.3 g / 1.98 h volume model, print tier light, nothing missing in the spec. No shrink pass is needed (under 72 g / 3.6 h).",
+  "Own trimesh read of cad/out: every STL and 3MF is watertight with one body and lies at z = 0; STL and 3MF volumes agree (beetle 3081, pointed boat 7739, round boat 7942 mm3). Largest part 103.17 x 37 x 12 mm, inside 170 mm.",
+  "cad/check_mesh.json: overhang area 0, no bridges; walls p05 1.25 mm (pointed boat) and 1.2 mm (round boat floor), not load-bearing, so >= 1.2 mm holds.",
+  "cad/fl_plus_3.py: editable build123d source; ROUND_D, POINT_W, POINT_TIP, WALL, BEETLE_D, FIT_BEETLE_MIN and INTER_MACHINE_VARIATION_MM are named parameters. assembly_checks() poses a full layer of beetles in each boat and asserts no collision. No bought object goes in a bore.",
+  "cad/print_notes.md 'Fits' and cad/assembly_checks.json: beetle-in-boat clearance +0.53 (round) and +0.88 mm (pointed), still +0.31 and +0.58 mm in the stated worst case (recomputed for the round boat: 0.53 / 0.31). The fallback is a beetle laid on top, plus a source change for a far-out machine. The fit coupon is named and declared not needed.",
+  "cad/print_notes.md records settings (0.20 mm, 3 wall loops, 100 % infill, 10 top and bottom shells, seam back, no supports, no brim), orientation, grams, time, and a 5-minute float test with a reprint remedy; dist/preview/FL+3/page-2.png gives the same settings and test to the adult.",
+  "cad/print_notes.md 'Printer compatibility': five stock PLA profiles match print/compatibility.md, each with a verified bed. It says plainly that A1, P2S and A1 mini were sliced, that Prusa and Creality were not, and that nothing has been printed. The slicing record itself is not among judge A's inputs and was not opened.",
+  "A1 mini: native fit. cad/out/bed_180mm/plate_1.3mf (12 bodies) and plate_2.3mf (2 bodies) hold exactly 2 boats + 12 beetles, watertight, extents 179.17 x 153.58 and 70 x 32 mm; body volumes equal the current part meshes. plates.json leaves the x 156-180, y 152-180 corner free.",
+  "Images viewed: dist/preview/FL+3/page-1.png, page-2.png, page-3.png, page-4.png; cad/out/preview/beetle.png, pointed_boat.png, round_boat.png (the three previews on one contact sheet).",
+  "A5.4 does not apply: no LW-PLA part. Why 4 and not 5: both beetle clearances are labelled 'free' but lie above the +0.35/+0.50 mm free class (A5.3); this only makes loose cargo easier to lay, so a reader would not notice it in use."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/FL+3/cad/print_notes.md, 'Fits' table, class column: +0.53 and +0.88 mm are above the free class (+0.35 to +0.50 mm). Replace 'free' with 'loose cargo, wider than the free class (+0.35 to +0.50) on purpose: beetles must drop in without touching the wall'.",
+  "experiments/FL+3/cad/check_mesh.json, summary.print_settings.line: holds an older wording of the print-settings line than cad/print_notes.md has now (the numbers are the same). Refresh it with make cad-check EP=FL+3 WRITE=1."
+ ],
+ "judged_hash": "55ac193c55ae5af33049f375cb05185a0a168a49c09e8ac087caccf16da7fe3d",
+ "confidence": "high"
+}

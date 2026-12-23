@@ -19,7 +19,7 @@ status: prepared
 
 # MS+3 — The Stretchy Weighing Scale
 
-An activity card (`design/CARD_TEMPLATE.md`), 4 pages, English only. The words to print are in `contract.json`.
+An activity card (`design/CARD_TEMPLATE.md`), 6 pages, English only. The words to print are in `contract.json`.
 
 ## 1. Concept
 A hanging rubber band stretches further when more weight hangs on it: twice the weight, about twice the stretch. Marks drawn for known loads turn it into a weighing scale.
@@ -59,7 +59,7 @@ The card needs **no MS-1 part**. A family that has not done MS-1 prints the same
 - **Snail blocks:** about 2 g each (`experiments/MS-1/cad/print_notes.md`, parts table). One block moves the pointer less than 1 mm: too little to see.
 - From station 1 the card takes the idea only: count equal loads, start at zero.
 
-## 5. Steps (page 3; the same for both ages)
+## 5. Steps (pages 4 and 5; the same for both ages)
 Before the session the grown-up has joined the bands, tied the string to the pot, folded the strip, done the trial and taken everything apart.
 1. Hanger on the table, ridge down, pushed on until the ridge touches the table edge. The grown-up lays the heavy book on it.
 2. Paper strip down through the slot; the top 3 cm folds over onto the hanger and is taped.

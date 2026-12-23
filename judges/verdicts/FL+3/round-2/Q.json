@@ -1,0 +1,30 @@
+{
+ "judge": "Q",
+ "item": "FL+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed experiments/FL+3/cad/out/preview/round_boat.png, experiments/FL+3/cad/out/preview/pointed_boat.png, experiments/FL+3/cad/out/preview/beetle.png and dist/preview/FL+3/page-1.png to page-4.png; also enlarged crops of the PDF for page 3 steps 3-7 and the page 4 'Why it works' figure. Judged at page scale (Q5.4).",
+  "Q5.1 count and shape: dist/preview/FL+3/page-1.png 'What you need' shows 1 pointed boat, 1 round boat and 12 beetles, labelled x1, x1, x12, as in spec section 8 and cad/parts.json. The hexagonal outline with rounded tips matches pointed_boat.png, the low open dish matches round_boat.png, and the beetle's head line, wing line and 4 spots match beetle.png. Relative sizes agree with 103 x 37, diameter 72.6 and diameter 32 mm.",
+  "dist/preview/FL+3/page-2.png test-fit figure: three beetles flat in the round boat, two in the pointed boat, not overlapping; agrees with assembly_checks.json (clearance 0.53 and 0.88 mm per beetle). The set-up figure's 25 cm and 5 cm dimensions point at the bowl's width and the water depth.",
+  "Q5.3 order, dist/preview/FL+3/page-3.png: step 2 both boats empty with a low waterline; step 3 one beetle left, the second lowered to the right seat; step 4 two on the left, one on the right, the fourth lowered onto the right one; step 5 left end under water; step 6 boat tipped with water leaving the lower rim; step 7 two beetles in the round boat, the third lowered to the free front-right seat. Every state is possible with these parts. Beetles lie marks up on the plain face.",
+  "Q5.2 labels: in dist/preview/FL+3/page-3.png step 4 the 'rim' pointer ends on the boat's top edge, just above the waterline; the arrows of steps 2, 3, 4 and 7 end on the real floor or seat. In dist/preview/FL+3/page-1.png all three pointers touch their part.",
+  "dist/preview/FL+3/page-4.png 'Why it works': two stacks of three (about 6) and three stacks of three (about 9), waterline just under the rims, consistent with cad/oracle.json. Scale figure: the round boat with its true shape.",
+  "Q5.5: the part drawings are projected from the CAD solids by content/FL+3/illustrations/make_figs.py, so proportions follow the CAD; design/style/assets.svg has no symbol named for these parts.",
+  "Score 4, not 5: all 5-anchor criteria are met except the small polish in non_blocking (step 6). While listing the inputs I saw that a round-1 verdict folder exists (file names only); none was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/FL+3/illustrations/step-6.svg (page 3, step 6): the close-up shows only 2 beetles drying although more were loaded in step 4; draw a small partly cropped group so that it reads as 'all the beetles' without giving a count.",
+  "content/FL+3/story.md, page 3, step 6: one panel carries three actions (write, tip out, dry). Moving 'Write how many: ____' to step 5 would leave tipping and drying, which are what the picture shows.",
+  "content/FL+3/illustrations/step-5.svg (page 3, step 5): the question-mark card hides the last beetle, the one the caption is about; a narrower card that leaves the top left beetle visible would show it."
+ ],
+ "judged_hash": "55ac193c55ae5af33049f375cb05185a0a168a49c09e8ac087caccf16da7fe3d",
+ "pages_viewed": [
+  "dist/preview/FL+3/page-1.png",
+  "dist/preview/FL+3/page-2.png",
+  "dist/preview/FL+3/page-3.png",
+  "dist/preview/FL+3/page-4.png"
+ ],
+ "confidence": "high"
+}

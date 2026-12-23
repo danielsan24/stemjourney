@@ -106,7 +106,7 @@ Designed out: no springy strip that can snap; smallest printed part 50 mm; no lo
 
 **The Grown-up check, pages 2 and 3 (keep these words; `required_lines` test them):**
 
-> **Printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: `dist/print/AC+5/`. Bed 220 mm or more: `bed_220mm/`; A1 mini: `bed_180mm/`; 2 plates either way. Stock 0.20 mm PLA profile, no brim, no supports. One change: **the three teeth at 100 % infill** (`tooth_long`, `tooth_short`). Light teeth stop too soon. **Clear the prints:** peel off loose strings and any first-layer lip with your fingers, above all in the teeth's slots and on the hooks.
+> **Printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: the download `AC-plus-5-print`. Bed 220 mm or more: folder `bed_220mm`; A1 mini: folder `bed_180mm`; 2 plates either way. Stock 0.20 mm PLA profile, no brim, no supports. One change: **the three teeth at 100 % infill** (`tooth_long`, `tooth_short`). Light teeth stop too soon. **Clear the prints:** peel off loose strings and any first-layer lip with your fingers, above all in the teeth's slots and on the hooks.
 >
 > **Test fit, right after printing.** A leg slides into each foot by hand and stands straight. Loose? One turn of tape round the leg. Tight? Peel off any lip round the leg's end and push it in straight.
 >
@@ -124,9 +124,9 @@ Designed out: no springy strip that can snap; smallest printed part 50 mm; no lo
 >
 > **Test objects:** every printed part is 50 mm or longer. Nothing else hangs on the bar: no coins, beads or washers.
 >
-> **Check before every session:** look over the arch's two hooks, the feet, the bar, the teeth round their slots, and the loops. If a piece has cracked or snapped off, bin the small piece straight away and reprint the part. **Stop if** a hook, the arch, a foot, the bar or a tooth cracks, or a loop frays or its knot slips: hands off, take the comb down, and put the part away, out of reach. A new part is printed, and a new loop is tied, before the next session, never during it.
+> **Check before every session:** look over the arch's two hooks, the feet, the bar's notches, the teeth round their slots, and the loops. If a piece has cracked or snapped off, bin the small piece straight away and reprint the part. **Stop if** a hook, the arch, a foot, the bar or a tooth cracks, or a loop frays or its knot slips: hands off, take the comb down, and put the part away, out of reach. A new part is printed, and a new loop is tied, before the next session, never during it.
 >
-> **Younger children in the house (under 3):** they stay away from the table while the comb is out. Keep the loops, string and any broken bits out of their reach.
+> **Younger children in the house (under 3):** keep the loops, the string and any broken bits out of their reach; they stay away from the table while the comb is out.
 >
 > **What to expect (model estimates).** A long tooth pushed: within about 3 seconds the other long tooth swings about 13 mm to each side (6 to 18 mm is fine), for about 5 seconds. The short tooth swings about 5 mm to each side. Then the swing goes back. The short tooth pushed: the long teeth only tremble, about 2 mm. Bar held still: no other tooth answers.
 >
@@ -143,13 +143,17 @@ Designed out: no springy strip that can snap; smallest printed part 50 mm; no lo
 - **Session:** 6–8: build 10, guess 2, tests 5, talk 3 = 20 min. 9–12: the same and 10 for the held bar = 30 min. Estimates.
 - **Grown-up:** loops 10 min and dry run 10 min the day before; set-up 3 min; clean-up 3 min.
 
-## 8. Why six pages
+## 8. Home items and why six pages
+**Home:** needed: string (thin, soft, at most 1.5 mm, about 1.5 m), tape, a flat table. Nice to have: pencil, marker, pot with a lid.
+
 Measured with `tools/page_skeleton.py` at full type size: the Grown-up check is 13 mm over one page without a picture; nine steps with 56 × 40 mm pictures and their safety lines are 15 mm over. Light print tier (at most 72 g and 3.6 h): no shrink pass needed.
 
 ## 9. Words for page 6 (checked against the model)
-**What did you see?** The other long tooth answered. It is a copycat! The short tooth, right next door, swung only a little. When you pushed the short tooth, no long tooth answered. My guess was: A, B or C.
+**What did you see?** My guess was: A, B or C? The other long tooth answered. A copycat! The short tooth swung only a little. Short tooth pushed: no long tooth answered.
 
-**Why it works.** Every tooth has its own swinging time. The two long teeth have the same one. Each swing gives the bar a tiny tug. For the other long tooth every tug comes at the right moment, like good pushes on a playground swing, so its swing grows. The short tooth swings faster, so the tugs come at the wrong moments.
+**Why it works.** The two long teeth have the same swinging time. Each swing tugs the bar. The other long tooth gets each tug at the right moment. It is like pushes on a swing. 9–12: Every tooth has its own swinging time. The short tooth swings faster, so the tugs come at the wrong moments.
+
+(60 words is the read-aloud limit of a page for 6–8.) The two help rows that name the answer are on page 6, the others on page 5.
 
 If it doesn't work: seven rows in `contract.json` (`failure_rows`).
 

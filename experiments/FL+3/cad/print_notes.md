@@ -22,8 +22,8 @@ Print settings, whole plate: ordinary PLA, 0.20 mm layers, wall loops 3, sparse 
 ## Fits
 | joint | class | parameter(s) | nominal | worst case, beetle +0.15 and boat −0.15 mm | adjustable feature |
 |---|---|---|---|---|---|
-| three beetles side by side in the round boat | free (+0.53 per beetle) | `ROUND_D`, `WALL`, `BEETLE_D` | +0.53 | +0.31 | a beetle that does not lie flat goes on top |
-| two beetles side by side in the pointed boat | free (+0.88 per beetle) | `POINT_W`, `POINT_TIP`, `WALL`, `BEETLE_D` | +0.88 | +0.58 | as above |
+| three beetles side by side in the round boat | loose cargo (+0.53 per beetle), wider than the free class (+0.35 to +0.50) on purpose | `ROUND_D`, `WALL`, `BEETLE_D` | +0.53 | +0.31 | a beetle that does not lie flat goes on top |
+| two beetles side by side in the pointed boat | loose cargo (+0.88 per beetle), wider than the free class on purpose | `POINT_W`, `POINT_TIP`, `WALL`, `BEETLE_D` | +0.88 | +0.58 | as above |
 
 No part is pressed, clipped or screwed, so there are no S / M / L variants. **The fit coupon is not needed for this card.**
 

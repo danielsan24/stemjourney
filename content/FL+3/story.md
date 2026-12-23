@@ -161,7 +161,7 @@ Only tap water goes in the bowl. Nobody drinks it.
 
 ![](illustrations/guess-c.svg)
 
-**C: Both the same.** They weigh the same.
+**C: Both the same.** They weigh about the same.
 
 </div>
 </div>
@@ -189,14 +189,14 @@ Only tap water goes in the bowl. Nobody drinks it.
 
 ![](illustrations/step-5.svg)
 
-**5** The beetle that sinks the boat does not count.
+**5** The beetle that sinks the boat does not count. Say or write how many: ____.
 
 </div>
 <div markdown="1">
 
 ![](illustrations/step-6.svg)
 
-**6** Write how many: ____. Tip out the water. Dry the boat and the beetles.
+**6** Tip out the water. Dry the boat and the beetles.
 
 </div>
 <div markdown="1">
@@ -238,11 +238,10 @@ Only tap water goes in the bowl. Nobody drinks it.
 </div>
 <div markdown="1">
 
-Each beetle sinks the boat deeper. It pushes aside more water. That water holds the boat up.
+Each beetle sinks the boat deeper. It pushes aside more water. The deeper it sits, the harder the water pushes up.
 
-The round boat has more room. It pushes aside more water. So it carries more.
+The round boat has more room. It can push aside more water before its rim goes under. So it can carry more.
 
-The point does not help a boat carry more.
 
 </div>
 </div>
@@ -253,7 +252,7 @@ The point does not help a boat carry more.
 - **A little water came in, but it still floats?** Tip it out, dry the boat and start that count again.
 - **The boat tips to one side?** Pointed boat: one left, one right. Round boat: three side by side.
 - **A beetle does not lie flat?** Lay it again. Still not? A grown-up pulls off strings and sharp lips.
-- **The count changes?** One beetle more or less is normal. Dry the boat and count again.
+- **The count changes?** One beetle more or less is normal. Dry the boat and count again. Both the same? Dry both boats and count both again.
 - **All 12 beetles aboard and still floating?** Write 12.
 - **Wet inside with no beetles?** It leaks. Stop. A grown-up prints it again before the next session.
 
@@ -276,9 +275,9 @@ The point does not help a boat carry more.
 
 Put a dry boat on the scale and press zero. Fill it to the rim with a small spoon. Read the grams: ____ g. Take the boat off and dry it. Press zero. Pile up beetles until they weigh the same. How many? That is your prediction. Do the other boat too.
 
-Then try it. A boat often carries a few fewer: it tilts.
+Then try it. A boat often carries one or two fewer: it tilts.
 
-**Why?** A boat floats while the water it pushes aside weighs as much as the boat and its beetles.
+**Why?** A boat floats while the water it pushes aside weighs as much as the boat and its beetles. The water inside a full boat weighs nearly as much as the beetles it can carry.
 
 </div>
 </div>
