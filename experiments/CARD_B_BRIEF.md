@@ -5,13 +5,15 @@ You turn a finished design into a card a tired parent and a child enjoy (`design
 You own `content/<id>/` and `experiments/<id>/pages.json`. You may correct a wrong word in `contract.json` or `spec.md`; you do not change the design: report a problem instead. Do not commit.
 
 ## 1. Read
-`AGENTS.md`; `design/CARD_TEMPLATE.md`; `experiments/<id>/spec.md`, `contract.json`, `cad/` (source, `features.json`, `oracle.json`, `print_notes.md`); the docstring of `tools/cadfig.py`; `templates/card_story.md` and `templates/booklet-card.css`; `design/GUIDANCE.md` sections 5.2 and 7. A finished card, when there is one, shows the level to reach: `content/MC+2/`.
+`AGENTS.md`; `design/CARD_TEMPLATE.md`; `experiments/<id>/spec.md`, `contract.json`, `cad/` (source, `features.json`, `oracle.json`, `print_notes.md`); the docstring of `tools/cadfig.py`; `templates/card_story.md` and `templates/booklet-card.css`; `design/GUIDANCE.md` sections 5.2 and 7. A finished card, when there is one, shows the level to reach and the look to follow (page order, headings, box styles, picture sizes, hero and parts picture): `content/MC+2/story.md`, its `make_figs.py`, and its built pages (`make build EP=MC+2`).
 
 ## 2. Write `content/<id>/story.md`
 - Start from the skeleton. Every `required_lines` entry of the contract is on its page, whole. The Grown-up check is written for one reading, in the order the adult does things.
 - Child text: sentences of 12 words or fewer for 6–8, 18 for 9–12; one action per step; one word per idea; plain British English that a non-native reader understands. Warm and direct: "Turn the wheel. What moves?"
 - The question, the guess and the steps do not give the answer away. The guess comes just before the test. The last page starts with what the child saw, then the explanation.
 - Every number comes from `oracle.json`, the slicer or the spec. Say "about" and "estimate" where it is one.
+- Name the print files as a family gets them: "the download `MC-plus-2-print`, folder `bed_220mm`" (`+` is written `-plus-`), and for a reused part "the download `MC-1-print`, folder `single_parts`". Never a path of this repository.
+- Page 1 is `+++ page bom card cover`; the step pages use the headings "## Build it" and "## Try it": `tools/reading_check.py` reads who a text is for from them. Wrap a word that must not break at its hyphen in `<span class="nb">`.
 - No text sends the reader back to an earlier page; repeat what is needed, safety lines in full.
 
 ## 3. Draw `content/<id>/illustrations/`

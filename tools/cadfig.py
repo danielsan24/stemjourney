@@ -44,7 +44,7 @@ FRAME      pic.scene(sc, view, room=, crop=(world point, half width in mm)) -> F
            fr.shows(world point): False when a part hides it. Use the SAME view for one device through a whole card.
 PICTURE    sizes: "3col" 56 x 42, "2col" 84 x 56, "wide" 174 x 60, "front" 174 x 110 mm, or (w, h). new=[(part, n)] draws the
            "new in this step" chips on top and fills new_parts. pic.top: free from this y on. pic.arrow, pic.turn, pic.pointer,
-           pic.zoom; pic.add(svg) takes any helper below, drawn over the scene. pic.save prints a WARNING for text that leaves the picture,
+           pic.zoom (pass None for `fr` to leave out the ring and leader); pic.add(svg) takes any helper below, drawn over the scene. pic.save prints a WARNING for text that leaves the picture,
            texts on top of each other, text on an arrow tip, a named target that is hidden, a part in `state` that cannot be seen,
            an arrow shorter than 5 mm (lift the part more, or crop closer).
 2D (mm)    text label boxed badge word leader arrow curve_arrow flat_turn hand eye tick_box tick cross water ruler dim chip.
@@ -762,7 +762,7 @@ class Frame:
             e = 0.05 / s
             g = shapely.buffer(shapely.buffer(union([f["v"] for f in by[k]], 0.02), -e, join_style="mitre"), e, join_style="mitre")
             g = close(g)
-            g = shapely.multipolygons([Polygon(q.exterior, [h for h in q.interiors if Polygon(h).area * s * s > 2.5])      # no heavy line in a tiny hole
+            g = shapely.MultiPolygon([Polygon(q.exterior, [h for h in q.interiors if Polygon(h).area * s * s > 2.5])      # no heavy line in a tiny hole
                                        for q in getattr(g, "geoms", [g]) if not q.is_empty and q.area * s * s > 0.15])
             if not g.is_empty:
                 o.append(f'<path d="{self.d(g)}" fill="none" stroke="{col}" stroke-width="{w:.2f}" stroke-linejoin="round"{extra}/>')

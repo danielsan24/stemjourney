@@ -26,26 +26,26 @@
    "slide-end",
    "fifteen-teeth"
   ],
-  "reveal_page": 4,
-  "instruction_pages_may_show": "page 1 and steps 1-6: the bar at 0 (step 1 and 2: 34 mm short of it, so that step 3 has something to slide); step 7: the knob being turned (curved arrow) with the marks at the pointer hidden or cropped; step 8: the pointer and an eye straight above it, the number hidden; never the bar at mark 3 or 4 beside the pointer before page 4"
+  "reveal_page": 6,
+  "instruction_pages_may_show": "page 1 and steps 1-6: the bar at 0 (step 1 and 2: 34 mm short of it, so that step 3 has something to slide); step 7: the knob being turned (curved arrow) with the marks at the pointer hidden or cropped; step 8: the pointer and an eye straight above it, the number hidden; never the bar at mark 3 or 4 beside the pointer before page 6"
  },
  "guesses": [
   {
    "guess": "A: not as far as 1",
    "right": false,
-   "page": 3,
+   "page": 5,
    "regex": "(?i)A:\\W*not as far as 1"
   },
   {
    "guess": "B: between 1 and 2",
    "right": false,
-   "page": 3,
+   "page": 5,
    "regex": "(?i)B:\\W*between 1 and 2"
   },
   {
    "guess": "C: further than 2",
    "right": true,
-   "page": 3,
+   "page": 5,
    "regex": "(?i)C:\\W*further than 2"
   }
  ],
@@ -300,7 +300,7 @@
   {
    "id": "print_files",
    "page": 2,
-   "regex": "(?i)dist/print/MC\\+2/[\\s\\S]{0,60}220 mm[\\s\\S]{0,60}A1 mini[\\s\\S]{0,60}no brim, no supports",
+   "regex": "(?i)MC-plus-2-print[\\s\\S]{0,60}220 mm[\\s\\S]{0,60}A1 mini[\\s\\S]{0,60}no brim, no supports",
    "why": "A: folders and settings"
   },
   {
@@ -323,67 +323,67 @@
   },
   {
    "id": "reprint_before_next",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)a new part is printed before the next session, never during it",
    "why": "LESSONS 54"
   },
   {
    "id": "set_up_clear",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)40 cm clear from side to side",
    "why": "K: the bar slides out past the board"
   },
   {
    "id": "no_cups",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)no cups or plants beside the board",
    "why": "F: the bar slides out past the board"
   },
   {
    "id": "supervision",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)stay with the child for the whole session",
    "why": "F"
   },
   {
    "id": "who_does",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)you do:[\\s\\S]{0,220}the child does:",
    "why": "F17"
   },
   {
    "id": "hold_board",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)hold the board flat while the child pushes or pulls a pin and all the time the child turns the knob",
    "why": "F15/F17: 0.5 N at the knob tips the unheld board"
   },
   {
    "id": "hold_board_where",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)hold the board\\W* at its back edge, by triangle 30, clear of the gear and the bar",
    "why": "F15"
   },
   {
    "id": "light_push_tips",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)a light push on the knob can tip it",
    "why": "F15: 0.5 N tips the unheld board"
   },
   {
    "id": "cannot_turn",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)a child who cannot turn the knob tells you which way and when to stop, and you turn it",
    "why": "R"
   },
   {
    "id": "pinch",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)pinch point:\\W*a fingertip can be pinched where the gear meets the bar, between the bar's slot and a pin, and under the turning handle\\. the child turns by the knob, slowly\\. fingers stay off the teeth and out of the slot\\. when the bar stops, stop turning: never force it",
    "why": "F15, GUIDANCE 7.1"
   },
   {
    "id": "no_hand_under",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)pushing a pin in\\? no hand under the hole",
    "why": "F15"
   },
@@ -413,13 +413,13 @@
   },
   {
    "id": "stop_condition",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)stop if(?=[^.]*bar)(?=[^.]*gear)(?=[^.]*pin)(?=[^.]*handle)(?=[^.]*knob)(?=[^.]*board)",
    "why": "F17, LESSONS 54"
   },
   {
    "id": "stop_what_then",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)or the bar jams hard: hands off, take the knob out, and put the part away, out of reach",
    "why": "F17"
   },
@@ -443,117 +443,141 @@
   },
   {
    "id": "clean_up",
-   "page": 2,
-   "regex": "(?i)clean-up[\\s\\S]{0,240}broken bits go in the bin",
+   "page": 3,
+   "regex": "(?i)clean-up[\\s\\S]{0,320}broken bits go in the bin",
    "why": "GUIDANCE 7.3"
   },
   {
    "id": "ask_dont_tell",
-   "page": 2,
+   "page": 3,
    "regex": "(?i)ask, don't tell",
    "why": "G/N"
   },
   {
    "id": "pointer_near",
-   "page": 3,
+   "page": 4,
    "regex": "(?i)turn the board so its pointer is nearest you",
    "why": "K"
   },
   {
    "id": "hold_push_turn",
-   "page": 3,
+   "page": 4,
    "regex": "(?i)holds the board flat at its back edge while you push a pin and while you turn\\.\\W*no hand under the hole",
    "why": "F15 repeat"
   },
   {
    "id": "turn_safe",
-   "page": 3,
+   "page": 5,
    "regex": "(?i)turn by the knob, slowly\\. fingers stay off the teeth and out of the slot\\. when the bar stops, stop turning: never force it",
    "why": "F15 repeat"
   },
   {
    "id": "clear_sides",
-   "page": 3,
+   "page": 5,
    "regex": "(?i)keep the table clear on both sides: the bar slides out past the board",
    "why": "K/F"
   },
   {
    "id": "flat_side",
-   "page": 3,
+   "page": 4,
    "regex": "(?i)flat sides? towards you",
    "why": "K: D-shaped guide holes"
   },
   {
    "id": "guess_first",
-   "page": 3,
+   "page": 5,
    "regex": "(?i)guess first",
    "why": "G"
   },
   {
    "id": "teeth_on_teeth",
-   "page": 3,
+   "page": 4,
    "regex": "(?i)do not push[\\s\\S]{0,90}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
    "why": "K: the gear drops in only within about 1 degree"
   },
   {
    "id": "hard",
-   "page": 3,
+   "page": 4,
    "regex": "(?i)hard to push or hard to turn\\?[\\s\\S]{0,140}still hard\\?\\W*a grown-up does that step",
    "why": "R"
   },
   {
    "id": "crack_stop",
-   "page": 3,
+   "page": 4,
    "regex": "(?i)something cracks, or the bar jams hard\\?\\W*stop: hands off\\. tell your grown-up\\. the grown-up takes the knob out and puts the part away, out of reach\\. a new part is printed before the next session, never during it",
    "why": "F17 repeat"
   },
   {
    "id": "compare_guess",
-   "page": 4,
+   "page": 6,
    "regex": "(?i)my guess was:",
    "why": "G"
   },
   {
    "id": "if_it_doesnt_work",
-   "page": 4,
+   "page": 5,
    "regex": "(?i)if it doesn't work",
    "why": "K"
   },
   {
    "id": "try_again_safe",
-   "page": 4,
+   "page": 6,
    "regex": "(?i)trying again, or going further\\?[\\s\\S]{0,40}holds the board flat at its back edge while you push a pin and while you turn\\.\\W*no hand under the hole\\W*turn by the knob, slowly\\. fingers stay off the teeth and out of the slot\\. when the bar stops, stop turning: never force it\\W*keep the table clear on both sides: the bar slides out past the board",
-   "why": "F15 repeat: stands between the help box and the 9-12 part, next to both"
+   "why": "F15 repeat: stands just before the 9-12 part, after the result"
   },
   {
    "id": "teeth_on_teeth_help",
-   "page": 4,
+   "page": 6,
    "regex": "(?i)do not push[\\s\\S]{0,90}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
    "why": "K"
   },
   {
    "id": "crack_stop_help",
-   "page": 4,
+   "page": 6,
    "regex": "(?i)something cracks, or the bar jams hard\\?\\W*stop: hands off\\. tell your grown-up\\. the grown-up takes the knob out and puts the part away, out of reach\\. a new part is printed before the next session, never during it",
    "why": "F17 repeat"
   },
   {
    "id": "go_further",
-   "page": 4,
+   "page": 6,
    "regex": "(?i)9–12: go further",
    "why": "format"
   },
   {
    "id": "tip_board",
-   "page": 4,
+   "page": 6,
    "regex": "(?i)a grown-up tips the board up and squeezes the pin's tail tips\\. pull it out\\. put the big gear",
    "why": "K/F"
   },
   {
    "id": "hard_big",
-   "page": 4,
+   "page": 6,
    "regex": "(?i)hard to push or hard to turn\\?\\W*a grown-up does that step",
    "why": "R"
+  },
+  {
+   "id": "turn_safe_p6",
+   "page": 6,
+   "regex": "(?i)turn by the knob, slowly\\. fingers stay off the teeth and out of the slot\\. when the bar stops, stop turning: never force it",
+   "why": "F15 repeat at the big gear"
+  },
+  {
+   "id": "teeth_on_teeth_p5",
+   "page": 5,
+   "regex": "(?i)do not push[\\s\\S]{0,90}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K: help box"
+  },
+  {
+   "id": "crack_stop_p5",
+   "page": 5,
+   "regex": "(?i)something cracks, or the bar jams hard\\?\\W*stop: hands off\\. tell your grown-up\\. the grown-up takes the knob out and puts the part away, out of reach\\. a new part is printed before the next session, never during it",
+   "why": "F17 repeat in the help box"
+  },
+  {
+   "id": "hold_turn_p5",
+   "page": 5,
+   "regex": "(?i)a grown-up holds the board flat at its back edge while you turn\\.",
+   "why": "F15 repeat at the turn"
   }
  ],
  "choice_sets": [
@@ -657,7 +681,7 @@
   },
   {
    "id": "same_turn",
-   "text": "One turn of the small gear from 0 always slides the bar equally far.",
+   "text": "Start at 0 and turn the small gear once. The bar always slides equally far.",
    "true_for": [
     "small gear, hole 15"
    ],
@@ -667,7 +691,7 @@
   },
   {
    "id": "teeth_912",
-   "text": "Count the teeth that go past. Multiply by 6.28 mm: 15 × 6.28 mm is about 94 mm.",
+   "text": "Each tooth moves the bar 6.28 mm. The same 15 teeth go past both times: about 94 mm.",
    "true_for": [
     "small gear, 1 turn",
     "big gear, half a turn"
@@ -679,7 +703,7 @@
  ],
  "load_steps": [
   {
-   "where": "page 3 steps 2 and 5, page 4 swap",
+   "where": "page 4 steps 2 and 5, page 6 swap",
    "part": "pin pushed into the board",
    "load_off_by": "child",
    "hands_away": "no hand under the hole while a pin is pushed; the grown-up holds the board flat",
@@ -689,7 +713,7 @@
    }
   },
   {
-   "where": "page 3 step 7, page 4 half a turn",
+   "where": "page 5 step 7, page 6 half a turn",
    "part": "gear meeting the bar",
    "load_off_by": "child lets go of the knob; nothing is stored",
    "hands_away": "all fingers off the teeth, the bar and the slot while the knob turns; the grown-up holds the board flat at its back edge, clear of the gear and the bar",
@@ -699,7 +723,7 @@
    }
   },
   {
-   "where": "page 4 bar-stays-still row and swap",
+   "where": "page 5 bar-stays-still row, page 6 swap",
    "part": "pin pulled out",
    "load_off_by": "grown-up tips the board up and squeezes the tail tips; the child pulls the pin",
    "hands_away": "knob and handle already off",
@@ -717,13 +741,13 @@
    "result": "ok"
   },
   {
-   "where": "page 3 guess C",
+   "where": "page 5 guess C",
    "text": "further than 2",
    "model_output": "above mark 2 (60 mm) in 100 % of 5000 simulated homes; ratio 17.0, clear",
    "result": "ok"
   },
   {
-   "where": "page 2 and page 4",
+   "where": "page 2 and page 6",
    "text": "big gear, half a turn: the same slide",
    "model_output": "slide_big_half = 93.85 mm; against 'half as far' (47 mm) ratio 15.6, clear",
    "result": "ok"
@@ -735,19 +759,19 @@
    "result": "ok"
   },
   {
-   "where": "page 4 help row",
+   "where": "page 5 help row",
    "text": "small gear in hole 30: it does not touch the bar",
    "model_output": "slide_wrong_hole = 0 mm; tooth tips 11.8 mm apart",
    "result": "ok"
   },
   {
-   "where": "pages 1 and 2",
+   "where": "pages 1 and 3",
    "text": "40 cm clear from side to side",
    "model_output": "the bar sweeps 163.4 + 120 = 283.4 mm, 141.7 mm to each side of the pointer",
    "result": "ok"
   },
   {
-   "where": "pages 2, 3 and 4",
+   "where": "pages 2 to 6",
    "text": "hold the board flat",
    "model_output": "cad/assembly_checks.json: 0.53 N sideways at the knob, 48 mm above the table, tips the unheld board",
    "result": "ok"

@@ -19,7 +19,7 @@ status: prepared
 
 # MC+2 — Turn It, Slide It
 
-An activity card, 4 pages (`design/CARD_TEMPLATE.md`), English only. The long booklet of this experiment is in `examples/MC+2/` (history). The CAD is the same.
+An activity card, 6 pages (`design/CARD_TEMPLATE.md`, `pages.json`), English only. The long booklet of this experiment is in `examples/MC+2/` (history). The CAD is the same.
 
 ## 1. What the card does
 A gear whose teeth touch a straight toothed bar turns round-and-round motion into straight-line motion. The bar slides the same distance for every whole turn of the same gear.
@@ -93,11 +93,11 @@ Rules applied, word for word from `design/GUIDANCE.md`:
 
 Hazards: a pinch where the gear meets the bar, between slot and pin, and under the turning handle; the unheld board tips at about 0.5 N on the knob; broken teeth and tips near a child under 3. No magnet, water, heat, light, noise, launch or stored energy. Smallest part: 30 mm.
 
-**The Grown-up check, page 2 (keep these words; `required_lines` test them):**
+**The Grown-up check, pages 2 and 3 (keep these words; `required_lines` test them):**
 
-> **The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: `dist/print/MC+2/`. Bed 220 mm or more: `bed_220mm/`; A1 mini: `bed_180mm/`; 1 plate. Stock 0.20 mm PLA profile, no brim, no supports. **Clear the prints:** peel off loose strings and any first-layer lip with your fingers, before the session. **One colour only?** Go over the numbers, marks, arrows and triangles with a marker.
+> **The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: the download `MC-plus-2-print`. Bed 220 mm or more: folder `bed_220mm`; A1 mini: folder `bed_180mm`; 1 plate. Stock 0.20 mm PLA profile, no brim, no supports. **Clear the prints:** peel off loose strings and any first-layer lip with your fingers, before the session. **One colour only?** Go over the numbers, marks, arrows and triangles with a marker.
 >
-> **Test fit (5 min), right after printing.** Drop the knob into the handle's small round hole. Build it once yourself with steps 1 to 7 on page 3. Check: each guide pin clicks, one finger slides the bar from end to end, and one turn of the handle slides the bar smoothly while you hold the board flat at its back edge. **For 9–12, the big gear too:** bar to 0, handle and knob off, squeeze the gear pin's tail tips under the board and pull it out. Big gear on the pin, its arrow at triangle 30, pin into hole 30, the knob in the gear's own small round hole: half a turn is enough. Never force the bar at its end. Stiff? Use S pins. Loose? Use L pins. Both are in station 2's print pack, in `fit_variants.3mf`. Then take everything apart: the child builds it.
+> **Test fit (5 min), right after printing.** Drop the knob into the handle's small round hole. Build it once yourself with steps 1 to 7 on pages 4 and 5. Check: each guide pin clicks, one finger slides the bar from end to end, and one turn of the handle slides the bar smoothly while you hold the board flat at its back edge. **For 9–12, the big gear too:** bar to 0, handle and knob off, squeeze the gear pin's tail tips under the board and pull it out. Big gear on the pin, its arrow at triangle 30, pin into hole 30, the knob in the gear's own small round hole: half a turn is enough. Never force the bar at its end. Stiff? Use S pins. Loose? Use L pins. Both are in station 2's print pack, in `fit_variants.3mf`. Then take everything apart: the child builds it.
 >
 > **Set-up (2 min).** Board on a flat indoor table, its pointer nearest the child, with 40 cm clear from side to side: the bar slides out past both ends of the board. Lay out the parts, the knob already in the handle. No cups or plants beside the board.
 >
@@ -117,19 +117,21 @@ Hazards: a pinch where the gear meets the bar, between slot and pin, and under t
 >
 > **Ask, don't tell.** Let the child build and turn; do not take over. At the guess, ask: "Why do you think so?" After the turn: "What did the gear do to the bar?" The child explains first.
 
-**Page 3 and page 4, in full on each:** "A grown-up stays with you and holds the board flat at its back edge while you push a pin and while you turn. No hand under the hole. Turn by the knob, slowly. Fingers stay off the teeth and out of the slot. When the bar stops, stop turning: never force it. Keep the table clear on both sides: the bar slides out past the board." On page 4 it stands between the help box and the 9–12 part, next to both turns.
+**Page 6 in full; pages 4 and 5 hold the parts of it that belong to their steps (pins on 4, the turn on 5):** "A grown-up stays with you and holds the board flat at its back edge while you push a pin and while you turn. No hand under the hole. Turn by the knob, slowly. Fingers stay off the teeth and out of the slot. When the bar stops, stop turning: never force it. Keep the table clear on both sides: the bar slides out past the board." On page 6 it stands just before the 9–12 part.
 
-**Page 3 and page 4, each:** "Teeth on teeth? Do not push. With two fingertips on top of the gear, turn it a tiny bit left and right until it drops in. Then push the pin." and "Something cracks, or the bar jams hard? Stop: hands off. Tell your grown-up. The grown-up takes the knob out and puts the part away, out of reach. A new part is printed before the next session, never during it."
+**Pages 4, 5 and 6, each:** "Teeth on teeth? Do not push. Put two fingertips on top of the gear. Turn it a tiny bit left and right until it drops in. Then push the pin." and "Something cracks, or the bar jams hard? Stop: hands off. Tell your grown-up. The grown-up takes the knob out and puts the part away, out of reach. A new part is printed before the next session, never during it."
 
-**Lines of the long version that left with what they were about:** the story cupboard (no fingers in a real lock, bolt or door) and the sliding gate of its last page (stand well back). If page 4 names a real lock, bolt or gate as an everyday example, its line comes back with it.
+**Lines of the long version that left with what they were about:** the story cupboard (no fingers in a real lock, bolt or door) and the sliding gate of its last page (stand well back). If page 6 names a real lock, bolt or gate as an everyday example, its line comes back with it.
 
 ## 7. Time
 - **Printing:** about 1.8 h, about 40 g (`release/slicer.json`), one plate.
 - **Session:** 6–8: build 9, guess 2, turn twice 5, talk 4 = 20 min. 9–12: the same and 15 for the big gear = 35 min. Estimates.
 - **Grown-up:** test fit 5 min, set-up 2 min, clean-up 3 min.
 
-## 8. Page fit
-A full draft with grey boxes for pictures (`tools/page_skeleton.py`) fits four pages. Free: page 1 5.0 %, page 2 3.5 %, page 3 3.6 %, page 4 2.6 %. Boxes: hero 150 × 80, parts 180 × 40, steps 56 × 36, guess 56 × 26 in the grid cell before step 7, science 80 × 22 mm. The order on page 4 is: what did you see, why it works, help, safety line, 9–12.
+## 8. Home items and page fit
+**Home:** needed: nothing but a flat table, 40 cm clear from side to side. Nice to have: pencil, ruler, tape, marker, yoghurt pot with cling film.
+
+**Pages:** six (`pages.json`). On four pages, step pictures of 56 × 40 mm made the build page 1.6 mm too long, and the Grown-up check filled 96.5 % of its page without one picture. Page 1 title and parts, 2 the Grown-up check before the day, 3 on the day, 4 build (steps 1 to 6), 5 guess, steps 7 and 8 and the help box, 6 result, why, 9–12.
 
 ## 9. Licence
 CAND-126 (SEED-126), "Educational Gear Examples 1", https://www.printables.com/model/1425715-educational-gear-examples-1 (URL carried over, not fetched; licence not verified, treated as not allowed). Redesign from concept: no geometry, text or image copied. The bar follows the MC-1 module-2 standard; board and handle are original.
@@ -140,5 +142,5 @@ From the long version (`examples/MC+2/experiment/spec.md`; its section 16 lists 
 2. No choice of hole for the child: the small gear goes into hole 15. Hole 30 with the small gear is a help row, no longer a planned surprise.
 3. One extension instead of four table rows: half a turn of the big gear. The whole turn that hits the end stop and the free-choice row are out.
 4. 22 pictured steps became 8. Both guide pins are one step; the knob goes into the handle at set-up.
-5. The test fit points forward to steps 1 to 7 on page 3 instead of repeating them.
+5. The test fit points forward to steps 1 to 7 on pages 4 and 5 instead of repeating them.
 6. The amounts for families without MC-1 parts are slicer figures now (the long version had a model estimate: 17.8 g).
