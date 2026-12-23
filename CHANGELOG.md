@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **Extras: activity cards.** The Optional episodes are now short cards in English: 4 pages (6 when the safety text or the steps need them), no story, seven judges (`design/CARD_TEMPLATE.md`, `judges/JUDGES.md` "Cards"). The first four: MC+2 Turn It, Slide It; MS+3 The Stretchy Weighing Scale; FL+3 Beetle Boats; AC+5 The Copycat Comb. The site links them from their adventures ("More like this") and lists them on `en/extras/`.
-- The other 57 prepared Optional episodes were triaged: `experiments/OPTIONAL_TRIAGE.md`.
+- All 61 prepared Optional episodes were triaged; 58 are still to build: `experiments/OPTIONAL_TRIAGE.md`.
 - New: `tools/cadfig.py`, one drawing helper for step pictures from the CAD; `make new-episode` writes a card for a `+` id.
 - The long booklet of MC+2 is kept as an example in `examples/MC+2/`.
 - **MC+2 Turn It, Slide It**, the first Optional episode, passed the English panel (F5 L5 H5, every other judge 4). It was built from this repository alone, as a test of the contributor route; English only.
