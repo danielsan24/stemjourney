@@ -21,6 +21,7 @@ reading_scope: all-read-aloud
 .page.card .result{display:grid;grid-template-columns:107mm 1fr;gap:4mm}
 .page.card .result .box{margin:1mm 0 0;padding:2mm 3mm}
 .page.card .nine-twelve td{height:6mm}
+.page.card .guess3{text-align:left}
 .page.card .guessline{margin:0 0 1.5mm}
 .page.card .guessline>p>strong:first-child{display:inline-block;min-width:6mm;height:6mm;line-height:6mm;border-radius:3mm;background:var(--plum);color:#fff;text-align:center;margin-right:1mm}
 </style>
@@ -59,13 +60,13 @@ Here you see 2 loads of water. How far down will 4 loads pull?
 </div>
 </div>
 
-**From the desk:** 5 thin rubber bands, 1 to 2 mm wide, 5 to 9 cm long laid flat (1 to 3 are used) · 40 cm of string · 1 sheet of A4 paper (Letter also fits) · tape · a pencil · a ruler · a heavy book, 1 kg or more.
+**From the desk:** 5 thin rubber bands, 1 to 2 mm wide, 5 to 9 cm long laid flat (1 to 3 are used) · 60 cm of string (40 cm is mostly enough) · 1 sheet of A4 paper (Letter also fits) · tape · a pencil · a ruler · a heavy book, 1 kg or more.
 
 **Also:** a table at least 70 cm high · 2 or 3 mystery things: a tennis ball, a lemon, a dry sponge, a metal spoon, a small toy. Mystery things: at least 30 mm across, dry, unbreakable, not over 160 g, and they fit in the pot. No coins, marbles, beads or beans.
 
 **Nice to have:** a kitchen scale (9–12: check your scale) · a towel (wipe up spills).
 
-**Grown-up, before the day:** print, then about 15 min to get ready (pages 2 and 3).
+**Grown-up, before the day:** print, then about 20 min to get ready (pages 2 and 3).
 
 +++ page card adult roomy
 
@@ -78,13 +79,13 @@ Print files: the download `MS-plus-3-print`, 1 plate. Use the folder for your be
 
 Peel off loose strings and any first-layer lip, above all in the slot, round the neck and in both hooks: no sharp edge may touch the band.
 
-### Get ready (about 15 min)
+### Get ready (about 20 min)
 
 **1 The bands.** Join 2 rubber bands: put one through the other, then through itself, and pull snug. Use thin bands: 1 to 2 mm wide, 5 to 9 cm long laid flat. No cracks.
 
 ![](illustrations/adult-chain.svg)
 
-**2 The pot.** With the skewer, poke two holes opposite each other, 1 cm under the pot's rim. Only the <span class="nb">grown-up</span> uses the skewer; put it away before the child joins. Tie an end of the 40 cm string in each hole, and a small loop in the string's middle.
+**2 The pot.** With the skewer, poke two holes opposite each other, 1 cm under the pot's rim. Only the <span class="nb">grown-up</span> uses the skewer; put it away before the child joins. Tie an end of the 40 cm string in each hole, and a small loop in the string's middle. Paper reaches into the empty pot? Use 60 cm of string.
 
 ![](illustrations/adult-pot.svg)
 
@@ -96,11 +97,11 @@ Peel off loose strings and any first-layer lip, above all in the slot, round the
 
 **5 The place.** Choose a table at least 70 cm high, in a quiet corner where nobody walks past. The washing-up bowl stands on the floor under the pot.
 
-**6 The trial.** Set up as in steps 1 to 4 on page 4. The heavy book, 1 kg or more, lies flat on the hanger, wholly on the table: no part of it sticks out over the edge.
+**6 The trial.** Set up as in steps 1 to 4 on page 4. The heavy book, 1 kg or more, lies flat on the hanger, wholly on the table: no part of it sticks out over the edge. Leave about 3 cm of the hanger free between the table edge and the book: the paper is taped there.
 
 Do the trial alone, before the child joins: hang everything up, mark the tip, add 4 loads (160 ml), keep your face to the side, wait 1 minute. The pointer must drop at least 25 mm, and its tips must stay at least 2 cm above the end of the paper.
 
-Too little: add a third band. Too far: take one band off. Take the pot off before you change the bands. Then take everything apart, dry the pot and turn the strip over: the child builds it on a clean side.
+Too little: add a third band. Too far: take one band off. Take the pot off before you change the bands. Neither works? Use other bands. Then take all apart, dry the pot and turn the strip over: the child builds it on a clean side.
 
 ![](illustrations/adult-trial.svg)
 :::
@@ -134,7 +135,11 @@ Children under 3 in the house: keep rubber bands, string and broken bits out of 
 
 **Never hang up more than 160 g:** 4 loads of water, or one mystery thing in the empty pot. Never both together.
 
+<div class="keep" markdown="1">
+
 Only the pot stretches the bands: nobody pulls on the pot, the pointer or the bands by hand.
+
+</div>
 
 ![](illustrations/adult-away.svg)
 
@@ -148,7 +153,7 @@ Put broken bits and cracked bands in the bin straight away. A new part is printe
 
 ### Clean-up (5 min)
 
-**Clean up:** pot off first, then the hanger off the table. Empty the pot, the jug and the bowl, rinse the syringe, dry the floor. Keep the hanger, the pointer and the pot with its string in a bag, out of reach of children under 3; recycle the strip.
+**Clean up:** pot off first, then the hanger off the table. Empty the pot, the jug and the bowl, rinse the syringe, dry the floor. Keep the hanger, the pointer, the bands and the pot with its string in a bag, out of reach of children under 3; recycle the strip.
 :::
 
 +++ page card build
@@ -164,7 +169,7 @@ Only the pot stretches the bands: nobody pulls on the pot, the pointer or the ba
 
 ![](illustrations/step-1.svg)
 
-**1** Lay the hanger on the table, ridge down. Push it on until the ridge touches the table edge. Fingers off! **Grown-up:** lay the heavy book, 1 kg or more, flat on the hanger, wholly on the table: no part of it sticks out over the edge.
+**1** Lay the hanger on the table, ridge down. Push it on until the ridge touches the table edge. Fingers off! **Grown-up:** lay the heavy book, 1 kg or more, flat on the hanger, wholly on the table: no part of it sticks out over the edge. Leave about 3 cm of the hanger free between the table edge and the book: the paper is taped there.
 
 </div>
 <div markdown="1">
@@ -185,7 +190,7 @@ Only the pot stretches the bands: nobody pulls on the pot, the pointer or the ba
 
 ![](illustrations/step-4.svg)
 
-**4** Hang the pot in the lower hook, over the bowl. Wait until it is still. Draw a line at the pointer's tip. Write 0 beside it.
+**4** Hang the pot in the lower hook, over the bowl. Wait until it is still. Now hold the edge of the strip between finger and thumb, so it hangs straight and still. Eyes level with the pointer. Draw a short line at the tip; do not touch the pointer. Write 0.
 
 </div>
 </div>
@@ -203,14 +208,14 @@ Only the pot stretches the bands: nobody pulls on the pot, the pointer or the ba
 
 ![](illustrations/step-5.svg)
 
-**5** Add one load: 2 full syringes of 20 ml (or 4 of 10 ml). The grown-up holds the pot still by its rim while the child adds water. Then all hands off.
+**5** Add one load: 2 full syringes of 20 ml (or 4 of 10 ml). The grown-up holds the pot still by its rim while the child adds water. Then all hands off the pot.
 
 </div>
 <div markdown="1">
 
 ![](illustrations/step-6.svg)
 
-**6** Wait until it is still. Count slowly to 5. Eyes level with the pointer: draw a line at its tip and write 1. Add one more load: mark 2.
+**6** Still? Count slowly to 5. Eyes level with the pointer, hold the strip's edge and draw a line at the tip: 1. Add one more load: mark 2.
 
 </div>
 </div>
@@ -226,7 +231,7 @@ Only the pot stretches the bands: nobody pulls on the pot, the pointer or the ba
 
 ![](illustrations/guess-a.svg)
 
-**A:** Only a little below 2. The band is nearly used up.
+**A:** Only a little below 2. The band can hardly stretch any more.
 
 </div>
 <div markdown="1">
@@ -250,14 +255,14 @@ Only the pot stretches the bands: nobody pulls on the pot, the pointer or the ba
 
 ![](illustrations/step-8.svg)
 
-**8** Add load 3. Still? Count to 5 and mark 3. Add load 4 and mark 4. The grown-up holds the rim each time. Then all hands off.
+**8** Add load 3. Still? Count to 5, hold the strip's edge and mark 3. Add load 4: mark 4 the same way. The grown-up holds the rim each time. Then all hands off the pot.
 
 </div>
 <div markdown="1">
 
 ![](illustrations/step-9.svg)
 
-**9** The grown-up lifts the pot off. Empty it, dry it, hang it back. Put one mystery thing in. Still? Which two marks is the tip between?
+**9** The grown-up lifts the pot off. Empty it, dry it, hang it back. Is the empty pot at 0? If not, move the strip until it is. Put one mystery thing in. Still? Which two marks is the tip between?
 
 </div>
 </div>
@@ -296,12 +301,13 @@ The pot pulls the rubber bands longer. The longer they get, the harder they pull
 </div>
 
 ::: fix If it doesn't work
-- **The pointer hardly moves?** Grown-up: take the pot off before you change the bands. Add one more thin band to the chain. Start again at 0 on a clean side.
-- **The pointer goes past the end of the paper?** Grown-up: take the pot off before you change the bands. Take one band off the chain. Start again at 0 on a clean side.
+- **The pointer hardly moves?** Grown-up: take the pot off before you change the bands. Add one more thin band to the chain. Take a new strip; start again at 0.
+- **The pointer goes past the end of the paper?** Grown-up: take the pot off before you change the bands. Take one band off the chain. Take a new strip; start again at 0.
 - **A tip rubs on the paper?** Turn the pointer flat to you and smooth the strip.
 - **The empty pot stops a little below 0?** That is normal: rubber does not spring back all the way. Untape the strip, move it down until 0 meets the tip, tape it again.
-- **Marks jump to new places?** Wait until the pot hangs still, count to 5, eyes level with the pointer.
-- **The mystery thing goes past 4?** It is heavier than 160 g: take it out and choose a lighter one.
+- **Marks jump to new places?** Wait until the pot hangs still, count to 5, eyes level.
+- **The paper swings when you draw?** Hold its edge between finger and thumb, let the pointer come to rest, then draw.
+- **The mystery thing goes past 4?** It is probably heavier than 160 g: take it out, use a lighter one.
 - **Something cracks or slips, or the book moves?** Stop. Grown-up: take the pot off first.
 :::
 

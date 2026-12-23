@@ -13,7 +13,7 @@ Every family prints the same two files, with or without station 1: `hanger` and 
 
 ## Estimates
 - **Slicer estimate** (`release/slicer.json`, stock profile, not printed): 15.6 g, 0.68 h for the plate. The card prints these: about 16 g, about 0.7 h.
-- Grams and hours in the table above are a **model estimate** (`tools/check_mesh.py`: 0.85 mm solid skin, 20 % infill, 8 mm³/s, plus 0.15 h for the plate). Light tier; no shrink pass needed.
+- Grams and hours in the table above are a **model estimate** (`tools/check_mesh.py`: 0.85 mm solid skin, 20 % infill, 8 mm³/s, plus 0.15 h for the plate). The 20 % is on purpose more than the stock 15 % in the parts table: the model should err on the heavy side (17.7 g against 15.6 g sliced). Light tier; no shrink pass needed.
 - **Slicer settings:** the stock 0.20 mm PLA profile. No brim, no supports, nothing to change, so no entry in `print/settings.yaml`.
 
 ## Mesh checks (`check_mesh.json`)
@@ -34,7 +34,7 @@ No two printed parts touch, so there is no printed fit and no S/M/L variant. Eve
 
 ## Assembly geometry (for the card's steps; checked in `assembly_checks()`)
 Use frame: x to the right, y away from the reader into the table, z up; 0 is the table edge and the hanger's upper face. `hanger_in_use()`, `pointer_in_use(tip_z)` and `strip_box()` give the posed parts.
-1. **Hanger** upside down from its print pose: **ridge down**, against the table edge. The tongue lies 100 mm onto the table. The heavy book lies on the tongue, wholly on the table.
+1. **Hanger** upside down from its print pose: **ridge down**, against the table edge. The tongue lies 100 mm onto the table. The heavy book lies on the tongue, wholly on the table, its front about 30 mm behind the table edge: the taped paper ends 19 mm behind it.
 2. **Strip:** A4 folded in half lengthwise twice (297 × 52.5 mm), down through the slot from above; the top 30 mm folds back towards the table and is taped. 267 mm hang below the hanger's top.
 3. **Chain:** the top band hangs round the neck, one strand each side, behind the head.
 4. **Pointer:** flat to the reader. Its **upper hook opens on the right, the lower one on the left**; turned over, the other way round, and it works the same. The band sits 25 mm above the tips, the string 25 mm below.
@@ -53,12 +53,12 @@ Use frame: x to the right, y away from the reader into the table, z up; 0 is the
 One plate on a 220 mm bed, one on a 180 mm bed. Print pack: `dist/print/MS+3/`.
 
 ## After printing
-Peel off loose strings and any first-layer lip, above all in the slot, round the neck and in both hooks: the band must touch no sharp edge. Test fit: the folded strip drops through the slot; a rubber band goes over the head onto the neck and into both hooks without force. On the day, before the child joins: the trial with 4 loads (spec section 2).
+Peel off loose strings and any first-layer lip, above all in the slot, round the neck and in both hooks: the band must touch no sharp edge. Test fit: the folded strip drops through the slot; a rubber band goes over the head onto the neck and into both hooks without force. Before the child joins: the trial with 4 loads (spec section 2).
 
 **One colour only?** Fine: nothing on the parts has to be read. A pointer in a dark or bright colour is easier to see against white paper.
 
 ## Printer compatibility
-Stock profiles as named in `print/compatibility.md`, 0.4 mm nozzle, 0.20 mm layers. Sliced without a warning on the Bambu Lab A1, P2S and A1 mini profiles (`tools/slice_check.py`); not printed.
+Stock profiles as named in `print/compatibility.md`, 0.4 mm nozzle, 0.20 mm layers. Sliced without a warning on the Bambu Lab A1, P2S and A1 mini profiles (`tools/slice_check.py`); not printed. The CORE One+ and the K3 are compatible by bed size and stock profile (`print/compatibility.md`); the parts were not sliced for them.
 - Bambu Lab A1: **Generic PLA @BBL A1**
 - Bambu Lab P2S: **Generic PLA @BBL P2S**
 - Prusa CORE One+: **Generic PLA @COREONE HF0.4**

@@ -27,7 +27,7 @@ TIPS, NY = I["tips"], -I["neck"]
 HANG = I["seat"] + 100                    # from the tips down to the pot's rim
 POT_D, POT_H, POT_B = 95.0, 110.0, 70.0
 FLOOR = -I["t"] - 700.0                   # the lowest table the card allows
-BOOK_Y = 26.0                             # the book's front edge, behind the taped flap
+BOOK_Y = 30.0                             # the book's front edge, 3 cm behind the table edge: the taped flap ends at 19 mm
 TABLE, WOOD, BAND, PAGES, BOWL, STRING = "#e6cfa6", "#d9b478", "#f0c04a", "#f7f3e6", "#7fbf9b", "#b58a5c"
 SW = 52.5                                 # width of an A4 strip
 YF = -I["slot"] - 0.76                    # the strip's front face
@@ -220,17 +220,20 @@ def chip(pic, x, y, name):
     pic.add(C.chip(x, y, 1, d["label"], d["colour"])[0])
 
 
-def mark(pic, fr, n, size=4.6):
-    """a pencil line at the right tip, with its number beside the paper"""
+def mark(pic, fr, n, size=C.LAB, num=True):
+    """a pencil line on the paper from the pointer's tip outwards, with its number on the paper above it;
+    small pictures have room for the numbers 0, 2 and 4 only: num=False leaves one out"""
     z = TIPS[n]
-    a, b = fr.w((I["th"] - 6, YF, z)), fr.w((SW / 2 - 0.3, YF, z))
-    pic.add(f'<path d="M{a[0]:.2f},{a[1]:.2f}L{b[0]:.2f},{b[1]:.2f}" stroke="{C.INK}" stroke-width="0.7"/>',
-            C.text(b[0] + 0.9, b[1] + size * 0.36, str(n), size, anchor="start", weight=800))
-    return b
+    a, b = fr.w((I["th"] - 3.2, YF, z)), fr.w((SW / 2 - 0.8, YF, z))
+    a = (fr.w((I["th"], NY - I["pt"] / 2, z))[0] + 0.2, a[1])
+    pic.add(f'<path d="M{a[0]:.2f},{a[1]:.2f}L{b[0]:.2f},{b[1]:.2f}" stroke="{C.INK}" stroke-width="{0.45 if size == C.LAB else 0.6}"/>')
+    if num:
+        pic.add(C.text(min((a[0] + b[0]) / 2, b[0] - 1.35), (a[1] + b[1]) / 2 - size * 0.1, str(n), size, weight=800))
+    return fr.w((SW / 2, YF, z))
 
 
 ALL = ["hanger", "pointer"]
-S, T = (88.5, 74), (88.5, 45)       # a step picture on page 4, on page 5
+S, T = (88.5, 62), (88.5, 40)       # a step picture on page 4, on page 5
 
 
 # ---------------------------------------------------------------- page 1
@@ -242,7 +245,7 @@ def hero():
                     size=(98, 186), page=1, kind="cover", state=ALL, shows_answer=False, hides="2 loads hang in the pot; the marks are 0, 1 and 2 only")
     fr = pic.scene(sc, VIEW, crop=((0, -10, -278), 172))
     for n in (0, 1, 2):
-        mark(pic, fr, n, size=C.LAB)
+        mark(pic, fr, n, num=n != 1)
     t = TIPS[2]
     for x, y, s, w in ((18, 9, "heavy book", (-70, BOOK_Y, 20)), (82, 37, "hanger", (30, -16, 0)), (15, 40, "table", (-120, 0, -20)),
                        (20, 57, "2 rubber bands", (-7.4, NY - 1, -45)), (79, 52, "paper strip", (18, YF, -80)), (15, 84, "pointer", q.pt((-14, 0, I["pt"]))),
@@ -297,11 +300,11 @@ def adult_pot():
     pot(sc, -HANG)
     sc.put("skewer", at=(49.4, NY, -HANG - 10), tilt=[("y", 90)])
     pic = C.Picture("adult-pot", "The pot with two holes opposite each other, 1 cm under its rim. An end of the string is knotted into each hole, and the middle of the string has a small loop. The skewer points at one hole.",
-                    size=(82, 41), page=2, kind="inset", state=[], shows_answer=False, hides="nothing: an empty pot")
-    fr = pic.scene(sc, (12, 0), crop=((14, NY, -86), 112))
+                    size=(82, 38), page=2, kind="inset", state=[], shows_answer=False, hides="nothing: an empty pot")
+    fr = pic.scene(sc, (12, 0), crop=((14, NY, -87), 131))
     pic.pointer(fr, 16, 9, "small loop", (-2, NY - 4.6, -I["seat"] - 9.7))
     pic.pointer(fr, 63, 13, "string, 40 cm", (22, NY, -78))
-    pic.pointer(fr, 69, 29, "skewer", (105, NY - 1.5, -HANG - 10))
+    pic.pointer(fr, 69, 26, "skewer", (105, NY - 1.5, -HANG - 10))
     a, b = fr.w((-47.5, NY, -HANG)), fr.w((-46.4, NY, -HANG - 10))
     pic.add(f'<path d="M{a[0] - 1:.2f},{a[1]:.2f}H{a[0] - 7:.2f}M{b[0] - 2.6:.2f},{b[1]:.2f}H{a[0] - 7:.2f}" stroke="{C.INK}" stroke-width="0.45"/>',
             C.text(a[0] - 8, (a[1] + b[1]) / 2 + 1.4, "1 cm", anchor="end"))
@@ -310,25 +313,25 @@ def adult_pot():
 
 def adult_fold():
     pic = C.Picture("adult-fold", "The paper is folded in half lengthwise, then in half lengthwise again. It becomes a long strip about 5 cm wide.",
-                    size=(82, 36), page=2, kind="inset", state=[], drawn=[], shows_answer=False, hides="nothing: a plain sheet")
-    k, y, x, x2, x3 = 0.088, 2.4, 6.0, 41.0, 66.5
+                    size=(82, 31), page=2, kind="inset", state=[], drawn=[], shows_answer=False, hides="nothing: a plain sheet")
+    k, y, x, x2, x3 = 0.074, 2.2, 6.0, 41.0, 66.5
     H, w = 297 * k, 210 * k
     rect = lambda x, w: f'<rect x="{x:.2f}" y="{y}" width="{w:.2f}" height="{H:.2f}" fill="{C.PAPER}" stroke="{C.INK}" stroke-width="0.5"/>'
     dash = lambda x: f'<path d="M{x:.2f},{y + 0.6}V{y + H - 0.6:.2f}" stroke="{C.INK}" stroke-width="0.4" stroke-dasharray="1.4 1.1"/>'
-    pic.add(rect(x, w), dash(x + w / 2), C.curve_arrow(x + w - 3, y + 17, x + 4, y + 17, 4.5))
-    pic.add(rect(x2, w / 2), rect(x2 + 0.8, w / 2 - 0.8), dash(x2 + w / 4), C.curve_arrow(x2 + w / 2 - 1.5, y + 17, x2 + 1.8, y + 17, 3))
+    pic.add(rect(x, w), dash(x + w / 2), C.curve_arrow(x + w - 3, y + 14, x + 4, y + 14, 4.5))
+    pic.add(rect(x2, w / 2), rect(x2 + 0.8, w / 2 - 0.8), dash(x2 + w / 4), C.curve_arrow(x2 + w / 2 - 1.5, y + 14, x2 + 1.8, y + 14, 3))
     pic.add(rect(x3, w / 4))
     for a in (28, 53.0):
-        pic.add(C.arrow(a + 1, y + 10, a + 9, y + 10, w=0.9, hs=3))
-    pic.add(C.text(x + w / 2, 33.4, "A4 sheet"), C.text(x3 + w / 8, 33.4, "about 5 cm"))
+        pic.add(C.arrow(a + 1, y + 8, a + 9, y + 8, w=0.9, hs=3))
+    pic.add(C.text(x + w / 2, 28.6, "A4 sheet"), C.text(x3 + w / 8, 28.6, "about 5 cm"))
     return pic
 
 
 def adult_trial():
     """the strip with its 0 and the stretch where the tips may end; no pointer, so no hint at where 4 is"""
     pic = C.Picture("adult-trial", "The paper strip with the mark 0. After 4 loads the tips must be in the green part: at least 25 mm below 0 and at least 2 cm above the end of the paper.",
-                    size=(82, 44), page=2, kind="inset", state=[], drawn=[], shows_answer=False, hides="only the two limits are drawn, not where the pointer stops")
-    k, x, w, z0 = 0.33, 28.0, 23.0, 4.4
+                    size=(82, 41), page=2, kind="inset", state=[], drawn=[], shows_answer=False, hides="only the two limits are drawn, not where the pointer stops")
+    k, x, w, z0 = 0.305, 28.0, 23.0, 4.2
     yy = lambda mm: z0 + mm * k
     end = I["len"] + TIPS[0]
     e, y1, y2 = yy(end), yy(25), yy(end - 20)
@@ -350,9 +353,9 @@ def adult_away():
     sc = C.Scene(P)
     rig(sc, 0, floor=True)
     pic = C.Picture("adult-away", "The set-up from the side. An eye looks at the pointer from in front, an arm's length away and level with it. The space under the table edge is crossed out.",
-                    size=(82, 72), page=3, kind="inset", state=ALL, shows_answer=False, hides="the empty pot: no load, no mark")
-    fr = pic.scene(sc, (4, 84), crop=((0, -170, -330), 450))
-    e, t = fr.w((0, NY - 420, TIPS[0])), fr.w((0, NY - 6, TIPS[0]))
+                    size=(82, 81), page=3, kind="inset", state=ALL, shows_answer=False, hides="the empty pot: no load, no mark")
+    fr = pic.scene(sc, (4, 80), crop=((0, -118, -325), 402), lw=0.2)
+    e, t = fr.w((0, NY - 345, TIPS[0])), fr.w((0, NY - 6, TIPS[0]))
     pic.add(C.eye(e[0], e[1], 1.3), f'<path d="M{e[0] + 7:.2f},{e[1]:.2f}H{t[0] - 1:.2f}" stroke="{C.INK}" stroke-width="0.6" stroke-dasharray="1.8 1.3"/>',
             C.text((e[0] + t[0]) / 2 + 1, e[1] - 2.2, "arm's length"))
     a = fr.w((0, 110, -330))
@@ -366,12 +369,16 @@ def step1():
     base(sc, dbook=45)
     pic = C.Picture("step-1", "Step 1: the blue hanger lies on the table and its ridge touches the table edge. The heavy book comes down onto it. The close-up from the side shows the ridge under the plate, against the edge of the table.",
                     size=S, page=4, kind="build", step=1, state=["hanger"], new=[("hanger", 1)], shows_answer=False, hides="nothing: no band yet")
-    fr = pic.scene(sc, VIEW, crop=((25, 0, 54), 142))
+    fr = pic.scene(sc, VIEW, crop=((25, 0, 59), 142))
     pic.arrow(fr, (-5, BOOK_Y, 45), (-5, BOOK_Y, 0), "hanger.tongue, where the book lies", w=1.5, hs=4.4)
     z = C.Scene(P)
+    y = BOOK_Y + 72.5
     z.put("table", at=(-420, 0, -I["t"])); z.put("hanger")
-    zf = pic.zoom(None, (33, -5, -6), 24, (71, 56), 15, sc=z, view=(0, 90), ring=False)
-    pic.pointer(zf, 46, 68, "ridge", (33, -1.5, -8.5))
+    z.put("cover", at=(0, y, 0)); z.put("pages", at=(1, y, 4)); z.put("cover", at=(0, y, 36))
+    zf = pic.zoom(None, (33, 11, 4), 30, (69.5, 43.5), 17, sc=z, view=(0, 90), ring=False)
+    pic.pointer(zf, 45, 56.5, "ridge", (33, -1.5, -8.5))
+    (x0, y0), (x1, _) = zf.w((33, 0, 6)), zf.w((33, BOOK_Y, 6))
+    pic.add(f'<path d="M{x0:.2f},{y0 + 2.6:.2f}V{y0 - 1.4:.2f}" stroke="{C.INK}" stroke-width="0.4"/>', C.dim(x0, y0, x1, y0, "").split("<rect")[0], C.text((x0 + x1) / 2, y0 - 1.8, "3 cm"))
     return pic
 
 
@@ -383,9 +390,9 @@ def step2():
                     size=S, page=4, kind="build", step=2, state=["hanger"], no_new_parts_reason="the paper strip is not a printed part", shows_answer=False, hides="nothing: an empty strip")
     fr = pic.scene(sc, VIEW, crop=((25, 0, 8), 128))
     pic.arrow(fr, (0, YF, -24), (0, YF, -78), "strip (down through the slot)", w=1.5, hs=4.4)
-    pic.pointer(fr, 14, 66, "paper strip", (-20, YF, -72))
-    zf = pic.zoom(None, (0, 2, 0), 40, (69, 53), 17.5, sc=sc, view=(52, 24), ring=False)
-    pic.pointer(zf, 47, 67, "tape", (-20, 12, 2))
+    pic.pointer(fr, 14, 54, "paper strip", (-20, YF, -64))
+    zf = pic.zoom(None, (0, 2, 0), 40, (69, 42.5), 17.5, sc=sc, view=(52, 24), ring=False)
+    pic.pointer(zf, 47, 56.5, "tape", (-20, 12, 2))
     return pic
 
 
@@ -397,12 +404,12 @@ def step3():
     pic = C.Picture("step-3", "Step 3: the top rubber band hangs round the neck of the hanger, behind the wide head. The bottom band sits in the upper hook of the pointer. Two close-ups show both places.",
                     size=S, page=4, kind="build", step=3, state=ALL, new_parts=[{"id": "pointer", "qty": 1}], shows_answer=False, hides="no pot yet, no mark")
     fr = pic.scene(sc, VIEW, crop=((46, 0, -92), 142))
-    zf = pic.zoom(fr, (0, NY, -6), 24, (46, 26), 13, view=(38, 24), ring=False)
-    pic.zoom(fr, (0, NY, t + 20), 21, (72, 53), 15.5, ring=False)
+    zf = pic.zoom(fr, (0, NY, -6), 24, (46, 20), 13, view=(38, 24), ring=False)
+    pic.zoom(fr, (0, NY, t + 20), 21, (72, 45), 15.3, ring=False)
     x, y = zf.w((0, NY, 1.5))
     pic.arrow(zf, (x, y - 8.5), (x, y), "hanger.neck (top band)")
-    pic.add(C.boxed(66, 20, "neck"), C.boxed(45, 45, "upper hook"))
-    chip(pic, 59.3, 28.5, "pointer")
+    pic.add(C.boxed(66, 14, "neck"), C.boxed(45, 37.5, "upper hook"))
+    chip(pic, 59.3, 22, "pointer")
     return pic
 
 
@@ -410,13 +417,15 @@ def step4():
     sc = C.Scene(P)
     rig(sc, 0)
     t = TIPS[0]
-    pic = C.Picture("step-4", "Step 4: the pot hangs in the lower hook of the pointer. The close-up shows a pencil drawing a line on the paper, right beside the pointer's tip. The line is called 0.",
+    pic = C.Picture("step-4", "Step 4: the pot hangs in the lower hook of the pointer. A child's hand holds the edge of the strip between finger and thumb. The close-up shows a pencil drawing a short line on the paper at the pointer's tip. The line is called 0.",
                     size=S, page=4, kind="build", step=4, state=ALL, omitted=["hanger"], new=[("pot", 1)], no_new_parts_reason="the pot is not a printed part", shows_answer=False, hides="mark 0 only")
-    fr = pic.scene(sc, VIEW, crop=((52, 0, t - 88), 150))
+    fr = pic.scene(sc, VIEW, crop=((52, 0, t - 78), 150))
     pic.arrow(fr, (0, NY, t - 98), (0, NY, t - 54), "pointer.lower hook (string of the pot)", w=1.3, hs=4)
+    hx, hy = fr.w((-SW / 2 + 1, YF, t - 32))
+    pic.add(C.hand(hx, hy, 1.0, 188, "pinch"))
     z = sc.copy()
     z.put("pencil", at=(24.6, YF - 0.6, t), tilt=[("x", 62), ("z", 52)])
-    zf = pic.zoom(fr, (20, YF, t + 1), 17, (66, 42), 21, sc=z, view=(0, 24))
+    zf = pic.zoom(fr, (20, YF, t + 1), 17, (66, 37), 21, sc=z, view=(0, 24))
     a, b, c = zf.w((I["th"] - 3.6, YF, t)), zf.w((24.6, YF, t)), zf.w((21.5, YF, t + 4.4))
     pic.add(f'<path d="M{a[0]:.2f},{a[1]:.2f}L{b[0]:.2f},{b[1]:.2f}" stroke="{C.INK}" stroke-width="0.9"/>', C.text(c[0], c[1], "0", 6))
     return pic
@@ -427,21 +436,21 @@ def pour(name, step, ml, tip, tag, alt, **k):
     sc = C.Scene(P)
     rim = tip - HANG
     string(sc, tip); pot(sc, rim, ml)
-    end = syringe(sc, (8, NY - 22, rim - 1), 5, 58)
+    end = syringe(sc, (8, NY - 22, rim - 1), 5, 66)
     pic = C.Picture(name, alt, size=T, page=5, kind="try", step=step, state=ALL, omitted=ALL, shows_answer=False, **k)
-    fr = pic.scene(sc, VIEW, crop=((24, NY, rim - 21), 166))
+    fr = pic.scene(sc, VIEW, crop=((24, NY, rim - 27), 190))
     g, c = fr.w((-47, NY, rim - 3)), fr.w(end)
-    pic.add(C.hand(g[0], g[1], 1.05, 168, "pinch", cuff=C.GROWN), C.hand(c[0] - 1, c[1] + 0.5, 1.05, 20, "pinch"), C.boxed(70, 38, tag))
+    pic.add(C.hand(g[0], g[1], 1.0, 168, "pinch", cuff=C.GROWN), C.hand(c[0] - 1, c[1] + 0.5, 1.0, 16, "pinch"), C.boxed(70, 34, tag))
     return pic
 
 
 def step5():
-    return pour("step-5", 5, 20, TIPS[1], "1 load = 40 ml", "Step 5: a grown-up's hand holds the pot still by its rim. The child's hand presses the syringe, and water runs into the pot.",
+    return pour("step-5", 5, 40, TIPS[1], "1 load = 40 ml", "Step 5: a grown-up's hand holds the pot still by its rim. The child's hand presses the syringe, and water runs into the pot.",
                 hides="only the pot is drawn, not the strip")
 
 
 def step8():
-    return pour("step-8", 8, 140, TIPS[4], "loads 3 and 4", "Step 8: loads 3 and 4 go into the pot. A grown-up's hand holds it still by its rim and the child's hand presses the syringe.",
+    return pour("step-8", 8, 160, TIPS[4], "loads 3 and 4", "Step 8: loads 3 and 4 go into the pot. A grown-up's hand holds it still by its rim and the child's hand presses the syringe.",
                 hides="only the pot is drawn; the strip and its marks are out of the picture")
 
 
@@ -451,23 +460,23 @@ def step6():
     t = TIPS[2]
     pic = C.Picture("step-6", "Step 6: the pointer has moved down. An eye looks at it from the same height. The paper has the marks 0, 1 and 2, each at the place of the pointer's tip.",
                     size=T, page=5, kind="try", step=6, state=ALL, omitted=["hanger"], shows_answer=False, hides="marks 0, 1 and 2 only")
-    fr = pic.scene(sc, (0, 24), crop=((24, 0, t + 8), 62))
+    fr = pic.scene(sc, (0, 24), crop=((24, 0, t + 12), 68))
     for n in (0, 1, 2):
-        b = mark(pic, fr, n, size=6)
-    pic.add(C.eye(78, b[1], 1.5), f'<path d="M70,{b[1]:.2f}H{b[0] + 6:.2f}" stroke="{C.INK}" stroke-width="0.6" stroke-dasharray="1.8 1.3"/>')
+        b = mark(pic, fr, n, size=5.4)
+    pic.add(C.eye(78, b[1], 1.5), f'<path d="M70,{b[1]:.2f}H{b[0] + 1.5:.2f}" stroke="{C.INK}" stroke-width="0.6" stroke-dasharray="1.8 1.3"/>', C.text((70 + b[0]) / 2 + 0.7, b[1] - 1.8, "level", 5))
     return pic
 
 
 def guess(letter, d, alt):
     """the strip's lower half: marks 0, 1, 2 and a cross at the guess"""
     pic = C.Picture("guess-" + letter, alt, size=(57, 35), page=5, kind="guess", state=[], drawn=[], shows_answer=False, hides="three guesses, drawn alike")
-    k, w, x, z0 = 0.27, 25.0, 11.0, 3.4
+    k, w, x, z0 = 0.265, 25.0, 11.0, 5.0
     pic.add(f'<path d="M{x},0.8V{z0 + (I["len"] + TIPS[0]) * k:.2f}H{x + w}V0.8" fill="{C.PAPER}" stroke="{C.INK}" stroke-width="0.5"/>')
     for n in (0, 1, 2):
         y2 = z0 + (TIPS[0] - TIPS[n]) * k
-        pic.add(f'<path d="M{x + w - 7},{y2:.2f}H{x + w}" stroke="{C.INK}" stroke-width="0.8"/>', C.text(x + w + 1.6, y2 + 1.5, str(n), 4.2, anchor="start", weight=800))
+        pic.add(f'<path d="M{x + w - 7},{y2:.2f}H{x + w}" stroke="{C.INK}" stroke-width="0.8"/>', C.text(x + w - 3.6, y2 - 0.7, str(n), C.LAB, weight=800) if n != 1 else "")
     y = z0 + d * k
-    pic.add(C.cross(x + w - 4, y, 4.4), C.text(x + w + 7.5, y + 1.9, "4?", 5.4, anchor="start", weight=800))
+    pic.add(C.cross(x + w - 4, y, 4.4), C.text(x + w + 3, y + 1.9, "4?", 5.4, anchor="start", weight=800))
     pic.add(C.arrow(x + 5, z0, x + 5, y2, w=1.0, hs=3.2, colour="#8a929c"), C.arrow(x + 12, y2, x + 12, y, w=1.2, hs=min(3.6, (y - y2) * 0.7)))
     return pic
 
@@ -479,13 +488,13 @@ def step9():
     string(sc, t); pot(sc, rim)
     pic = C.Picture("step-9", "Step 9: the pot is empty and dry again. A tennis ball, the mystery thing, goes into it.",
                     size=T, page=5, kind="try", step=9, state=ALL, omitted=ALL, shows_answer=False, hides="only the pot is drawn, no strip")
-    fr = pic.scene(sc, VIEW, crop=((24, NY, rim - 3), 166))
+    fr = pic.scene(sc, VIEW, crop=((24, NY, rim - 1), 178))
     x, y = fr.w((0, NY, rim + 42))
     r = 33 * fr.s
     c = f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r:.2f}"'
     pic.add(c + ' fill="#cddc4b"/>', f'<path d="M{x + r * 0.5:.2f},{y - r * 0.87:.2f}A{r:.2f},{r:.2f} 0 0 1 {x - r * 0.5:.2f},{y + r * 0.87:.2f}A{r * 1.25:.2f},{r * 1.25:.2f} 0 0 0 {x + r * 0.5:.2f},{y - r * 0.87:.2f}Z" fill="#b4c437"/>',
             f'<path d="M{x - r * 0.95:.2f},{y - r * 0.3:.2f}Q{x:.2f},{y - r * 0.2:.2f} {x + r * 0.2:.2f},{y - r * 0.98:.2f}M{x - r * 0.3:.2f},{y + r * 0.95:.2f}Q{x:.2f},{y + r * 0.2:.2f} {x + r * 0.98:.2f},{y + r * 0.2:.2f}" fill="none" stroke="#ffffff" stroke-width="0.9"/>',
-            c + f' fill="none" stroke="{C.INK}" stroke-width="0.45"/>', C.boxed(70, 12, "mystery thing"), C.leader(70 - 15.5, 12, x + r * 0.8, y - r * 0.1), C.boxed(70, 33, "empty, dry pot"))
+            c + f' fill="none" stroke="{C.INK}" stroke-width="0.45"/>', C.boxed(70, 10, "mystery thing"), C.leader(70 - 15.5, 10, x + r * 0.8, y - r * 0.1), C.boxed(70, 31, "empty, dry pot"))
     pic.arrow(fr, (0, NY, rim + 6), (0, NY, rim - 62), "pot (mystery thing goes in)", w=1.5, hs=4.4)
     return pic
 
@@ -497,25 +506,25 @@ def science():
     t = TIPS[2]
     chain(sc, t); pointer(sc, t); string(sc, t)
     pic = C.Picture("science", "The pointer between the rubber bands and the string of the pot. An arrow up: the bands pull up. An arrow down, just as long: the pot pulls down.",
-                    size=(63, 30), page=6, kind="science", state=ALL, omitted=["hanger"], shows_answer=True)
-    fr = pic.scene(sc, (0, 24), crop=((21, NY, t), 66))
+                    size=(63, 24), page=6, kind="science", state=ALL, omitted=["hanger"], shows_answer=True)
+    fr = pic.scene(sc, (0, 24), crop=((32, NY, t), 66))
     y = fr.w((0, NY, t))[1]
-    pic.add(C.arrow(30, y - 1.2, 30, 2.4, w=1.8, hs=4.4), C.arrow(30, y + 1.2, 30, 27.6, w=1.8, hs=4.4), C.text(33, 9.6, "bands pull up", anchor="start"), C.text(33, 23, "pot pulls down", anchor="start"))
+    pic.add(C.arrow(28.5, y - 1.2, 28.5, 1.8, w=1.8, hs=4.4), C.arrow(28.5, y + 1.2, 28.5, 22.2, w=1.8, hs=4.4), C.text(32, 7.6, "bands pull up", anchor="start"), C.text(32, 19.2, "pot pulls down", anchor="start"))
     return pic
 
 
 def answer():
     pic = C.Picture("answer", "The scale three times: with the empty pot, with 2 loads and with 4 loads. With 2 loads the pointer stops at mark 2. With 4 loads the bands are much longer and the pointer stops at mark 4, about twice as far below 0.",
-                    size=(107, 82), page=6, kind="science", state=ALL, shows_answer=True)
+                    size=(107, 73), page=6, kind="science", state=ALL, shows_answer=True)
     for x, n, t in ((14, 0, "empty pot"), (39.5, 2, "2 loads"), (77.5, 4, "4 loads")):
         sc = C.Scene(P)
         sc.put("hanger"); strip(sc, tape=False); chain(sc, TIPS[n]); pointer(sc, TIPS[n]); string(sc, TIPS[n])
-        fr = pic.scene(sc, (2, 0), region=(-60, -262, 60, 8), box=(x - 20, 9, 40, 72.5))
+        fr = pic.scene(sc, (2, 20), region=(-60, -258, 60, 6), box=(x - 20, 9, 40, 63.5))
         for m in range(0, n + 1):
-            b = mark(pic, fr, m, size=C.LAB)
+            b = mark(pic, fr, m, num=m % 2 == 0)
         pic.add(C.boxed(x, 5.6, t))
         if n:
-            y0, X = fr.w((0, YF, TIPS[0]))[1], b[0] + 5.4
+            y0, X = fr.w((0, YF, TIPS[0]))[1], b[0] + 2.6
             pic.add(C.arrow(X, y0, X, b[1], w=1.2, hs=3.6))
             for q, z in enumerate(("this far",) if n == 2 else ("about", "twice", "as far")):
                 pic.add(C.text(X + 2.6, (y0 + b[1]) / 2 + 1.4 + (q - (n > 2)) * 4.9, z, anchor="start"))
