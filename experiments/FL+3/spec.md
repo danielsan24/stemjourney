@@ -26,7 +26,7 @@ Two printed boats have the same height, the same length of wall and about the sa
 - **Idea:** a boat floats while the water it pushes aside weighs as much as the boat and its load. The round boat has more room, so it can push aside more water before its rim goes under.
 - **One thing to change:** the shape of the boat.
 - **The surprise:** many children pick the pointed boat, because real boats are pointed. A pointed shape helps a boat slip through water; it does not help it carry.
-- **9–12, go further:** put a boat on a kitchen scale, press zero and fill it to the rim with a teaspoon. Then dry it and pile up beetles on the scale until they weigh the same as that water. That number predicts what the boat carries.
+- **9–12, go further:** put a boat on a kitchen scale, press zero and fill it to the rim with a small spoon. Then dry it and pile up beetles on the scale until they weigh the same as that water. That number predicts what the boat carries.
 
 ## 2. Steps (page 3)
 1. The grown-up puts the bowl on a towel and pours in tap water, about 5 cm deep.
@@ -71,7 +71,7 @@ One plate (220 mm bed), two plates (180 mm bed). OrcaSlicer, Bambu Lab A1 profil
 | pointed boat | 1 | 103 × 37 × 12 | carries beetles |
 | beetle | 12 | Ø 32 × 4, solid | the cargo |
 
-**Needed:** tap water, about 5 cm deep (about 3 litres); a washing-up bowl or wide pot, at least 25 cm across inside; two towels; a pencil. **Nice to have:** a kitchen scale and a teaspoon (9–12). **Top-up:** none.
+**Needed:** tap water, about 5 cm deep (about 3 litres); a washing-up bowl or wide pot, at least 25 cm across inside; two towels; a pencil. **Nice to have:** a kitchen scale and a small spoon (9–12). **Top-up:** none.
 
 ## 9. Safety
 | hazard | rule |
@@ -94,7 +94,7 @@ Nothing has been printed. A bench run must confirm the counts, that the boats st
 ## 12. Changes from the prepared spec
 - **Printed boats instead of foil on moulds.** Thin foil walls can fold in under load, folds can leak and cut foil is sharp. A V hull of the planned size also needs more than a 100 mm square. Printed boats give every family the same boat.
 - **Two boats, not three.** Same height, wall length and plastic, so only the shape differs.
-- **Solid beetles, not pods with coins and salt.** No print pause, no small parts inside, nothing to leak. Loose salt by the teaspoon was weighed up: it is hard to count evenly, is lost at each sinking, makes a mess and is not safe for a toddler to eat.
+- **Solid beetles, not pods with coins and salt.** No print pause, no small parts inside, nothing to leak. Loose salt by the small spoon was weighed up: it is hard to count evenly, is lost at each sinking, makes a mess and is not safe for a toddler to eat.
 - **The foil ball is gone.** Loosely scrunched foil holds air and often floats.
 - **Water 5 cm deep, not 8 cm.** Less water to spill and to watch.
 - **Out:** story sections, adult foil cutting, cornstarch, the free-design fourth hull. Session 40 to 45 min → 20 to 30 min.

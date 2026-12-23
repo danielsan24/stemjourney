@@ -1,0 +1,339 @@
+[
+ {
+  "file": "hero.svg",
+  "min_text_pt": 11.06,
+  "page": 1,
+  "kind": "cover",
+  "parts_in_state": [
+   "round_boat",
+   "pointed_boat",
+   "beetle"
+  ],
+  "parts_drawn": [
+   "pointed_boat",
+   "round_boat",
+   "beetle"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "both boats are empty"
+ },
+ {
+  "file": "parts.svg",
+  "min_text_pt": 11.06,
+  "page": 1,
+  "kind": "bom",
+  "parts_in_state": [
+   "round_boat",
+   "pointed_boat",
+   "beetle"
+  ],
+  "parts_drawn": [
+   "pointed_boat",
+   "round_boat",
+   "beetle"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false
+ },
+ {
+  "file": "adult-fit.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "inset",
+  "parts_in_state": [
+   "round_boat",
+   "pointed_boat",
+   "beetle"
+  ],
+  "parts_drawn": [
+   "round_boat",
+   "beetle",
+   "pointed_boat"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the first layer only"
+ },
+ {
+  "file": "adult-setup.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "inset",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "no boats"
+ },
+ {
+  "file": "step-1.svg",
+  "min_text_pt": 11.06,
+  "page": 3,
+  "kind": "build",
+  "step": "1",
+  "parts_in_state": [],
+  "parts_drawn": [],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "bowl (water pours in)",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "no_new_parts_reason": "only water and a bowl",
+  "shows_answer": false,
+  "hides": "no boats yet"
+ },
+ {
+  "file": "step-2.svg",
+  "min_text_pt": 11.06,
+  "page": 3,
+  "kind": "build",
+  "step": "2",
+  "parts_in_state": [
+   "round_boat",
+   "pointed_boat"
+  ],
+  "parts_drawn": [
+   "pointed_boat",
+   "round_boat"
+  ],
+  "new_parts": [
+   {
+    "id": "pointed_boat",
+    "qty": 1
+   },
+   {
+    "id": "round_boat",
+    "qty": 1
+   }
+  ],
+  "arrows": [
+   {
+    "target": "pointed_boat.floor (set down on the water)",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "round_boat.floor (set down on the water)",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "both boats are empty"
+ },
+ {
+  "file": "step-3.svg",
+  "min_text_pt": 11.06,
+  "page": 3,
+  "kind": "try",
+  "step": "3",
+  "parts_in_state": [
+   "pointed_boat",
+   "beetle"
+  ],
+  "parts_drawn": [
+   "pointed_boat",
+   "beetle"
+  ],
+  "new_parts": [
+   {
+    "id": "beetle",
+    "qty": 2
+   }
+  ],
+  "arrows": [
+   {
+    "target": "pointed_boat.seat_2",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the first layer only"
+ },
+ {
+  "file": "step-4.svg",
+  "min_text_pt": 11.06,
+  "page": 3,
+  "kind": "try",
+  "step": "4",
+  "parts_in_state": [
+   "pointed_boat",
+   "beetle"
+  ],
+  "parts_drawn": [
+   "pointed_boat",
+   "beetle"
+  ],
+  "new_parts": [
+   {
+    "id": "beetle",
+    "qty": 2
+   }
+  ],
+  "arrows": [
+   {
+    "target": "beetle.top, second layer, right",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "four beetles, not a full boat"
+ },
+ {
+  "file": "step-5.svg",
+  "min_text_pt": 31.18,
+  "page": 3,
+  "kind": "try",
+  "step": "5",
+  "parts_in_state": [
+   "pointed_boat",
+   "beetle"
+  ],
+  "parts_drawn": [
+   "pointed_boat",
+   "beetle"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "pointed_boat.tip_right (water runs in)",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "no_new_parts_reason": "the last beetle is aboard; no new part",
+  "shows_answer": false,
+  "hides": "the pile of beetles is covered by a question mark"
+ },
+ {
+  "file": "step-6.svg",
+  "min_text_pt": 11.06,
+  "page": 3,
+  "kind": "try",
+  "step": "6",
+  "parts_in_state": [
+   "pointed_boat"
+  ],
+  "parts_drawn": [
+   "pointed_boat"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "no_new_parts_reason": "the boat is emptied",
+  "shows_answer": false,
+  "hides": "no beetles in the boat"
+ },
+ {
+  "file": "step-7.svg",
+  "min_text_pt": 11.06,
+  "page": 3,
+  "kind": "try",
+  "step": "7",
+  "parts_in_state": [
+   "round_boat",
+   "beetle"
+  ],
+  "parts_drawn": [
+   "round_boat",
+   "beetle"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "round_boat.seat_3",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "no_new_parts_reason": "the same beetles, now in the round boat",
+  "hides": "the first layer only"
+ },
+ {
+  "file": "guess-a.svg",
+  "min_text_pt": 11.06,
+  "page": 3,
+  "kind": "guess",
+  "parts_in_state": [
+   "pointed_boat"
+  ],
+  "parts_drawn": [
+   "pointed_boat"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "three guesses, drawn alike; no beetles"
+ },
+ {
+  "file": "guess-b.svg",
+  "min_text_pt": 11.06,
+  "page": 3,
+  "kind": "guess",
+  "parts_in_state": [
+   "round_boat"
+  ],
+  "parts_drawn": [
+   "round_boat"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "three guesses, drawn alike; no beetles"
+ },
+ {
+  "file": "guess-c.svg",
+  "min_text_pt": 22.68,
+  "page": 3,
+  "kind": "guess",
+  "parts_in_state": [
+   "pointed_boat",
+   "round_boat"
+  ],
+  "parts_drawn": [
+   "pointed_boat",
+   "round_boat"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "three guesses, drawn alike; no beetles"
+ },
+ {
+  "file": "science.svg",
+  "min_text_pt": 11.06,
+  "page": 4,
+  "kind": "science",
+  "parts_in_state": [
+   "round_boat",
+   "pointed_boat",
+   "beetle"
+  ],
+  "parts_drawn": [
+   "pointed_boat",
+   "beetle",
+   "round_boat"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": true
+ },
+ {
+  "file": "scale.svg",
+  "min_text_pt": 12.47,
+  "page": 4,
+  "kind": "try",
+  "parts_in_state": [
+   "round_boat"
+  ],
+  "parts_drawn": [
+   "round_boat"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": true
+ }
+]
