@@ -3,7 +3,7 @@
 
 Run from the repository root:  .venv/bin/python content/MC+2/illustrations/make_figs.py [name ...]
 Bar states: s = mm the bar has slid from its 0 stop (it moves to the left). Before page 6 the bar stands at 0, or 34 mm short
-of the stop in steps 1 and 2; the only later reading, in step 8, is covered by a "?".
+of the stop in steps 1 and 2; step 8 shows the true reading after one turn, its number covered by a "?".
 """
 import math
 import os
@@ -99,7 +99,7 @@ def ring(x, y, r, col=C.INK):
 
 
 ALL = ["board", "bar", "pin", "gear15", "handle", "knob"]
-S = (88.5, 43)                              # a step picture, two to a row
+S = (88.5, 41)                              # a step picture, two to a row
 
 
 # ---------------------------------------------------------------- page 1
@@ -150,11 +150,11 @@ def parts():
 def adult_knob():
     sc = C.Scene(P)
     h = sc.put("handle", at=(0, 0, 0), rz=180)
-    k = sc.put("knob", at=(I["kr"], 0, I["hh"] + I["bl"] + I["seat"] + 20))
-    pic = C.Picture("adult-knob", "The knob, thin peg down, goes into the small round hole of the handle.", size=(82, 38), page=2, kind="inset",
+    k = sc.put("knob", at=(I["kr"], 0, I["hh"] + I["bl"] + I["seat"] + 34))
+    pic = C.Picture("adult-knob", "The knob, thin peg down, goes into the small round hole of the handle.", size=(82, 36), page=2, kind="inset",
                     state=["handle", "knob"], shows_answer=False, hides="nothing: no bar")
     fr = pic.scene(sc, (35, -20), room=(0, 30, 0, 0))
-    pic.arrow(fr, k.pt((0, 0, -32)), (I["kr"], 0, I["hh"]), "handle.small round hole")
+    pic.arrow(fr, k.pt((0, 0, -37)), (I["kr"], 0, I["hh"]), "handle.small round hole")
     pic.pointer(fr, 68, 10, "knob", k.pt((3.9, -4.6, -10)))
     pic.pointer(fr, 66, 29, "handle", (-9, -7, I["hh"]))
     return pic
@@ -165,9 +165,8 @@ def adult_big():
     g, p = gear(sc, 30, S30)
     k = big_knob(sc, S30)
     pic = C.Picture("adult-big", "The big gear on its pin in hole 30. Its arrow points at triangle 30 and the knob stands in the gear's own hole. The bar is at 0.",
-                    size=(82, 60), page=2, kind="inset", state=["board", "bar", "pin", "gear30", "knob"], shows_answer=False, hides="the bar stands at 0")
-    fr = pic.scene(sc, VIEW, crop=((6, 30, TOP), 66))
-    pic.pointer(fr, 14, 7, "triangle 30", b.feat("start 30: middle of the base"))
+                    size=(82, 46), page=2, kind="inset", state=["board", "bar", "pin", "gear30", "knob"], shows_answer=False, hides="the bar stands at 0")
+    fr = pic.scene(sc, VIEW, crop=((6, 35, TOP), 70))
     pic.pointer(fr, 68, 9, "knob", k.pt((3, -5, -6)))
     return pic
 
@@ -223,8 +222,8 @@ def step1():
     b = sc.put("board")
     bar(sc, 34, dy=-36, dz=14)
     pic = C.Picture("step-1", "Step 1: the bar comes down onto the board, numbers up, its teeth towards 15 and 30. Two arrows go from its slot to the two guide holes.",
-                    size=S, page=4, kind="build", step=1, state=["board", "bar"], new=[("board", 1), ("bar", 1)], shows_answer=False, hides="nothing: the bar is not on the board yet")
-    fr = pic.scene(sc, VIEW, crop=((6, 0, TOP), 78))
+                    size=S, page=4, kind="build", step=1, state=["board", "bar"], new=[("board", 1), ("bar", 1)], chips_at="right", shows_answer=False, hides="nothing: the bar is not on the board yet")
+    fr = pic.scene(sc, VIEW, crop=((6, 14, TOP), 100))
     for g in ("guide left", "guide right"):
         h = b.feat(g)
         pic.arrow(fr, (h[0], h[1] - 36, TOP + 19.2), h, "board." + g)
@@ -241,7 +240,7 @@ def step2():
     pic.arrow(fr, q.pt((0, 0, -31)), h, "board.guide right (through the slot)")
     x, y = fr.w(q.pt((0, 0, 0)))
     pic.add(C.hand(x + 1.5, y + 1.0, 1.0, 30, "pinch"), C.word(75, 25, "Click!"))
-    pic.pointer(fr, 14, 38.5, "flat side", (I["gd"][0][0], I["gd"][0][1] - 2.7, TOP + I["bt"] + 1.6))
+    pic.pointer(fr, 14, 35.5, "flat side", (I["gd"][0][0], I["gd"][0][1] - 2.7, TOP + I["bt"] + 1.6))
     return pic
 
 
@@ -275,7 +274,7 @@ def step5():
     sc, b, r = base(0)
     g, p = gear(sc, 15, S15, 38)
     pic = C.Picture("step-5", "Step 5: the small gear on its pin comes down to hole 15. The close-up from above shows the white arrow of the gear pointing at triangle 15.",
-                    size=S, page=4, kind="build", step=5, state=["board", "bar", "pin", "gear15"], new=[("gear15", 1)], shows_answer=False, hides="the bar stands at 0")
+                    size=S, page=4, kind="build", step=5, state=["board", "bar", "pin", "gear15"], new=[], no_new_parts_reason="the gear and pin put together in step 4", shows_answer=False, hides="the bar stands at 0")
     fr = pic.scene(sc, VIEW, crop=((8, 19, TOP + 13), 64))
     pic.arrow(fr, p.pt((0, 0, -31)), b.feat("hole 15"), "board.hole 15")
     z = C.Scene(P)
@@ -287,18 +286,18 @@ def step5():
 def step6():
     sc, b, r = base(0)
     g, p = gear(sc, 15, S15)
-    h, k = handle(sc, S15, 26)
+    h, k = handle(sc, S15, 21)
     pic = C.Picture("step-6", "Step 6: the handle with its knob comes down onto the small gear. The key under the handle goes into the arrow of the gear.",
                     size=S, page=4, kind="build", step=6, state=ALL, new=[("handle", 1), ("knob", 1)], shows_answer=False, hides="the bar stands at 0")
-    fr = pic.scene(sc, VIEW, crop=((10, 18, TOP + 21), 58))
+    fr = pic.scene(sc, VIEW, crop=((14, 16, TOP + 27), 70))
     a = math.radians(S15)
     w = (12 * math.cos(a), 15 + 12 * math.sin(a), TOP + I["gt"])
-    pic.arrow(fr, (w[0], w[1], w[2] + 21), w, "gear15.arrow")
+    pic.arrow(fr, (w[0], w[1], w[2] + 16), w, "gear15.arrow")
     z = C.Scene(P)
     gear(z, 15, S15)
     h2 = handle(z, S15, 11)[0]
     zf = pic.zoom(None, (w[0], w[1], w[2] + 6), 13, (72, 28.5), 14, sc=z, view=(24, -62), ring=False)
-    pic.pointer(zf, 53, 39, "key", (w[0], w[1], w[2] + 8))
+    pic.pointer(zf, 53, 36, "key", (w[0], w[1], w[2] + 8))
     return pic
 
 
@@ -307,7 +306,7 @@ def step7():
     gear(sc, 15, S15)
     h, k = handle(sc, S15)
     pic = C.Picture("step-7", "Step 7: a child's hand turns the knob clockwise, once all the way round. A grown-up's hand holds the board flat at its back edge.",
-                    size=(88.5, 49), page=5, kind="try", step=7, state=ALL, shows_answer=False, hides="the bar stands at 0; no result")
+                    size=(88.5, 48), page=5, kind="try", step=7, state=ALL, shows_answer=False, hides="the bar stands at 0; no result")
     fr = pic.scene(sc, VIEW, crop=((4, 27, TOP + 6), 66))
     a0 = S15 + 180
     pic.turn(fr, h.pt((0, 0, I["hh"])), 25, a0 - 38, a0 - 285, "once round (back to the knob)", w=1.5, hs=4.6)
@@ -318,16 +317,16 @@ def step7():
 
 
 def step8():
-    sc, b, r = base(90)
+    sc, b, r = base(ONE)
     pic = C.Picture("step-8", "Step 8: an eye looks straight down at the pointer of the board and at the mark of the bar beside it. The number is covered by a question mark.",
-                    size=(88.5, 49), page=5, kind="try", step=8, state=ALL, omitted=["gear15", "handle", "knob", "pin"], shows_answer=False,
+                    size=(88.5, 48), page=5, kind="try", step=8, state=ALL, omitted=["gear15", "handle", "knob", "pin"], shows_answer=False,
                     hides="the number at the pointer is covered by a question mark; the other numbers are outside the picture")
-    fr = pic.scene(sc, (66, 0), crop=((0, -20, TOP + 3), 25))
+    fr = pic.scene(sc, (90, 0), crop=((0, -21, TOP + 3), 22))
     tip = b.feat("pointer: tip")
     x, y = fr.w((0, -24.2, TOP + 5.2))
-    n = fr.w((0, -18.2, TOP + 5.2))
-    pic.add(C.boxed(n[0], n[1] - 1.0, "?", size=8))
-    pic.add(f'<path d="M{x:.2f},14V{n[1] - 7:.2f}" stroke="{C.INK}" stroke-width="0.7" stroke-dasharray="2 1.4"/>', C.eye(x, 9, 1.7))
+    n = fr.w((90 - ONE, I["num"][3][1], TOP + 5.2))          # the number 3 stands this far left of the pointer
+    pic.add(C.boxed(n[0], n[1] + 1.0, "?", size=7.5))
+    pic.add(C.eye(x, 8, 1.7))
     pic.pointer(fr, 71, 43, "pointer", (1.2, -31, TOP))
     return pic
 

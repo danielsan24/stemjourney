@@ -63,7 +63,7 @@ Then back to 0 and steps 7 and 8 once more. **9–12:** handle and knob off; a g
 **It comes apart** the same way: handle and knob off, board tipped up, tail tips squeezed, pins out.
 
 ## 4. If it doesn't work
-Nine rows, in `contract.json` (`failure_rows`): bar stays still (small gear in hole 30), gear won't drop down, knob turns only one way, handle lifts off, knob falls out, stiff (S pins), pin loose (L pins), mark differs, crack or hard jam.
+Ten rows, in `contract.json` (`failure_rows`): guide pin won't go in (flat side), bar stays still (small gear in hole 30), gear won't drop down, knob turns only one way, handle lifts off, knob falls out, stiff (S pins), pin loose (L pins), mark differs, crack or hard jam.
 
 ## 5. Parts, checked against the CAD
 | part | name | size (mm) | from |
@@ -80,7 +80,7 @@ Nine rows, in `contract.json` (`failure_rows`): bar stays still (small gear in h
 - Travel: slot 153 − guide pins 25 apart − pin 8 = 120 mm. Gear holes 15 and 30 mm from the bar's pitch line.
 - The gear must go on its pin before the pin goes into the board: the pin's head is wider than the gear's hole.
 - The small gear has no knob hole, so it needs the handle. The big gear has its own.
-- No S/M/L of its own: MC-1's pin_S and pin_L (`fit_variants.3mf`) adjust the fits.
+- MC-1's pin_S and pin_L (`fit_variants.3mf`) adjust the fits. One variant of its own: `handle_loose`, only if the handle binds.
 - A1 mini: native fit. Nothing to change in the slicer, so no entry in `print/settings.yaml`.
 
 **Home:** nothing needed but a flat table. Nice to have: pencil, ruler, tape, marker, yoghurt pot with cling film. No top-up.
@@ -97,7 +97,7 @@ Hazards: a pinch where the gear meets the bar, between slot and pin, and under t
 
 > **The day before: printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer. Print files: the download `MC-plus-2-print`. Bed 220 mm or more: folder `bed_220mm`; A1 mini: folder `bed_180mm`; 1 plate. Stock 0.20 mm PLA profile, no brim, no supports. **Clear the prints:** peel off loose strings and any first-layer lip with your fingers, before the session. **One colour only?** Go over the numbers, marks, arrows and triangles with a marker.
 >
-> **Test fit (5 min), right after printing.** Drop the knob into the handle's small round hole. Build it once yourself with steps 1 to 7 on pages 4 and 5. Check: each guide pin clicks, one finger slides the bar from end to end, and one turn of the handle slides the bar smoothly while you hold the board flat at its back edge. **For 9–12, the big gear too:** bar to 0, handle and knob off, squeeze the gear pin's tail tips under the board and pull it out. Big gear on the pin, its arrow at triangle 30, pin into hole 30, the knob in the gear's own small round hole: half a turn is enough. Never force the bar at its end. Stiff? Use S pins. Loose? Use L pins. Both are in station 2's print pack, in `fit_variants.3mf`. Then take everything apart: the child builds it.
+> **Test fit (5 min), right after printing.** Drop the knob into the handle's small round hole. Build it once yourself with steps 1 to 7 on pages 4 and 5. Check: each guide pin clicks, one finger slides the bar from end to end, and one turn of the handle slides the bar smoothly while you hold the board flat at its back edge. **For 9–12, the big gear too:** bar to 0, handle and knob off, squeeze the gear pin's tail tips under the board and pull it out. Big gear on the pin, its arrow at triangle 30, pin into hole 30, the knob in the gear's own small round hole: half a turn is enough. Never force the bar at its end. Stiff? Use S pins. Loose? Use L pins. Both are in station 2's print pack, in `fit_variants.3mf`. **Handle tight?** Print the looser one from this card's `fit_variants.3mf`. **Key loose in the arrow?** One turn of thin tape round the key. Then take everything apart: the child builds it.
 >
 > **Set-up (2 min).** Board on a flat indoor table, its pointer nearest the child, with 40 cm clear from side to side: the bar slides out past both ends of the board. Lay out the parts, the knob already in the handle. No cups or plants beside the board.
 >
@@ -111,7 +111,7 @@ Hazards: a pinch where the gear meets the bar, between slot and pin, and under t
 >
 > **Younger children in the house (under 3):** bin a snapped tooth or any broken bit at once, and store the pins, the knob, the handle and the gears in a closed pot out of their reach. They stay away from the table while the loose pins and knob are out.
 >
-> **What to expect (model estimates).** Small gear in hole 15, one turn: the bar slides about 94 mm, a little past its mark 3. Reading 91 to 97 mm is fine. Big gear in hole 30, half a turn: about 94 mm again. The bar reaches its end at 120 mm, mark 4.
+> **What to expect (model estimates).** Small gear in hole 15, one turn: the bar slides about 94 mm, a little past its mark 3. Reading 91 to 97 mm is fine. Big gear in hole 30, half a turn: about 94 mm again, and 91 to 97 mm is fine. The bar reaches its end at 120 mm, mark 4.
 >
 > **Clean-up (3 min):** lift off the handle and knob. Tip the board up, squeeze each pin's tail tips under the board and pull it out. Put the gears, pins and knob back with station 2's parts, and the bar, board and handle with them, out of reach. Broken bits go in the bin.
 >

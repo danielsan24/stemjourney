@@ -94,6 +94,7 @@ HEAD_CLEAR = 0.45                       # free class: hole over the 12 mm pin he
 HEAD_HOLE = g.PIN_HEAD_D + HEAD_CLEAR
 KEY_SIDE = 0.20                         # key smaller than the gear's arrow by this on every side (+0.40: free class)
 KEY_L = 5.0                             # key depth in the 6 mm gear: 1 mm short of the board
+HEAD_CLEAR_LOOSE, KEY_SIDE_LOOSE = 0.60, 0.25   # handle_loose: the ready-made looser handle, printed only if the handle binds
 KEY_IN = 0.1                            # key starts this far outside the pin-head hole
 KEY_CH = 0.3                            # lead-in on the key's tip
 KNOB_R = 15.0                           # knob hole from the gear's axis
@@ -246,9 +247,9 @@ def arrow_points():
     return [(r0, -sw), (m, -sw), (m, -hw), (r1, 0), (m, hw), (m, sw), (r0, sw)]
 
 
-def key_points(side=KEY_SIDE):
+def key_points(side=KEY_SIDE, head_hole=HEAD_HOLE):
     k = ShPoly(arrow_points()).buffer(-side, join_style=2)
-    r_in = HEAD_HOLE / 2 + KEY_IN
+    r_in = head_hole / 2 + KEY_IN
     k = k.intersection(ShPoly([(r_in, -50), (50, -50), (50, 50), (r_in, 50)]))
     return list(sh_orient(k, 1.0).exterior.coords)[:-1]     # anticlockwise: its face points up, so a negative extrude goes down
 
@@ -261,16 +262,17 @@ def _hull2(xa, ra, xb, rb):
     return Pos(xa, 0) * Circle(ra) + Pos(xb, 0) * Circle(rb) + q
 
 
-def handle():
+def handle(head_clear=HEAD_CLEAR, key_side=KEY_SIDE):
     """use frame: underside on z = 0 (it lies on the gear), key pointing down, gear axis at the origin, point along +x"""
     sk = _hull2(-KNOB_R, HANDLE_KNOB_R, 0.0, HANDLE_HUB_R) + _hull2(0.0, HANDLE_HUB_R, HANDLE_TIP_X - HANDLE_TIP_R, HANDLE_TIP_R)
     h = extrude(sk, amount=HANDLE_T)
-    h -= Cylinder(radius=HEAD_HOLE / 2, height=HANDLE_T, align=MIN3)
+    head_hole = g.PIN_HEAD_D + head_clear
+    h -= Cylinder(radius=head_hole / 2, height=HANDLE_T, align=MIN3)
     h -= Pos(-KNOB_R, 0, 0) * Cylinder(radius=g.CRANK_HOLE / 2, height=HANDLE_T, align=MIN3)
     h = chamfer(h.faces().sort_by(Axis.Z)[-1].edges(), length=BED_CH)      # the top is the bed face
     h -= Pos(0, 0, HANDLE_T - ARROW_D) * extrude(
         Polygon((ARROW_R0, -ARROW_W / 2), (ARROW_R1, 0), (ARROW_R0, ARROW_W / 2), align=None), amount=2 * ARROW_D)
-    k = extrude(Polygon(*key_points(), align=None), amount=-KEY_L)
+    k = extrude(Polygon(*key_points(key_side, head_hole), align=None), amount=-KEY_L)
     k = chamfer(k.faces().sort_by(Axis.Z)[0].edges(), length=KEY_CH)
     return h + k
 
@@ -313,11 +315,11 @@ def vol(a, b):
 
 
 # ================================================================ the child's procedure, run on the outlines
-def drive(z, hole, turns, back_off=0.0):
+def drive(z, hole, turns, back_off=0.0, thin=0.0):
     """Turn a gear step by step and let its teeth push the bar (2D outlines of the printed shapes; no formula for the slide).
-    back_off: bar pushed away from the gear by the play of the slot. Returns (slide, turns done, stopped at the end)."""
-    gp = ShPoly(involute_gear_points(z, g.MODULE, backlash=g.BACKLASH, tip_relief=g.TIP_RELIEF))
-    bp = ShPoly(bar_outline())
+    back_off: bar pushed away from the gear by the play of the slot; thin: each printed surface this far inside the drawn one. Returns (slide, turns done, stopped at the end)."""
+    gp = ShPoly(involute_gear_points(z, g.MODULE, backlash=g.BACKLASH, tip_relief=g.TIP_RELIEF)).buffer(-thin)
+    bp = ShPoly(bar_outline()).buffer(-thin)
     start = START15 if z == Z_SMALL else START30
     hit = lambda gg, s: gg.intersection(sh_translate(bp, TRAVEL / 2 - s, -back_off)).area > 1e-4
     step = Z_SMALL / z              # degrees: about 0.26 mm of slide a step, less than the free gap between the teeth
@@ -497,6 +499,16 @@ def assembly_checks(P):
     assert sig < PLA_LAYER_MPA, f"key bending {sig:.1f} MPa"
     out["4 handle key: play to first touch deg, stress MPa at 10 N on the knob (assumed limit 20)"] = [slop, round(sig, 1)]
 
+    # the looser handle: goes on more easily, still drives, still strong enough
+    kl = ShPoly(key_points(KEY_SIDE_LOOSE, g.PIN_HEAD_D + HEAD_CLEAR_LOOSE))
+    assert kl.within(kp.buffer(1e-6)) and HEAD_CLEAR_LOOSE > HEAD_CLEAR
+    kr = kl.bounds
+    sig_l = fkey * KEY_L / 2 / ((kr[2] - kr[0]) * (kl.area / (kr[2] - kr[0])) ** 2 / 6)
+    assert sig_l < PLA_LAYER_MPA, f"looser handle: key bending {sig_l:.1f} MPa"
+    walls_l = [HANDLE_HUB_R - (g.PIN_HEAD_D + HEAD_CLEAR_LOOSE) / 2, 2 * (g.arrow_dims(Z_SMALL)[3] - KEY_SIDE_LOOSE)]
+    assert min(walls_l) >= 1.6
+    out["4 looser handle: walls round the head and of the key mm, stress MPa at 10 N"] = [round(walls_l[0], 2), round(walls_l[1], 2), round(sig_l, 1)]
+
     # 5 the mechanism does what the booklet says
     play = (SLOT_W - g.PIN_NOM) / 2
     m = {}
@@ -523,6 +535,20 @@ def assembly_checks(P):
         eps_c = ((ADD - away) / sn + math.sqrt(g.RA(z) ** 2 - rb ** 2) - rp * sn) / (PITCH * math.cos(PA))
         assert eps_c > 1.0, f"{z}T loses the bar: contact ratio {eps_c:.2f}"
         out[f"5 contact ratio {z}T with every play against it"] = round(eps_c, 2)
+    # every opening 0.15 mm large (TOL): each surface 0.075 inside the drawn one, every play against the mesh, per pin size
+    out["5 mesh, every opening 0.15 large, small gear: bar and gear apart mm, contact ratio, slide of one turn mm"] = loose = {}
+    for size in ("M", "L"):
+        d, th = g.PIN_D[size], TOL / 2
+        chord = d * d / 4 - g.PIN_FLAT ** 2
+        sink = lambda bore: math.sqrt(bore * bore / 4 - chord) - g.PIN_FLAT
+        # slot on the guide pin, guide pin in its hole, gear on its pin, gear pin in its hole
+        away = (SLOT_W + TOL - d) / 2 + (HOLE_LOC + TOL - d) / 2 + sink(g.PIN_NOM + g.GEAR_FREE + TOL) + sink(HOLE_LOC + TOL)
+        sn, rb = math.sin(PA), R_SMALL * math.cos(PA)
+        eps_c = ((ADD - th - away) / sn + math.sqrt((g.RA(Z_SMALL) - th) ** 2 - rb ** 2) - R_SMALL * sn) / (PITCH * math.cos(PA))
+        sl = drive(Z_SMALL, HOLE15, 1.0, away, th)[0]
+        assert 91 <= sl <= 97, f"loose print, {size} pins: slide {sl:.1f}"
+        loose[size] = [round(away, 2), round(eps_c, 2), round(sl, 1)]
+    assert loose["L"][1] > loose["M"][1]
     for k in range(5):   # the pointer stands at mark k after k x 30 mm
         assert abs(mark_x(k * NUMBER_STEP) + TRAVEL / 2 - k * NUMBER_STEP - POINTER_X) < 1e-9
     out["5 slides mm"] = {k: round(v[0], 2) for k, v in r.items()}
@@ -566,6 +592,7 @@ PRINT = {
     "board": ("board (two D-shaped guide holes, holes 15 and 30, start triangles, pointer, hollow feet)", "1",
               "face down, feet up (numbers print on the first layer)"),
     "handle": ("handle (key for the small gear's arrow, hole for the knob)", "1", "top face down, key up"),
+    "handle_loose": ("looser handle (only if the handle binds in the test fit)", "0", "top face down, key up"),
 }
 MARKS = {
     "bar": ["numbers 0 1 2 3 4 every 30 mm, 3.6 mm tall, 0.8 mm deep, on the top face", "a mark every 5 mm, 3.0 mm long, 0.8 mm wide (1.4 at a number), 0.8 mm deep; "
@@ -574,7 +601,7 @@ MARKS = {
               "pointer: triangle cut through, its tip at the bar's scale edge", "numbers 5 mm tall, 1.0 mm deep", "the two guide holes are D-shaped: flat side towards the pointer"],
     "handle": ["triangle 5.5 mm long, 0.8 mm deep, in the top, pointing at the handle's point"],
 }
-MIN_WALL = {"bar": 1.85, "board": 4.0, "handle": 1.83}
+MIN_WALL = {"bar": 1.85, "board": 4.0, "handle": 1.83, "handle_loose": 1.73}
 
 
 def features():
@@ -650,6 +677,10 @@ def write_outputs(P, res, r):
         if i not in P:
             e["reused_from"] = "MC-1"
         pj.append(e)
+    sz = handle(HEAD_CLEAR_LOOSE, KEY_SIDE_LOOSE).bounding_box().size
+    pj.append({"id": "handle_loose", "name": "looser handle", "qty": 0, "bbox_mm": [round(sz.X, 2), round(sz.Y, 2), round(sz.Z, 2)],
+               "min_wall_mm": MIN_WALL["handle_loose"], "role": "moving", "load_path": True, "small": False, "marks": MARKS["handle"],
+               "print_face": PRINT["handle_loose"][2], "variant": True, "for": "handle tight over the pin head or in the gear's arrow"})
     dump = lambda o, n: json.dump(o, open(os.path.join(HERE, n), "w", encoding="utf-8"), indent=1, ensure_ascii=False, default=str)
     dump(pj, "parts.json")
     dump(features(), "features.json")
@@ -665,7 +696,7 @@ def build():
 def print_pose(nm, p):
     if nm == "board":
         return Pos(0, BOARD_YC, TOP) * Rot(180, 0, 0) * p
-    return Pos(0, 0, HANDLE_T) * Rot(180, 0, 0) * p if nm == "handle" else p
+    return Pos(0, 0, HANDLE_T) * Rot(180, 0, 0) * p if nm.startswith("handle") else p
 
 
 if __name__ == "__main__":
@@ -673,6 +704,7 @@ if __name__ == "__main__":
     checks, slides = assembly_checks(parts)
     for n_, p_ in parts.items():
         export_part(print_pose(n_, p_), OUT, n_)
+    export_part(print_pose("handle_loose", handle(HEAD_CLEAR_LOOSE, KEY_SIDE_LOOSE)), OUT, "handle_loose")
     checks.update(mass_checks())
     write_outputs(parts, checks, slides)
     print("assembly checks: all passed")

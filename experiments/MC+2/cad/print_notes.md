@@ -7,12 +7,13 @@ The parametric source is `mc_plus_2.py` (build123d). It imports every interface 
 | bar (26 tooth spacings, slot, numbers 0 to 4 and a mark every 5 mm) | 1 | `out/bar` | 163 × 26 × 5.2 | PLA | flat, numbers up | 0.20 mm | stock (15 %) | 11.4 | 0.32 |
 | board (two D-shaped guide holes, holes 15 and 30, start triangles, pointer, hollow feet) | 1 | `out/board` | 130 × 114 × 22.8 | PLA | face down, feet up (numbers print on the first layer) | 0.20 mm | stock (15 %) | 31.4 | 0.88 |
 | handle (key for the small gear's arrow, hole for the knob) | 1 | `out/handle` | 38 × 17 × 10.0 | PLA | top face down, key up | 0.20 mm | stock (15 %) | 1.5 | 0.04 |
+| looser handle (only if the handle binds in the test fit) | 0 | `out/handle_loose` | 38 × 17 × 10.0 | PLA | top face down, key up | 0.20 mm | stock (15 %) | 1.5 | 0.04 |
 | **episode total** (1 plate, +0.15 h each) | | | | | | | | **44.3 g** (hard cap 90; design ≤ 72) | **1.39 h** (hard cap 5; design ≤ 3.6) |
 
 **Reused from MC-1, not printed here:** small gear (`gear15`) × 1, pin (`pin_M`, or the size that fitted) × 3, knob (`crank`) × 1; for the 9–12 part also the big gear (`gear30`) × 1. A family without them prints them from `dist/print/MC-1/single_parts/`: `gear15` × 1, `crank` × 1 and `pin_M` × 3 on one plate, 7.7 g, 0.69 h; with `gear30` × 1, 15.4 g, 1.06 h (slicer estimate, stock profile, Bambu Lab A1; the plate also slices for the P2S and the A1 mini; not printed).
 
 ## Estimates
-- **Slicer estimate** (`release/slicer.json`, stock profile, not printed): 39.7 g, 1.82 h for the plate. The card prints these: about 40 g, about 1.8 h.
+- **Slicer estimate** (OrcaSlicer, `release/slicer.json`, not printed): 39.7 g, 1.82 h for the plate on a Bambu Lab A1 with its stock profiles `0.20mm Standard @BBL A1` and `Generic PLA @BBL A1`. The plates also slice for the Bambu Lab P2S (`0.20mm Standard @BBL P2S`, `Generic PLA @BBL P2S`) and the A1 mini (`0.20mm Standard @BBL A1M`, `Generic PLA @BBL A1M`). The Prusa and Creality printers named below were not sliced for this card. The card prints these: about 40 g, about 1.8 h.
 - Grams and hours in the table above are a **model estimate**, not a slicer figure: `tools/check_mesh.py` and `tools/cad_check.py` (0.85 mm solid skin, 20 % infill, 8 mm³/s, plus 0.15 h for the plate). Per-part hours leave out the 0.1 h start that `check_mesh.json` adds to each part.
 - Light tier, more than 10 % under the 72 g / 3.6 h target. No shrink pass needed.
 - **Slicer settings:** the stock 0.20 mm PLA profile is enough. No brim, no supports, nothing to change, so no entry in `print/settings.yaml`.
@@ -33,12 +34,12 @@ Clearances are across the diameter or the width. The ±0.15 mm column is the pri
 | flat side of a guide pin in its D-shaped hole | location, one side | `GUIDE_FLAT` = MC-1 `PIN_FLAT` + `BOARD_LOC` / 2 | 0.10 on the flat side | +0.03 / +0.18 | turn the pin until it drops in; the pin sizes share the same flat |
 | pin click under the board | snap | MC-1 `DETENT_INTERF`, `BOARD_T` 4.0 | each tine closes 0.25 mm of 0.40; strain 0.84 % (limit 3 % along the layers) | passes at both | undone by squeezing the tail tips under the board |
 | gear on its pin | free, MC-1 unchanged | `PIN_NOM`, `GEAR_FREE` | +0.45 | +0.30 / +0.60 | pins S / M / L |
-| gear teeth on the bar's teeth | running clearance | `BACKLASH`, `RACK_THIN`, `TIP_RELIEF`, `SLOT_W` | least gap 0.12 mm; the slot lets the bar move 0.225 mm away | both parts 0.15 mm fat: the bar backs off 0.07 mm, the slot allows 0.15 | S pins give the bar more room |
-| handle's hole over the pin head | free | `HEAD_HOLE` = `PIN_HEAD_D` + `HEAD_CLEAR` | 12.45 on 12.0 = +0.45 | +0.30 / +0.60 | goes on by hand at both ends of the range; tight: export the handle again with `HEAD_CLEAR` 0.60 |
-| handle's key in the small gear's arrow | free | `KEY_SIDE` 0.20 a side, `KEY_L` 5.0 | +0.40; turns 1.4° before it pushes | +0.25 / +0.55 | goes in and drives the gear at both ends of the range; loose: one turn of thin tape round the key; tight: export the handle again with `KEY_SIDE` 0.25 |
+| gear teeth on the bar's teeth | running clearance | `BACKLASH`, `RACK_THIN`, `TIP_RELIEF`, `SLOT_W` | least gap 0.12 mm; the slot lets the bar move 0.225 mm away | −0.15 (teeth 0.15 mm fatter on both parts): the bar backs off 0.07 mm, the slot allows 0.15. +0.15 (every opening larger, every play against the mesh, M pins): bar and gear stand up to 1.18 mm further apart, contact ratio 0.76: one tooth can let go just before the next one pushes, a small jerk; one turn still slides the bar 93.5 mm. With L pins: 0.82 mm, 0.94, 93.7 mm (computed in `assembly_checks()`, not bench-tested) | bar stiff: S pins; jerky: L pins |
+| handle's hole over the pin head | free | `HEAD_HOLE` = `PIN_HEAD_D` + `HEAD_CLEAR` | 12.45 on 12.0 = +0.45 | +0.30 / +0.60 | goes on by hand at both ends of the range; tight: print `handle_loose` (+0.60) from `fit_variants.3mf` |
+| handle's key in the small gear's arrow | free | `KEY_SIDE` 0.20 a side, `KEY_L` 5.0 | +0.40; turns 1.4° before it pushes | +0.25 / +0.55 | goes in and drives the gear at both ends of the range; loose: one turn of thin tape round the key; tight: print `handle_loose` (+0.50) from `fit_variants.3mf` |
 | knob in the handle | slip (+0.25…+0.35), MC-1 unchanged | `CRANK_HOLE`, `CRANK_PEG` | 6.30 on 6.0 = +0.30 | +0.15 / +0.45 | one turn of tape round the peg, or MC-1's `crank_L` |
 
-No part holds a bought object. No new S / M / L variant: MC-1's pins adjust the fits that decide whether the bar runs.
+No part holds a bought object. MC-1's S and L pins adjust the fits that decide whether the bar runs. One variant of this card's own: `handle_loose`, with 0.60 mm over the pin head and 0.25 mm a side at the key. Its key is 1.73 mm thick and bends with about 18 MPa under the hard 10 N pull (assumed limit 20 MPa), so print it only if the normal handle binds.
 
 ## Assembly geometry (for the card's steps; checked in `assembly_checks()`)
 1. **Bar on the board**, numbers up, teeth towards holes 15 and 30, number edge towards the pointer.
@@ -63,6 +64,7 @@ No part holds a bought object. No new S / M / L variant: MC-1's pins adjust the 
 | `out/bar` | 1 |
 | `out/board` | 1 |
 | `out/handle` | 1 |
+| `out/handle_loose` | 0 (1 in `fit_variants.3mf`) |
 
 One plate on a 220 mm bed, one on a 180 mm bed. Print pack: `dist/print/MC+2/`.
 
