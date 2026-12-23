@@ -82,7 +82,7 @@ GREY, PALE = "#e3e6ea", "#eef1f4"
 BG = "#f5f7f9"
 WATER, WATER_TOP, WATER_LINE = "#8ec5ea", "#c4e2f5", "#2f6fb0"
 GLASS = "#dcebf3"
-SKIN = "#e9b98f"
+SKIN, SKIN_CHILD = "#8d5b3d", "#e9b98f"  # the grown-up's hand and the child's hand: the same pair on every card
 GROWN, CHILD = "#9cc0e4", "#a8d8b9"       # sleeve cuffs: the grown-up's hand, the child's hand
 FONT = "Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif"
 PT = 72 / 25.4
@@ -1207,10 +1207,11 @@ def cross(x, y, s=5.0, colour=CORAL):
     return "".join(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{s * q:.2f}" stroke-linecap="round"/>' for c, q in ((PAPER, 0.38), (colour, 0.2)))
 
 
-def hand(x, y, s=1.0, ang=0.0, kind="pinch", cuff=CHILD, skin=SKIN):
+def hand(x, y, s=1.0, ang=0.0, kind="pinch", cuff=CHILD, skin=None):
     """a hand cut at the wrist by a sleeve cuff (GROWN / CHILD). (x, y): the grip point; the arm goes off along `ang` (deg,
     0 = to the right, 90 = up). s = 1: about 17 mm long. pinch: thumb and finger round a knob or a pin; flat: fingers laid flat
     on an edge, thumb below; point: one finger out (or pressing)."""
+    skin = skin or (SKIN if cuff == GROWN else SKIN_CHILD)
     segs = {"pinch": [((7.5, 0.4), (12.2, 0), 6.2), ((6.0, -2.6), (2.0, -3.6), 2.5), ((2.0, -3.6), (-0.6, -1.7), 2.3),
                       ((6.0, 2.6), (1.0, 2.3), 2.6), ((7.6, -2.4), (4.2, -4.4), 2.4)],
             "flat": [((7.5, 0), (12.5, 0), 6.6), ((6.5, -3.0), (0.2, -3.5), 2.1), ((6, -1.0), (-1.4, -1.2), 2.1),

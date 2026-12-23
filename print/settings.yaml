@@ -10,6 +10,14 @@ optional_brim: [MS-1]   # print_notes.md: only if the top of the pan's bail wobb
 # `slicer`: the same settings for tools/slice_check.py, as groups; a group without `parts` is the whole episode. Print pauses are
 # not in it: they do not change grams, and a person does them.
 episodes:
+  AC+5:
+    source: print notes
+    slicer: [{parts: [tooth_long, tooth_short], infill: 100}]
+    en: ['The three teeth (tooth_long, tooth_short): 100 % infill. Light teeth stop swinging too soon.']
+    it: ['I tre denti (tooth_long, tooth_short): riempimento 100 %. Se sono leggeri smettono di oscillare troppo presto.']
+    fr: ['Les trois dents (tooth_long, tooth_short) : remplissage 100 %. Trop légères, elles arrêtent de se balancer trop tôt.']
+    es: ['Los tres dientes (tooth_long, tooth_short): relleno 100 %. Si pesan poco, dejan de balancearse demasiado pronto.']
+    de: ['Die drei Zähne (tooth_long, tooth_short): 100 % Füllung. Zu leichte Zähne hören zu früh auf zu schwingen.']
   AC-3:
     source: booklet
     slicer: []
