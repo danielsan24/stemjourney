@@ -46,7 +46,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_NAMES = {"__pycache__", ".DS_Store"}
 # experiments/<id>/ files the build does not read and no judge judges: run state written by the orchestrator
 # (steps, times, the PDF checksum) and the archived run-5 version of DY-1.
-SKIP_EXPERIMENT = (re.compile(r"^status\.json$"), re.compile(r"^superseded_[^/]*/"))
+# cad/out/ holds built meshes: git-ignored, absent in CI, so a hash that counted them made every verdict stale there
+SKIP_EXPERIMENT = (re.compile(r"^status\.json$"), re.compile(r"^superseded_[^/]*/"), re.compile(r"^cad/out/"))
 HASH_VERSION = b"stemjourney-gate-v1"
 
 # ----------------------------------------------------------------------------------------------------------------

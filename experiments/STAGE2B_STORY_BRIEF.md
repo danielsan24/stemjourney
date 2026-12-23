@@ -83,3 +83,10 @@ The Grown-up check names the print files once, as the print pack: "Print files: 
 ## Run 7 retrospective (LESSONS 78, 2026-12-10)
 
 - **Try this too is never essential.** It is always another day, or after a clock cut-off. The page-2 Plan line never counts it as essential: write "Essential: up to page N, except Try this too" or name it under "Another day:". The session sum in spec section 7 and in contract `adult_prep.plan` leaves it out, and says so. `tools/precheck.py` (group steps) FAILs a Plan whose 'Essential: up to page N' covers the Try this too page without excluding it. This applies to episodes judged after build run 7; earlier ones get a NOTE.
+
+## For a contributor in the public repository
+
+- Worked examples of a finished script: `content/DY-2/script.md` and `content/EM-2/script.md` (both age bands), `content/LO-2/script.md` (9-12 only). MC-1 and MC-3 have no script. Page images are built, not committed: `make build EP=MC-1` makes `dist/preview/MC-1/`.
+- An Optional episode: cover line "Side-quest from station N"; the map page marks the small dot with the episode's id beside that station, no circle and no trail. When it reuses another episode's parts, the page-2 path of that print pack needs `<!-- plain-ok -->` in `story.md` (else the reading check calls it a back-reference).
+- `tools/contract_check.py <id> <draft> --pages ...` checks the measured pages against the contract.
+- Heartbeat files, `PROGRESS.md` and the reply length belong to the private run: skip them.

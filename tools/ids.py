@@ -60,8 +60,8 @@ def strict_l10n_r7b(i):
 PASSED_BEFORE_R9 = L10N_PASSED_BEFORE_R7B | frozenset("BI-2 BI-3 BI-4 CH-2".split())
 
 
-def strict_r9(i):
-    return i not in PASSED_BEFORE_R9
+def strict_r9(i):   # an Optional episode has no localized edition to leave room for (HUMAN_DIRECTIVES 33)
+    return i not in PASSED_BEFORE_R9 and "+" not in i
 
 
 def topics():

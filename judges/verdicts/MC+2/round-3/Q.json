@@ -1,0 +1,40 @@
+{
+ "judge": "Q",
+ "item": "MC+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/MC+2/cad/out/preview/bar.png, experiments/MC+2/cad/out/preview/board.png, experiments/MC+2/cad/out/preview/handle.png, and dist/preview/MC+2/page-1.png to page-14.png, all 14 at page size; crops of pages 1, 2, 5, 7, 8, 9, 11 and 12 enlarged to check details.",
+  "page-2.png parts tray: board x1, bar x1, handle x1, small gear x1, big gear x1, pin x3, knob x1; matches spec.md section 8 and parts.json. Labels triangle, guide holes, pointer, teeth, slot, arrow, point, key, knob hole, flat side and tail tips all point at real features.",
+  "bar.png against page-2.png, page-7.png and page-10.png: 25 teeth on one long edge, long closed slot, numbers 0-4 with marks on the opposite edge; same silhouette and proportions. board.png (rendered feet up, print orientation) against page-7.png: use view correctly turned over; two D-shaped guide holes nearest the pointer, holes 15 and 30, triangles 15 and 30, four feet. handle.png against page-2.png and page-8.png steps 9-10: large hole, knob hole at the end opposite the point, arrow-shaped key underneath, on the point side.",
+  "page-7.png steps 1-6: feasible order (bar, two guide pins through the slot, bar right to 0, gear on the third pin before the board). The step 2 close-up shows the flat side of the head towards the pointer, as the D-shaped holes require. Step 4 ends with mark 0 at the pointer and the slot end at the left pin. Step 6 leaders go to the right holes.",
+  "page-8.png steps 7-14: step 8 shows the gear above the hole, arrow at its triangle; steps 9-11 show the key into the arrow, knob into the small hole, clockwise turn; step 13 is the reverse turn, back to 0. Step 12 shows both guide pin heads, flat sides to the pointer, and labels the real pointer.",
+  "page-9.png steps 15-22: step 20's leader ends on hole 30, with hole 15 empty in front of it; step 21 has the knob hole to the right of the arrow and step 22 has the arrow at the bar and the knob to the left, as features.json gives for +90 degrees and half a turn clockwise.",
+  "Comic and science pictures agree with the geometry: page-11.png shows the small gear in hole 30 clear of the bar at 0, and in hole 15 the pointer just past mark 3; page-12.png panel 1 has the big gear in hole 30, bar at mark 4, arrow turned about 0.64 turn; page-13.png shifts the bar by about 0.57 of its length (94 of 163 mm).",
+  "The part pictures are CAD renders (content/MC+2/illustrations/cad-*.svg, made by cadfig.py), not generic placeholders. Previews of the four reused MC-1 parts are not in this judge's input list and were not opened; those parts were checked against parts.json and features.json only."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2/illustrations/make_figs.py, step-7.svg (page 8, step 7): the gear is drawn to the right of both holes, so its arrow aims at triangle 30 along a slanted line that is not the line from hole 30. Draw it straight above the chosen hole, so the arrow has the angle it needs when the pin goes in. Step 8 already shows the right pose.",
+  "content/MC+2/illustrations/make_comic.py, panel 6 (page 5): the parts on the table leave out the three pins and the knob; add them beside the gears. The parts tray on page 2 is complete.",
+  "content/MC+2/illustrations/make_figs.py, bom.svg (page 2): the leader dot of the big gear's 'arrow' label covers the arrow's tip; end it at the arrow's edge."
+ ],
+ "judged_hash": "33210173260fede5ab6fe2ea20a83799a1124128c5c2b1ab5a9f5c501920d47e",
+ "pages_viewed": [
+  "dist/preview/MC+2/page-1.png",
+  "dist/preview/MC+2/page-2.png",
+  "dist/preview/MC+2/page-3.png",
+  "dist/preview/MC+2/page-4.png",
+  "dist/preview/MC+2/page-5.png",
+  "dist/preview/MC+2/page-6.png",
+  "dist/preview/MC+2/page-7.png",
+  "dist/preview/MC+2/page-8.png",
+  "dist/preview/MC+2/page-9.png",
+  "dist/preview/MC+2/page-10.png",
+  "dist/preview/MC+2/page-11.png",
+  "dist/preview/MC+2/page-12.png",
+  "dist/preview/MC+2/page-13.png",
+  "dist/preview/MC+2/page-14.png"
+ ],
+ "confidence": "high"
+}

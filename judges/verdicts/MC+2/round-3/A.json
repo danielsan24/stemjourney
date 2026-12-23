@@ -1,0 +1,23 @@
+{
+ "judge": "A",
+ "item": "MC+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "cad/out/: bar, board and handle each exist as .stl and .3mf. My own mesh read of all six files: watertight, one body, z = 0 on the bed, sizes equal to print_notes.md (163.4 x 25.8 x 5.2, 130 x 114 x 22.8, 38.2 x 17 x 10 mm). Meshes were already built and were not rebuilt.",
+  "tools/cad_check.py re-run with its output sent outside the repository: all three parts ok=True, no overhang islands, longest bridge 4.9 mm (handle's triangle), identical to the committed cad/check_mesh.json. Light tier: 44.3 g / 1.39 h by the volume model; print_notes.md and spec section 7 state 39.7 g / 1.82 h by slicer, not printed. No Shrink pass or Heavy print line is needed.",
+  "Walls: cad/mc_plus_2.py asserts at least 1.6 mm on the parts; assembly_checks.json gives 1.83 (handle's key), 1.85 (bar tooth tip), 4.0 (board ribs and rings). The bar's p05 of 1.21 mm is explained in print_notes.md as lands between the engraved marks.",
+  "Fits: every fit is a named parameter, with the interfaces imported from experiments/MC-1/cad/mc_1.py. Slot +0.45, board holes +0.20, handle over pin head +0.45, key +0.40, knob +0.30: all in class and still clear at -0.15 mm. MC-1 S/M/L pins adjust slot, bore and holes; tape shims the key and the knob peg. The Week 1 coupon is referenced in print_notes.md, Fits. No bought object goes in a bore; no LW-PLA, so A5.4 does not apply.",
+  "Loose end of the tooth mesh, my calculation with the model's own formulas and drive(): with M pins and openings +0.15 mm, every play against the mesh, the contact ratio is 0.82 (small gear) and 0.89 (big gear), under the 1.0 the source asserts at nominal; L pins bring it back to 1.00 and 1.07. The outline simulation still slides 93.7 mm at 1.2 mm back-off, so the mechanism works and the reading stays inside the stated 91 to 97 mm. The print notes do not state this side.",
+  "A1 mini: native fit, bar has 8.3 mm margin per side; cad/out/bed_180mm/plate_1.3mf holds all three parts inside 174.2 x 145.8 mm, no brim. print/compatibility.md records the bed and a stock PLA profile for each printer, and print_notes.md names the same profiles.",
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png and page-14.png. Page 1 and 2 print about 1.8 h and about 40 g (slicer estimate); page 2 names the 220 mm and 180 mm plates; pages 2, 3, 8 and 10 give the S and L pin remedy."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MC+2/cad/print_notes.md, Fits table, row 'gear teeth on the bar's teeth': the +/-0.15 column covers only the fat side. Add the loose side: 'openings 0.15 mm wide with M pins: the teeth can have up to about 1.2 mm of play and contact ratio 0.82; use L pins (1.00)', and add L pins to the row's adjustable feature.",
+  "experiments/MC+2/cad/print_notes.md, Estimates, slicer line: name the printer and process profile that was sliced; it says only 'stock profile'.",
+  "experiments/MC+2/cad/print_notes.md, Fits table, rows for the handle's hole and key: the tight remedy is a new export from the source, which a family without the CAD setup cannot do. Both fits clear at -0.15 mm, so this is polish; a ready looser handle file would remove it."
+ ],
+ "judged_hash": "33210173260fede5ab6fe2ea20a83799a1124128c5c2b1ab5a9f5c501920d47e",
+ "confidence": "high"
+}

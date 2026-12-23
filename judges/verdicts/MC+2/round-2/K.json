@@ -1,0 +1,20 @@
+{"judge": "K", "item": "MC+2", "round": 2, "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/MC+2/page-1.png to page-14.png (all 14); experiments/MC+2/cad/out/preview/bar.png, board.png, handle.png. Existing build judged, not rebuilt (as dispatched). No other verdict, log or history was read.",
+  "K5.1 met. One turn slides the bar about 94 mm, read at a pointer on marks every 5 mm; expected.md rates it clear against every wrong guess (ratio 13 to 40) and the wrong-hole result clear (37.6). The only marginal reading ('a little past' mark 3, 1.9) is not needed: the 6-8 answer and the story need only 'more than 2, less than 4'. Model estimates, not bench-tested.",
+  "Success is stated: page 3 'What to expect' gives 94 mm, 91 to 97 mm as fine, the still bar in hole 30, and mark 4 for the big gear; page 8 gives the child's own checks (handle's point back at its triangle, read from straight above, the same mark twice).",
+  "K5.2 met. assembly_checks.json: every fit stays free at -0.15 mm; the 120 mm travel holds one small-gear turn; contact ratio 1.01 and 1.07 with all play against the mesh (thin, but above 1). S/M/L pins adjust the slot and the board holes (page 2 Sizes, page 3, page 8 Help).",
+  "The most sensitive step, dropping the gear between the bar's teeth (within about 1 degree, print_notes.md), has a visible symptom and a usable recovery wherever it occurs: pages 2, 8, 9, 10 and 13, 'Do not push... turn it a tiny bit left and right until it drops in. Then push the pin'.",
+  "Other failures have symptom and recovery: guide pin wrong way round (page 7), bar stays still, knob turns only one way, handle lifts off, knob falls out, stiff, wobbling, cracked or jammed (page 8 Help), mark differs, big gear stops early (page 10). The light unheld board tips at about 0.5 N; page 3 and each turning page have the grown-up hold its back edge.",
+  "The wrong hole is a designed scientific surprise, separate from apparatus failure, with its way back on page 8.",
+  "K5.3 met: 5 + 2 + 35 + 3 = 45 min (cap 45) and 5 + 2 + 45 + 3 = 55 min (cap 60); no margin for 6-8, but the 5 min test fit is done the day before.",
+  "Not a 5: the handle's fit has no recovery in the booklet, and the test fit does not say how to take the clicked pin out before the big gear (see non_blocking). Both are unlikely to stop a session: the handle fits at both ends of the tolerance range, and the pin removal is described on pages 3, 8 and 9."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2 booklet page 8, Help, 'The handle lifts off?': add the print_notes.md remedy for a loose key, e.g. 'Key too loose? A grown-up wraps one turn of thin tape round it.'",
+  "content/MC+2 booklet page 3, 'Test fit, the big gear': before 'then do the same with the big gear', add 'Lift off the handle and knob, tip the board up, squeeze the pin's tail tips and pull the pin out.'",
+  "content/MC+2 booklet page 9, 'Row 1: one turn.': a child who tried hole 30 last still has the small gear there; add 'Small gear back in hole 15 first, or use the mark you read there.'"
+ ],
+ "judged_hash": "2b96ae7afa9c60b847770d875f62638adf0f533698c01830e3eeba85aa42d4cd",
+ "confidence": "med"}

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **MC+2 Turn It, Slide It**, the first Optional episode, passed the English panel (F5 L5 H5, every other judge 4). It was built from this repository alone, as a test of the contributor route; English only.
+- Fixed on the way: `make new-episode` (a syntax error since 0.1.0), the gate's hash counted git-ignored meshes (every new episode's verdicts would have been stale in CI), the CAD commands demanded a finished booklet, the pre-check did not know Optional episodes. New: `tools/contract_check.py`, block syntax in `design/BOOKLET_TEMPLATE.md`, contributor notes in every stage brief, a gate test that compiles every tool.
+
 ## 0.2.1 — print settings in the downloads, a first-try path
 
 - Print downloads: the read-me (five languages) and `HOW_TO_PRINT.md` now name the slicer settings an episode needs (15 episodes, `print/settings.yaml`). Before, only the booklet or the CAD notes named them. DY-5's read-me lists the PLA files to print, not the plates that mix two filaments. Print downloads from 0.1.0 and 0.2.0 lack them: download again before you print.

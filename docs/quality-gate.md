@@ -12,7 +12,7 @@ The judges in this project are AI models following the written rubrics in `judge
   example the `locales/_first_pass/` file a locale build leaves behind). Commit before you run the gate.
 - **Judged files** of a booklet (`.venv/bin/python -I tools/gate.py files <id> [--locale L]`):
   - every file under `content/<id>/` (story, script, premise, illustrations and their generators);
-  - every file under `experiments/<id>/` (spec, contract, page plan, expected result and model, top-ups, CAD sources, `cad/print_notes.md` and the check outputs), except `status.json` (run state: steps, times, a PDF checksum) and `superseded_*/` (an archived earlier version);
+  - every file under `experiments/<id>/` (spec, contract, page plan, expected result and model, top-ups, CAD sources, `cad/print_notes.md` and the check outputs), except `status.json` (run state: steps, times, a PDF checksum) `superseded_*/` (an archived earlier version) and `cad/out/` (built meshes, not in the repository);
   - for a locale, also the language file `locales/<lang>/<id>.yaml`, the locale's overrides `locales/<locale>/<id>.yaml` when the locale differs from its language (en-US), and the bilingual layout `locales/bilingual/<id>.yaml` for a bilingual edition.
   `__pycache__` and `.DS_Store` are never counted. A locale's set includes the English files, so an English fix also changes every edition of that episode.
 - **Shared files**: templates, tools, `design/` (style assets, story bible), the glossary, `locales/<lang>/shared.yaml`, `locales/locales.yaml`, `SAFETY.md` and its translations, and anything else the build reads that is not an episode's own. They are not in a per-booklet set. A change to one is covered by the unchanged-proof below.

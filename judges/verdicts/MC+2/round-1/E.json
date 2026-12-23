@@ -1,0 +1,30 @@
+{
+ "judge": "E",
+ "item": "MC+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png. Also read content/MC+2/story.md, dist/pdf-a4/MC+2.pdf (14 pages; text sampled on pages 4 and 10), design/GUIDANCE.md, design/STORY_BIBLE.md, design/comparison_set.md, design/BOOKLET_TEMPLATE.md (lines on names, word caps and Optional episodes).",
+  "E5.1 met: the cupboard bolt must slide more than 2 and less than 4 snail-lengths (page 4 panel 3) and both gears fit (panel 4), so the choice needs the measured slide. Page 10 'The cupboard' asks the child to decide from their own mark; page 12 panel 17 rejects the big gear (it reaches 4) and panel 18 opens the cupboard with the small gear. Remove the story and the 2-to-4 test has no purpose.",
+  "E5.2 met: the story.md front matter has a reading_check per block and a reading_qualitative list (new words and where first shown, prior knowledge, task).",
+  "E5.3 met as recorded by the project check: 6-8 page totals are 11 to 60 story words (page 4 is exactly 60), longest 6-8 sentence 12 words, bubbles 8 words or fewer; 9-12 at most 158 words on page 9, longest sentence 16; FK at most 2.3 (6-8) and 5.3 (9-12). The tool leaves the tiles, choice cards and some boxes out of the page totals; each 6-8 block is at or under 60. I took these counts from the front matter and did not run the tool again.",
+  "E5.4 met: the children decide throughout: Pia picks hole 30, Teo finds the gap ('They don't touch!'), Mira measures 94 mm, Pia tells her to keep the wrong 60 (page 11). Ines only asks ('What do you hope?', 'What do you think will happen?'). No 'genius' language.",
+  "E5.5 met: real humour that belongs to these characters: 'The gear lost its teeth. Like me!' (page 4), 'Mira, Coil is holding still.' (page 5), 'The gear is only waving!' (page 11), the biscuits running gag from page 4 to page 12. The Next Pull is specific: 'Can turning only one way do that?' while Coil rides up and down (page 12 panel 20).",
+  "E-names passes: Who's who strip on page 2 has all five characters; Signora Ines is named on page 4, Coil, Mira, Teo and Pia by panel 8 on page 5, the limit design/BOOKLET_TEMPLATE.md sets for a 14-page booklet (judges/JUDGES.md says page 4, the 12-page case).",
+  "E1.3 not triggered: names, traits and lines match design/STORY_BIBLE.md, and nothing resembles the comparison set.",
+  "Why not 5: two sentences would make a reader stop. Page 4 panel 2 'The knob must turn once, then locks.' is ungrammatical and carries the rule that makes exactly one turn matter. On page 10 'Compare the first two numbers in your Evidence' points at the guess and the small-gear result, but the 15-teeth comparison needs small gear 1 turn and big gear half a turn. No 3-anchor criterion is reached."
+ ],
+ "blocking_fixes": [
+  "content/MC+2/illustrations/make_comic.py, panel 2 caption (page 4): replace 'The knob must turn once, then locks.' with 'The knob turns only once. Then it stops.' (8 words; page 4 is at the 60-word cap, so also cut one word on that page, e.g. panel 1 caption 'The cupboard won't open.'). Make the same change in content/MC+2/script.md.",
+  "content/MC+2/story.md, page 10, 9-12 Logbook, last line (and its source in content/MC+2/script.md): replace 'Compare the first two numbers in your Evidence. What do the teeth tell you?' with 'Compare small gear, 1 turn, with big gear, ½ turn. What do the teeth tell you?'. As printed, the first two numbers are the guess and the small-gear result, so the child is sent to the wrong pair."
+ ],
+ "non_blocking": [
+  "content/MC+2/story.md page 13, Why it works 9-12: 'The slide is the number of teeth that go past times 6.28 mm' reads as 'go past times'. Try 'Count the teeth that go past. Multiply by 6.28 mm.'",
+  "content/MC+2/story.md page 13, 6-8 line: 'slides the bar equally far' is stiff; 'One turn of the small gear slides the bar the same distance.' is plainer (12 words).",
+  "Page 12 panel 18: Mira's 'More than 2. Less than 4!' repeats the rule and not the evidence. 'Just past 3! That fits!' would let the measured result open the cupboard.",
+  "Page 12 panel 19: 'An old microscope stand!' never says what a microscope is for; the page 14 tile could add 'It makes tiny things look big.'",
+  "Page 13 Try this too, 9-12 bubble carries a 'grown-up reads' label, while the front matter says 9-12 reads alone: remove the label or align the note."
+ ],
+ "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "confidence": "high"
+}

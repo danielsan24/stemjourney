@@ -106,7 +106,7 @@ Every side-quest is within the 90 g / 5 h hard cap and, after one recorded shrin
 | side-quest | branches from | title | bands | difficulty |
 |---|---|---|---|---|
 | MC+1 | MC-1 | The Click-Click Crane | 6-8,9-12 | 2 |
-| MC+2 | MC-1 | Turn It, Slide It | 6-8,9-12 | 1 |
+| MC+2 | MC-1 | Turn It, Slide It | 6-8,9-12 | 2 |
 | MC+3 | MC-1 | The Screw That Turns a Wheel | 9-12 | 2 |
 | MC+4 | MC-1 | Two Wheels, Two Speeds | 9-12 | 3 |
 | MC+5 | MC-1 | The Floating Tower | 6-8,9-12 | 2 |

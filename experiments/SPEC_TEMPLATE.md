@@ -94,3 +94,4 @@ For each of the 14 pages (`tools/booklet_format.py <id>`; plan: `design/BOOKLET_
 ## 15. What depends on what
 For each CAD dimension, count or name that a sentence or a picture relies on: the quantity and every place that uses it. A later change to the quantity must visit every place in this list.
 
+<!-- Judges read this file. Never write in it (or in contract.json) which judge or round asked for a change: say what is true and why. The history belongs in the pull request. -->

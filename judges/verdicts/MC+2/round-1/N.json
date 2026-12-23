@@ -1,0 +1,29 @@
+{
+ "judge": "N",
+ "item": "MC+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png. The existing build was judged; it was not rebuilt (PDF and page images are newer than story.md).",
+  "N3.1 reached (prep list missing items and a time), page 2, 'Printed for this booklet': a family without the gears is told to print them from dist/print/MC-1/ 'about 18 g more', but gets no print time and no file names. experiments/MC+2/cad/print_notes.md has the list (single_parts/gear15, gear30, crank x1, pin_M x3), and spec section 4 supports this entry route. That adult has to search a pack that holds more than is needed, and cannot plan the printing. The lowest criterion sets the score.",
+  "N5.2 partly met, pages 3 and 8: 'let it surprise them' and 'What does the gear touch?' apply only if the child picks hole 30 at step 6. Nothing tells the helper not to steer the choice, or what to do when the child picks hole 15 first. Page 3 calls hole 30 'the planned surprise', and spec section 2 makes the hole the 6-8 variable, but no page then invites a try in hole 30; the child meets that contrast only in the page 11 comic.",
+  "N5.1 met, page 3 'Ask, don't tell': 'Why do you think so?', 'What did you see that changed your mind?', a link back to two touching gears, and a next-day question.",
+  "N5.2 otherwise strong: 'do not take over', 'The child explains first, before you read page 11'; pages 7 and 8 say when the grown-up steps in ('Any step too hard? A grown-up does it. You say where and which way.'). Page 10 stops the reader before the answer.",
+  "N5.3 for a family that has the gears: page 2 gives print 1.8 h, test fit 5 min, set-up 2 min, session 35 or 45 min, clean-up 3 min, the essential part and a pause after step 6.",
+  "N5.4 met, pages 2 and 3: test fit, clear table, roles, named parts to inspect, pinch point, 'Stop if' with actions, storage from under-3s, clean-up. No water is used.",
+  "N5.5 largely met: failure recoveries on pages 7, 8 and 10; expected values with an accepted range and a retry on page 3; parts labelled on page 2."
+ ],
+ "blocking_fixes": [
+  "content/MC+2/story.md, page 2, paragraph 'Printed for this booklet': replace 'No gears yet? Print them from the gear station's print pack, `dist/print/MC-1/` (about 18 g more, model estimate).' with 'No gears yet? Print these from `dist/print/MC-1/single_parts/`: gear15 ×1, gear30 ×1, crank (the knob) ×1, pin_M ×3 (about 18 g and about __ h more, model estimate).' Fill in the hours from MC-1's print notes for these six parts; do not guess them.",
+  "content/MC+2/story.md, page 3, 'Ask, don't tell': after 'At the guess, ask: \"Why do you think so?\"' add 'At step 6, do not say which hole works. If the child picks hole 15 first, ask after step 14: \"What would happen in hole 30?\" Let them guess, then try it.' Keep every safety line of the page unchanged."
+ ],
+ "non_blocking": [
+  "content/MC+2/story.md, page 2, 'Plan': add 'Ages 6–8: skip page 9.' Only the page 9 title says (9–12), and that page also carries a 'grown-up reads' badge.",
+  "content/MC+2/story.md, page 3, 'Ask, don't tell': add page numbers to the prompts ('At the guess (page 6)', 'After the last try (page 10)'); they come at the end of a dense page, far from where they are used.",
+  "content/MC+2/story.md, page 2, 'The day before': name the filament and settings from print_notes.md: 'PLA, the standard 0.20 mm profile, no supports.'",
+  "content/MC+2/story.md, page 2, 'Clear the prints': explain 'first-layer lip' in plain words, for example 'the thin edge that spread out at the bottom'.",
+  "content/MC+2/story.md, page 2, 'Plan': for 9–12, also name a pause after step 14, before the gears are swapped."
+ ],
+ "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "confidence": "med"
+}

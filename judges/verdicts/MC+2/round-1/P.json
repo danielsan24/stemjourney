@@ -1,0 +1,28 @@
+{
+ "judge": "P",
+ "item": "MC+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png (all 14). Text of dist/pdf-a4/MC+2.pdf opened (14 pages).",
+  "P5.5 not met, P3.1 reached (sets the score): the label is difficulty 1 in all places (spec front matter, premise header, booklet page 1, release/INDEX.md, design/JOURNEY.md section 5, content/map/stations.yaml, experiments/selection.json), but the rubric's rule is 1 = no new skill or device beyond the prerequisites, 2 = one new. Against the MC-1 spec, the toothed bar on guide pins with its keyed handle is a new device, and reading a pointer against a scale is a new skill; experiments/MC+2/spec.md section 3 itself says 'Reading a pointer against a printed scale is new here' and still keeps 1. MC-1 only counts arrow returns. The conservative anchor applies.",
+  "P5.2 mostly met: branch point MC-1 is in spec sections 1 and 4, the premise and INDEX; booklet page 1 says 'uses the gears, pins and knob of the gear station (station 2)' and page 2 lists the reused parts and how to print them if missing. Recaps: snail-length on page 5 panel 5, 'Two gears that touch turn opposite ways' on page 5 panel 7, pins and arrows re-taught in steps 2-8 and 15-22. All parts come from MC-1 or this print; no part or device from a later or another Optional episode.",
+  "P5.2 gap: page 9 Row 1 (9-12) says 'Do it three times, each from 0. Write the middle number.' The middle value of three is introduced in FL-1, week 8 (design/JOURNEY.md skills thread; design/GUIDANCE.md section 4), after the MC-1 branch point in week 2. The booklet does not say how to find it. The episode still runs, so P1.1 is not reached.",
+  "P5.3 met: 6-8 picks a picture (page 6), chooses hole 15 or 30, turns, reads one number, draws or points at the pointer (page 10), read aloud, steps 1-14. 9-12 writes a number with a reason (page 6), fills a four-row guess/measure table with a row of their own (page 9, steps 15-22) and writes claim, evidence and reasoning (page 10). These differ in kind.",
+  "Session caps met: 35 min (6-8) and 45 min (9-12) in spec, premise, INDEX and pages 1-2; with preparation and tidying 45 and 55 min (spec section 7), under 45 and 60. Page 2 gives a pause point after step 6 and moves Try this too and page 14 to another day.",
+  "P5.1 met: cover says 'Side-quest from station 2'; the 36-episode Core route is complete without it (JOURNEY section 4); the map mark is a small dot off the trail; no wording treats a missed week as failure.",
+  "P5.4 mostly met: the premise gives print time, grams, test fit, session and materials; INDEX gives session, 'to buy: none' and links, but no print time or MC-1 part reuse for this row (a set-wide column choice)."
+ ],
+ "blocking_fixes": [
+  "experiments/MC+2/spec.md, front matter and section 3 'Difficulty' bullet: set difficulty: 2 and replace the bullet with the reason (new beyond MC-1: the toothed bar with its handle, read at a pointer). Carry the same 2 to content/MC+2/premise.md (header line), content/MC+2/story.md front matter, content/MC+2/illustrations/facts.svg through its generator (page 1: 'difficulty 2', two filled dots), content/map/stations.yaml, experiments/selection.json and design/JOURNEY.md section 5, then regenerate release/INDEX.md.",
+  "content/MC+2/story.md, page 9, Row 1: the middle value is not taught before FL-1. Replace 'Write the middle number.' with 'Put the three numbers in order, smallest first. Write the one in the middle.'"
+ ],
+ "non_blocking": [
+  "content/MC+2/story.md page 8, end of Try it: add '6-8: now go to page 10.' so a 6-8 family does not start the 9-12 steps 15-22 on page 9.",
+  "content/MC+2/story.md page 2, 'No gears yet?': add the extra print time beside 'about 18 g more', and name the pieces to print (small gear, big gear, 3 pins, knob).",
+  "content/MC+2/story.md page 2, Plan: add 'This is an optional side-quest: skip it or do it any week after station 2.'",
+  "release/INDEX.md (tools/build_index.py, set-wide): a print-time column and a 'reuses parts of' note for Optional rows would let a family choose before opening the premise."
+ ],
+ "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "confidence": "med"
+}

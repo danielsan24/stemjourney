@@ -1,0 +1,23 @@
+{
+ "judge": "M",
+ "item": "MC+2",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png; enlarged crops of pages 9, 11 and 14.",
+  "M3.1, page 13, Why it works, right-hand caption (6-8): 'Teeth touching? One turn from 0 always slides the bar equally far.' No gear is named, in the words or in the picture above it (two bars only). Read as written it is false for this apparatus: one turn of the big gear needs 30 x 6.28 = 188.5 mm and runs the bar into its 120 mm stop, as page 12 has just shown ('The big gear goes too far!'). spec.md section 1 states the true form: 'for every whole turn of the same gear'. 'Always' without the gear can seed 'gear size does not matter'. The picture suggests a repeat with the same gear, so the lapse is small, but the lower anchor applies when unsure; a one-line fix corrects it.",
+  "Numbers checked: pi x 2 = 6.283 mm; 15 x 6.28 = 94.2 mm; pi x 30 = 94.2 mm (page 11 'once round it, where the teeth meet'); 30 teeth, half a turn = 15 teeth = 94.2 mm; stop 153 - 25 - 8 = 120 mm = mark 4, at 0.64 turn ('about two thirds', page 3). Page 9: two short marks past 1 = 40 mm, correct. All correct, SI units used.",
+  "M5.4: page 3 labels the results 'model estimates', gives 91 to 97 mm as fine and says what to do outside it; pages 8 and 10 treat a different mark as a result. expected.md agrees (93.2 to 94.3 mm; 'a little past' marginal, not relied on by the 6-8 answer). Not bench-tested, and not claimed to be.",
+  "M5.1, M5.2: the mechanism is tooth pushing tooth, with slot and pins guiding the bar (pages 11, 13): correct, no intention in the explanation. 'Slide, bar!' and 'only waving' (page 11) are playful speech.",
+  "Arrows checked: clockwise gear above the bar moves it left (pages 11, 13); half turn from triangle 30 leaves the arrow at the bar (page 9, step 22); touching gears turn opposite ways (page 5, matches Mira's example on page 10); microscope, car, train and greenhouse pictures move the right way (pages 12, 14). Page 13 ghost bars are shifted about 94 mm at the bar's own scale.",
+  "Page 14: real-world links are true (rack steering, rack railway, microscope focus, greenhouse vents). Gate gap measures about 7 tooth pitches between the neighbouring teeth, so 6 missing teeth is right."
+ ],
+ "blocking_fixes": [
+  "content/MC+2/story.md, page 13, 'The science of the sliding bar', caption under sci-same.svg (and its source in content/MC+2/script.md, and the verbatim sentence in experiments/MC+2/spec.md section 13): replace 'Teeth touching? One turn from 0 always slides the bar equally far.' with 'Small gear touching? One turn from 0 always slides the bar equally far.'"
+ ],
+ "non_blocking": [
+  "content/MC+2/story.md, page 10, 9-12 Logbook, Evidence: 'Big gear, 1 turn: ___ mm' records 120 mm for a turn that stops at about two thirds. Suggest 'Big gear, until it stops: ___ mm', so 120 mm is not taken as the slide of a whole turn."
+ ],
+ "judged_hash": "2b96ae7afa9c60b847770d875f62638adf0f533698c01830e3eeba85aa42d4cd",
+ "confidence": "med"
+}
