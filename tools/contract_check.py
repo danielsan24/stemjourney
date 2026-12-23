@@ -16,6 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import booklet_format as BF  # noqa: E402  (which pages are the Grown-up check: 2-3, or 2 on a card)
 import ids as IDS  # noqa: E402
 
 
@@ -48,25 +49,27 @@ def check(i, draft=None, numbers=None):
                 bad.append(f"part {p.get('id')} is not among {src}'s parts: {', '.join(sorted(have)) or 'none'}")
     own = " ".join([g.get("guess") or "" for g in K.get("guesses") or []] + [(K.get("recall") or {}).get("sentence") or ""]
                    + [s.get("text") or "" for s in K.get("science_statements") or [] if isinstance(s, dict)])
-    pages = {}
+    pages, AP = {}, BF.pages(i, "adult")
+    LAB = BF.label(i, "adult")
     if draft:
         if numbers and len(numbers) != len(re.findall(r"^\+\+\+\s*page\b", open(draft, encoding="utf-8").read(), flags=re.M)):
             sys.exit(f"--pages names {len(numbers)} pages, {draft} has another number of `+++ page` lines")
         chunks = re.split(r"^\+\+\+\s*page\b([^\n]*)\n", open(draft, encoding="utf-8").read(), flags=re.M)[1:]
         for k in range(0, len(chunks), 2):
             pages[numbers[k // 2] if numbers else k // 2 + 1] = clean(chunks[k + 1])
-        adult = " ".join(t for n, t in pages.items() if n in (2, 3))
-        steps = " ".join(t for n, t in pages.items() if n not in (2, 3))
+        adult = " ".join(t for n, t in pages.items() if n in AP)
+        steps = " ".join(t for n, t in pages.items() if n not in AP)
         for r in K.get("required_lines") or []:
             want = r["page"] if isinstance(r.get("page"), list) else [r.get("page")]
-            texts = [adult if n in (2, 3) else pages[n] for n in want if n in pages]
+            texts = [adult if n in AP else pages[n] for n in want if n in pages]
             if len(texts) == len(want) and not any(re.search(r["regex"], t) for t in texts):
                 bad.append(f"required line {r.get('id')!r} is not on page {'/'.join(map(str, want))}")
-        bad += [f"adult prep {r.get('id')!r} is not on pages 2-3" for r in K.get("adult_prep") or [] if not re.search(r["regex"], adult)]
+        bad += [f"adult prep {r.get('id')!r} is not on {LAB}" for r in K.get("adult_prep") or [] if not re.search(r["regex"], adult)]
         bad += [f"no help line for {r.get('id') or r.get('name')!r}" for r in (K.get("failure_rows") or []) + (K.get("variants") or [])
                 if r.get("fix_regex") and not re.search(r["fix_regex"], steps + " " + adult)]
-        bad += [f"part {p.get('name')!r} is not named on pages 2-3" for p in K.get("parts") or [] if p.get("name") and p["name"] not in adult]
-        before = {n: t for n, t in pages.items() if n not in (2, 3)}
+        bad += [f"part {p.get('name')!r} is not named on {'page 1' if BF.is_card(i) else LAB}" for p in K.get("parts") or []
+                if p.get("name") and p["name"] not in (pages.get(1, "") if BF.is_card(i) else adult)]
+        before = {n: t for n, t in pages.items() if n not in AP}
         res = ans.get("reveal_page")
         bad += [f"answer leak on page {n}: {re.search(t, x).group(0)!r}" for t in tokens for n, x in before.items()
                 if (not isinstance(res, int) or n < res) and re.search(t, x)]

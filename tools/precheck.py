@@ -250,7 +250,7 @@ def main():
             if not re.search(rl["regex"], txt):
                 say("FAIL", "required", f"required line '{rl['id']}' is not on page {p} ({rl.get('why', '')}); never cut it for space: trim optional blocks")
         plan = K.get("page_plan", {})
-        if not plan:
+        if not plan and not CARD:
             say("WARN", "required", "contract has no page_plan (required / optional blocks per page)")
         # 2026-11-27 retro R1 (LESSONS 16, 19): page 2 against judge F's page-2 checklist (F13, F16, F17)
         if R1:
