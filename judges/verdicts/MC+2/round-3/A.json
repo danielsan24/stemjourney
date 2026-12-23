@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "MC+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Format: tools/booklet_format.py MC+2 = 6-page card; criteria on comic, characters, map and activity page not applied. No LW-PLA part, so A5.4 does not apply. No printed part holds a bought object, so the +0.15 mm bore allowance does not apply.",
+  "A5.1: editable source experiments/MC+2/cad/mc_plus_2.py plus .stl and .3mf of bar, board, handle and handle_loose in cad/out/. I loaded all of them: every STL is watertight, one body, and its .3mf has the same volume.",
+  "Mesh check: I ran tools/cad_check.py with the arguments of make cad-check, output to a scratch file (exit 0, all ok=True), identical to cad/check_mesh.json. No overhang islands; longest bridge 4.9 mm (handle) and 3.0 mm (board); longest part 163.36 mm (limit 170). Total 44.3 g / 1.39 h by the model, 39.7 g / 1.82 h in release/slicer.json: light tier, no shrink pass needed.",
+  "Walls, cad/assembly_checks.json section 2: bar tooth tip 1.85, bar slot to tooth roots 4.28, board rings and ribs 4.0, handle round the pin head 2.28, handle key 1.83 (handle_loose 1.73) mm, all above 1.6. The bar's 1.21 mm p05 is explained in cad/print_notes.md 'Mesh checks' as lands between engraved strokes, not walls.",
+  "Viewed as images: cad/out/preview/bar.png, board.png, handle.png, handle_loose.png and dist/preview/MC+2/page-2.png. The board prints face down with four hollow feet up, the handle top down with its key up, the bar flat: no supports needed in these orientations.",
+  "A5.2/A5.3 fits: named parameters in mc_plus_2.py (SLOT_W, HOLE_LOC, GUIDE_FLAT, HEAD_CLEAR, KEY_SIDE), interfaces imported from MC-1. Nominal values are in class: slot +0.45, board holes +0.20, pin head +0.45, key +0.40, knob +0.30. At -0.15 the smallest diametral clearance is +0.05 (board holes), at +0.15 the fits stay assembled. Adjustments: S/M/L pins, handle_loose, tape; the Week 1 coupon is referenced in cad/print_notes.md 'Fits', and page 2 of the card gives the matching test fit.",
+  "Mesh at +0.15 on every opening: contact ratio 0.76 with M pins and 0.94 with L pins (assembly_checks.json section 5). One turn still slides the bar 93.5 to 93.7 mm, inside the card's 91 to 97 mm, so it works with a small jerk; disclosed in cad/print_notes.md as computed, not bench-tested.",
+  "Printers: print/compatibility.md records a verified bed and a stock PLA profile for the four target printers and the A1 mini; cad/print_notes.md 'Printer compatibility' names the same profiles and says the Prusa and Creality printers were not sliced. The record in release/slicer.json names only the A1.",
+  "A1 mini: native fit stated in spec.md section 5 and print_notes.md. cad/out/bed_180mm/plates.json holds one plate with bar, board and handle; it lies within 174.2 x 145.8 mm, clear of the 156-180 x 152-180 corner. Page 2 names the folders bed_220mm and bed_180mm."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MC+2/cad/print_notes.md, 'Estimates': the sentence that the plates also slice for the P2S and the A1 mini has no stored record: release/slicer.json names only the A1, and cad/check_mesh.json and cad/out/bed_180mm/plates.json say \"sliced\": false. Record those two runs (printer, process, result), or say in the sentence that no record is kept.",
+  "experiments/MC+2/cad/print_notes.md, 'Fits', row 'gear teeth on the bar's teeth': with every opening 0.15 mm large even L pins leave a contact ratio of 0.94, so 'jerky: L pins' reduces the jerk and may not remove it. Add to that row: 'a slight jerk can remain; the reading is still right'."
+ ],
+ "judged_hash": "cd8f7ad66d0657ee12234bb6c943086dc781535fca866cf378e72f7430c4dca5",
+ "confidence": "high"
+}

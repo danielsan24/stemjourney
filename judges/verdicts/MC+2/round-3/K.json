@@ -1,0 +1,19 @@
+{"judge": "K", "item": "MC+2", "round": 3, "score": 4,
+ "evidence": [
+  "Images viewed: all 6 pages of dist/pdf-a4/MC+2.pdf rendered to PNG, and experiments/MC+2/cad/out/preview/bar.png, board.png, handle.png, handle_loose.png.",
+  "K5.1, effect: page 5 asks for a coarse guess (not as far as 1 / between 1 and 2 / further than 2). expected.md puts the result at 93.8 mm: ratio 17.0 against the 60 mm mark ('clear'), in the 60-120 mm range in 100 % of 5000 simulated homes. 'A little past mark 3' is only marginal (1.9), and the guess does not depend on it. These are model estimates, not a bench test.",
+  "K5.1, success is visible: page 4 step 2 and step 5 'Click', step 3 'The pointer shows 0' with an enlarged view; page 5 step 7 'The handle points at 15 again', step 8 reading at the pointer from straight above; page 6 shows the end position with an enlarged pointer. Page 2 gives the adult 91 to 97 mm as fine and 120 mm as the end.",
+  "K5.2, fits: print_notes.md lists nominal and -0.15/+0.15 mm for every joint; S/M/L pins adjust slot, board holes and gear bore, handle_loose the head and key, tape the knob peg and the key. Page 2 gives the test fit right after printing with the symptom for each (stiff: S; loose or the bar jerks: L; handle tight; key loose). At the loose end with M pins the contact ratio is 0.76 but one turn still gives 93.5 mm (computed, not bench-tested).",
+  "K5.2, the sensitive step: the gear drops in only within about 1 degree (print_notes.md, Assembly geometry 4). The booklet gives the start position (bar at 0, arrow at triangle 15) and the recovery 'Teeth on teeth? Do not push... turn it a tiny bit left and right until it drops in' on page 4 beside the steps, in the page 5 help box and on page 6. No unstated technique remains. The D-shaped guide holes (board.png) stop the pins going in the wrong way round, with a recovery on pages 4 and 5.",
+  "K5.2, recoveries on page 5: guide pin won't go in, bar stays still (key out of the arrow, or hole 30), gear won't drop, knob turns only one way, handle lifts off, knob falls out, pin wobbles or bar stiff, mark differs, crack or hard jam. Each starts from something the child sees or feels. The tipping board (about 0.5 N, print_notes.md) is met by the adult's hand on the back edge, on pages 3, 4, 5 and 6 and in the drawings.",
+  "K5.3, burden: page 1 states 20 min (6-8) and 35 min (9-12); set-up 2 min and clean-up 3 min on page 3, test fit 5 min on page 2, done the day before. Nothing from home is needed. Spec section 7 breaks the session down; all are estimates.",
+  "9-12 extension, page 6: the swap is written in order, the bar goes back to 0, the end of the half turn is visible ('the arrow points at the bar'), and half a turn stops at 94 mm, before the 120 mm end stop (0.64 turn).",
+  "Independence: a directory listing showed the file names of earlier verdicts; none was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2/story.md, page 5 'If it doesn't work': the jerky bar (loose end of the tolerance range) is named only in the adult's test fit on page 2. The row 'A pin wobbles or lifts out? A grown-up swaps in L pins.' could read 'A pin wobbles or lifts out, or the bar jerks? A grown-up swaps in L pins.'",
+  "content/MC+2/story.md, page 2 'Test fit (5 min)': the time covers a full build, the big-gear swap and taking apart; it is tight for a first build. '5 min; about 10 with the big gear' would be safer (an estimate, not timed)."
+ ],
+ "judged_hash": "cd8f7ad66d0657ee12234bb6c943086dc781535fca866cf378e72f7430c4dca5",
+ "confidence": "med"}

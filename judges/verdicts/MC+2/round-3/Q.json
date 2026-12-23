@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "MC+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MC+2/cad/out/preview/bar.png, experiments/MC+2/cad/out/preview/board.png, experiments/MC+2/cad/out/preview/handle.png, experiments/MC+2/cad/out/preview/handle_loose.png; dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png. Figures were judged on the page PNGs; enlarged crops of the same PNGs were used only to confirm small details. Card format: 6 pages, no comic criteria applied.",
+  "Q5.1, page-1.png parts picture and list: board x1, bar x1, handle x1, small gear x1, pins x3 (two over the guide holes, the third in the small gear), knob x1, big gear x1 for 9-12. The counts match spec.md section 5 and cad/parts.json; no invented part and none missing. handle_loose.png is a fit variant (quantity 0), rightly named only in the test-fit text on page-2.png.",
+  "Q5.1, bar.png against page-1.png, page-4.png steps 1-3 and page-6.png: long slot, teeth on one long side only, scale on the other, plain ends, numbers 0 to 4 with short marks between: same silhouette and proportions.",
+  "Q5.1, board.png against page-1.png and page-4.png: the preview shows the print orientation (feet up, so the top view is mirrored). Turned over as in cad/print_notes.md, triangle 15 is on the left, triangle 30 at the back, the pointer at the front, and holes 15 and 30 are in line behind the two guide holes. Every board picture shows this layout and none is mirrored.",
+  "Q5.1, handle.png against page-2.png (knob inset) and page-4.png step 6: pointed end, large head hole, small knob hole at the other end, key under the pointed side. In use the key points down, as drawn; the print orientation is key up.",
+  "Q5.3, page-4.png steps 1-6: bar, two guide pins with flat sides to the reader (matches the D-shaped holes in board.png), bar right to 0, gear on its pin before the pin enters hole 15 (the head is wider than the bore), then handle and knob. The order is feasible, and each step's part chips agree with the parts added.",
+  "Q5.3, page-5.png step 7 and page-6.png: the arrow is clockwise seen from above and the bar moves left, which is right for a gear behind the bar. Step 8 and the answer picture put the pointer between mark 3 and the next short mark, nearer the next one, consistent with 94 mm; the handle points at 15 again after one turn.",
+  "Q5.2, callouts: 'flat side' and 'key' (page-4.png), 'pointer' (page-5.png), 'bar tooth' and 'gear tooth' (page-6.png), 'knob' and 'handle' (page-2.png) and pinch points 1 teeth, 2 slot, 3 handle (page-3.png) all touch the named feature. The tail-tip arrows on page-3.png press across the split of the gear pin, seen from below.",
+  "Q5.2 polish, page-2.png and page-6.png big-gear pictures: the big gear's teeth cover part of the cut-through triangle 30, the feature its arrow must be aimed at. The number 30, the white arrow and the visible part of the triangle still identify it, and an adult or a 9-12 reader does this step with the text, so it is minor; it keeps the score at 4.",
+  "Q5.5: the figures are drawn by content/MC+2/illustrations/make_figs.py from the CAD solids of mc_plus_2.py and mc_1.py, so a CAD change carries into them when regenerated; design/style/assets.svg was only searched for ids and its first 80 ids are characters.",
+  "Limit: the MC-1 parts (small gear, big gear, pin, knob) have no preview among the listed inputs; they were checked against parts.json sizes, the spec and the CAD interface in mc_plus_2.py, not against a render.",
+  "Independence: a folder listing showed that round-1 and round-2 verdict files exist; none was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2/illustrations/make_figs.py, big-gear (page 6) and adult-big (page 2): add a small round close-up from straight above, like the one in step 5, showing the big gear's white arrow pointing at the whole of triangle 30."
+ ],
+ "judged_hash": "cd8f7ad66d0657ee12234bb6c943086dc781535fca866cf378e72f7430c4dca5",
+ "pages_viewed": [
+  "dist/preview/MC+2/page-1.png",
+  "dist/preview/MC+2/page-2.png",
+  "dist/preview/MC+2/page-3.png",
+  "dist/preview/MC+2/page-4.png",
+  "dist/preview/MC+2/page-5.png",
+  "dist/preview/MC+2/page-6.png"
+ ],
+ "confidence": "high"
+}

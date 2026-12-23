@@ -1,0 +1,67 @@
+{
+ "judge": "L",
+ "item": "MC+2",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Images viewed: dist/preview/MC+2/page-1.png to page-6.png; experiments/MC+2/cad/out/preview/bar.png, board.png, handle.png, handle_loose.png.",
+  "L1, L2, L11: no adapted element found. experiments/MC+2/spec.md section 9 names the one source candidate, CAND-126 'Educational Gear Examples 1' (printables.com/model/1425715), as not fetched, licence not verified and treated as not allowed; front matter says licence_provenance: redesign-from-concept. research/url_ledger.csv line 1134 has the same URL, 'not fetched - seed, cited only'. With nothing adapted, no per-file attribution line or NOTICE.md row is needed.",
+  "L3, L9: experiments/MC+2/cad/mc_plus_2.py (header: 'Original design, Apache-2.0'; 'no outside geometry, no outside number') builds the bar, board and handle from primitives and named parameters; it imports the shared interfaces from experiments/MC-1/cad/mc_1.py and imports no outside mesh. The bar is a generic straight-sided 20 degree, module-2 rack. cad/print_notes.md 'Licence' records the licence for the card's parts; gear15, gear30, pin_M and crank are marked as reused from MC-1. The parametric source is tracked by git beside the notes, so the release is not mesh-only.",
+  "L3, L7: content/MC+2/illustrations/make_figs.py draws the 21 SVGs from the project's own CAD through tools/cadfig.py. A search of the SVGs found no <image>, data:image, base64, @font-face or remote link except the SVG namespace; dist/pdf-a4/MC+2.pdf holds no raster image. Pages 1-6 show no third-party character, logo, mascot, panel or instruction sheet, and no quotation from an outside work.",
+  "L4: no reference to 'quarantine' in experiments/MC+2/ or content/MC+2/.",
+  "L5, L6: the only product name in the booklet is 'A1 mini' on page 2, 'Print' part of the Grown-up check, as a factual bed-size reference. Bambu Lab, Prusa, Creality and OrcaSlicer appear in cad/print_notes.md as printer or slicer compatibility; the A1 mini source URL is in cad/check_mesh.json. No brand in the title, child-facing text, pictures or file names, and nothing implies endorsement.",
+  "L8: the card has no characters (pages 1-6 show only two anonymous hands and an eye icon). design/STORY_BIBLE.md section 8 has the distinctiveness table with every row DISTINCT and a reason, and sections 8.1-8.2 keep dated provenance; design/comparison_set.md is present.",
+  "L10 (repository-run item, checked as far as the inputs allow): LICENSE is Apache-2.0; NOTICE.md exists, scopes third-party items and discloses the open system-font question. The PDF embeds subsets of Avenir Next, Menlo and Arial, all families named there.",
+  "Limits: the candidate's web page was not opened, so originality rests on the CAD source and the declared provenance, not on a side-by-side comparison. The card's print pack was not inspected (not an input)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "cd8f7ad66d0657ee12234bb6c943086dc781535fca866cf378e72f7430c4dca5",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}
