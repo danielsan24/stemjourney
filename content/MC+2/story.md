@@ -73,7 +73,7 @@ Drop the knob into the handle's small round hole.
 
 Build it once yourself with steps 1 to 7 on pages 4 and 5. Check: each guide pin clicks, one finger slides the bar from end to end, and one turn of the handle slides the bar smoothly while you hold the board flat at its back edge.
 
-Stiff? Use S pins. Loose? Use L pins. Both are in station 2's print pack, in `fit_variants.3mf`. **Handle tight?** Print the looser one from this card's `fit_variants.3mf`. **Key loose in the arrow?** One turn of thin tape round the key.
+Stiff? Use S pins. Loose, or the bar jerks? Use L pins. Swap the two guide pins for the bar, the third pin for the gear. Both sizes are in station 2's `fit_variants.3mf`. **Handle tight?** Print the looser one from this card's `fit_variants.3mf`. **Key loose in the arrow?** One turn of thin tape round the key.
 
 **For 9–12, the big gear too:** bar to 0, handle and knob off, squeeze the gear pin's tail tips under the board and pull it out. Big gear on the pin, its arrow at triangle 30, pin into hole 30, the knob in the gear's own small round hole: half a turn is enough. Never force the bar at its end.
 
@@ -85,7 +85,7 @@ Then take everything apart: the child builds it.
 
 **Check before every session:** look over the bar's teeth and thin ends, both gears' teeth, the pins' split tips, the handle's key, the knob's peg and the board round its holes. If a piece has cracked or snapped off, bin the small piece straight away and reprint the part.
 
-**What to expect (model estimates).** Small gear in hole 15, one turn: the bar slides about 94 mm, a little past its mark 3. Reading 91 to 97 mm is fine. Big gear in hole 30, half a turn: about 94 mm again, and 91 to 97 mm is fine. The bar reaches its end at 120 mm, mark 4.
+**What to expect (model estimates).** Small gear in hole 15, one turn: the bar slides about 94 mm, a little past its mark 3. Big gear in hole 30, half a turn: about 94 mm again. Reading 91 to 97 mm is fine for both. The bar reaches its end at 120 mm, mark 4.
 
 **Test objects:** every part is 30 mm or longer. Nothing small goes on the bar: no coins, beads or marbles.
 
@@ -244,16 +244,27 @@ Put the gears, pins and knob back with station 2's parts, and the bar, board and
 </div>
 </div>
 
-**Again!** Turn back until the pointer shows 0. Turn once more and read. Is it the same mark?
+<div class="two" markdown="1">
+<div markdown="1">
+
+**Hard to turn?** Use two fingers. Or say which way and when to stop, and a grown-up turns.
+
+</div>
+<div markdown="1">
+
+**Again!** Turn back until the pointer shows 0. Turn once more and read. Same mark?
+
+</div>
+</div>
 
 ::: fix If it doesn't work
 - **A guide pin won't go in?** Do not push harder. Turn its flat side towards you. Turn it a tiny bit left and right until it drops in. Then push. No hand under the hole.
-- **The bar stays still?** The small gear is in hole 30: it does not touch the bar. Lift off the handle with its knob. A grown-up tips the board up and squeezes the pin's tail tips. You pull the pin out. Slide the bar to 0. Push the pin into hole 15. No hand under the hole.
+- **The bar stays still?** Does the gear turn? No: put the handle's key in the arrow. Yes: is it in hole 30? There it misses the bar. Lift off the handle. A grown-up tips the board up and squeezes the pin's tail tips. Pull it out. Slide the bar to 0. Push the pin into hole 15. No hand under the hole.
 - **The gear won't drop down?** Slide the bar to 0. Point the arrow at the triangle. **Teeth on teeth? Do not push.** Put two fingertips on top of the gear. Turn it a tiny bit left and right until it drops in. Then push the pin. No hand under the hole. The big gear only fits hole 30.
 - **The knob turns only one way?** The bar is at its end. Never force it: turn the other way.
 - **The handle lifts off?** Put its key back in the arrow. Press lightly on the knob as you turn.
 - **The knob falls out?** Put it back. Too loose? A grown-up wraps one turn of tape round its peg.
-- **Bar or gear stiff?** A grown-up swaps in S pins. **A pin wobbles or lifts out?** Use L pins.
+- **A pin wobbles or lifts out?** A grown-up swaps in L pins. **Bar or gear stiff?** S pins.
 - **The mark is a bit different each time?** Start at 0, turn slowly, stop at the triangle.
 - **Something cracks, or the bar jams hard?** Stop: hands off. Tell your grown-up. The grown-up takes the knob out and puts the part away, out of reach. A new part is printed before the next session, never during it.
 :::
@@ -266,8 +277,6 @@ Put the gears, pins and knob back with station 2's parts, and the bar, board and
 
 ![](illustrations/answer.svg)
 
-One turn slides the bar about 94 mm, a little past 3. The numbers are 3 cm apart.
-
 ::: why Why it works
 <div class="two pic66" markdown="1">
 <div markdown="1">
@@ -277,9 +286,11 @@ One turn slides the bar about 94 mm, a little past 3. The numbers are 3 cm apart
 </div>
 <div markdown="1">
 
+One turn: about 94 mm, a little past 3.
+
 Each gear tooth pushes one bar tooth along. The slot and pins keep the bar straight.
 
-Start at 0 and turn the small gear once. The bar always slides equally far.
+Start at 0 and turn the small gear once. The bar always slides about equally far.
 
 </div>
 </div>
@@ -287,6 +298,8 @@ Start at 0 and turn the small gear once. The bar always slides equally far.
 
 ::: grown-up Trying again, or going further?
 A grown-up stays with you **and holds the board flat at its back edge while you push a pin and while you turn.** No hand under the hole. **Turn by the knob, slowly. Fingers stay off the teeth and out of the slot. When the bar stops, stop turning: never force it.** Keep the table clear on both sides: the bar slides out past the board.
+
+**Teeth on teeth? Do not push.** Put two fingertips on top of the gear. Turn it a tiny bit left and right until it drops in. Then push the pin. **Hard to push or hard to turn?** A <span class="nb">grown-up</span> does that step.
 
 **Something cracks, or the bar jams hard?** Stop: hands off. Tell your grown-up. The <span class="nb">grown-up</span> takes the knob out and puts the part away, out of reach. A new part is printed before the next session, never during it.
 :::
@@ -303,17 +316,15 @@ A grown-up stays with you **and holds the board flat at its back edge while you 
 </div>
 <div markdown="1">
 
-**Swap.** Handle and knob off. A grown-up tips the board up and squeezes the pin's tail tips. Pull it out. Put the big gear on the pin, number up. Bar to 0. Arrow at triangle 30: pin into hole 30. Knob in the gear's round hole.
-
-**Teeth on teeth? Do not push.** Put two fingertips on top of the gear. Turn it a tiny bit left and right until it drops in. Then push the pin. **Hard to push or hard to turn?** A grown-up does that step.
-
-</div>
-</div>
+**Swap.** Take off the handle and knob. A grown-up tips the board up and squeezes the gear pin's tail tips. Pull it out. Take the small gear off. Put the big gear on the pin, number up. Slide the bar to 0. Turn the arrow to triangle 30. Push the pin into hole 30. Put the knob in the gear's round hole.
 
 **Count teeth.** Small gear: ____. Big gear: ____. **Guess** for half a turn: ____ mm.
 
+</div>
+</div>
+
 **Turn half round, clockwise:** the arrow points at the bar. Number 1 is 30 mm, 2 is 60, 3 is 90. Each short mark is 5 mm more. I measured: ____ mm.
 
-**Why?** Half of 30 teeth is 15 teeth. The same 15 teeth go past both times: about 94 mm.
+**Why?** Both gears have teeth the same distance apart. Half of 30 teeth is 15 teeth. The same 15 teeth go past both times: about 94 mm.
 
 </div>

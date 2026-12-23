@@ -29,7 +29,7 @@ Then LOOK at it: .venv/bin/python tools/render.py png <svg> --out scratch/XX+1/s
 PARTS      Parts(id).add(name, shape or callable, colour, marks=, decals=, id=, label=). A callable is run only when the
            CAD file, any project module it imported, or the callable's own code changed. marks: what is inked, a number
            (up-facing faces at that own z) or ("-y", value) / ("+x", value) ... (faces with that normal at that value) or
-           f(normal, centre) -> bool. decals: [(points, colour)] flat shapes laid on a face, e.g. a white arrow over a cut-through.
+           f(normal, centre) -> bool. halo=C.PAPER: a white rim round them (default none). decals: [(points, colour)] flat shapes laid on a face, e.g. a white arrow over a cut-through.
            .sub(new, of, [planes]) a piece of a part (seldom needed: hidden surfaces are exact). .features(path): features.json.
            Bought things: C.cylinder, C.cup, C.block, C.turned give simple solids; add them with id=None (not a printed part).
 SCENE      sc.put(name, at=(x,y,z), rz=deg, tilt=[("x",deg),...], colour=, ghost=, see=, layer=, cut=) -> Item.
@@ -290,10 +290,11 @@ class Parts:
         return self._cached("num." + name, (VERSION, _code_key(fn)), fn)
 
     # ---- parts
-    def add(self, name, shape, colour=GREY, marks=(), decals=(), id="", label=None, tol=0.05, ang=0.2):
-        """id="" -> the name itself is the contract's part id; id=None -> a bought thing, not listed in figures.json"""
+    def add(self, name, shape, colour=GREY, marks=(), decals=(), id="", label=None, tol=0.05, ang=0.2, halo=None):
+        """id="" -> the name itself is the contract's part id; id=None -> a bought thing, not listed in figures.json.
+        halo: a colour (C.PAPER) for a thin rim round the inked marks, so that they stay clear on a dark part in greyscale"""
         self.defs[name] = dict(shape=shape, colour=colour, marks=list(marks), decals=list(decals), id=name if id == "" else id,
-                               label=label or name, tol=tol, ang=ang, planes=None, of=None)
+                               label=label or name, tol=tol, ang=ang, halo=halo, planes=None, of=None)
         self._mesh.pop(name, None)
         return name
 
@@ -770,6 +771,14 @@ class Frame:
             fills(k)
         for k in opaque:
             lines(k, lw * 0.5)
+        for k in opaque:                                          # opt-in (Parts.add halo=): a rim round the marks, on the part's own visible faces
+            rim = self.P.scene.parts.defs[items[k].name].get("halo")
+            mk = [f["v"] for f in by[k] if f["kind"] == "mark"] if rim and items[k].marks else []
+            if mk:
+                mk = union(mk)
+                r = min(0.35, 0.7 * s) / s
+                g = _and(shapely.buffer(mk, r), union([f["v"] for f in by[k]], 0.02))
+                o.append(f'<path d="{self.d(g)}" fill="{rim}" fill-rule="evenodd"/><path d="{self.d(mk)}" fill="{INK}" fill-rule="evenodd"/>')
         for ln in self.P.scene.lines:
             o.append(self._line3(*ln))
         for k in glass:

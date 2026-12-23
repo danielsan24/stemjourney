@@ -219,9 +219,9 @@
  "failure_rows": [
   {
    "id": "wrong_hole",
-   "symptom": "the gear turns and the bar stays still (the small gear went into hole 30)",
-   "recovery": "pin out, bar to 0, hole 15; no hand under the hole",
-   "fix_regex": "(?i)bar stays still\\?[\\s\\S]{0,320}hole 15"
+   "symptom": "the bar stays still: the handle's key is out of the arrow (the gear does not turn), or the small gear went into hole 30",
+   "recovery": "key in the arrow; or pin out, bar to 0, hole 15; no hand under the hole",
+   "fix_regex": "(?i)bar stays still\\?\\W*does the gear turn\\? no: put the handle's key in the arrow[\\s\\S]{0,320}hole 15"
   },
   {
    "id": "guide_pin",
@@ -261,7 +261,7 @@
   },
   {
    "id": "loose",
-   "symptom": "a pin wobbles or lifts out",
+   "symptom": "a pin wobbles or lifts out, or the bar jerks",
    "recovery": "L pins",
    "fix_regex": "(?i)wobbles or lifts out\\?[\\s\\S]{0,40}L pins"
   },
@@ -558,7 +558,7 @@
   {
    "id": "tip_board",
    "page": 6,
-   "regex": "(?i)a grown-up tips the board up and squeezes the pin's tail tips\\. pull it out\\. put the big gear",
+   "regex": "(?i)a grown-up tips the board up and squeezes the gear pin's tail tips\\. pull it out\\. take the small gear off\\. put the big gear",
    "why": "K/F"
   },
   {
@@ -620,6 +620,12 @@
    "page": 2,
    "regex": "(?i)handle tight\\?[\\s\\S]{0,40}looser one from this card's `?fit_variants\\.3mf",
    "why": "A/K: ready-made looser handle"
+  },
+  {
+   "id": "hard_to_turn_p5",
+   "page": 5,
+   "regex": "(?i)hard to turn\\?\\W*use two fingers\\. or say which way and when to stop, and a grown-up turns",
+   "why": "R"
   }
  ],
  "choice_sets": [
@@ -723,7 +729,7 @@
   },
   {
    "id": "same_turn",
-   "text": "Start at 0 and turn the small gear once. The bar always slides equally far.",
+   "text": "Start at 0 and turn the small gear once. The bar always slides about equally far.",
    "true_for": [
     "small gear, hole 15"
    ],
@@ -733,7 +739,7 @@
   },
   {
    "id": "teeth_912",
-   "text": "Half of 30 teeth is 15 teeth. The same 15 teeth go past both times: about 94 mm.",
+   "text": "Both gears have teeth the same distance apart. Half of 30 teeth is 15 teeth. The same 15 teeth go past both times: about 94 mm.",
    "true_for": [
     "small gear, 1 turn",
     "big gear, half a turn"
