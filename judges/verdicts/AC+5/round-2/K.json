@@ -1,0 +1,25 @@
+{
+ "judge": "K",
+ "item": "AC+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/pdf-a4/AC+5.pdf pages 1 to 6 (rendered from the PDF at 110 dpi) and experiments/AC+5/cad/out/preview/arch.png, bar.png, foot.png, tooth_long.png, tooth_short.png. Read: design/GUIDANCE.md (sections 1 to 7 and the start of 8), spec.md, expected.md, print_notes.md, parts.json, features.json, check_mesh.json, assembly_checks.json, ac_plus_5.py.",
+  "K5.1 met: page 5 steps 7 and 8 ask which of two teeth swings further, a comparison by eye with no measuring; page 6 states and draws success (other long tooth 'copycat!', short tooth 'a little'). Page 2 gives the grown-up numbers, labelled model estimates: about 13 mm against about 5 mm, within about 3 s, for about 5 s. expected.md: nominal ratio 4.0 (clear); over all assumed homes clear in 73 %, not visible in 2 %, 'works' in 96 %. All modelled; nobody has built it.",
+  "K5.2, main risk: stiff string (expected.md: 6.6 mm at 0.7 N mm2, 2.9 mm at 1.5). Page 1 and page 2 give a droop check with a good/bad picture before any string is cut, and pages 2 and 6 give the recovery, loops of softer string.",
+  "K5.2, sloppy build: the foot's end is the gauge for all five loops, so no measuring of loops. Page 2 accepts 5 mm of spread; the model still works with the long teeth hung 10 mm unequal. Loops 4 mm longer still leave the long tips 4.8 mm above the table (assembly_checks.json).",
+  "K5.2, fits: string openings keep at least 0.55 mm over the thickest allowed string at -0.15 mm; leg clearance is 0.05 to 0.35 mm, with a turn of tape as the adjustment (page 2 'Test fit', page 5 'The arch rocks?'). Least gap between swinging teeth is 10.6 mm in the model.",
+  "K5.2, failures: page 5 has visible symptoms and actions for a tooth off, string that does not enter the slot, an end loop off its hook, a rocking arch, a caught loop or touching bar, teeth that bump or swing to the front, and cracks or fraying. Page 6 adds 'No tooth answers, or all stop soon?' and 'The other long tooth swings only a little?'.",
+  "Technique is stated, not assumed: push until the tooth touches the arch (a physical stop sets the start), pull the finger quickly back towards you, hands off the table (page 5 step 7); knots halfway down each loop, with a close-up (page 4 step 6). A grown-up hangs loops and teeth if small hooks are hard (page 4).",
+  "K5.3 met: sessions 20 and 30 min, set-up 3, clean-up 3, under the 45 and 60 min caps; loops 10 min and dry run 10 min are declared for the day before (pages 1 to 3).",
+  "Why not 5: page 2 'Try it once' sends the grown-up straight to steps 1 to 8, but standing and taping the arch is only described on page 3 under 'on the day'. The step 3 to 6 pictures show the taped feet, so the order is recoverable; it is polish, not a hidden preparation that stops the effect."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+5/story.md, page 2 'Try it once (10 min)': before 'Then do steps 1 to 8' add 'Set up and tape the arch as on page 3.' An untaped arch tips at about 0.23 N.",
+  "content/AC+5/story.md, page 2 'Test fit': 'Tight?' ends at 'push it in straight'. Add what to do if the leg still does not go in, for example 'Still tight? Print the foot again.'",
+  "content/AC+5/story.md, page 6 row 'The other long tooth swings only a little?': add 'Still little? Do the row above.', so that this symptom also leads to the knots and the softer string."
+ ],
+ "judged_hash": "52fd82c79034c88f65084e2c13d8ac745138a2a3c37c165521aacddf76b74a99",
+ "confidence": "med"
+}
