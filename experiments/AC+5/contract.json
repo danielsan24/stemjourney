@@ -10,7 +10,7 @@
   "tokens": [
    "(?i)\\bother long tooth answered\\b",
    "(?i)\\bcopycat!",
-   "(?i)\\bno long tooth answered\\b"
+   "(?i)\\blong teeth only trembled\\b"
   ],
   "mechanism_tokens": [
    "(?i)\\bswinging time\\b",
@@ -123,6 +123,10 @@
     "qty": "4 strips for the feet; a turn round a loose leg"
    },
    {
+    "item": "scissors",
+    "qty": "1 pair, grown-up only, for the string; put away before the child comes"
+   },
+   {
     "item": "flat table",
     "qty": "1, indoors"
    }
@@ -193,23 +197,23 @@
   {
    "id": "stiff",
    "symptom": "No tooth answers, or everything stops soon",
-   "cause": "the string is too stiff or the teeth are light",
-   "recovery": "a grown-up makes five loops of softer string for next time; the teeth need 100 % infill",
-   "fix_regex": "(?i)No tooth answers[\\s\\S]{0,260}softer string"
+   "cause": "a loop is caught, a knot sits in the wrong place, the string is too stiff or the teeth are light",
+   "recovery": "same session: stop the teeth, turn each loop until its knot hangs halfway down, the bar touches nothing, push again; still not: a grown-up ties loops of softer string for next time; the teeth need 100 % infill (page 2)",
+   "fix_regex": "(?i)No tooth answers[\\s\\S]{0,60}Stop the teeth[\\s\\S]{0,260}softer string"
   },
   {
    "id": "caught",
-   "symptom": "The bar hardly moves",
-   "cause": "a loop is caught, a knot sits on a hook or on the bar, or the bar touches something",
+   "symptom": "The bar touches something, or a loop is caught",
+   "cause": "a loop is caught, a knot sits on a hook or on the bar, or the bar touches the arch (a working bar moves only about 2 mm, so its movement is no sign)",
    "recovery": "lift the bar, turn each loop until its knot hangs halfway down",
-   "fix_regex": "(?i)halfway down"
+   "fix_regex": "(?i)loop is caught\\?[\\s\\S]{0,60}halfway down"
   },
   {
    "id": "weak",
    "symptom": "The other long tooth swings only a little",
-   "cause": "the push was small",
-   "recovery": "push until the tooth touches the arch, and let go without a shove",
-   "fix_regex": "(?i)only a little\\?[\\s\\S]{0,80}touches the arch"
+   "cause": "the push was small, or the finger stayed in the way",
+   "recovery": "push until the tooth touches the arch, let go and pull the finger away quickly",
+   "fix_regex": "(?i)only a little\\?[\\s\\S]{0,80}touches the arch[\\s\\S]{0,60}finger away quickly"
   },
   {
    "id": "bump",
@@ -292,7 +296,7 @@
   {
    "id": "adult_cuts",
    "page": 2,
-   "regex": "(?i)only the grown-up cuts string\\. offcuts go in the bin at once",
+   "regex": "(?i)only the grown-up cuts string\\. offcuts go in the bin at once\\. put the scissors away, out of reach, before the child comes",
    "why": "F"
   },
   {
@@ -364,7 +368,7 @@
   {
    "id": "small_parts",
    "page": 3,
-   "regex": "(?i)under 3\\)(?=[^\\n]*stay away from the table)(?=[^\\n]*loops)(?=[^\\n]*broken bits)(?=[^\\n]*out of their reach)",
+   "regex": "(?i)under 3\\)(?=[^\\n]*stay away from the table)(?=[^\\n]*teeth)(?=[^\\n]*loops)(?=[^\\n]*broken bits)(?=[^\\n]*out of their reach)",
    "why": "F13"
   },
   {
@@ -406,7 +410,7 @@
   {
    "id": "hard",
    "page": 4,
-   "regex": "(?i)small hooks are hard\\?\\W*a grown-up hangs the loops",
+   "regex": "(?i)small hooks or slots are hard\\?\\W*a grown-up hangs the loops and the teeth",
    "why": "R"
   },
   {
@@ -537,13 +541,13 @@
   {
    "id": "clean_up",
    "when": "clean-up",
-   "regex": "(?i)count the five loops\\. everything goes in a pot"
+   "regex": "(?i)count the five loops\\. teeth and loops go in a pot"
   }
  ],
  "science_statements": [
   {
    "id": "own_time",
-   "text": "Every tooth has its own swinging time. The two long teeth have the same one.",
+   "text": "A tooth's length sets its swinging time. The two long teeth have the same one.",
    "true_for": [
     "long and long"
    ],

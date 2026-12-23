@@ -41,7 +41,7 @@ One tooth of the comb swings. Which other tooth will answer?
 
 **Printed for this card:** arch ×1, feet ×2, bar ×1, long teeth ×2, short tooth ×1. Nothing from station 15.
 
-**Needed:** about 1.5 m of thin, soft string, at most 1.5 mm thick · tape · a flat table indoors.
+**Needed:** about 1.5 m of thin, soft string, at most 1.5 mm thick · tape · scissors (grown-up only) · a flat table indoors.
 
 **Is the string soft?** Let 6 cm stick out sideways between two fingers. Its end must sink to halfway or lower.
 
@@ -77,13 +77,13 @@ Cut 5 pieces of 25 cm. Wrap one piece once round the end of a foot, snug, not ti
 
 ![](illustrations/adult-loop.svg)
 
-Laid flat, each loop is about 37 mm long; all five within 5 mm of each other is fine. Only the grown-up cuts string. Offcuts go in the bin at once.
+Laid flat, each loop is about 37 mm long; all five within 5 mm of each other is fine. Only the grown-up cuts string. Offcuts go in the bin at once. Put the scissors away, out of reach, before the child comes.
 
 ### Try it once (10 min)
 
-**Then do steps 1 to 8 on pages 4 and 5 once yourself.** The other long tooth must swing clearly within about 3 seconds. It does not? Look for a loop that is caught, a knot on a hook, on the bar or in a slot, or a bar that touches something. Still not? Make five loops of softer string. Take the comb apart again: the child builds it.
+**Then do steps 1 to 8 on pages 4 and 5 once yourself.** The other long tooth must swing clearly within about 3 seconds. It does not? Look for a loop that is caught, a knot on a hook, on the bar or in a slot, or a bar that touches something. Still not? Make five loops of softer string, and check that the teeth were printed at 100 % infill. Take the comb apart again: the child builds it.
 
-**What to expect (model estimates).** A long tooth pushed: within about 3 seconds the other long tooth swings about 13 mm to each side (6 to 18 mm is fine), for about 5 seconds. The short tooth swings about 5 mm to each side. Then the swing goes back. The short tooth pushed: the long teeth only tremble, about 2 mm. Bar held still: no other tooth answers.
+**What to expect (model estimates).** A long tooth pushed: within about 3 seconds the other long tooth swings about 13 mm to each side (6 to 18 mm is fine), for about 5 seconds. The short tooth swings about 5 mm to each side. Then the swing goes back. The short tooth pushed: the long teeth only tremble, about 2 mm. Bar held still: no other tooth answers. The push on the short tooth is smaller too; the held-bar test keeps the push the same.
 :::
 
 +++ page card adult roomy
@@ -99,7 +99,7 @@ Flat indoor table, no draught. Push the legs into the feet. Tape both ends of bo
 
 ### Together
 
-**Stay with the child for the whole session.** **You do:** print, cut and tie the string, set up and tape the arch, hang the loops if small hooks are hard. **The child does:** builds the comb, guesses, starts a tooth, watches, says or writes what they see.
+**Stay with the child for the whole session.** **You do:** print, cut and tie the string, set up and tape the arch, hang the loops and the teeth if small hooks or slots are hard. **The child does:** builds the comb, guesses, starts a tooth, watches, says or writes what they see.
 
 **String:** never round a finger, a wrist or a neck. The child gets only the five loops, never a loose piece of string. Never make the loops longer. Count five loops before and after the session.
 
@@ -111,13 +111,13 @@ Flat indoor table, no draught. Push the legs into the feet. Tape both ends of bo
 
 **Stop if** a hook, the arch, a foot, the bar or a tooth cracks, or a loop frays or its knot slips: hands off, take the comb down, and put the part away, out of reach. A new part is printed, and a new loop is tied, before the next session, never during it.
 
-**Younger children in the house (under 3):** keep the loops, the string and any broken bits out of their reach; they stay away from the table while the comb is out.
+**Younger children in the house (under 3):** keep the teeth, the loops, the string and any broken bits out of their reach; they stay away from the table while the comb is out.
 
 **Ask, don't tell.** At the guess, ask: "Why do you think so?" After the test: "Which tooth answered? How is it like the one you pushed?" The child explains first.
 
 ### Clean-up (3 min)
 
-Unhook the teeth, take the bar down, pull off the tape, lift the arch out of its feet. Count the five loops. Everything goes in a pot with a lid, out of reach. Broken bits go in the bin.
+Unhook the teeth, take the bar down, pull off the tape, lift the arch out of its feet. Count the five loops. Teeth and loops go in a pot with a lid or a closed bag. Put all of it out of reach. Broken bits go in the bin.
 :::
 
 +++ page card build
@@ -166,12 +166,12 @@ Unhook the teeth, take the bar down, pull off the tape, lift the arch out of its
 
 ![](illustrations/step-6.svg)
 
-**6** Let everything hang still. The bar and teeth touch nothing. Every knot hangs halfway down its loop.
+**6** Let all hang still, touching nothing. Every knot hangs halfway down its loop.
 
 </div>
 </div>
 
-**Small hooks are hard?** A grown-up hangs the loops. You say where each one goes.
+**Small hooks or slots are hard?** A grown-up hangs the loops and the teeth. You say where each one goes.
 
 **Something cracks, or a loop frays?** Stop: hands off. Tell your grown-up. The grown-up takes the comb down and puts the part away, out of reach. A new part is printed, and a new loop is tied, before the next session, never during it.
 
@@ -212,7 +212,7 @@ Unhook the teeth, take the bar down, pull off the tape, lift the arch out of its
 
 ![](illustrations/step-7.svg)
 
-**7** Push the left long tooth out until it touches the arch. Let go. Hands off, also off the table!
+**7** Push the left long tooth out until it touches the arch. Let go: pull your finger quickly back towards you. Hands off, also off the table!
 
 </div>
 <div markdown="1">
@@ -236,7 +236,7 @@ Unhook the teeth, take the bar down, pull off the tape, lift the arch out of its
 - **The string won't go into the slot?** A grown-up peels loose bits out of the slot. Still not? The string is too thick: the grown-up ties thinner loops for next time.
 - **An end loop slips off its hook?** Stop the teeth. Slip the loop over the tip of the hook again.
 - **The arch rocks?** A grown-up tapes the feet again. A loose leg gets one turn of tape.
-- **The bar hardly moves?** It touches something, or a loop is caught. Turn each loop until its knot hangs halfway down.
+- **The bar touches something, or a loop is caught?** Turn each loop until its knot hangs halfway down.
 - **The teeth bump or swing to the front?** Stop them all. Push only sideways, until the tooth touches the arch. Let go, hands off.
 - **Something cracks, or a loop frays?** Stop: hands off. Tell your grown-up. The grown-up takes the comb down and puts the part away, out of reach. A new part is printed, and a new loop is tied, before the next session, never during it.
 :::
@@ -259,7 +259,7 @@ Unhook the teeth, take the bar down, pull off the tape, lift the arch out of its
 
 The short tooth swung only a little.
 
-Short tooth pushed: no long tooth answered.
+Short tooth pushed: the long teeth only trembled.
 
 </div>
 </div>
@@ -277,23 +277,19 @@ The two long teeth have the same **swinging time**.
 
 Each swing tugs the bar. The other long tooth gets each tug at the right moment.
 
-It is like pushes on a swing.
+It is like pushing a swing.
 
-**9–12:** Every tooth has its own swinging time. The short tooth swings faster, so the tugs come at the wrong moments.
+**9–12:** A tooth's length sets its swinging time. The short tooth swings faster: the tugs come at the wrong moments.
 
 </div>
 </div>
 :::
 
-::: fix If it doesn't work
-- **No tooth answers, or all stop soon?** A grown-up ties loops of softer string for next time.
-- **The other long tooth swings only a little?** Push until it touches the arch, let go, hands off.
-:::
-
-::: grown-up Trying again, or going further?
-A grown-up stays with you. String never goes round a finger, a wrist or a neck. Keep your face a ruler-length (30 cm) away. Push a tooth out only until it touches the arch, let go, hands off. Never throw or whirl a tooth on its loop.
-
-**Something cracks, or a loop frays?** Stop: hands off. Tell your grown-up. The grown-up takes the comb down and puts the part away, out of reach. A new part is printed, and a new loop is tied, before the next session, never during it.
+::: fix If it doesn't work, or you try again
+- **No tooth answers, or all stop soon?** Stop the teeth. Turn each loop until its knot hangs halfway down. The bar must touch nothing. Push again. Still not? A grown-up ties loops of softer string for next time.
+- **The other long tooth swings only a little?** Push until it touches the arch, let go, hands off. Pull your finger away quickly.
+- **Trying again, or going further?** A grown-up stays with you. String never goes round a finger, a wrist or a neck. Keep your face a ruler-length (30 cm) away. Push a tooth out only until it touches the arch, let go, hands off. Never throw or whirl a tooth on its loop.
+- **Something cracks, or a loop frays?** Stop: hands off. Tell your grown-up. The grown-up takes the comb down and puts the part away, out of reach. A new part is printed, and a new loop is tied, before the next session, never during it.
 :::
 
 <div class="nine-twelve" markdown="1">
@@ -308,9 +304,9 @@ A grown-up stays with you. String never goes round a finger, a wrist or a neck. 
 </div>
 <div markdown="1">
 
-A grown-up holds the bar still at both ends. Push the left long tooth again. Which tooth answers? ______
+Stop all the teeth first. A grown-up holds the bar still at both ends. Push the left long tooth. Which one answers? _____
 
-Bar free again: push once more. Which one answers? ______
+Stop all the teeth. Bar free again: push once more. Which one answers? _____
 
 **Why?** The tugs travel through the bar. Hold it still, and no tooth answers. A swing that grows from tugs at the right moment is called **resonance**.
 
@@ -321,5 +317,6 @@ Bar free again: push once more. Which one answers? ______
 
 <style>
 .page.card .two.seen{grid-template-columns:84mm 1fr;align-items:center}
+.page.card .guess3{text-align:left}
 .page.card .two.pic56{grid-template-columns:56mm 1fr}
 </style>

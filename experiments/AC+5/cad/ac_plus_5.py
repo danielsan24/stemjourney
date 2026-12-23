@@ -329,7 +329,7 @@ PRINT = {
 }
 NAMES = {"arch": "arch", "foot": "foot", "bar": "bar", "tooth_long": "long tooth", "tooth_short": "short tooth"}
 ROLE = {"arch": "frame", "foot": "frame", "bar": "moving", "tooth_long": "moving", "tooth_short": "moving"}
-MARKS = {"arch": [], "foot": [], "bar": ["five pairs of notches 3 mm wide: the two outer pairs for the hanging loops, the three inner pairs for the teeth"],
+MARKS = {"arch": [], "foot": [], "bar": ["five pairs of notches 4 mm wide: the two outer pairs for the hanging loops, the three inner pairs for the teeth"],
          "tooth_long": [], "tooth_short": []}
 MIN_WALL = {"arch": 2.5, "foot": 2.4, "bar": 4.0, "tooth_long": 5.9, "tooth_short": 5.9}
 

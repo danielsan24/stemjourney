@@ -7,13 +7,13 @@ The parametric source is `ac_plus_5.py` (build123d). It reads `../model.py` and 
 | arch (two hooks for the bar's loops) | 1 | `out/arch` | 170 × 170 × 5.0 | PLA | flat on its back | 0.20 mm | stock (15 %) | 17.6 | 0.49 |
 | foot (socket for a leg; its end is the gauge for the loops) | 2 | `out/foot` | 34 × 110 × 12.0 | PLA | plate on the bed, socket up | 0.20 mm | stock (15 %) | 7.8 | 0.22 |
 | bar (the comb's back: five pairs of notches) | 1 | `out/bar` | 132 × 16 × 3.0 | PLA | flat | 0.20 mm | stock (15 %) | 5.7 | 0.16 |
-| long tooth (slot with the string seat at the top) | 2 | `out/tooth_long` | 20 × 103 × 8.0 | PLA | flat | 0.20 mm | stock (15 %) | 6.8 | 0.19 |
-| short tooth (the same head) | 1 | `out/tooth_short` | 20 × 50 × 8.0 | PLA | flat | 0.20 mm | stock (15 %) | 3.6 | 0.10 |
-| **episode total** (2 plates, +0.15 h each) | | | | | | | | **56.1 g** (hard cap 90; design ≤ 72) | **1.87 h** (hard cap 5; design ≤ 3.6) |
+| long tooth (slot with the string seat at the top) | 2 | `out/tooth_long` | 20 × 103 × 8.0 | PLA | flat | 0.20 mm | 100 % (solid) | 13.3 | 0.19 |
+| short tooth (the same head) | 1 | `out/tooth_short` | 20 × 50 × 8.0 | PLA | flat | 0.20 mm | 100 % (solid) | 6.7 | 0.10 |
+| **episode total** (2 plates, +0.15 h each) | | | | | | | | **56.1 g** with stock infill everywhere; 72.1 g with the three teeth solid, as in the rows above (hard cap 90; design ≤ 72) | **1.87 h** (hard cap 5; design ≤ 3.6) |
 
 ## Estimates
 - **Slicer estimate** (`release/slicer.json`, teeth at 100 % infill, not printed): 67.5 g, 2.4 h, two plates. The card says about 68 g, about 2.4 h.
-- The table is a **model estimate** with stock infill for every part (`tools/check_mesh.py`); it is too light for the teeth, which are solid: about 13.3 g for a long one, 6.7 g for the short one.
+- The table is a **model estimate**. The teeth rows give the solid mass (100 % infill); every other row, every hour and the 56.1 g total are the stock-infill model (`tools/check_mesh.py`).
 - Light tier (at most 72 g and 3.6 h).
 - **Slicer settings:** stock 0.20 mm PLA profile; the three teeth (`tooth_long` × 2, `tooth_short`) solid, 100 % fill (`print/settings.yaml`). Light teeth lose their swing sooner: the model works in 78 % of homes instead of 96 %. No brim, no supports.
 
@@ -24,12 +24,14 @@ Every part is watertight and one body, a flat outline with no overhang and no br
 | joint | class | parameters | nominal | at −0.15 / +0.15 mm | adjustable feature |
 |---|---|---|---|---|---|
 | leg in the foot's socket | location | `SOCKET_CLR` | +0.20 | +0.05 / +0.35 | one turn of tape round the leg |
-| string (0.5 to 1.5 mm) in a bar notch | free, bought object | `NOTCH_W` 4.0 | +2.5 on the thickest | +2.35 / +2.65 | none needed: a loop must lean 30° in it without touching |
-| string in a tooth's slot | free, bought object | `SLOT_W` 2.2 | +0.7 on the thickest | +0.55 / +0.85 | thinner string |
-| string on a hook, and over its lip | free, bought object | `SEAT_W`, `HOOK_GAP` 3.0 | +1.5 on the thickest | +1.35 / +1.65 | thinner string |
+| string (0.5 to 1.5 mm) in a bar notch | clearance opening, wider than the free class on purpose: a loop leans in it without bending | `NOTCH_W` 4.0 | +2.5 on the thickest | +2.35 / +2.65 | none needed: a loop must lean 30° in it without touching |
+| string in a tooth's slot | clearance opening, wider than the free class on purpose: a child threads soft, fluffy string, and the weight seats it | `SLOT_W` 2.2 | +0.7 on the thickest | +0.55 / +0.85 | thinner string |
+| string on a hook, and over its lip | clearance opening, wider than the free class on purpose: a child slips a loop with its knot over the lip, and the string turns freely in the seat | `SEAT_W`, `HOOK_GAP` 3.0 | +1.5 on the thickest | +1.35 / +1.65 | thinner string |
 | loop size | gauge | `FOOT_W` 34, `FOOT_T` 3 | 74 mm round, 37 mm flat | ±0.3 mm | tie again; 10 mm of difference between the long teeth does not matter (model) |
 
 No S / M / L variant: every opening works over ±0.15 mm.
+
+The Week 1 fit-gauge coupon (`print/fit_coupon/`) has no ladder for string or for a leg in a socket; the leg test on page 2 of the card replaces it here.
 
 ## Assembly geometry (checked in `assembly_checks()`)
 1. Arch in the two feet, feet front to back, taped at both ends.

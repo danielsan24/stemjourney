@@ -45,7 +45,7 @@ P.add("tooth_short", lambda: M.up(M.tooth("short"), M.TOOTH_T), C.PLUM, label="s
 P.add("long_flat", lambda: M.tooth("long"), C.LEAF, id="tooth_long")
 P.add("short_flat", lambda: M.tooth("short"), C.PLUM, id="tooth_short")
 P.add("loop", None, STRING, id=None)       # only for the badge "3 x loop"
-P.add("tape", lambda: C.block(62, 16, 0.6), "#f4e3a6", id=None)
+P.add("tape", lambda: C.block(54, 14, 0.6), "#f4e3a6", id=None)
 
 
 # ---------------------------------------------------------------- string: tubes as meshes
@@ -183,7 +183,12 @@ def free_yz(d):
     return [(-(w + r), zt), (w + r, zt)] + arc
 
 
-def feet(sc):
+def feet(sc, tape=True):
+    """the two feet, taped to the table at both ends (the safe set-up)"""
+    if tape:
+        for k in (-1, 1):
+            for y in (-1, 1):
+                sc.put("tape", at=(k * I["lx"], y * 49, I["ft"]))
     return [sc.put("foot", at=(k * I["lx"], 0, 0)) for k in (-1, 1)]
 
 
@@ -219,6 +224,16 @@ def held(i, mm):
     return dict(b=START["b"] * k, a=a, t=t)
 
 
+def touch():
+    """mm to push the left long tooth until its solid touches the arch's leg"""
+    lo, hi = 20.0, 34.0
+    for _ in range(14):
+        m = (lo + hi) / 2
+        v = comb(3.0, stand=False, **held(0, m))[1]["teeth"][0].verts()
+        lo, hi = (m, hi) if v[:, 0].min() > -(I["lx"] - 4.5) + 0.05 else (lo, m)
+    return lo
+
+
 def bob(it, side=0, up=23):
     """a point on the front of a tooth's wide end; side -1 left edge, 1 right edge"""
     L = I["ll"] if it.name == "tooth_long" else I["ls"]
@@ -239,8 +254,8 @@ def hero():
     x, y = fr.w(bob(o["teeth"][0], 1))
     pic.add(C.hand(x + 1.6, y, 1.35, -28, "point"))
     t = o["teeth"]
-    for X, Y, n, at in ((25, 14, "arch", (-80, -2.5, 150)), (25, 36, "bar", (-64, -8, I["zb"] + 1.5)), (25, 60, "long tooth", t[0].pt((-10, -4, -70))),
-                        (155, 14, "loop of string", o["ends"][1].pt((0, -5.6, -9))), (155, 44, "short tooth", t[1].pt((10, -4, -30))), (155, 60, "long tooth", t[2].pt((10, -4, -70))),
+    for X, Y, n, at in ((25, 14, "arch", (-80, -2.5, 150)), (25, 36, "bar", (-64, -8, I["zb"] + 1.5)), (25, 60, "long tooth", t[0].pt((-6, -4, -70))),
+                        (155, 14, "loop of string", o["ends"][1].pt((0, -5.6, -9))), (155, 44, "short tooth", t[1].pt((6, -4, -30))), (155, 60, "long tooth", t[2].pt((6, -4, -70))),
                         (25, 82, "foot", (-I["lx"] - 14, -30, 3))):
         pic.pointer(fr, X, Y, n, at)
     return pic
@@ -277,7 +292,7 @@ def parts():
 # ---------------------------------------------------------------- pages 2 and 3: the grown-up
 def adult_string():
     pic = C.Picture("adult-string", "The string check. Left, with a tick: a soft string sticks out sideways from two fingers and its end sinks down steeply. Right, with a cross: a stiff string stays out nearly straight.",
-                    size=(82, 43), page=2, kind="inset", state=[], shows_answer=False, hides="nothing: only string")
+                    size=(82, 37), page=2, kind="inset", state=[], shows_answer=False, hides="nothing: only string")
 
     def strand(x, y, end):                      # 6 cm at 0.42, bending evenly from flat to `end` degrees down
         L, n, p = 60 * 0.42, 30, [(x, y)]
@@ -288,11 +303,11 @@ def adult_string():
         o = "".join(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>' for c, w in ((C.INK, 1.9), (STRING, 1.2)))
         return o, p[-1]
     for x, end, t, ok in ((14, 84, "soft: good", True), (55, 12, "too stiff", False)):
-        o, e = strand(x, 13, end)
-        pic.add(f'<path d="M{x:.2f},13L{x + 17:.2f},30" stroke="{C.INK}" stroke-width="0.4" stroke-dasharray="1.4 1.1"/>', C.text(x + 6.5, 29, "halfway", anchor="end"))
-        pic.add(o, C.hand(x - 0.2, 13, 0.75, 180, "pinch", cuff=C.GROWN))
-        pic.add((C.tick if ok else C.cross)(x - 4, 36, 5), C.text(x + 0.6, 37.4, t, anchor="start"))
-    pic.add(f'<path d="M41,2V41" stroke="{C.INK}" stroke-width="0.4"/>', C.label(28, 7, "6 cm out"), C.label(69, 7, "6 cm out"))
+        o, e = strand(x, 9, end)
+        pic.add(f'<path d="M{x:.2f},9L{x + 17:.2f},26" stroke="{C.INK}" stroke-width="0.4" stroke-dasharray="1.4 1.1"/>', C.text(x + 6.5, 24, "halfway", anchor="end"))
+        pic.add(o, C.hand(x - 0.2, 9, 0.75, 180, "pinch", cuff=C.GROWN))
+        pic.add((C.tick if ok else C.cross)(x - 4, 32, 4.6), C.text(x + 0.6, 33.4, t, anchor="start"))
+    pic.add(f'<path d="M41,2V35" stroke="{C.INK}" stroke-width="0.4"/>', C.label(30, 6, "6 cm out"), C.label(70, 6, "6 cm out"))
     return pic
 
 
@@ -319,8 +334,8 @@ def adult_loop():
 def adult_fit():
     sc = C.Scene(P)
     sc.put("arch", at=(0, 0, 26))
-    feet(sc)
-    pic = C.Picture("adult-fit", "A leg of the arch goes straight down into the socket of a foot.", size=(82, 40), page=2, kind="inset", state=["arch", "foot"], shows_answer=False, hides="nothing: no teeth")
+    feet(sc, tape=False)
+    pic = C.Picture("adult-fit", "A leg of the arch goes straight down into the socket of a foot.", size=(82, 35), page=2, kind="inset", state=["arch", "foot"], shows_answer=False, hides="nothing: no teeth")
     fr = pic.scene(sc, (30, -24), crop=((-62, 0, 22), 62))
     pic.arrow(fr, (-I["lx"], 0, 27), (-I["lx"], 0, 12), "foot.socket", w=1.3, hs=3.6)
     pic.pointer(fr, 14, 9, "leg", (-I["lx"], -2.5, 50))
@@ -332,9 +347,6 @@ def adult_table():
     sc = C.Scene(P)
     sc.put("arch")
     feet(sc)
-    for k in (-1, 1):
-        for y in (-1, 1):
-            sc.put("tape", at=(k * I["lx"], y * 49, I["ft"]))
     pic = C.Picture("adult-table", "The arch stands in its two feet. Four strips of tape hold both ends of both feet to the table.", size=(82, 66), page=3, kind="inset",
                     state=["arch", "foot"], shows_answer=False, hides="nothing: no teeth")
     fr = pic.scene(sc, (24, -20), room=(0, 0, 0, 0))
@@ -391,7 +403,7 @@ def step2():
     z.put("bar", at=(0, 0, I["zb"]))
     for x in (I["tx"][2], I["hx"]):
         loop(z, free_yz(1.8), 1.8, x=x, z0=I["zb"])
-    pic.zoom(fr, (I["hx"], -6, I["zb"] - 1), 17, (45, 37.4), 13, sc=z, view=(34, -30), ring=False)
+    pic.zoom(None, (I["hx"], -6, I["zb"] - 1), 17, (45, 37.4), 13, sc=z, view=(34, -30), ring=False)
     for k in (-1, 1):
         x, y = fr.w((k * I["hx"], 0, I["zb"] - 30))
         pic.arrow(fr, (x, y + 11), (x, y + 1.6), f"loop at the {'left' if k < 0 else 'right'} end", w=1.4, hs=4)
@@ -411,21 +423,18 @@ def side_by_side(name, alt, step, teeth, new, state, zoomer, no_new=None, big=19
 
 def step3():
     def zoomer(pic, fr, o, c, r):
-        z = C.Scene(P)
+        z = C.Scene(P)                              # the loop on its way: beside the hook's tip, its top level with the gap
         z.put("arch")
-        z.put("bar", at=(-7, 0, I["zb"]))
-        loop(z, hook_yz(1.8), 1.8, x=-I["hx"] - 0, z0=I["zb"])
-        zz = C.Scene(P)
-        zz.put("arch")
-        zz.put("bar", at=(9, 0, I["zb"] + 3.5))
-        loop(zz, [(y, h + 3.5) for y, h in hook_yz(1.8)], 1.8, x=-I["hx"] + 9, z0=I["zb"])
-        at = (-I["hx"] + 3, 0, I["zh"] - 11)
-        zf = pic.zoom(fr, at, 24, c, r, sc=zz, view=(10, -16), ring=True)
-        s = zf.w((-I["hx"] + 9, -3, I["zh"] + 6))
-        e = zf.w((-I["hx"], -2.5, I["zh"] + 1.6))
-        pic.arrow(zf, (s[0] + 5, s[1] - 2.2), e, "arch.left hook, string seat", w=1.3, hs=3.6, bend=0.8)
-        pic.pointer(zf, 80, 39, "bar", (-I["hx"] + 17, -8, I["zb"] + 5))
-        pic.pointer(zf, 50, 41, "hook", (-I["hx"] - 2, -2.5, I["zh"] - 2.4))
+        z.put("bar", at=(10, 0, I["zb"] + 3))
+        x = -I["hx"]
+        loop(z, [(y, h + 3) for y, h in hook_yz(1.8)], 1.8, x=x + 10, z0=I["zb"])
+        zf = pic.zoom(fr, (x + 5, 0, I["zh"] - 8.5), 17.5, c, r, sc=z, view=(6, -8), ring=True)
+        zh = I["zh"]
+        q = [zf.w((x + dx, -2.6, zh + dz)) for dx, dz in ((9, 4.0), (6, 4.2), (3, 4.2), (1.2, 3.8), (0.2, 2.6), (0, 0.6))]
+        pic.add(C.poly_arrow([tuple(p) for p in rounded([(*p, 0) for p in q], 2, closed=False) for p in [p[:2]]], w=0.7, hs=2.4))
+        pic._aim(zf, q[-1], (x, -2.6, zh), "arch.left hook, string seat")
+        pic.pointer(zf, 51, 35, "hook", (x - 1, -2.5, zh - 2.4))
+        pic.pointer(zf, 52, 46.5, "bar", (x + 4.6, -8, I["zb"] + 4.5))
     return side_by_side("step-3", "Step 3: the bar hangs from the two hooks of the arch on its two end loops. The close-up shows how an end loop slips over the tip of the left hook.", 3,
                         (None,) * 3, [("arch", 1), ("foot", 2)], ["arch", "foot", "bar"], zoomer)
 
@@ -442,7 +451,7 @@ def slot_zoom(kind, i):
         a = zf.w((x + 11, -4.5, I["zs"] - 5))
         q = (x - 11.5, -4, I["zs"] + 5.2)
         s, e = zf.w((q[0] - 8, -4, q[2] - 7)), zf.w((q[0] + 6, -4, q[2] - 9.5))
-        pic.pointer(zf, 80, 44, "slot", t.pt((6.2, -4, -3.2)))
+        pic.pointer(zf, 80, 44, "slot", t.pt((4.2, -4, -2.1)))
         pic.arrow(zf, (s[0], s[1] + 3), (e[0] + 1, e[1] + 3), "tooth (to the right, slot onto the string)", w=1.4, hs=4)
     return zoomer
 
@@ -484,7 +493,7 @@ def step6():
 def guess(letter, marks, what):
     sc, o = comb(4.0)
     pic = C.Picture("guess-" + letter, f"Guess {letter.upper()}: {what} is ringed, with a question mark. A finger pushes the left long tooth. Everything still hangs straight.",
-                    size=(57, 52), page=5, kind="guess", state=ALL, shows_answer=False, hides="three guesses, drawn alike; everything hangs still")
+                    size=(57, 46), page=5, kind="guess", state=ALL, shows_answer=False, hides="three guesses, drawn alike; everything hangs still")
     fr = pic.scene(sc, (0, 0), room=(0, 0, 0, 0), lw=0.32)
     s = fr.s
     x, y = fr.w(bob(o["teeth"][0], 1, 12))
@@ -500,7 +509,7 @@ def guess(letter, marks, what):
 
 
 def step7():
-    sc, o = comb(3.0, **held(0, 26))
+    sc, o = comb(3.0, **held(0, touch()))
     rest = I["tx"][0]
     sc.put("tooth_long", at=(rest, 0, I["zs"]), ghost=True)
     pic = C.Picture("step-7", "Step 7: a child's finger pushes the left long tooth out to the left until it touches the arch. A pale dashed tooth shows where it hung. The other two teeth hang still.",
@@ -509,8 +518,9 @@ def step7():
     t = o["teeth"][0]
     x, y = fr.w(bob(t, 1, 14))
     pic.add(C.hand(x + 1.1, y, 0.72, -24, "point"))
-    a, b = fr.w((rest + 8, -4, 71)), fr.w(bob(t, 1, 52))
+    b = fr.w(bob(t, 1, 52))
     pic.arrow(fr, (b[0] + 9, b[1]), (b[0] + 0.8, b[1]), "tooth_long (out to the arch)", w=1.4, hs=4)
+    pic.add(C.arrow(x + 12, y + 0.2, x + 18, y + 4.2, w=0.9, hs=2.8))
     return pic
 
 
@@ -524,16 +534,16 @@ def step8():
     pic = C.Picture("step-8", "Step 8: the left long tooth swings, no hand touches anything. An eye watches the two other teeth. A card with a question mark covers each of them.",
                     size=(57, 47), page=5, kind="try", step=8, state=ALL, shows_answer=False, hides="a question-mark card covers each of the two other teeth; only their loops can be seen",
                     omitted=["tooth_short"])
-    fr = pic.scene(sc, VIEW, room=(0, 8, 0, 0))
+    fr = pic.scene(sc, VIEW, room=(0, 9, 0, 0))
     t = o["teeth"][0]
     p0, p1 = fr.w((I["tx"][0] - 20, -4, I["zs"] - 92)), fr.w((I["tx"][0] + 20, -4, I["zs"] - 92))
     x, y = fr.w(t.pt((0, -4, -95)))
-    pic.add(double_arc(p0[0], p1[0], y + 1.8, 1.0, 1.1, 2.6))
+    pic.add(span(p0[0], p1[0], y + 1.6, 2.2))
     top, bot = fr.w((0, -4, I["zs"] + 9.5))[1], fr.w((I["tx"][1], -4, 8))[1]
-    e = (51.2, fr.w((108, 0, 92))[1])
+    e = (50.4, fr.w((108, 0, 92))[1])
     pic.add(f'<path d="M{e[0]:.2f},{e[1]:.2f}H{fr.w((I["tx"][2], -4, 0))[0] + 6:.2f}" stroke="{C.INK}" stroke-width="0.6" stroke-dasharray="1.8 1.2"/>')
     for i in (1, 2):
-        pic.add(card(fr.w((I["tx"][i], -4, 0))[0], (top + bot) / 2, 7.4, bot - top))
+        pic.add(card(fr.w((I["tx"][i], -4, 0))[0], (top + bot) / 2, 6.0, bot - top))
     pic.add(C.eye(e[0], e[1], 1.05))
     return pic
 
@@ -580,8 +590,8 @@ def answer():
             zt = I["zb"] + I["bt"]
             sc.put("tooth_" + kind, at=(I["tx"][i] + I["dn"] * math.sin(th), 0, zt - I["dn"] * math.cos(th)), tilt=[("y", -math.degrees(th))], ghost=True, layer=-1)
     pic = C.Picture("answer", "The comb a few seconds after the push. Arrows show how far each tooth swings to each side: the pushed long tooth some way, the short tooth only a little, the other long tooth furthest.",
-                    size=(84, 60), page=6, kind="science", state=ALL, shows_answer=True)
-    fr = pic.scene(sc, (0, 0), region=(-98, -17, 98, 136.5), box=(1, 1, 82, 58))
+                    size=(84, 57), page=6, kind="science", state=ALL, shows_answer=True)
+    fr = pic.scene(sc, (0, 0), region=(-98, -17, 98, 136.5), box=(1, 1, 82, 55))
     for i, (L, mm, s) in enumerate(((I["ll"], first, "you pushed"), (I["ls"], short, "a little"), (I["ll"], twin, "copycat!"))):
         x0, y = fr.w((I["tx"][i] - mm, 0, I["zs"] - L))
         x1 = fr.w((I["tx"][i] + mm, 0, 0))[0]

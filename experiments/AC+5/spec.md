@@ -73,11 +73,11 @@ Set-up by the grown-up: loops tied the day before, arch in its feet, feet taped.
 
 **Guess:** You will push the left long tooth. Which other tooth will swing most? A: the short tooth, because it is next door. B: the other long tooth, at the far end. C: both the same. (B is right; A is the tempting one.)
 
-7. **Push the left long tooth** out until it touches the arch. Let go. Hands off, also off the table.
+7. **Push the left long tooth** out until it touches the arch. Let go: pull the finger quickly back towards you. Hands off, also off the table.
 8. **Watch the other two** for 5 slow counts. Which one swings further?
 9. **Stop all the teeth. Now push the short tooth,** only a finger-width. Does another tooth answer?
 
-**9–12:** a grown-up holds the bar still at both ends; push the left long tooth again; then once more with the bar free.
+**9–12:** stop all the teeth; a grown-up holds the bar still at both ends; push the left long tooth again. Stop all the teeth; push once more with the bar free.
 
 **It comes apart** the same way: teeth off, bar off the hooks, loops off the bar, arch out of the feet.
 
@@ -95,7 +95,7 @@ Set-up by the grown-up: loops tied the day before, arch in its feet, feet taped.
 - The end of a foot is the gauge for all five loops, so no extra part and no ruler.
 - A1 mini: native fit.
 
-**Home, needed:** thin, soft string (at most 1.5 mm, about 1.5 m); tape; a flat table. **Nice to have:** pencil, marker, a pot with a lid. No top-up.
+**Home, needed:** thin, soft string (at most 1.5 mm, about 1.5 m); tape; scissors (grown-up only); a flat table. **Nice to have:** pencil, marker, a pot with a lid. No top-up.
 
 ## 6. Safety
 Rules applied, word for word from `design/GUIDANCE.md`:
@@ -110,13 +110,13 @@ Designed out: no springy strip that can snap; smallest printed part 50 mm; no lo
 >
 > **Test fit, right after printing.** A leg slides into each foot by hand and stands straight. Loose? One turn of tape round the leg. Tight? Peel off any lip round the leg's end and push it in straight.
 >
-> **Make the loops (10 min), the day before, without the children.** First check the string: hold a piece so that 6 cm stick out sideways between two fingers. The end must sink down steeply, to halfway or lower. A string that stays out straight is too stiff: use a softer one. Cut 5 pieces of 25 cm. Wrap one piece once round the end of a foot, snug, not tight, and tie a double knot. Slide the loop off. Cut the knot's ends to about 1 cm. Make five. Laid flat, each loop is about 37 mm long; all five within 5 mm of each other is fine. Only the grown-up cuts string. Offcuts go in the bin at once.
+> **Make the loops (10 min), the day before, without the children.** First check the string: hold a piece so that 6 cm stick out sideways between two fingers. The end must sink down steeply, to halfway or lower. A string that stays out straight is too stiff: use a softer one. Cut 5 pieces of 25 cm. Wrap one piece once round the end of a foot, snug, not tight, and tie a double knot. Slide the loop off. Cut the knot's ends to about 1 cm. Make five. Laid flat, each loop is about 37 mm long; all five within 5 mm of each other is fine. Only the grown-up cuts string. Offcuts go in the bin at once. Put the scissors away, out of reach, before the child comes.
 >
-> **Then do steps 1 to 8 on pages 4 and 5 once yourself.** The other long tooth must swing clearly within about 3 seconds. It does not? Look for a loop that is caught, a knot on a hook, on the bar or in a slot, or a bar that touches something. Still not? Make five loops of softer string. Take the comb apart again: the child builds it.
+> **Then do steps 1 to 8 on pages 4 and 5 once yourself.** The other long tooth must swing clearly within about 3 seconds. It does not? Look for a loop that is caught, a knot on a hook, on the bar or in a slot, or a bar that touches something. Still not? Make five loops of softer string, and check that the teeth were printed at 100 % infill. Take the comb apart again: the child builds it.
 >
 > **Set-up (3 min).** Flat indoor table, no draught. Push the legs into the feet. Tape both ends of both feet to the table: a light push at the top tips an untaped arch. Lay out the bar, the teeth and the five loops.
 >
-> **Stay with the child for the whole session.** **You do:** print, cut and tie the string, set up and tape the arch, hang the loops if small hooks are hard. **The child does:** builds the comb, guesses, starts a tooth, watches, says or writes what they see.
+> **Stay with the child for the whole session.** **You do:** print, cut and tie the string, set up and tape the arch, hang the loops and the teeth if small hooks or slots are hard. **The child does:** builds the comb, guesses, starts a tooth, watches, says or writes what they see.
 >
 > **String:** never round a finger, a wrist or a neck. The child gets only the five loops, never a loose piece of string. Never make the loops longer. Count five loops before and after the session.
 >
@@ -126,11 +126,11 @@ Designed out: no springy strip that can snap; smallest printed part 50 mm; no lo
 >
 > **Check before every session:** look over the arch's two hooks, the feet, the bar's notches, the teeth round their slots, and the loops. If a piece has cracked or snapped off, bin the small piece straight away and reprint the part. **Stop if** a hook, the arch, a foot, the bar or a tooth cracks, or a loop frays or its knot slips: hands off, take the comb down, and put the part away, out of reach. A new part is printed, and a new loop is tied, before the next session, never during it.
 >
-> **Younger children in the house (under 3):** keep the loops, the string and any broken bits out of their reach; they stay away from the table while the comb is out.
+> **Younger children in the house (under 3):** keep the teeth, the loops, the string and any broken bits out of their reach; they stay away from the table while the comb is out.
 >
-> **What to expect (model estimates).** A long tooth pushed: within about 3 seconds the other long tooth swings about 13 mm to each side (6 to 18 mm is fine), for about 5 seconds. The short tooth swings about 5 mm to each side. Then the swing goes back. The short tooth pushed: the long teeth only tremble, about 2 mm. Bar held still: no other tooth answers.
+> **What to expect (model estimates).** A long tooth pushed: within about 3 seconds the other long tooth swings about 13 mm to each side (6 to 18 mm is fine), for about 5 seconds. The short tooth swings about 5 mm to each side. Then the swing goes back. The short tooth pushed: the long teeth only tremble, about 2 mm. Bar held still: no other tooth answers. The push on the short tooth is smaller too; the held-bar test keeps the push the same.
 >
-> **Clean-up (3 min):** unhook the teeth, take the bar down, pull off the tape, lift the arch out of its feet. Count the five loops. Everything goes in a pot with a lid, out of reach. Broken bits go in the bin.
+> **Clean-up (3 min):** unhook the teeth, take the bar down, pull off the tape, lift the arch out of its feet. Count the five loops. Teeth and loops go in a pot with a lid or a closed bag. Put all of it out of reach. Broken bits go in the bin.
 >
 > **Ask, don't tell.** At the guess, ask: "Why do you think so?" After the test: "Which tooth answered? How is it like the one you pushed?" The child explains first.
 
@@ -144,14 +144,14 @@ Designed out: no springy strip that can snap; smallest printed part 50 mm; no lo
 - **Grown-up:** loops 10 min and dry run 10 min the day before; set-up 3 min; clean-up 3 min.
 
 ## 8. Home items and why six pages
-**Home:** needed: string (thin, soft, at most 1.5 mm, about 1.5 m), tape, a flat table. Nice to have: pencil, marker, pot with a lid.
+**Home:** needed: string (thin, soft, at most 1.5 mm, about 1.5 m), tape, scissors (grown-up only), a flat table. Nice to have: pencil, marker, pot with a lid.
 
 Measured with `tools/page_skeleton.py` at full type size: the Grown-up check is 13 mm over one page without a picture; nine steps with 56 × 40 mm pictures and their safety lines are 15 mm over. Light print tier (at most 72 g and 3.6 h): no shrink pass needed.
 
 ## 9. Words for page 6 (checked against the model)
-**What did you see?** My guess was: A, B or C? The other long tooth answered. A copycat! The short tooth swung only a little. Short tooth pushed: no long tooth answered.
+**What did you see?** My guess was: A, B or C? The other long tooth answered. A copycat! The short tooth swung only a little. Short tooth pushed: the long teeth only trembled.
 
-**Why it works.** The two long teeth have the same swinging time. Each swing tugs the bar. The other long tooth gets each tug at the right moment. It is like pushes on a swing. 9–12: Every tooth has its own swinging time. The short tooth swings faster, so the tugs come at the wrong moments.
+**Why it works.** The two long teeth have the same swinging time. Each swing tugs the bar. The other long tooth gets each tug at the right moment. It is like pushing a swing. 9–12: A tooth's length sets its swinging time. The short tooth swings faster, so the tugs come at the wrong moments.
 
 (60 words is the read-aloud limit of a page for 6–8.) The two help rows that name the answer are on page 6, the others on page 5.
 
@@ -172,4 +172,3 @@ CAND-468: "Sympathetic Resonance" (L. Virgin, Duke University; ASME IDETC sessio
 4. PLA instead of PETG: nothing bends. The teeth are solid for weight.
 5. The "hold the base" test stays, as the 9–12 part. The tape-tab test is out: a small change of one tooth hardly shows.
 6. String and tape are now needed from home.
-7. `content/AC+5/premise.md` still tells the old story; a card does not use it.
