@@ -127,7 +127,9 @@ Each folder holds one small experiment: the card (a PDF of 4 to 6 pages, in Engl
 2. Printer plate of 22 cm or more: print the files in print/bed_220mm.
    Smaller plate, such as 18 cm: print the files in print/bed_180mm.
    Print the files named plate_1, plate_2 and so on. The folder single_parts is only for a part that broke or got lost.
-3. fit_variants.3mf, where there is one, holds tighter or looser parts. Print it only if the card's test fit asks for it.
+3. Some cards need their own slicer settings, for example 100 % infill. The card and print/HOW_TO_PRINT.md name them.
+   Set them before you slice.
+4. fit_variants.3mf, where there is one, holds tighter or looser parts. Print it only if the card's test fit asks for it.
 
 Nobody has reported building these yet. They are sliced, and their hours and grams are computer estimates.
 """
