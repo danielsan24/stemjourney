@@ -1,0 +1,66 @@
+{
+ "judge": "L",
+ "item": "MC+2",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "L1/L2/L3/L11: experiments/MC+2/spec.md section 9 names one source idea (CAND-126, Printables 'Educational Gear Examples 1', URL given), says its licence is not verified and is treated as not allowed, and declares redesign from concept with no geometry, text or image copied; research/url_ledger.csv line 1134 records the same URL as 'not fetched, cited only'. No adapted element was found, so no attribution line or NOTICE.md row is owed. The A1 mini bed figures have a NOTICE.md row, and their URL is in cad/check_mesh.json.",
+  "L3/L9: experiments/MC+2/cad/mc_plus_2.py is build123d source; its header reads 'Original design, Apache-2.0' and 'no outside geometry, no outside number'. It imports only libraries, the project's tools and experiments/MC-1/cad/mc_1.py, whose header also states original design with generated involutes. No mesh is imported. cad/print_notes.md 'Licence' covers bar, board and handle; the source is tracked in git. Reused gears, pins and knob are MC-1's own parts.",
+  "L4: a search of experiments/MC+2 and content/MC+2 finds no mention of quarantine. .gitignore was read: it has no quarantine/ line; that exclusion is a repository-run item, not checked in this episode run.",
+  "L5/L6: Bambu Lab, Prusa and Creality appear only in cad/print_notes.md 'Printer compatibility' and as a source URL in the check files; 'A1 mini' in the booklet appears only in the print section of the Grown-up check (page 2). No brand in the title, build text, figures' text or file names, and no endorsement implied.",
+  "L7: story.md and all six pages read; no quotation from an outside work, no character, mascot or catch-phrase. Figures are drawn from the project's CAD by content/MC+2/illustrations/make_figs.py; no SVG has an embedded image or font, and the PDF has no raster image.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table, all rows DISTINCT with reasons, and dated provenance in 8.1. The card shows no characters, only hands.",
+  "L10 (episode scope): LICENSE is Apache-2.0 and NOTICE.md exists with third-party items and their scope; the full repository run was not done here. The PDF embeds Avenir Next, Arial and Menlo subsets, which NOTICE.md 'Open point: fonts' discloses.",
+  "Images viewed: dist/preview/MC+2/page-1.png to page-6.png; experiments/MC+2/cad/out/preview/bar.png, board.png, handle.png. No outside artwork, logo or brand seen."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "5016b9b974de21d539691c129f732ac4d06a85121c5d789c7a459c67b299b87b",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

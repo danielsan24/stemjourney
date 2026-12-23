@@ -1,0 +1,20 @@
+{"judge": "K", "item": "MC+2", "round": 1, "score": 3,
+ "evidence": [
+  "Images viewed: dist/pdf-a4/MC+2.pdf pages 1 to 6 (each rendered to an image, page 4 also enlarged) and experiments/MC+2/cad/out/preview/board.png, bar.png, handle.png.",
+  "K5.1 met for the main effect: PDF p5 step 8 has the child read the mark at the pointer; p6 states success (about 94 mm, a little past 3) with a picture. expected.md rates one turn against guesses A and B 'clear' (ratios 32.1 and 17.0), guess C right in 100 % of simulated homes; these are model estimates, not a bench test. 'A little past 3' is only marginal (1.9) and no guess relies on it.",
+  "K5.3 met: spec section 7 gives 20 min (6-8) and 35 min (9-12), plus 5 min test fit, 2 min set-up and 3 min clean-up, inside the 45 and 60 min caps.",
+  "K5.2 met for most failures: PDF p5 'If it doesn't work' gives a visible symptom and an action for a still bar, teeth on teeth, the end stop, a handle that lifts off, a loose knob, stiff or loose pins, a differing mark and a crack. S and L pins adjust the fits (print_notes.md 'Fits') and p2 has a grown-up test fit.",
+  "K5.2 not met, K3.1 applies (sensitive to alignment, recovery not supplied): the guide holes are D-shaped. print_notes.md 'Assembly geometry' 2 says a guide pin goes in only with its flat side towards the pointer, and the 'Fits' table gives the adjustment 'turn the pin until it drops in'. Turning the 2D pin section in the hole section with the source parameters (PIN_FLAT 2.60, GUIDE_FLAT 2.70, HOLE_LOC 8.20) gives room for only about 3.5 degrees each way for an M pin at nominal size, and about 0.5 degrees with a hole 0.15 mm small (own calculation, lead-in chamfer ignored).",
+  "PDF p4 step 2 says 'Flat sides towards you!' and labels the flat side, but no page says what to do when a guide pin will not go in. The only matching line, p4 'Hard to push or hard to turn? You push with your thumb ... Still hard? A grown-up does that step', answers a turned pin with more force, and p5 'Bar or gear stiff?' sends the family to S pins. This is the first push of the build and a likely failure for a child of 6 to 8.",
+  "Unstated skill for 9-12: PDF p6 asks for a guess and a measurement in mm, but the booklet says only that the numbers are 3 cm apart. That a short mark is 5 mm is in spec.md section 2 and cad/parts.json, on no page of the PDF; a ruler is listed only as nice to have."
+ ],
+ "blocking_fixes": [
+  "content/MC+2/story.md, Build it (PDF p4, notes under the steps, before 'Hard to push or hard to turn?') and 'If it doesn't work' (PDF p5): add 'A guide pin won't go in? Do not push harder. Turn its flat side towards you. Turn it a tiny bit left and right until it drops in. Then push.' Keep every existing safety line unchanged.",
+  "content/MC+2/story.md, '9-12: go further with the big gear' (PDF p6), before 'I measured: ____ mm': add how to read mm on the bar, for example 'Read in mm: number 1 is 30 mm, 2 is 60, 3 is 90. Each short mark is 5 mm more.'"
+ ],
+ "non_blocking": [
+  "PDF p2 'Test fit': 'Loose? Use L pins' does not cover a handle key that is loose in the gear's arrow; print_notes.md gives one turn of thin tape round the key. It could be added there.",
+  "PDF p2 'What to expect': 91 to 97 mm is given only for the small gear; say that the same range is fine for half a turn of the big gear."
+ ],
+ "judged_hash": "5016b9b974de21d539691c129f732ac4d06a85121c5d789c7a459c67b299b87b",
+ "confidence": "med"}

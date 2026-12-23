@@ -1,0 +1,41 @@
+{
+ "judge": "Q",
+ "item": "MC+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/MC+2/cad/out/preview/board.png, experiments/MC+2/cad/out/preview/bar.png, experiments/MC+2/cad/out/preview/handle.png, dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png; also enlarged crops of pages 3 to 6 from dist/pdf-a4/MC+2.pdf, only to confirm details first seen on the page PNGs.",
+  "board.png against page-1.png (hero, parts), page-3.png and page-4.png steps 1 to 6: same grid of windows, four round feet, two guide holes nearest the pointer, holes 15 and 30 behind them, triangles 15 (left) and 30 (back edge). board.png shows the print pose, feet up; the booklet shows the use pose, feet down, not mirrored (spec and mc_plus_2.py START15 = 150 deg).",
+  "bar.png against page-4.png steps 1 to 3 and page-6.png answer: long slot, teeth on one edge only, marks on the other, numbers 0 to 4, plain ends. Teeth face 15 and 30 in every picture.",
+  "handle.png against page-2.png (knob into handle) and page-4.png step 6: large hole, small knob hole opposite the point, triangle on top, key under the point side. The 'key' callout and its close-up point at the real key.",
+  "page-1.png: What you need lists board x1, bar x1, handle x1, small gear x1, pins x3, knob x1, big gear x1 (9-12), as in spec section 5; all are drawn and labelled in the parts picture.",
+  "page-4.png, step badges: step 4 lists '1 x small gear' and '1 x pin'; step 5 lists '1 x small gear' again. Step 3 has no badge because it adds no part, so a badge means parts to pick up. The badges add up to 2 small gears, but the card and spec have 1. The part that step 5 moves is the pair already made in step 4. ×N off by one: Q3.1.",
+  "page-5.png step 8: the picture that follows one full turn shows a wide, numbered mark exactly at the pointer. make_figs.py step8 poses the bar at 90 mm, not at the 94.2 mm of one turn. On the real bar, and in page-6.png answer, the pointer stands about 4 mm past the numbered mark, close to the next short mark. The state drawn is not the state the step gives.",
+  "Order is feasible (Q5.3): bar, guide pins through the slot, bar to 0, gear on its pin before the pin enters hole 15, then handle with knob. page-4.png steps 2, 4, 5 and 6 agree with print_notes.md 'Assembly geometry'; guide-pin flats face the reader, as the D-shaped holes need.",
+  "Direction is right: page-5.png step 7 turns clockwise, page-6.png shows the gear clockwise and the bar moving left; in the answer picture the pointer is a little past 3.",
+  "Callouts at real features: flat side (page-4.png step 2), pointer (page-5.png step 8), bar tooth and gear tooth (page-6.png), triangle 30 and knob (page-2.png), pinch rings 1 to 3 and the split pin tail with squeeze arrows across the split (page-3.png).",
+  "Q5.5: design/style/assets.svg holds no part symbol for this card; make_figs.py draws every part from the CAD solids, so a CAD change reaches the pictures when they are regenerated.",
+  "The gears, pin and knob are MC-1 parts and have no preview among this episode's inputs; they were checked for count, order, pose and consistency between pictures, against spec section 5 and parts.json, not against a render of their own.",
+  "Card format: criteria about comic, characters, story, map and activity page were not applied."
+ ],
+ "blocking_fixes": [
+  "content/MC+2/illustrations/make_figs.py step5() and step-5.svg (page 4, step 5): remove the '1 × small gear' badge. Set new=[] with a no_new_parts_reason such as 'the gear and pin put together in step 4', as step 3 does, and regenerate, so that the step badges add up to 1 small gear.",
+  "content/MC+2/illustrations/make_figs.py step8() and step-8.svg (page 5, step 8): pose the bar at one turn, base(ONE) instead of base(90), and place the '?' over the bar's number 3, now about 4 mm left of the pointer, so the number stays hidden and the pointer stands a little past the wide mark, as on the real bar and in the answer picture on page 6. Regenerate the figure."
+ ],
+ "non_blocking": [
+  "page 4, step 6: the '1 × knob' badge covers the top of the knob; move the badges or the crop so the whole knob shows.",
+  "page 4, step 5: the badge also covers part of the number 30 on the board; removing it solves this.",
+  "page 2, knob into handle: the start of the arrow covers most of the knob's thin peg; start the arrow lower or beside it so the peg is seen.",
+  "page 5, step 8: the text says 'from straight above' but the view is slightly tilted (the bar's front edge shows)."
+ ],
+ "judged_hash": "5016b9b974de21d539691c129f732ac4d06a85121c5d789c7a459c67b299b87b",
+ "pages_viewed": [
+  "dist/preview/MC+2/page-1.png",
+  "dist/preview/MC+2/page-2.png",
+  "dist/preview/MC+2/page-3.png",
+  "dist/preview/MC+2/page-4.png",
+  "dist/preview/MC+2/page-5.png",
+  "dist/preview/MC+2/page-6.png"
+ ],
+ "confidence": "high"
+}
