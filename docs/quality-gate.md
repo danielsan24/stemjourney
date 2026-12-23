@@ -74,12 +74,15 @@ F and L always run again on an English booklet; F always runs again on a locale.
 
 The same table is `ENGLISH_RULES` and `LOCALE_RULES` in `tools/gate.py`.
 
+A card (an Optional episode, `+` in the id, without a long page count in `pages.json`) has a panel of seven: the letters of the first table that are in F L K M Q A R.
+
 ### Pass lines
 
 From `judges/pass_lines.yaml` (a protected file; every line quotes its rubric sentence):
 
 - English: F and L need 5; C, D, E, H, P need 3; every other judge needs 4. The nine booklets passed under the old rule (MS-1, MC-1, MC-2, MA-1, MC-3, MA-2, FL-1, FL-2, FL-3) need 4 from every judge but F and L.
 - English closing check: a judge that needs 4 may stand at 3 only if, in the last round (round 3 or later), there is `round-<n>/closing.json` with `"judge": "closing"`, `"result": "PASS"`, the current `judged_hash`, F and L run again at 5 in that round, no judge under 3, and at most 4 judges under their line. This follows `judges/JUDGES.md` "Rounds", `tools/judge_plan.py --decide` and `experiments/CLOSING_CHECK_BRIEF.md`.
+- Card (`cards:` in the same file; `judges/JUDGES.md` "Cards"): F and L need 5; K, M, Q, A and R need 4. Every round runs all seven. At most 2 rounds and one closing round (round 3), where at most 2 judges may stand at 3 with a `closing.json`.
 - Locale (bilingual, full): T, E, N, R, D, Q need 4; F needs 5. en-US: T and R need 4; F needs 5. No closing check.
 
 ## What CI checks

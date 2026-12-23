@@ -34,6 +34,23 @@ english:
     checklist_must_be: 5
     not_for: legacy_all_at_4     # tools/judge_plan.py passed(): LEGACY booklets need 4 everywhere
 
+cards:
+  # The activity cards of the Optional episodes ('+' in the id, 4 or 6 pages, no story). judges/JUDGES.md "Cards"
+  # (HUMAN_DIRECTIVES 34): "seven judges: F and L at 5; K, M, Q, A and R at 4."
+  panel: [F, L, K, M, Q, A, R]
+  default: 4
+  checklist: {F: 5, L: 5}
+  # "Every round runs all seven on the same files, so nothing is carried."
+  always_rerun: [F, L, K, M, Q, A, R]
+  # "At most 2 rounds, then one closing round."
+  max_rounds: 3
+  # "The closing round needs F and L at 5, no judge under 3, at most 2 judges at 3 and a closing checker who confirms every blocking row."
+  closing_check:
+    min_round: 2
+    max_judges_at_3: 2
+    floor: 3
+    checklist_must_be: 5
+
 localized:
   # judges/JUDGES_L10N.md "Pass rule": "T, E, N, R (and D, Q when they run) score 4 or 5, and F is 5."
   bilingual: {T: 4, E: 4, N: 4, R: 4, D: 4, Q: 4, F: 5}

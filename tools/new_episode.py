@@ -157,19 +157,30 @@ def main():
             body += f'<p class="adv">{line} · {place} · {i}</p>\n\n# {title}\n\n'
         body += (f"<!-- TODO page {n}: {desc}. Follow design/BOOKLET_TEMPLATE.md and experiments/STAGE3_ILLUSTRATION_LAYOUT_BRIEF.md "
                  "(after the script of experiments/STAGE2B_STORY_BRIEF.md). -->\n\n")
+    if tier == "optional":      # an activity card, 4 pages, no story (design/CARD_TEMPLATE.md)
+        front, body = "", open(os.path.join(ROOT, "templates", "card_story.md"), encoding="utf-8").read().format(
+            id=i, title=title, station=ids.station_no(ids.branches_from(i)))
     os.makedirs(os.path.join(E, "cad"))
     os.makedirs(C)
     w = lambda p, t: open(p, "w", encoding="utf-8").write(t)
     w(os.path.join(E, "spec.md"), spec)
     w(os.path.join(E, "status.json"), json.dumps(status, indent=1) + "\n")
     w(os.path.join(E, "cad", mod + ".py"), CAD_STUB.format(id=i, title=title, mod=mod))
-    w(os.path.join(C, "premise.md"), premise)
+    if tier != "optional":
+        w(os.path.join(C, "premise.md"), premise)
     w(os.path.join(C, "story.md"), front + body)
 
     print(f"created {i} ({tier}{', week %s' % week if week is not None else ''}):")
     for p in ("experiments/%s/spec.md", "experiments/%s/status.json", "experiments/%s/cad/" + mod + ".py",
-              "content/%s/premise.md", "content/%s/story.md"):
+              *(("content/%s/premise.md",) if tier != "optional" else ()), "content/%s/story.md"):
         print("  " + p % i)
+    if tier == "optional":
+        print(f"""\nThis is an activity card (design/CARD_TEMPLATE.md): 4 pages, no story. Next steps, one agent or fresh context each:
+  A. spec check, contract, CAD, slice: experiments/CARD_A_BRIEF.md
+  B. words, step pictures, build, self-review: experiments/CARD_B_BRIEF.md
+  C. seven judges: skill run-judging (make judge-plan EP={i})
+Not done by this tool: experiments/selection.json and the index (tools/build_index.py).""")
+        return
     print("\nNext steps: the stages of CONTRIBUTING.md section 5, in order (one agent or fresh context per stage):")
     for a, b in STAGES:
         print(f"  {a}: {b.replace('`', '')}")

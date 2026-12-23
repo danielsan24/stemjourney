@@ -270,14 +270,23 @@ reviews the row. Then:
 make new-episode EP=MC+6 TITLE="A Test Side-quest"     # Core ids also take WEEK= and PLACE="..."
 ```
 
-It writes `spec.md`, `status.json` (status `planned`), a CAD stub, `premise.md` and a 14-page `story.md` stub, and
+It writes `spec.md`, `status.json` (status `planned`), a CAD stub, `premise.md` (Core) and a `story.md` stub (Core 14 pages, a card 4), and
 prints the stages below. It does not register the episode on the map or in the index: add it to
 `content/map/stations.yaml` (Core) or `experiments/selection.json`, then run `.venv/bin/python tools/build_index.py`.
 On the bare skeleton `make check` fails (missing `check_mesh.json`, figures, Grown-up boxes): that is expected until
 stage 3. `make gate` asks for the full panel from the start, and for a Core episode also T F R on en-US. **Optional episodes are
 English only for now** (`HUMAN_DIRECTIVES 33`): no en-US, no translation; the gate refuses a language file for one.
 
-### Stages, in order (one agent or fresh context per stage; skill `new-episode`)
+### An Optional episode is an activity card
+
+An id with `+` is a card of 4 pages (6 when the safety text or the steps need them), in English, without a story:
+[design/CARD_TEMPLATE.md](design/CARD_TEMPLATE.md). It has two stages instead of the six below, one agent or fresh
+context each: `experiments/CARD_A_BRIEF.md` (spec check, contract, CAD, slice) and `experiments/CARD_B_BRIEF.md`
+(words, step pictures, build, self-review). Then seven judges, skill `run-judging`. `make new-episode` writes the
+4-page skeleton for a new `+` id. Everything else in this section holds: check a prepared spec against the real CAD
+first, commit nothing built, `make ci` before the pull request.
+
+### Stages of a Core episode, in order (one agent or fresh context per stage; skill `new-episode`)
 
 | stage | brief |
 |---|---|

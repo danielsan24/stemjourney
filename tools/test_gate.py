@@ -241,6 +241,71 @@ def test_optional_is_english_only(t):
     assert code == 1 and "ENGLISH ONLY locales/it/LO+9.yaml" in re.sub(r" +", " ", out), out
 
 
+def card(t, pages=None):
+    """LO-1 stands in for a finished Optional episode; a card unless `pages` records a long booklet"""
+    for top in ("content", "experiments"):
+        shutil.copytree(os.path.join(t.root, top, "LO-1"), os.path.join(t.root, top, "LO+9"))
+    p = os.path.join(t.root, "experiments/LO+9/pages.json")
+    if pages:
+        json.dump({"pages": pages}, open(p, "w"))
+    elif os.path.exists(p):
+        os.remove(p)
+    t.git("add", "-A")
+
+
+@case
+def test_card_has_seven_judges(t):
+    card(t)
+    code, out = t.check()
+    assert "required judges FLKMQAR\n" in out, out
+    for j in "FLKMQAR":
+        t.verdict("LO+9", j, 5 if j in "FL" else 4)
+    code, out = t.check()
+    assert code == 0 and "GATE: PASS" in out, out
+    t.verdict("LO+9", "F", 4)
+    code, out = t.check()
+    assert code == 1 and "UNDER LINE" in out, out
+    t.verdict("LO+9", "F", 5)
+    t.verdict("LO+9", "D", 5)                                # D is not on the panel of a card
+    code, out = t.check()
+    assert code == 1 and "'D' is not a judge of this panel" in out, out
+
+
+@case
+def test_card_six_pages_is_a_card_and_fourteen_is_not(t):
+    card(t, 6)
+    assert "required judges FLKMQAR\n" in t.check()[1]
+    json.dump({"pages": 14}, open(os.path.join(t.root, "experiments/LO+9/pages.json"), "w"))
+    out = t.check()[1]
+    assert "required judges FLKDMQARBEHGCNP\n" in out, out
+
+
+@case
+def test_card_closing_round(t):
+    card(t)
+    def rnd(n, low):
+        for j in "FLKMQAR":
+            t.verdict("LO+9", j, 5 if j in "FL" else 3 if j in low else 4, rnd=n)
+    def closing():
+        json.dump({"judge": "closing", "item": "LO+9", "round": 3, "result": "PASS", "judged_hash": t.hash("LO+9"), "rows": ["closed"]},
+                  open(os.path.join(t.root, "judges/verdicts/LO+9/round-3/closing.json"), "w"))
+    rnd(1, "KM"); rnd(2, "KM"); rnd(3, "KM")
+    assert t.check()[0] == 1                                 # two judges at 3 and no closing check
+    closing()
+    code, out = t.check()
+    assert code == 0, out
+    rnd(3, "KMQ"); closing()
+    code, out = t.check()
+    assert code == 1 and "at most 2 at 3" in out, out
+
+
+def test_card_rule_is_the_same_in_the_gate_and_the_page_plan():
+    r = run([sys.executable, "-c", "import sys; sys.path.insert(0, 'tools'); import booklet_format as B, ids; "
+             "import importlib.util as u; s = u.spec_from_file_location('g', 'tools/gate.py'); g = u.module_from_spec(s); s.loader.exec_module(g); "
+             "bad = [i for i in ids.all_ids() if B.is_card(i) != g.is_card(i)]; print('BAD', bad); sys.exit(bool(bad))"], REPO)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
 @case
 def test_bad_fields(t):
     wording_fix(t)
@@ -486,7 +551,7 @@ def test_every_tool_compiles_and_new_episode_runs():
     os.makedirs(os.path.join(REPO, "scratch"), exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="new-episode-", dir=os.path.join(REPO, "scratch"))
     try:
-        for d in ("tools", "design", "experiments/SPEC_TEMPLATE.md", "content/map"):
+        for d in ("tools", "design", "templates", "experiments/SPEC_TEMPLATE.md", "content/map"):
             src, dst = os.path.join(REPO, d), os.path.join(tmp, d)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             if os.path.isdir(src):
@@ -501,7 +566,7 @@ def test_every_tool_compiles_and_new_episode_runs():
         r = run([sys.executable, "tools/new_episode.py", "MC+99", "--title", "A Test"], tmp)
         assert r.returncode == 0, r.stdout + r.stderr
         story = open(os.path.join(tmp, "content", "MC+99", "story.md"), encoding="utf-8").read()
-        assert "Side-quest from station 2" in story, story[:900]
+        assert "Extra from station 2" in story and story.count("+++ page card") == 4, story[:900]
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -595,13 +660,19 @@ def test_red_team_a50_first_pass_baseline(t):
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
 
 if __name__ == "__main__":
-    failed = 0
-    for fn in TESTS:
+    # each test works in its own temporary folder, so they run side by side; an error that is not an assertion fails too
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(fn):
         try:
             fn()
-            print(f"ok    {fn.__name__}")
-        except AssertionError as e:
-            failed += 1
-            print(f"FAIL  {fn.__name__}\n{e}")
+            return None
+        except Exception as e:
+            return f"{e.__class__.__name__}: {e}"
+    failed = 0
+    with ThreadPoolExecutor(max_workers=min(4, os.cpu_count() or 1)) as ex:
+        for fn, err in zip(TESTS, ex.map(one, TESTS)):
+            failed += err is not None
+            print(f"ok    {fn.__name__}" if err is None else f"FAIL  {fn.__name__}\n{err}")
     print(f"{len(TESTS) - failed}/{len(TESTS)} passed")
     sys.exit(1 if failed else 0)

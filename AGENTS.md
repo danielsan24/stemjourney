@@ -56,7 +56,9 @@ means the maintainer runs the AI safety judge again and reads its verdict.
     tested when it was not: "sliced" needs a run of `tools/slice_check.py`,
     "printed" a recorded print; no episode has a recorded adult build.
 12. **Optional episodes are English only.** Until the maintainer says otherwise, an Optional episode (`+` in its id) has the
-    English master and no other edition: no en-US, no translation, no localization judges (`HUMAN_DIRECTIVES 33`).
+    English master and no other edition: no en-US, no translation, no localization judges (`HUMAN_DIRECTIVES 33`). It is an
+    activity card (`design/CARD_TEMPLATE.md`): 4 pages, 6 when the safety text or the steps need them, no story, seven
+    judges (`judges/JUDGES.md` "Cards"). Every safety rule above holds in full (`HUMAN_DIRECTIVES 34`).
 13. **Rule references** in rubrics, briefs and specs (`rule N`, `HUMAN_DIRECTIVES N`, `MASTER_PROMPT §N`,
     `LESSONS N`, `Q-NNN`) are resolved in `docs/how-this-was-made.md`. The files they come from are private and
     not in this repository; do not look for them, and do not treat their absence as a missing rule.
@@ -116,6 +118,7 @@ Also: `make slice EP=<id>` (needs OrcaSlicer), `make cad EP=<id>` and `make cad-
 | translate a passed episode | `translator` |
 | second read of someone else's translation | `reviser` |
 | contribute a new episode | `new-episode` |
+| make an activity card (an Optional episode) | none: `experiments/CARD_A_BRIEF.md`, then `experiments/CARD_B_BRIEF.md`, then `run-judging` |
 | correct a word, a line or a figure in a passed booklet | `wording-fix` |
 
 The skills live in `skills/<name>/SKILL.md`. If your harness does not list them, open that file and follow it. The

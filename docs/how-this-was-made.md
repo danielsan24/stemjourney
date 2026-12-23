@@ -127,6 +127,7 @@ A bare `rule N` means the master prompt rule below. Several published briefs hav
 | `HUMAN_DIRECTIVES 31` | (from 2026-12-12) Every non-printed item is a standard item findable in ordinary shops in every project country; booklets name items by what they are and their size, never by shop or brand; a top-up price is typical across sellers; an item from one shop or a lab catalogue is a judge B score-1 finding. |
 | `HUMAN_DIRECTIVES 32` | Locale priority (it-IT and en-US first, others paused until the Core year passed). Run management, not a content rule. |
 | `HUMAN_DIRECTIVES 33` | (from 2026-12-22) Optional episodes are developed in English only, until the owner says otherwise: the British English master, no en-US edition, no translation. |
+| `HUMAN_DIRECTIVES 34` | (2026-12-23) Optional episodes are short activity cards: 4 pages (6 when the safety text or the steps need them), no story, seven judges. A card is shorter because the story is gone, never because a warning is. |
 
 Directives 1, 5, 6, 7 and 13 are run management (how the orchestrator was operated), not content rules.
 

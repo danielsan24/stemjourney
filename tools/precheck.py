@@ -44,6 +44,10 @@ Each group answers a class of judge failure seen in batch 1 (proposals/ANALYSIS.
   status    status.json flags agree with the files
   NOTE lines (retro R6 checks on episodes up to run 6; run 7 retrospective checks, LESSONS 76 77 78, on the episodes
             passed before 2026-12-10, tools/ids.py PASSED_BEFORE_R7) are printed but not counted
+  card      Optional episodes in the card format (tools/booklet_format.py is_card, design/CARD_TEMPLATE.md): `format: card`, the
+            cover line, question, hours and grams equal release/slicer.json, no comic, character or map text, nothing said
+            to be printed or tested. A card skips the groups need, comic and free, and has no premise.md; its parts and home
+            items are read on page 1 with the Grown-up check, its help box on the result page.
   need/steps (run 7) cover 'Adventure N' = station number, cover place = arc place, story week = stations.yaml week;
             the page-2 Plan never counts Try this too as essential
 """
@@ -120,6 +124,12 @@ def _station_no(item):
         return ""
 
 
+def _IDS_station(item):
+    """the station a card is an extra of"""
+    import ids
+    return ids.station_no(ids.branches_from(item))
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
@@ -144,7 +154,9 @@ def main():
     figs = load(os.path.join(C, "illustrations", "figures.json"))
     py = sys.executable
     NPAGES, ADULT, INSTR = BF.page_count(item), BF.pages(item, "adult"), BF.pages(item, "instructions")
-    MAP, REVEAL = BF.first(item, "map"), BF.reveal_page(item)
+    CARD = BF.is_card(item)
+    MAP, REVEAL = (0 if CARD else BF.first(item, "map")), BF.reveal_page(item)
+    HELP = INSTR + (BF.pages(item, "result") if CARD else ())     # where the "If it doesn't work" rows are read
     APAGE = BF.label(item, "adult")        # "page 2" or "pages 2-3"
     ON_ADULT = "on " + APAGE
     # retro R1 checks (2026-11-27) run on contract episodes from batch 2 on; batch 1 keeps its passed baseline
@@ -171,6 +183,8 @@ def main():
         need = [os.path.join(E, "spec.md"), os.path.join(E, "status.json"), os.path.join(E, "cad", "print_notes.md"),
                 os.path.join(E, "cad", "check_mesh.json"), os.path.join(C, "premise.md"), story, pdf]
         for f in need:
+            if CARD and f.endswith("premise.md"):
+                continue
             if not os.path.exists(f) or os.path.getsize(f) == 0:
                 say("FAIL", "files", "missing or empty: " + os.path.relpath(f, ROOT))
         if not K:
@@ -275,7 +289,9 @@ def main():
                    "heat": r"stoves?|hobs?|ovens?|candles?|kettles?|flames?",
                    "sharp tool": r"kni(fe|ves)|scissors|saws?|drills?|hammers?|blades?",
                    "printer": r"printer"}
-            if os.path.exists(script):
+            if CARD:
+                pass                       # a card has no story scenes
+            elif os.path.exists(script):
                 seen = {}
                 for ln in open(script, encoding="utf-8"):
                     m = re.match(r"\s*scene:\s*(.*)", ln)
@@ -333,7 +349,11 @@ def main():
                     say("WARN", "leak", f"figures.json: {f['file']} (p{f['page']}, {f.get('kind')}) does not say what it hides")
 
     # ---------------------------------------------------------------- story need and recall
-    if on("need") and K and pages:
+    if on("need") and CARD and K and pages:
+        for g in K.get("guesses", []):
+            if g.get("regex") and not any(re.search(g["regex"], t) for t in pages[:REVEAL - 1]):
+                say("FAIL", "need", f"guess '{g.get('guess', '')[:40]}' is not stated before the answer page")
+    if on("need") and K and pages and not CARD:
         sn = K.get("story_need", {})
         if sn.get("resolution_regex"):
             p = int(sn.get("resolution_page", BF.resolution_page(item)))
@@ -461,7 +481,7 @@ def main():
     # ---------------------------------------------------------------- BOM consistency
     if on("bom") and K:
         qty_mesh = {os.path.splitext(os.path.basename(r["file"]))[0]: r.get("qty_in_episode", 0) for r in mesh.get("parts", [])}
-        p2 = atext
+        p2 = (pages[0] + " " + atext) if CARD and pages else atext     # a card lists its parts and home items on page 1
         notes = open(os.path.join(E, "cad", "print_notes.md"), encoding="utf-8").read() if os.path.exists(os.path.join(E, "cad", "print_notes.md")) else ""
         spec = open(os.path.join(E, "spec.md"), encoding="utf-8").read() if os.path.exists(os.path.join(E, "spec.md")) else ""
         total = 0
@@ -550,9 +570,47 @@ def main():
         if isinstance(pm_og, (int, float)) and pg is not None and abs(pm_og - pg) > 1.5:
             say(R6, "premise", f"oracle.json printed_g_estimate {pm_og} but spec filament_grams is {pg}")
 
+    # ---------------------------------------------------------------- card (HUMAN_DIRECTIVES 34)
+    if on("card") and CARD:
+        allmd = "\n".join(spages)
+        if not re.search(r"(?m)^format:\s*card\s*$", fm):
+            say("FAIL", "card", "front matter lacks `format: card` (tools/render.py then leaves the card style out)")
+        cover = re.sub(r"<[^>]+>", " ", spages[0]) if spages else ""
+        st_no = _IDS_station(item)
+        if not re.search(rf"Extra from station {st_no}\b[^\n]*{re.escape(item)}", cover):
+            say("FAIL", "card", f"the cover line does not say 'Extra from station {st_no} · {item}'")
+        if spages and not re.search(r"(?m)^::: *question\b", spages[0]):
+            say("FAIL", "card", "page 1 has no '::: question' box")
+        sl = (load(os.path.join(ROOT, "release", "slicer.json")) or {}).get("episodes", {}).get(item)
+        if not sl:
+            say("FAIL", "card", f"{item} is not in release/slicer.json: make slice EP={item} WRITE=1")
+        else:
+            head = re.sub(r"\*", "", cover)
+            h, g = re.search(r"about (\d+(?:\.\d+)?)\s*h\b", head), re.search(r"about (\d+(?:\.\d+)?)\s*g\b", head)
+            if not h or abs(float(h.group(1)) - sl["hours"]) > 0.15:
+                say("FAIL", "card", f"page 1 says {h.group(0) if h else 'no print hours'}; the slicer says {sl['hours']} h")
+            if not g or abs(float(g.group(1)) - sl["grams"]) > 1.5:
+                say("FAIL", "card", f"page 1 says {g.group(0) if g else 'no grams'}; the slicer says {sl['grams']} g")
+            if "slicer estimate" not in " ".join(pages[:1]):
+                say("FAIL", "card", "page 1 does not call the hours and grams a 'slicer estimate'")
+            sfm = re.search(r"(?s)^---\n(.*?)\n---", open(os.path.join(E, "spec.md"), encoding="utf-8").read())
+            for key, tol, k in (("filament_grams", 1.5, "grams"), ("print_hours", 0.15, "hours")):
+                m = re.search(rf"(?m)^{key}:\s*([\d.]+)", sfm.group(1) if sfm else "")
+                if not m or abs(float(m.group(1)) - sl[k]) > tol:
+                    say("FAIL", "card", f"spec front matter {key} is {m.group(1) if m else 'missing'}; release/slicer.json has {sl[k]}")
+        svgs = "\n".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(C, "illustrations", "*.svg")))
+        m = re.search(r"assets\.svg#(mira|teo|pia|ines|rosa|coil)[\w-]*|\bdata-char=", svgs)
+        if m or glob.glob(os.path.join(C, "illustrations", "comic-*.svg")):
+            say("FAIL", "card", f"a card has no comic and no characters: {m.group(0) if m else 'comic-*.svg'}")
+        for rx, what in ((r"\b(Mira|Teo|Pia|Signora|Coil)\b", "a character of the story"), (r"(?i)\bmark (your|the) map\b|\bjourney map\b", "the map"),
+                         (r"(?i)\b(we|I|was|were|been|is|are)( all| already)? (test-?printed|bench-tested|tested)\b|\b(we|I) printed\b", "a claim that something was printed or tested")):
+            m = re.search(rx, re.sub(r"<!--.*?-->", " ", allmd, flags=re.S))
+            if m:
+                say("FAIL", "card", f"story.md names {what}: '{m.group(0)}'")
+
     # ---------------------------------------------------------------- fix box
     if on("fixbox") and K and pages:
-        fixtxt = " ".join(pages[INSTR[0] - 1:INSTR[-1]])
+        fixtxt = " ".join(pages[HELP[0] - 1:HELP[-1]])
         for fr in K.get("failure_rows", []):
             if fr.get("fix_regex") and not re.search(fr["fix_regex"], fixtxt):
                 say("FAIL", "fixbox", f"failure row '{fr.get('id', fr.get('symptom', ''))[:40]}' has no line in the If-it-doesn't-work box")
@@ -868,7 +926,7 @@ def main():
                 say("FAIL", "a1mini", "the booklet's printing note does not mention the A1 mini plates")
 
     # ---------------------------------------------------------------- comic (2026-11-27 retro R1, LESSONS 7 and 30; contract episodes)
-    if on("comic") and R1 and os.path.isdir(os.path.join(C, "illustrations")):
+    if on("comic") and not CARD and R1 and os.path.isdir(os.path.join(C, "illustrations")):
         mk = os.path.join(C, "illustrations", "make_comic.py")
         if os.path.exists(mk):
             try:
