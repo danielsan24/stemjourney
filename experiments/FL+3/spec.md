@@ -9,101 +9,92 @@ branches_from: FL-1
 row: R02
 bands: [6-8, 9-12]
 difficulty: 1
-session_minutes: {6-8: 40, 9-12: 45}
-print_hours: 1.9
-filament_grams: 63
-mass_model: corrected
+session_minutes: {6-8: 20, 9-12: 30}
+print_hours: 1.94
+filament_grams: 63.4
 source_candidates: [CAND-196]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# FL+3 — Beetle Boats
+# FL+3: Beetle Boats (activity card)
 
-## 1. Concept
-The same piece of foil can sink as a ball or carry a heavy load as a boat, because a boat floats while it pushes aside its own weight (plus its cargo's) in water, and a wide, roomy hull can push aside more water before water spills over its edge.
-- **6–8:** A flat, wide boat sits high and can carry more beetles; a pointy boat tips or fills sooner. The foil is the same; the shape makes the difference.
-- **9–12:** A boat sinks deeper as cargo is added, until the water it pushes aside weighs as much as boat + cargo. The most it can ever push aside is the volume of its hull below the rim, so the boat with the biggest hull volume (from the same 10 × 10 cm square) carries the most: about 1 g for each cm³ of hull.
+## 1. What the card does
+Two printed boats have the same height, the same length of wall and about the same plastic. One is round, one is pointed. The child lays flat printed beetles in each boat, one at a time, until water comes over the rim, and counts.
 
-Science note (judge M): the text says the boat "pushes aside water", not that air "holds it up"; the air inside matters only because it takes space inside the hull. A foil ball sinks because the scrunched foil pushes aside very little water. The 9–12 estimate (hull volume in cm³ ≈ grams of cargo) ignores the foil's own ~1 g and is stated as "about".
+- **Question:** Two boats, the same amount of plastic. Which one carries more beetles?
+- **Idea:** a boat floats while the water it pushes aside weighs as much as the boat and its load. The round boat has more room, so it can push aside more water before its rim goes under.
+- **One thing to change:** the shape of the boat.
+- **The surprise:** many children pick the pointed boat, because real boats are pointed. A pointed shape helps a boat slip through water; it does not help it carry.
+- **9–12, go further:** put a boat on a kitchen scale, press zero and fill it to the rim with a teaspoon. Then dry it and pile up beetles on the scale until they weigh the same as that water. That number predicts what the boat carries.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 2. Steps (page 3)
+1. The grown-up puts the bowl on a towel and pours in tap water, about 5 cm deep.
+2. Float both empty boats. Look: which one sits higher?
+3. Guess first: pointed, round or the same?
+4. Pointed boat: lay one beetle left, one right. Let go. Wait until the water is still.
+5. Add beetles one by one, the next layer on top, always where the boat stays level. Watch the rim.
+6. Water comes over the rim and the boat sinks. Write how many it carried. The beetle that sinks the boat does not count.
+7. Lift the boat out, tip the water back into the bowl, dry the boat and the beetles.
+8. Round boat: the same again, three beetles side by side in each layer. Write the number.
+
+Then the grown-up empties the bowl into the sink and wipes up. Time to repeat? Do both boats once more.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`; model estimates)
+| | pointed boat | round boat |
 |---|---|---|
-| child's role | presses foil over three moulds, floats each boat, adds beetle pods one at a time and counts | the same, plus measures each hull (length × width × depth), estimates volume, predicts the cargo in grams, then designs a fourth hull to beat the barge |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | press foil over mould, lift off, float, add beetles, count until it sinks; repeat for 3 shapes; ball test | the same with a 3-row table (hull · predicted beetles · counted beetles · volume cm³), plus one free design using the ruler |
-| prediction form | pick a picture: which boat carries the most beetles (flat, V, round)? | sentence + reason: "The __ hull will carry most, because…"; a number of beetles for each |
-| why-it-works | contrast picture: foil ball sinks, foil barge floats low with beetles + ≤ 2 sentences | Claim–Evidence–Reasoning from the table, linking volume to beetles held |
+| beetles carried, middle estimate | 6 | 9 |
+| range over all assumptions | 4 to 8 | 7 to 12 |
+| boat | 9.4 g | 9.7 g |
+| water pushed aside when level with the rim | about 33 g | about 50 g |
+| sinks deeper with each beetle | 1.4 mm | 0.9 mm |
+| water it holds inside | about 25 g, as heavy as 6 or 7 beetles | about 42 g, as heavy as 11 beetles |
 
-## 3. Pedagogical devices used
-- **POE:** pick the winning hull, count, explain (introduced MS-1).
-- **CER (9–12):** from the beetle table (introduced MC-1).
-- **Productive failure:** the V hull (most "boat-like") is the usual favourite and carries the fewest beetles; a crumpled-foil boat leaks at a fold. Helper tip: "let it fail, then ask why".
-- **Dialogic prompts:** "What do you notice about the water line?", "Where did the water come in?", "What would happen with a wider boat?"
-- **Guess-then-Go:** before the first beetle.
-- **Fair test:** same foil square, same beetles, place them in the middle one at a time (Mira's "only change one thing").
+One beetle weighs 3.8 g, all twelve 45 g. **In every corner of the assumed ranges the round boat wins by 3 beetles or more**; a child's counting error is about 1 beetle, so the effect is "clear" (ratio 3.0, just at the limit of that rating). The assumptions are the density of the print, how far water bulges above the rim before it runs in (0 to 2.7 mm), and how far the load lies off the middle. An uneven top layer tilts the boat about 2 mm at the rim, so boats often sink on an odd beetle. The bowl does not change the result: any bowl at least 25 cm across with 5 cm of water lets both boats float free (longest boat 103 mm; a loaded boat floats at most about 15 mm deep).
 
-## 4. Builds on
-- **Branches from:** FL-1 (water arc entry; same amount each time; working at a bowl).
-- **Prerequisites for an optional entry:** FL-1 done (or only MS-1: the counting habit). FL-2 (float and sink) is a natural partner but is not required; this side-quest stands on its own. No earlier printed part is needed.
-- **Skills supplied by the branch station:** measuring and comparing fairly; tidy water work.
+## 4. If it doesn't work
+The rows are in `contract.json` (`failure_rows`): sinks with 1 to 3 beetles, tips, count changes, all 12 aboard, wet inside when empty.
 
-## 5. Episode premise
-The children float a paper boat in the courtyard puddle and it collapses with one leaf aboard. Teo's pet idea: "a boat full of beetles". In the Hum Room they press foil boats on printed moulds and load "beetle" pods to find which shape carries the most. Full premise: `content/FL+3/premise.md`.
+## 5. Time
+Print 1.94 h (slicer estimate). Grown-up right after printing: 10 minutes for the test fit and float check. Session: 20 min (6–8), 30 min (9–12), with 5 minutes of set-up and 5 of clean-up in it.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** from 10 × 10 cm squares: the flat barge (≈ 66 × 66 × 17 mm, ≈ 74 cm³) carries about 6–7 beetle pods (10 g each); the round bowl about 4–5; the V hull about 3, and it tips if loaded at one end. A foil ball sinks at once.
-- **Designed expected failure (productive failure):** most children predict the V hull wins "because real boats are pointy". It carries the least. Second failure: a boat pressed with a torn corner fills from the leak and sinks early; the child presses a fresh square.
+## 6. Reuse
+No Core part is reused. The card needs nothing from station FL-1.
 
-| symptom | cause | recovery |
-|---|---|---|
-| Boat sinks early with few beetles | water came in at a tear or fold | Press a fresh square gently; lift off the mould by the rim, not the bottom |
-| Boat tips and fills from one side | beetles placed at one end | Place each beetle in the middle; 9–12 note where they put them |
-| Results different every try | different foil squares or beetles dropped from a height | Cut all squares round the 100 mm card template; lower each beetle in by hand |
-| Foil sticks to the mould | pressed too hard | Dust the mould with a pinch of cornstarch (home kit) or lift with the mould's lift-tab |
-| Beetle pod feels wet or heavier after a sinking | a crack lets water in | Dry it and weigh it: over 10.5 g, the adult retires it and reprints one (the pods are sealed by printing and never open) |
-
-## 7. Time
-- **Printing:** ≈ 1.9 h, 63 g on the corrected mass model (Q-009); the pre-Q-009 plan (62 g, 2.6 h) re-estimates to 77.5 g, 3.17 h. Re-planned in the shrink pass (§8). Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s; thin walls, so shell = volume):
-  - barge mould (×1): 66 × 66 × 17 open shell, 1.2 mm, lift-tab; volume ≈ 11.2 cm³ → 13.9 g, 0.39 h
-  - bowl mould (×1): Ø 70 × 20 cap shell, 1.2 mm, lift-tab; volume ≈ 6.7 cm³ → 8.3 g, 0.23 h
-  - V-hull mould (×1): 70 × 70 × 20 V shell, 1.2 mm, lift-tab; volume ≈ 8.5 cm³ → 10.6 g, 0.30 h
-  - beetle pods (×8): closed Ø 32 × 10 pods, 1.2 mm walls, floor and roof, coins sealed in at a print pause → 8 × 3.7 g = 29.7 g, 0.83 h
-  - one plate (one pause) 0.15 h. Total 62.5 g, 1.90 h (rounded to 63 g, 1.9 h).
-- **Family session:** 6–8: 40 min; 9–12: 45 min.
-- **Adult prep:** 15 min (once, at the printer): at the pause, drop into each open pod coins or washers plus a pinch of kitchen salt to 10 g minus the pod's own mass from the slicer (about 3.7 g, so about 6.3 g, weighed on the kitchen scale), then resume so the roof seals them in; check each finished pod reads 10 g. Each session: cut 6 foil squares round a 100 × 100 mm card template; fill a washing-up bowl 8 cm deep.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm it when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 7. Printing
+One plate (220 mm bed), two plates (180 mm bed). OrcaSlicer, Bambu Lab A1 profile with this card's settings: **63.4 g, 1.94 h**; all plates load and slice cleanly for the A1, P2S and A1 mini profiles. A1 mini: native fit. Settings: wall loops 3, infill 100 %, top and bottom shell layers 10, seam at the back, no supports, no brim (`print/settings.yaml`).
 
 ## 8. Bill of materials
-**Printed parts**
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| round boat | 1 | Ø 72.6 × 12 | carries beetles |
+| pointed boat | 1 | 103 × 37 × 12 | carries beetles |
+| beetle | 12 | Ø 32 × 4, solid | the cargo |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Hull moulds ×3 (flat barge, round bowl, V hull) | open 1.2 mm shells the foil is pressed over; each has a lift-tab and the same top outline length so the foil square fits | 70 × 70 × 20 each | PLA | — |
-| Beetle pods ×8 | closed Ø 32 × 10 pods with a beetle in relief on the roof; the printer pauses at the roof, the adult drops in coins or washers and salt to 6.3 g, and the roof seals them in, watertight, at 10 g each (captive small parts) | Ø 32 × 10 | PLA | pocket fits washers or coins up to Ø 28 mm; the salt pinch is the adjustable feature |
+**Needed:** tap water, about 5 cm deep (about 3 litres); a washing-up bowl or wide pot, at least 25 cm across inside; two towels; a pencil. **Nice to have:** a kitchen scale and a teaspoon (9–12). **Top-up:** none.
 
-Episode total: **≈ 63 g, ≈ 1.9 h** (corrected-model plan, not yet confirmed by CAD).
+## 9. Safety
+| hazard | rule |
+|---|---|
+| water | about 5 cm deep, on a steady table; the grown-up stays within arm's reach, never leaves a child alone with it, and empties the bowl into the sink straight after the session |
+| spills | bowl on a towel; wipe at once, a wet floor is slippery |
+| small parts | every printed part is 32 mm or more; nothing is hollow or sealed in; no coins, beads, beans or marbles as cargo |
+| broken bits | check before every session, bin them straight away; stop if a part cracks or the bowl leaks |
+| under 3 | bowl, beetles, boats and broken bits out of reach during and after the session |
+| edges | rims and beetle edges are chamfered, boat tips rounded; the grown-up clears strings and first-layer lips |
 
-- **Shrink pass:** 77.5 g, 3.17 h → 63 g, 1.9 h (target met). Tried and kept: the printed 110 mm template → a card square; pods Ø 34 × 12 cup and lid → one closed Ø 32 × 10 pod (still wider than the 31.7 mm choke-test tube); moulds as 1.2 mm open shells. Design fix from the fresh look: a pod glued with white glue would soak open when a boat sinks, letting water in (heavier cargo) and coins out (a choking hazard); the pods are now sealed by printing over the coins at a pause. Not cut further: eight 10 g pods are needed so the barge (about 72 g of cargo) can be loaded until it sinks, and smaller foil squares would squeeze the three hulls into one or two pods of each other.
+No magnets, batteries, heat, pressure, chemicals or sharp tools. All lines, word for word: `contract.json` `required_lines`.
 
-**Home kit:** aluminium foil (6 squares of 10 × 10 cm); a washing-up bowl or other deep bowl, water 8 cm deep; steel washers or coins (about 50 g in total, sealed inside the pods at the printer); a pinch of kitchen salt (pod top-up); card (100 × 100 mm template); kitchen scale (adult, to check pods); towel; ruler (9–12); pencil and paper; cornstarch (a pinch, optional).
+## 10. Licence provenance
+CAND-196: "Boat and the Beetle", https://tryengineering.org/teacher/boat-and-beetle, and "Clay Boats", https://www.teachengineering.org/activities/cub_clayboats. Not an allowed licence: read for understanding and cited by URL only. **Redesign from concept: no geometry, text or images copied.**
 
-**Top-up:** none. (The source uses modelling clay and toy boats; foil and printed moulds replace them.)
+## 11. Not yet known
+Nothing has been printed. A bench run must confirm the counts, that the boats stay dry inside for 5 minutes, and how far water bulges above the rim (`cad/print_notes.md`, "Needs a human").
 
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** tap water only; cornstarch only as a dusting; nothing is eaten or drunk. Printing adult-only, ventilated room, children away from the running printer.
-- **Rule 18 (magnets):** none. **Rule 19 (batteries):** none. **Rule 20 (pressure):** none.
-- **Rule 21 (small parts, tools):** washers and coins are under 30 mm, so the adult seals them inside the 32 mm beetle pods by printing over them; children never handle loose coins. The adult cuts foil squares (foil edges can be sharp: the card template keeps cuts straight; fold the edges over once). All printed parts ≥ 32 mm.
-- **Water (F16):** the adult supervises the bowl (8 cm deep, on a towel); empty the bowl into the sink straight after; dry the pods.
-- **Rule 22 (Grown-up check):** hazards: water spill, foil edges, coins (sealed). Adult: prints and loads the pods at the pause, cuts foil, supervises water. Child: presses boats, predicts, loads beetles, counts, records. Younger children in the house: the pods stay sealed; if one cracks, the adult bins it whole and reprints it. Clean-up: empty bowl, dry pods, foil to recycling.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Scienze: osservare e sperimentare il galleggiamento; individuare proprietà dei materiali; Matematica: misure di lunghezza e volume (9–12).
-- **NGSS:** planning and carrying out investigations; analysing data; using mathematics (volume, 9–12); 3-5-ETS1-2 (generate and compare solutions to a design problem).
-
-## 11. Licence provenance
-- CAND-196: "Boat and the Beetle" (IEEE TryEngineering), https://tryengineering.org/teacher/boat-and-beetle, and "Clay Boats", https://www.teachengineering.org/activities/cub_clayboats — © Regents of the University of Colorado / IEEE; not an allowed licence: read for understanding and cited by URL only.
-- **Redesign from concept: no geometry, text or images copied.** Foil hulls on printed moulds and sealed beetle cargo pods are original.
+## 12. Changes from the prepared spec
+- **Printed boats instead of foil on moulds.** Thin foil walls can fold in under load, folds can leak and cut foil is sharp. A V hull of the planned size also needs more than a 100 mm square. Printed boats give every family the same boat.
+- **Two boats, not three.** Same height, wall length and plastic, so only the shape differs.
+- **Solid beetles, not pods with coins and salt.** No print pause, no small parts inside, nothing to leak. Loose salt by the teaspoon was weighed up: it is hard to count evenly, is lost at each sinking, makes a mess and is not safe for a toddler to eat.
+- **The foil ball is gone.** Loosely scrunched foil holds air and often floats.
+- **Water 5 cm deep, not 8 cm.** Less water to spill and to watch.
+- **Out:** story sections, adult foil cutting, cornstarch, the free-design fourth hull. Session 40 to 45 min → 20 to 30 min.

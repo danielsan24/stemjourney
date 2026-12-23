@@ -1,0 +1,530 @@
+{
+ "item": "FL+3",
+ "title": "Beetle Boats",
+ "station": null,
+ "concept": "A boat floats while the water it pushes aside weighs as much as the boat and its load; a boat with more room can push aside more water before its rim goes under.",
+ "variable": "the shape of the boat seen from above (round or pointed); same height, same length of wall, about the same plastic",
+ "explorers_question": "Two boats, the same amount of plastic. Which one carries more beetles?",
+ "answer": {
+  "statement": "The round boat carries more, about 9 beetles against about 6: it has more room, so it can push aside more water before water comes over its rim.",
+  "tokens": [
+   "(?i)\\bround (boat|one) (carries|holds|carried|wins|takes)\\b",
+   "(?i)\\bpointed (boat|one) (carries|holds|carried|sinks) (less|fewer|first|sooner)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bpush(es|ed|ing)? (aside|away)\\b",
+   "(?i)\\bmore room\\b",
+   "(?i)\\bmore water\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 4,
+  "instruction_pages_may_show": "both boats empty and level; the first layer of beetles in each; one boat with water coming over the rim, without a count; never both boats loaded side by side, never a full count. The Grown-up check gives the numbers to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "The pointed boat. Real boats are pointed.",
+   "right": false,
+   "page": 3,
+   "regex": "(?i)real boats are pointed"
+  },
+  {
+   "guess": "The round boat. It looks like a big plate.",
+   "right": true,
+   "page": 3,
+   "regex": "(?i)looks like a big plate"
+  },
+  {
+   "guess": "Both the same. They weigh the same.",
+   "right": false,
+   "page": 3,
+   "regex": "(?i)they weigh the same"
+  }
+ ],
+ "parts": [
+  {
+   "id": "round_boat",
+   "name": "round boat",
+   "qty": 1,
+   "role": "boat",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "pointed_boat",
+   "name": "pointed boat",
+   "qty": 1,
+   "role": "boat",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "beetle",
+   "name": "beetle",
+   "qty": 12,
+   "role": "cargo",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "washing-up bowl or wide pot, at least 25 cm across inside",
+    "qty": "1"
+   },
+   {
+    "item": "tap water, about 5 cm deep",
+    "qty": "about 3 litres"
+   },
+   {
+    "item": "towel",
+    "qty": "2"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "kitchen scale",
+    "why": "9–12: go further"
+   },
+   {
+    "item": "teaspoon",
+    "why": "9–12: fills the boat on the scale"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "carried_pointed",
+   "what": "beetles the pointed boat carries",
+   "unit": "beetles",
+   "tolerance": 2,
+   "booklet_regex": "(?i)pointed boat carries about (\\d+)",
+   "page": 2
+  },
+  {
+   "id": "carried_round",
+   "what": "beetles the round boat carries",
+   "unit": "beetles",
+   "tolerance": 2,
+   "booklet_regex": "(?i)round boat about (\\d+)",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "The boat sinks with only 1 to 3 beetles.",
+   "recovery": "Water got in: a splash, or a beetle dropped in. Dry the boat and lay each beetle down gently.",
+   "fix_regex": "(?i)dry the boat[\\s\\S]{0,60}gently"
+  },
+  {
+   "symptom": "The boat tips to one side.",
+   "recovery": "Spread the beetles: one left, one right; in the round boat three side by side, then the next layer.",
+   "fix_regex": "(?i)one left, one right"
+  },
+  {
+   "symptom": "The count changes each time.",
+   "recovery": "That happens: one beetle more or less is normal. Dry the boat, wait for still water, count again.",
+   "fix_regex": "(?i)one beetle more or less"
+  },
+  {
+   "symptom": "All 12 beetles are aboard and the round boat still floats.",
+   "recovery": "Write 12. It wins with room to spare.",
+   "fix_regex": "(?i)write 12\\b"
+  },
+  {
+   "symptom": "The empty boat gets wet inside with no beetles.",
+   "recovery": "It leaks. Stop for today; the grown-up prints that boat again before the next session.",
+   "fix_regex": "(?i)leaks[\\s\\S]{0,80}before the next session"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: tap water; a washing-up bowl or wide pot, at least 25 cm across inside; two towels; a pencil.",
+   "regex": "(?i)Needed:[\\s*]+tap[\\s*]+water;[\\s*]+a[\\s*]+washing-up[\\s*]+bowl[\\s*]+or[\\s*]+wide[\\s*]+pot,[\\s*]+at[\\s*]+least[\\s*]+25[\\s*]+cm[\\s*]+across[\\s*]+inside;[\\s*]+two[\\s*]+towels;[\\s*]+a[\\s*]+pencil\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a kitchen scale and a teaspoon (9–12).",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+kitchen[\\s*]+scale[\\s*]+and[\\s*]+a[\\s*]+teaspoon[\\s*]+\\(9–12\\)\\.",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: dist/print/FL+3/, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (two plates).",
+   "regex": "(?i)Files:[\\s*]+dist/print/FL\\+3/,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(two[\\s*]+plates\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Wall loops 3, infill 100 %, top and bottom shell layers 10, seam at the back; no supports, no brim. The boats must hold water.",
+   "regex": "(?i)Wall[\\s*]+loops[\\s*]+3,[\\s*]+infill[\\s*]+100[\\s*]+%,[\\s*]+top[\\s*]+and[\\s*]+bottom[\\s*]+shell[\\s*]+layers[\\s*]+10,[\\s*]+seam[\\s*]+at[\\s*]+the[\\s*]+back;[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+The[\\s*]+boats[\\s*]+must[\\s*]+hold[\\s*]+water\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.",
+   "why": "F"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: three beetles lie flat in the round boat, two in the pointed boat.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+three[\\s*]+beetles[\\s*]+lie[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+round[\\s*]+boat,[\\s*]+two[\\s*]+in[\\s*]+the[\\s*]+pointed[\\s*]+boat\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "leak_test",
+   "page": 2,
+   "text": "Float each empty boat for 5 minutes. Wet inside? Print that boat again, with slower walls and flow +5 %. Never seal it with glue.",
+   "regex": "(?i)Float[\\s*]+each[\\s*]+empty[\\s*]+boat[\\s*]+for[\\s*]+5[\\s*]+minutes\\.[\\s*]+Wet[\\s*]+inside\\?[\\s*]+Print[\\s*]+that[\\s*]+boat[\\s*]+again,[\\s*]+with[\\s*]+slower[\\s*]+walls[\\s*]+and[\\s*]+flow[\\s*]+\\+5[\\s*]+%\\.[\\s*]+Never[\\s*]+seal[\\s*]+it[\\s*]+with[\\s*]+glue\\.",
+   "why": "K"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "set_up",
+   "page": 2,
+   "text": "Set-up: put the bowl on a towel on a steady table. Pour in cold or lukewarm tap water, about 5 cm deep.",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+bowl[\\s*]+on[\\s*]+a[\\s*]+towel[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table\\.[\\s*]+Pour[\\s*]+in[\\s*]+cold[\\s*]+or[\\s*]+lukewarm[\\s*]+tap[\\s*]+water,[\\s*]+about[\\s*]+5[\\s*]+cm[\\s*]+deep\\.",
+   "why": "F16, N"
+  },
+  {
+   "id": "supervision",
+   "page": 2,
+   "text": "Stay with the child, within arm's reach of the bowl, for the whole session. Never leave a child alone with water, not even shallow water.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child,[\\s*]+within[\\s*]+arm's[\\s*]+reach[\\s*]+of[\\s*]+the[\\s*]+bowl,[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.[\\s*]+Never[\\s*]+leave[\\s*]+a[\\s*]+child[\\s*]+alone[\\s*]+with[\\s*]+water,[\\s*]+not[\\s*]+even[\\s*]+shallow[\\s*]+water\\.",
+   "why": "F16"
+  },
+  {
+   "id": "who_does_what",
+   "page": 2,
+   "text": "You do: print, check, fill, empty and wipe. The child does: guesses, loads the boats, counts and writes.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+fill,[\\s*]+empty[\\s*]+and[\\s*]+wipe\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+guesses,[\\s*]+loads[\\s*]+the[\\s*]+boats,[\\s*]+counts[\\s*]+and[\\s*]+writes\\.",
+   "why": "F17"
+  },
+  {
+   "id": "spills",
+   "page": 2,
+   "text": "Wipe spills at once: a wet floor is slippery.",
+   "regex": "(?i)Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F16"
+  },
+  {
+   "id": "no_drink",
+   "page": 2,
+   "text": "Only tap water goes in the bowl. Nobody drinks it.",
+   "regex": "(?i)Only[\\s*]+tap[\\s*]+water[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bowl\\.[\\s*]+Nobody[\\s*]+drinks[\\s*]+it\\.",
+   "why": "F"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "text": "Use only the printed beetles, 32 mm wide. Never load coins, beads, beans or marbles: anything under 30 mm can choke.",
+   "regex": "(?i)Use[\\s*]+only[\\s*]+the[\\s*]+printed[\\s*]+beetles,[\\s*]+32[\\s*]+mm[\\s*]+wide\\.[\\s*]+Never[\\s*]+load[\\s*]+coins,[\\s*]+beads,[\\s*]+beans[\\s*]+or[\\s*]+marbles:[\\s*]+anything[\\s*]+under[\\s*]+30[\\s*]+mm[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13, GUIDANCE 7.3"
+  },
+  {
+   "id": "inspect",
+   "page": 2,
+   "text": "Before every session, look over both boats and all 12 beetles for cracks and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+both[\\s*]+boats[\\s*]+and[\\s*]+all[\\s*]+12[\\s*]+beetles[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 2,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 2,
+   "text": "Stop if a boat or a beetle cracks or chips, or the bowl leaks: take the parts out, empty the bowl and wipe up.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+boat[\\s*]+or[\\s*]+a[\\s*]+beetle[\\s*]+cracks[\\s*]+or[\\s*]+chips,[\\s*]+or[\\s*]+the[\\s*]+bowl[\\s*]+leaks:[\\s*]+take[\\s*]+the[\\s*]+parts[\\s*]+out,[\\s*]+empty[\\s*]+the[\\s*]+bowl[\\s*]+and[\\s*]+wipe[\\s*]+up\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 2,
+   "text": "Children under 3 in the house: keep the bowl, the beetles, the boats and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+bowl,[\\s*]+the[\\s*]+beetles,[\\s*]+the[\\s*]+boats[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): the pointed boat carries about 4 to 8 beetles, the round boat about 7 to 12, at least 3 more.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+the[\\s*]+pointed[\\s*]+boat[\\s*]+carries[\\s*]+about[\\s*]+4[\\s*]+to[\\s*]+8[\\s*]+beetles,[\\s*]+the[\\s*]+round[\\s*]+boat[\\s*]+about[\\s*]+7[\\s*]+to[\\s*]+12,[\\s*]+at[\\s*]+least[\\s*]+3[\\s*]+more\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "clean_up",
+   "page": 2,
+   "text": "Clean-up: empty the bowl into the sink straight after the session. Dry the boats, the beetles, the table and the floor.",
+   "regex": "(?i)Clean-up:[\\s*]+empty[\\s*]+the[\\s*]+bowl[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+after[\\s*]+the[\\s*]+session\\.[\\s*]+Dry[\\s*]+the[\\s*]+boats,[\\s*]+the[\\s*]+beetles,[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+the[\\s*]+floor\\.",
+   "why": "F16"
+  },
+  {
+   "id": "storage",
+   "page": 2,
+   "text": "Count 12 beetles back into a closed box, out of reach of children under 3.",
+   "regex": "(?i)Count[\\s*]+12[\\s*]+beetles[\\s*]+back[\\s*]+into[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 2,
+   "text": "Ask, don't tell: \"What do you see at the rim?\" Let the child guess and find out first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+do[\\s*]+you[\\s*]+see[\\s*]+at[\\s*]+the[\\s*]+rim\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+and[\\s*]+find[\\s*]+out[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 3,
+   "text": "Stay with the child, within arm's reach of the bowl, for the whole session. Never leave a child alone with water, not even shallow water.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child,[\\s*]+within[\\s*]+arm's[\\s*]+reach[\\s*]+of[\\s*]+the[\\s*]+bowl,[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.[\\s*]+Never[\\s*]+leave[\\s*]+a[\\s*]+child[\\s*]+alone[\\s*]+with[\\s*]+water,[\\s*]+not[\\s*]+even[\\s*]+shallow[\\s*]+water\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "spills_step",
+   "page": 3,
+   "text": "Wipe spills at once: a wet floor is slippery.",
+   "regex": "(?i)Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "small_parts_step",
+   "page": 3,
+   "text": "Use only the printed beetles, 32 mm wide. Never load coins, beads, beans or marbles: anything under 30 mm can choke.",
+   "regex": "(?i)Use[\\s*]+only[\\s*]+the[\\s*]+printed[\\s*]+beetles,[\\s*]+32[\\s*]+mm[\\s*]+wide\\.[\\s*]+Never[\\s*]+load[\\s*]+coins,[\\s*]+beads,[\\s*]+beans[\\s*]+or[\\s*]+marbles:[\\s*]+anything[\\s*]+under[\\s*]+30[\\s*]+mm[\\s*]+can[\\s*]+choke\\.",
+   "why": "F: repeated at the loading step"
+  },
+  {
+   "id": "guess_first",
+   "page": 3,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "level_rule",
+   "page": 3,
+   "text": "Lay each beetle flat, where it keeps the boat level. Let go. Wait until the water is still.",
+   "regex": "(?i)Lay[\\s*]+each[\\s*]+beetle[\\s*]+flat,[\\s*]+where[\\s*]+it[\\s*]+keeps[\\s*]+the[\\s*]+boat[\\s*]+level\\.[\\s*]+Let[\\s*]+go\\.[\\s*]+Wait[\\s*]+until[\\s*]+the[\\s*]+water[\\s*]+is[\\s*]+still\\.",
+   "why": "K"
+  },
+  {
+   "id": "count_rule",
+   "page": 3,
+   "text": "The beetle that sinks the boat does not count.",
+   "regex": "(?i)The[\\s*]+beetle[\\s*]+that[\\s*]+sinks[\\s*]+the[\\s*]+boat[\\s*]+does[\\s*]+not[\\s*]+count\\.",
+   "why": "K"
+  },
+  {
+   "id": "clean_up_step",
+   "page": 3,
+   "text": "A grown-up empties the bowl into the sink straight after the session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+empties[\\s*]+the[\\s*]+bowl[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F16: repeated at the last step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 4,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "scale_step",
+   "page": 4,
+   "text": "Keep the scale on a dry towel, away from the bowl. Wipe spills at once: a wet floor is slippery.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+scale[\\s*]+on[\\s*]+a[\\s*]+dry[\\s*]+towel,[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+bowl\\.[\\s*]+Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F: 9-12 step"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "beetle": [
+   "bug",
+   "pod",
+   "coin",
+   "token"
+  ],
+  "rim": [
+   "lip of the boat",
+   "brink"
+  ],
+  "carries": [
+   "lifts"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+three[\\s*]+beetles[\\s*]+lie[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+round[\\s*]+boat,[\\s*]+two[\\s*]+in[\\s*]+the[\\s*]+pointed[\\s*]+boat\\."
+  },
+  {
+   "id": "leak_test",
+   "when": "right after printing",
+   "regex": "(?i)Float[\\s*]+each[\\s*]+empty[\\s*]+boat[\\s*]+for[\\s*]+5[\\s*]+minutes\\.[\\s*]+Wet[\\s*]+inside\\?[\\s*]+Print[\\s*]+that[\\s*]+boat[\\s*]+again,[\\s*]+with[\\s*]+slower[\\s*]+walls[\\s*]+and[\\s*]+flow[\\s*]+\\+5[\\s*]+%\\.[\\s*]+Never[\\s*]+seal[\\s*]+it[\\s*]+with[\\s*]+glue\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+both[\\s*]+boats[\\s*]+and[\\s*]+all[\\s*]+12[\\s*]+beetles[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+bowl[\\s*]+on[\\s*]+a[\\s*]+towel[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table\\.[\\s*]+Pour[\\s*]+in[\\s*]+cold[\\s*]+or[\\s*]+lukewarm[\\s*]+tap[\\s*]+water,[\\s*]+about[\\s*]+5[\\s*]+cm[\\s*]+deep\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session",
+   "regex": "(?i)Clean-up:[\\s*]+empty[\\s*]+the[\\s*]+bowl[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+after[\\s*]+the[\\s*]+session\\.[\\s*]+Dry[\\s*]+the[\\s*]+boats,[\\s*]+the[\\s*]+beetles,[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+the[\\s*]+floor\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Count[\\s*]+12[\\s*]+beetles[\\s*]+back[\\s*]+into[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "deeper",
+   "text": "Each beetle makes the boat sink a little deeper. It pushes aside more water.",
+   "true_for": [
+    "round boat",
+    "pointed boat"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "balance",
+   "text": "The boat floats while the water it pushes aside weighs as much as the boat and its beetles.",
+   "true_for": [
+    "round boat",
+    "pointed boat"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "room",
+   "text": "Both walls are equally long and equally high, but the round boat has more room inside. So it can push aside more water before water comes over the rim.",
+   "true_for": [
+    "round boat"
+   ],
+   "false_for": [
+    "pointed boat"
+   ]
+  },
+  {
+   "id": "real_boats",
+   "text": "Real boats are pointed to slip through the water, not to carry more.",
+   "true_for": [
+    "round boat",
+    "pointed boat"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 3, loading",
+   "part": "beetles in the boat",
+   "load_off_by": "child",
+   "hands_away": "the child lets go after each beetle; nobody holds the boat while counting",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 3, after a sinking",
+   "part": "boat full of water",
+   "load_off_by": "child lifts it out of water about 5 cm deep and tips it over the bowl; the grown-up dries it",
+   "hands_away": "none: no load, no spring",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "pointed about 4 to 8, round about 7 to 12, at least 3 more",
+   "model_output": "carried_pointed_range = [4, 8], carried_round_range = [7, 12], min_difference = 3 beetles",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 why",
+   "text": "at the rim the pointed boat pushes aside about 33 g of water, the round boat about 50 g",
+   "model_output": "pushed_aside_at_rim_g_pointed = 32.8, pushed_aside_at_rim_g_round = 49.7 g",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 9–12",
+   "text": "the water a boat holds weighs about as much as 6 or 7 beetles (pointed) and 11 beetles (round); the boat usually carries that many or a few fewer, because it tilts",
+   "model_output": "beetles_as_heavy_as_that_water_pointed = 6.6, _round = 11.1; carried 6 and 9",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 why",
+   "text": "the boats weigh about the same, not quite 10 g each",
+   "model_output": "boat_g_pointed = 9.4, boat_g_round = 9.7 g",
+   "result": "ok"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
-"""MC+2 expected-result model: how far a toothed bar slides for a turn of a module-2 gear (stage 1).
-Read by tools/expect.py. Tooth counts, module, clearances: experiments/MC-1/cad/mc_1.py. Bar and stops: spec.md section 8.
+"""MC+2 expected-result model: how far a toothed bar slides for a turn of a module-2 gear (card).
+Read by tools/expect.py. Tooth counts, module, clearances: experiments/MC-1/cad/mc_1.py. Bar and stops: spec.md section 5.
 
 Physics. The pitch circle rolls on the bar's pitch line without slip: slide = turns x teeth x pi x module, until the
 slot's end meets a guide pin. Zero of every length: the bar resting on its 0 stop, with the pointer at its mark 0.
@@ -11,8 +11,8 @@ META = {
     "exp": "MC+2", "title": "Turn It, Slide It",
     "response": "how far the bar has slid from its 0 stop, read on the bar at the board's pointer",
     "unit": "mm",
-    "booklet_says": "small gear in hole 15, one turn: about 94 mm, a little past mark 3; small gear in hole 30: the bar stays still; "
-                    "big gear in hole 30, half a turn: about 94 mm; big gear, a whole turn: stops at 120 mm (Grown-up check only).",
+    "booklet_says": "small gear in hole 15, one turn: about 94 mm, a little past mark 3; big gear in hole 30, half a turn: about 94 mm; "
+                    "the bar reaches its end at 120 mm (all on the Grown-up check).",
 }
 
 INPUTS = {
@@ -60,13 +60,13 @@ def extra(ex, p0, seed):
     ns, nb, rd = noise_mm(p0["t_small"]), noise_mm(p0["t_big"]), NOISE["reading"]["sd"]
     s = slide(p0, p0["t_small"], 1.0)
     L = ["## What a child's reading can tell apart", "", "| comparison | effect | noise (1 sd) | ratio | verdict |", "|---|---|---|---|---|"]
-    rows = [("6–8: one turn against Teo's guess (15 mm, 'a little')", s - 15, ns),
-            ("6–8: one turn against one snail-length (30 mm)", s - 30, ns),
-            ("one turn against Mira's guess (60 mm)", s - 60, ns),
-            ("planned surprise: right hole against wrong hole (0 mm)", s, math.hypot(ns, rd)),
-            ("one turn against 4 snail-lengths, the end (120 mm)", 120 - s, ns),
+    rows = [("one turn against guess A (not as far as mark 1, 30 mm)", s - 30, ns),
+            ("one turn against guess B (up to mark 2, 60 mm)", s - 60, ns),
+            ("one turn against the end (mark 4, 120 mm)", 120 - s, ns),
+            ("help row: hole 15 against the small gear in hole 30 (0 mm)", s, math.hypot(ns, rd)),
             ("'a little past' mark 3 (90 mm)", s - 90, ns),
-            ("big gear: end stop (120 mm) against a guess of a full 188 mm", math.pi * 2 * 30 - 120, rd),
+            ("9–12: big gear ½ turn against the guess 'half as far' (47 mm)", s / 2, nb),
+            ("9–12: big gear ½ turn against the end (120 mm)", 120 - s, nb),
             ("small gear 1 turn against big gear ½ turn", s - slide(p0, p0["t_big"], 0.5), math.hypot(ns, nb))]
     for n, e, sd in rows:
         r, v = ex.observable(e, sd)
@@ -75,9 +75,9 @@ def extra(ex, p0, seed):
     lost, sc = ASSUMPTIONS["lost_mm"]["range"], ASSUMPTIONS["scale"]["range"]
     v = [slide(dict(p0, lost_mm=rng.uniform(*lost), scale=rng.uniform(*sc)), 15, 1.0) + rng.gauss(0, ns) for _ in range(n)]
     pc = lambda f: ex.fmt(100.0 * sum(map(f, v)) / n, 1)
-    L += ["", f"Simulated homes ({n}, every assumption drawn over its range): the reading is between marks 2 and 4 (60–120 mm, what the story "
-          f"needs) in {pc(lambda x: 60 < x < 120)} % of homes; above 90 mm in {pc(lambda x: x > 90)} %; within 91–97 mm in {pc(lambda x: 91 <= x <= 97)} %.", "",
+    L += ["", f"Simulated homes ({n}, every assumption drawn over its range): the reading is between marks 2 and 4 (60–120 mm, guess C)"
+          f" in {pc(lambda x: 60 < x < 120)} % of homes; above 90 mm in {pc(lambda x: x > 90)} %; within 91–97 mm in {pc(lambda x: 91 <= x <= 97)} %.", "",
           "The last row is 'not visible' on purpose: the two slides are equal, because the same 15 teeth pass. 'A little past mark 3' is only "
-          "marginal, so neither the story nor the 6–8 answer relies on it: both need only 'more than 2 and less than 4 snail-lengths'.", "",
+          "marginal, so the guess does not rely on it: guess C is only 'further than 2'.", "",
           "Effect size modelled, not bench-tested."]
     return L

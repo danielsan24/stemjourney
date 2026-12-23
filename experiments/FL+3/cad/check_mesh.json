@@ -1,0 +1,197 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "FL+3",
+  "total_grams": 65.3,
+  "total_hours": 1.98,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 2,
+   "total_hours": 2.13,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "pointed_boat",
+    38.41
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  },
+  "print_settings": {
+   "walls": 3.0,
+   "top": 10.0,
+   "bottom": 10.0,
+   "infill": 100.0,
+   "line": "Print settings, whole plate: wall loops 3, sparse infill 100 %, top shell layers 10, bottom shell layers 10, seam Back. No supports, no brim. The boats must hold water. In the table the *infill* colum"
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/FL+3/cad/out/beetle.stl",
+   "faces": 1580,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 3.081,
+   "area_mm2": 2053.7,
+   "bodies": 1,
+   "bbox_mm": [
+    32.0,
+    32.0,
+    4.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 3.2,
+    "p01_mm": 2.68,
+    "min_mm": 0.08,
+    "median_mm": 4.62
+   },
+   "est_grams": 2.5,
+   "est_hours": 0.17,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 12,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     32.0,
+     32.0
+    ],
+    "height_mm": 4.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 74.0,
+     "y": 74.0,
+     "z": 176.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/FL+3/cad/out/pointed_boat.stl",
+   "faces": 1016,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 7.739,
+   "area_mm2": 10316.6,
+   "bodies": 1,
+   "bbox_mm": [
+    103.17,
+    37.0,
+    12.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.25,
+    "p01_mm": 1.25,
+    "min_mm": 1.25,
+    "median_mm": 1.62
+   },
+   "est_grams": 9.6,
+   "est_hours": 0.37,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     103.17,
+     37.0
+    ],
+    "height_mm": 12.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 38.41,
+     "y": 71.5,
+     "z": 168.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/FL+3/cad/out/round_boat.stl",
+   "faces": 878,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 7.942,
+   "area_mm2": 13246.5,
+   "bodies": 1,
+   "bbox_mm": [
+    72.55,
+    72.58,
+    12.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.2,
+    "p01_mm": 1.2,
+    "min_mm": 1.2,
+    "median_mm": 1.48
+   },
+   "est_grams": 9.8,
+   "est_hours": 0.38,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     72.55,
+     72.58
+    ],
+    "height_mm": 12.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 53.73,
+     "y": 53.71,
+     "z": 168.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}
