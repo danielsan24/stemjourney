@@ -1,0 +1,21 @@
+{
+ "judge": "A",
+ "item": "MC+2",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "A5.1: experiments/MC+2/cad/mc_plus_2.py is an editable build123d source; cad/out/ holds .stl and .3mf of bar, board, handle and handle_loose. make cad-check run: ok=True for all four, no problems. Own trimesh read of all 8 files: watertight, one body, same size in both formats, and in the declared orientation the only down-facing areas above the bed are first-layer chamfers and the floors of the marks.",
+  "A5.1: cad/print_notes.md records filament, orientation, 0.20 mm layer, stock infill, grams and hours. It keeps the volume model (44.3 g, 1.39 h, confirmed by cad-check) apart from the slicer estimate it cites (39.7 g, 1.82 h), says nothing was printed, and says the Prusa and Creality printers were not sliced.",
+  "A5.2: print_notes.md 'Fits' names a parameter, a class, the values at -0.15/+0.15 mm and an adjustment for each joint: slot +0.45, board hole +0.20, head hole +0.45, key +0.40, knob +0.30 (MC-1 slip fit). Adjusted with MC-1 pins S/M/L, handle_loose or tape. The Week 1 fit coupon is referenced with a rule for choosing S or L. mc_plus_2.py imports the MC-1 interfaces and asserts the classes.",
+  "A5.2/A5.3, +-0.15 mm: assembly_checks.json keeps at least 0.05 mm on every fit at -0.15. With every opening 0.15 mm large the gear mesh drops to contact ratio 0.76 (M pins) or 0.94 (L pins), and one turn is still computed at 93.5 or 93.7 mm. The notes state the possible small jerk, the L-pin remedy, and that it is not bench-tested.",
+  "A5.3: longest part 163.36 mm (envelope 170); largest bridge span reported 4.9 mm; thinnest named walls 1.85 mm (bar tooth tip), 1.83 mm (handle key), 1.73 mm (loose key), 4.0 mm (board ribs and rings). The bar's 1.21 mm 5th-percentile reading is explained as lands between marks. Light tier, under 72 g / 3.6 h, so no shrink pass is due. No bought object goes in a bore.",
+  "Question 3: print/compatibility.md records bed and stock PLA profile for all four reference printers and the A1 mini; print_notes.md names the same profiles. No brim, no supports.",
+  "A1 mini: native fit, tightest part the bar with 8.32 mm per side. The plates are in cad/out/bed_180mm/ (plate_1.3mf, variants.3mf, plates.json); cad/out/a1mini/, the folder named in the rubric, does not exist, and bed_180mm holds what it asks for. plate_1.3mf holds 3 bodies within 174.2 x 145.83 x 22.8 mm, clear of the detection corner.",
+  "A5.4 does not apply: no LW-PLA part.",
+  "Images viewed: cad/out/preview/bar.png, board.png, handle.png, handle_loose.png. Shapes and orientations match the notes (bar flat, board feet up, handle key up)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "77f727dc0f8830666ce4fbd0f867c85fdec4c43a9775f979e6f9a5c3900a36ae",
+ "confidence": "high"
+}

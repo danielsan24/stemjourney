@@ -1,0 +1,19 @@
+{"judge": "M", "item": "MC+2", "round": 2, "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus enlarged crops of pages 1, 5 and 6 from dist/pdf-a4/MC+2.pdf.",
+  "M5.1/M5.3: page 6 'Why it works' gives the correct rack-and-pinion mechanism (each gear tooth pushes one bar tooth along; slot and pins keep the bar straight). The 9-12 explanation (half of 30 teeth is 15, the same 15 teeth go past) extends it without contradicting it.",
+  "M5.2: no intention or desire is attributed to the gear or bar anywhere in story.md.",
+  "Arithmetic checked: pitch pi x 2 mm = 6.283 mm; 15 teeth = 94.2 mm, less about 0.4 mm lost motion = 93.8 mm, so 'about 94 mm, a little past 3' is right. Half a turn of 30 teeth is the same 15 teeth. Travel 153 - 25 - 8 = 120 mm = mark 4. Bar sweep 163.4 + 120 = 283 mm, so 40 cm clear is enough. Pitch radii 15 and 30 mm match holes 15 and 30; the small gear in hole 30 leaves a gap of about 12 mm, so it does not touch the bar, as the page 5 help row says.",
+  "M5.4: results are stated as 'about' and page 2 labels them 'model estimates', with 91 to 97 mm accepted; expected.md puts 100 % of simulated homes in guess C and 85.5 % within 91-97 mm. This is a model estimate, not a bench test. Page 5 has a row for a mark that differs each time.",
+  "Diagram directions: clockwise turn seen from above with the bar on the child's side of the gear moves the bar left. Page 5 step 7 arrow, page 6 science arrows (gear clockwise, bar left), page 6 answer picture (bar out to the left, pointer between the 90 and 95 mm marks) and the page 6 big-gear arrow all agree. Page 4 step 3 slides the bar right to 0, which is consistent.",
+  "M5.5: units are present and consistent (numbers 3 cm apart = 30, 60, 90 mm; short marks 5 mm). Page 6 half turn: arrow starts at triangle 30 at the back and ends pointing at the bar, correct.",
+  "Score 4, not 5: only the small wording points under non_blocking remain; none makes a statement false in use. Card format: comic, premise and real-world-link criteria do not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2/story.md, page 6, 9-12 'Why?': the step from equal teeth to equal distance is left unsaid. Add that the teeth on both gears are equally far apart, e.g. 'Both gears have teeth the same distance apart. Half of 30 teeth is 15 teeth. The same 15 teeth go past both times: about 94 mm.'",
+  "content/MC+2/story.md, page 6, Why it works: 'The bar always slides equally far' is a little firmer than the page 5 row 'The mark is a bit different each time?'. Could read: 'The same 15 teeth push each time, so the bar slides about equally far.'",
+  "content/MC+2/story.md, page 5, help row 'The bar stays still?': it states one cause as certain. Could read 'Is the small gear in hole 30? There it does not touch the bar.'"
+ ],
+ "judged_hash": "77f727dc0f8830666ce4fbd0f867c85fdec4c43a9775f979e6f9a5c3900a36ae",
+ "confidence": "high"}
