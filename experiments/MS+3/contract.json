@@ -1,0 +1,679 @@
+{
+ "item": "MS+3",
+ "title": "The Stretchy Weighing Scale",
+ "station": null,
+ "concept": "A hanging rubber band stretches further when more weight hangs on it: twice the weight, about twice the stretch. Marks drawn for known loads turn it into a weighing scale.",
+ "variable": "the number of loads in the pot (one load = 40 ml of water, about 40 g: two full 20 ml syringes, or four full 10 ml ones)",
+ "explorers_question": "You have seen the pull of 2 loads. How far down will 4 loads pull?",
+ "answer": {
+  "statement": "4 loads pull the pointer about twice as far below 0 as 2 loads, often a little more.",
+  "tokens": [
+   "(?i)\\btwice as far\\b",
+   "(?i)\\btwice the (stretch|weight)\\b",
+   "(?i)\\bdoubles?\\b",
+   "(?i)\\btwo times as far\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\btwice the weight\\b",
+   "(?i)\\bpulls? back harder\\b"
+  ],
+  "reveal_page": 4,
+  "instruction_pages_may_show": "page 3 may show marks 0, 1 and 2, the empty strip below them and the three guesses; never marks 3 and 4 in place or their distance"
+ },
+ "guesses": [
+  {
+   "guess": "Only a little below 2. The band is nearly used up.",
+   "right": false,
+   "page": 3,
+   "regex": "(?i)only a little below 2"
+  },
+  {
+   "guess": "As far below 2 as 2 is below 0.",
+   "right": true,
+   "page": 3,
+   "regex": "(?i)as far below 2 as 2 is below 0"
+  },
+  {
+   "guess": "Much further: close to the end of the paper.",
+   "right": false,
+   "page": 3,
+   "regex": "(?i)much further"
+  }
+ ],
+ "parts": [
+  {
+   "id": "hanger",
+   "name": "hanger",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "hanger's neck",
+   "reused_from": null
+  },
+  {
+   "id": "pointer",
+   "name": "pointer",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pointer's hooks",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "thin rubber bands",
+    "qty": "5 (1 to 3 are used), 1 to 2 mm wide, 5 to 9 cm long laid flat"
+   },
+   {
+    "item": "yoghurt pot",
+    "qty": "1, 250 to 500 ml"
+   },
+   {
+    "item": "needle-free syringe",
+    "qty": "1, 20 ml (or 10 ml: 4 fulls make a load)"
+   },
+   {
+    "item": "water",
+    "qty": "200 ml, in a jug"
+   },
+   {
+    "item": "string",
+    "qty": "40 cm"
+   },
+   {
+    "item": "A4 paper",
+    "qty": "1 sheet (Letter also fits)"
+   },
+   {
+    "item": "tape",
+    "qty": "a little"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "wooden skewer",
+    "qty": "1, grown-up only"
+   },
+   {
+    "item": "heavy book",
+    "qty": "1 kg or more"
+   },
+   {
+    "item": "plastic washing-up bowl",
+    "qty": "1, to stand under the pot"
+   },
+   {
+    "item": "table",
+    "qty": "at least 70 cm high"
+   },
+   {
+    "item": "mystery things",
+    "qty": "2 or 3, at least 30 mm across, dry, not over 160 g: a tennis ball, a lemon, a dry sponge, a metal spoon, a small toy"
+   }
+  ],
+  "nice": [
+   {
+    "item": "kitchen scale",
+    "why": "9-12: check your scale"
+   },
+   {
+    "item": "towel",
+    "why": "wipe up spills"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "trial_drop",
+   "what": "least drop of the pointer in the grown-up's trial, empty pot to 4 loads",
+   "unit": "mm",
+   "planned": 25,
+   "tolerance": 0,
+   "booklet_regex": "(?i)drop at least (\\d+) mm",
+   "page": 2
+  },
+  {
+   "id": "max_load_g",
+   "what": "most that may hang in the pot",
+   "unit": "g",
+   "planned": 160,
+   "tolerance": 0,
+   "booklet_regex": "(?i)more than (\\d+) g",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "small_drop",
+   "symptom": "the pointer hardly moves",
+   "recovery": "take the pot off before you change the bands; the grown-up adds one more thin band to the chain; start again at 0",
+   "fix_regex": "(?i)hardly moves[\\s\\S]{0,200}one more thin band"
+  },
+  {
+   "id": "too_far",
+   "symptom": "the pointer goes past the end of the paper",
+   "recovery": "take the pot off before you change the bands; the grown-up takes one band off the chain; start again at 0",
+   "fix_regex": "(?i)past the end of the paper[\\s\\S]{0,200}one band off"
+  },
+  {
+   "id": "rubs",
+   "symptom": "a tip rubs on the paper",
+   "recovery": "turn the pointer flat to you and smooth the strip",
+   "fix_regex": "(?i)rubs on the paper[\\s\\S]{0,120}flat to you"
+  },
+  {
+   "id": "zero_low",
+   "symptom": "the empty pot stops a little below 0",
+   "recovery": "normal: rubber does not spring back all the way. Untape the strip, move it down until 0 meets the tip, tape it again",
+   "fix_regex": "(?i)below 0[\\s\\S]{0,200}until 0 meets the tip"
+  },
+  {
+   "id": "jumps",
+   "symptom": "the marks jump about",
+   "recovery": "wait until the pot hangs still, count to 5, eyes level with the pointer",
+   "fix_regex": "(?i)jump about[\\s\\S]{0,140}eyes level"
+  },
+  {
+   "id": "past_4",
+   "symptom": "the mystery thing goes past 4",
+   "recovery": "it is heavier than 160 g: take it out and choose a lighter one",
+   "fix_regex": "(?i)past 4[\\s\\S]{0,140}lighter one"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from station 1 is needed: print these two.",
+   "regex": "(?i)no part from station 1 is needed",
+   "why": "P: families without MS-1"
+  },
+  {
+   "id": "mystery_size",
+   "page": 1,
+   "text": "Mystery things: at least 30 mm across, dry, unbreakable, not over 160 g, and they fit in the pot. No coins, marbles, beads or beans.",
+   "regex": "(?i)at least 30 mm across[\\s\\S]{0,60}not over 160 g[\\s\\S]{0,60}no coins, marbles, beads or beans",
+   "why": "F13, load limit"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,120}no supports",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any first-layer lip, above all in the slot, round the neck and in both hooks: no sharp edge may touch the band.",
+   "regex": "(?i)peel off loose strings and any first-layer lip[\\s\\S]{0,80}no sharp edge",
+   "why": "K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: the folded paper strip drops through the slot; a rubber band goes onto the neck and into both hooks without force.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,140}both hooks",
+   "why": "K, N"
+  },
+  {
+   "id": "make_chain",
+   "page": 2,
+   "text": "Join 2 rubber bands: put one through the other, then through itself, and pull snug. Use thin bands: 1 to 2 mm wide, 5 to 9 cm long laid flat. No cracks.",
+   "regex": "(?i)join 2 rubber bands[\\s\\S]{0,200}no cracks",
+   "why": "K"
+  },
+  {
+   "id": "make_pot",
+   "page": 2,
+   "text": "With the skewer, poke two holes opposite each other, 1 cm under the pot's rim. Only the grown-up uses the skewer; put it away before the child joins. Tie an end of the 40 cm string in each hole, and a small loop in the string's middle.",
+   "regex": "(?i)only the grown-up uses the skewer; put it away before the child joins",
+   "why": "F14"
+  },
+  {
+   "id": "fold_strip",
+   "page": 2,
+   "text": "Fold the A4 sheet in half lengthwise, then again: a strip about 5 cm wide.",
+   "regex": "(?i)fold the a4 sheet in half lengthwise, then again",
+   "why": "K"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Choose a table at least 70 cm high, in a quiet corner where nobody walks past. The washing-up bowl stands on the floor under the pot.",
+   "regex": "(?i)at least 70 cm high[\\s\\S]{0,60}nobody walks past[\\s\\S]{0,80}bowl stands on the floor under the pot",
+   "why": "F: nothing falls on a foot"
+  },
+  {
+   "id": "book",
+   "page": 2,
+   "text": "The heavy book, 1 kg or more, lies flat on the hanger, wholly on the table: no part of it sticks out over the edge.",
+   "regex": "(?i)1 kg or more, lies flat on the hanger, wholly on the table: no part of it sticks out over the edge",
+   "why": "F: falling book"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "Do the trial alone, before the child joins: hang everything up, mark the tip, add 4 loads (160 ml), keep your face to the side, wait 1 minute. The pointer must drop at least 25 mm, and its tips must stay at least 2 cm above the end of the paper. Too little: add a third band. Too far: take one band off. Then take everything apart, dry the pot and turn the strip over: the child builds it on a clean side.",
+   "regex": "(?i)do the trial alone, before the child joins[\\s\\S]{0,140}keep your face to the side[\\s\\S]{0,80}at least 25 mm[\\s\\S]{0,90}at least 2 cm above the end of the paper[\\s\\S]{0,80}third band[\\s\\S]{0,60}one band off",
+   "why": "K: fits the scale to the bands; F: first load by the adult"
+  },
+  {
+   "id": "supervision",
+   "page": 2,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)stay with the child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 2,
+   "text": "You do: the skewer, the trial, the book, holding the pot still while water goes in, lifting the full pot off. The child does: building, filling the syringe, adding water, marking, guessing, weighing.",
+   "regex": "(?i)you do:[\\s\\S]{0,200}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "max_load",
+   "page": 2,
+   "text": "Never hang up more than 160 g: 4 loads of water, or one mystery thing in the empty pot. Never both together.",
+   "regex": "(?i)never hang up more than 160 g[\\s\\S]{0,90}never both together",
+   "why": "F: load limit"
+  },
+  {
+   "id": "no_pull",
+   "page": 2,
+   "text": "Only the pot stretches the bands: nobody pulls on the pot, the pointer or the bands by hand.",
+   "regex": "(?i)nobody pulls on the pot, the pointer or the bands by hand",
+   "why": "F: stored energy"
+  },
+  {
+   "id": "face_feet",
+   "page": 2,
+   "text": "A band can snap and the pot can fall. Faces stay an arm's length away, never above or below the bands. Nobody sits or reaches under the table edge; feet stay out from under the pot.",
+   "regex": "(?i)a band can snap and the pot can fall[\\s\\S]{0,60}arm's length away, never above or below the bands[\\s\\S]{0,60}under the table edge; feet stay out from under the pot",
+   "why": "F: snap, falling load"
+  },
+  {
+   "id": "water",
+   "page": 2,
+   "text": "Water: fill the pot over the bowl only. Wipe up spills at once: a wet floor is slippery. Nobody drinks this water, and the syringe never goes in a mouth.",
+   "regex": "(?i)wipe up spills at once: a wet floor is slippery[\\s\\S]{0,40}nobody drinks this water, and the syringe never goes in a mouth",
+   "why": "F16, F18"
+  },
+  {
+   "id": "never_alone",
+   "page": 2,
+   "text": "The hanger sticks out at the height of a small child's eyes. Never leave it on the table alone; take it off as soon as you finish.",
+   "regex": "(?i)height of a small child's eyes\\.\\s*never leave it on the table alone; take it off as soon as you finish",
+   "why": "F: eye height"
+  },
+  {
+   "id": "inspect",
+   "page": 2,
+   "text": "Before every session, look at the bands, the hanger's neck, the pointer's hooks, the string and the holes in the pot.",
+   "regex": "(?i)before every session(?=[^.]*bands)(?=[^.]*neck)(?=[^.]*hooks)(?=[^.]*string)(?=[^.]*pot)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 2,
+   "text": "Stop if a band shows a crack, the hanger, the pointer or a hook cracks, the string slips, a hole in the pot tears, or the book moves. Take the pot off first.",
+   "regex": "(?i)stop if(?=[^.]*band)(?=[^.]*hanger)(?=[^.]*pointer)(?=[^.]*string)(?=[^.]*pot)(?=[^.]*book)[^.]*\\.\\s*take the pot off first",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 2,
+   "text": "Put broken bits and cracked bands in the bin straight away.",
+   "regex": "(?i)broken bits and cracked bands in the bin straight away",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "text": "Children under 3 in the house? Keep rubber bands, string and broken bits out of reach: small children can choke on them.",
+   "regex": "(?i)under 3(?=[^.]*\\?)[\\s\\S]{0,20}keep rubber bands, string and broken bits out of reach",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (estimate): the first load pulls the pointer about 6 to 16 mm down. Every band is different.",
+   "regex": "(?i)first load pulls the pointer about 6 to 16 mm",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "clean_up",
+   "page": 2,
+   "text": "Clean up: hanger off the table first. Empty the pot, the jug and the bowl, rinse the syringe, dry the floor. Keep the hanger, the pointer and the pot with its string in a bag, out of reach of children under 3; recycle the strip.",
+   "regex": "(?i)clean up:[\\s\\S]{0,40}hanger off the table(?=[\\s\\S]{0,60}pot)(?=[\\s\\S]{0,60}jug)(?=[\\s\\S]{0,60}bowl)[\\s\\S]{0,300}out of reach",
+   "why": "F16, F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 2,
+   "text": "Ask, don't tell: \"Is it still moving?\" \"How far did it go last time?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_book",
+   "page": 3,
+   "text": "Grown-up: lay the heavy book, 1 kg or more, flat on the hanger, wholly on the table: no part of it sticks out over the edge.",
+   "regex": "(?i)wholly on the table: no part of it sticks out over the edge",
+   "why": "F, at step 1"
+  },
+  {
+   "id": "step_face_feet",
+   "page": 3,
+   "text": "A band can snap and the pot can fall. Faces stay an arm's length away, never above or below the bands. Nobody sits or reaches under the table edge; feet stay out from under the pot.",
+   "regex": "(?i)a band can snap and the pot can fall[\\s\\S]{0,60}arm's length away, never above or below the bands[\\s\\S]{0,60}under the table edge; feet stay out from under the pot",
+   "why": "F, before step 4"
+  },
+  {
+   "id": "step_no_pull",
+   "page": 3,
+   "text": "Only the pot stretches the bands: nobody pulls on the pot, the pointer or the bands by hand.",
+   "regex": "(?i)nobody pulls on the pot, the pointer or the bands by hand",
+   "why": "F, at step 3 or 4"
+  },
+  {
+   "id": "step_water",
+   "page": 3,
+   "text": "Fill the pot over the bowl only. Wipe up spills at once: a wet floor is slippery. Nobody drinks this water, and the syringe never goes in a mouth.",
+   "regex": "(?i)wipe up spills at once: a wet floor is slippery[\\s\\S]{0,40}nobody drinks this water, and the syringe never goes in a mouth",
+   "why": "F16, at step 5"
+  },
+  {
+   "id": "step_hold",
+   "page": 3,
+   "text": "The grown-up holds the pot still by its rim while the child adds water. Then all hands off.",
+   "regex": "(?i)grown-up holds the pot still by its rim while the child adds water[\\s\\S]{0,10}then all hands off",
+   "why": "load step"
+  },
+  {
+   "id": "guess_first",
+   "page": 3,
+   "text": "Guess first: put a small cross on the strip where 4 will be.",
+   "regex": "(?i)guess[\\s\\S]{0,60}cross on the strip where 4 will be",
+   "why": "G"
+  },
+  {
+   "id": "step_max_load",
+   "page": 3,
+   "text": "Never hang up more than 160 g: 4 loads of water, or one mystery thing in the empty pot. Never both together.",
+   "regex": "(?i)never hang up more than 160 g[\\s\\S]{0,90}never both together",
+   "why": "F, at steps 7 and 8"
+  },
+  {
+   "id": "step_mystery",
+   "page": 3,
+   "text": "A mystery thing is at least 30 mm across and dry, and it fits in the pot. No coins, marbles, beads or beans.",
+   "regex": "(?i)at least 30 mm across[\\s\\S]{0,60}no coins, marbles, beads or beans",
+   "why": "F13, at step 8"
+  },
+  {
+   "id": "step_finish",
+   "page": 3,
+   "text": "Finished? Pot off first. Then the grown-up takes the hanger off the table: it sticks out at the height of a small child's eyes.",
+   "regex": "(?i)pot off first[\\s\\S]{0,60}hanger off the table[\\s\\S]{0,60}small child's eyes",
+   "why": "F, after the last step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 4,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "row_no_pull",
+   "page": 4,
+   "text": "Grown-up: take the pot off before you change the bands.",
+   "regex": "(?i)take the pot off before you change the bands",
+   "why": "F, at the band rows"
+  },
+  {
+   "id": "water_912",
+   "page": 4,
+   "text": "The kitchen scale is dry before the thing goes on it: dry hands, no water near it.",
+   "regex": "(?i)dry hands, no water near it",
+   "why": "F, 9-12 check"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "load": [
+   "dose",
+   "squirt",
+   "scoop"
+  ],
+  "pointer": [
+   "needle",
+   "carrier",
+   "arrow part"
+  ],
+  "hanger": [
+   "bracket",
+   "clamp"
+  ],
+  "strip": [
+   "ribbon"
+  ],
+  "mark": [
+   "tick",
+   "notch"
+  ],
+  "rubber band": [
+   "elastic"
+  ],
+  "mystery thing": [
+   "mystery object",
+   "mystery item"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any first-layer lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "chain",
+   "when": "before the child joins",
+   "regex": "(?i)join 2 rubber bands"
+  },
+  {
+   "id": "pot",
+   "when": "before the child joins",
+   "regex": "(?i)poke two holes"
+  },
+  {
+   "id": "strip",
+   "when": "before the child joins",
+   "regex": "(?i)fold the a4 sheet in half lengthwise"
+  },
+  {
+   "id": "trial",
+   "when": "before the child joins",
+   "regex": "(?i)do the trial alone, before the child joins"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:[\\s\\S]{0,40}hanger off the table"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why",
+   "text": "The pot pulls the rubber bands longer. The longer they get, the harder they pull back. They stop when they pull up as hard as the pot pulls down.",
+   "true_for": [
+    "1, 2 or 3 bands"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "twice",
+   "text": "Twice the weight gives about twice the stretch, often a little more.",
+   "true_for": [
+    "1, 2 or 3 bands, after the trial"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "marks_912",
+   "text": "Rubber is not perfectly even: later steps are often a little longer. That is why each load gets its own mark. One load is about 40 g, because 1 ml of water weighs about 1 g.",
+   "true_for": [
+    "1, 2 or 3 bands, after the trial"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "check_912",
+   "text": "Read the grams between two marks, then use the kitchen scale. Within about 15 g is very good for a rubber band.",
+   "true_for": [
+    "1, 2 or 3 bands, after the trial"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 3 step 1",
+   "part": "book on the hanger",
+   "load_off_by": "grown-up",
+   "hands_away": "child's fingers are off the hanger before the book goes down",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 3 steps 4, 5 and 7",
+   "part": "hanging pot",
+   "load_off_by": "grown-up holds the pot still by its rim while water goes in",
+   "hands_away": "before every mark is read",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 3 step 8",
+   "part": "full pot off the pointer",
+   "load_off_by": "grown-up lifts the pot from below with one hand and unhooks the string with the other",
+   "hands_away": "child's hands are off until the pot is down",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 3 last line",
+   "part": "hanger off the table",
+   "load_off_by": "grown-up, pot already off",
+   "hands_away": "child's hands are off while the book is lifted",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 4 help rows on the bands",
+   "part": "chain of bands",
+   "load_off_by": "grown-up takes the pot off first",
+   "hands_away": "child waits",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 4 answer",
+   "text": "about twice as far, often a little more",
+   "model_output": "drop_4 / drop_2 = 2.36 in the middle band; a child's marks give 2.0 to 2.6 in 9 of 10 simulated homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 trial",
+   "text": "drop at least 25 mm, tips at least 2 cm above the paper's end",
+   "model_output": "a chain of 1, 2 or 3 bands passes in 99 % of simulated homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "the first load about 6 to 16 mm",
+   "model_output": "drop_1 = 6.0 to 15.7 mm in 9 of 10 simulated homes; later loads can be a little longer",
+   "result": "ok"
+  },
+  {
+   "where": "page 4, 9-12",
+   "text": "within about 15 g",
+   "model_output": "error under 12.2 g in 90 % of simulated homes, 4.8 g in the middle one",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 guesses",
+   "text": "a little below 2 / as far again / much further",
+   "model_output": "4 loads differ from both wrong guesses by 11 and 16 times a child's reading noise",
+   "result": "clear"
+  }
+ ]
+}

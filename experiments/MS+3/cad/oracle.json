@@ -1,0 +1,46 @@
+{
+ "trial_drop": 25,
+ "load_ml": 40,
+ "max_load_g": 160,
+ "strip_spare": 20,
+ "ratio_4_to_2": 2.4,
+ "drops_mm_example": [
+  0.0,
+  13.4,
+  29.3,
+  47.8,
+  69.1
+ ],
+ "_note": "example: 2 bands, 70 mm flat, 1.5 x 1.0 mm, E 1.5 MPa (experiments/MS+3/model.py). trial_drop, load_ml, max_load_g and strip_spare are set by the design. All movements are model estimates, not bench-tested.",
+ "homes": {
+  "trial finds a chain, %": 99.0,
+  "one load moves the pointer, mm (5th, middle, 95th)": [
+   6.0,
+   9.2,
+   15.7
+  ],
+  "four loads, mm": [
+   27.8,
+   46.2,
+   86.8
+  ],
+  "4 loads / 2 loads, marked by a child": [
+   2.0,
+   2.3,
+   2.6
+  ],
+  "error of a mystery reading, g (middle, 90th)": [
+   4.8,
+   12.2
+  ]
+ },
+ "eye_position": "level with the pointer's tips, about 40 cm in front (named point 'eye' in features.json); an eye 5 cm too high or too low moves the reading about 1.1 mm",
+ "session_loads": 4,
+ "profile_loads": [
+  "0",
+  "1 lower",
+  "2 lower",
+  "3 lower",
+  "4 about twice as far below 0 as 2, often a little more"
+ ]
+}
