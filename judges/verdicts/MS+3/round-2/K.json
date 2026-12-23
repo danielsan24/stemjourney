@@ -1,0 +1,25 @@
+{
+ "judge": "K",
+ "item": "MS+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: all 6 pages of dist/pdf-a4/MS+3.pdf (rendered page by page at 90 dpi), experiments/MS+3/cad/out/preview/hanger.png and pointer.png.",
+  "K5.1 met: p.6 'What did you see?' shows empty pot, 2 loads and 4 loads side by side and states success in words ('4 loads pull about twice as far down as 2 loads. Often it is a little more'). The child sees it as pencil marks on their own strip. expected.md rates one load against none, and 4 loads against both wrong guesses, 'clear' (ratios 9.5, 11.3 and 16.0); model estimate, not bench-tested, resting on an assumed band stiffness of 1 to 3 MPa.",
+  "K5.2, variation: the card fixes the band size (p.1 and p.2: 1 to 2 mm wide, 5 to 9 cm flat). The grown-up's trial (p.2, item 6) gives measurable limits with a picture (at least 25 mm drop, tips at least 2 cm above the paper's end) and a remedy each way (add a band, take one off, other bands). expected.md finds a working chain in 99 % of simulated homes. 20 ml and 10 ml syringes, A4 and Letter paper and 40 or 60 cm string are all covered.",
+  "K5.2, fits: no printed part mates with another. Slot 56 x 3 mm for a strip up to 54 x 1.5 mm, hook way-in 4 mm and neck 6 mm for a band up to 2 mm keep play at +/-0.15 mm (ms_plus_3.py, print_notes.md 'Fits'). Test fit is on p.2, item 4.",
+  "K5.2, failures: p.6 'If it doesn't work' has 8 signs the child can see, each with an action; the swinging paper and the pot not returning to 0 are also handled inside steps 4 and 9 (p.4, p.5). They cover the failure modes of spec section 6.",
+  "Set-up is tolerant: the ridge finds the table edge, 3 cm free for the tape is drawn and written (p.4 step 1), and a 1 kg book holds about 13 times the full load (assembly_checks in ms_plus_3.py, estimate). No rehearsal by the child is needed; the adult's trial is declared, not hidden.",
+  "One weakness, by geometry (my inference, not a test): the band's strands leave the neck side by side (12 mm apart, across the paper), but pass in front of and behind the flat pointer hook (3.2 mm plate). The chain therefore tends to turn the pointer away from flat until a tip meets the paper (about 25 degrees, print_notes.md), most of all with one band (about 28 % of simulated homes). 'Turn the pointer flat to you' (p.6) may not last. The height of the tip does not change when it turns, and I estimate the tip's friction at about 0.3 g or less, so the marks and the result stay valid. That is why it is polish, not a K3.1 sensitivity.",
+  "K5.3 met: grown-up preparation about 20 min and clean-up 5 min are declared separately; sessions of 25 min (6-8) and 40 min (9-12) are inside the 45 and 60 min caps. Print about 0.7 h.",
+  "Bands: 6-8 needs only marks, a cross and 'between __ and __ loads', with a fallback for small hands (p.3, p.4). The ruler, grams and kitchen-scale check are kept to the 9-12 box on p.6, with a stated tolerance (about 15 g)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+3 card, p.6 'If it doesn't work', row 'A tip rubs on the paper?': add that a turned pointer still reads right, e.g. 'Turn the pointer flat to you and smooth the strip. It turns back? That is fine: the tip is still at the right height. Mark there.'",
+  "content/MS+3 card, p.2 'Get ready' item 2: a family that cuts 40 cm from its 60 cm of string has no 60 cm piece left when the paper reaches into the pot (likely with one band). Add 'Do not cut the string until the trial works' or list 1 m of string on p.1. Also repeat the paper-in-the-pot check in item 6 after 'take one band off', because that is when it appears.",
+  "content/MS+3 card, p.5 step 9: 'move the strip until it is' does not say how; the untape and retape instruction is only on p.6. Write 'untape the strip, move it until 0 meets the tip, tape it again'."
+ ],
+ "judged_hash": "0a3981178dbb8a44481fed208978431fa4004c47eac56516cfcec5490cc95e05",
+ "confidence": "med"
+}
