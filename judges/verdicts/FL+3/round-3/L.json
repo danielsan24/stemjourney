@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "FL+3",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Card, 4 pages, English only (tools/booklet_format.py). No comic or cast in it. Viewed as images: dist/preview/FL+3/page-1.png, page-2.png, page-3.png, page-4.png; experiments/FL+3/cad/out/preview/beetle.png, pointed_boat.png, round_boat.png.",
+  "L1/L2/L11: spec.md §10 cites CAND-196 (tryengineering.org 'boat-and-beetle', teachengineering.org 'cub_clayboats') by URL as 'not an allowed licence: read for understanding only', licence_provenance redesign-from-concept. Both URLs are in research/url_ledger.csv, status 200, read. Nothing is adapted, so no NOTICE.md row or attribution line is due.",
+  "L1/L3 checked at the source (both pages fetched on judging, through a page summary): the first states '© Copyright IEEE – All rights reserved', the second 'Copyright 2013 by Regents of the University of Colorado'. Neither shows an open licence, which agrees with spec §10.",
+  "L3/L7: the first source is a modelling-clay boat lesson with a beetle-and-snail race story; the second loads clay boats with weights such as washers or pennies. The card has two printed hulls of equal wall length, solid beetle discs as cargo, its own steps, table and scale prediction. No story, character, plot, sentence or picture of either appears. 'Beetle' and loading a boat until it sinks are a generic animal and a generic idea; the title 'Beetle Boats' differs from the source's.",
+  "L4: no mention of 'quarantine' in experiments/FL+3 or content/FL+3.",
+  "L5/L6: printer and slicer names are only in spec.md §7, cad/print_notes.md (estimates, compatibility), generated plate and mesh files (with the manufacturer URL), and one factual mention in the print paragraph of the Grown-up check (page 2: 'The A1 mini has a 180 mm bed'). None in the title, steps, story text, illustrations or file names; no endorsement implied.",
+  "L7: content/FL+3/illustrations/make_figs.py draws the figures from the project's own CAD with tools/cadfig.py; no <image>, embedded data or @font-face in the SVGs. The hero, step and guess figures on pages 1, 3 and 4 show no outside character, logo or layout.",
+  "L8: design/STORY_BIBLE.md §8, §8.1 and §8.2 have the distinctiveness tables, all rows DISTINCT with reasons, and dated provenance. The card shows no cast member; the printed beetle is a plain disc with lines and four spots, not a character.",
+  "L9: cad/fl_plus_3.py is the editable parametric source (circle, polygon, cylinder primitives; only the project's cadlib is imported) and states 'Original design, Apache-2.0 ... no outside geometry'. It covers all three parts: round boat, pointed boat, beetle. cad/print_notes.md 'Licence' says the same.",
+  "L10 (a repository-run item; checked here only as far as the listed inputs go): LICENSE is Apache-2.0, NOTICE.md exists and states the scope of third-party items."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "Project-wide, not specific to this card: NOTICE.md 'Open point: fonts' says redistributing system-font subsets inside the PDFs has not been legally reviewed. It is disclosed there; a permissively licensed font would close it."
+ ],
+ "judged_hash": "b7d07ef988d8383d07ce7aa77191d90278c79f531ac12861a1b465e39caae11d",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

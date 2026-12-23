@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "FL+3",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Mesh checks: tools/cad_check.py re-run on the existing meshes with the recorded quantities (output kept outside the repository, identical to cad/check_mesh.json): beetle, pointed_boat, round_boat all ok=True; watertight, one body, overhang area 0, no bridges, 5th-percentile walls 3.2 / 1.25 / 1.2 mm. Nothing was rebuilt.",
+  "cad/out/: .stl and .3mf exist for all three parts; loaded independently, each is one watertight body lying on z=0 in its print orientation; largest is 103.2 x 37 x 12 mm, inside the 170 mm envelope.",
+  "Caps: print_notes.md, spec.md section 7 and release/slicer.json agree on 63.4 g and 1.94 h (OrcaSlicer, A1); the volume model gives 65.3 g / 1.98 h. Tier light, under the 72 g / 3.6 h design target, so no shrink pass line is needed.",
+  "Fits: cad/fl_plus_3.py names every fit dimension (ROUND_D, POINT_W, POINT_TIP, WALL, BEETLE_D, FIT_BEETLE_MIN, INTER_MACHINE_VARIATION_MM). assembly_checks.json: beetles in a layer have +0.53 mm (round) and +0.88 mm (pointed) nominal, +0.31 and +0.58 mm with beetle +0.15 and boat -0.15. No bought object enters a bore, so the +0.15 mm bore allowance does not apply. The remedy for a far-out machine is in print_notes.md 'Fits'.",
+  "Walls: 1.25 mm (3 loops) and floors 1.2 / 1.8 mm are not load-bearing, so the 1.2 mm minimum applies and is met. Watertightness is handled by whole-plate settings, a 5-minute float check and a reprint recipe (print_notes.md 'Test fit').",
+  "Printers: print/compatibility.md records a verified bed and a named stock PLA profile for the A1, P2S, CORE One+, K3 and A1 mini; print_notes.md names the same profiles and says openly which were not sliced and that nothing was printed.",
+  "A1 mini: native fit; cad/out/bed_180mm/ has plate_1.3mf (12 bodies) and plate_2.3mf (2 bodies), all 14 pieces, watertight, inside 180 x 180 mm with the detection corner free; the tightest part has 38.4 mm per side. Page 2 of the card names the folder for a 180 mm bed.",
+  "Images viewed: cad/out/preview/round_boat.png, pointed_boat.png, beetle.png and dist/preview/FL+3/page-2.png. Parts match the declared flat orientation; page 2 gives the same settings as print_notes.md. The text of dist/pdf-a4/FL+3.pdf was also read, for the print facts.",
+  "No LW-PLA part, so A5.4 does not apply. Score 4, not 5: all 5-anchor criteria are met apart from the small points in non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/FL+3/cad/print_notes.md, 'Printer compatibility': the Prusa CORE One+ and Creality K3 profiles were not sliced for this card. Slice the round and pointed boats with both and record that the 1.25 mm wall fills solid with 3 loops at their default line widths, because the boats must hold water.",
+  "experiments/FL+3/cad/print_notes.md, 'Fits': the side-by-side clearances (+0.53, +0.88 mm) lie above the free class (+0.35 to +0.50 mm). The reason is only 'on purpose'; add that loose cargo must lie flat and lift out easily."
+ ],
+ "judged_hash": "b7d07ef988d8383d07ce7aa77191d90278c79f531ac12861a1b465e39caae11d",
+ "confidence": "high"
+}

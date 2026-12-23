@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "FL+3",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed all three part renders (experiments/FL+3/cad/out/preview/round_boat.png, experiments/FL+3/cad/out/preview/pointed_boat.png, experiments/FL+3/cad/out/preview/beetle.png) and all four pages (dist/preview/FL+3/page-1.png to page-4.png); also enlarged pages 3 and 4 from dist/pdf-a4/FL+3.pdf to check details, but the score rests on the page PNGs.",
+  "Q5.1, dist/preview/FL+3/page-1.png, What you need: pointed boat x1, round boat x1, beetle x12 (12 drawn), equal to parts.json, spec section 8 and the text beside the picture. Silhouettes match the renders: six-sided boat with rounded tips and an open flat floor; round tray; disc with head line, wing line and 4 spots. Proportions hold: pointed length to round diameter is about 1.42 in the picture and 103.2/72.6 = 1.42 in the CAD; beetle to round boat about 0.45 against 0.44.",
+  "dist/preview/FL+3/page-1.png, hero: both boats empty and afloat, beetle marks up; same shapes and relative sizes as the renders.",
+  "Q5.3, dist/preview/FL+3/page-2.png, test-fit picture: three beetles in a triangle in the round boat, two side by side in the pointed boat, none overlapping. This is the CAD seats() layout, with real clearance (assembly_checks: +0.53 and +0.88 mm).",
+  "dist/preview/FL+3/page-3.png, step 2: 1 x pointed boat and 1 x round boat, open side up, floating high. Step 3: 2 x beetle, one lying left, the second lowered to the right seat; the inset shows the end state. Step 4: next layer lowered on a beetle already lying there; 'more beetles' gives no false number.",
+  "dist/preview/FL+3/page-3.png, step 5: the pointed boat is flooded and the pile is covered by '?', so the count is withheld on purpose. Step 6: boat lifted and tipped with water running from its lower edge. Step 7: 3 x beetle, two lying, the third lowered to the free seat; the inset matches the CAD layout. The order is physically possible; no part is mirrored or invented.",
+  "Q5.2, dist/preview/FL+3/page-3.png, step 4: the 'rim' label's dot sits on the top edge of the boat wall, the real rim (features.json rim_front, z = 12). On page-1.png the three part labels end on their own parts.",
+  "dist/preview/FL+3/page-4.png, Why it works: two stacks under 'about 6' and three under 'about 9', the right seats for each boat, with the water close to the rim, as the CAD features and oracle say. 9-12 picture: the round boat, open side up, on the scale, filled by a spoon, as the text says.",
+  "Q5.5: design/style/assets.svg holds no FL+3 part; content/FL+3/illustrations/make_figs.py draws the parts from the CAD source, so a CAD change reaches the figures when they are regenerated. The purpose of the criterion is met.",
+  "Beyond the listed inputs, I saw the author's notes on the figures in make_figs.py and figures.json (what each picture hides). I did not use them as proof of what a page shows. I saw the file names of earlier rounds in a folder listing and opened none of them."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/FL+3/illustrations/step-6.svg, page 3 step 6: the inset shows the boat and two beetles lying on the towel, but no drying action, and the boat's tips touch the circle's edge. Draw the boat slightly smaller, with a towel edge or a hand wiping it.",
+  "content/FL+3/illustrations/scale.svg, page 4: the '?' of '? g' sticks out over the top edge of the scale's display. Make the text smaller or the display taller."
+ ],
+ "judged_hash": "b7d07ef988d8383d07ce7aa77191d90278c79f531ac12861a1b465e39caae11d",
+ "pages_viewed": [
+  "dist/preview/FL+3/page-1.png",
+  "dist/preview/FL+3/page-2.png",
+  "dist/preview/FL+3/page-3.png",
+  "dist/preview/FL+3/page-4.png"
+ ],
+ "confidence": "high"
+}
