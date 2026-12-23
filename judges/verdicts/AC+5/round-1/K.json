@@ -1,0 +1,29 @@
+{
+ "judge": "K",
+ "item": "AC+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: dist/pdf-a4/AC+5.pdf pages 1 to 6 (each rendered and opened as an image); experiments/AC+5/cad/out/preview/arch.png, bar.png, foot.png, tooth_long.png, tooth_short.png.",
+  "K5.1 met on model evidence: expected.md gives the other long tooth 13 mm against 5 mm for the short tooth (ratio 4.0, 'clear'), 'works' in 96 % of simulated homes, clear in 73 % and not visible in 2 %. Nothing has been printed or tried, and the spec says so. Page 2 'What to expect' and page 6 'What did you see?' state success in visible terms.",
+  "K5.2, material and fit variation well anticipated: string openings keep at least 0.55 mm over the thickest 1.5 mm string at -0.15 mm (print_notes.md, Fits); the foot is the loop gauge; 10 mm of difference between the long teeth is harmless (expected.md); the droop check with a picture (page 2) screens the main risk, stiff string; a loose leg gets a turn of tape; the grown-up does a full dry run the day before.",
+  "K5.2 not fully met, release (page 5 step 7): the picture shows one finger on the INNER side of the left tooth pushing it outwards. On 'Let go' the tooth swings back into that finger. The child must take the finger out of the way quickly, and neither the step nor a help row says so. A slow finger lowers the tooth gently or drags it to the front. expected.md assumes a clean release from 20 to 29 mm, so this is outside the 96 %. The rows 'swings only a little' (page 6) and 'swing to the front' (page 5) only repeat 'push until it touches the arch, let go, hands off'.",
+  "K5.2 not fully met, main failure row (page 6 'If it doesn't work'): 'No tooth answers, or all stop soon?' goes straight to 'softer string for next time' and ends the session. The page 2 dry run first looks for a caught loop, a misplaced knot or a bar that touches, all curable at once. On the child's pages that cure sits only under 'The bar hardly moves?' (page 5), but the bar moves only about 2 mm to each side when everything works (spec.md section 3), so that symptom does not tell a fault from a good build.",
+  "Page 6 '9-12: go further': neither push is preceded by stopping the teeth. The first follows step 9, where the short tooth was set swinging, and the second follows a push with the bar held. Swings can take 8 to 40 s to shrink to a third (expected.md, tau_s), so leftover motion can look like an answer in the test whose correct result is 'no tooth answers'.",
+  "K5.3 met: 20 min (6-8) and 30 min (9-12) against caps of 45 and 60; loops 10, dry run 10, set-up 3 and clean-up 3 min are stated (pages 1 to 3).",
+  "K3.1 applies: a novice can get the effect, but the start depends on an unstated release, and recovery from the main failure relies on knowledge the child's pages do not give at that symptom. No K1.1 criterion is present."
+ ],
+ "blocking_fixes": [
+  "content/AC+5/story.md, page 5 step 7 (caption and picture): state the release, e.g. 'Push the left long tooth out until it touches the arch. Let go: pull your finger quickly back towards you. Hands off, also off the table!', and add a small arrow showing the finger leaving towards the child. Keep the safety line unchanged.",
+  "content/AC+5/story.md, page 6 'If it doesn't work', and the matching failure_rows in experiments/AC+5/contract.json: give the same-session cure first, e.g. 'No tooth answers, or all stop soon? Stop the teeth. Turn each loop until its knot hangs halfway down. The bar must touch nothing. Push again. Still not? A grown-up ties loops of softer string for next time.' In the row 'The other long tooth swings only a little?' add 'pull your finger away quickly'.",
+  "content/AC+5/story.md, page 5 row 'The bar hardly moves?' and the matching failure_rows in experiments/AC+5/contract.json: replace the symptom with one that marks a fault, e.g. 'The bar touches something, or a loop is caught?', because a working bar moves only about 2 mm.",
+  "content/AC+5/story.md, page 6 '9-12: go further': add 'Stop all the teeth first.' before the push with the bar held, and 'Stop all the teeth.' before 'Bar free again: push once more.'"
+ ],
+ "non_blocking": [
+  "Page 6, row 'all stop soon': the grown-up could also be told to check that the teeth were printed at 100 % infill (78 % instead of 96 % of simulated homes otherwise).",
+  "experiments/AC+5/cad/print_notes.md, parts table: the teeth rows say 'stock (15 %)' infill while the text below and the card say 100 %; put 100 % in the table.",
+  "experiments/AC+5/cad/parts.json, bar marks: says notches 3 mm wide; the CAD has NOTCH_W = 4.0."
+ ],
+ "judged_hash": "b46a5c4e762ce109738d14c03f9f892bd06400a0e33d2791d7c87e625bd5dcc8",
+ "confidence": "med"
+}

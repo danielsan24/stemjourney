@@ -1,0 +1,32 @@
+{
+ "judge": "R",
+ "item": "MS+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MS+3/page-1.png, dist/preview/MS+3/page-2.png, dist/preview/MS+3/page-3.png, dist/preview/MS+3/page-4.png, dist/preview/MS+3/page-5.png, dist/preview/MS+3/page-6.png; plus one greyscale contact sheet of all six pages made in a scratch folder.",
+  "R5.1 met: font sizes read from dist/pdf-a4/MS+3.pdf: running text 11.5 pt, fix list, tags and figure labels 11.0 pt or more; only the page number is 9 pt. templates/booklet-a4.css margins are 14/14/16/14 mm.",
+  "R5.2 met: in greyscale every instruction stays readable. Parts are named by label as well as swatch (page 4), the trial zone has dashed lines and the words 'tips stop in here' (page 2), guesses have letters, arrow lengths, a cross and '4?' (page 5), the two joined bands are told apart by shape and the numbered stages 1 and 2 (page 2).",
+  "R5.3 met apart from polish: sans-serif, ragged right, line height 1.4 (templates/booklet-card.css), dark text on white or pale tints, no all-caps or italic paragraphs. The three guess captions on page 5 are centred over two lines, and on page 3 the safety sentence 'nobody pulls on the pot, the pointer or the bands by hand.' breaks across columns, leaving 'hand.' alone above the picture.",
+  "R5.4 met: page 3 'Easier for small hands: the child points and says where; you hang the band, tie, tape or push the syringe', repeated on page 4 ('Too tricky? Point: the grown-up does it'). The adult knots, pokes holes, places the book, holds the pot during filling and lifts it off (pages 2 to 5).",
+  "R5.5 met: indoors at a table edge; no garden, car or purchase (experiments/MS+3/spec.md section 8 'Bought: nothing'). Alternatives are given: 10 or 20 ml syringe, A4 or Letter, kitchen scale only nice to have, no station 1 part needed.",
+  "R5.6: a card has no characters, so the cast part does not apply. The hands on page 5 have different skin tones and share the job; the text says 'grown-up' and assumes no particular family.",
+  "Plain English: short literal sentences, no back-reference needed to follow the card. One figurative phrase, page 5 guess A 'The band is nearly used up', is harder for a non-native reader."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+3/story.md, page 5, guess3 captions A, B, C: set them left-aligned (add '.page.card .guess3{text-align:left}' to the card's own style block) instead of centred over two lines.",
+  "content/MS+3/story.md, page 3, 'Keep it safe': keep the paragraph 'Only the pot stretches the bands: ... by hand.' whole in one column (break-inside:avoid), so 'hand.' does not stand alone at the top of the right column. Do not change the words.",
+  "content/MS+3/story.md, page 5, guess A: replace 'The band is nearly used up.' with 'The band can hardly stretch any more.'"
+ ],
+ "judged_hash": "122fb40af0294ee6f58bae6402aa251bfe86e6df4729fba71f33715756258516",
+ "pages_viewed": [
+  "dist/preview/MS+3/page-1.png",
+  "dist/preview/MS+3/page-2.png",
+  "dist/preview/MS+3/page-3.png",
+  "dist/preview/MS+3/page-4.png",
+  "dist/preview/MS+3/page-5.png",
+  "dist/preview/MS+3/page-6.png"
+ ],
+ "confidence": "high"
+}

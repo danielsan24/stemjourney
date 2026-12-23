@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "AC+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Format: 6-page card (tools/booklet_format.py). Viewed as images: all six page PNGs, the five part previews, and enlarged crops of the same pages from dist/pdf-a4/AC+5.pdf.",
+  "experiments/AC+5/cad/out/preview/arch.png against page-1.png (parts box, hero), page-3.png (taped arch): same square outline, corner gussets and two hooks with the lip towards the middle. Count 1 = parts.json.",
+  "experiments/AC+5/cad/out/preview/foot.png against page-1.png, page-2.png (leg into socket; loop on the foot's end) and page-3.png: two windows and a central socket; count 2; feet run front to back as place_foot() has them; the loop is tied on the solid strip at the foot's end, the real gauge.",
+  "experiments/AC+5/cad/out/preview/bar.png against page-1.png and page-4.png steps 1-2: five pairs of notches at the CAD spacing (outer pair close to its neighbour, wide middle gaps); count 1. Loops slide on from the end, middle three first, then the ends: feasible.",
+  "experiments/AC+5/cad/out/preview/tooth_long.png and experiments/AC+5/cad/out/preview/tooth_short.png against page-1.png, page-4.png steps 4-6, page-5.png and page-6.png: head, stick, wide end and slot that opens on the right edge and runs up to the seat, never mirrored; counts 2 and 1; long-short-long as TOOTH_X.",
+  "page-4.png step 4: the tooth moves right so that the string enters the slot mouth on its right edge; step 5: the string in the seat and the tooth sinking. Both agree with SLOT_RUN / SLOT_DROP. Step 6: the ringed knots are halfway down their loops.",
+  "page-4.png step 3, close-up: the caption says 'Slip each end loop over the tip of a hook', but the thick arrow with its white edge lies on the top of the hook's lip and on part of the way in between lip and beam. The tip, the feature this step depends on (experiments/AC+5/cad/out/preview/arch.png, LIP_H 2.5, HOOK_GAP 3.0), cannot be seen, and the arrow seems to go through the lip instead of over it. The other panels show the hook only small or with the loop already on it. The step can be done with the adult reading, so Q3.1; at 6-8 the picture must carry the step.",
+  "page-5.png steps 7-9, guesses A-C: right parts and order; step 7 pushes the left long tooth sideways towards the leg. page-6.png: answer and held-bar pictures use the same parts and positions.",
+  "Q5.5: make_figs.py draws the parts from the CAD solids (place_arch() and the others), so a CAD change changes the figures."
+ ],
+ "blocking_fixes": [
+  "content/AC+5/illustrations/make_figs.py step3() (step-3.svg), page 4 step 3 close-up: move and thin the arrow so that the whole lip of the hook, its top edge and the gap between lip and beam stay visible. Draw its path from the loop's top, over the lip, then down into the seat (for example, a thinner curved arrow that passes through the gap above the lip, or one that ends just before the lip); enlarge the close-up of the hook if needed. Keep the 'hook' pointer on the hook."
+ ],
+ "non_blocking": [
+  "content/AC+5/illustrations/make_figs.py step7() (step-7.svg), page 5 step 7: the tooth is posed at held(0, 26), so a thin strip of background is left between its lower corner and the leg, while the caption says 'until it touches the arch'. Pose it in contact.",
+  "experiments/AC+5/cad/parts.json, bar 'marks': says notches 3 mm wide; the CAD has NOTCH_W 4.0 (the figures are right)."
+ ],
+ "judged_hash": "b46a5c4e762ce109738d14c03f9f892bd06400a0e33d2791d7c87e625bd5dcc8",
+ "pages_viewed": [
+  "dist/preview/AC+5/page-1.png",
+  "dist/preview/AC+5/page-2.png",
+  "dist/preview/AC+5/page-3.png",
+  "dist/preview/AC+5/page-4.png",
+  "dist/preview/AC+5/page-5.png",
+  "dist/preview/AC+5/page-6.png"
+ ],
+ "confidence": "med"
+}

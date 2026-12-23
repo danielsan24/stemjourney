@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "AC+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Ran tools/cad_check.py AC+5 on the built meshes (output sent to a scratch file): exit 0, all 5 parts ok, result identical to the committed cad/check_mesh.json. No overhang islands, no bridges; thinnest walls 2.4 mm (foot collar) and 2.5 mm (arch hook lip); largest part arch 170 x 170 x 5 mm, on the 170 mm envelope.",
+  "Loaded every cad/out/*.stl and *.3mf with trimesh: all watertight, one body each, same volume and bounds in both formats, flat on z = 0.",
+  "Caps: volume model 56.1 g / 1.87 h; cad/print_notes.md 'Estimates' and spec.md section 7 record 67.5 g / 2.4 h with the teeth at 100 % infill. The solid-teeth total in cad/assembly_checks.json is 72.1 g. All far under 90 g / 5 h; the recorded slicer figure is under 72 g / 3.6 h, so no shrink pass is due (spec.md section 8 says so).",
+  "Fits: named parameters in cad/ac_plus_5.py (SOCKET_CLR 0.2, NOTCH_W, SLOT_W, SEAT_W, HOOK_GAP). Leg in socket is +0.20 mm, location class, still +0.05 / +0.35 at -/+0.15 mm, with a turn of tape as the adjustment. String openings keep at least 0.55 mm over the thickest string at -0.15 mm. No snap or press fit.",
+  "Booklet page 2: files, folders per bed size, 2 plates, stock 0.20 mm PLA profile, no brim, no supports, teeth at 100 % infill, first-layer lip removal and a leg test fit with a remedy for loose and for tight.",
+  "Printers: cad/print_notes.md 'Printer compatibility' names a stock PLA profile for all four reference printers and the A1 mini; each matches print/compatibility.md, which has a bed size and source for each. No recorded physical print; the notes say so.",
+  "A1 mini: native fit, two layouts in cad/out/bed_180mm/ (plate_1: arch, 170 x 170 mm on 180 x 180 mm; plate_2: the other six pieces, 6 mm gaps); named on booklet page 2.",
+  "No LW-PLA part: A5.4 does not apply.",
+  "Why 4 and not 5: the Week 1 fit-gauge coupon (A5.2) is not mentioned in any file of the episode, and three documentation slips remain (non_blocking). None changes a mesh or a printed result, because the only fit between printed parts is not one the coupon measures.",
+  "Images viewed: dist/preview/AC+5/page-1.png, page-2.png, page-4.png; cad/out/preview/arch.png, foot.png, bar.png, tooth_long.png, tooth_short.png; cad/out/bed_180mm/plate_1.svg and plate_2.svg (converted to PNG). Text of all 6 pages read from dist/pdf-a4/AC+5.pdf."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/AC+5/cad/print_notes.md, 'Fits': add a line on the Week 1 fit-gauge coupon (print/fit_coupon/), e.g. 'The coupon has no ladder for string or for a leg in a socket; the leg test on page 2 replaces it here.'",
+  "experiments/AC+5/cad/print_notes.md, first table, rows long tooth and short tooth, column infill: change 'stock (15 %)' to '100 % (solid)'; the table now contradicts 'Slicer settings' and booklet page 2. Give the solid masses (13.3 g, 6.7 g) in the grams column or label the column as the stock-infill model.",
+  "experiments/AC+5/cad/ac_plus_5.py, MARKS['bar'] (and the generated cad/parts.json, bar, marks): 'notches 3 mm wide' should be 4 mm (NOTCH_W = 4.0).",
+  "experiments/AC+5/cad/print_notes.md, 'Fits', the three string rows: +0.7, +1.5 and +2.5 mm are wider than the free class (+0.35 to +0.50, +0.15 for a bought object); call them 'clearance opening, wider than the free class on purpose' and give the reason for the slot and the hook as is done for the notch."
+ ],
+ "judged_hash": "b46a5c4e762ce109738d14c03f9f892bd06400a0e33d2791d7c87e625bd5dcc8",
+ "confidence": "high"
+}

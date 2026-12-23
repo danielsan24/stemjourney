@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "MS+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MS+3/cad/out/preview/hanger.png, experiments/MS+3/cad/out/preview/pointer.png and dist/preview/MS+3/page-1.png to page-6.png; also enlarged crops of the figures on pages 1, 3, 4, 5 and 6 from dist/pdf-a4/MS+3.pdf, used only to confirm what the A4-scale pages show.",
+  "Count and shape: hanger.png and pointer.png against page-1.png 'What you need': hanger x1 (two windows, long slot, neck, wide rounded head, ridge below) and pointer x1 (upper hook open on the right, lower hook open on the left, two tips) have the outline and proportions of the renders. x1 each agrees with spec.md section 8 and parts.json. No invented or missing printed part.",
+  "Labels: page-1.png neck, slot, ridge and '2 hooks' dots land on those features; all exist in ms_plus_3.py (NECK_W, SLOT_W, RIDGE_H, _hook).",
+  "Orientation: hanger.png shows the print pose, ridge up; page-1.png and page-4.png show the use pose, ridge down against the table edge, as print_notes.md 'Assembly geometry' says.",
+  "page-4.png step 1: hanger on the table, book coming down, side close-up with the ridge against the edge; matches hanger.png. Step 2: strip through the slot, flap folded back and taped in front of the book; the slot is in front of the table edge (SLOT_Y 10.5 mm), so this works with the book already on.",
+  "page-4.png step 3: band round the neck behind the head, pointer by its upper hook, same handedness as pointer.png. Step 4: string loop in the lower hook, line drawn from the right tip. Order 1 to 4 is feasible; nothing blocks a later part.",
+  "page-5.png steps 5, 6, 8 and 9 and page-6.png answer picture: pointer and hanger keep the same shape and orientation; the hanger's front view with the ridge ends below the plate is right.",
+  "page-3.png: hanger, chain and pointer are drawn edge-on so small that their outlines merge into a black line. It is a stay-clear picture, not a build step, and the parts are clear on pages 1 and 4, so it does not reach Q3.1.",
+  "page-6.png 'Why it works': the white halo of the two arrows cuts off the pointer's right tip. No step depends on this picture.",
+  "page-2.png: band join, pot with string and skewer, paper folding and trial limits agree with the text; no printed part is shown there."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+3/illustrations/adult-away.svg (page 3): use thinner outlines for the hanger, bands and pointer, or a larger crop, so that they do not merge into a black line.",
+  "content/MS+3/illustrations/science.svg (page 6): move the two arrows about 4 mm to the right so that the pointer's right tip is whole.",
+  "content/MS+3/illustrations/hero.svg, step-6.svg and answer.svg (pages 1, 5, 6): the mark numbers stand beside the paper, while step 4 writes 0 on the paper; put them on the strip as in step 4. Start the mark at the tip, not on top of the red pointer.",
+  "content/MS+3/illustrations/step-6.svg (page 5): the eye stands at the side of the strip, although the reader looks from in front (page 3 shows this correctly); add 'level' beside the dashed line."
+ ],
+ "judged_hash": "122fb40af0294ee6f58bae6402aa251bfe86e6df4729fba71f33715756258516",
+ "pages_viewed": [
+  "dist/preview/MS+3/page-1.png",
+  "dist/preview/MS+3/page-2.png",
+  "dist/preview/MS+3/page-3.png",
+  "dist/preview/MS+3/page-4.png",
+  "dist/preview/MS+3/page-5.png",
+  "dist/preview/MS+3/page-6.png"
+ ],
+ "confidence": "high"
+}

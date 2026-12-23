@@ -1,0 +1,19 @@
+{"judge": "A", "item": "MS+3", "round": 1, "score": 5,
+ "evidence": [
+  "A5.1: experiments/MS+3/cad/ms_plus_3.py is an editable build123d source; hanger and pointer each exist as .stl and .3mf in cad/out/. Independent mesh reading of all four files and of the 180 mm plate: every body watertight, one body, z starts at 0.",
+  "Mesh checks: tools/cad_check.py MS+3 run with its output sent outside the repository: exit 0, both parts ok=True, result identical to the committed cad/check_mesh.json. No bridges, no overhang islands. The only face past 45 degrees is about 4 mm2 of the 0.6 mm chamfer at the pointer's hook seats, 45.3 degrees by mesh faceting: prints without support.",
+  "A5.3 caps: hanger 66 x 131 x 10 mm, pointer 38 x 60 x 3.2 mm (envelope 170). Walls: plate 4.0, ridge 3.0, bar 6.0, hooks 5.0, pointer 3.2 mm; smallest measured reading 2.15 mm at a pointer tip. 17.7 g / 0.65 h by the model, light tier, so no shrink pass line is needed.",
+  "Viewed cad/out/preview/hanger.png: flat plate with two windows, the ridge standing up, an open slot, narrow neck and wide rounded head; nothing overhangs. Viewed cad/out/preview/pointer.png: flat S-shaped double hook, both ways in open, two blunted tips.",
+  "A5.2 fits: no printed part mates with another. Openings are named parameters (STRIP_W, STRIP_T, SLOT_CLEAR_W, SLOT_CLEAR_T, NECK_L, GAP, BAND_W_MAX) and assembly_checks() asserts them at -0.15 mm. Slot 56 x 3.0 mm for a strip of at most 54 x 1.5 mm; hook gap 4.0 mm for a 2 mm band. The deliberately loose class is explained in print_notes.md 'Fits'; the chain of 1 to 3 bands, set by the trial, is the adjustment. The week 1 coupon is named, with the reason it is not needed.",
+  "Slot measured on the exported mesh at z = 2 mm: 56.0 x 3.0 mm, open all the way through, as the parameters say.",
+  "Verification: print_notes.md names a stock PLA profile for the four target printers and the A1 mini, and each name matches print/compatibility.md, which records the verified beds. The notes report slicing on the A1, P2S and A1 mini profiles and say plainly that nothing was printed. I did not re-slice: no slicer was found on this machine.",
+  "Q4, A1 mini: native fit, stated in spec.md section 8 and print_notes.md. One plate with both parts in cad/out/bed_180mm/ (plate_1.3mf, plate_1.svg, plates.json), the current folder for the 180 mm plates; tightest margin 24.5 mm per side, detection corner free, no brim asked for.",
+  "A5.4 does not apply: PLA only, no LW-PLA part. Card format: no story or activity-page criterion was applied."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+3/cad/print_notes.md, 'Printer compatibility': the slicing sentence covers the A1, P2S and A1 mini only; add that the CORE One+ and K3 are compatible by bed size and stock profile, not sliced.",
+  "experiments/MS+3/cad/print_notes.md, 'Estimates': the parts table says infill 15 % while the model estimate assumes 20 %; add a few words saying the difference is deliberate and conservative."
+ ],
+ "judged_hash": "122fb40af0294ee6f58bae6402aa251bfe86e6df4729fba71f33715756258516",
+ "confidence": "high"}
