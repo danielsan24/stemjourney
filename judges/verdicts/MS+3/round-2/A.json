@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MS+3",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Validator re-run (tools/cad_check.py MS+3, output sent to a scratch file, identical to experiments/MS+3/cad/check_mesh.json): hanger 66 x 131 x 10 mm and pointer 37.98 x 60 x 3.2 mm, both ok, watertight, one body, no bridges, no problems; walls p05 4.0 / 3.2 mm. Inside the 170 mm envelope.",
+  "Direct mesh read: hanger and pointer .stl and .3mf have the same bounds and volume, are watertight and single-body, and lie on z = 0. Steepest pointer underside is 45.35 deg over 3.9 mm2: the tessellated 0.6 mm 45 deg chamfer of the hook seats, not a real overhang.",
+  "Viewed cad/out/preview/hanger.png and pointer.png: two flat plates; the ridge points up in the print pose, so nothing needs a support.",
+  "cad/print_notes.md: PLA, flat orientation, 0.20 mm, stock 15 % infill, no brim, no supports; model 17.7 g / 0.65 h, slicer estimate 15.6 g / 0.68 h, light tier. Far under 72 g / 3.6 h, so no shrink pass is due. 'Not printed' is stated openly.",
+  "cad/ms_plus_3.py: editable build123d source; openings are named parameters (STRIP_W, SLOT_CLEAR_W, STRIP_T, SLOT_CLEAR_T, NECK_L, GAP, BAND_W_MAX) and assembly_checks() tests them at 0.15 mm machine variation.",
+  "print_notes.md 'Fits': no printed-to-printed fit and no bore round a rigid bought object. Openings only pass paper, band or string with 1.5 to 4 mm play, so the class bands and bore compensation have nothing to bind on. Adjustable features are named (tape height, 1 to 3 bands with the trial); the week 1 coupon is referenced with the reason it is not needed.",
+  "Load path: neck, bar and hooks bend in the layer plane; 9 to 11 MPa at 20 N in the notes and assembly_checks.json, against a full load of 1.77 N.",
+  "Printers: print_notes.md names the stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini, each with a bed and profile recorded in print/compatibility.md; it says plainly that CORE One+ and K3 were not sliced.",
+  "A1 mini: native fit, tightest margin 24.5 mm per side; cad/out/bed_180mm/plate_1.3mf holds both parts within 110 x 131 mm, not touching, detection corner free (plates.json). Spec section 8 has the native-fit line.",
+  "No LW-PLA part, so A5.4 does not apply. Viewed dist/preview/MS+3/page-1.png and page-2.png: both parts, the 180 mm folder, PLA, 0.20 mm, no supports, no brim, clean-up and test fit are printed on the card and agree with the notes.",
+  "Independence: a folder listing showed that round-1 verdict files exist; none was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+3/cad/print_notes.md, 'Mesh checks': could add that the pointer tapers to a 2.15 mm measured minimum at its tips (check_mesh.json min_mm); it is above the 1.6 mm limit."
+ ],
+ "judged_hash": "0a3981178dbb8a44481fed208978431fa4004c47eac56516cfcec5490cc95e05",
+ "confidence": "high"
+}

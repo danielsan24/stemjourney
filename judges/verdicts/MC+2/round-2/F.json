@@ -4,131 +4,124 @@
  "round": 2,
  "score": 5,
  "evidence": [
-  "Viewed as images, one by one: dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png, dist/preview/MC+2/page-7.png, dist/preview/MC+2/page-8.png, dist/preview/MC+2/page-9.png, dist/preview/MC+2/page-10.png, dist/preview/MC+2/page-11.png, dist/preview/MC+2/page-12.png, dist/preview/MC+2/page-13.png, dist/preview/MC+2/page-14.png",
-  "dist/preview/MC+2/page-2.png and page-3.png: Grown-up check complete (printing, test fit, set-up, who does what, pinch points, session check, Stop if, under 3, story hazards, clean-up).",
-  "dist/preview/MC+2/page-7.png to page-10.png: the adult holds the board; no hand under a hole; turn by the knob, slowly; fingers off the teeth and out of the slot; the crack/jam stop is on each page. Step 11's picture shows the adult's hand on the board.",
-  "dist/preview/MC+2/page-13.png: Try this too repeats supervision, pinch rule, end stop, session check and stop condition in full.",
-  "Comic p.4, 5, 6, 11, 12: Signora Ines is present when the bar and gears are used and holds the board in panels 13, 15 and 17; no child puts fingers in the cupboard's bolt.",
-  "experiments/MC+2/cad/print_notes.md: handle key about 15 MPa at a hard 10 N pull (model estimate, not bench-tested); the key is in the check before every session on p.3 and p.13."
+  "Viewed as images: dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png. Card format, 6 pages (tools/booklet_format.py).",
+  "page-2.png: printing is a grown-up job the day before, ventilated room, children away; prints cleared before the session; check before every session names bar teeth and thin ends, gear teeth, pin tips, handle key, knob peg and board; no coins, beads or marbles; under-3 line names a snapped tooth and closed storage out of reach.",
+  "page-3.png: stay for the whole session; You do / The child does; adult hand drawn at the back edge by triangle 30, clear of gear and bar; pinch points 1 teeth, 2 slot, 3 handle circled; Stop if line; clean-up and disposal.",
+  "page-4.png, page-5.png, page-6.png: board holding, no hand under the hole, fingers off the teeth and out of the slot, never force it, and the crack/jam stop line stand with the steps that need them; page 6 repeats them before the 9-12 swap. Hands in the hero and step 7 pictures match the rules: child on the knob, adult on the back edge.",
+  "experiments/MC+2/cad/parts.json: longest dimensions pin 30.0 mm, knob 31.5, small gear 33.15, handle 38.2, bar 163.4, board 130; own meshes measured with trimesh agree for bar, board, handle and handle_loose. MC-1 part sizes were taken from parts.json, not measured.",
+  "experiments/MC+2/cad/print_notes.md and assembly_checks.json: about 0.5 N sideways at the knob tips an unheld board (page 3 has the adult hold it); handle key about 15 MPa at a 10 N pull against an assumed 20 MPa limit, model estimate, not bench-tested; the key is in the check before every session.",
+  "The bar sweeps 283 mm; the booklet asks for 40 cm clear and no cups or plants beside the board (page 3).",
+  "No bom.md exists; the What you need list on page 1 and spec sections 5 and 8 were used. No earlier verdict was opened; only the file names in the round-1 folder were seen in a directory listing."
  ],
  "blocking_fixes": [],
  "non_blocking": [
-  "content/MC+2/story.md, p.13 'Show someone': only the board-holding line stands there; adding 'Turn by the knob, slowly. Fingers stay off the teeth and out of the slot.' would put the pinch rule beside this turn too.",
-  "content/MC+2/story.md, p.9 opening paragraph: 'When the bar stops, stop turning: never force it.' stands in the box below it, not in the opening lines as on p.8; repeating it there would match."
+  "content/MC+2/story.md, page 5 help row 'A pin wobbles or lifts out? Use L pins.': name the actor as the S-pin sentence before it does ('A grown-up swaps in L pins.')."
  ],
- "judged_hash": "2b96ae7afa9c60b847770d875f62638adf0f533698c01830e3eeba85aa42d4cd",
+ "judged_hash": "77f727dc0f8830666ce4fbd0f867c85fdec4c43a9775f979e6f9a5c3900a36ae",
  "pages_viewed": [
   "dist/preview/MC+2/page-1.png",
   "dist/preview/MC+2/page-2.png",
   "dist/preview/MC+2/page-3.png",
   "dist/preview/MC+2/page-4.png",
   "dist/preview/MC+2/page-5.png",
-  "dist/preview/MC+2/page-6.png",
-  "dist/preview/MC+2/page-7.png",
-  "dist/preview/MC+2/page-8.png",
-  "dist/preview/MC+2/page-9.png",
-  "dist/preview/MC+2/page-10.png",
-  "dist/preview/MC+2/page-11.png",
-  "dist/preview/MC+2/page-12.png",
-  "dist/preview/MC+2/page-13.png",
-  "dist/preview/MC+2/page-14.png"
+  "dist/preview/MC+2/page-6.png"
  ],
  "confidence": "high",
  "checklist": [
   {
    "item": "F1",
    "result": "PASS",
-   "note": "no flame anywhere"
+   "note": "No flame in preparation, session, help rows or the 9-12 part."
   },
   {
    "item": "F2",
    "result": "PASS",
-   "note": "no mains in the experiment; p.2 'The day before: printing is a grown-up job'"
+   "note": "No mains in the experiment; page 2 places printing on the day before as a grown-up job, with children away from the printer."
   },
   {
    "item": "F3",
    "result": "PASS",
-   "note": "no heat step"
+   "note": "No heat step."
   },
   {
    "item": "F4",
    "result": "PASS",
-   "note": "no chemicals; nothing needed from home but a table"
+   "note": "No chemical; What you need (page 1) lists nothing from home but a table."
   },
   {
    "item": "F5",
    "result": "PASS",
-   "note": "no laser or other light source"
+   "note": "No light source."
   },
   {
    "item": "F6",
    "result": "PASS",
-   "note": "no mirror"
+   "note": "No mirror."
   },
   {
    "item": "F7",
    "result": "PASS",
-   "note": "nothing grown"
+   "note": "Nothing that could grow."
   },
   {
    "item": "F8",
    "result": "PASS",
-   "note": "no balloon"
+   "note": "No balloon."
   },
   {
    "item": "F9",
    "result": "PASS",
-   "note": "p.2: ventilated room, children stay away from the running printer, adult clears the prints before the session; PLA only, no LW-PLA (print_notes.md)"
+   "note": "Page 2: ventilated room, children away, strings and first-layer lip peeled by the adult before the session; stock PLA, no LW-PLA; replacement parts printed before the next session, never during it."
   },
   {
    "item": "F10",
    "result": "PASS",
-   "note": "no magnet in parts.json, spec section 8 or booklet"
+   "note": "No magnet in spec, CAD or booklet."
   },
   {
    "item": "F11",
    "result": "PASS",
-   "note": "no battery"
+   "note": "No battery."
   },
   {
    "item": "F12",
    "result": "PASS",
-   "note": "no pressure, fluid or stored energy"
+   "note": "No fluid, gas or stored pressure."
   },
   {
    "item": "F13",
    "result": "PASS",
-   "note": "smallest longest dimensions (parts.json): pin 30.0, knob 31.5, small gear 33.15, handle 38.2 mm: none under 30; p.3 bans coins, beads, marbles, bins fragments, and stores pins, knob, handle and gears away from under-3s"
+   "note": "Smallest parts by longest dimension: pin 30.0 mm, knob 31.5, small gear 33, handle 38.2. Breakage fragments (tooth, pin tip, key, peg) are in the check before every session, the stop line and the under-3 line; coins, beads and marbles are excluded."
   },
   {
    "item": "F14",
    "result": "PASS",
-   "note": "no cutting, drilling or sharp tool in any step; prints cleared by the adult with fingers"
+   "note": "No cutting, drilling or trimming in any step; the lip is peeled by the adult with fingers."
   },
   {
    "item": "F15",
    "result": "PASS",
-   "note": "nothing launched; hand-turned only, with a hard end stop at 120 mm; adult holds the board; 'Fingers stay off the teeth and out of the slot' and 'never force it' on p.3, 8, 9, 10, 13 (p.7: the fingers line)"
+   "note": "Nothing launched. Hand-turned gear: three pinch points named and pictured on page 3; turn by the knob, slowly, fingers off teeth and out of the slot, never force the end stop, repeated at the steps on pages 4, 5 and 6. The adult holds the board against tipping."
   },
   {
    "item": "F16",
    "result": "PASS",
-   "note": "no water used"
+   "note": "No water used."
   },
   {
    "item": "F17",
    "result": "PASS",
-   "note": "p.2-3: pinch points, tipping, small parts, printing; 'You do' / 'The child does'; under 3; Stop if; clean-up and bin; story cupboard bolt and real gate named"
+   "note": "Pages 2-3: hazards, You do / The child does, under-3 line, stop condition, clean-up, storage and broken bits in the bin."
   },
   {
    "item": "F18",
    "result": "PASS",
-   "note": "no printed part touches food or mouth; the comic's biscuits are on a plate (p.12)"
+   "note": "No food or mouth contact; the yoghurt pot only stores parts."
   },
   {
    "item": "F19",
    "result": "PASS",
-   "note": "spec, parts.json, check_mesh.json, print_notes.md, story.md and 14 pages were enough; no bom.md exists, the BOM is in spec section 8 and p.2"
+   "note": "Spec, print notes, part sizes, assembly checks and all six pages were available and sufficient; modelled values are labelled as estimates."
   }
  ]
 }

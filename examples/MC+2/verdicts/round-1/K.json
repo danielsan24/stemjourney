@@ -1,0 +1,30 @@
+{
+ "judge": "K",
+ "item": "MC+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png; experiments/MC+2/cad/out/preview/bar.png, board.png, handle.png. Read: SKILL.md and references/scoring.md, design/GUIDANCE.md, spec.md, expected.md, cad sources, parts.json, features.json, check_mesh.json, print_notes.md, assembly_checks.json, text of dist/pdf-a4/MC+2.pdf.",
+  "K5.1 met: the bar slides about 94 mm against a 0 stop and numbered marks, rated clear against every guess in expected.md (ratios 13 to 40); page 3 gives an accepted range (91 to 97 mm), page 8 defines one turn and where to read. The wrong-hole result (bar stays still) is a designed failure, clear at 37.6. All of this is modelled, not bench-tested.",
+  "K5.2 NOT met, K3.1 reached: dropping the gear into the bar's teeth (page 8 steps 7-8, page 9 steps 19-20) is sensitive to alignment. I overlaid the CAD outlines from mc_plus_2.py with the bar at 0 and pushed back by the slot's play: the small gear clears the bar's teeth only within about 1 degree of its nominal angle, the big gear within about 0.5 degree; at 3 degrees off they overlap by 2.0 and 9.5 mm2. A child aiming an arrow at a triangle by eye will often be further off than that, so teeth will land on teeth.",
+  "The recovery for that failure is not sufficient: page 8 'The gear won't drop down?' and page 10 'The big gear won't drop down?' only repeat the same aiming ('Point the arrow at the triangle. Push again.'). No page tells the child to turn the gear slightly until it drops in. The neighbouring lines on pages 8 and 9 ('Hard to push? ... push with your thumb', 'Still stiff? A grown-up pushes the pin in') would lead a family to push harder on clashing teeth.",
+  "Other failure modes in spec section 6 have a child-visible symptom and a usable recovery on pages 7, 8 and 10: guide pin turned wrong, knob one way only, handle lifts, knob falls out, stiff or loose pins (S/L), varying mark, early stop, crack or jam. Every fit stays open at -0.15 mm (assembly_checks.json) and MC-1's S/M/L pins adjust the slot.",
+  "Knob check: MC-1 knob peg 6.0 in a 6.3 mm slip hole, unchanged; it may lift out and page 8 says to put it back.",
+  "K5.3 met on the stated plan: 5 + 2 + 35 + 3 = 45 min (cap 45) for 6-8 and 5 + 2 + 45 + 3 = 55 min (cap 60) for 9-12 (page 2, spec section 7). The 6-8 plan has no spare minutes."
+ ],
+ "blocking_fixes": [
+  "content/MC+2/story.md, page 8, Help for steps 7 to 14, bullet 'The gear won't drop down?': keep 'Slide the bar to 0. Point the arrow at the triangle.' and replace 'Push again.' with: 'Teeth on teeth? Do not push. Hold the gear by its rim, just above the bar, and turn it a tiny bit left and right until it drops between the bar's teeth. Then push the pin.' Keep 'The big gear only fits hole 30.'",
+  "content/MC+2/story.md, page 9, after steps 15 to 22, before 'Hard to push?': add the same recovery for steps 19 and 20: 'Teeth on teeth? Do not push. Hold the gear by its rim, just above the bar, and turn it a tiny bit left and right until it drops between the bar's teeth. Then push the pin.'",
+  "content/MC+2/story.md, page 10, 'If it doesn't work', bullet 'The big gear won't drop down?': after 'Point the arrow at triangle 30. Use hole 30.' add 'Turn the gear a tiny bit left and right until it drops between the bar's teeth. Then push the pin.'",
+  "content/MC+2/story.md, page 2, Grown-up check, 'Test fit', after 'push the pin into hole 15, any way round': add 'If teeth sit on teeth, do not push: turn the gear a tiny bit until it drops in.', so that the adult knows the knack before the session."
+ ],
+ "non_blocking": [
+  "Page 8, Help, 'The bar stays still?': 'Do steps 7 to 12 again with the other hole' leaves out steps 13 and 14, so a child who first chose hole 30 is not sent to the repeat with the right hole; write 'steps 7 to 14'.",
+  "Page 8, step 12: a child in hole 30 meets steps 13 and 14 before the help box; add 'It stayed still? See Help below.' to the caption.",
+  "Page 9, step 22: add 'Read the mark. Write it in row 2.' to the caption; now only 'Row 2 is step 22' below says so.",
+  "Page 2: the 5 min test fit covers a full build with both gears and taking it all apart, which looks tight; time it at the first bench test.",
+  "experiments/MC+2/cad/print_notes.md: the least contact ratio (1.01) is computed with M pins only; state the value with S pins too."
+ ],
+ "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "confidence": "high"
+}

@@ -4,37 +4,31 @@
  "round": 3,
  "score": 4,
  "evidence": [
-  "Images viewed: experiments/MC+2/cad/out/preview/bar.png, experiments/MC+2/cad/out/preview/board.png, experiments/MC+2/cad/out/preview/handle.png, and dist/preview/MC+2/page-1.png to page-14.png, all 14 at page size; crops of pages 1, 2, 5, 7, 8, 9, 11 and 12 enlarged to check details.",
-  "page-2.png parts tray: board x1, bar x1, handle x1, small gear x1, big gear x1, pin x3, knob x1; matches spec.md section 8 and parts.json. Labels triangle, guide holes, pointer, teeth, slot, arrow, point, key, knob hole, flat side and tail tips all point at real features.",
-  "bar.png against page-2.png, page-7.png and page-10.png: 25 teeth on one long edge, long closed slot, numbers 0-4 with marks on the opposite edge; same silhouette and proportions. board.png (rendered feet up, print orientation) against page-7.png: use view correctly turned over; two D-shaped guide holes nearest the pointer, holes 15 and 30, triangles 15 and 30, four feet. handle.png against page-2.png and page-8.png steps 9-10: large hole, knob hole at the end opposite the point, arrow-shaped key underneath, on the point side.",
-  "page-7.png steps 1-6: feasible order (bar, two guide pins through the slot, bar right to 0, gear on the third pin before the board). The step 2 close-up shows the flat side of the head towards the pointer, as the D-shaped holes require. Step 4 ends with mark 0 at the pointer and the slot end at the left pin. Step 6 leaders go to the right holes.",
-  "page-8.png steps 7-14: step 8 shows the gear above the hole, arrow at its triangle; steps 9-11 show the key into the arrow, knob into the small hole, clockwise turn; step 13 is the reverse turn, back to 0. Step 12 shows both guide pin heads, flat sides to the pointer, and labels the real pointer.",
-  "page-9.png steps 15-22: step 20's leader ends on hole 30, with hole 15 empty in front of it; step 21 has the knob hole to the right of the arrow and step 22 has the arrow at the bar and the knob to the left, as features.json gives for +90 degrees and half a turn clockwise.",
-  "Comic and science pictures agree with the geometry: page-11.png shows the small gear in hole 30 clear of the bar at 0, and in hole 15 the pointer just past mark 3; page-12.png panel 1 has the big gear in hole 30, bar at mark 4, arrow turned about 0.64 turn; page-13.png shifts the bar by about 0.57 of its length (94 of 163 mm).",
-  "The part pictures are CAD renders (content/MC+2/illustrations/cad-*.svg, made by cadfig.py), not generic placeholders. Previews of the four reused MC-1 parts are not in this judge's input list and were not opened; those parts were checked against parts.json and features.json only."
+  "Viewed as images: experiments/MC+2/cad/out/preview/bar.png, experiments/MC+2/cad/out/preview/board.png, experiments/MC+2/cad/out/preview/handle.png, experiments/MC+2/cad/out/preview/handle_loose.png; dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png. Figures were judged on the page PNGs; enlarged crops of the same PNGs were used only to confirm small details. Card format: 6 pages, no comic criteria applied.",
+  "Q5.1, page-1.png parts picture and list: board x1, bar x1, handle x1, small gear x1, pins x3 (two over the guide holes, the third in the small gear), knob x1, big gear x1 for 9-12. The counts match spec.md section 5 and cad/parts.json; no invented part and none missing. handle_loose.png is a fit variant (quantity 0), rightly named only in the test-fit text on page-2.png.",
+  "Q5.1, bar.png against page-1.png, page-4.png steps 1-3 and page-6.png: long slot, teeth on one long side only, scale on the other, plain ends, numbers 0 to 4 with short marks between: same silhouette and proportions.",
+  "Q5.1, board.png against page-1.png and page-4.png: the preview shows the print orientation (feet up, so the top view is mirrored). Turned over as in cad/print_notes.md, triangle 15 is on the left, triangle 30 at the back, the pointer at the front, and holes 15 and 30 are in line behind the two guide holes. Every board picture shows this layout and none is mirrored.",
+  "Q5.1, handle.png against page-2.png (knob inset) and page-4.png step 6: pointed end, large head hole, small knob hole at the other end, key under the pointed side. In use the key points down, as drawn; the print orientation is key up.",
+  "Q5.3, page-4.png steps 1-6: bar, two guide pins with flat sides to the reader (matches the D-shaped holes in board.png), bar right to 0, gear on its pin before the pin enters hole 15 (the head is wider than the bore), then handle and knob. The order is feasible, and each step's part chips agree with the parts added.",
+  "Q5.3, page-5.png step 7 and page-6.png: the arrow is clockwise seen from above and the bar moves left, which is right for a gear behind the bar. Step 8 and the answer picture put the pointer between mark 3 and the next short mark, nearer the next one, consistent with 94 mm; the handle points at 15 again after one turn.",
+  "Q5.2, callouts: 'flat side' and 'key' (page-4.png), 'pointer' (page-5.png), 'bar tooth' and 'gear tooth' (page-6.png), 'knob' and 'handle' (page-2.png) and pinch points 1 teeth, 2 slot, 3 handle (page-3.png) all touch the named feature. The tail-tip arrows on page-3.png press across the split of the gear pin, seen from below.",
+  "Q5.2 polish, page-2.png and page-6.png big-gear pictures: the big gear's teeth cover part of the cut-through triangle 30, the feature its arrow must be aimed at. The number 30, the white arrow and the visible part of the triangle still identify it, and an adult or a 9-12 reader does this step with the text, so it is minor; it keeps the score at 4.",
+  "Q5.5: the figures are drawn by content/MC+2/illustrations/make_figs.py from the CAD solids of mc_plus_2.py and mc_1.py, so a CAD change carries into them when regenerated; design/style/assets.svg was only searched for ids and its first 80 ids are characters.",
+  "Limit: the MC-1 parts (small gear, big gear, pin, knob) have no preview among the listed inputs; they were checked against parts.json sizes, the spec and the CAD interface in mc_plus_2.py, not against a render.",
+  "Independence: a folder listing showed that round-1 and round-2 verdict files exist; none was opened."
  ],
  "blocking_fixes": [],
  "non_blocking": [
-  "content/MC+2/illustrations/make_figs.py, step-7.svg (page 8, step 7): the gear is drawn to the right of both holes, so its arrow aims at triangle 30 along a slanted line that is not the line from hole 30. Draw it straight above the chosen hole, so the arrow has the angle it needs when the pin goes in. Step 8 already shows the right pose.",
-  "content/MC+2/illustrations/make_comic.py, panel 6 (page 5): the parts on the table leave out the three pins and the knob; add them beside the gears. The parts tray on page 2 is complete.",
-  "content/MC+2/illustrations/make_figs.py, bom.svg (page 2): the leader dot of the big gear's 'arrow' label covers the arrow's tip; end it at the arrow's edge."
+  "content/MC+2/illustrations/make_figs.py, big-gear (page 6) and adult-big (page 2): add a small round close-up from straight above, like the one in step 5, showing the big gear's white arrow pointing at the whole of triangle 30."
  ],
- "judged_hash": "33210173260fede5ab6fe2ea20a83799a1124128c5c2b1ab5a9f5c501920d47e",
+ "judged_hash": "cd8f7ad66d0657ee12234bb6c943086dc781535fca866cf378e72f7430c4dca5",
  "pages_viewed": [
   "dist/preview/MC+2/page-1.png",
   "dist/preview/MC+2/page-2.png",
   "dist/preview/MC+2/page-3.png",
   "dist/preview/MC+2/page-4.png",
   "dist/preview/MC+2/page-5.png",
-  "dist/preview/MC+2/page-6.png",
-  "dist/preview/MC+2/page-7.png",
-  "dist/preview/MC+2/page-8.png",
-  "dist/preview/MC+2/page-9.png",
-  "dist/preview/MC+2/page-10.png",
-  "dist/preview/MC+2/page-11.png",
-  "dist/preview/MC+2/page-12.png",
-  "dist/preview/MC+2/page-13.png",
-  "dist/preview/MC+2/page-14.png"
+  "dist/preview/MC+2/page-6.png"
  ],
  "confidence": "high"
 }

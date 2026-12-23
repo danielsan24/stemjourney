@@ -566,7 +566,7 @@ def test_every_tool_compiles_and_new_episode_runs():
         r = run([sys.executable, "tools/new_episode.py", "MC+99", "--title", "A Test"], tmp)
         assert r.returncode == 0, r.stdout + r.stderr
         story = open(os.path.join(tmp, "content", "MC+99", "story.md"), encoding="utf-8").read()
-        assert "Extra from station 2" in story and story.count("+++ page card") == 4, story[:900]
+        assert "Extra from station 2" in story and story.count("+++ page") == 4, story[:900]
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

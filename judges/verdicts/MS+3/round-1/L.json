@@ -1,0 +1,78 @@
+{
+ "judge": "L",
+ "item": "MS+3",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "dist/pdf-a4/MS+3.pdf and all six page images viewed: drawings of the project's own parts and generic household things; no embedded raster image, logo, character or commercial layout.",
+  "content/MS+3/illustrations/make_figs.py: every figure is generated from the project's CAD and plain solids; no SVG has an <image> element, embedded data or a remote link.",
+  "experiments/MS+3/cad/ms_plus_3.py and both part previews (viewed): hanger and pointer are modelled from primitives with named parameters; header states 'Original design, Apache-2.0 ... No outside geometry'.",
+  "experiments/MS+3/spec.md section 11: CAND-471, two URLs, 'read for understanding only'; both are in research/url_ledger.csv, status 200, read.",
+  "Page 2 'Print' box: 'a small printer such as the A1 mini' is the only product name in the card; a nominative compatibility mention in a permitted place.",
+  "PDF fonts: Avenir Next, Arial and Menlo subsets, families already disclosed in NOTICE.md 'Open point: fonts'."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+3/spec.md section 11: add the licence of each of the two sources (or 'not stated'); NOTICE.md 'Third-party references that are citations only' says each spec names its sources with URL and licence, and this one gives only the URLs.",
+  "Repository run, not this episode: .gitignore has no quarantine/ line, although design/GUIDANCE.md section 8 says the folder is excluded there."
+ ],
+ "judged_hash": "122fb40af0294ee6f58bae6402aa251bfe86e6df4729fba71f33715756258516",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No adapted element: spec front matter 'licence_provenance: redesign-from-concept'; nothing needs an inbound licence."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapting file, so no attribution line or NOTICE.md row is due; ms_plus_3.py and print_notes.md carry an original-design Apache-2.0 line."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "The two concept sources are cited by URL as read for understanding only; no sign of copied text, picture or geometry in the card or the CAD. The source pages were not opened (not an input)."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "Search of experiments/MS+3 and content/MS+3: no reference to a quarantined file. Repository-run part not applied."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Brands only in print_notes.md, plates and mesh-check data, spec print-fit lines, and the page 2 Print box ('A1 mini'). None in titles, drawings, part names or file names."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "All mentions factual (printer fit, stock profiles); source titles in spec section 11 have URLs."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation beyond source titles; pages 1-6 show no third-party panel, character, mascot or logo."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "STORY_BIBLE.md section 8, 8.1, 8.2: every row DISTINCT with a reason, dated provenance kept. The card has no characters."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "Both parts (hanger, pointer) are original, built from primitives in the parametric source cad/ms_plus_3.py; licence recorded in print_notes.md 'Licence'."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "LICENSE is Apache-2.0; NOTICE.md exists and states the scope of third-party items. Full repository run not done here."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "No adapted asset. Both concept-source URLs are in url_ledger.csv (lines 790 and 1022, status 200, read)."
+  }
+ ]
+}

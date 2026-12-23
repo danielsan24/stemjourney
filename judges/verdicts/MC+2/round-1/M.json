@@ -2,28 +2,23 @@
  "judge": "M",
  "item": "MC+2",
  "round": 1,
- "score": 3,
+ "score": 4,
  "evidence": [
-  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png (plus enlarged crops of pages 10, 11 and 14). Read: story.md, premise.md, spec.md, expected.md, GUIDANCE.md.",
-  "Core numbers correct: pi x module 2 mm = 6.28 mm; 15 x 6.28 = 94.2 mm = pi x 30 mm pitch circle; half a turn of 30 teeth = 15 teeth = 94.2 mm; a full turn needs 188.5 mm against 120 mm of travel, so it stops after 0.64 turn ('about two thirds', page 3). Mark 3 = 90 mm; 5 mm marks give six intervals per 30 mm on page 10.",
-  "M5.4 met: page 3 labels the results 'model estimates', gives 91 to 97 mm as fine and a recovery; pages 8 and 10 treat the still bar and the early stop as real results. Not bench-tested, as spec section 13 states.",
-  "Motion arrows correct: with the gear on the far side of the bar, clockwise sends the bar left (pages 8, 11, 13); page 5 gears turn opposite ways; page 12 and 14 microscope and page 14 greenhouse rack arrows agree with their gears; page 12 big gear arrow stands near 230 degrees, as 120 mm requires; page 13 ghost bar is displaced about 3.1 numbers. Page 14 gate: 6 teeth missing at the drawn pitch, answer correct.",
-  "M3.1, page 13 Why it works (6-8): 'Each gear tooth pushes one bar tooth. So the bar slides straight.' The push explains why the bar moves, not why it moves straight; that comes from the straight row of teeth and the slot guided by two pins. The same push turns a second gear (page 5), so the 'So' gives a wrong cause for the bolded word 'straight'.",
-  "M3.1/M3.2, page 13: 'One turn of the small gear always slides the bar equally far' is not true of this apparatus as the child has just seen it: 0 mm in hole 30, and a second turn without going back to 0 stops at 120 mm. Spec section 13 itself marks the sentence false for hole 30.",
-  "M3.1, page 10 Logbook Reasoning: 'Compare the first two numbers in your Evidence' points at 'my guess' and 'small gear, 1 turn', because the guess is the first number in the Evidence line. The comparison that supports the tooth-count reasoning is small gear 1 turn with big gear half a turn.",
-  "Page 14 car picture: steering wheel and gear on one shaft turn clockwise, seen from the driver's side, and the rack goes left (consistent), but the front wheels are drawn turned to the left. With the front of the car at the top of the picture, clockwise steering turns a car right.",
-  "M5.2 met: no intention in any explanation; 'Slide, bar!' and 'The gear is only waving!' are character speech."
+  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png; also enlarged crops of dist/pdf-a4/MC+2.pdf: page 4 steps 5-6, page 5 steps 7-8, page 6 answer, science and big-gear pictures.",
+  "M5.5 arithmetic: module 2 gives a tooth pitch of pi x 2 = 6.28 mm; 15 teeth = 94.2 mm, less about 0.4 mm lost motion = 93.8 mm (expected.md). Page 6 'about 94 mm, a little past 3' with numbers 3 cm apart is right (mark 3 = 90 mm); mark 4 = 120 mm = end stop (page 2) is right.",
+  "9-12, page 6: half a turn of 30 teeth = 15 teeth, so the same 94 mm; correct, and below the 120 mm stop (0.64 turn).",
+  "M5.1, page 6 'Why it works': 'Each gear tooth pushes one bar tooth along. The slot and pins keep the bar straight.' is the real rack-and-pinion mechanism, true at 6-8 and extended without contradiction by the 9-12 tooth count (M5.3). No intention is given to matter (M5.2).",
+  "Arrows: page 5 step 7 and page 6 big gear are clockwise from above; page 6 science picture shows the gear's left side going up and the bar going left, which is what a gear behind the bar does; the gear tooth is drawn to the right of the bar tooth it pushes. Page 4 step 3 slides the bar right to 0, so the turn brings higher marks to the pointer.",
+  "Page 6 answer picture: drawn to scale, the pointer is about 94 mm from 0, just past mark 3; the handle's point is back at its start direction after one whole turn.",
+  "M5.4: values are given as 'about' and page 2 calls them 'model estimates' with 91 to 97 mm fine; guess C ('further than 2') holds in 100 % of simulated homes (expected.md). Page 5 has a help row for a mark that differs each time and for a bar that stays still (small gear in hole 30 does not reach the bar, 12 mm gap: correct). Not bench-tested.",
+  "premise.md does not exist: not missing on a card."
  ],
- "blocking_fixes": [
-  "content/MC+2/story.md, page 13 'The science of the sliding bar', sentence under sci-push.svg: replace 'Each gear tooth pushes one bar tooth. So the bar slides straight.' with 'Each gear tooth pushes one bar tooth along. The slot and its two pins keep the bar straight.' (keep the bold words; same change in spec.md section 13 science statements).",
-  "content/MC+2/story.md, page 13, sentence under sci-same.svg: replace 'One turn of the small gear always slides the bar equally far.' with 'When the teeth touch, one turn from 0 always slides the bar equally far.' (same change in spec.md section 13).",
-  "content/MC+2/story.md, page 10, 9-12 Logbook, Reasoning: replace 'Compare the first two numbers in your Evidence.' with 'Compare small gear, 1 turn, with big gear, ½ turn.'",
-  "content/MC+2/illustrations/life-car.svg (page 14, car tile; change its generator): tilt both front wheels the other way, front (top) edges to the right, so clockwise steering turns the car right; keep the gear and rack arrows, which agree."
- ],
+ "blocking_fixes": [],
  "non_blocking": [
-  "story.md page 13, Well done, 9-12: 'write \"15 teeth = 94 mm\"' presents a rounded value as exact; 'about 94 mm' matches the rest.",
-  "Page 13 mapmark.svg: a clockwise gear with the straight arrow beside it pointing right is opposite to the bar's leftward slide in the pictures below; point the arrow left under the gear."
+  "content/MC+2/illustrations/step-8.svg (page 5, step 8): the pointer stands exactly on a long, numbered mark (number hidden by '?'), a state one turn does not give (about 4 mm past mark 3). Draw the pointer between marks, or cover the marks nearest the pointer too.",
+  "content/MC+2/story.md, page 5 step 8 or page 6 '9-12': the scale is not stated where mm are read. Add 'A short mark is 5 mm.' next to 'I measured: ____ mm.'",
+  "content/MC+2/story.md, page 6 9-12 'Why?': make the link explicit: 'Half of 30 teeth is 15 teeth. The same 15 teeth go past both times: about 94 mm.'"
  ],
- "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "judged_hash": "5016b9b974de21d539691c129f732ac4d06a85121c5d789c7a459c67b299b87b",
  "confidence": "high"
 }

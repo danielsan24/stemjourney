@@ -1,0 +1,44 @@
+{
+ "judge": "Q",
+ "item": "MC+2",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "Images viewed: experiments/MC+2/cad/out/preview/bar.png, experiments/MC+2/cad/out/preview/board.png, experiments/MC+2/cad/out/preview/handle.png, dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png, dist/preview/MC+2/page-7.png, dist/preview/MC+2/page-8.png, dist/preview/MC+2/page-9.png, dist/preview/MC+2/page-10.png, dist/preview/MC+2/page-11.png, dist/preview/MC+2/page-12.png, dist/preview/MC+2/page-13.png, dist/preview/MC+2/page-14.png. Small print details of pages 1, 2, 5-9 and 11-13 were also viewed as enlarged crops of the same PNGs. The MC-1 parts (gears, pins, knob) have no preview among this judge's inputs; they were checked against parts.json and features.json only.",
+  "Q5.1, page-2.png parts tray: board x1, bar x1, handle x1, small gear x1, big gear x1, pin x3, knob x1 match parts.json. Board silhouette, window ribs, D-shaped guide holes, triangles, numbers and four feet match board.png; bar teeth, slot and scale match bar.png.",
+  "Q5.2, page-2.png callouts triangle, guide holes, pointer, teeth, slot, arrow, point, key, flat side and tail tips all end on the real feature. page-7.png step 2 lens: flat side of the pin head towards the pointer, as in features.json and print_notes.md.",
+  "Q5.3, page-7.png steps 1-6: bar over the guide holes, two guide pins through the slot, bar right to its 0 stop, gear on the pin before the board, choice of hole. Order and poses are feasible and agree with print_notes.md.",
+  "page-8.png step 10 (a 6-8 step), against handle.png: the raised knob covers the handle's large middle hole and the pin head, the knob's thin peg is not visible, and the arrowhead covers most of the small hole it points at. The knob reads as sitting over the middle of the handle. The correct hole is told only by the caption (Q3.1, and the rubric pitfall of a camera angle that hides the feature a step depends on).",
+  "page-2.png handle tile and page-8.png step 9, against handle.png: the handle is seen almost edge-on, so its two holes of different size, its main distinguishing features, are hardly visible at print size. In the step pages the seated handle with its big hole is first clear at step 15 on page 9, which ages 6-8 skip. Only small comic drawings on pages 1 and 5 show it earlier.",
+  "page-9.png steps 15-22: handle and knob lifted together at triangle 15, tail tips squeezed under the board, big gear with its knob hole to the right of the arrow, triangle 30, half turn ending with the arrow at the bar and the knob on the left. All agree with features.json.",
+  "page-11.png: gear in hole 30 clear of the bar at 0, gear in hole 15 meshed, bar slid left with the pointer just past 3. page-12.png panel 17: mark 4 at the pointer, the right guide pin at the slot's end, big gear about 0.64 turn round. page-13.png: the slide drawn is about 0.58 of the bar's length, which is 94 mm. All correct.",
+  "Q5.5: the technical figures are projected from the CAD solids by content/MC+2/illustrations/cadfig.py, not redrawn by hand."
+ ],
+ "blocking_fixes": [
+  "content/MC+2/illustrations/make_figs.py, step-10.svg (page 8, step 10): redraw so the knob does not cover the handle's middle hole. Use a side-on pose or camera (as in step-15.svg, still with the neutral '?' badge), lift the knob clear of the handle with its thin peg visible, show the large hole with the pin head in it and the small round hole both uncovered, and end the arrow just above the small hole instead of on it.",
+  "content/MC+2/illustrations/make_figs.py, bom.svg (page 2, handle tile): raise the camera so the large hole and the small knob hole are both clearly open, as in the left view of handle.png, with the key still visible below; add a callout 'knob hole' to the small hole."
+ ],
+ "non_blocking": [
+  "page 8, step 8: the caption says 'the hole this triangle points at', but the gear hides the 30 and no triangle is in the picture. Widen or shift the crop of step-8.svg so the triangle shows, with the '?' badge used in steps 9-11.",
+  "page 8, step 11: the hand and the knob hide the handle's middle; the same side-on pose as the new step 10 would keep the two pictures consistent.",
+  "page 2, small gear tile: the callout dot sits on the arrow's tip and hides part of it; end the leader beside the arrow."
+ ],
+ "judged_hash": "2b96ae7afa9c60b847770d875f62638adf0f533698c01830e3eeba85aa42d4cd",
+ "pages_viewed": [
+  "dist/preview/MC+2/page-1.png",
+  "dist/preview/MC+2/page-2.png",
+  "dist/preview/MC+2/page-3.png",
+  "dist/preview/MC+2/page-4.png",
+  "dist/preview/MC+2/page-5.png",
+  "dist/preview/MC+2/page-6.png",
+  "dist/preview/MC+2/page-7.png",
+  "dist/preview/MC+2/page-8.png",
+  "dist/preview/MC+2/page-9.png",
+  "dist/preview/MC+2/page-10.png",
+  "dist/preview/MC+2/page-11.png",
+  "dist/preview/MC+2/page-12.png",
+  "dist/preview/MC+2/page-13.png",
+  "dist/preview/MC+2/page-14.png"
+ ],
+ "confidence": "med"
+}

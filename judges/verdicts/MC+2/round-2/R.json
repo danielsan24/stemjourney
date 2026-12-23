@@ -2,41 +2,31 @@
  "judge": "R",
  "item": "MC+2",
  "round": 2,
- "score": 3,
+ "score": 4,
  "evidence": [
-  "Viewed as images: dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png, dist/preview/MC+2/page-7.png, dist/preview/MC+2/page-8.png, dist/preview/MC+2/page-9.png, dist/preview/MC+2/page-10.png, dist/preview/MC+2/page-11.png, dist/preview/MC+2/page-12.png, dist/preview/MC+2/page-13.png, dist/preview/MC+2/page-14.png; also greyscale copies of all 14 pages, with pages 7, 8 and 9 enlarged.",
-  "R5.1 met: dist/pdf-a4/MC+2.pdf text spans are 11.0 pt or larger on every page except the 9 pt page number; templates/booklet-a4.css margins are 14 to 16 mm. The small embossed 15, 30 and bar numerals in the part drawings are repeated by callouts or zoom circles where they are needed (page 7 steps 1, 4 and 6; page 8 steps 7 and 13).",
-  "R5.2 met: in greyscale the parts strips and chips carry names (board, bar, pin, small gear, knob), holes are found by number and triangle, guesses by letter, arrow length and Coils, bands by the printed 6-8 or 9-12. Page 3 'One colour only?' covers single-colour prints with a marker.",
-  "R5.3 met except polish: left-aligned ragged-right sans-serif, no italic or all-caps paragraphs, text on plain backgrounds, dark on light. Line spacing is 1.35 to 1.38, slightly under about 1.4; pages 3 and 13 are dense.",
-  "R5.4 met for build and test: page 7 'Still stiff? A grown-up pushes the pin in. Any step too hard? A grown-up does it. You say where and which way.'; page 8 'Still hard? A grown-up does that step.'; page 3 has the adult turn the knob for a child who cannot; page 10 'Or show it with a finger'; page 14 'Or point, and a grown-up draws'.",
-  "R5.4 not met on page 13, 'Well done!': the 6-8 child is told 'Draw a tiny gear and an arrow' in the small dot, which experiments/MC+2/spec.md section 14 gives as 12 mm across. No easier mark and no adult or say-it alternative is given, unlike the drawing tasks on pages 10 and 14. The adult could reasonably step in, so this is R3.1, not R1.2. Judgement call: the map is only nice to have, but the criterion says every small-manipulation step and the conservative anchor applies.",
-  "R5.5 met: page 2 needs nothing from home except a flat indoor table with 40 cm clear; no top-up; families without the gear-station parts get the print list with grams and hours. The car, train and greenhouse on page 14 are examples to talk about, not requirements.",
-  "R5.6 met: varied skin tones and hair, a woman mechanic in her seventies, glasses, and Pia's hearing aid drawn throughout (also in the page 14 line art) without being a plot point; no family form is assumed, the text says 'a grown-up'."
+  "Viewed as images: dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png; greyscale copies of all six pages, and enlarged greyscale crops of the pictures on pages 4 and 5, were viewed too.",
+  "R5.1 met: font sizes read from dist/pdf-a4/MC+2.pdf: body 11.5 pt, help box (page 5) and page 6 safety box 11.0 pt, picture labels 11.0 pt or more; only the page number is 9 pt. templates/booklet-a4.css margins are 14/14/16/14 mm.",
+  "R5.2 met: no instruction names a colour. Parts carry word labels (page 1) and the colour chips on page 4 stand beside the part name; pinch points are numbered 1 to 3 with a key (page 3); guesses A, B, C differ by letter, arrow length, frame position and caption (page 5). In greyscale every step stays readable; the 15 and 30 on the board are dark on mid-grey but legible, and the step 5 caption and inset repeat 15.",
+  "R5.3 met: Avenir Next sans-serif, left-aligned ragged text, line height 1.4 in templates/booklet-card.css, no italic or all-caps paragraphs, dark ink on white or pale tints, labels on white plates over pictures.",
+  "R5.4 met: page 4 'Hard to push or hard to turn?' gives an easier grip (thumb, two fingers), then a grown-up does the step while the child directs; page 3 gives the same for turning the knob. Gear meshing and a stiff guide pin have a no-force method (pages 4 and 5); the grown-up squeezes the pin tails; the page 6 big-gear swap has a grown-up alternative.",
+  "R5.5 met: indoor flat table with 40 cm clear, nothing needed from home, no top-up; pencil has a 'say it aloud' alternative (page 1). A family without station 2 parts is told which to print, with grams and hours; one-colour prints are covered (page 2).",
+  "R5.6 as far as it applies to a card (no characters): hands of two skin tones work together on pages 1 and 5, neutral 'grown-up' throughout, and a child who cannot turn the knob takes part by directing (page 3).",
+  "Plain English: short literal sentences, no idioms; terms such as key, pointer and flat side are labelled in the pictures on pages 4 and 5."
  ],
- "blocking_fixes": [
-  "content/MC+2/story.md, page 13, 'Well done!', first paragraph: after 'Draw a tiny gear and an arrow.' add 'Or draw one arrow, or say it and a grown-up draws.' so the mark in the 12 mm dot has an easier alternative for a 6-8 child."
- ],
+ "blocking_fixes": [],
  "non_blocking": [
-  "content/MC+2/story.md, page 13, 'Well done!', 9-12 line: say that the number is written beside the dot, because it cannot fit inside 12 mm.",
-  "content/MC+2/story.md, page 6, 'Guess first!': the tick boxes are text-size glyphs; use the larger boxes of page 10. 'Point ... or say it' already gives an alternative.",
-  "Pages 2, 3, 7, 8, 9 and 13: line spacing 1.35 could rise towards 1.4 where the page has room, for example page 7."
+  "content/MC+2/illustrations/step-1.svg, step-2.svg, step-3.svg, step-6.svg, step-7.svg (pages 4 and 5): the board's 15 and 30 are dark on mid-blue and weak in greyscale; add a thin white outline to the numerals.",
+  "content/MC+2/story.md, page 5, 'Try it': the easier way to turn is printed only on pages 3 and 4; add after step 7 'Hard to turn? Use two fingers, or say which way and when to stop, and a grown-up turns.'",
+  "content/MC+2/story.md, page 6, 9-12 'Swap.': clipped phrases ('Bar to 0.', 'Handle and knob off.') are harder for non-native readers; write 'Take off the handle and knob.' and 'Slide the bar to 0.'"
  ],
- "judged_hash": "2b96ae7afa9c60b847770d875f62638adf0f533698c01830e3eeba85aa42d4cd",
+ "judged_hash": "77f727dc0f8830666ce4fbd0f867c85fdec4c43a9775f979e6f9a5c3900a36ae",
  "pages_viewed": [
   "dist/preview/MC+2/page-1.png",
   "dist/preview/MC+2/page-2.png",
   "dist/preview/MC+2/page-3.png",
   "dist/preview/MC+2/page-4.png",
   "dist/preview/MC+2/page-5.png",
-  "dist/preview/MC+2/page-6.png",
-  "dist/preview/MC+2/page-7.png",
-  "dist/preview/MC+2/page-8.png",
-  "dist/preview/MC+2/page-9.png",
-  "dist/preview/MC+2/page-10.png",
-  "dist/preview/MC+2/page-11.png",
-  "dist/preview/MC+2/page-12.png",
-  "dist/preview/MC+2/page-13.png",
-  "dist/preview/MC+2/page-14.png"
+  "dist/preview/MC+2/page-6.png"
  ],
- "confidence": "med"
+ "confidence": "high"
 }

@@ -10,6 +10,14 @@ optional_brim: [MS-1]   # print_notes.md: only if the top of the pan's bail wobb
 # `slicer`: the same settings for tools/slice_check.py, as groups; a group without `parts` is the whole episode. Print pauses are
 # not in it: they do not change grams, and a person does them.
 episodes:
+  AC+5:
+    source: print notes
+    slicer: [{parts: [tooth_long, tooth_short], infill: 100}]
+    en: ['The three teeth (tooth_long, tooth_short): 100 % infill. Light teeth stop swinging too soon.']
+    it: ['I tre denti (tooth_long, tooth_short): riempimento 100 %. Se sono leggeri smettono di oscillare troppo presto.']
+    fr: ['Les trois dents (tooth_long, tooth_short) : remplissage 100 %. Trop légères, elles arrêtent de se balancer trop tôt.']
+    es: ['Los tres dientes (tooth_long, tooth_short): relleno 100 %. Si pesan poco, dejan de balancearse demasiado pronto.']
+    de: ['Die drei Zähne (tooth_long, tooth_short): 100 % Füllung. Zu leichte Zähne hören zu früh auf zu schwingen.']
   AC-3:
     source: booklet
     slicer: []
@@ -127,6 +135,14 @@ episodes:
     fr: ['La vis : bordure de 5 mm. Elle est debout, entrée sur le plateau, comme déjà placée.']
     es: ['El tornillo: borde (brim) de 5 mm. Va de pie, con la boca sobre la cama, como ya está colocado.']
     de: ['Die Schraube: 5 mm Brim. Sie steht aufrecht, Öffnung aufs Bett, so wie sie schon liegt.']
+  FL+3:
+    source: print notes
+    slicer: [{walls: 3, infill: 100, top: 10, bottom: 10, seam: back}]
+    en: ['Whole plate: wall loops 3, infill 100 %, top and bottom shell layers 10, seam at the back. The boats must hold water.']
+    it: ['Tutto il piatto: 3 perimetri, riempimento 100 %, 10 strati sopra e sotto, cucitura dietro. Le barche devono tenere l''acqua.']
+    fr: ['Tout le plateau : 3 parois, remplissage 100 %, 10 couches dessus et dessous, couture au dos. Les bateaux doivent être étanches à l''eau.']
+    es: ['Toda la placa: 3 perímetros, relleno 100 %, 10 capas superiores e inferiores, costura detrás. Los barcos no deben dejar pasar el agua.']
+    de: ['Ganze Platte: 3 Wandlinien, 100 % Füllung, 10 obere und untere Schichten, Naht hinten. Die Boote müssen wasserdicht sein.']
   MS-2:
     source: booklet
     slicer: [{walls: 5, top: 5, bottom: 5, seam: back}]

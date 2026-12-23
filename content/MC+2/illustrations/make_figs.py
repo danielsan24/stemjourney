@@ -1,767 +1,409 @@
 #!/usr/bin/env python3
-"""MC+2 technical figures (stage 3): parts tray (page 2), guess pictures (pages 6 and 10), parts strip and steps 1-6
-(page 7), steps 7-14 (page 8), steps 15-22 (page 9), the empty bar strip (page 10), the contrast picture (page 11) and
-the two science pictures (page 13). Writes illustrations/figures.json, then runs alt_text.py.
+"""The pictures of the card MC+2 "Turn It, Slide It", drawn from the CAD with tools/cadfig.py; also writes figures.json.
 
-Every part is the CAD solid in the CAD's pose (cadfig.py). Arrow tips come from cad/features.json or from a posed part's own
-named point; the gap from each tip to its target is recorded. Drawn at print size (1 unit = 1 mm), text 3.9 mm = 11.06 pt.
-No characters; a hand is cadfig.hand(): light blue cuff = the grown-up, light green cuff = the child.
-Before page 11: the bar is at 0 (steps 1 to 3: 34 mm short of it, before any gear is there) or its marks at the pointer are covered; the small gear and the bar are never drawn meshed;
-steps 8 to 11 and 15 to 16 are close-ups in which neither the hole's number nor the bar can be seen.
-
-Run: .venv/bin/python content/MC+2/illustrations/make_figs.py [name ...]
+Run from the repository root:  .venv/bin/python content/MC+2/illustrations/make_figs.py [name ...]
+Bar states: s = mm the bar has slid from its 0 stop (it moves to the left). Before page 6 the bar stands at 0, or 34 mm short
+of the stop in steps 1 and 2; step 8 shows the true reading after one turn, its number covered by a "?".
 """
-import json
 import math
 import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "tools"))
 import cadfig as C  # noqa: E402
 
-F = lambda n: os.path.join(HERE, n)
-I, TOP, LAB = C.I, C.TOP, C.LAB
+VIEW = (48, -18)                          # the one viewpoint of every step
 ONLY = set(sys.argv[1:])
-MAN = []
-BG = "#f5f7f9"
-GROWN, CHILD = "#9cc0e4", "#a8d8b9"       # sleeve cuffs of the two hands
-IDS = {"gear15": "gear15", "gear30": "gear30", "pin": "pin_M", "knob": "crank", "board": "board", "bar": "bar", "handle": "handle"}
-H15, H30 = I["h15"], I["h30"]
-MID = (0.0, (H15[1] + H30[1]) / 2)
-CLOSE = (40, -18)          # the slanted view of every close-up
+man = C.Manifest(HERE)
+P = C.Parts("MC+2")
+M = P.cad("experiments/MC+2/cad/mc_plus_2.py")
+P.cad("experiments/MC-1/cad/mc_1.py")
 
 
-def save(name, w, h, body, alt, frame=True, **man):
-    if frame:
-        body = C.clip(body, 0.3, 0.3, w - 0.6, h - 0.6, r=2.2, fill=BG)
-    open(F(name), "w", encoding="utf-8").write(C.svg(w, h, body, title=alt))
-    e = {"file": name, "min_text_pt": round(LAB * C.PT, 2)}
-    e.update(man)
-    for k in ("parts_in_state", "parts_drawn", "omitted_named_in_caption"):
-        if k in e:
-            e[k] = [IDS[x] for x in e[k]]
-    MAN.append(e)
+def arrow30():
+    r0, r1, hw, sw = M.g.arrow_dims(30)
+    m = r0 + (r1 - r0) * 0.55
+    return [(r0, -sw), (m, -sw), (m, -hw), (r1, 0), (m, hw), (m, sw), (r0, sw)]
 
 
-def gap(tip, Fr, xyz):
-    x, y = Fr.w(xyz)
-    return round(math.hypot(tip[0] - x, tip[1] - y), 2)
+I = P.num("nums", lambda: dict(
+    top=M.TOP, bt=M.BAR_T, gt=M.g.GEAR_T, ht=M.g.PIN_HEAD_T, hh=M.HANDLE_T, tr=M.TRAVEL, h15=M.HOLE15, h30=M.HOLE30, gd=M.GUIDES,
+    kr=M.KNOB_R, bkr=M.BIG_KNOB_R, bl=M.g.CRANK_BODY_L, seat=M.g.crank_seat(), md=M.MARK_D, ld=M.g.LABEL_DEPTH, sd=M.g.SIZE_MARK_D,
+    ad=M.ARROW_D, yb=M.Y_BACK, fd=M.FRONT_D, a15=M.arrow_points(), a30=arrow30(), pitch=M.PITCH, back=M.BOARD_Y0 + M.BOARD_D,
+    num=[M.number_pos(k * 30) for k in range(5)]))
+TOP, ONE = I["top"], 15 * I["pitch"]      # ONE: the slide of one turn, 94.2 mm
+S15, S30 = 150.0, 90.0                    # directions of the two start triangles
 
 
-def new(*ids):
-    return [{"id": IDS[i], "qty": q} for i, q in ids]
+def pin():
+    from build123d import Pos, Rot
+    return Rot(0, 90, 0) * Pos(0, 0, -M.g.PIN_FLAT) * M.g.pin("M")
 
 
-def tag(Fr, num, x, y, at="tip"):
-    """the number of a hole in a white box, with a line that ends beside its triangle: the triangle stays uncovered"""
-    return tri_leader(Fr, num, x, y) + C.boxed(x, y, str(num))
+def knob():
+    from build123d import Rot
+    return Rot(180, 0, 0) * M.g.crank()
 
 
-def tri_leader(Fr, num, x, y, off=4.6):
-    m = Fr.w(np_mid(C.feat("board", f"start {num}: tip"), C.feat("board", f"start {num}: middle")))
-    L = math.hypot(x - m[0], y - m[1])
-    k = off * Fr.s / L
-    return C.leader(x, y, m[0] + (x - m[0]) * k, m[1] + (y - m[1]) * k, dot=False)
+P.add("board", lambda: M.board(), C.SKY, marks=[TOP - I["ld"]], halo=C.PAPER)
+P.add("bar", lambda: M.bar(), C.SUN, marks=[I["bt"] - I["md"], ("-y", I["yb"] + I["fd"])])
+P.add("handle", lambda: M.handle(), C.GREY, marks=[I["hh"] - I["ad"]])
+P.add("gear15", lambda: M.gear(15), C.CORAL, marks=[I["gt"] - I["ld"]], decals=[([(x, y, I["gt"]) for x, y in I["a15"]], C.PAPER)], label="small gear")
+P.add("gear30", lambda: M.gear(30), C.LEAF, marks=[I["gt"] - I["ld"]], decals=[([(x, y, I["gt"]) for x, y in I["a30"]], C.PAPER)], label="big gear")
+P.add("pin", pin, C.PLUM, marks=[-I["sd"]], id="pin_M")
+P.add("knob", knob, C.PLUM, marks=[-I["sd"]], id="crank")
 
 
-def hole_shade(Fr, centre, r=3.1):
-    """the inside of the handle's small hole, in shadow: at a slant its near-white wall would read as a closed disc"""
-    q = [Fr.w((centre[0] + r * math.cos(k * math.pi / 18), centre[1] + r * math.sin(k * math.pi / 18), centre[2])) for k in range(36)]
-    return '<path d="M' + " L".join(f"{a:.2f},{b:.2f}" for a, b in q) + f' Z" fill="{C.INK}" fill-opacity="0.62"/>'
+# ---------------------------------------------------------------- the device, posed with the CAD's own numbers
+def guide(sc, i, lift=0):
+    x, y = I["gd"][i]
+    return sc.put("pin", at=(x, y, TOP + I["bt"] + I["ht"] + lift), rz=90)
 
 
-def np_mid(a, b):
-    return tuple((a + b) / 2)
+def bar(sc, s=0, dy=0, dz=0, **k):
+    return sc.put("bar", at=(I["tr"] / 2 - s, dy, TOP + dz), **k)
 
 
-# ================================================================ page 2: parts tray
-def bom():
-    W, H = 182.0, 44.0
-    o = []
-
-    def tile(x, y, w, h, name, qty):
-        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="2" fill="{BG}" stroke="{C.INK}" stroke-width="0.45"/>')
-        o.append(C.text(x + w / 2, y + h - 1.9, f"{name} ×{qty}", size=4.1, weight=800))
-
-    def lab(x, y, s, tx, ty, anchor="middle", dy=1.0, dx=0):
-        o.append(C.leader(x + dx, y + dy, tx, ty))
-        o.append(C.text(x, y, s, anchor=anchor, weight=500))
-    # board
-    tile(0.3, 0.3, 54, 43.4, "board", 1)
-    Fr = C.frame(C.board(), (1.8, 6.6, 32.6, 30.5))
-    o.append(Fr.draw(lw=0.3))
-    b = lambda n: C.feat("board", n)
-    o.append(tri_leader(Fr, 30, 35.8, 8.9) + C.text(36.4, 10.2, "triangle", anchor="start", weight=500))
-    lab(36.4, 21.4, "guide", *Fr.w(b("guide right")), anchor="start", dx=-0.6, dy=1.0)
-    o.append(C.text(36.4, 26.0, "holes", anchor="start", weight=500))
-    lab(36.4, 34.6, "pointer", *Fr.w(np_mid(b("pointer: tip"), b("pointer: middle"))), anchor="start", dx=-0.6, dy=-1.3)
-    # bar
-    tile(56, 0.3, 60, 23.2, "bar", 1)
-    it = C.bar(0)
-    Fr = C.frame(it, (57.6, 5.6, 56.8, 11.8))
-    o.append(Fr.draw(lw=0.3))
-    lab(74, 4.6, "teeth", *Fr.w(it[0].pt((-20.75, 1.4, 5.2))), dy=0.7)
-    lab(101, 4.6, "slot", *Fr.w(it[0].pt((41, -11, 5.2))), dy=0.7)
-    # handle
-    tile(56, 25, 44, 18.7, "handle", 1)      # seen from above at a slant: both holes open, the key hangs below
-    it = [C.Item("handle")]
-    Fr = C.frame(it, (65.4, 26.0, 22.6, 12.4), view=(33, 158), pad=0.3)
-    o.append(Fr.draw(lw=0.3) + hole_shade(Fr, (-15, 0, 5)))
-    lab(57.2, 29.6, "point", *Fr.w((16.2, 0, 5)), anchor="start", dx=9.6, dy=0.4)
-    lab(57.2, 37.4, "key", *Fr.w((9.4, 1.6, -4.0)), anchor="start", dx=7.2, dy=-1.3)
-    k = Fr.w((-15, 0, 5))
-    o.append(C.leader(89.8, 31.2, k[0] + 1.5, k[1] + 0.2, dot=False))
-    o.append(C.text(98.8, 33.4, "knob", anchor="end", weight=500) + C.text(98.8, 37.4, "hole", anchor="end", weight=500))
-    # pin: the flat side to the reader, tail tips down
-    tile(101.7, 25, 26.3, 18.7, "pin", 3)
-    it = [C.Item("pin", rz=90)]
-    Fr = C.frame(it, (103.4, 26.0, 6, 12.6), view=(28, 14))
-    o.append(Fr.draw(lw=0.3))
-    lab(112.2, 30.2, "flat side", *Fr.w((3.6, -2.7, -1.6)), anchor="start", dx=-0.4, dy=-1.2)
-    lab(112.2, 35.2, "tail tips", *Fr.w((0.8, 0, -28)), anchor="start", dx=-0.4, dy=-1.2)
-    # small gear, knob, big gear
-    tile(117.7, 0.3, 34.6, 23.2, "small gear", 1)
-    Fr = C.frame([C.Item("gear15", rz=90)], (132, 2.6, 17, 14.8), view=(62, 0))
-    o.append(Fr.draw(lw=0.3))
-    t = Fr.w((-1.9, 10.4, 6))                 # the line ends beside the arrow: its tip stays uncovered
-    o.append(C.leader(130.4, 5.2, *t, dot=False) + C.text(119.4, 6.4, "arrow", anchor="start", weight=500))
-    tile(129.7, 25, 22.6, 18.7, "knob", 1)
-    Fr = C.frame([C.Item("knob")], (136, 26.2, 10, 12.2), view=(28, 0))
-    o.append(Fr.draw(lw=0.3))
-    tile(154, 0.3, 27.7, 43.4, "big gear", 1)
-    Fr = C.frame([C.Item("gear30", rz=90)], (155.2, 9.5, 25.3, 24), view=(66, 0))
-    o.append(Fr.draw(lw=0.3))
-    lab(161, 5.6, "arrow", *Fr.w((0, 23, 6)), dx=2, dy=1.0)
-    allp = ["board", "bar", "handle", "pin", "gear15", "gear30", "knob"]
-    save("bom.svg", W, H, "".join(o), "The seven kinds of printed parts, each drawn alone with its number of pieces. Board: triangles, two guide holes and the "
-         "pointer. Bar: a row of teeth on one side, a long slot, numbers 0 to 4. Handle: a large hole in the middle, a small round knob hole at one end, a point at the other end, a key underneath. Three pins: a flat "
-         "side, tail tips. Small gear and big gear, each with an arrow. Knob.", frame=False, page=2, kind="bom",
-         parts_in_state=allp, parts_drawn=allp, new_parts=new(("board", 1), ("bar", 1), ("handle", 1), ("pin", 3), ("gear15", 1), ("gear30", 1), ("knob", 1)),
-         arrows=[], shows_answer=False)
+def gear(sc, z, rot, lift=0, **k):
+    """a gear on its pin, over its hole"""
+    x, y = I["h15"] if z == 15 else I["h30"]
+    return (sc.put(f"gear{z}", at=(x, y, TOP + lift), rz=rot, **k), sc.put("pin", at=(x, y, TOP + I["gt"] + I["ht"] + lift), rz=90, **k))
 
 
-# ================================================================ guess pictures (pages 6 and 10)
-CL = 14.5                  # one Coil (30 mm) in the guess pictures
+def handle(sc, rot, lift=0, klift=0):
+    x, y = I["h15"]
+    a = math.radians(rot + 180)
+    return (sc.put("handle", at=(x, y, TOP + I["gt"] + lift), rz=rot),
+            sc.put("knob", at=(x + I["kr"] * math.cos(a), y + I["kr"] * math.sin(a), TOP + I["gt"] + I["hh"] + I["bl"] + I["seat"] + lift + klift)))
 
 
-def guess_body(k, W, H, y=None, up=13.2):
-    y = y or H - 2.6
-    x0 = 4.0
-    o = "".join(C.coil(x0 + CL * i, y, CL) for i in range(4))
-    o += f'<path d="M0,{y + 0.4:.2f} H{W}" stroke="{C.MIST}" stroke-width="0.4"/>'
-    ya = y - up
-    o += f'<path d="M{x0:.2f},{ya - 2.6:.2f} V{y:.2f}" stroke="{C.INK}" stroke-width="0.5"/>'
-    if k == "a":
-        o += C.arrow(x0 + 1, ya, x0 + CL * 0.42, ya, w=1.5, hs=3.4, colour=C.PLUM)
-    elif k == "b":
-        o += C.arrow(x0 + 1, ya, x0 + CL, ya, w=1.5, hs=4.2, colour=C.PLUM)
-    else:
-        o += f'<path d="M{x0},{ya:.2f} H{W - 9.5}" stroke="{C.PLUM}" stroke-width="1.5"/>'
-        o += "".join(f'<circle cx="{W - 7.4 + 2.9 * i:.2f}" cy="{ya:.2f}" r="0.85" fill="{C.PLUM}"/>' for i in range(3))       # it goes on
-    return o
+def big_knob(sc, rot, lift=0):
+    x, y = I["h30"]
+    a = math.radians(rot - 90)
+    return sc.put("knob", at=(x + I["bkr"] * math.cos(a), y + I["bkr"] * math.sin(a), TOP + I["gt"] + I["bl"] + I["seat"] + lift))
 
 
-ALT_G = {"a": "Guess A, a little: a plain arrow, shorter than half a Coil, over a row of Coils.",
-         "b": "Guess B, about one Coil: a plain arrow as long as one Coil, over a row of Coils.",
-         "c": "Guess C, more than two Coils: a plain arrow over a row of Coils that goes on, with three dots, towards the edge of the picture."}
+def base(s=0, pins=2):
+    sc = C.Scene(P)
+    b = sc.put("board")
+    r = bar(sc, s)
+    for i in range(pins):
+        guide(sc, i)
+    return sc, b, r
 
 
-def guesses():
-    W, H = 54.0, 20.0
-    for k in "abc":
-        body = C.clip(guess_body(k, W, H), 0.3, 0.3, W - 0.6, H - 0.6, r=2.2)
-        save(f"guess-{k}.svg", W, H, body, ALT_G[k], frame=False, page=6, kind="guess", parts_in_state=[], parts_drawn=[], arrows=[],
-             shows_answer=False, hides="no bar, no pointer, no number; arrow C goes on in dots to the edge, so it states no length")
-    W, H = 182.0, 25.4
-    o = ""
-    for i, (k, t) in enumerate((("a", "A: a little"), ("b", "B: about one Coil"), ("c", "C: more than two Coils"))):
-        x = i * 63.5
-        o += f'<g transform="translate({x:.2f},0)">' + C.clip(guess_body(k, 54, 17.6, up=12.2), 0.3, 0.3, 54.4, 16.8, r=2.2)
-        o += C.tick_box(1.0, 18.8) + C.text(9.0, 23.4, t, anchor="start") + "</g>"
-    save("tick-guess.svg", W, H, o, "The three guess pictures again, each with an empty box to tick. A: a little. B: about one Coil. C: more than two Coils.",
-         frame=False, page=10, kind="guess", parts_in_state=[], parts_drawn=[], arrows=[], shows_answer=False,
-         hides="the same plain arrows as on page 6; no result")
+def ring(x, y, r, col=C.INK):
+    return (f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="none" stroke="#ffffff" stroke-width="1.8"/>'
+            f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="none" stroke="{col}" stroke-width="0.8"/>')
 
 
-# ================================================================ page 7: strip and steps 1 to 6 (56 x 44 mm)
-def parts7():
-    W, H = 182.0, 19.0
-    o = [f'<rect x="0.3" y="0.3" width="{W - 0.6}" height="{H - 0.6}" rx="2.2" fill="{BG}" stroke="{C.INK}" stroke-width="0.45"/>']
-    Fr = C.frame(C.board(), (3, 1.6, 22, 15.6))
-    o += [Fr.draw(lw=0.25), C.text(25.6, 11, "board ×1", anchor="start", size=4.2)]
-    Fr = C.frame(C.bar(0), (46.5, 3.4, 48, 12))
-    o += [Fr.draw(lw=0.25), C.text(96, 11, "bar ×1", anchor="start", size=4.2)]
-    for i in range(3):
-        Fr = C.frame([C.Item("pin", rz=90)], (112 + 5.4 * i, 2.6, 5, 13.6), view=(28, 14))
-        o.append(Fr.draw(lw=0.25))
-    o.append(C.text(128.8, 11, "pin ×3", anchor="start", size=4.2))
-    Fr = C.frame([C.Item("gear15", rz=90)], (147, 2.6, 14, 14), view=(62, 0))
-    o += [Fr.draw(lw=0.25)]
-    o += [C.text(163, 8.4, "small", anchor="start", size=4.2), C.text(163, 13.4, "gear ×1", anchor="start", size=4.2)]
-    p = ["board", "bar", "pin", "gear15"]
-    save("parts-7.svg", W, H, "".join(o), "Parts for this page: one board, one bar, three pins, one small gear.", frame=False, page=7, kind="inset",
-         parts_in_state=p, parts_drawn=p, new_parts=new(("board", 1), ("bar", 1), ("pin", 3), ("gear15", 1)), arrows=[], shows_answer=False)
+ALL = ["board", "bar", "pin", "gear15", "handle", "knob"]
+S = (88.5, 41)                              # a step picture, two to a row
 
 
-BW, BH = 56.0, 44.0
-S0 = 34.0                  # steps 1 to 3: the bar lies anywhere on its slot, not yet at 0, so step 4 has something to move (step 4's dashed outline is the same place)
+# ---------------------------------------------------------------- page 1
+def hero():
+    sc, b, r = base()
+    gear(sc, 15, S15)
+    h, k = handle(sc, S15)
+    pic = C.Picture("hero", "The finished machine: a small red gear with a handle and a knob on a blue board. Its teeth touch the teeth of a long yellow bar, "
+                    "which stands at 0. A child's hand is on the knob. A grown-up's hand holds the back edge of the board.",
+                    size=(182, 80), page=1, kind="cover", state=ALL, shows_answer=False, hides="the bar stands at 0")
+    fr = pic.scene(sc, (40, -18), room=(6, 0, 0, 0))
+    x, y = fr.w(k.pt((0, 0, 0)))
+    gx, gy = fr.w((-30, I["back"], TOP))
+    pic.add(C.hand(gx, gy, 1.35, 115, "flat", cuff=C.GROWN), C.hand(x, y + 3, 1.5, 28, "pinch"))
+    return pic
 
 
-def chip_r(x1, y, q, name, col):
-    """a chip that ends at x1"""
-    w = C.chip(0, 0, q, name, col)[1]
-    return C.chip(x1 - w, y, q, name, col)[0]
+def parts():
+    sc = C.Scene(P)
+    b = sc.put("board")
+    r = bar(sc, 0, dz=34)
+    qs = [guide(sc, i, 64) for i in (0, 1)]
+    for q in qs:
+        sc.line((q.at[0], q.at[1], TOP), q.pt((0, 0, -30.5)))
+    x, y = I["h15"]
+    g, p = gear(sc, 15, 175, 98)
+    h, k = handle(sc, 175, 124, 24)
+    sc.line((x, y, TOP), (x, y, p.at[2] - 30.5))
+    sc.line((x, y, p.at[2] + 5.5), (x, y, h.at[2] - 0.5))
+    sc.line((k.at[0], k.at[1], h.at[2] + I["hh"]), (k.at[0], k.at[1], k.pt((0, 0, -32))[2]))
+    pic = C.Picture("parts", "The parts above their places: board, bar, 3 pins, small gear, handle and knob. Beside them lies the big gear, for ages 9 to 12.",
+                    size=(98, 78), page=1, kind="bom", state=ALL + ["gear30"], new=[], shows_answer=False)
+    fr = pic.scene(sc, (32, -8), room=(0, 1, 0, 1))
+    s2 = C.Scene(P)
+    big = s2.put("gear30", at=(0, 0, 0), rz=200)
+    q = C.Proj(s2, (32, -8))
+    x0, y0, x1, y1 = q.bounds()
+    w, hh = (x1 - x0) * fr.s, (y1 - y0) * fr.s
+    f2 = pic.scene(s2, (32, -8), box=(95 - w, 76 - hh, w, hh))
+    for t, X, Y, w in (("board", 10, 71, (-55, -37, TOP - 2)), ("bar", 88, 27, (131, -19, TOP + 34 + 5.2)), ("3 pins", 11, 46, (qs[0].at[0] - 2, qs[0].at[1] - 2.7, qs[0].at[2] - 13)),
+                       ("small gear", 15, 31, g.pt((8, 8.5, 6))), ("handle", 17, 19, h.pt((11, 5.6, 2.5))), ("knob", 60, 8, k.pt((1.5, -5.8, -9))),
+                       ):
+        pic.pointer(fr, X, Y, t, w)
+    pic.pointer(f2, 53, 73, "big gear (9–12)", big.pt((29, 3, 6)))
+    return pic
 
 
-def near(P, s=0.345):
-    """steps 2, 3 and 6: a little closer; the bar runs on out of the picture on the right"""
-    y0 = C.region(P, only=lambda i: i.name == "board")[1]
-    x0 = -69.0
-    return C.Frame(P, (x0, y0 - 1.6 / s, x0 + BW / s, y0 - 1.6 / s + BH / s), (0, 0, BW, BH))
+# ---------------------------------------------------------------- pages 2 and 3: the grown-up
+def adult_knob():
+    sc = C.Scene(P)
+    h = sc.put("handle", at=(0, 0, 0), rz=180)
+    k = sc.put("knob", at=(I["kr"], 0, I["hh"] + I["bl"] + I["seat"] + 34))
+    pic = C.Picture("adult-knob", "The knob, thin peg down, goes into the small round hole of the handle.", size=(82, 36), page=2, kind="inset",
+                    state=["handle", "knob"], shows_answer=False, hides="nothing: no bar")
+    fr = pic.scene(sc, (35, -20), room=(0, 30, 0, 0))
+    pic.arrow(fr, k.pt((0, 0, -37)), (I["kr"], 0, I["hh"]), "handle.small round hole")
+    pic.pointer(fr, 68, 10, "knob", k.pt((1.5, -5.8, -10)))
+    pic.pointer(fr, 66, 29, "handle", (12, -6.3, 2.5))
+    return pic
 
 
+def adult_big():
+    sc, b, r = base()
+    g, p = gear(sc, 30, S30)
+    k = big_knob(sc, S30)
+    pic = C.Picture("adult-big", "The big gear on its pin in hole 30. Its arrow points at triangle 30 and the knob stands in the gear's own hole. The bar is at 0.",
+                    size=(82, 46), page=2, kind="inset", state=["board", "bar", "pin", "gear30", "knob"], shows_answer=False, hides="the bar stands at 0")
+    fr = pic.scene(sc, VIEW, crop=((6, 35, TOP), 70))
+    pic.pointer(fr, 68, 9, "knob", k.pt((1, -5.9, -9)))
+    return pic
+
+
+def adult_table():
+    sc, b, r = base()
+    gear(sc, 15, S15)
+    handle(sc, S15)
+    pic = C.Picture("adult-table", "The machine from above in the middle of a clear strip of table, 40 cm from side to side. The pointer is on the child's side.",
+                    size=(82, 37), page=3, kind="inset", state=ALL, shows_answer=False, hides="the bar stands at 0")
+    W = 76.0
+    k = W / 400.0
+    fr = pic.scene(sc, (90, 0), region=(-200, -58, 200, 90), box=(3, 2, W, 148 * k))
+    fr_l, fr_r = fr.w((-200, 0, 0))[0], fr.w((200, 0, 0))[0]
+    pic.add(C.dim(fr_l, 28.7, fr_r, 28.7, "40 cm clear"), C.text(41, 35.0, "child sits here"))
+    pic.add(f'<path d="M{fr_l:.2f},3.5V29.5M{fr_r:.2f},3.5V29.5" stroke="{C.INK}" stroke-width="0.35" stroke-dasharray="1.4 1.1"/>')
+    return pic
+
+
+def adult_hold():
+    sc, b, r = base()
+    gear(sc, 15, S15)
+    h, k = handle(sc, S15)
+    pic = C.Picture("adult-hold", "Hold the board flat at its back edge, by triangle 30. Three pinch points are ringed: 1 where the gear meets the bar, 2 between the slot and a pin, 3 under the turning handle.",
+                    size=(82, 52), page=3, kind="inset", state=ALL, shows_answer=False, hides="the bar stands at 0")
+    fr = pic.scene(sc, VIEW, crop=((6, 29, TOP), 66))
+    gx, gy = fr.w((-26, I["back"], TOP))
+    pic.add(C.hand(gx, gy + 1, 1.0, 120, "flat", cuff=C.GROWN))
+    for n, w, X, Y in (("1", (-5, 0, TOP + 5.6), 40, 47), ("2", (20, -11, TOP + 5), 76, 43), ("3", h.pt((14, 6, 1)), 8, 34)):
+        a, c = fr.w(w)
+        pic.add(ring(a, c, 2.6, C.CORAL))
+        d = math.hypot(X - a, Y - c)
+        pic.add(C.leader(X, Y, a + (X - a) / d * 2.6, c + (Y - c) / d * 2.6, dot=False), C.badge(X, Y, n))
+    return pic
+
+
+def adult_tail():
+    sc, b, r = base()
+    g, p = gear(sc, 15, S15)
+    pic = C.Picture("adult-tail", "The board from below: the split tail of a pin sticks out of its hole. Two arrows squeeze its two tips together.",
+                    size=(82, 46), page=3, kind="inset", state=["board", "bar", "pin", "gear15"], omitted=["bar", "gear15"], shows_answer=False, hides="the bar's marks are on the other side")
+    fr = pic.scene(sc, (-38, 160), crop=((-2, 8, TOP - 8), 32))
+    tip = p.pt((0, 0, -28.5))
+    x, y = fr.w(tip)
+    pic.arrow(fr, (x - 15, y), (x - 5.4, y), "pin_M.tail tip, left")
+    pic.arrow(fr, (x + 15, y), (x + 5.4, y), "pin_M.tail tip, right")
+    return pic
+
+
+# ---------------------------------------------------------------- pages 4 and 5: the steps
 def step1():
-    P = C.Proj(C.board() + C.bar(S0, dy=-50, dz=16, layer=20))
-    Fr = C.Frame(P, C.region(P), (1.6, 7.6, BW - 3.2, BH - 9))
-    o = Fr.draw()
-    ar = []
+    sc = C.Scene(P)
+    b = sc.put("board")
+    bar(sc, 34, dy=-36, dz=14)
+    pic = C.Picture("step-1", "Step 1: the bar comes down onto the board, numbers up, its teeth towards 15 and 30. Two arrows go from its slot to the two guide holes.",
+                    size=S, page=4, kind="build", step=1, state=["board", "bar"], new=[("board", 1), ("bar", 1)], chips_at="right", shows_answer=False, hides="nothing: the bar is not on the board yet")
+    fr = pic.scene(sc, VIEW, crop=((6, 11, TOP), 100))
     for g in ("guide left", "guide right"):
-        h = C.feat("board", g)
-        b = Fr.w((h[0], h[1] - 50, TOP + 16 + 5.2))
-        t = Fr.w(h)
-        tip = (t[0], t[1] + 0.8)
-        o += C.arrow(b[0], b[1] - 0.2, *tip, w=0.9, hs=2.8)
-        ar.append({"target": "board." + g, "tip_gap_mm": gap(tip, Fr, h)})
-    o += tag(Fr, 15, 8.0, 4.6) + tag(Fr, 30, 24, 4.6)
-    o += chip_r(BW - 1.8, 1.8, 1, "board", C.SKY) + chip_r(BW - 1.8, 7.6, 1, "bar", C.SUN)
-    save("step-1.svg", BW, BH, o, "Step 1: the bar, numbers up and teeth towards the triangles 15 and 30, comes down onto the board. Two arrows go from its slot to the two guide holes. "
-         "The board's pointer is nearest the reader.", page=7, kind="build", step="1", parts_in_state=["board", "bar"], parts_drawn=["board", "bar"],
-         new_parts=new(("board", 1), ("bar", 1)), arrows=ar, shows_answer=False, hides="nothing: the bar is not on the board yet")
-
-
-def guide_step(n):
-    left = n == 2
-    gx = I["guides"][0 if left else 1]
-    lift = 50
-    items = C.board() + C.bar(S0) + ([] if left else C.guides(1)) + C.pin(gx, I["bar_t"], lift=lift, base=20, whole=True)
-    Fr = near(C.Proj(items))
-    o = Fr.draw()
-    t = Fr.w((gx[0], gx[1], TOP + I["bar_t"]))
-    a = Fr.w((gx[0], gx[1], TOP + I["bar_t"] + lift - 28.0))
-    o += C.arrow(a[0], a[1], t[0], t[1] + 0.4, w=1.0, hs=3.2)
-    ar = [{"target": "board.guide " + ("left" if left else "right"), "tip_gap_mm": gap((t[0], t[1] + 0.4), Fr, (gx[0], gx[1], TOP + 5.2))}]
-    o += C.chip(2.0, 2.0, 1, "pin", C.PLUM)[0]
-    return Fr, o, ar
-
-
-def head_zoom(cx, cy, r, i=0):
-    """a guide pin's head from straight above, seated: the flat side of the head faces the reader"""
-    gx = I["guides"][i]
-    P = C.Proj(C.board() + C.bar(S0, marks=False) + C.pin(gx, I["bar_t"]), (90, 0))
-    k = 9.4
-    Fr = C.Frame(P, (gx[0] - k, gx[1] - k + 0.4, gx[0] + k, gx[1] + k + 0.4), (cx - r, cy - r, 2 * r, 2 * r))
-    y = gx[1] - 2.6
-    a, b = Fr.w((gx[0] - 5.4, y, TOP + 9)), Fr.w((gx[0] + 5.4, y, TOP + 9))
-    return Fr, Fr.draw(lw=0.4) + f'<path d="M{a[0]:.2f},{a[1]:.2f} L{b[0]:.2f},{b[1]:.2f}" stroke="{C.CORAL}" stroke-width="1.3" stroke-linecap="round"/>', ((a[0] + b[0]) / 2, a[1])
+        h = b.feat(g)
+        pic.arrow(fr, (h[0], h[1] - 36, TOP + 19.2), h, "board." + g)
+    return pic
 
 
 def step2():
-    Fr, o, ar = guide_step(2)
-    Fz, z, mid = head_zoom(43.6, 11.4, 9.4)
-    o += C.zoom(43.6, 11.4, 9.4, z)
-    o += C.leader(43.6, 23.0, mid[0], mid[1] + 0.6, dot=False) + C.boxed(43.6, 24.2, "flat side", size=LAB, colour=C.CORAL)
-    save("step-2.svg", BW, BH, o, "Step 2: a pin, head up, comes down through the bar's slot into the left guide hole. The round picture shows the pin's head from above: its flat side is "
-         "towards the pointer and the reader, so its letter reads the right way up.", page=7, kind="build", step="2", parts_in_state=["board", "bar", "pin"],
-         parts_drawn=["board", "bar", "pin"], new_parts=new(("pin", 1)), arrows=ar, shows_answer=False, hides="nothing: the bar is not at 0 yet, and no gear is in the picture")
+    sc, b, r = base(34, pins=1)
+    q = guide(sc, 1, 44)
+    h = b.feat("guide right")
+    pic = C.Picture("step-2", "Step 2: a hand pushes the second pin down through the slot of the bar into the right guide hole. The flat side of its head is towards you. The first pin is in.",
+                    size=S, page=4, kind="build", step=2, state=["board", "bar", "pin"], new=[("pin", 2)], shows_answer=False, hides="nothing: no gear yet")
+    fr = pic.scene(sc, VIEW, crop=((4, 8, TOP + 8), 52))
+    pic.arrow(fr, q.pt((0, 0, -31)), h, "board.guide right (through the slot)")
+    x, y = fr.w(q.pt((0, 0, 0)))
+    pic.add(C.hand(x + 1.5, y + 1.0, 1.0, 30, "pinch"), C.word(75, 25, "Click!"))
+    pic.pointer(fr, 14, 35.5, "flat side", (I["gd"][0][0], I["gd"][0][1] - 2.7, TOP + I["bt"] + 1.6))
+    return pic
 
 
 def step3():
-    Fr, o, ar = guide_step(3)
-    o += (f'<text x="42" y="14" transform="rotate(-8 42 14)" text-anchor="middle" font-family="{C.FONT}" font-size="7" font-weight="900" fill="{C.CORAL}">Click!</text>')
-    save("step-3.svg", BW, BH, o, "Step 3: the second pin comes down through the slot into the right guide hole, its flat side towards the pointer. The first pin is already in. Click!",
-         page=7, kind="build", step="3", parts_in_state=["board", "bar", "pin"], parts_drawn=["board", "bar", "pin"], new_parts=new(("pin", 1)), arrows=ar,
-         shows_answer=False, hides="nothing: the bar is not at 0 yet, and no gear is in the picture")
-
-
-def zero_zoom(cx, cy, r, k=10.5):
-    """the bar at 0: mark 0 stands at the pointer, seen from straight above"""
-    P = C.Proj(C.board() + C.bar(0), (90, 0))
-    Fr = C.Frame(P, (-k, I["y_back"] - k - 0.4, k, I["y_back"] + k - 0.4), (cx - r, cy - r, 2 * r, 2 * r))
-    return Fr, Fr.draw(lw=0.4)
+    sc, b, r = base(0)
+    pic = C.Picture("step-3", "Step 3: the bar has slid to the right until it stopped. The close-up shows the pointer of the board at the 0 of the bar.",
+                    size=S, page=4, kind="build", step=3, state=["board", "bar", "pin"], new=[], no_new_parts_reason="the bar slides; no part is added",
+                    shows_answer=False, hides="the start: the bar stands at 0")
+    fr = pic.scene(sc, VIEW, crop=((33, 9, TOP), 84))
+    pic.arrow(fr, (30, -35, TOP), (84, -35, TOP), "bar (along it, to the right)", w=1.5, hs=4.4)
+    z = pic.zoom(fr, (0, -24.5, TOP + 3), 11, (74, 13.8), 12.5, view=(90, 0))
+    return pic
 
 
 def step4():
-    P = C.Proj(C.state(0))
-    r = C.region(P)
-    Fr = C.Frame(P, r, (1.6, 14.0, BW - 3.2, BH - 15.4))
-    o = Fr.draw()
-    # where the bar was: a dashed outline at its left end
-    G = C.Proj(C.bar(S0))
-    from shapely.geometry import box
-    e = P.p((-21.7, 0, TOP))[0]
-    gs = G.recs[0]["sil"].intersection(box(-200, -200, e, 200))
-    o += f'<path d="{Fr.d(gs)}" fill="{C.SUN}" fill-opacity="0.18" stroke="{C.INK}" stroke-width="0.4" stroke-dasharray="1.2 0.9"/>'
-    a, b = Fr.w((72, 9, TOP + 5)), Fr.w((130, 9, TOP + 5))
-    o += C.arrow(a[0], a[1], b[0], b[1], w=1.2, hs=3.8)
-    Fz, z = zero_zoom(44.6, 11.4, 10.0)
-    src = Fr.w((0, I["y_back"], TOP + 2))
-    o += C.zoom(44.6, 11.4, 10.0, z, src=src)
-    save("step-4.svg", BW, BH, o, "Step 4: the bar slides to the right, along its two pins, until it stops. The round picture shows the pointer at mark 0.", page=7, kind="build", step="4",
-         parts_in_state=["board", "bar", "pin"], parts_drawn=["board", "bar", "pin"], new_parts=[], no_new_parts_reason="nothing new: the bar moves",
-         arrows=[{"target": "bar.right end (end of the slide)", "tip_gap_mm": round(abs(Fr.w((141.7, 9, TOP + 5))[0] - b[0]) * 0.5, 2)}], shows_answer=False, hides="nothing: the bar is at 0")
+    sc = C.Scene(P)
+    g = sc.put("gear15", at=(0, 0, 0), rz=S15)
+    p = sc.put("pin", at=(0, 0, I["gt"] + I["ht"] + 44), rz=90)
+    g2 = sc.put("gear15", at=(62, 0, 14), rz=S15)
+    p2 = sc.put("pin", at=(62, 0, 14 + I["gt"] + I["ht"]), rz=90)
+    pic = C.Picture("step-4", "Step 4: the third pin goes down through the small gear. Beside it, the finished pair: the gear sits up against the head of the pin.",
+                    size=S, page=4, kind="build", step=4, state=["gear15", "pin"], new=[("gear15", 1), ("pin", 1)], shows_answer=False, hides="nothing: no board and no bar")
+    fr = pic.scene(sc, (35, -18), room=(0, 0, 1, 0))
+    pic.arrow(fr, p.pt((0, 0, -31)), (0, 0, I["gt"]), "gear15.hole")
+    a, c = fr.w((25, 0, 14)), fr.w((38, 0, 14))
+    pic.add(C.text((a[0] + c[0]) / 2, a[1], "=", 9))
+    return pic
 
 
 def step5():
-    v = (26, -20)
-    pin = [C.Item("pin", rz=90)]
-    it = [C.Item("pin", rz=90, layer=2), C.Item("gear15", at=(0, 0, -52), rz=150, layer=1)]
-    Fr = C.frame(it, (4, 8.6, 22, 34), view=v, pad=0.5)
-    o = Fr.draw()
-    a, b = Fr.w((0, 0, -46)), Fr.w((0, 0, -31))          # on the pin's axis: from the gear's hole to the pin's tail
-    o += C.arrow(a[0], a[1], b[0], b[1], w=1.2, hs=3.4)
-    o += C.arrow(27.5, 26, 33.5, 26, w=0.9, hs=2.8, colour=C.MIST)
-    it2 = [C.Item("pin", mesh="pin_below", rz=90, layer=0), C.Item("gear15", at=(0, 0, -9), rz=150, layer=1), C.Item("pin", mesh="pin_head", rz=90, layer=2)]
-    F2 = C.Frame(C.Proj(it2, v), C.region(C.Proj(it2, v), 0.5), (35, 13, 19.5, 27))
-    o += F2.draw()
-    x = 2.0
-    for q, n, c in ((1, "small gear", C.CORAL), (1, "pin", C.PLUM)):
-        s, w = C.chip(x, 2.0, q, n, c)
-        o += s
-        x += w + 1.4
-    t = Fr.w((0, 0, -30))
-    save("step-5.svg", BW, BH, o, "Step 5: the small gear slides up the third pin from its tail, up against the head. Beside it: the gear on its pin, ready.", page=7, kind="build", step="5",
-         parts_in_state=["gear15", "pin"], parts_drawn=["gear15", "pin"], new_parts=new(("gear15", 1), ("pin", 1)),
-         arrows=[{"target": "pin.tail (up the pin)", "tip_gap_mm": round(math.hypot(b[0] - t[0], b[1] - t[1]), 2)}], shows_answer=False)
+    sc, b, r = base(0)
+    g, p = gear(sc, 15, S15, 38)
+    pic = C.Picture("step-5", "Step 5: the small gear on its pin comes down to hole 15. The close-up from above shows the white arrow of the gear pointing at triangle 15.",
+                    size=S, page=4, kind="build", step=5, state=["board", "bar", "pin", "gear15"], new=[], no_new_parts_reason="the gear and pin put together in step 4", shows_answer=False, hides="the bar stands at 0")
+    fr = pic.scene(sc, VIEW, crop=((8, 19, TOP + 13), 64))
+    pic.arrow(fr, p.pt((0, 0, -31)), b.feat("hole 15"), "board.hole 15")
+    z = C.Scene(P)
+    z.put("board"); bar(z, 0); gear(z, 15, S15)
+    at = (-19.5, 23, TOP + 3)
+    pic.add(ring(*fr.w(at), 18 * fr.s))                     # no line to the close-up: it would cross the arrow and hole 15
+    pic.zoom(None, at, 18, (72, 28), 14.5, sc=z, view=(90, 0))
+    return pic
 
 
 def step6():
-    gx, gy = 43.0, MID[1] + 1
-    lift = 26
-    Fr = near(C.Proj(C.state(0) + C.gear(15, (gx, gy), 120, lift=lift, layer=20)))
-    o = Fr.draw()
-    h = Fr.w((gx, gy, TOP + lift + 10))
-    o += C.hand(h[0] + 0.3, h[1] - 0.6, 0.78, 48, "pinch", cuff=CHILD)
-    for num, hole, x in ((15, H15, 9.0), (30, H30, 31.0)):
-        t = Fr.w((hole[0], hole[1], TOP))
-        m = Fr.w(C.feat("board", f"start {num}: tip"))        # the triangle points at its own hole
-        L = math.hypot(t[0] - m[0], t[1] - m[1])
-        o += f'<path d="M{m[0]:.2f},{m[1]:.2f} L{t[0]:.2f},{t[1]:.2f}" stroke="#ffffff" stroke-width="1.3"/><path d="M{m[0]:.2f},{m[1]:.2f} L{t[0]:.2f},{t[1]:.2f}" stroke="{C.PLUM}" stroke-width="0.6" stroke-dasharray="1.1 0.7"/>'
-        o += C.leader(x, 5.0, *t)
-        o += C.boxed(x, 5.0, f"{num} ?", colour=C.PLUM)
-    save("step-6.svg", BW, BH, o, "Step 6: a hand holds the small gear on its pin over the board. The two gear holes are marked 15 and 30, each with a question mark of the same size; a dashed line goes from each triangle to its own hole. The bar is at 0.",
-         page=7, kind="build", step="6", parts_in_state=["board", "bar", "pin", "gear15"], parts_drawn=["board", "bar", "pin", "gear15"], new_parts=[],
-         no_new_parts_reason="nothing new: the gear on its pin comes from step 5",
-         arrows=[{"target": "board.hole 15", "tip_gap_mm": 0.0}, {"target": "board.hole 30", "tip_gap_mm": 0.0}], shows_answer=False,
-         hides="which hole works: both holes drawn alike, the gear in neither")
-
-
-# ================================================================ page 8 (42 x 31 mm)
-TW, TH = 42.0, 31.0
+    sc, b, r = base(0)
+    g, p = gear(sc, 15, S15)
+    h, k = handle(sc, S15, 21)
+    pic = C.Picture("step-6", "Step 6: the handle with its knob comes down onto the small gear. The key under the handle goes into the arrow of the gear.",
+                    size=S, page=4, kind="build", step=6, state=ALL, new=[("handle", 1), ("knob", 1)], shows_answer=False, hides="the bar stands at 0")
+    fr = pic.scene(sc, VIEW, crop=((14, 16, TOP + 27), 70))
+    a = math.radians(S15)
+    w = (12 * math.cos(a), 15 + 12 * math.sin(a), TOP + I["gt"])
+    pic.arrow(fr, (w[0], w[1], w[2] + 16), w, "gear15.arrow")
+    z = C.Scene(P)
+    gear(z, 15, S15)
+    h2 = handle(z, S15, 11)[0]
+    zf = pic.zoom(None, (w[0], w[1], w[2] + 6), 13, (72, 28.5), 14, sc=z, view=(24, -62), ring=False)
+    km = (8.5 * math.cos(a) - 0.3, 15 + 8.5 * math.sin(a) + 0.5, w[2] + 7.3)      # the middle of the key, seen side on
+    pic.pointer(zf, 53, 36, "key", (km[0] - 0.9 * math.cos(math.radians(60)), km[1] - 0.9 * math.sin(math.radians(60)), km[2]))
+    return pic
 
 
 def step7():
-    W, H = TW, TH
-    lift = 22
-    at = (12, 34)                  # in the air over the board, a little to the right: both triangles and both ways to them stay in view
-    P = C.Proj(C.board() + C.gear(15, at, 120, lift=lift, layer=20), (90, 0))
-    s = 0.56
-    y1 = P.p((0, 80, TOP))[1]
-    Fr = C.Frame(P, (-46, y1 - H / s, -46 + W / s, y1), (0, 0, W, H))
-    o = Fr.draw()
-    c = Fr.w((at[0], at[1], TOP + lift + 6))
-    ar = []
-    for n in (15, 30):
-        t3 = C.feat("board", f"start {n}: tip")
-        t = Fr.w(t3)
-        L = math.hypot(t[0] - c[0], t[1] - c[1])
-        ux, uy = (t[0] - c[0]) / L, (t[1] - c[1]) / L
-        e = (t[0] - ux * 0.5, t[1] - uy * 0.5)
-        r0 = 17.6 * s             # outside the teeth
-        o += C.arrow(c[0] + ux * r0, c[1] + uy * r0, *e, w=0.9, hs=2.4, colour=C.PLUM, dash="1.3 0.8")
-        ar.append({"target": f"board.start {n}", "tip_gap_mm": gap(e, Fr, t3)})
-    a, b = Fr.w(C.feat("board", "number 15")), Fr.w(C.feat("board", "number 30"))
-    o += C.boxed(5.0, 25.0, "15") + C.boxed(b[0] - 2.0, b[1], "30")
-    o += C.boxed(16.0, 21.0, "or", size=LAB, colour=C.PLUM)
-    save("step-7.svg", W, H, o, "Step 7: the small gear on its pin, held in the air over the board, seen from above. Its white arrow is in full view. Two dashed lines of the same kind go from the gear to the triangles 15 and 30: point the arrow at your number.",
-         page=8, kind="try", step="7", parts_in_state=["board", "gear15", "pin"], parts_drawn=["board", "gear15", "pin"], arrows=ar, shows_answer=False,
-         hides="which hole works: both triangles alike; the bar is outside the picture")
-
-
-def closeup(items, w, h, half, cy=0.0, el=33, centre=H30, dx=0.0):
-    """a close-up round the gear, from the front: half = half width in mm"""
-    P = C.Proj(items, (el, 0))
-    x, y = P.p((centre[0], centre[1], TOP))
-    hh = half * h / w
-    return C.Frame(P, (x - half + dx, y - hh + cy, x + half + dx, y + hh + cy), (0, 0, w, h))
-
-
-def down(Fr, xyz0, xyz1, **k):
-    a, b = Fr.w(xyz0), Fr.w(xyz1)
-    return C.arrow(a[0], a[1], b[0], b[1], **k), b
-
-
-def click(x, y, s=5.4):
-    return (f'<text x="{x}" y="{y}" transform="rotate(-8 {x} {y})" text-anchor="middle" font-family="{C.FONT}" font-size="{s}" font-weight="900" fill="{C.CORAL}" '
-            f'stroke="#ffffff" stroke-width="0.9" paint-order="stroke" stroke-linejoin="round">Click!</text>')
-
-
-POSE = I["st30"]            # steps 8 to 11 and 13: one real start pose, as an example; a "?" covers its number, because the hole is the child's choice
-
-
-def qnum(Fr, r=2.6):
-    n = Fr.w(C.feat("board", "number 30"))
-    return C.badge(n[0], n[1], "?", r=r, size=4.2)
+    sc, b, r = base(0)
+    gear(sc, 15, S15)
+    h, k = handle(sc, S15)
+    pic = C.Picture("step-7", "Step 7: a child's hand turns the knob clockwise, once all the way round. A grown-up's hand holds the board flat at its back edge.",
+                    size=(88.5, 48), page=5, kind="try", step=7, state=ALL, shows_answer=False, hides="the bar stands at 0; no result")
+    fr = pic.scene(sc, VIEW, crop=((4, 27, TOP + 6), 66))
+    a0 = S15 + 180
+    pic.turn(fr, h.pt((0, 0, I["hh"])), 25, a0 - 38, a0 - 285, "once round (back to the knob)", w=1.5, hs=4.6)
+    x, y = fr.w(k.pt((0, 0, 0)))
+    gx, gy = fr.w((-26, I["back"], TOP))
+    pic.add(C.hand(gx, gy + 1, 1.0, 120, "flat", cuff=C.GROWN), C.hand(x + 0.5, y + 1.5, 1.15, -14, "pinch"))
+    return pic
 
 
 def step8():
-    lift = 23.5
-    P = C.Proj(C.board() + C.gear(15, H30, POSE, lift=lift, layer=20), SIDE)
-    h0 = P.p((0, H30[1], TOP))
-    s = 0.56
-    Fr = C.Frame(P, (h0[0] - 13.0 / s, h0[1] - 5.6 / s, h0[0] + (TW - 13.0) / s, h0[1] + (TH - 5.6) / s), (0, 0, TW, TH))
-    o = Fr.draw()
-    h = Fr.w((0, H30[1], TOP))
-    e = Fr.w((0, H30[1], TOP + lift - 21))
-    o += f'<path d="M{h[0]:.2f},{e[1]:.2f} L{h[0]:.2f},{h[1]:.2f}" stroke="{C.INK}" stroke-width="0.5" stroke-dasharray="1 0.8"/>'
-    o += C.arrow(37.4, 2.6, 37.4, 12.6, w=1.4, hs=4.4) + click(33.0, 27.5, 5.0) + qnum(Fr, 2.3)
-    save("step-8.svg", TW, TH, o, "Step 8, close up from the side: the gear's pin comes down into a hole of the board. The gear's arrow points at the triangle, and the triangle points at the hole. Click!", page=8, kind="try", step="8",
-         parts_in_state=["board", "gear15", "pin"], parts_drawn=["board", "gear15", "pin"], arrows=[{"target": "board.the chosen hole (beside it)", "tip_gap_mm": 1.5}],
-         shows_answer=False, hides="which hole works: an example pose, its number under a question mark; the bar is not in view")
+    sc, b, r = base(ONE)
+    pic = C.Picture("step-8", "Step 8: an eye looks straight down at the pointer of the board and at the mark of the bar beside it. The number is covered by a question mark.",
+                    size=(88.5, 48), page=5, kind="try", step=8, state=ALL, omitted=["gear15", "handle", "knob", "pin"], shows_answer=False,
+                    hides="the number at the pointer is covered by a question mark; the other numbers are outside the picture")
+    fr = pic.scene(sc, (90, 0), crop=((0, -21, TOP + 3), 22))
+    tip = b.feat("pointer: tip")
+    x, y = fr.w((0, -24.2, TOP + 5.2))
+    n = fr.w((90 - ONE, I["num"][3][1], TOP + 5.2))          # the number 3 stands this far left of the pointer
+    pic.add(C.boxed(n[0], n[1] + 1.0, "?", size=7.5))
+    pic.add(C.eye(x, 8, 1.7))
+    pic.pointer(fr, 71, 43, "pointer", (0.4, -31, TOP))
+    return pic
 
 
-def step9():
-    P = C.Proj(C.board() + C.gear(15, H30, POSE), (90, 0))
-    s = 0.56
-    y1 = P.p((0, 77, TOP))[1]
-    Fr = C.Frame(P, (-20, y1 - TH / s, -20 + TW / s, y1), (0, 0, TW, TH))
-    o = Fr.draw()
-    # the handle in the air beside it, seen nearly level: its key hangs underneath
-    hv = C.Proj([C.Item("handle")], (8, 28))
-    r = C.region(hv, 0.5)
-    hf = C.Frame(hv, r, (20.6, 8.2, 20.4, 9.6))
-    o += f'<rect x="19.6" y="1.0" width="21.6" height="19.4" rx="2" fill="#ffffff" stroke="{C.INK}" stroke-width="0.4"/>'
-    o += hf.draw(lw=0.35)
-    g = C.Item("gear15", at=(H30[0], H30[1], TOP), rz=POSE)
-    k, t = hf.w((10.0, 0, -4.8)), Fr.w(g.pt((10.4, 1.6, 6)))
-    o += C.arrow(k[0], k[1] + 0.6, t[0] + 0.9, t[1], w=0.9, hs=2.6, dash="1.3 0.8")
-    o += C.leader(36.4, 24.0, k[0] + 0.5, k[1] - 0.5) + C.boxed(35.6, 25.0, "key", size=LAB, colour=C.CORAL)
-    o += qnum(Fr) + chip_r(TW - 1.4, 1.6, 1, "handle", C.COLOUR["handle"])
-    save("step-9.svg", TW, TH, o, "Step 9, close up: the small gear from above, its white arrow in full view. Beside it the handle in the air, its key hanging underneath. A dashed arrow goes from the key to the arrow in the gear.", page=8, kind="try", step="9",
-         parts_in_state=["board", "gear15", "pin", "handle"], parts_drawn=["board", "gear15", "pin", "handle"], arrows=[{"target": "gear15.arrow (beside the cut)", "tip_gap_mm": round(math.hypot(0.9, 1.6 * s), 2)}],
-         shows_answer=False, hides="which hole works: an example pose, its number under a question mark; the bar is outside the picture")
+def guess(letter, lo, hi):
+    """the bar from above, its numbers under it; the arrow starts at 0 and ends inside the framed stretch"""
+    names = {"a": "A: the arrow from 0 ends before 1.", "b": "B: the arrow from 0 ends between 1 and 2.", "c": "C: the arrow from 0 ends somewhere after 2."}
+    sc = C.Scene(P)
+    sc.put("bar")
+    pic = C.Picture("guess-" + letter, "Guess " + names[letter], size=(57, 28), page=5, kind="guess", state=["bar"], shows_answer=False, hides="three guesses, drawn alike")
+    fr = pic.scene(sc, (90, 0), box=(2, 10.5, 53, 9))
+    X = [fr.w((I["num"][i][0], I["num"][i][1], 5.2))[0] for i in range(5)]
+    b0, c = X[0] + (X[1] - X[0]) * lo, X[0] + (X[1] - X[0]) * hi
+    m = (b0 + c) / 2
+    pic.add(f'<rect x="{b0:.2f}" y="9.5" width="{c - b0:.2f}" height="11" rx="1.2" fill="none" stroke="{C.INK}" stroke-width="0.9"/>')
+    pic.add(C.arrow(X[0], 5.6, m, 5.6, w=1.4, hs=min(4.0, m - X[0] - 0.6)), f'<path d="M{X[0]:.2f},2.6V8.8" stroke="{C.INK}" stroke-width="0.9"/>', C.text(m + 3.2, 7.6, "?", 5.6))
+    pic.add(*[C.text(x, 25.6, str(i), 4.6) for i, x in enumerate(X)])
+    return pic
 
 
-SIDE = (38, 55)             # steps 8, 10, 11 and 13: the same pose, seen from the side: the triangle stays in view, and the knob covers neither the pin's head nor the handle's point
+# ---------------------------------------------------------------- page 6
+def answer():
+    sc, b, r = base(ONE)
+    gear(sc, 15, S15)
+    handle(sc, S15)
+    pic = C.Picture("answer", "After one turn, seen from above: the bar has slid to the left. From its 0 to the pointer it is about 94 mm. The close-up shows the pointer a little past mark 3.",
+                    size=(182, 38), page=6, kind="science", state=ALL, shows_answer=True)
+    fr = pic.scene(sc, (90, 0), region=(-140, -43, 70, 36.5), box=(2, 1.5, 132, 36))
+    y = fr.w((0, -24.2, TOP))[1]
+    x0, x1 = fr.w((-ONE, 0, 0))[0], fr.w((0, 0, 0))[0]
+    pic.add(C.dim(x0, y, x1, y, "about 94 mm", off=-6))
+    at = (0, -22, TOP + 3)
+    a, c = fr.w(at)
+    q = 14 * fr.s
+    pic.add(C.leader(158, 17, a + q * 0.75, c - q * 0.66, dot=False), ring(a, c, q))      # above the bar's numbers
+    pic.zoom(None, at, 14, (158, 19.5), 17.5, sc=sc, view=(90, 0))
+    return pic
 
 
-def step10():
-    rot, lift = POSE, 22.5
-    P = C.Proj(C.board() + C.gear(15, H30, rot) + C.handle(H30, rot) + C.knob(H30, rot, lift=lift, layer=30), SIDE)
-    s = 0.50
-    hole = (H30[0], H30[1] - 15, TOP + 11)          # the handle's small hole: 15 mm from the gear's axis, opposite the point
-    x, y = P.p(hole)
-    Fr = C.Frame(P, (x - 11.5 / s, y - 7.0 / s, x - 11.5 / s + TW / s, y - 7.0 / s + TH / s), (0, 0, TW, TH))
-    o = Fr.draw() + hole_shade(Fr, hole)
-    t = Fr.w(hole)
-    b = Fr.w((hole[0], hole[1], hole[2] + lift - 4.5))
-    tip = (t[0], t[1] - 1.4)                        # just above the hole's rim: the hole stays uncovered
-    o += C.arrow(b[0], b[1] + 2.0, *tip, w=0.9, hs=2.2)
-    o += chip_r(TW - 1.0, 1.0, 1, "knob", C.PLUM) + qnum(Fr, 2.3)
-    save("step-10.svg", TW, TH, o, "Step 10, close up from the side: the knob hangs in the air, its thin peg down, over the small round hole at the end of the handle. An arrow goes down and ends just above the hole. The handle's large hole has the pin's head in it. The handle's point aims at the triangle.", page=8, kind="try", step="10",
-         parts_in_state=["board", "gear15", "pin", "handle", "knob"], parts_drawn=["board", "gear15", "pin", "handle", "knob"], arrows=[{"target": "handle.hole for the knob (just above it)", "tip_gap_mm": gap(tip, Fr, hole)}],
-         shows_answer=False, hides="which hole works: an example pose, its number under a question mark; the bar is outside the picture")
+def science():
+    sc = C.Scene(P)
+    sc.put("board", marks=False); r = bar(sc, 0); guide(sc, 0); guide(sc, 1)
+    gear(sc, 15, S15)
+    pic = C.Picture("science", "The gear and the bar from above. The gear turns clockwise. Its tooth pushes a tooth of the bar to the left.",
+                    size=(66, 32), page=6, kind="science", state=["board", "bar", "pin", "gear15"], shows_answer=True)
+    fr = pic.scene(sc, (90, 0), crop=((3, 8, TOP + 3), 31))
+    pic.turn(fr, (0, 15, TOP + 6), 9.6, 225, 158, "gear15 (turns clockwise)", w=1.5, hs=4.4)
+    pic.arrow(fr, (24, -4.4, TOP + 5.2), (2, -4.4, TOP + 5.2), "bar (along it, to the left)", w=1.4, hs=3.8)
+    pic.pointer(fr, 53, 16, "gear tooth", (0.3, 1.0, TOP + 6))
+    pic.pointer(fr, 12.6, 17, "bar tooth", (-I["pitch"] / 2, -0.6, TOP + 5.2))
+    return pic
 
 
-def turning(cx, cy, r, clockwise=True, hand=True):
-    """round close-up: gear, handle and knob in the start pose, the handle's point at its triangle, an arrow round them, the child's hand on the knob"""
-    rot = POSE
-    P = C.Proj(C.board() + C.gear(15, H30, rot) + C.handle(H30, rot) + C.knob(H30, rot), SIDE)
-    x, y = P.p((H30[0], H30[1] + 6, TOP + 11))
-    k = 34.0
-    Fr = C.Frame(P, (x - k, y - k, x + k, y + k), (cx - r, cy - r, 2 * r, 2 * r))
-    o = Fr.draw(lw=0.3)
-    c = (H30[0], H30[1], TOP + 11)
-    a0, a1 = (293, -22) if clockwise else (-60, 188)
-    o += C.turn_arrow(Fr, c, 24.0, a0, a1, w=1.1, hs=3.8) + qnum(Fr, 2.3)
-    if hand:
-        a = math.radians(rot + 180)
-        kx, ky = Fr.w((H30[0] + 15 * math.cos(a), H30[1] + 15 * math.sin(a), TOP + 36))
-        o += C.hand(kx + 0.4, ky + 0.4, 0.62, 222, "pinch", cuff=CHILD)
-    return C.zoom(cx, cy, r, o, fill=BG)
+def swap():
+    sc, b, r = base()
+    g, p = gear(sc, 30, S30)
+    k = big_knob(sc, S30)
+    pic = C.Picture("big-gear", "The big gear in hole 30, its arrow at triangle 30, the knob in the gear's own small round hole. A curved arrow shows half a turn, clockwise. A grown-up's hand holds the board at its back edge.",
+                    size=(66, 47), page=6, kind="try", state=["board", "bar", "pin", "gear30", "knob"], shows_answer=False, hides="the bar stands at 0")
+    fr = pic.scene(sc, VIEW, crop=((2, 27, TOP + 6), 60))
+    pic.turn(fr, (0, 30, TOP + I["gt"]), 36, -14, -166, "half round", w=1.5, hs=4.6)
+    gx, gy = fr.w((-28, I["back"], TOP))
+    pic.add(C.hand(gx, gy + 1, 1.0, 120, "flat", cuff=C.GROWN))
+    return pic
 
 
-def step11():
-    P = C.Proj(C.board())
-    y1 = P.p((0, 77, TOP))[1]
-    s = 0.36
-    w = TW / s
-    Fr = C.Frame(P, (-w / 2, y1 - (TH - 10.5) / s, w / 2, y1 + 10.5 / s), (0, 0, TW, TH))
-    o = Fr.draw()
-    e = Fr.w((-34, 74, TOP + 2))
-    o += turning(26.6, 16.4, 13.4)
-    o += C.hand(e[0], e[1] + 1.2, 0.68, 68, "flat", cuff=GROWN)
-    save("step-11.svg", TW, TH, o, "Step 11: a grown-up's hand holds the board flat at its back edge. In the round close-up, from the side as in step 10, a child's hand turns the knob; a curved arrow goes once round, clockwise. The handle's point aims at its triangle.",
-         page=8, kind="try", step="11", parts_in_state=["board", "gear15", "pin", "handle", "knob"], parts_drawn=["board", "gear15", "pin", "handle", "knob"],
-         arrows=[{"target": "crank (the arrow runs round the knob's way)", "tip_gap_mm": 1.0}], shows_answer=False, hides="the bar is outside the picture; the round close-up lies over the holes")
-
-
-def step12():
-    P = C.Proj(C.board() + C.bar(60, marks=False) + C.guides(), (56, 0))       # both ends of the bar out of the picture: they would tell the reading
-    y = P.p((0, I["y_back"], TOP + 5))[1]
-    s = 0.72
-    y1 = P.p((0, 0.6, TOP + 5.2))[1]          # the picture ends just above the bar's teeth: no gear hole in view
-    s = TH / (y1 - y + 10.5)
-    Fr = C.Frame(P, (-TW / 2 / s, y1 - TH / s, TW / 2 / s, y1), (0, 0, TW, TH))
-    o = Fr.draw()
-    a = Fr.w((0, I["y_back"] + 9.6, TOP + 5.2))
-    b = Fr.w((0, I["y_back"] - 1.0, TOP))
-    o += (f'<rect x="1.8" y="{a[1]:.2f}" width="38.4" height="{b[1] - a[1]:.2f}" rx="1.6" fill="#f1eaf8" stroke="{C.PLUM}" stroke-width="0.6"/>'
-          + C.text(21, (a[1] + b[1]) / 2 + 2.3, "?", size=6.6, weight=800, colour=C.PLUM))
-    o += f'<path d="M21,8.6 L21,{a[1] - 0.4:.2f}" stroke="{C.INK}" stroke-width="0.5" stroke-dasharray="1.2 0.9"/>' + C.eye(21, 5.4, 1.15)
-    p = Fr.w(np_mid(C.feat("board", "pointer: tip"), C.feat("board", "pointer: middle")))
-    o += C.leader(30, 27.4, *p) + C.label(31.6, 28.8, "pointer")
-    save("step-12.svg", TW, TH, o, "Step 12: an eye looks from straight above at the pointer. The bar's marks there are covered by a question mark: you read them.", page=8, kind="try", step="12",
-         parts_in_state=["board", "bar", "pin"], parts_drawn=["board", "bar", "pin"], arrows=[], shows_answer=False, hides="the bar's marks, behind a question mark; both ends of the bar and the gear are outside the picture")
-
-
-def step13():
-    o = turning(12.0, 15.5, 11.3, clockwise=False, hand=False)
-    Fz, z = zero_zoom(32.6, 15.5, 8.6)
-    o += C.zoom(32.6, 15.5, 8.6, z)
-    save("step-13.svg", TW, TH, o, "Step 13: left, a curved arrow turns the knob back the other way. Right, the pointer stands at mark 0 again.", page=8, kind="try", step="13",
-         parts_in_state=["board", "bar", "gear15", "pin", "handle", "knob"], parts_drawn=["board", "bar", "gear15", "pin", "handle", "knob"], arrows=[], shows_answer=False,
-         hides="nothing: the bar is back at 0")
-
-
-def num(x, y, s, r=3.2):
-    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{C.SUN}" stroke="{C.INK}" stroke-width="0.4"/>' + C.text(x, y + 1.4, s, weight=800)
-
-
-def step14():
-    o = C.flat_turn(21, 9.4, 8.0, 140, -175, w=1.2, hs=3.8) + num(17.4, 9.4, "11", 3.2) + num(24.6, 9.4, "12", 3.2)
-    for x, t in ((9.4, "1st"), (32.6, "2nd")):
-        o += C.boxed(x, 21.8, f"{t}: ?", size=LAB + 0.3, colour=C.PLUM)
-    o += C.text(21, 29.0, "the same?", size=LAB + 0.3, weight=800, colour=C.PLUM)
-    save("step-14.svg", TW, TH, o, "Step 14: a loop arrow round the numbers 11 and 12: do both steps again. Below: two marks, each a question mark: are they the same?", page=8, kind="try", step="14",
-         parts_in_state=[], parts_drawn=[], arrows=[], shows_answer=False, hides="both marks are question marks")
-
-
-# ================================================================ page 9 (42 x 25 mm)
-NW, NH = 42.0, 25.0
-
-
-def step15():
-    rot, lift = I["st15"], 13          # hole 15: the handle's point aims at triangle 15, as after row 1's whole turn
-    Fr = closeup(C.board() + C.gear(15, H15, rot) + C.handle(H15, rot, lift=lift, layer=30) + C.knob(H15, rot, lift=lift, layer=31), NW, NH, 38, cy=10.5, el=60, centre=H15, dx=-6)
-    o = Fr.draw()
-    o += C.arrow(38.0, 19.5, 38.0, 6.5, w=1.4, hs=4.4)
-    save("step-15.svg", NW, NH, o, "Step 15, close up: the handle and its knob lift straight up off the small gear. The handle's point aims at triangle 15.", page=9, kind="try", step="15",
-         parts_in_state=["board", "gear15", "pin", "handle", "knob"], parts_drawn=["board", "gear15", "pin", "handle", "knob"], arrows=[{"target": "handle (upwards, beside it)", "tip_gap_mm": 1.0}],
-         shows_answer=False, hides="the bar is outside the picture")
-
-
-def step16():
-    # a strip of the board through one hole, seen from the side: the tail tips stick out underneath
-    P = C.Proj([C.Item("board", mesh="board_bit", layer=1)] + C.gear(15, H30, POSE), (8, 0))
-    x, y = P.p((H30[0], H30[1], TOP))
-    s = 0.52
-    Fr = C.Frame(P, (x - NW / 2 / s, y - 14.0 / s, x + NW / 2 / s, y + 11.0 / s), (0, 0, NW, NH))
-    o = Fr.draw()
-    t = Fr.w((H30[0], H30[1], TOP - 14.5))
-    o += C.hand(t[0] - 2.5, t[1], 0.6, 184, "point", cuff=GROWN) + C.hand(t[0] + 2.5, t[1], 0.6, -4, "point", cuff=GROWN)
-    top = Fr.w((H30[0], H30[1], TOP + 10))
-    o += C.arrow(top[0], top[1] - 0.3, top[0], 0.9, w=1.4, hs=3.6)
-    o += C.label(12.6, 4.8, "pull") + C.label(33.0, 23.6, "squeeze")
-    save("step-16.svg", NW, NH, o, "Step 16, close up from the side: under a strip of the board two grown-up fingers squeeze the pin's tail tips together. An arrow pulls the pin and gear up and out.",
-         page=9, kind="try", step="16", parts_in_state=["board", "gear15", "pin"], parts_drawn=["board", "gear15", "pin"], arrows=[{"target": "pin.head (upwards)", "tip_gap_mm": 0.3}],
-         shows_answer=False, hides="the hole's number and the bar are outside the picture")
-
-
-def step17():
-    v = (50, 0)
-    a = [C.Item("gear15", rz=90)]
-    b = [C.Item("pin", mesh="pin_below", at=(0, 0, 9), rz=90, layer=0), C.Item("gear30", rz=90, layer=1), C.Item("pin", mesh="pin_head", at=(0, 0, 9), rz=90, layer=2)]
-    s = 0.33
-    Fa = C.Frame(C.Proj(a, v), (-17, -15, 17, 17), (1.6, 11.0, 34 * s, 32 * s))
-    Pb = C.Proj(b, v)
-    Fb = C.Frame(Pb, (-32, -28, 32, 30), (20.6, 6.6, 64 * 0.30, 58 * 0.30))
-    o = Fa.draw() + Fb.draw()
-    o += C.arrow(13.0, 17.2, 18.6, 17.2, w=1.2, hs=3.6)
-    t = Fb.w((0, -18, 6))                      # the number itself, opposite the arrow
-    o += C.chip(1.2, 1.2, 1, "big gear", C.LEAF)[0]
-    o += C.leader(15.4, 22.0, t[0] - 1.3, t[1]) + C.boxed(14.6, 22.0, "30")
-    save("step-17.svg", NW, NH, o, "Step 17: the small gear comes off the pin and the big gear goes on it, up against the head, its number 30 on top.", page=9, kind="try", step="17",
-         parts_in_state=["gear15", "gear30", "pin"], parts_drawn=["gear15", "gear30", "pin"], new_parts=new(("gear30", 1)), arrows=[{"target": "gear30", "tip_gap_mm": 0.6}], shows_answer=False, hides="nothing: no board and no bar in the picture")
-
-
-def step18():
-    P = C.Proj(C.state(0))
-    s = 0.36
-    y = P.p((0, I["y_back"], TOP + 5))[1]
-    Fr = C.Frame(P, (-34, y - 8.5 / s, -34 + NW / s, y + (NH - 8.5) / s), (0, 0, NW, NH))
-    o = Fr.draw()
-    a, b = Fr.w((26, 12, TOP + 5)), Fr.w((72, 12, TOP + 5))
-    o += C.arrow(a[0], a[1], b[0], b[1], w=1.3, hs=4.0)
-    Fz, z = zero_zoom(10.4, 9.6, 8.4)
-    o += C.zoom(10.4, 9.6, 8.4, z, src=Fr.w((0, I["y_back"], TOP + 2)))
-    save("step-18.svg", NW, NH, o, "Step 18: the bar slides right until it stops. The round picture shows the pointer at mark 0. No gear is on the board.", page=9, kind="try", step="18",
-         parts_in_state=["board", "bar", "pin"], parts_drawn=["board", "bar", "pin"], arrows=[{"target": "bar (to the right)", "tip_gap_mm": 1.0}], shows_answer=False, hides="nothing: the bar is at 0")
-
-
-def step19():
-    lift = 22
-    at = (0, H30[1] - 15)          # in the air a little in front: seen from here it stands over hole 30
-    P = C.Proj(C.board() + C.gear(30, at, 90, lift=lift, layer=20))
-    y1 = P.p((0, 78, TOP))[1]
-    s = 0.42
-    Fr = C.Frame(P, (-NW / 2 / s, y1 - (NH - 1.2) / s, NW / 2 / s, y1 + 1.2 / s), (0, 0, NW, NH))
-    o = Fr.draw()
-    m = Fr.w(np_mid(C.feat("board", "start 30: tip"), C.feat("board", "start 30: middle")))
-    g = C.Item("gear30", at=(at[0], at[1], TOP + lift), rz=90)
-    tip = Fr.w(g.pt((24.4, 0, 6)))
-    cy, r = (m[1] + tip[1]) / 2 + 0.6, abs(tip[1] - m[1]) / 2 + 2.9
-    o += f'<circle cx="{m[0]:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="#ffffff" stroke-width="1.8"/><circle cx="{m[0]:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="none" stroke="{C.PLUM}" stroke-width="1.0"/>'
-    o += C.boxed(m[0] - r - 6.2, m[1] + 1.4, "30") + C.leader(m[0] - r - 2.6, m[1] + 1.0, m[0] - 0.6, m[1], dot=False)
-    save("step-19.svg", NW, NH, o, "Step 19: the big gear on its pin, held over the board, turned so that its arrow points at triangle 30. A ring goes round the arrow's tip and the triangle.", page=9, kind="try", step="19",
-         parts_in_state=["board", "gear30", "pin"], parts_drawn=["board", "gear30", "pin"], arrows=[], shows_answer=False,
-         hides="the bar is outside the picture")
-
-
-def step20():
-    lift = 25
-    v = (32, 0)
-    P = C.Proj(C.board() + C.gear(30, H30, 90, lift=lift, layer=20), v)
-    x, y = P.p((0, H30[1], TOP))
-    s = 0.36
-    Fr = C.Frame(P, (-NW / 2 / s, y - 8.0 / s, NW / 2 / s, y + (NH - 8.0) / s), (0, 0, NW, NH))
-    o = Fr.draw()
-    h = Fr.w((0, H30[1], TOP))
-    o += C.arrow(35.6, 9.0, 35.6, 18.6, w=1.3, hs=4.0) + click(9.0, 21.5, 5.2)
-    e = Fr.w((0, H30[1], TOP + lift - 20))
-    o += f'<path d="M{h[0]:.2f},{e[1]:.2f} L{h[0]:.2f},{h[1]:.2f}" stroke="{C.INK}" stroke-width="0.5" stroke-dasharray="1 0.8"/>'
-    o += C.leader(28.6, 20.6, h[0] + 0.6, h[1]) + C.boxed(30.2, 21.4, "30")
-    save("step-20.svg", NW, NH, o, "Step 20: the big gear's pin comes down into hole 30, the hole triangle 30 points at. Click!", page=9, kind="try", step="20", parts_in_state=["board", "gear30", "pin"],
-         parts_drawn=["board", "gear30", "pin"], arrows=[{"target": "board.hole 30 (level with it)", "tip_gap_mm": 1.2}], shows_answer=False, hides="the bar is outside the picture")
-
-
-def step21():
-    lift = 12
-    P = C.Proj(C.board() + C.gear(30, H30, 90) + C.knob(H30, 90, big=True, lift=lift, layer=30), (40, 0))
-    x, y = P.p((0, H30[1], TOP))
-    s = 0.40
-    Fr = C.Frame(P, (-44, y - 9.4 / s, -44 + NW / s, y + (NH - 9.4) / s), (0, 0, NW, NH))
-    o = Fr.draw()
-    t = Fr.w((20, H30[1], TOP + 6))
-    b = Fr.w((20, H30[1], TOP + 6 + lift - 5.4))
-    o += C.arrow(t[0] + 6.6, 4.0, t[0] + 6.6, t[1] - 1.0, w=1.3, hs=4.0) + C.chip(1.4, 1.4, 1, "knob", C.PLUM)[0]
-    save("step-21.svg", NW, NH, o, "Step 21: the knob, its thin peg down, drops into the small round hole of the big gear.", page=9, kind="try", step="21", parts_in_state=["board", "gear30", "pin", "knob"],
-         parts_drawn=["board", "gear30", "pin", "knob"], arrows=[{"target": "gear30.hole for the knob (beside it)", "tip_gap_mm": 1.0}], shows_answer=False, hides="the bar is outside the picture")
-
-
-def step22():
-    s_ = 94.04
-    P = C.Proj(C.state(s_, big="h30", knob_on=True, pins=0))
-    s = 0.385
-    y1 = P.p((0, 66, TOP + 6))[1]
-    Fr = C.Frame(P, (-60, y1 - NH / s, -60 + NW / s, y1), (0, 0, NW, NH))
-    o = Fr.draw()
-    o += C.turn_arrow(Fr, (0, H30[1], TOP + 8), 26.0, 82, -82, w=1.3, hs=4.2)
-    save("step-22.svg", NW, NH, o, "Step 22: the big gear has turned half round, clockwise, along the curved arrow. Its own arrow now points at the bar. The bar's marks are outside the picture.",
-         page=9, kind="try", step="22", parts_in_state=["board", "bar", "gear30", "pin", "knob"], parts_drawn=["board", "bar", "gear30", "pin", "knob"],
-         arrows=[{"target": "gear30 (round its edge)", "tip_gap_mm": 1.0}], shows_answer=False, hides="the bar's marks and the pointer are outside the picture")
-
-
-# ================================================================ page 10: the empty bar strip
-def bar_strip():
-    W, H = 182.0, 18.2
-    it = C.bar(0)
-    P = C.Proj(it, (90, 0))
-    Fr = C.Frame(P, C.region(P), (34, 0.3, 114, 17.7))
-    o = Fr.draw(lw=0.4)
-    save("bar-strip.svg", W, H, o, "The bar from above with its marks 0, 1, 2, 3 and 4. No pointer: you draw it.", frame=False, page=10, kind="device", parts_in_state=["bar"], parts_drawn=["bar"],
-         arrows=[], shows_answer=False, hides="the pointer: the child draws it")
-
-
-# ================================================================ after the reveal
-def mesh_scene(box, hole, s, top=54, xc=0, view=(68, 0)):
-    rot = I["st15" if hole == "h15" else "st30"] + (C.turn(15, s) if s else 0)
-    P = C.Proj(C.bar(s) + C.gear(15, I[hole], rot), view)
-    bx, by, bw, bh = box
-    y0, y1 = P.p((0, I["y_back"] + 8, TOP + 5))[1], P.p((0, top, TOP + 6))[1]
-    k = bh / (y1 - y0)
-    Fr = C.Frame(P, (xc - bw / 2 / k, y0, xc + bw / 2 / k, y1), box)
-    return Fr, Fr.draw(lw=0.35)
-
-
-def why():
-    """page 11: teeth apart, the bar still / teeth touching, the bar slides"""
-    W, H = 92.0, 25.0
-    o = ""
-    for i, (hole, s) in enumerate((("h30", 0), ("h15", 47.1))):
-        x = i * 47.0
-        Fr, b = mesh_scene((0, 0, 45, H), hole, s)
-        c = I[hole]
-        b += C.turn_arrow(Fr, (c[0], c[1], TOP + 6), 20.5, 165, 5, w=1.2, hs=3.8)
-        if hole == "h30":
-            a, d = Fr.w((0, H30[1] - 16.4, TOP + 6)), Fr.w((0, 1.6, TOP + 5))
-            b += C.arrow(a[0] + 9.6, (a[1] + d[1]) / 2, a[0] + 9.6, a[1] + 0.2, w=0.6, hs=1.8) + C.arrow(a[0] + 9.6, (a[1] + d[1]) / 2, a[0] + 9.6, d[1] - 0.2, w=0.6, hs=1.8)
-            b += C.label(7.0, 5.4, "apart")
-        else:
-            y = Fr.w((0, -9, TOP + 5))[1]
-            b += C.arrow(30, y, 6.0, y, w=1.6, hs=4.6, colour=C.CORAL)
-            b += C.label(10.6, 5.4, "touching")
-        o += f'<g transform="translate({x},0)">' + C.clip(b, 0.3, 0.3, 44.4, H - 0.6, r=2.2, fill=BG) + "</g>"
-    save("why.svg", W, H, o, "Two pictures. Left: the teeth of the small gear and of the bar are apart; the gear turns and the bar stays still. Right: the teeth touch; the gear turns and the bar slides to the left.",
-         frame=False, page=11, kind="science", parts_in_state=["bar", "gear15", "pin"], parts_drawn=["bar", "gear15", "pin"], arrows=[{"target": "bar (to the left)", "tip_gap_mm": 1.0}], shows_answer=True)
-
-
-def sci_push():
-    W, H = 80.0, 27.0
-    Fr, b = mesh_scene((0, 0, W, H), "h15", 47.1, top=39)
-    b += C.turn_arrow(Fr, (H15[0], H15[1], TOP + 6), 20.5, 165, 5, w=1.4, hs=4.6)
-    y = Fr.w((0, -9, TOP + 5))[1]
-    b += C.arrow(56, y, 14, y, w=1.9, hs=5.4, colour=C.CORAL)
-    b += C.leader(66, 7.6, *Fr.w((6.0, 1.2, TOP + 5))) + C.label(66, 6.8, "teeth touch")
-    save("sci-push.svg", W, H, b, "The small gear and the bar, teeth touching. A curved arrow on the gear, clockwise; a straight arrow on the bar, to the left.", page=13, kind="science",
-         parts_in_state=["bar", "gear15", "pin"], parts_drawn=["bar", "gear15", "pin"], arrows=[{"target": "bar (to the left)", "tip_gap_mm": 1.0}], shows_answer=True)
-
-
-def sci_same():
-    W, H = 72.0, 27.0
-    s_ = 94.04
-    o = ""
-    for k, t in enumerate(("one turn", "one more turn, from 0")):
-        y = 0.8 + 13.0 * k
-        P0, P1 = C.Proj(C.bar(0, ghost=True), (90, 0)), C.Proj(C.bar(s_), (90, 0))
-        r0, r1 = C.region(P0), C.region(P1)
-        reg = (r1[0], r1[1], r0[2], r1[3])
-        box = (2.2, y + 5.6, 67.6, 6.8)
-        o += C.Frame(P0, reg, box).draw(lw=0.2)
-        Fr = C.Frame(P1, reg, box)
-        o += Fr.draw(lw=0.25)
-        a, b = Fr.w((r0[2], 0, 0))[0], Fr.w((r1[2], 0, 0))[0]
-        yy = Fr.w((0, -11, TOP))[1]
-        o += C.arrow(a, yy, b + 0.4, yy, w=1.3, hs=4.0, colour=C.CORAL)
-        o += C.text(2.4, y + 4.2, t, anchor="start", weight=600)
-    save("sci-same.svg", W, H, o, "The bar before and after one turn of the small gear, drawn twice. The two arrows that show how far it slid are equally long.", page=13, kind="science",
-         parts_in_state=["bar"], parts_drawn=["bar"], arrows=[{"target": "bar.right end after the slide", "tip_gap_mm": 0.4}], shows_answer=True)
-
-
-ALL = [bom, guesses, parts7, step1, step2, step3, step4, step5, step6, step7, step8, step9, step10, step11, step12, step13, step14, step15, step16, step17,
-       step18, step19, step20, step21, step22, bar_strip, why, sci_push, sci_same]
-
+FIGS = {"hero": hero, "parts": parts, "adult-knob": adult_knob, "adult-big": adult_big, "adult-table": adult_table, "adult-hold": adult_hold,
+        "adult-tail": adult_tail, "step-1": step1, "step-2": step2, "step-3": step3, "step-4": step4, "step-5": step5, "step-6": step6, "step-7": step7,
+        "step-8": step8, "guess-a": lambda: guess("a", 0, 1), "guess-b": lambda: guess("b", 1, 2), "guess-c": lambda: guess("c", 2, 4),
+        "answer": answer, "science": science, "big-gear": swap}
 if __name__ == "__main__":
-    for f in ALL:
-        if ONLY and f.__name__ not in ONLY:
-            continue
-        f()
-    mf = F("figures.json")
-    if ONLY and os.path.exists(mf):
-        old = json.load(open(mf, encoding="utf-8"))
-        neu = {e["file"]: e for e in MAN}
-        MAN = [neu.pop(e["file"], e) for e in old] + list(neu.values())
-    json.dump(MAN, open(mf, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-    import alt_text
-    alt_text.apply()
-    print(f"{len(MAN)} figures")
+    for n, f in FIGS.items():
+        if not ONLY or n in ONLY:
+            r = f()
+            r.save(man)
+    man.write()

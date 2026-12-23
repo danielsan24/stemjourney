@@ -43,12 +43,22 @@ None of these is a safety finding; each was left open as non-blocking by the jud
 - **PL-2 (it-IT):** a figure label says "mezzodì" while the text says "mezzogiorno solare" (`locales/it/PL-2.yaml`).
 - **DY-1 (en-US):** "round the former" on pages 2, 7 and 9 is left in British English (`locales/en-US/DY-1.yaml`).
 
-- **MC+2** (the first Optional episode built, 2026-12-22) passed the English panel and is in the repository, but not yet in a
-  release or on the family site: both offer Core episodes only.
-- **The 61 prepared Optional episodes:** their specs were written before any CAD existed. MC+2's could not be built as
-  written (contributor test, 2026-12-22): part sizes, assembly order and the planned mistake contradicted MC-1's real parts.
-  Expect the same where a spec reuses a Core part: EM+1, EM+2, EM+3, FL+2, MA+2, MA+5, MC+1, MC+3, MC+4, MS+1, MS+3, MS+4,
-  OP+1. Stage 1 now checks this first (`CONTRIBUTING.md` section 5).
+- **The first four activity cards** (MC+2, MS+3, FL+3, AC+5; 2026-12-23) passed their seven AI judges and were sliced. Nobody
+  has printed or tried one. What a first print must show:
+  - **AC+5:** the other long tooth swings clearly within about 3 seconds. The model says 96 % of homes, but the string's
+    stiffness and rubbing are assumed. This is the least certain effect of the four.
+  - **MS+3:** two joined household rubber bands drop at least 25 mm under 160 g; the stiffness of real bands is assumed.
+  - **FL+3:** the boats stay dry inside for 5 minutes, and the round one carries about 3 beetles more. The slower wall speed
+    named for a leaking boat (50 mm/s) is a choice, not a tested value.
+  - **MC+2:** the bar runs smoothly on MC-1's pins, and the handle's key fits the small gear's arrow.
+- **Notes the judges left open on the cards** (none blocks; in the last round's verdicts): MC+2, the big gear half covers
+  triangle 30 in two pictures; AC+5, page 2 should say that the arch is set up and taped before the grown-up's try, and
+  one close-up shows its loop edge-on; MS+3, a family that has cut 40 cm
+  from its 60 cm of string needs a new piece when the paper reaches into the pot (have 1 m ready), and it needs a syringe or
+  another way to measure 40 ml; FL+3, the title is close to its source lesson's title.
+- **The other 58 prepared Optional episodes:** their specs were written before any CAD existed. The triage
+  (`experiments/OPTIONAL_TRIAGE.md`) says which to build, simplify, merge or hold. Eleven of the 13 that were known to reuse
+  Core parts name wrong sizes, so check the real CAD first (`experiments/CARD_A_BRIEF.md`).
 
 ## 3. Languages
 

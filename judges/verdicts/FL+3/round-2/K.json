@@ -1,0 +1,23 @@
+{
+ "judge": "K",
+ "item": "FL+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/pdf-a4/FL+3.pdf pages 1, 2, 3 and 4 (rendered from the PDF); experiments/FL+3/cad/out/preview/beetle.png, pointed_boat.png, round_boat.png.",
+  "K5.1 met: the effect is a whole-number count. expected.md: pointed 6 (4 to 8), round 9 (7 to 12); round ahead by at least 3 in every corner, noise about 1 beetle, ratio 3.0 'clear' (exactly at the limit; a model estimate, not a bench test). Page 3 steps 4 and 5 define the end point (water comes in; the beetle that sinks the boat does not count), and page 4 states the result (about 9, not 6).",
+  "K5.2 met except polish: fits are free, worst case +0.31 mm per beetle (round) and +0.58 mm (pointed) in assembly_checks.json; page 2 has a test fit and a 5-minute float check with a reprint recovery. Bowl of 25 cm or more and about 5 cm of water leave both boats afloat (pointed boat 103 mm long, 12 mm high), so bowl brand does not matter.",
+  "Page 4 'If it doesn't work' has seven rows with visible symptoms and recoveries: early sinking, a little water inside, tipping, beetle not flat, changing count, all 12 aboard, leak when empty.",
+  "No unstated skill: page 3 says lay flat, keep level, let go, wait for still water, and lets a grown-up lay the beetle; page 2 adds holding the boat level. Insets show the 2- and 3-beetle layers. Drying between boats is in step 6.",
+  "K5.3 met: 20 min (6-8) and 30 min (9-12) on page 1, inside the 45 and 60 min caps, set-up and clean-up included (spec section 5); one short loading run per boat. The check after printing is stated as 10 minutes.",
+  "9-12 extension checked: water held about 25 g and 42 g, equal to about 6.6 and 11.1 beetles, against 6 and 9 carried; page 4 warns that a boat often carries a few fewer.",
+  "Independence: a directory listing showed the file names of round-1 verdicts; none was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/FL+3/story.md, page 4 'If it doesn't work', row 'A little water came in, but it still floats?': at the true limit a splash over the rim could also match this row and prompt a needless recount. Add: 'Near the end? Add one more beetle. If it sinks, that beetle does not count.'",
+  "content/FL+3/story.md, page 4 'If it doesn't work': no row names the symptom 'both boats carry the same, or the pointed boat wins'. Extend 'The count changes?' with: 'Both the same? Dry both boats and count both again.'"
+ ],
+ "judged_hash": "55ac193c55ae5af33049f375cb05185a0a168a49c09e8ac087caccf16da7fe3d",
+ "confidence": "med"
+}

@@ -4,21 +4,18 @@
  "round": 1,
  "score": 5,
  "evidence": [
-  "Images opened: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png.",
-  "L1, L2, L11: no adapted third-party element found. experiments/MC+2/spec.md section 11 names one concept source, CAND-126 (title and Printables URL), states that its licence is not verified and is treated as not allowed, and declares redesign-from-concept with no geometry, text or images copied. research/url_ledger.csv line 1134 holds the same URL as 'not fetched, seed, cited only'. No adaptation, so no attribution line or NOTICE.md row is due.",
-  "L3, L9: experiments/MC+2/cad/mc_plus_2.py builds bar, board and handle parametrically in build123d and imports its interfaces from the project's own MC-1 source; a text search found no import of an outside mesh or STEP file. Header and cad/print_notes.md 'Licence' state original design, Apache-2.0, for all three parts. The editable source is in the episode folder beside cad/out; the reused gears, pins and knob are named as MC-1 parts in cad/parts.json.",
-  "L3, L7: the illustrations come from the project's own scripts in content/MC+2/illustrations (CAD renders and design/style drawing code). No SVG has an embedded image, base64 data or font-face, and the PDF holds no raster image and no link. Fonts embedded in the PDF (Avenir Next, Arial Bold, Menlo, Apple Symbols) are among those disclosed in NOTICE.md 'Open point: fonts'.",
-  "L4: a text search of the .py, .md, .json and .svg files of experiments/MC+2, content/MC+2 and dist/print/MC+2 found no reference to quarantine.",
-  "L5, L6: printer brands appear only in cad/print_notes.md 'Printer compatibility', dist/print/MC+2/HOW_TO_PRINT.md and the A1 mini source URL in CAD check files; the booklet has one bare name, 'A1 mini', in the page 2 Grown-up check print paragraph. None in the title, comic, pictures or file names; no endorsement implied.",
-  "L7, L8: pages 1, 4-6, 11-14 show only Mira, Teo, Pia, Coil and Signora Ines, all with DISTINCT rows in design/STORY_BIBLE.md 8, 8.1 and 8.2 with dated provenance. The episode adds no character. Neither a comparison-set name nor a supplementary character name or catch-phrase was seen in the story text; no quotation; car, train, microscope and greenhouse on page 14 are generic drawings.",
-  "L10: repository-run item, seen only as far as the inputs show: LICENSE opens as Apache License 2.0, NOTICE.md exists and is named in the page 14 credit line. No full repository audit was made."
+  "L1/L2/L3/L11: experiments/MC+2/spec.md section 9 names one source idea (CAND-126, Printables 'Educational Gear Examples 1', URL given), says its licence is not verified and is treated as not allowed, and declares redesign from concept with no geometry, text or image copied; research/url_ledger.csv line 1134 records the same URL as 'not fetched, cited only'. No adapted element was found, so no attribution line or NOTICE.md row is owed. The A1 mini bed figures have a NOTICE.md row, and their URL is in cad/check_mesh.json.",
+  "L3/L9: experiments/MC+2/cad/mc_plus_2.py is build123d source; its header reads 'Original design, Apache-2.0' and 'no outside geometry, no outside number'. It imports only libraries, the project's tools and experiments/MC-1/cad/mc_1.py, whose header also states original design with generated involutes. No mesh is imported. cad/print_notes.md 'Licence' covers bar, board and handle; the source is tracked in git. Reused gears, pins and knob are MC-1's own parts.",
+  "L4: a search of experiments/MC+2 and content/MC+2 finds no mention of quarantine. .gitignore was read: it has no quarantine/ line; that exclusion is a repository-run item, not checked in this episode run.",
+  "L5/L6: Bambu Lab, Prusa and Creality appear only in cad/print_notes.md 'Printer compatibility' and as a source URL in the check files; 'A1 mini' in the booklet appears only in the print section of the Grown-up check (page 2). No brand in the title, build text, figures' text or file names, and no endorsement implied.",
+  "L7: story.md and all six pages read; no quotation from an outside work, no character, mascot or catch-phrase. Figures are drawn from the project's CAD by content/MC+2/illustrations/make_figs.py; no SVG has an embedded image or font, and the PDF has no raster image.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table, all rows DISTINCT with reasons, and dated provenance in 8.1. The card shows no characters, only hands.",
+  "L10 (episode scope): LICENSE is Apache-2.0 and NOTICE.md exists with third-party items and their scope; the full repository run was not done here. The PDF embeds Avenir Next, Arial and Menlo subsets, which NOTICE.md 'Open point: fonts' discloses.",
+  "Images viewed: dist/preview/MC+2/page-1.png to page-6.png; experiments/MC+2/cad/out/preview/bar.png, board.png, handle.png. No outside artwork, logo or brand seen."
  ],
  "blocking_fixes": [],
- "non_blocking": [
-  "experiments/MC+2/spec.md section 11 says research/candidates.jsonl has no URL for CAND-126, while NOTICE.md says that file holds public URLs per candidate: add the ledger URL to the CAND-126 row in a research change.",
-  "dist/print/MC+2/HOW_TO_PRINT.md (made by the pack tool): add a line 'Original design, Apache-2.0, The StemJourney contributors, see LICENSE and NOTICE.md', so that a print pack shared alone names its licence."
- ],
- "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "non_blocking": [],
+ "judged_hash": "5016b9b974de21d539691c129f732ac4d06a85121c5d789c7a459c67b299b87b",
  "confidence": "high",
  "checklist": [
   {

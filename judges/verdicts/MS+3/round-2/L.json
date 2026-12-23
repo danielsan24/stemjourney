@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "MS+3",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1/L2: nothing is adapted. experiments/MS+3/spec.md section 11 declares a redesign from concept (CAND-471): no geometry, text, picture or number copied; front matter licence_provenance: redesign-from-concept. No NOTICE.md adaptation row or change notice is therefore needed; NOTICE.md 'Third-party references that are citations only' covers this case.",
+  "L3/L11: both CAND-471 pages are cited by URL only, with their licence status stated (How to Smile page: Exploratorium 2009, all rights reserved; TeachEngineering page: licence not stated in the record) and the conclusion that neither is an allowed inbound licence. Both URLs are in research/url_ledger.csv (rows 790 and 1022, HTTP 200, read). No fair-use fallback is used. The sources themselves were not re-fetched by this judge: the statement that nothing was copied rests on the spec, the CAD source and the project-specific content.",
+  "L4: a text search of experiments/MS+3 (cad/out excluded) and content/MS+3 found no reference to quarantine.",
+  "L5/L6: company names appear only in cad/print_notes.md (stock printer profiles) and as a source URL in cad/check_mesh.json. The booklet's only product reference is 'a small printer such as the A1 mini' in the print section of page 2, factual and without endorsement. No brand in the title, steps, figures or file names; the home items are generic (tennis ball, yoghurt pot, syringe).",
+  "L7: viewed dist/preview/MS+3/page-1.png to page-6.png as images: hero, parts, preparation, step, guess, answer and science pictures show the project's own hanger and pointer plus plain household things; no logo, mascot, character, quotation or foreign panel. content/MS+3/illustrations/make_figs.py draws them from the CAD with tools/cadfig.py; no <image> element or base64 data was found in the SVGs, and the PDF holds no raster image.",
+  "L8: the card has no characters. design/STORY_BIBLE.md section 8 has the distinctiveness table against design/comparison_set.md; the rows read are DISTINCT with a reason, and nothing in this card touches it.",
+  "L9: experiments/MS+3/cad/ms_plus_3.py is the editable build123d source, headed 'Original design, Apache-2.0 ... No outside geometry'; cad/print_notes.md 'Licence' covers both parts. Meshes hanger and pointer (.stl, .3mf) are built from it. Viewed cad/out/preview/hanger.png and pointer.png: a plain slotted plate and a double hook with two tips, matching the source.",
+  "L10 is a repository-run item; as far as the inputs show, LICENSE is the Apache-2.0 text and NOTICE.md exists and states the scope of third-party items.",
+  "Independence: a folder listing showed the file names of round-1 verdicts; none was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "NOTICE.md, 'Open point: fonts': the PDF of this card embeds subsets of Avenir Next, Arial Bold and Menlo, the system fonts already disclosed there for the whole project. No change to this card."
+ ],
+ "judged_hash": "0a3981178dbb8a44481fed208978431fa4004c47eac56516cfcec5490cc95e05",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

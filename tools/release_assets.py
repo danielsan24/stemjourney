@@ -108,6 +108,33 @@ def core_episodes():
     return out
 
 
+def asset_id(ep):
+    """the id inside a download name: an asset name holds no '+' (ASSET_NAME), so MC+2 is written MC-plus-2"""
+    return ep.replace("+", "-plus-")
+
+
+def extra_episodes():
+    """[(id, title)] of the activity cards the site offers: the passed Optional episodes (tools/site/collect.py)"""
+    d = json.loads((ROOT / "site-src" / "episodes.json").read_text(encoding="utf-8"))
+    return [(e["id"], e["title"]) for e in d.get("extras", [])]
+
+
+EXTRAS_README = """StemJourney extras: short activity cards
+
+Each folder holds one small experiment: the card (a PDF of 4 to 6 pages, in English) and its 3D files.
+
+1. Open the card and read its Grown-up check first.
+2. Printer plate of 22 cm or more: print the files in print/bed_220mm.
+   Smaller plate, such as 18 cm: print the files in print/bed_180mm.
+   Print the files named plate_1, plate_2 and so on. The folder single_parts is only for a part that broke or got lost.
+3. Some cards need their own slicer settings, for example 100 % infill. The card and print/HOW_TO_PRINT.md name them.
+   Set them before you slice.
+4. fit_variants.3mf, where there is one, holds tighter or looser parts. Print it only if the card's test fit asks for it.
+
+Nobody has reported building these yet. They are sliced, and their hours and grams are computer estimates.
+"""
+
+
 def status_cells():
     """{(episode, locale): stage word} from locales/STATUS.md."""
     cells = {}
@@ -431,6 +458,26 @@ def build_plan(dist: Path, allow_missing: bool):
                          f"{ep} print files for a {'220 mm or larger' if bed == 'bed220' else '180 mm'} bed: its plates, "
                          f"the single parts (small, for a part that breaks), HOW_TO_PRINT.md, and a plain-language read-me in five languages")
 
+    # the extras (Optional episodes): a card in English, the two print zips, one bundle of everything
+    ents = []
+    for ep, title in extra_episodes():
+        a = asset_id(ep)
+        plan.add_file(f"{a}-card-en.pdf", f"pdf-a4/{ep}.pdf", "card", ep, "en", None, f"{ep} activity card (an extra, English, A4)")
+        folder = f"stemjourney-extras-en/{a}-{slug(title)}/"
+        b = plan.need(f"pdf-a4/{ep}.pdf", "card")
+        if b:
+            ents.append((f"{folder}{a}-card-en.pdf", b))
+        for bed in BEDS:
+            pe = print_entries(plan, ep, bed, f"{a}/", ["en"])
+            plan.add_zip(f"{a}-print-{bed}.zip", pe, "print", ep, None, bed,
+                         f"{ep} print files for a {'220 mm or larger' if bed == 'bed220' else '180 mm'} bed: its plates, the single parts, "
+                         "HOW_TO_PRINT.md and a plain-language read-me in English")
+            have = {n for n, _ in ents}
+            ents += [(n, s) for n, s in ((folder + "print/" + arc[len(a) + 1:], s) for arc, s in pe) if n not in have and not n.endswith("/README-en.txt")]
+    if ents:
+        ents.append(("stemjourney-extras-en/README-en.txt", EXTRAS_README.encode("utf-8")))
+        plan.add_zip("stemjourney-extras-en.zip", ents, "bundle", None, "en", "any", f"All {len(extra_episodes())} extras (activity cards, English) with the print files for both bed sizes")
+
     for loc in LOCALES:
         ids = off[loc]
         # booklets
@@ -541,6 +588,7 @@ def write_outputs(out: Path, assets, version, scan: Scanner, off, missing, check
           "## Episodes offered per edition", ""]
     for loc in LOCALES:
         md.append(f"- {loc} ({LABEL[loc]}): {len(off[loc])} of 36")
+    md.append(f"- Extras (activity cards, English only): {', '.join(e for e, _ in extra_episodes()) or 'none'}. In a file name `MC+2` is written `MC-plus-2`.")
     md += ["", "A locale offers an episode only when its locales/STATUS.md cell says passed.", "",
            "## Rules", "",
            "- Names use ASCII letters, digits, `-` and `.` only and carry no version.",

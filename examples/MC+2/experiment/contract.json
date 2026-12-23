@@ -1,0 +1,1194 @@
+{
+ "item": "MC+2",
+ "title": "Turn It, Slide It",
+ "station": null,
+ "next_station": 3,
+ "panels": 20,
+ "contract_note": "Stage 1. Optional side-quest: no station number (tools/ids.py station_no has none for a '+' id), so station is null and next_station is the next Core station after its branch MC-1 (MC-2, 3). The child marks the small dot MC+2 above station 2 (the map has five dots there). English only. Changes from the prepared spec: spec.md section 16. Stage 2C changes: the stage notes",
+ "stage1_fit": "Pages: 14 (page ladder: adult 416.0 mm, instructions 893.1 mm); SKELETON OK on pages 2, 3, 7-10",
+ "concept": "A gear whose teeth touch a straight toothed bar turns round-and-round motion into straight-line motion, and the bar slides the same distance for every whole turn of the same gear.",
+ "variable": "6-8: which hole the small gear sits in (touching the bar or not); 9-12: how many teeth go past (gear and turns)",
+ "explorers_question": "How far does the bar slide when the gear turns once?",
+ "answer": {
+  "statement": "One whole turn of the small gear slides the bar about 94 mm, a little past its mark 3; half a turn of the big gear slides it the same distance, because the same 15 teeth go past; a whole turn of the big gear does not fit: the bar stops at 120 mm.",
+  "tokens": [
+   "(?i)\\b9[345](\\.\\d+)? ?mm\\b",
+   "(?i)\\bpast (its )?(mark )?(3|three)\\b",
+   "(?i)\\b(3|three) snail-lengths and a (bit|little)\\b",
+   "(?i)\\b188(\\.\\d)? ?mm\\b",
+   "(?i)\\bsame (15|fifteen) teeth\\b",
+   "(?i)\\bas far as the gear is round\\b",
+   "(?i)\\bstop(s|ped) at (mark 4|120)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bteeth (push|pass|hand)",
+   "(?i)\\btooth (by|after) tooth\\b",
+   "(?i)\\bone tooth\\b[^.]{0,30}\\b(for|pushes)\\b",
+   "(?i)\\bhand(s|ed|ing)? over\\b",
+   "(?i)\\bteeth go(es)? past\\b"
+  ],
+  "symbols": [
+   "answer",
+   "bar-after",
+   "slide-end",
+   "fifteen-teeth"
+  ],
+  "reveal_page": 11,
+  "instruction_pages_may_show": "every build state with the bar at 0 (steps 1 to 3: 34 mm short of it, before any gear is in the picture, so that step 4 has something to slide); the knob being turned (curved arrow) with the bar's marks at the pointer hidden or cropped; page 9 half a turn of the big gear without the reading; the bar never drawn at mark 3 or 4 beside the pointer; hole 15 never drawn as the right choice before the help row"
+ },
+ "story_need": {
+  "problem": "The old tool cupboard in the Hum Room is shut: the gear behind its knob is broken. The knob turns only once and then stops. The hidden bolt is a toothed bar like the children's. It must slide more than 2 and less than 4 snail-lengths: too little and the door stays shut, too far and the bolt jams. The plate behind the knob's cover has two holes for the knob's rod, one near the bolt and one farther away, so either gear can reach the bolt. Which gear goes in, the small one or the big one?",
+  "resolved_by": "one turn of the small gear slides the bar more than 2 and less than 4 snail-lengths, so the small gear goes in the cupboard (9-12: the big gear would need 188 mm and jams at the end)",
+  "resolution_page": 12,
+  "resolution_regex": "(?i)small gear[\\s\\S]{0,160}(cupboard|bolt)|(cupboard|bolt)[\\s\\S]{0,160}small gear",
+  "setups": [
+   {
+    "id": "cupboard",
+    "regex": "(?i)cupboard",
+    "page": 4
+   },
+   {
+    "id": "knob_once",
+    "regex": "(?i)knob[^.!?]{0,30}\\bonce\\b",
+    "page": 4
+   },
+   {
+    "id": "bolt_window",
+    "regex": "(?i)more than (2|two)[\\s\\S]{0,60}less than (4|four)",
+    "page": 4
+   },
+   {
+    "id": "snail_length",
+    "regex": "(?i)snail-length[^.!?]{0,30}(3 cm|30 mm)",
+    "page": 5
+   }
+  ]
+ },
+ "guesses": [
+  {
+   "who": "teo",
+   "guess": "A little bit. The gear is so small.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)little bit[\\s\\S]{0,40}gear is so small"
+  },
+  {
+   "who": "mira",
+   "guess": "60 mm. The gear is about 30 mm wide: over and back.",
+   "right": false,
+   "page": 6,
+   "regex": "(?i)60 mm[\\s\\S]{0,60}over and back"
+  },
+  {
+   "who": "pia",
+   "guess": "What if it goes really far? The bar is so long.",
+   "right": true,
+   "page": 6,
+   "regex": "(?i)really far[\\s\\S]{0,40}bar is so long"
+  }
+ ],
+ "recall": {
+  "sentence": "At the gear station, two gears that touch turned opposite ways.",
+  "regex": "(?i)two gears that touch turned opposite ways"
+ },
+ "parts": [
+  {
+   "id": "board",
+   "name": "board",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "note": "as built (stage 2A): the two guide holes are D-shaped; a guide pin goes in only with the flat side of its head towards the pointer. Holes 15 and 30 are round",
+   "inspect_what": "board round its holes"
+  },
+  {
+   "id": "bar",
+   "name": "bar",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "inspect_what": "bar's teeth",
+   "note": "module-2 toothed bar with the slot; its scale is printed on it"
+  },
+  {
+   "id": "handle",
+   "name": "handle",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "inspect_what": "handle's key",
+   "note": "turns the small gear, which has no knob hole"
+  },
+  {
+   "id": "gear15",
+   "name": "small gear",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": "MC-1",
+   "inspect_what": "gears' teeth",
+   "note": "not reprinted: MC-1 out/gear15"
+  },
+  {
+   "id": "gear30",
+   "name": "big gear",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": "MC-1",
+   "inspect_what": "gears' teeth",
+   "note": "not reprinted: MC-1 out/gear30; 9-12"
+  },
+  {
+   "id": "pin_M",
+   "name": "pin",
+   "qty": 3,
+   "role": "pin",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": "MC-1",
+   "inspect_what": "split tips",
+   "note": "not reprinted: two guide pins through the bar's slot, one gear pin; use the size that fitted in MC-1"
+  },
+  {
+   "id": "crank",
+   "name": "knob",
+   "qty": 1,
+   "role": "knob",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": "MC-1",
+   "inspect_what": "knob's peg",
+   "note": "not reprinted: MC-1 out/crank"
+  }
+ ],
+ "variants": [
+  {
+   "id": "pin_S",
+   "name": "S pin",
+   "for": "bar or gear stiff on a pin (an MC-1 part)",
+   "fix_regex": "(?i)S pins?\\b"
+  },
+  {
+   "id": "pin_L",
+   "name": "L pin",
+   "for": "pin loose in the board (an MC-1 part)",
+   "fix_regex": "(?i)L pins?\\b"
+  }
+ ],
+ "home": {
+  "needed": [],
+  "nice": [
+   {
+    "item": "pencil",
+    "why": "write the Logbook"
+   },
+   {
+    "item": "ruler",
+    "why": "check the marks"
+   },
+   {
+    "item": "tape",
+    "why": "loose knob peg"
+   },
+   {
+    "item": "journey map",
+    "why": "mark the dot"
+   },
+   {
+    "item": "coloured pencils or markers",
+    "why": "map, last page, marks of one-colour prints"
+   },
+   {
+    "item": "yoghurt pot with cling film",
+    "why": "keeps the parts"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "slide_small_1",
+   "what": "slide of the bar, small gear in hole 15, one turn from the 0 stop",
+   "unit": "mm",
+   "planned": 94.2,
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)hole 15, one turn: the bar slides about (\\d+) mm",
+   "page": 3
+  },
+  {
+   "id": "slide_big_half",
+   "what": "slide, big gear in hole 30, half a turn",
+   "unit": "mm",
+   "planned": 94.2,
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)half a turn: about (\\d+) mm",
+   "page": 3
+  },
+  {
+   "id": "slide_stop",
+   "what": "slide from the 0 stop to the end stop",
+   "unit": "mm",
+   "planned": 120.0,
+   "tolerance": 1.0,
+   "booklet_regex": "(?i)reaches its end at (\\d+) mm",
+   "page": 3
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "wrong_hole",
+   "symptom": "the gear turns and the bar stays still (planned productive failure: small gear in hole 30)",
+   "recovery": "look at what the gear touches; pin out, bar to 0, use the other hole",
+   "fix_regex": "(?i)bar stays still\\?[\\s\\S]{0,320}other hole"
+  },
+  {
+   "id": "no_drop",
+   "symptom": "the gear won't drop down onto the board",
+   "recovery": "bar to 0, arrow at the triangle; teeth on teeth: do not push, turn the gear a tiny bit until it drops in, then push the pin; the big gear only fits hole 30",
+   "fix_regex": "(?i)gear won't drop down\\?[\\s\\S]{0,120}do not push[\\s\\S]{0,140}drops in[\\s\\S]{0,60}hole 30"
+  },
+  {
+   "id": "one_way",
+   "symptom": "the knob turns only one way",
+   "recovery": "the bar is at its end: turn the other way",
+   "fix_regex": "(?i)only one way\\?[\\s\\S]{0,60}other way"
+  },
+  {
+   "id": "end_stop",
+   "symptom": "the bar stops before the big gear's turn is done (9-12 planned surprise)",
+   "recovery": "stop turning; write where it stopped",
+   "fix_regex": "(?i)before the big gear's turn is done\\?[\\s\\S]{0,60}real result"
+  },
+  {
+   "id": "handle_off",
+   "symptom": "the handle lifts off",
+   "recovery": "key back in the arrow, press lightly",
+   "fix_regex": "(?i)handle lifts off\\?[\\s\\S]{0,60}key back"
+  },
+  {
+   "id": "knob_out",
+   "symptom": "the knob falls out",
+   "recovery": "put it back; one turn of tape round the peg",
+   "fix_regex": "(?i)knob falls out\\?[\\s\\S]{0,80}one turn of tape"
+  },
+  {
+   "id": "stiff",
+   "symptom": "bar or gear stiff",
+   "recovery": "S pins",
+   "fix_regex": "(?i)stiff\\?[\\s\\S]{0,40}S pins"
+  },
+  {
+   "id": "loose",
+   "symptom": "a pin wobbles or lifts out",
+   "recovery": "L pins",
+   "fix_regex": "(?i)wobbles or lifts out\\?[\\s\\S]{0,40}L pins"
+  },
+  {
+   "id": "varies",
+   "symptom": "the mark is a bit different each time",
+   "recovery": "start at 0, stop with the arrow on its triangle, turn slowly",
+   "fix_regex": "(?i)different each time\\?[\\s\\S]{0,100}triangle"
+  },
+  {
+   "id": "crack",
+   "symptom": "something cracks, or the bar jams hard",
+   "recovery": "stop, hands off, tell the grown-up",
+   "fix_regex": "(?i)jams hard\\?[\\s\\S]{0,60}hands off"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 2,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 2,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit[^.]*right after printing",
+   "why": "K/N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "set_up_clear",
+   "page": 3,
+   "regex": "(?i)40 cm clear from side to side",
+   "why": "K: the bar slides out past the board"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)stay with the child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[\\s\\S]{0,220}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "pinch",
+   "page": 3,
+   "regex": "(?i)pinch point:[\\s\\S]{0,140}the child turns by the knob, slowly\\. fingers stay off the teeth and out of the slot",
+   "why": "F15, GUIDANCE 7.1 small parts and tools"
+  },
+  {
+   "id": "never_force",
+   "page": 3,
+   "regex": "(?i)when the bar stops, stop turning: never force it",
+   "why": "F"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "regex": "(?i)every part is 30 mm or longer",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*bar)(?=[^.]*gears)(?=[^.]*pins)(?=[^.]*handle)(?=[^.]*knob)(?=[^.]*board round its holes)",
+   "why": "F/N, GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin the small piece straight away and reprint the part",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*bar)(?=[^.]*gear)(?=[^.]*pin)(?=[^.]*handle)(?=[^.]*knob)(?=[^.]*board)",
+   "why": "F17, LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)younger children in the house \\(under 3\\)(?=[^.]*snapped tooth)(?=[^.]*pins)(?=[^.]*out of their reach)",
+   "why": "F13"
+  },
+  {
+   "id": "story_hazard",
+   "page": 3,
+   "regex": "(?i)nobody puts fingers or tools into a real lock, bolt or door",
+   "why": "F17, GUIDANCE 7.3"
+  },
+  {
+   "id": "expect",
+   "page": 3,
+   "regex": "(?i)what to expect \\(model estimates\\)",
+   "why": "K"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)clean-up[\\s\\S]{0,240}broken bits go in the bin",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don't tell",
+   "why": "G/N"
+  },
+  {
+   "id": "recall",
+   "page": 5,
+   "regex": "(?i)two gears that touch turned opposite ways",
+   "why": "H"
+  },
+  {
+   "id": "guess_first",
+   "page": 6,
+   "regex": "(?i)guess first",
+   "why": "G"
+  },
+  {
+   "id": "turn_safe_p7",
+   "page": 7,
+   "regex": "(?i)turn by the knob, slowly\\. fingers stay off the teeth and out of the slot",
+   "why": "12a repeat"
+  },
+  {
+   "id": "turn_safe_p8",
+   "page": 8,
+   "regex": "(?i)turn by the knob, slowly\\. fingers stay off the teeth and out of the slot",
+   "why": "12a repeat"
+  },
+  {
+   "id": "turn_safe_p9",
+   "page": 9,
+   "regex": "(?i)turn by the knob, slowly\\. fingers stay off the teeth and out of the slot",
+   "why": "12a repeat"
+  },
+  {
+   "id": "never_force_p9",
+   "page": 9,
+   "regex": "(?i)when the bar stops, stop turning: never force it",
+   "why": "12a repeat"
+  },
+  {
+   "id": "gear_first",
+   "page": 7,
+   "regex": "(?i)gear first, then the board",
+   "why": "K: the pin head is wider than the bore"
+  },
+  {
+   "id": "hard_to_push",
+   "page": 7,
+   "regex": "(?i)hard to push\\?",
+   "why": "R: adult alternative"
+  },
+  {
+   "id": "hard_to_turn",
+   "page": 8,
+   "regex": "(?i)hard to turn\\?",
+   "why": "R: adult alternative"
+  },
+  {
+   "id": "help_p8",
+   "page": 8,
+   "regex": "(?i)help for steps 7 to 14",
+   "why": "K"
+  },
+  {
+   "id": "new_part_p8",
+   "page": 8,
+   "regex": "(?i)a new part is printed before the next session",
+   "why": "12a repeat"
+  },
+  {
+   "id": "compare_guess",
+   "page": 10,
+   "regex": "(?i)my guess was:",
+   "why": "G"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 10,
+   "regex": "(?i)if it doesn't work",
+   "why": "K"
+  },
+  {
+   "id": "real_result",
+   "page": 10,
+   "regex": "(?i)every number is a real result",
+   "why": "G"
+  },
+  {
+   "id": "stop_here",
+   "page": 10,
+   "regex": "(?i)stop here! turn the page only after your last try",
+   "why": "C"
+  },
+  {
+   "id": "show_someone",
+   "page": 13,
+   "regex": "(?i)show (it to )?someone",
+   "why": "GUIDANCE 3.1"
+  },
+  {
+   "id": "mark_map",
+   "page": 13,
+   "regex": "(?i)small dot MC\\+2 above station 2",
+   "why": "map: an Optional episode has a 12 mm dot, no circle"
+  },
+  {
+   "id": "hold_board",
+   "page": 3,
+   "regex": "(?i)hold the board flat while the child pushes or pulls a pin and all the time the child turns the knob",
+   "why": "F15/F17: 0.5 N at the knob tips the unheld board"
+  },
+  {
+   "id": "hold_board_where",
+   "page": 3,
+   "regex": "(?i)hold the board\\W* at its back edge, by triangle 30, clear of the gear and the bar",
+   "why": "F15"
+  },
+  {
+   "id": "flat_side_p2",
+   "page": 2,
+   "regex": "(?i)flat side of each pin's head towards the pointer",
+   "why": "K: D-shaped guide holes"
+  },
+  {
+   "id": "pointer_near_p7",
+   "page": 7,
+   "regex": "(?i)turn the board so its pointer is nearest you",
+   "why": "K"
+  },
+  {
+   "id": "flat_side_p7",
+   "page": 7,
+   "regex": "(?i)flat side towards you",
+   "why": "K: D-shaped guide holes"
+  },
+  {
+   "id": "which_hole",
+   "page": 7,
+   "regex": "(?i)each triangle points at its own hole",
+   "why": "K: the numbers are beside the triangles"
+  },
+  {
+   "id": "cannot_do_p8",
+   "page": 8,
+   "regex": "(?i)still hard\\?\\W* a grown-up does that step",
+   "why": "R"
+  },
+  {
+   "id": "hold_board_p8",
+   "page": 8,
+   "regex": "(?i)holds the board flat at its back edge while you turn",
+   "why": "F15 repeat"
+  },
+  {
+   "id": "hold_board_p9",
+   "page": 9,
+   "regex": "(?i)holds the board flat at its back edge while you turn",
+   "why": "F15 repeat"
+  },
+  {
+   "id": "hold_board_p10",
+   "page": 10,
+   "regex": "(?i)holds the board flat at its back edge while you turn",
+   "why": "F15 repeat"
+  },
+  {
+   "id": "hold_board_p13",
+   "page": 13,
+   "regex": "(?i)holds the board flat at its back edge while you turn",
+   "why": "F15 repeat"
+  },
+  {
+   "id": "turn_safe_p10",
+   "page": 10,
+   "regex": "(?i)turn by the knob, slowly\\. fingers stay off the teeth and out of the slot",
+   "why": "12a repeat"
+  },
+  {
+   "id": "turn_safe_p13",
+   "page": 13,
+   "regex": "(?i)turn by the knob, slowly\\. fingers stay off the teeth and out of the slot",
+   "why": "12a repeat"
+  },
+  {
+   "id": "never_force_p8",
+   "page": 8,
+   "regex": "(?i)when the bar stops, stop turning: never force it",
+   "why": "12a repeat"
+  },
+  {
+   "id": "never_force_p10",
+   "page": 10,
+   "regex": "(?i)when the bar stops, stop turning: never force it",
+   "why": "12a repeat"
+  },
+  {
+   "id": "never_force_p13",
+   "page": 13,
+   "regex": "(?i)when the bar stops, stop turning: never force it",
+   "why": "12a repeat"
+  },
+  {
+   "id": "row1_own_guess_p9",
+   "page": 9,
+   "regex": "(?i)write your guess from before you built[\\s\\S]{0,60}before you turn",
+   "why": "G r1: no guess after its result; the middle of three is first taught in FL-1, step 14 repeats the turn"
+  },
+  {
+   "id": "read_example_p9",
+   "page": 9,
+   "regex": "(?i)two short marks past 1 is 40 mm",
+   "why": "G/K: one worked reading, not the answer"
+  },
+  {
+   "id": "tip_board_p9",
+   "page": 9,
+   "regex": "(?i)a grown-up tips the board up for step 16",
+   "why": "K/F: the tail tips are under the board"
+  },
+  {
+   "id": "inspect_p13",
+   "page": 13,
+   "regex": "(?i)check before every session(?=[^.]*board round its holes)",
+   "why": "A: Try this too is its own session"
+  },
+  {
+   "id": "stop_p13",
+   "page": 13,
+   "regex": "(?i)stop if(?=[^.]*bar)(?=[^.]*board)",
+   "why": "A"
+  },
+  {
+   "id": "teeth_on_teeth_p2",
+   "page": 2,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "teeth_on_teeth_p8",
+   "page": 8,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "teeth_on_teeth_p9",
+   "page": 9,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "teeth_on_teeth_p10",
+   "page": 10,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "teeth_on_teeth_p13",
+   "page": 13,
+   "regex": "(?i)do not push[\\s\\S]{0,80}turn (it|the gear) a tiny bit[\\s\\S]{0,40}drops in[\\s\\S]{0,20}then push the pin",
+   "why": "K r1: the gear drops between the bar's teeth only within about 1 degree"
+  },
+  {
+   "id": "single_parts_p2",
+   "page": 2,
+   "regex": "(?i)gear15 ×1, gear30 ×1, crank \\(the knob\\) ×1, pin_M ×3",
+   "why": "N r1"
+  },
+  {
+   "id": "which_hole_ask_p3",
+   "page": 3,
+   "regex": "(?i)do not say which hole works[\\s\\S]{0,120}what would happen in hole 30",
+   "why": "N r1"
+  },
+  {
+   "id": "under3_table_p3",
+   "page": 3,
+   "regex": "(?i)stay away from the table while the loose pins and knob are out",
+   "why": "F r1"
+  },
+  {
+   "id": "hold_push_p7",
+   "page": 7,
+   "regex": "(?i)holds the board flat while you push a pin\\. no hand under the hole",
+   "why": "F r1"
+  },
+  {
+   "id": "cer_example_p10",
+   "page": 10,
+   "regex": "(?i)mira's example\\.[\\s\\S]{0,20}claim:[\\s\\S]{0,80}evidence:[\\s\\S]{0,80}reasoning:",
+   "why": "G r1"
+  },
+  {
+   "id": "compare_pair_p10",
+   "page": 10,
+   "regex": "(?i)compare small gear, 1 turn, with big gear, ½ turn",
+   "why": "E/G/M r1"
+  },
+  {
+   "id": "own_number_p13",
+   "page": 13,
+   "regex": "(?i)write your own number",
+   "why": "H r1"
+  },
+  {
+   "id": "map_easier_p13",
+   "page": 13,
+   "regex": "(?i)or draw one arrow, or say it and a grown-up draws",
+   "why": "R r2"
+  },
+  {
+   "id": "same_turn_small_p13",
+   "page": 13,
+   "regex": "(?i)small gear touching\\? one turn from 0 always",
+   "why": "M r2"
+  },
+  {
+   "id": "big_until_stop_p10",
+   "page": 10,
+   "regex": "(?i)big gear, ½ turn: _+ mm; until it stops: _+ mm",
+   "why": "M/G r2"
+  },
+  {
+   "id": "small_out_first_p3",
+   "page": 3,
+   "regex": "(?i)squeeze the gear pin's tail tips under the board and pull it out\\. test the same with the big gear",
+   "why": "N/K r2"
+  },
+  {
+   "id": "row1_hole_p9",
+   "page": 9,
+   "regex": "(?i)small, back in hole 15",
+   "why": "K r2"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "page_plan": {
+  "1": {
+   "required": [
+    "cover: the shut cupboard, its knob, the three children, the bar and small gear on the bench; bar at 0, no reading",
+    "Explorer's Question"
+   ],
+   "optional": []
+  },
+  "2": {
+   "required": [
+    "whoswho",
+    "bom (part tiles)",
+    "needed",
+    "nice",
+    "sizes",
+    "grownup: plan, print, test fit"
+   ],
+   "optional": [
+    "one colour only (priority 1)"
+   ]
+  },
+  "3": {
+   "required": [
+    "set-up",
+    "supervision + who does what",
+    "pinch point",
+    "part size",
+    "inspect + stop if + bin",
+    "younger children",
+    "story-world hazard",
+    "what to expect",
+    "clean_up",
+    "ask_dont_tell"
+   ],
+   "optional": []
+  },
+  "4": {
+   "required": [
+    "hook: the shut cupboard, its broken gear",
+    "the knob turns only once, then stops",
+    "the bolt must slide more than 2 and less than 4 snail-lengths",
+    "Explorer's Question"
+   ],
+   "optional": []
+  },
+  "5": {
+   "required": [
+    "recall",
+    "what a snail-length is (3 cm)",
+    "names spoken",
+    "Teo pushes the bar before anyone has guessed (no gear on the board); bar back to 0"
+   ],
+   "optional": []
+  },
+  "6": {
+   "required": [
+    "three guesses with surface reasons",
+    "Guess first! box (A, B, C pictures; 9-12 number and reason)"
+   ],
+   "optional": []
+  },
+  "7": {
+   "required": [
+    "turn_safe",
+    "parts strip",
+    "build steps 1-6",
+    "gear first",
+    "hard to push",
+    "pointer nearest the reader",
+    "guide pins: flat side towards the pointer",
+    "which hole is which"
+   ],
+   "optional": []
+  },
+  "8": {
+   "required": [
+    "turn_safe",
+    "try it steps 7-14",
+    "hard to turn",
+    "help box",
+    "grown-up holds the board flat at its back edge while the child turns",
+    "clockwise"
+   ],
+   "optional": []
+  },
+  "9": {
+   "required": [
+    "turn_safe",
+    "9-12 steps 15-22",
+    "how to read the bar",
+    "never force it",
+    "table with my choice",
+    "grown-up holds the board flat at its back edge while the child turns",
+    "clockwise"
+   ],
+   "optional": []
+  },
+  "10": {
+   "required": [
+    "guess again (tick)",
+    "draw the pointer",
+    "Logbook CER",
+    "if it doesn't work",
+    "stop here",
+    "turn_safe"
+   ],
+   "optional": []
+  },
+  "11": {
+   "required": [
+    "Pia's small gear in hole 30: nothing slides",
+    "the right hole; the answer",
+    "Mira keeps her 60",
+    "why it works"
+   ],
+   "optional": []
+  },
+  "12": {
+   "required": [
+    "Story Return: the small gear goes in the cupboard; the door opens",
+    "the microscope stand inside: knob round, tube straight",
+    "Next Pull"
+   ],
+   "optional": []
+  },
+  "13": {
+   "required": [
+    "mark the small dot MC+2 above station 2",
+    "the science",
+    "two Try this too bubbles",
+    "show someone",
+    "how to build it again, with its safety, check and Stop lines"
+   ],
+   "optional": []
+  },
+  "14": {
+   "required": [
+    "four everyday tiles",
+    "activity type F: finish the drawing (the missing teeth of a sliding gate's bar), courtyard gate scene"
+   ],
+   "optional": []
+  }
+ },
+ "depends_on": [
+  {
+   "quantity": "bar tooth pitch pi x 2 = 6.28 mm",
+   "used_in": [
+    "page 9 table text",
+    "page 3 what to expect"
+   ]
+  },
+  {
+   "quantity": "end-stop travel 120 mm (slot 153, guide pins 25 apart, pin 8.0)",
+   "used_in": [
+    "page 3 what to expect",
+    "page 9 row 3",
+    "page 11-12 comic"
+   ]
+  },
+  {
+   "quantity": "bar marks: number every 30 mm (0-4), short mark every 5 mm",
+   "used_in": [
+    "page 9 text",
+    "page 10 empty bar strip",
+    "pages 6 and 11"
+   ]
+  },
+  {
+   "quantity": "hole labels 15 and 30, triangle angles 150 and 90 degrees",
+   "used_in": [
+    "page 7 steps 1 and 6",
+    "page 8 step 7",
+    "page 9 steps 19-20"
+   ]
+  },
+  {
+   "quantity": "bar length 163.4 mm and travel (sweep 283.4 mm)",
+   "used_in": [
+    "page 2 needed row",
+    "page 3 set-up"
+   ]
+  },
+  {
+   "quantity": "guide pins: flat side of the head towards the pointer (D-shaped guide holes, stage 2A)",
+   "used_in": [
+    "page 7 steps 2-3 (text and picture)",
+    "page 2 test fit"
+   ]
+  },
+  {
+   "quantity": "turning direction: clockwise seen from above; the bar slides to the reader's left; at 0 it sticks out to the right",
+   "used_in": [
+    "page 7 step 4",
+    "page 8 steps 11-13",
+    "page 9 step 22"
+   ]
+  },
+  {
+   "quantity": "grams and hours",
+   "used_in": [
+    "page 2 plan",
+    "page 1 facts",
+    "premise.md header"
+   ]
+  }
+ ],
+ "glossary": {
+  "bar": [
+   "rack",
+   "rail",
+   "stick"
+  ],
+  "handle": [
+   "crank",
+   "lever"
+  ],
+  "knob": [
+   "button",
+   "dial"
+  ],
+  "triangle": [
+   "start mark",
+   "start line"
+  ],
+  "pointer": [
+   "needle"
+  ],
+  "hole 15 / hole 30": [
+   "wrong hole",
+   "right hole"
+  ],
+  "small gear / big gear": [
+   "pinion",
+   "cog"
+  ],
+  "slide": [
+   "glide",
+   "shoot"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any first-layer lip"
+  },
+  {
+   "id": "test_fit_pins",
+   "when": "right after printing",
+   "regex": "(?i)push two pins through the bar's slot"
+  },
+  {
+   "id": "test_fit_mesh",
+   "when": "right after printing",
+   "regex": "(?i)one turn of the handle slides the bar smoothly"
+  },
+  {
+   "id": "test_fit_big",
+   "when": "right after printing",
+   "regex": "(?i)same with the big gear in hole 30"
+  },
+  {
+   "id": "take_apart",
+   "when": "right after printing",
+   "regex": "(?i)take everything apart: the child builds it"
+  },
+  {
+   "id": "one_colour",
+   "when": "right after printing",
+   "regex": "(?i)one colour only\\?"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)flat indoor table"
+  },
+  {
+   "id": "must_do",
+   "when": "the day itself",
+   "regex": "(?i)essential: up to page 13, except try this too"
+  },
+  {
+   "id": "pause_point",
+   "when": "the day itself",
+   "regex": "(?i)pause\\? after step 6"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)squeeze each pin's tail tips under the board"
+  },
+  {
+   "id": "keep_parts",
+   "when": "clean-up",
+   "regex": "(?i)back with the gear station's parts"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "push",
+   "text": "Each gear tooth pushes one bar tooth along. The slot and pins keep the bar straight.",
+   "true_for": [
+    "small gear, hole 15",
+    "big gear, hole 30"
+   ],
+   "false_for": [
+    "small gear, hole 30"
+   ]
+  },
+  {
+   "id": "same_turn",
+   "text": "Small gear touching? One turn from 0 always slides the bar equally far.",
+   "true_for": [
+    "small gear, hole 15"
+   ],
+   "false_for": [
+    "small gear, hole 30",
+    "big gear, hole 30"
+   ]
+  },
+  {
+   "id": "teeth_912",
+   "text": "Count the teeth that go past. Multiply by 6.28 mm: 15 × 6.28 mm is about 94 mm.",
+   "true_for": [
+    "small gear, 1 turn",
+    "big gear, half a turn"
+   ],
+   "false_for": [
+    "big gear, 1 turn (30 teeth would need 188 mm; the bar ends at 120 mm)"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 7 steps 2-3 and page 8 step 8",
+   "part": "pin pushed into the board",
+   "load_off_by": "child",
+   "hands_away": "no hand under the hole while a pin is pushed",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 8 step 11, page 9 row 1 and step 22, page 13 Try this too",
+   "part": "gear meeting the bar",
+   "load_off_by": "child lets go of the knob; nothing is stored",
+   "hands_away": "all fingers off the teeth, the bar and the slot while the knob turns; the grown-up holds the board flat at its back edge, clear of the gear and the bar",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 8 help row 1 and page 9 step 16",
+   "part": "pin pulled out",
+   "load_off_by": "grown-up tips the board up and squeezes the tail tips; the child pulls the pin",
+   "hands_away": "knob and handle already off",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "about 94 mm; 91 to 97 mm is fine",
+   "model_output": "slide_small_1 = 93.85 mm (94.25 less 0.4 lost motion); 85.5 % of simulated readings within 91-97 mm",
+   "result": "ok"
+  },
+  {
+   "where": "pages 4 and 12",
+   "text": "more than 2 and less than 4 snail-lengths",
+   "model_output": "60 < reading < 120 mm in 100 % of 5000 simulated homes; ratios 17.0 and 13.1, clear",
+   "result": "ok"
+  },
+  {
+   "where": "page 8 help row 1",
+   "text": "small gear in hole 30: the bar stays still",
+   "model_output": "slide_wrong_hole = 0 mm; tooth tips 11.8 mm apart along the line of centres; ratio 37.6, clear",
+   "result": "ok"
+  },
+  {
+   "where": "page 9 row 2",
+   "text": "half a turn of the big gear: the same slide",
+   "model_output": "slide_big_half = 93.85 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 9 row 3",
+   "text": "the bar stops before the turn is done",
+   "model_output": "slide_big_1 = 120 mm at turns_big_stop = 0.64 turn",
+   "result": "ok"
+  },
+  {
+   "where": "pages 2 and 3",
+   "text": "40 cm clear from side to side",
+   "model_output": "the bar sweeps 163.4 + 120 = 283.4 mm, 141.7 mm to each side of the gear",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 Mira",
+   "text": "60 mm: over and back across the gear",
+   "model_output": "2 x pitch diameter 30 mm = 60 mm; ratio 17.0 against the result, clearly wrong",
+   "result": "ok"
+  },
+  {
+   "where": "pages 2, 3, 8, 9, 10, 13",
+   "text": "hold the board flat while the knob turns",
+   "model_output": "cad/assembly_checks.json: 0.53 N sideways at the knob, 48 mm above the table, tips the unheld board",
+   "result": "ok"
+  },
+  {
+   "where": "pages 4, 12",
+   "text": "both gears fit the cupboard",
+   "model_output": "the gears need 15 and 30 mm from rod to bolt (features.json holes 15 and 30): two holes in the plate behind the cover",
+   "result": "ok, only with two holes drawn"
+  }
+ ]
+}

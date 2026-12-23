@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "MS+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Parts and counts: spec.md section 8, parts.json and print_notes.md list hanger x1 and pointer x1; page-1.png prints both in the What-you-need text and picture with x1, and the badges on page-4.png steps 1 (1 x hanger) and 3 (1 x pointer) introduce each once. No picture shows a printed part that does not exist.",
+  "Hanger: experiments/MS+3/cad/out/preview/hanger.png (two windows, thin cross slot, ridge, narrow neck, wide rounded head) against page-1.png parts picture: same silhouette, proportions and features. The preview is in print pose, ridge up; the card shows it turned over, ridge down, as print_notes.md 'Assembly geometry' says.",
+  "Pointer: experiments/MS+3/cad/out/preview/pointer.png (two tips, upper hook open on the right, lower hook open on the left) against page-1.png, page-4.png steps 3 and 4, page-5.png step 6 and page-6.png: same shape and same handedness everywhere, never mirrored.",
+  "Callouts on page-1.png: neck, slot, ridge and hooks all end on the real features; in the set-up picture hanger, paper strip, 2 rubber bands, pointer, pot, table, book and bowl end on their objects.",
+  "page-4.png step 1: the side close-up shows the ridge against the table edge and the book 3 cm behind it, matching the CAD use frame and the text. Step 2: strip down through the slot in front of the ridge, flap folded back and taped, clear of the book; the 'paper strip' dot lies on the strip.",
+  "page-4.png step 3: band round the neck behind the wide head, bottom band in the seat of the upper hook; both close-ups agree with the meshes. Step 4: string loop in the lower hook, hand on the strip's edge, line 0 at the tip.",
+  "Order is feasible: hanger, book, strip (slot stays free in front of the table, 3 cm left for the tape), band, pointer, pot. ms_plus_3.py assembly_checks() poses the same assembly without collision.",
+  "page-5.png steps 5, 6, 8 and 9 and guesses A to C: water level rises from 1 load to 4, tip meets mark 2 in step 6, guess B is drawn as far below 2 as 2 is below 0. page-6.png: tips meet 0, 2 and 4, the chain lengthens, hanger and pointer keep one scale.",
+  "page-2.png: band join, pot with string holes 1 cm under the rim, paper fold and trial limits agree with the text. page-3.png: side view shows chain in front of the strip, book wholly on the table, bowl under the pot.",
+  "Judged on the page images at print scale; enlarged crops of the PDF for pages 1, 3, 4 and 6 were used only to confirm where callouts end. content/MS+3/illustrations/make_figs.py draws the parts from the CAD solids through tools/cadfig.py, so the part pictures follow the CAD; design/style/assets.svg holds no hanger or pointer.",
+  "Score 4 and not 5: only the small polish items in non_blocking remain; none changes what a family builds."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+3/illustrations/parts.svg (page 1): the '2 hooks' callout points at the lower hook only; add a second leader to the upper hook.",
+  "content/MS+3/illustrations/step-4.svg (page 4): one panel shows hanging the pot (arrow up), holding the strip and drawing the line; the arrow could be lighter or the hold and draw actions lettered in order.",
+  "content/MS+3/illustrations/hero.svg (page 1) and answer.svg (page 6): the lines for loads 1 and 3 have no number, while step 6 has the child number each mark; add small numbers if room allows."
+ ],
+ "judged_hash": "0a3981178dbb8a44481fed208978431fa4004c47eac56516cfcec5490cc95e05",
+ "pages_viewed": [
+  "dist/preview/MS+3/page-1.png",
+  "dist/preview/MS+3/page-2.png",
+  "dist/preview/MS+3/page-3.png",
+  "dist/preview/MS+3/page-4.png",
+  "dist/preview/MS+3/page-5.png",
+  "dist/preview/MS+3/page-6.png"
+ ],
+ "confidence": "high"
+}

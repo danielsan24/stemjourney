@@ -4,43 +4,38 @@
  "round": 1,
  "score": 3,
  "evidence": [
-  "Viewed as images: experiments/MC+2/cad/out/preview/bar.png, board.png, handle.png, and all 14 pages dist/preview/MC+2/page-1.png to page-14.png; small panels of pages 1, 2, 5, 7, 8, 9, 11, 12 and 13 were also viewed enlarged from the built PDF to check details. The judged pages were already built; nothing was rebuilt. The reused MC-1 parts have no preview among my inputs: checked against parts.json, features.json and spec section 8 only.",
-  "Parts and counts (Q5.1): page-2.png shows board x1, bar x1, handle x1, small gear x1, big gear x1, pin x3, knob x1, equal to parts.json. bar.png against page-2, 7 and 10: same toothed edge, long slot, plain ends, 0 to 4 scale on the edge opposite the teeth. board.png (print pose, face down) against page-2 and 7: correctly turned over, two D-shaped guide holes, two round holes, triangles 15 and 30, pointer, four feet. handle.png against page-2 and page-8 step 9: big hole, knob hole at the round end, key under the pointed side.",
-  "Build steps 1-6 (page-7.png): order is possible (bar, two pins through the slot, bar to 0, gear on pin before the board); flat side of the pin heads faces the pointer; callouts '15 ?' and '30 ?' land on the right holes; at 0 the pins stand at the left end of the slot.",
-  "page-8.png steps 9, 10, 11 and 13: the small gear and the handle are drawn at 118 degrees (make_figs.py: step8, step9, step10, turning()). The only start poses are 150 degrees (triangle 15) and 90 degrees (triangle 30). The handle's point therefore aims between the triangles, although step 7 has just told the child to point the arrow at one, and the text under the steps defines one turn as 'the handle's point comes back to its triangle'. In step 13 the pointer shows 0 while the handle is off its triangle: in hole 15 the bar at 0 and the gear at 118 degrees do not go together (32 degrees is 1.33 teeth). Q3.1, on 6-8 steps where the picture must carry the step.",
-  "page-8.png step 9: the gear's arrow, the slot the key must enter, is almost wholly hidden by the pin head and by the black arrow's tip; only a white sliver shows. The view hides the feature the step depends on.",
-  "page-8.png step 12: no gear is drawn although it is on the board since step 8. The edge of an empty hole shows at the top, behind the eye. A child who chose hole 15 has the small gear there, over the bar's teeth.",
-  "page-9.png step 15: after Row 1 (whole turns, hole 15) the handle should point at triangle 15, which is in view; it points between 15 and 30 (118 degrees again). Steps 16 to 22 are right: gear, board and tail tips in the right order; big gear's knob hole a quarter turn clockwise from its arrow; after half a turn the arrow points at the bar and the knob is on the left.",
-  "Comic: page-11.png hole 30 with a real gap and the bar at 0; hole 15 with the handle at triangle 15 and the pointer just past 3; page-12.png the big gear stopped at 4 with the pins at the right end of the slot and the arrow about 0.64 turn round. page-13.png the slid bar is moved by about 94 mm to scale. page-1, 5 and 6 show the real parts. page-3, 4 and 14 show no assembly of the printed parts that contradicts the CAD (page 4: the two gears are right).",
-  "Q5.5: the figures are projected from the CAD solids (cadfig.py), so a CAD change can be carried into them by regenerating."
+  "Viewed as images: experiments/MC+2/cad/out/preview/board.png, experiments/MC+2/cad/out/preview/bar.png, experiments/MC+2/cad/out/preview/handle.png, dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png; also enlarged crops of pages 3 to 6 from dist/pdf-a4/MC+2.pdf, only to confirm details first seen on the page PNGs.",
+  "board.png against page-1.png (hero, parts), page-3.png and page-4.png steps 1 to 6: same grid of windows, four round feet, two guide holes nearest the pointer, holes 15 and 30 behind them, triangles 15 (left) and 30 (back edge). board.png shows the print pose, feet up; the booklet shows the use pose, feet down, not mirrored (spec and mc_plus_2.py START15 = 150 deg).",
+  "bar.png against page-4.png steps 1 to 3 and page-6.png answer: long slot, teeth on one edge only, marks on the other, numbers 0 to 4, plain ends. Teeth face 15 and 30 in every picture.",
+  "handle.png against page-2.png (knob into handle) and page-4.png step 6: large hole, small knob hole opposite the point, triangle on top, key under the point side. The 'key' callout and its close-up point at the real key.",
+  "page-1.png: What you need lists board x1, bar x1, handle x1, small gear x1, pins x3, knob x1, big gear x1 (9-12), as in spec section 5; all are drawn and labelled in the parts picture.",
+  "page-4.png, step badges: step 4 lists '1 x small gear' and '1 x pin'; step 5 lists '1 x small gear' again. Step 3 has no badge because it adds no part, so a badge means parts to pick up. The badges add up to 2 small gears, but the card and spec have 1. The part that step 5 moves is the pair already made in step 4. ×N off by one: Q3.1.",
+  "page-5.png step 8: the picture that follows one full turn shows a wide, numbered mark exactly at the pointer. make_figs.py step8 poses the bar at 90 mm, not at the 94.2 mm of one turn. On the real bar, and in page-6.png answer, the pointer stands about 4 mm past the numbered mark, close to the next short mark. The state drawn is not the state the step gives.",
+  "Order is feasible (Q5.3): bar, guide pins through the slot, bar to 0, gear on its pin before the pin enters hole 15, then handle with knob. page-4.png steps 2, 4, 5 and 6 agree with print_notes.md 'Assembly geometry'; guide-pin flats face the reader, as the D-shaped holes need.",
+  "Direction is right: page-5.png step 7 turns clockwise, page-6.png shows the gear clockwise and the bar moving left; in the answer picture the pointer is a little past 3.",
+  "Callouts at real features: flat side (page-4.png step 2), pointer (page-5.png step 8), bar tooth and gear tooth (page-6.png), triangle 30 and knob (page-2.png), pinch rings 1 to 3 and the split pin tail with squeeze arrows across the split (page-3.png).",
+  "Q5.5: design/style/assets.svg holds no part symbol for this card; make_figs.py draws every part from the CAD solids, so a CAD change reaches the pictures when they are regenerated.",
+  "The gears, pin and knob are MC-1 parts and have no preview among this episode's inputs; they were checked for count, order, pose and consistency between pictures, against spec section 5 and parts.json, not against a render of their own.",
+  "Card format: criteria about comic, characters, story, map and activity page were not applied."
  ],
  "blocking_fixes": [
-  "content/MC+2/illustrations/make_figs.py step8(), step9(), step10() and turning() (page 8, steps 8, 9, 10, 11 and 13): replace the 118 degree pose by a real start pose, the gear's hole and angle taken together: hole 15 at 150 degrees or hole 30 at 90 degrees, the same in all five pictures, and keep that triangle in view in steps 10, 11 and 13 so the handle's point is seen aiming at it. If the choice must stay open, mark it as an example or draw both small poses; do not draw an angle between the triangles.",
-  "content/MC+2/illustrations/make_figs.py step9() (page 8, step 9): make the gear's cut-through arrow fully visible below the raised handle (camera more from above, and the black arrow ending beside the cut, not on it), so the child sees the slot the key goes into.",
-  "content/MC+2/illustrations/make_figs.py step12() (page 8, step 12): show the seated small gear with handle in the pose of step 11, or crop the picture just above the bar's teeth and move the eye so that no empty gear hole is in view.",
-  "content/MC+2/illustrations/make_figs.py step15() (page 9, step 15): set rot = 150 (hole 15), so the handle's point aims at triangle 15 as it does after Row 1's whole turns."
+  "content/MC+2/illustrations/make_figs.py step5() and step-5.svg (page 4, step 5): remove the '1 × small gear' badge. Set new=[] with a no_new_parts_reason such as 'the gear and pin put together in step 4', as step 3 does, and regenerate, so that the step badges add up to 1 small gear.",
+  "content/MC+2/illustrations/make_figs.py step8() and step-8.svg (page 5, step 8): pose the bar at one turn, base(ONE) instead of base(90), and place the '?' over the bar's number 3, now about 4 mm left of the pointer, so the number stays hidden and the pointer stands a little past the wide mark, as on the real bar and in the answer picture on page 6. Regenerate the figure."
  ],
  "non_blocking": [
-  "page 2 (bom.svg) and page 7 step 1: the callout dots sit on the small triangles 30 and 15 and cover them; end the leaders at the edge of each triangle.",
-  "page 2, pin: the 'flat side' dot is on the shank; steps 2 and 3 speak of the flat side of the head. Move the dot to the head's flat face.",
-  "page 9, step 17: the big gear is new here but has no 'x1 big gear' chip, unlike the other new parts."
+  "page 4, step 6: the '1 × knob' badge covers the top of the knob; move the badges or the crop so the whole knob shows.",
+  "page 4, step 5: the badge also covers part of the number 30 on the board; removing it solves this.",
+  "page 2, knob into handle: the start of the arrow covers most of the knob's thin peg; start the arrow lower or beside it so the peg is seen.",
+  "page 5, step 8: the text says 'from straight above' but the view is slightly tilted (the bar's front edge shows)."
  ],
- "judged_hash": "0f30b2a666aa0ed193f1420315011afa6c703b13f4563448e43c4e34ff21eeea",
+ "judged_hash": "5016b9b974de21d539691c129f732ac4d06a85121c5d789c7a459c67b299b87b",
  "pages_viewed": [
   "dist/preview/MC+2/page-1.png",
   "dist/preview/MC+2/page-2.png",
   "dist/preview/MC+2/page-3.png",
   "dist/preview/MC+2/page-4.png",
   "dist/preview/MC+2/page-5.png",
-  "dist/preview/MC+2/page-6.png",
-  "dist/preview/MC+2/page-7.png",
-  "dist/preview/MC+2/page-8.png",
-  "dist/preview/MC+2/page-9.png",
-  "dist/preview/MC+2/page-10.png",
-  "dist/preview/MC+2/page-11.png",
-  "dist/preview/MC+2/page-12.png",
-  "dist/preview/MC+2/page-13.png",
-  "dist/preview/MC+2/page-14.png"
+  "dist/preview/MC+2/page-6.png"
  ],
  "confidence": "high"
 }

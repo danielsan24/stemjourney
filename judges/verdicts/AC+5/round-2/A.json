@@ -1,0 +1,28 @@
+{
+ "judge": "A",
+ "item": "AC+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "cad/ac_plus_5.py (parametric build123d) and cad/out/: .stl and .3mf exist for arch, bar, foot, tooth_long, tooth_short; loaded all ten: each watertight, one body, STL and 3MF volumes equal.",
+  "tools/cad_check.py AC+5 (the make cad-check command, output sent to a scratch file): every part ok=True, no problems, no overhang islands, no bridges, largest part 170 x 170 x 5 mm; result identical to cad/check_mesh.json. Minimum walls: arch 2.5, foot 2.4, bar 2.6, teeth 4.76 mm.",
+  "Viewed cad/out/preview/arch.png, foot.png, bar.png, tooth_long.png, tooth_short.png: all are flat outlines lying on the bed, the foot plate-down with its socket open upward; no supports needed, as print_notes.md says.",
+  "Caps: light tier, 56.1 g / 1.87 h by the volume model at stock infill. print_notes.md 'Estimates' and spec 7 give 67.5 g / 2.4 h as the slicer estimate with the teeth at 100 % infill (quoted from the notes; release/slicer.json is not one of A's inputs and was not opened). Under 72 g / 3.6 h, so no shrink pass is due.",
+  "Fits (print_notes.md 'Fits', ac_plus_5.py): leg socket SOCKET_CLR +0.20, location class, +0.05/+0.35 at -/+0.15, tape turn as the adjustment. String openings NOTCH_W 4.0, SLOT_W 2.2, SEAT_W and HOOK_GAP 3.0 stay at least 0.55 mm free on the thickest string (1.5 mm) at -0.15. They are wider than the free class, each with a written reason. All are named parameters; assembly_checks() asserts them.",
+  "Fit-gauge coupon is referenced in print_notes.md, with the reason it does not cover string or a leg socket and the leg test that replaces it.",
+  "Printers: the notes name the stock PLA profile of all five printers, matching print/compatibility.md. No LW-PLA parts, so A5.4 does not apply.",
+  "A1 mini: native fit; cad/out/bed_180mm/plate_1.3mf (170 x 170 mm) and plate_2.3mf (172 x 132 mm, six bodies) lie inside 180 x 180 mm; no brim asked for.",
+  "Nothing has been printed; the notes and spec 11 say so and list the leg and loop fits for a human test. Score 4, not 5, for the small documentation points under non_blocking.",
+  "Listing the folders showed that round-1 verdict files exist; none was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/AC+5/cad/print_notes.md, 'Fits' table: the string openings give 'thinner string' or 'none needed' as the adjustable feature. Add what to do if a slot or hook prints tight (peel off the first-layer lip, then use thinner string).",
+  "experiments/AC+5/cad/print_notes.md, parts table: the teeth rows show solid grams but stock-infill hours (0.19 h, 0.10 h). Mark those two hours as stock infill in the rows themselves.",
+  "experiments/AC+5/cad/print_notes.md, episode total: the model gives 72.1 g with solid teeth beside 'design <= 72'. Add that the tier follows tools/cad_check.py (56.1 g) and the 67.5 g slicer estimate.",
+  "experiments/AC+5/cad/print_notes.md, parts table: 'stock (15 %)' infill, while the estimator in cad/check_mesh.json assumes 20 %. State this next to the estimate.",
+  "print/a1mini.md section 8, row AC+5: still describes the dropped soft stand with pluck gate. Replace it with the string notches, slots and hooks of the present design."
+ ],
+ "judged_hash": "52fd82c79034c88f65084e2c13d8ac745138a2a3c37c165521aacddf76b74a99",
+ "confidence": "high"
+}

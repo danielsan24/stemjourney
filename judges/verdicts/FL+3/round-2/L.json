@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "FL+3",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1/L2: no adapted element found. spec.md §10, cad/fl_plus_3.py docstring and cad/print_notes.md 'Licence' all state original design, Apache-2.0, redesign from concept (CAND-196); so no NOTICE.md adaptation row is due.",
+  "L3: both concept sources are declared not allowed and cited by URL only (spec.md §10). I opened both pages: tryengineering.org boat-and-beetle (all rights reserved) is a clay-boat lesson framed by a beetle-and-snail race story; teachengineering.org cub_clayboats (University of Colorado copyright, no open licence shown) loads clay boats with washers and pennies. The card has printed boats of two fixed shapes, printed discs as cargo and its own text; no story, character, clay build, wording or figure of either is reproduced.",
+  "L4: a text search of experiments/FL+3 and content/FL+3 (incl. 3MF contents) finds no reference to quarantine.",
+  "L5/L6: brand names occur only in spec.md §7 and print_notes.md (print and compatibility facts), cad/out/bed_180mm (bed labels, with the maker's URL in plates.json) and the print part of the Grown-up check, PDF page 2 ('The A1 mini has a 180 mm bed'). None in the title, steps, child text, pictures or file names; nothing implies endorsement.",
+  "L7: all four pages viewed as images. Pictures are the project's own CAD drawn by illustrations/make_figs.py; the SVGs hold no embedded image, font or remote link and the PDF has no raster image. No quotation, commercial panel, mascot or catch-phrase. The title 'Beetle Boats' shares two ordinary words with the source title 'Boat and the Beetle' but is not that name, and the beetle here is a plain counting disc, not the source's character.",
+  "L8: STORY_BIBLE.md §8 and §8.2 have every row DISTINCT with a reason, provenance dated in §8.1; the card itself has no characters.",
+  "L9: the three parts (round_boat, pointed_boat, beetle; previews viewed) are built from circles, a polygon and a cylinder in cad/fl_plus_3.py; the editable build123d source is published beside the STL and 3MF output, licence noted in print_notes.md.",
+  "L10: repository-run item; LICENSE opens as Apache-2.0 and NOTICE.md exists with licence scope, including the disclosed open point on system fonts embedded in PDFs (this PDF embeds Avenir Next, Menlo and Arial subsets, all listed there).",
+  "L11: both source URLs are in research/url_ledger.csv (rows 89 and 901, status 200, read). No asset without provenance found."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/FL+3/spec.md §7: the printer maker is named without a URL in a file that carries source URLs in §10; a pointer to print/compatibility.md would make it self-contained. Read as a bare print-settings mention, it passes L6."
+ ],
+ "judged_hash": "55ac193c55ae5af33049f375cb05185a0a168a49c09e8ac087caccf16da7fe3d",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

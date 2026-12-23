@@ -1,0 +1,28 @@
+{
+ "judge": "A",
+ "item": "FL+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "A5.1: cad/fl_plus_3.py (parametric build123d) plus cad/out/ round_boat, pointed_boat and beetle, each as .stl and .3mf. Loaded independently with trimesh: all six files watertight, one body, z = 0 on the bed, same size in both formats.",
+  "tools/cad_check.py re-run (output to a scratch file, nothing overwritten): 3 of 3 parts ok, 0 overhang area, no bridges, all_parts_ok true, tier light; the result is identical to cad/check_mesh.json.",
+  "A5.3: largest part 103.17 x 37 x 12 mm, inside 170 mm. Boat walls 1.25 mm and round floor 1.2 mm (non-load-bearing limit 1.2 mm), pointed floor 1.8 mm, beetle at least 3.2 mm under the marks. Cross-sections of both boats at 8 heights show one closed, continuous wall.",
+  "Print cost: 65.3 g / 1.98 h by the volume model, 63.4 g / 1.94 h recorded as a slicer estimate (print_notes.md 'Estimates', spec section 7). Both are under the 72 g / 3.6 h design target, so no shrink pass is due.",
+  "A5.2: the only joint is beetle in boat, free fit, from named parameters ROUND_D, WALL, BEETLE_D, POINT_W, POINT_TIP and FIT_BEETLE_MIN. assembly_checks.json: +0.53 mm (round) and +0.88 mm (pointed) per beetle, still +0.31 and +0.58 mm with beetle +0.15 and boat -0.15 mm. No bought object enters a bore; nothing is pressed or clipped.",
+  "The function that could fail by machine, a watertight boat, has a 5 minute float test and a reprint remedy (flow +5 %, slower walls) in print_notes.md 'Test fit'.",
+  "Compatibility: the profile names in print_notes.md for A1, P2S, CORE One+, K3 and A1 mini match print/compatibility.md. Spec section 7 records slicing for the A1, P2S and A1 mini profiles only; CORE One+ and K3 rest on verified bed and profile. The notes say plainly that nothing has been printed.",
+  "A1 mini: native fit, tightest margin 38.41 mm per side, no brim. Two plates in cad/out/bed_180mm/ (the folder tools/a1mini.py uses for new episodes) hold 12 + 2 = 14 bodies, all inside 180 x 180 mm, with the detection corner free.",
+  "A5.4 does not apply: no LW-PLA part.",
+  "Why 4 and not 5: the fit-gauge coupon is not mentioned in spec.md or print_notes.md (A5.2), and the print table's infill column contradicts the settings line. Neither affects use: no part holds a coupon object, and the notes correct the column in words.",
+  "No image is listed among judge A's inputs; none was opened and nothing here is inferred from one."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/FL+3/cad/print_notes.md, 'Fits': add one line, 'The Week 1 fit-gauge coupon (print/fit_coupon) is not needed here: no part holds a bought object.'",
+  "experiments/FL+3/cad/print_notes.md, parts table: the infill column says 'stock (15 %)' for all three parts while the settings require 100 %. Show 100 % there, and 3.8 g per beetle instead of 2.5 g, so the rows agree with the total.",
+  "experiments/FL+3/cad/print_notes.md, 'Fits', adjustable feature: 'a beetle that does not lie flat goes on top' is a workaround, not an adjustment. Name the parameter to change (ROUND_D or BEETLE_D) for a machine that prints far out of tolerance.",
+  "experiments/FL+3/cad/print_notes.md, 'Printer compatibility': state which profiles were sliced (A1, P2S, A1 mini) and which were only checked by bed and profile (CORE One+, K3)."
+ ],
+ "judged_hash": "098bce1d3ae2249d193c9205f80f5f2a170898b90f3ae36f859d2fcd1fa2efe3",
+ "confidence": "high"
+}

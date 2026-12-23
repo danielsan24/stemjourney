@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "FL+3",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/FL+3/cad/out/preview/beetle.png, pointed_boat.png, round_boat.png; and all 4 pages of dist/pdf-a4/FL+3.pdf rendered to PNG.",
+  "K5.1 effect: expected.md rates the difference 'clear' in the nominal case (6 v 9) and in the worst corner (4 v 7): 3 beetles, ratio 3.0 to an assumed noise of 0.7, exactly at the limit of that rating. My hand check with level boats and no water bulge agrees: round 4139.6 mm2 x 12 mm = 49.7 g, less 9.7 g boat, / 3.76 g = 10.6 beetles; pointed 32.8 g, less 9.4 g, / 3.76 g = 6.2. This is an estimate; print_notes.md 'Needs a human' says nothing has been printed or bench-run.",
+  "K5.1 success is visible: page 3 step 4 'until water comes in', with the rim shown in a lens; step 5 says the beetle that sinks the boat does not count; page 4 states the result (round about 9, pointed about 6, model estimate) and page 2 gives the adult the ranges 4 to 8 and 7 to 12.",
+  "Condition that shifts the count: oracle.json gives the pointed boat a freeboard of -0.7 mm at 5 and 6 beetles, so 'about 6' needs still water that bulges at the rim; with ripples it is 4. The round boat still leads by 3 or more there (oracle min_difference 3), and page 2 gives the 4 to 8 range, so the answer to the question does not change.",
+  "K5.2 sloppy build: loose beetle clearance +0.53 mm (round) and +0.88 mm (pointed), still +0.31 and +0.58 at the worst machine variation (print_notes.md 'Fits'; ROUND_D, POINT_W, WALL, BEETLE_D in fl_plus_3.py). No press fit. Page 2 has a picture of the test fit, a 5-minute float test for leaks and a concrete reprint recipe. The bowl is any one at least 25 cm across with about 5 cm of water; it does not change the count once the boat floats free.",
+  "K5.2 recovery: page 4 'If it doesn't work' has seven rows, each with a symptom a child can see (sinks with 1 to 3, a little water in, tips, beetle not flat, count changes or both the same, all 12 aboard, wet inside when empty) and an action.",
+  "No unstated skill: page 3 says lay flat, let go, wait until the water is still, and gives point-and-the-grown-up-lays-it as the way round for small hands; page 2 adds holding the boat level. First layers are pictured in lenses (steps 3 and 7).",
+  "K5.3 burden: 20 min (6-8) and 30 min (9-12), with set-up and clean-up included (spec section 5), inside the 45 and 60 min limits; the 10-minute check is done after printing.",
+  "Independence: no verdict, log or earlier round was opened. A directory listing of judges/verdicts/FL+3 was requested once; its output was cut off and not read."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/FL+3/story.md, page 4 'If it doesn't work', row 'The count changes?': it covers 'Both the same?' but not the pointed boat carrying more. Change 'Both the same?' to 'Both the same, or the pointed boat ahead?'.",
+  "content/FL+3/story.md, page 4 row 'A little water came in, but it still floats?': near the limit this can be confused with page 3 step 4 'until water comes in'. Say that it means a splash while a beetle was being laid.",
+  "content/FL+3/story.md, page 4 table: the '2nd try' column has no instruction. Add 'Time left? Dry everything and do both boats once more.' (spec section 2 has it), so a family does not take it as part of the 20 minutes.",
+  "content/FL+3/story.md, page 3 step 3: both boats are afloat after step 2. Add 'Take the round boat out' so that it cannot bump the boat being loaded."
+ ],
+ "judged_hash": "b7d07ef988d8383d07ce7aa77191d90278c79f531ac12861a1b465e39caae11d",
+ "confidence": "med"
+}

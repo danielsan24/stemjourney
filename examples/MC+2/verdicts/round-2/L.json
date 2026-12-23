@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "MC+2",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1/L2: nothing outside is adapted. experiments/MC+2/spec.md section 11 names the one source (CAND-126, URL given), treats its licence as not allowed, and declares redesign-from-concept; so no NOTICE.md row or attribution line is due.",
+  "L3/L7: no copied text, geometry or artwork found. cad/mc_plus_2.py and the make_*.py scripts build everything from project code; no SVG in content/MC+2 contains an <image>, embedded raster or @font-face. No quotation from an outside work in story.md, script.md or the PDF text.",
+  "L4: a search of experiments/MC+2 and content/MC+2 finds no reference to a quarantined file.",
+  "L5/L6: in the booklet the only product name is 'A1 mini', in the printing paragraph of the Grown-up check (page 2). Printer makers are named only in cad/print_notes.md, Printer compatibility; the A1 mini bed figures in cad/check_mesh.json carry a source URL. No brand in the title, story text, pictures or file names; no endorsement implied.",
+  "L7: images opened: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png. No logo or recognisable outside character or design seen; car, train, microscope and greenhouse on page 14 are generic drawings.",
+  "L8: design/STORY_BIBLE.md sections 8, 8.1 and 8.2 have the distinctiveness tables (all DISTINCT, with reasons) and dated provenance. The booklet uses only Mira, Teo, Pia, Coil and Signora Ines, drawn with their bible traits; no new character.",
+  "L9: bar, board and handle are original parametric build123d parts (licence statement in the docstring of cad/mc_plus_2.py and in cad/print_notes.md, Licence); gears, pins and knob are the project's MC-1 parts, imported from experiments/MC-1/cad/mc_1.py. The editable source is in the repository.",
+  "L10: the repository run was not done here; for this episode LICENSE is Apache-2.0, NOTICE.md exists, and page 14 carries the credit line pointing to it. NOTICE.md declares the system-font question as open; that is repository-wide, not specific to MC+2.",
+  "L11: the cited URL is in research/url_ledger.csv, line 1134, marked 'not fetched - seed, cited only', which agrees with spec.md section 11. No adapted asset lacks provenance."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+2/script.md, front matter 'source': it cites scratch/MC+2/s1/skel.md, which is git-ignored and never published; drop that reference so every named source can be opened."
+ ],
+ "judged_hash": "2b96ae7afa9c60b847770d875f62638adf0f533698c01830e3eeba85aa42d4cd",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

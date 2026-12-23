@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "FL+3",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images opened: experiments/FL+3/cad/out/preview/beetle.png, experiments/FL+3/cad/out/preview/pointed_boat.png, experiments/FL+3/cad/out/preview/round_boat.png; dist/preview/FL+3/page-1.png, dist/preview/FL+3/page-2.png, dist/preview/FL+3/page-3.png, dist/preview/FL+3/page-4.png. Crops of dist/pdf-a4/FL+3.pdf pages 3 and 4 were also viewed, only to confirm details already seen on the page PNGs.",
+  "Shapes match (Q5.1, Q5.5): pointed_boat.png against page-1.png, page-2.png and page-3.png has the same long six-sided outline, straight middle, small rounded tips, thin upright wall and flat floor; round_boat.png has the same shallow round tray. The boats keep their relative size (103 mm to 73 mm) in the parts picture. beetle.png has a head line, a wing line and 4 spots, and every drawn beetle has them in the same places. The figures are drawn from the CAD (make_figs.py); assets.svg holds no part of this card.",
+  "Counts on page 1 are right: page-1.png shows and labels pointed boat x1, round boat x1, beetle x12 (12 drawn), as in spec.md section 8 and parts.json. The three labels end on the right parts.",
+  "page-2.png test-fit picture: three beetles in the round boat, two in the pointed boat, side by side and clear of the walls, as the CAD seats and print_notes.md state.",
+  "page-3.png steps 1, 2 and 3 are correct: the boats float open side up, empty, with the pointed boat lower in the water; step 3 uses 2 beetles, one left and one right, and its x2 and its close-up agree.",
+  "page-3.png step 4: the count box says '2 x beetle', but the caption says 'Add layers on top until water comes in'. That takes about 2 to 6 more beetles after step 3 by the card's own estimate (4 to 8 carried), plus the one that sinks the boat. The box tells a child who follows the picture to stop after two. Wrong xN on a 6-8 step (Q3.1; band rule: any mismatch is blocking). The 'rim' label in the close-up ends on the real rim at the boat's tip.",
+  "page-3.png step 7: three beetles go in, but there is no count box, although steps 2, 3 and 4 have one (Q5.1, xN in the step that uses the part). The picture and caption also stop at the first layer and then ask for a count, so the round boat's result reads as 3; spec.md section 2 step 8 says to do the same again with three beetles in each layer.",
+  "page-3.png step 5: the visible stack is higher at the left of the question mark, yet the boat leans to the right. make_figs.py step5() puts 7 beetles aboard (4 left, 3 right) and forces a lean of 4 degrees to the right. The real boat leans to the side with the extra beetle, as step 4 draws it.",
+  "page-3.png step 6: the boat is tipped with its open side to the front and the water leaves over its lower rim; possible with the real part. page-3.png guesses A, B, C show the real boats, drawn alike.",
+  "page-4.png 'Why it works': two stacks of 3 and three stacks of 3, matching about 6 and about 9, water just under the rims as in oracle.json. Scale picture: the real round boat, open side up on the scale."
+ ],
+ "blocking_fixes": [
+  "content/FL+3/illustrations/make_figs.py step4() (step-4.svg, page 3, step 4): replace the '2 x beetle' count box with one that matches the action, for example 'more beetles', or remove the box and give the reason in the manifest. It must not state a fixed number, because the number is what the child finds out.",
+  "content/FL+3/illustrations/make_figs.py step7() (step-7.svg, page 3, step 7): add the count box '3 x beetle', placed clear of the round close-up.",
+  "content/FL+3/story.md, page 3, step 7 caption: say that layers follow before the count, for example 'Round boat: lay three side by side. Add layers as in step 4. Count: ____.'",
+  "content/FL+3/illustrations/make_figs.py step5() (step-5.svg, page 3, step 5): make the lean agree with the load. Either put the extra (7th) beetle on the right stack, or lean the boat to the left and move the water arrow to the left tip."
+ ],
+ "non_blocking": [
+  "page 4, science.svg: 'about 6' and 'about 9' each end on one beetle, although they count the whole load; a bracket over the stacks would be clearer.",
+  "page 3, step 6: the caption also says to dry everything, but the picture shows only the tipping."
+ ],
+ "judged_hash": "098bce1d3ae2249d193c9205f80f5f2a170898b90f3ae36f859d2fcd1fa2efe3",
+ "pages_viewed": [
+  "dist/preview/FL+3/page-1.png",
+  "dist/preview/FL+3/page-2.png",
+  "dist/preview/FL+3/page-3.png",
+  "dist/preview/FL+3/page-4.png"
+ ],
+ "confidence": "high"
+}

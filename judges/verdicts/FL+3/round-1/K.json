@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "FL+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/FL+3/cad/out/preview/beetle.png, pointed_boat.png, round_boat.png; all 4 pages of dist/pdf-a4/FL+3.pdf rendered at 100 dpi.",
+  "K5.1: the result is a whole-number count the child makes. PDF p.3 steps 4-5 define the end point (water comes in; the beetle that sinks the boat does not count), p.4 has a two-try table and states the result (round about 9, pointed about 6, marked model estimate).",
+  "expected.md: round minus pointed is 3 beetles or more in every corner of the assumed ranges, against 1 beetle of try-to-try noise: 'clear', ratio 3.0, exactly at that limit. Modelled, not bench-tested.",
+  "Own hydrostatic check, adding sideways tilt of the narrow pointed boat (the model inputs list only lengthwise tilt): a load 1.5 mm off the middle leaves the pointed boat about 4 beetles and the round boat 8 to 9. Sloppy sideways placing lowers the pointed count more than the round one, so the direction of the result holds.",
+  "K5.2 fit: beetles are free in both boats (+0.53 and +0.88 mm nominal, +0.31 and +0.58 mm worst case, cad/print_notes.md). No press fit and no bought part. Any bowl at least 25 cm across with 5 cm of water floats the 103 mm boat, and bowl size does not change the count.",
+  "K5.2 failures: PDF p.4 gives a visible symptom and an action for early sinking, tipping, a beetle that does not lie flat, a changing count, all 12 aboard, and a leak. The likeliest print fault, a leaking boat, is caught by the 5-minute float test on p.2 with a reprint setting.",
+  "Technique: p.3 says to lay each beetle flat where it keeps the boat level, let go and wait for still water; insets show the first layer of 2 and of 3. No rehearsal or special skill is needed.",
+  "K5.3: print and 10-minute check are the day before; session 20 min (6-8) and 30 min (9-12) including 5 min set-up and 5 min clean-up (spec.md section 5), inside the 45 and 60 min caps.",
+  "Card format: criteria about comic, characters, map and activity page not applied."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/FL+3/story.md, PDF p.3 step 7: the caption stops at the first layer ('lay three side by side. Count: ____.'). Change to: 'Round boat: lay three side by side. Add layers until it sinks. Count: ____.'",
+  "content/FL+3/story.md, PDF p.3 steps 4-5: step 4 ends at 'water comes in', step 5 at 'sinks the boat'. Say what to do when a little water slops in and the boat still floats, for example a row in 'If it doesn't work' on p.4: 'A little water came in, but it still floats? Tip it out, dry the boat and start that count again.'",
+  "experiments/FL+3/model.py and expected.md: add sideways tilt of the pointed boat, or state that it is left out; with the load 1.5 mm or more off its long centre line the low end can fall to about 3 or 4. The conclusion does not change.",
+  "PDF p.2 'slower walls and flow +5 %': give a wall speed or a percentage so a grown-up need not guess."
+ ],
+ "judged_hash": "098bce1d3ae2249d193c9205f80f5f2a170898b90f3ae36f859d2fcd1fa2efe3",
+ "confidence": "med"
+}

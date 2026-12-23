@@ -9,102 +9,125 @@ branches_from: MS-1
 row: R11
 bands: [6-8, 9-12]
 difficulty: 1
-session_minutes: {6-8: 35, 9-12: 45}
-print_hours: 1.3
-filament_grams: 39
-mass_model: corrected
+session_minutes: {6-8: 25, 9-12: 40}
+print_hours: 0.7
+filament_grams: 16
 source_candidates: [CAND-471]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
 # MS+3 — The Stretchy Weighing Scale
 
+An activity card (`design/CARD_TEMPLATE.md`), 6 pages, English only. The words to print are in `contract.json`.
+
 ## 1. Concept
-A rubber band stretches further when more weight hangs on it, in steps that are nearly equal for equal loads, so marking the stretch for known loads turns it into a weighing scale.
-- **6–8:** Each squirt of water (one full 10 ml syringe) we add to the hanging pot pulls the pointer down about one more step, so we draw a line for 1, 2, 3 squirts and read how many squirts a mystery thing weighs.
-- **9–12:** For a spring, equal extra loads give equal extra stretches; a rubber band is only roughly like that: plotting stretch against load gives a line that is nearly straight in the middle and bends at the ends, and the band does not quite return to zero (it "creeps"). So each scale is calibrated with known loads (10 ml of water weighs 10 g) and checked against the kitchen scale.
+A hanging rubber band stretches further when more weight hangs on it: twice the weight, about twice the stretch. Marks drawn for known loads turn it into a weighing scale.
 
-Science note (judge M): the text does not claim a rubber band obeys a perfect straight-line law; "nearly equal steps" is the honest wording for 6–8, and the bend and creep are the 9–12 finding. The scale measures the pull of gravity on the load (weight); calibrated with equal water loads it reads mass in "squirts" or grams (1 ml of water ≈ 1 g at room temperature).
+- **Question:** You have seen the pull of 2 loads. How far down will 4 loads pull? (One load is 40 ml of water, about 40 g.)
+- **One thing changes:** the number of loads in the pot.
+- **Answer:** about twice as far below 0 as 2 loads, often a little more. Then a mystery thing goes in the empty, dry pot and the child reads its weight between the marks.
+- **Honest wording:** rubber is only roughly even. In the model the steps grow a little (4 loads against 2: 2.2 to 2.5 times). So the card says "about twice, often a little more", never "exactly twice" and never "equal steps". That is also why every load gets its own mark. The scale feels weight; marked with water it can be read in grams (1 ml of water is about 1 g).
 
-## 2. Bands and what differs
+## 2. How it works, and the numbers
+The **hanger** lies on a table under a heavy book, its ridge against the table edge. A folded paper strip hangs through its slot. A chain of 2 thin rubber bands hangs round its neck, 11 mm in front of the paper. The **pointer** hangs in the chain and the pot hangs in the pointer. Nothing slides in a guide, so nothing rubs. The child draws a mark at the pointer's tip.
+
+Model: `model.py`, results `expected.md`. All are **model estimates, not bench-tested**; the stiffness of household bands is the assumption of Core AC-2 (1.5 MPa, range 1 to 3).
+
+| | middle band | simulated homes, after the grown-up's trial |
+|---|---|---|
+| one load moves the pointer | 13 mm | 6 to 16 mm |
+| four loads | 69 mm | 28 to 87 mm |
+| 4 loads ÷ 2 loads, from a child's marks | 2.4 | 2.0 to 2.6 |
+| mystery thing of 40 to 150 g | | wrong by about 5 g in the middle home, under 13 g in 9 of 10 |
+
+- **Any household band:** the card asks for thin bands (1 to 2 mm wide, 5 to 9 cm long laid flat). The grown-up's trial with 4 loads fits the chain to the bands: it must drop **at least 25 mm**, with the tips still **at least 2 cm above the paper's end**. Too little: add a third band. Too far: take one off. Neither works: other bands. A chain that works is found in 99 % of simulated homes (2 bands 67 %, 1 band 28 %, 3 bands 5 %).
+- **Paper and pot:** with a 40 cm string the pot's rim hangs 100 mm below the pointer's lower hook in the CAD pose (about 145 mm if less string goes into the knots). With one band the empty pot's rim is then above the paper's end in most homes (CAD pose: by up to 63 mm), so the paper would hang in the pot. With 60 cm of string the rim clears the paper's end in every simulated home, and the pot's bottom stays at least 7 cm above the floor under a 70 cm table. The card says so in the grown-up's preparation.
+- **Why 40 ml:** with 20 ml loads the same trial works in only about half of the homes, with 30 ml in about nine of ten. 50 ml is no better than 40 ml, and heavier.
+- **Reading:** eyes level with the pointer. An eye 5 cm too high or low moves the reading about 1 mm.
+- **Time to settle:** wait until the pot hangs still, then count slowly to 5.
+
+## 3. Ages
 | | 6–8 | 9–12 |
 |---|---|---|
-| child's role | hangs the scale, hooks the pot, adds one 10 ml squirt of water at a time and draws a tick for each; weighs two mystery things in squirts | calibrates in grams (checks on the kitchen scale that 10 ml of water weighs 10 g), records stretch going up and coming down, draws a graph, then tests one band vs two bands |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | hang the board on a door handle; hook the band and the empty pot; draw "0"; squirt in 10 ml, count slowly to 3, draw "1"; up to 5; pour the water out, dry the pot, weigh a mystery thing | the same with a table (squirts · grams · stretch mm going up · stretch mm coming down; coming down = drawing 10 ml back out with the syringe), a graph on squared paper, and a two-band repeat |
-| prediction form | pick a picture: ticks evenly spaced / getting closer / getting further apart | sentence + reason: "Each 10 g of water will stretch the band by about __ mm, so 50 g will stretch it __ mm, because…" |
-| why-it-works | contrast picture: band with 1 squirt (short stretch) and 3 squirts (long stretch) + ≤ 2 sentences | Claim–Evidence–Reasoning from the table and graph |
+| does | builds, marks 0 to 4, weighs mystery things in loads ("between 2 and 3") | the same, then measures each mark in mm, reads grams between the marks and checks on the kitchen scale |
+| guess | points at one of three pictures, puts a cross on the strip | the same, with a reason |
+| session | about 25 min | about 40 min |
 
-## 3. Pedagogical devices used
-- **POE:** Prediction Moment (step size), Try It (calibrate, weigh), Why It Works. Introduced in MS-1.
-- **CER (9–12):** from the table and graph. Introduced in MC-1.
-- **Productive failure:** the first reading creeps: the pointer keeps sliding down for a few seconds, so ticks drawn straight away are wrong. Then the band does not quite come back to "0". Both are framed as information about rubber bands.
-- **Dialogic prompts:** "Is the pointer still moving?", "Why didn't it come back to 0?", "What would two bands do?"
-- **Guided discovery:** fully pictured steps (Arc 1 level).
-- **Trail of discovery stamps:** MS-1.
+## 4. Reuse of MS-1 parts: none
+The card needs **no MS-1 part**. A family that has not done MS-1 prints the same two files as everybody else: `hanger` and `pointer`, about 16 g, about 0.7 h (slicer estimate). Checked against the real CAD, `experiments/MS-1/cad/ms_1.py`:
+- **Pan with bail:** its floor has six 13 mm holes (line 60, `PAN_HOLES`, `PAN_HOLE_D`; cut in `pan()`, line 187), so it cannot hold water. Mystery things go in the pot that made the marks: no second zero is needed.
+- **Snail blocks:** about 2 g each (`experiments/MS-1/cad/print_notes.md`, parts table). One block moves the pointer less than 1 mm: too little to see.
+- From station 1 the card takes the idea only: count equal loads, start at zero.
 
-## 4. Builds on
-- **Earlier episodes:** MS-1 (branch station): weighing with identical units, "zero first", and the pan with bail; here the units are equal squirts of water in a hanging pot, and the MS-1 pan can hang on the band instead of a beam for dry mystery objects (re-zero first).
-- **Prerequisites for an optional entry:** MS-1 done. Needed from it: the habit of counting identical units and zeroing first (the pan with bail is optional). Recap in the booklet: "On the balance we counted blocks. Today a stretchy band does the counting for us, once we teach it with equal squirts of water." No new skill beyond reading a mark on a strip: difficulty 1.
-- **Parts made here for later:** none.
+## 5. Steps (pages 4 and 5; the same for both ages)
+Before the session the grown-up has joined the bands, tied the string to the pot, folded the strip, done the trial and taken everything apart.
+1. Hanger on the table, ridge down, pushed on until the ridge touches the table edge. The grown-up lays the heavy book on it, about 3 cm behind the table edge: the taped paper ends 19 mm behind it (CAD), so the tape has about 1 cm to spare.
+2. Paper strip down through the slot; the top 3 cm folds over onto the hanger and is taped.
+3. Top rubber band round the neck, behind the wide head. The bottom band goes into the pointer's upper hook.
+4. Pot into the lower hook, over the bowl. Wait until it is still. The strip hangs free: the child holds its edge between finger and thumb and draws a short line at the pointer's tip, eyes level, without touching the pointer: 0.
+5. One load in. Still? Count to 5. Mark 1. Another load: mark 2.
+6. Guess: a cross on the strip where 4 will be.
+7. Loads 3 and 4, each with its mark.
+8. Pot off, emptied, dried, back on. Is it at 0? If not, the strip is moved. A mystery thing goes in: read between the marks.
 
-## 5. Episode premise
-The balance is on loan to the second-floor neighbour, who is weighing seeds, and Pia needs to know how heavy her cork-and-foil snail is. In the Hum Room the children make a hanging scale from a rubber band and teach it with equal squirts of water. Full premise: `content/MS+3/premise.md`.
+**It comes apart again:** pot off, pointer off, band off the neck, tape off, strip up, book off, hanger away.
+**Hands:** the grown-up holds the pot still by its rim while the child presses the syringe with both hands. Then all hands are off before a mark is read. The grown-up lifts the full pot off.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** with one ordinary rubber band (about 2 mm wide, 60–80 mm long) and 10 ml (10 g) squirts of water, each squirt adds roughly 6–12 mm of stretch; the steps are nearly equal in the middle, a little uneven at the start and end. After unloading, the pointer stops 1–3 mm below "0". Two bands side by side stretch about half as much per squirt.
-- **Designed expected failure (productive failure):** Teo reads each tick the moment he lets go; the pointer is still creeping, so his ticks show too little stretch. Counting slowly to three before drawing fixes it. The not-quite-back-to-zero is the second surprise.
-
-| symptom | cause | recovery |
+## 6. If it doesn't work
+| sign | cause | do |
 |---|---|---|
-| Pointer keeps sliding down | Rubber creeps under load | Pre-stretch the band 5 times before calibrating; wait a count of 3 before each tick |
-| Pointer doesn't return to 0 | Rubber band "memory" (hysteresis) | Re-zero before each weighing: slide the paper strip so 0 meets the pointer (the strip slot is the adjustable feature) |
-| Pointer runs off the bottom of the scale | Band too long or too thin for 5 squirts (50 g) | Use two bands side by side, or a shorter band; recalibrate |
-| Pointer rubs and sticks | Carrier crooked in the guide slot | Hang the board straight (it has a plumb line mark); center the carrier |
-| Band snaps | Old or cracked band | Use a fresh band; the band is short and hangs inside the guide, so a snap does not fly out (see §9) |
-| Mystery object reads past "5" | Too heavy for the calibration | Add more squirts to extend the scale (up to 6), never guess beyond the last tick |
-| Readings drift during calibration | Water dripping from the pot or the syringe tip | Check the pot has no crack; squirt slowly onto the pot's inside wall; towel under the scale |
+| pointer hardly moves | thick or short bands | add one more thin band to the chain, take a new strip |
+| pointer goes past the end of the paper | soft or long bands | take the pot off, take one band off the chain, take a new strip, start again at 0 |
+| paper swings when you draw | the strip hangs free | hold its edge between finger and thumb, let the pointer come to rest, then draw |
+| tip rubs on the paper | strip or chain is twisted | turn the pointer flat to you; smooth the strip |
+| empty pot stops a little below 0 | rubber does not spring back all the way | normal: untape the strip and move it down until 0 meets the tip, then tape it again |
+| marks jump about | pot still swings, eyes too high or low | wait, count to 5, eyes level |
+| mystery thing goes past 4 | probably heavier than 160 g | take it out; choose a lighter one |
 
 ## 7. Time
-- **Printing:** ≈ 1.3 h, 39 g on the corrected mass model (Q-009). The pre-Q-009 plan (70 g, 2.0 h) re-estimates to about 87.5 g, 2.4 h, almost all of it in the five 100 %-infill heavy blocks (≈ 10 g each, 50 g). The blocks are replaced by home-kit water: one 10 ml syringe-full weighs 10 g, so the calibration step, the 10 g unit and the creep and hysteresis findings are unchanged, and there are no small loose masses. Per part (corrected model: shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - backboard (×1): 165 × 55 × 3 back plate with two 50 × 25 windows in the lower half (away from the slot), two 4 × 9 mm guide-slot rails running the full 165 mm, door-handle hook bar 40 × 12 × 4, band peg; volume ≈ 35 cm³, area ≈ 263 cm² → shell ≈ 22 cm³ → 30.9 g, 0.9 h
-  - pointer carrier (×1): 50 × 30 × 3 plate, guide tongue, 6 mm V-notch bar (still takes the MS-1 pan bail) and band hook; volume ≈ 9.8 cm³, area ≈ 67 cm² → 8.1 g, 0.2 h
-  - plate overhead (1 plate) 0.15 h. Total 39.0 g, 1.24 h (rounded up to 1.3 h); walls ≥ 1.6 mm on the hook, rails and carrier (load-bearing), ≥ 1.2 mm elsewhere.
-  - Mass at risk until CAD: the plan is 54 % of the 72 g margin, so it stays within the caps even if the CAD comes out 80 % heavier.
-- **Family session:** 6–8: 35 min (≤ 45); 9–12: 45 min (≤ 60).
-- **Adult prep:** 10 min: pick two fresh rubber bands; cut a paper scale strip; poke two holes under the rim of a yoghurt pot with a skewer and tie a 20 cm string bail through them; fill a glass with tap water; lay a towel under the hanging place.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+- **Printing:** 1 plate, about 0.7 h, about 16 g (slicer estimate: 15.6 g, 0.68 h; `release/slicer.json`; sliced, not printed).
+- **Grown-up before:** about 20 min. **Session:** 25 or 40 min. **Clearing up:** 5 min.
 
-## 8. Bill of materials
-**Printed parts**
+## 8. What you need
+| printed part | size (mm) | what it does |
+|---|---|---|
+| hanger ×1 | 66 × 131 × 10 | lies under the book, holds the strip and the band |
+| pointer ×1 | 38 × 60 × 3.2 | two hooks and two tips |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Backboard | upright board with a door-handle hook at the top, a band peg, a vertical guide slot, a paper-strip slot (slides to re-zero), a plumb mark; two windows in the lower plate (re-plan, corrected model) | 165 × 55 × 12 | PLA (load-bearing ≥ 1.6 on hook and rails) | strip slot slides as the adjustable feature |
-| Pointer carrier | runs in the guide slot; band hook on top, pointer to the strip, 6 mm V-notch bar underneath for the string bail of the yoghurt pot or the MS-1 pan bail | 50 × 30 × 14 | PLA | — |
+**Needed, from home:** thin rubber bands, 1 to 2 mm wide and 5 to 9 cm long laid flat, ×5 (1 to 3 are used); a yoghurt pot of 250 to 500 ml; a needle-free 20 ml syringe (one load = 2 fulls; a 10 ml one: 4 fulls); 200 ml of water in a jug; 60 cm of string (40 cm is mostly enough); 1 sheet of A4 paper (Letter also fits); tape; a pencil; a ruler; a wooden skewer (grown-up only); a heavy book, 1 kg or more; a plastic washing-up bowl; a table at least 70 cm high; 2 or 3 mystery things.
+**Nice to have:** a kitchen scale (9–12 needs it for the check); a towel.
+**Mystery things:** at least 30 mm across, dry, unbreakable, not over 160 g, and they fit in the pot: a tennis ball, a lemon, a dry sponge, a metal spoon, a small toy. No coins, marbles, beads or beans.
+**Bought:** nothing.
 
-**Reused from MS-1 (optional):** pan with bail ×1 for dry mystery objects (re-zero first), and the snail blocks for a finer scale (Try This Too).
+A1 mini: native fit.
 
-Episode total: **≈ 39 g, ≈ 1.3 h** (corrected-model plan, not yet confirmed by CAD).
+## 9. Safety
+A hanging load of at most about 180 g (160 g and the pot), 1.8 N. The old limit of 60 g is gone, so the rules for the load are new. In full in `contract.json`, `required_lines`.
+- **Designed out:** the load hangs from a plate under a book that lies flat and wholly on the table; with a 1 kg book it takes about 23 N, 13 times the load, to lift the plate (model estimate; it counts only half of the book at the plate's far end. With the book's front 3 cm behind the table edge, books 145 to 300 mm deep give 30 to 45 N, so the 3 cm take nothing from the 23 N). A wide head keeps the band on the neck; both hooks open away from the pull, with a lip of 7.5 mm. Bands are stretched only by the pot's weight, never by hand. The bowl stands under the pot, so no foot can.
+- **Rubber band snaps:** the grown-up looks for cracks before every session and loads the chain first, alone. Faces stay an arm's length away and never above or below the chain.
+- **Pot or book falls:** nobody sits or reaches under the table edge; feet out from under; nobody pulls on the pot.
+- **Water:** at most 160 ml in the pot, over the bowl; spills wiped at once; pot, jug and bowl emptied afterwards. Nobody drinks it; the syringe never goes in a mouth.
+- **Hanger at eye height for a small child:** it sticks out 31 mm from the table edge with a rounded head. It comes off the table when the session ends and is never left alone.
+- **Skewer:** grown-up only, before the session.
+- **Small parts:** both printed parts are over 30 mm. Rubber bands, string and broken bits stay out of reach of children under 3.
+- No magnets, batteries, heat, pressure, glass or launched parts.
 
-**Home kit:** rubber bands ×2 (fresh); yoghurt pot ×1 with a string bail (the calibration pot); 10 ml needle-free syringe ×1; tap water (a glass); towel; paper strip and tape; pencil; ruler (9–12); squared paper (9–12); kitchen scale (adult); mystery objects ≥ 30 mm that fit the pan: a cork, a teaspoon, a pencil, a folded sock, a small toy.
-
-**Top-up:** none.
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** none of the listed hazards. Printing adult-only, ventilated; children away from the printer.
-- **Rule 18 (magnets):** none. **Rule 19 (batteries):** none. **Rule 20 (pressure):** none.
-- **Rule 21 (small parts, stored energy):** all parts ≥ 30 mm. A stretched rubber band can snap back: the band is short, hangs inside the guide slot behind the carrier, and is never stretched by hand towards a face; total load ≤ 6 squirts (60 ml, ≈ 60 g) plus the pot. Faces stay above the board, not below it, while loading. No tools; the adult cuts the paper strip.
-- **Water:** at most 60 ml of tap water in a yoghurt pot over a towel; wipe drips at once (slippery floor by the door). Nothing is drunk. **Rotating or launched parts:** none.
-- **Rule 22 (Grown-up check):** hazards: rubber-band snap; a scale hanging on a door handle (close the door gently or use a cupboard knob); small-part caution for under-3s (rubber bands). Adult: hangs the board, ties the pot bail, pre-stretches bands, asks "is it still moving?". Child: calibrates, weighs, records, explains. Clean-up: water poured away and the pot dried, bands into a pot (out of reach of toddlers), syringe rinsed, board stored.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Scienze: "utilizzare semplici strumenti di misura … imparando a servirsi di unità convenzionali"; "individuare … proprietà di alcuni materiali come … l'elasticità". Matematica: rappresentare dati con grafici; misure.
-- **NGSS:** planning and carrying out investigations (calibration); analysing and interpreting data (graph); using mathematics; constructing explanations; 3-PS2-2 (patterns of motion/force used to predict; 9–12); K-2-ETS1-1.
+## 10. Science
+- "Twice the weight, about twice the stretch" holds for small stretches. In the model the full pot stretches the chain to about 1.4 times its rest length, in most homes to less than 2.2.
+- Rubber gives a little more per gram as it stretches (until it is very long), so the later steps are often a little longer. It also creeps and does not spring back all the way.
+- NGSS: planning and carrying out investigations; analysing data; 3-PS2-2. Indicazioni Nazionali: simple measuring instruments; elasticity of materials.
 
 ## 11. Licence provenance
-- CAND-471: "Measuring Force: Build a Spring Scale", https://www.teachengineering.org/activities/cub_hangingaround (TeachEngineering, © Regents of the University of Colorado), and "Rubber-band Newton scale", https://www.howtosmile.org/resource/rubber-band-newton-scale (Exploratorium 2009, all rights reserved) — not allowed; read for understanding only.
-- **Redesign from concept: no geometry, text or images copied.** The coiled toy spring and weighted ruler of the source are replaced by a rubber band on an original printed backboard with a guided carrier, calibrated with equal water loads. No brand name in the title or child-facing text.
+CAND-471: "Measuring Force: Build a Spring Scale", https://www.teachengineering.org/activities/cub_hangingaround, and "Rubber-band Newton scale", https://www.howtosmile.org/resource/rubber-band-newton-scale: read for understanding only. Redesign from concept: no geometry, text, picture or number copied. No outside source was used for the CAD. Licences: How to Smile page: Exploratorium 2009, all rights reserved (`research/candidates.jsonl`, CAND-471); TeachEngineering page: licence not stated in our record. Neither is an allowed inbound licence here, so both are cited only.
+
+## 12. Needs a human
+No part has been printed. The stretch of real bands, the feel of the hooks and the hanging strip are untested. The grown-up's trial on the day is the check in each home.
+
+## 13. Changes from the prepared spec
+- **The stretch was wrong.** The spec promised 6 to 12 mm for 10 ml. With Core's stiffness one 70 mm band gives about 1.7 mm. Now: a chain of bands and loads of 40 ml. The 60 g limit became 160 g, with new safety text.
+- **The board could not hold it.** A 165 mm board has about 25 mm of travel left after band and carrier. The board, guide rails and carrier are gone; an A4 strip gives the length and nothing rubs.
+- **Door handle dropped:** a door moves. Now a table edge under a book.
+- **A clearer question.** "Are the steps equal?" has no clean answer with rubber. "How far with 4?" does: twice against "hardly further" or "four times".
+- **Dropped:** MS-1 pan and blocks, the two-band test, readings going down, the graph, tray and plumb line, the story sections.
+- **Print:** 39 g and 1.3 h planned, now 16 g and 0.7 h (slicer).

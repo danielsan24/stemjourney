@@ -236,8 +236,8 @@ need an agent that can view images. Skill: `wording-fix` for a small figure or l
 
 ## 5. A new episode
 
-All 98 planned ids already have a spec folder: the 36 Core episodes and the Optional `MC+2` (the worked example of
-an Optional) are passed, and the other 61 Optional side-quests are **prepared** (spec and premise written, `experiments/<id>/status.json` says `prepared`). So a
+All 98 planned ids already have a spec folder: the 36 Core episodes and the first Optional cards (`MC+2` is the worked example) are passed, and
+the other Optional side-quests are **prepared** (spec and premise written; what to do with each: `experiments/OPTIONAL_TRIAGE.md`; `experiments/<id>/status.json` says `prepared`). So a
 new episode usually means **building a prepared Optional one**. Start at **stage 1**: a prepared folder has a spec and a
 premise, but no `contract.json`, `model.py`, `expected.md` or `pages.json`, which stages 2A and 2B read. Prepared specs were
 written before any CAD existed and never checked against the parts they reuse: check every reused part against its real

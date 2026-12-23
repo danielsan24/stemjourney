@@ -1,108 +1,137 @@
 [
  {
-  "file": "bom.svg",
+  "file": "hero.svg",
   "min_text_pt": 11.06,
-  "page": 2,
+  "page": 1,
+  "kind": "cover",
+  "parts_in_state": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
+  ],
+  "parts_drawn": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the bar stands at 0"
+ },
+ {
+  "file": "parts.svg",
+  "min_text_pt": 11.06,
+  "page": 1,
   "kind": "bom",
   "parts_in_state": [
    "board",
    "bar",
-   "handle",
    "pin_M",
    "gear15",
+   "handle",
+   "crank",
+   "gear30"
+  ],
+  "parts_drawn": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank",
+   "gear30"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false
+ },
+ {
+  "file": "adult-big.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "inset",
+  "parts_in_state": [
+   "board",
+   "bar",
+   "pin_M",
    "gear30",
    "crank"
   ],
   "parts_drawn": [
    "board",
    "bar",
-   "handle",
    "pin_M",
-   "gear15",
    "gear30",
    "crank"
   ],
-  "new_parts": [
-   {
-    "id": "board",
-    "qty": 1
-   },
-   {
-    "id": "bar",
-    "qty": 1
-   },
-   {
-    "id": "handle",
-    "qty": 1
-   },
-   {
-    "id": "pin_M",
-    "qty": 3
-   },
-   {
-    "id": "gear15",
-    "qty": 1
-   },
-   {
-    "id": "gear30",
-    "qty": 1
-   },
-   {
-    "id": "crank",
-    "qty": 1
-   }
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "the bar stands at 0"
+ },
+ {
+  "file": "adult-table.svg",
+  "min_text_pt": 11.06,
+  "page": 3,
+  "kind": "inset",
+  "parts_in_state": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
   ],
-  "arrows": [],
-  "shows_answer": false
- },
- {
-  "file": "guess-a.svg",
-  "min_text_pt": 11.06,
-  "page": 6,
-  "kind": "guess",
-  "parts_in_state": [],
-  "parts_drawn": [],
-  "arrows": [],
-  "shows_answer": false,
-  "hides": "no bar, no pointer, no number; arrow C goes on in dots to the edge, so it states no length"
- },
- {
-  "file": "guess-b.svg",
-  "min_text_pt": 11.06,
-  "page": 6,
-  "kind": "guess",
-  "parts_in_state": [],
-  "parts_drawn": [],
+  "parts_drawn": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
+  ],
+  "new_parts": [],
   "arrows": [],
   "shows_answer": false,
-  "hides": "no bar, no pointer, no number; arrow C goes on in dots to the edge, so it states no length"
+  "hides": "the bar stands at 0"
  },
  {
-  "file": "guess-c.svg",
-  "min_text_pt": 11.06,
-  "page": 6,
-  "kind": "guess",
-  "parts_in_state": [],
-  "parts_drawn": [],
+  "file": "adult-hold.svg",
+  "min_text_pt": 14.17,
+  "page": 3,
+  "kind": "inset",
+  "parts_in_state": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
+  ],
+  "parts_drawn": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
+  ],
+  "new_parts": [],
   "arrows": [],
   "shows_answer": false,
-  "hides": "no bar, no pointer, no number; arrow C goes on in dots to the edge, so it states no length"
+  "hides": "the bar stands at 0"
  },
  {
-  "file": "tick-guess.svg",
+  "file": "adult-tail.svg",
   "min_text_pt": 11.06,
-  "page": 10,
-  "kind": "guess",
-  "parts_in_state": [],
-  "parts_drawn": [],
-  "arrows": [],
-  "shows_answer": false,
-  "hides": "the same plain arrows as on page 6; no result"
- },
- {
-  "file": "parts-7.svg",
-  "min_text_pt": 11.06,
-  "page": 7,
+  "page": 3,
   "kind": "inset",
   "parts_in_state": [
    "board",
@@ -116,31 +145,28 @@
    "pin_M",
    "gear15"
   ],
-  "new_parts": [
+  "omitted_named_in_caption": [
+   "bar",
+   "gear15"
+  ],
+  "new_parts": [],
+  "arrows": [
    {
-    "id": "board",
-    "qty": 1
+    "target": "pin_M.tail tip, left",
+    "tip_gap_mm": 0.0
    },
    {
-    "id": "bar",
-    "qty": 1
-   },
-   {
-    "id": "pin_M",
-    "qty": 3
-   },
-   {
-    "id": "gear15",
-    "qty": 1
+    "target": "pin_M.tail tip, right",
+    "tip_gap_mm": 0.0
    }
   ],
-  "arrows": [],
-  "shows_answer": false
+  "shows_answer": false,
+  "hides": "the bar's marks are on the other side"
  },
  {
   "file": "step-1.svg",
   "min_text_pt": 11.06,
-  "page": 7,
+  "page": 4,
   "kind": "build",
   "step": "1",
   "parts_in_state": [
@@ -164,11 +190,11 @@
   "arrows": [
    {
     "target": "board.guide left",
-    "tip_gap_mm": 0.8
+    "tip_gap_mm": 0.0
    },
    {
     "target": "board.guide right",
-    "tip_gap_mm": 0.8
+    "tip_gap_mm": 0.0
    }
   ],
   "shows_answer": false,
@@ -177,7 +203,7 @@
  {
   "file": "step-2.svg",
   "min_text_pt": 11.06,
-  "page": 7,
+  "page": 4,
   "kind": "build",
   "step": "2",
   "parts_in_state": [
@@ -193,22 +219,22 @@
   "new_parts": [
    {
     "id": "pin_M",
-    "qty": 1
+    "qty": 2
    }
   ],
   "arrows": [
    {
-    "target": "board.guide left",
-    "tip_gap_mm": 0.4
+    "target": "board.guide right (through the slot)",
+    "tip_gap_mm": 0.0
    }
   ],
   "shows_answer": false,
-  "hides": "nothing: the bar is not at 0 yet, and no gear is in the picture"
+  "hides": "nothing: no gear yet"
  },
  {
   "file": "step-3.svg",
   "min_text_pt": 11.06,
-  "page": 7,
+  "page": 4,
   "kind": "build",
   "step": "3",
   "parts_in_state": [
@@ -221,54 +247,23 @@
    "bar",
    "pin_M"
   ],
-  "new_parts": [
-   {
-    "id": "pin_M",
-    "qty": 1
-   }
-  ],
+  "new_parts": [],
   "arrows": [
    {
-    "target": "board.guide right",
-    "tip_gap_mm": 0.4
+    "target": "bar (along it, to the right)",
+    "tip_gap_mm": 0.0
    }
   ],
+  "no_new_parts_reason": "the bar slides; no part is added",
   "shows_answer": false,
-  "hides": "nothing: the bar is not at 0 yet, and no gear is in the picture"
+  "hides": "the start: the bar stands at 0"
  },
  {
   "file": "step-4.svg",
   "min_text_pt": 11.06,
-  "page": 7,
+  "page": 4,
   "kind": "build",
   "step": "4",
-  "parts_in_state": [
-   "board",
-   "bar",
-   "pin_M"
-  ],
-  "parts_drawn": [
-   "board",
-   "bar",
-   "pin_M"
-  ],
-  "new_parts": [],
-  "no_new_parts_reason": "nothing new: the bar moves",
-  "arrows": [
-   {
-    "target": "bar.right end (end of the slide)",
-    "tip_gap_mm": 1.49
-   }
-  ],
-  "shows_answer": false,
-  "hides": "nothing: the bar is at 0"
- },
- {
-  "file": "step-5.svg",
-  "min_text_pt": 11.06,
-  "page": 7,
-  "kind": "build",
-  "step": "5",
   "parts_in_state": [
    "gear15",
    "pin_M"
@@ -289,18 +284,19 @@
   ],
   "arrows": [
    {
-    "target": "pin.tail (up the pin)",
-    "tip_gap_mm": 0.53
+    "target": "gear15.hole",
+    "tip_gap_mm": 0.0
    }
   ],
-  "shows_answer": false
+  "shows_answer": false,
+  "hides": "nothing: no board and no bar"
  },
  {
-  "file": "step-6.svg",
+  "file": "step-5.svg",
   "min_text_pt": 11.06,
-  "page": 7,
+  "page": 4,
   "kind": "build",
-  "step": "6",
+  "step": "5",
   "parts_in_state": [
    "board",
    "bar",
@@ -314,506 +310,272 @@
    "gear15"
   ],
   "new_parts": [],
-  "no_new_parts_reason": "nothing new: the gear on its pin comes from step 5",
   "arrows": [
    {
     "target": "board.hole 15",
     "tip_gap_mm": 0.0
-   },
-   {
-    "target": "board.hole 30",
-    "tip_gap_mm": 0.0
    }
   ],
+  "no_new_parts_reason": "the gear and pin put together in step 4",
   "shows_answer": false,
-  "hides": "which hole works: both holes drawn alike, the gear in neither"
+  "hides": "the bar stands at 0"
  },
  {
-  "file": "step-7.svg",
+  "file": "step-6.svg",
   "min_text_pt": 11.06,
-  "page": 8,
-  "kind": "try",
-  "step": "7",
-  "parts_in_state": [
-   "board",
-   "gear15",
-   "pin_M"
-  ],
-  "parts_drawn": [
-   "board",
-   "gear15",
-   "pin_M"
-  ],
-  "arrows": [
-   {
-    "target": "board.start 15",
-    "tip_gap_mm": 0.5
-   },
-   {
-    "target": "board.start 30",
-    "tip_gap_mm": 0.5
-   }
-  ],
-  "shows_answer": false,
-  "hides": "which hole works: both triangles alike; the bar is outside the picture"
- },
- {
-  "file": "step-8.svg",
-  "min_text_pt": 11.06,
-  "page": 8,
-  "kind": "try",
-  "step": "8",
-  "parts_in_state": [
-   "board",
-   "gear15",
-   "pin_M"
-  ],
-  "parts_drawn": [
-   "board",
-   "gear15",
-   "pin_M"
-  ],
-  "arrows": [
-   {
-    "target": "board.the chosen hole (beside it)",
-    "tip_gap_mm": 1.5
-   }
-  ],
-  "shows_answer": false,
-  "hides": "which hole works: an example pose, its number under a question mark; the bar is not in view"
- },
- {
-  "file": "step-9.svg",
-  "min_text_pt": 11.06,
-  "page": 8,
-  "kind": "try",
-  "step": "9",
-  "parts_in_state": [
-   "board",
-   "gear15",
-   "pin_M",
-   "handle"
-  ],
-  "parts_drawn": [
-   "board",
-   "gear15",
-   "pin_M",
-   "handle"
-  ],
-  "arrows": [
-   {
-    "target": "gear15.arrow (beside the cut)",
-    "tip_gap_mm": 1.27
-   }
-  ],
-  "shows_answer": false,
-  "hides": "which hole works: an example pose, its number under a question mark; the bar is outside the picture"
- },
- {
-  "file": "step-10.svg",
-  "min_text_pt": 11.06,
-  "page": 8,
-  "kind": "try",
-  "step": "10",
-  "parts_in_state": [
-   "board",
-   "gear15",
-   "pin_M",
-   "handle",
-   "crank"
-  ],
-  "parts_drawn": [
-   "board",
-   "gear15",
-   "pin_M",
-   "handle",
-   "crank"
-  ],
-  "arrows": [
-   {
-    "target": "handle.hole for the knob (just above it)",
-    "tip_gap_mm": 1.4
-   }
-  ],
-  "shows_answer": false,
-  "hides": "which hole works: an example pose, its number under a question mark; the bar is outside the picture"
- },
- {
-  "file": "step-11.svg",
-  "min_text_pt": 11.06,
-  "page": 8,
-  "kind": "try",
-  "step": "11",
-  "parts_in_state": [
-   "board",
-   "gear15",
-   "pin_M",
-   "handle",
-   "crank"
-  ],
-  "parts_drawn": [
-   "board",
-   "gear15",
-   "pin_M",
-   "handle",
-   "crank"
-  ],
-  "arrows": [
-   {
-    "target": "crank (the arrow runs round the knob's way)",
-    "tip_gap_mm": 1.0
-   }
-  ],
-  "shows_answer": false,
-  "hides": "the bar is outside the picture; the round close-up lies over the holes"
- },
- {
-  "file": "step-12.svg",
-  "min_text_pt": 11.06,
-  "page": 8,
-  "kind": "try",
-  "step": "12",
+  "page": 4,
+  "kind": "build",
+  "step": "6",
   "parts_in_state": [
    "board",
    "bar",
-   "pin_M"
-  ],
-  "parts_drawn": [
-   "board",
-   "bar",
-   "pin_M"
-  ],
-  "arrows": [],
-  "shows_answer": false,
-  "hides": "the bar's marks, behind a question mark; both ends of the bar and the gear are outside the picture"
- },
- {
-  "file": "step-13.svg",
-  "min_text_pt": 11.06,
-  "page": 8,
-  "kind": "try",
-  "step": "13",
-  "parts_in_state": [
-   "board",
-   "bar",
-   "gear15",
    "pin_M",
+   "gear15",
    "handle",
    "crank"
   ],
   "parts_drawn": [
    "board",
    "bar",
-   "gear15",
    "pin_M",
+   "gear15",
    "handle",
    "crank"
-  ],
-  "arrows": [],
-  "shows_answer": false,
-  "hides": "nothing: the bar is back at 0"
- },
- {
-  "file": "step-14.svg",
-  "min_text_pt": 11.06,
-  "page": 8,
-  "kind": "try",
-  "step": "14",
-  "parts_in_state": [],
-  "parts_drawn": [],
-  "arrows": [],
-  "shows_answer": false,
-  "hides": "both marks are question marks"
- },
- {
-  "file": "step-15.svg",
-  "min_text_pt": 11.06,
-  "page": 9,
-  "kind": "try",
-  "step": "15",
-  "parts_in_state": [
-   "board",
-   "gear15",
-   "pin_M",
-   "handle",
-   "crank"
-  ],
-  "parts_drawn": [
-   "board",
-   "gear15",
-   "pin_M",
-   "handle",
-   "crank"
-  ],
-  "arrows": [
-   {
-    "target": "handle (upwards, beside it)",
-    "tip_gap_mm": 1.0
-   }
-  ],
-  "shows_answer": false,
-  "hides": "the bar is outside the picture"
- },
- {
-  "file": "step-16.svg",
-  "min_text_pt": 11.06,
-  "page": 9,
-  "kind": "try",
-  "step": "16",
-  "parts_in_state": [
-   "board",
-   "gear15",
-   "pin_M"
-  ],
-  "parts_drawn": [
-   "board",
-   "gear15",
-   "pin_M"
-  ],
-  "arrows": [
-   {
-    "target": "pin.head (upwards)",
-    "tip_gap_mm": 0.3
-   }
-  ],
-  "shows_answer": false,
-  "hides": "the hole's number and the bar are outside the picture"
- },
- {
-  "file": "step-17.svg",
-  "min_text_pt": 11.06,
-  "page": 9,
-  "kind": "try",
-  "step": "17",
-  "parts_in_state": [
-   "gear15",
-   "gear30",
-   "pin_M"
-  ],
-  "parts_drawn": [
-   "gear15",
-   "gear30",
-   "pin_M"
   ],
   "new_parts": [
    {
-    "id": "gear30",
+    "id": "handle",
+    "qty": 1
+   },
+   {
+    "id": "crank",
     "qty": 1
    }
   ],
   "arrows": [
    {
-    "target": "gear30",
-    "tip_gap_mm": 0.6
+    "target": "gear15.arrow",
+    "tip_gap_mm": 0.0
    }
   ],
   "shows_answer": false,
-  "hides": "nothing: no board and no bar in the picture"
+  "hides": "the bar stands at 0"
  },
  {
-  "file": "step-18.svg",
+  "file": "step-7.svg",
   "min_text_pt": 11.06,
-  "page": 9,
+  "page": 5,
   "kind": "try",
-  "step": "18",
+  "step": "7",
   "parts_in_state": [
    "board",
    "bar",
-   "pin_M"
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
   ],
   "parts_drawn": [
    "board",
    "bar",
-   "pin_M"
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
   ],
+  "new_parts": [],
   "arrows": [
    {
-    "target": "bar (to the right)",
-    "tip_gap_mm": 1.0
+    "target": "once round (back to the knob)",
+    "tip_gap_mm": 0.0
    }
   ],
   "shows_answer": false,
-  "hides": "nothing: the bar is at 0"
+  "hides": "the bar stands at 0; no result"
  },
  {
-  "file": "step-19.svg",
+  "file": "step-8.svg",
   "min_text_pt": 11.06,
-  "page": 9,
+  "page": 5,
   "kind": "try",
-  "step": "19",
+  "step": "8",
   "parts_in_state": [
    "board",
-   "gear30",
-   "pin_M"
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
   ],
   "parts_drawn": [
    "board",
-   "gear30",
+   "bar",
    "pin_M"
   ],
+  "omitted_named_in_caption": [
+   "gear15",
+   "handle",
+   "crank",
+   "pin_M"
+  ],
+  "new_parts": [],
   "arrows": [],
   "shows_answer": false,
-  "hides": "the bar is outside the picture"
+  "hides": "the number at the pointer is covered by a question mark; the other numbers are outside the picture"
  },
  {
-  "file": "step-20.svg",
-  "min_text_pt": 11.06,
-  "page": 9,
-  "kind": "try",
-  "step": "20",
-  "parts_in_state": [
-   "board",
-   "gear30",
-   "pin_M"
-  ],
-  "parts_drawn": [
-   "board",
-   "gear30",
-   "pin_M"
-  ],
-  "arrows": [
-   {
-    "target": "board.hole 30 (level with it)",
-    "tip_gap_mm": 1.2
-   }
-  ],
-  "shows_answer": false,
-  "hides": "the bar is outside the picture"
- },
- {
-  "file": "step-21.svg",
-  "min_text_pt": 11.06,
-  "page": 9,
-  "kind": "try",
-  "step": "21",
-  "parts_in_state": [
-   "board",
-   "gear30",
-   "pin_M",
-   "crank"
-  ],
-  "parts_drawn": [
-   "board",
-   "gear30",
-   "pin_M",
-   "crank"
-  ],
-  "arrows": [
-   {
-    "target": "gear30.hole for the knob (beside it)",
-    "tip_gap_mm": 1.0
-   }
-  ],
-  "shows_answer": false,
-  "hides": "the bar is outside the picture"
- },
- {
-  "file": "step-22.svg",
-  "min_text_pt": 11.06,
-  "page": 9,
-  "kind": "try",
-  "step": "22",
-  "parts_in_state": [
-   "board",
-   "bar",
-   "gear30",
-   "pin_M",
-   "crank"
-  ],
-  "parts_drawn": [
-   "board",
-   "bar",
-   "gear30",
-   "pin_M",
-   "crank"
-  ],
-  "arrows": [
-   {
-    "target": "gear30 (round its edge)",
-    "tip_gap_mm": 1.0
-   }
-  ],
-  "shows_answer": false,
-  "hides": "the bar's marks and the pointer are outside the picture"
- },
- {
-  "file": "bar-strip.svg",
-  "min_text_pt": 11.06,
-  "page": 10,
-  "kind": "device",
+  "file": "guess-a.svg",
+  "min_text_pt": 13.04,
+  "page": 5,
+  "kind": "guess",
   "parts_in_state": [
    "bar"
   ],
   "parts_drawn": [
    "bar"
   ],
+  "new_parts": [],
   "arrows": [],
   "shows_answer": false,
-  "hides": "the pointer: the child draws it"
+  "hides": "three guesses, drawn alike"
  },
  {
-  "file": "why.svg",
-  "min_text_pt": 11.06,
-  "page": 11,
-  "kind": "science",
-  "parts_in_state": [
-   "bar",
-   "gear15",
-   "pin_M"
-  ],
-  "parts_drawn": [
-   "bar",
-   "gear15",
-   "pin_M"
-  ],
-  "arrows": [
-   {
-    "target": "bar (to the left)",
-    "tip_gap_mm": 1.0
-   }
-  ],
-  "shows_answer": true
- },
- {
-  "file": "sci-push.svg",
-  "min_text_pt": 11.06,
-  "page": 13,
-  "kind": "science",
-  "parts_in_state": [
-   "bar",
-   "gear15",
-   "pin_M"
-  ],
-  "parts_drawn": [
-   "bar",
-   "gear15",
-   "pin_M"
-  ],
-  "arrows": [
-   {
-    "target": "bar (to the left)",
-    "tip_gap_mm": 1.0
-   }
-  ],
-  "shows_answer": true
- },
- {
-  "file": "sci-same.svg",
-  "min_text_pt": 11.06,
-  "page": 13,
-  "kind": "science",
+  "file": "guess-b.svg",
+  "min_text_pt": 13.04,
+  "page": 5,
+  "kind": "guess",
   "parts_in_state": [
    "bar"
   ],
   "parts_drawn": [
    "bar"
   ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "three guesses, drawn alike"
+ },
+ {
+  "file": "guess-c.svg",
+  "min_text_pt": 13.04,
+  "page": 5,
+  "kind": "guess",
+  "parts_in_state": [
+   "bar"
+  ],
+  "parts_drawn": [
+   "bar"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": false,
+  "hides": "three guesses, drawn alike"
+ },
+ {
+  "file": "answer.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "science",
+  "parts_in_state": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
+  ],
+  "parts_drawn": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15",
+   "handle",
+   "crank"
+  ],
+  "new_parts": [],
+  "arrows": [],
+  "shows_answer": true
+ },
+ {
+  "file": "science.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "science",
+  "parts_in_state": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15"
+  ],
+  "parts_drawn": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear15"
+  ],
+  "new_parts": [],
   "arrows": [
    {
-    "target": "bar.right end after the slide",
-    "tip_gap_mm": 0.4
+    "target": "gear15 (turns clockwise)",
+    "tip_gap_mm": 0.0
+   },
+   {
+    "target": "bar (along it, to the left)",
+    "tip_gap_mm": 0.0
    }
   ],
   "shows_answer": true
+ },
+ {
+  "file": "big-gear.svg",
+  "min_text_pt": 11.06,
+  "page": 6,
+  "kind": "try",
+  "parts_in_state": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear30",
+   "crank"
+  ],
+  "parts_drawn": [
+   "board",
+   "bar",
+   "pin_M",
+   "gear30",
+   "crank"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "half round",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "the bar stands at 0"
+ },
+ {
+  "file": "adult-knob.svg",
+  "min_text_pt": 11.06,
+  "page": 2,
+  "kind": "inset",
+  "parts_in_state": [
+   "handle",
+   "crank"
+  ],
+  "parts_drawn": [
+   "handle",
+   "crank"
+  ],
+  "new_parts": [],
+  "arrows": [
+   {
+    "target": "handle.small round hole",
+    "tip_gap_mm": 0.0
+   }
+  ],
+  "shows_answer": false,
+  "hides": "nothing: no bar"
  }
 ]

@@ -1,0 +1,32 @@
+{
+ "judge": "K",
+ "item": "MS+3",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: experiments/MS+3/cad/out/preview/hanger.png, experiments/MS+3/cad/out/preview/pointer.png, and all 6 pages of dist/pdf-a4/MS+3.pdf rendered as images.",
+  "K5.1 met: p.6 states what success looks like ('4 loads pull about twice as far down as 2 loads. Often it is a little more') with a picture. expected.md rates one load against none 'clear' (ratio 9.5), 4 loads against 'hardly further' 'clear' (11.3) and against 'four times' 'clear' (16.0). These are model estimates that assume band stiffness 1 to 3 MPa and 1 mm marking noise; nothing is bench-tested.",
+  "K5.2, met for the bands: p.1 gives the band size (1 to 2 mm wide, 5 to 9 cm flat); the grown-up's trial on p.2 has a measurable pass window (at least 25 mm drop, tips at least 2 cm above the paper's end) and an adjustment (3 bands or 1). expected.md: the trial finds a working chain in 99 % of simulated homes.",
+  "K5.2, fits: print_notes.md and ms_plus_3.py give no printed-to-printed fit; slot 56 x 3.0 mm for a 52.5 or 54 mm strip, hook gap 4.0 mm for a 2 mm band, all with play at +/-0.15 mm. The test fit is on p.2.",
+  "K5.2, recovery: p.6 'If it doesn't work' has 7 visible symptoms, each with an action (hardly moves, past the paper, tip rubs, empty pot below 0, marks jump, past 4, cracks or slips).",
+  "K3.1 reached, marking: every result depends on pencil lines drawn at the tip (p.4 step 4, p.5 steps 6 and 8), but the strip is only taped at the top and hangs free 10.5 mm in front of the table edge, about 267 mm long (ms_plus_3.py SLOT_Y, PAPER_L, FLAP), with nothing behind it. A pencil pushes the paper away or swings it, and the pointer hangs only about 9 mm in front of it. No step says how to steady the strip or to keep off the pointer; the p.4 step 4 inset shows a pencil and no supporting hand. No row on p.6 covers a strip that swings while it is marked. This is an unstated technique, and spec section 12 itself lists the hanging strip as untested. The model's 1 mm mark noise is 'assumed, not measured'.",
+  "K3.1 reached, book position: step 1 (p.4) only says the book lies 'wholly on the table'. The 30 mm flap of step 2 folds back from the slot (10.5 mm outside the table edge) to about 19.5 mm inside it. A book laid flush with the table edge follows step 1 exactly and covers the place for the flap and the tape. The needed gap is visible only in the step 2 inset and is never stated.",
+  "K5.3 met: session 25 or 40 min, preparation about 15 min, clean-up 5 min (pp.1 to 3); the sessions are within the 45 and 60 min caps.",
+  "Bands checked separately. 6-8: an 'Easier for small hands' route is on p.3 and the result is read as 'between two marks'; the marking gap affects this band most. 9-12: the mm table and the gram reading on p.6 depend on the same marks.",
+  "Card format applied (judges/JUDGES.md 'Cards'): no criterion about comic, story, map or activity page was used."
+ ],
+ "blocking_fixes": [
+  "content/MS+3/story.md, p.4 step 4 (text and picture step-4.svg): say and show how to mark a strip that hangs free, e.g. 'Hold the edge of the strip between finger and thumb, so it hangs straight and still. Eyes level with the pointer. Draw a short line at the tip; do not touch the pointer.' Add the holding hand at the strip's edge to the picture. In p.5 steps 6 and 8 add the short reminder 'hold the strip's edge'.",
+  "content/MS+3/story.md, p.6 'If it doesn't work': add a row for this failure, e.g. 'The paper swings when you draw? Hold its edge between finger and thumb, let the pointer come to rest, then draw.'",
+  "content/MS+3/story.md, p.4 step 1, and p.2 item 6 'The trial': state the book's position, e.g. 'Leave about 3 cm of the hanger free between the table edge and the book: the paper is taped there.' Keep every existing safety word, including 'wholly on the table: no part of it sticks out over the edge'."
+ ],
+ "non_blocking": [
+  "p.5 step 9: the empty pot often stops a little below 0 after 4 loads, but the check is only on p.6. Add 'Is the empty pot at 0? If not, see page 6' before the mystery thing goes in.",
+  "p.6 rows 1 and 2 say 'on a clean side', but the trial used one side of the strip and the child the other. Say 'refold the strip or take a new sheet'.",
+  "p.2 item 6: if 2 bands drop too little and 3 go too far, the advice loops. Add 'Neither works? Use other bands' (about 1 % of simulated homes).",
+  "p.2 item 2: with one short band (the trial ends at 1 band in about 28 % of simulated homes) the pot's rim may come close to the strip's lower end at mark 0. This is my estimate from the 40 cm string and the 267 mm strip, not a measurement; check it in the CAD pose with 1 band.",
+  "p.2 'Get ready (about 15 min)' also covers a full set-up, 160 ml by syringe, a 1 min wait, a possible band change and taking apart; 20 min may be more honest."
+ ],
+ "judged_hash": "122fb40af0294ee6f58bae6402aa251bfe86e6df4729fba71f33715756258516",
+ "confidence": "med"
+}

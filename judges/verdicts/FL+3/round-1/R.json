@@ -1,0 +1,32 @@
+{
+ "judge": "R",
+ "item": "FL+3",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "R5.1 met: fonts read from dist/pdf-a4/FL+3.pdf: body 11.5 pt, Grown-up check, table and fix rows 11 pt, picture labels 11.0-11.3 pt; only the page number is 9 pt. Page margins are 14 mm (templates/booklet-a4.css).",
+  "R5.2 met: greyscale copies of all four pages viewed. The boats are told apart by shape and by label (page-1.png parts picture, page-3.png guess pictures and step 2 tags); steps by numbers; guesses by A, B, C; beetles by their outline and dots. No instruction uses a colour word.",
+  "R5.3 met apart from polish: Avenir Next sans-serif, line height 1.4, ragged right, dark ink on white or pale tints, no italic or all-caps paragraph, labels on white plates. The three guess captions on page-3.png are centred, two lines each.",
+  "R5.4 not met, R3.1 reached: page-3.png steps 3, 4 and 7 ask a 6-8 child to lay 32 mm x 4 mm discs flat, in balance, in layers inside a small floating boat (pointed boat 103 x 37 mm, spec.md section 8) without tipping it. Page-4.png says a rough or uneven placing sinks it after 1 to 3 beetles or tips it. No easier way is offered: page-2.png gives all loading to the child ('The child does: guesses, loads the boats, counts and writes') and the help rows only say to do it again gently. The adult sits within arm's reach and could step in, so 3 and not 1.",
+  "R5.5 met: indoor table activity with tap water, a bowl or wide pot, two towels and a pencil; scale and spoon are Nice to have for 9-12; no top-up, garden or car (page-1.png, spec.md section 8).",
+  "R5.6, as far as it applies to a card without characters: hands with two different skin tones do ordinary jobs (page-3.png step 1 and steps 3-7); 'grown-up' is used throughout and no family type is assumed.",
+  "Plain English: short literal sentences, no idioms and no back-reference that is needed to do the activity.",
+  "Viewed as images: page-1.png, page-2.png, page-3.png, page-4.png, in colour and in greyscale."
+ ],
+ "blocking_fixes": [
+  "content/FL+3/story.md, page 3 'Try it', in the paragraph under the heading, directly after 'Wait until the water is still.': add 'Is it tricky? Point to the place. A grown-up lays the beetle there.' Leave every safety sentence of the paragraph unchanged.",
+  "content/FL+3/story.md, page 2 Grown-up check, directly after the line 'You do: ... The child does: guesses, loads the boats, counts and writes.': add '**Easier for small hands:** hold the boat level while the child lays a beetle, then both let go. Or the child points and you lay it.' Do not shorten any other line."
+ ],
+ "non_blocking": [
+  "content/FL+3/story.md, page 4 'What did you see?': 'Write how many beetles each boat carried' could read 'Say or write how many beetles each boat carried', for children who do not write easily.",
+  "content/FL+3/story.md, page 3 guess captions A, B, C: left-align the two-line captions (text-align:left on .guess3 p in the page's style block)."
+ ],
+ "judged_hash": "098bce1d3ae2249d193c9205f80f5f2a170898b90f3ae36f859d2fcd1fa2efe3",
+ "pages_viewed": [
+  "dist/preview/FL+3/page-1.png",
+  "dist/preview/FL+3/page-2.png",
+  "dist/preview/FL+3/page-3.png",
+  "dist/preview/FL+3/page-4.png"
+ ],
+ "confidence": "med"
+}

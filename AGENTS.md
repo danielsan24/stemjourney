@@ -83,6 +83,7 @@ means the maintainer runs the AI safety judge again and reads its verdict.
 | `site/`, `site-src/` | the family website and its sources (the site speaks to parents; this file to developers) |
 | `docs/` | developer documentation: commands, quality gate, harnesses, how this was made |
 | `examples/judged-episode/LO-2/` | the complete judging record of one episode, as a worked example (history, not a template to copy) |
+| `examples/MC+2/` | the long booklet of the first Optional episode, with its verdicts (history; Optional episodes are cards now) |
 | `traces/` | lessons and the trace report of the original build |
 | `dist/` | built files (booklets, page images, print packs). Never committed; release assets are built by `make assets` |
 

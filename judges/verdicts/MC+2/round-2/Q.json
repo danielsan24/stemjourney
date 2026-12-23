@@ -4,41 +4,32 @@
  "round": 2,
  "score": 3,
  "evidence": [
-  "Images viewed: experiments/MC+2/cad/out/preview/bar.png, experiments/MC+2/cad/out/preview/board.png, experiments/MC+2/cad/out/preview/handle.png, dist/preview/MC+2/page-1.png, dist/preview/MC+2/page-2.png, dist/preview/MC+2/page-3.png, dist/preview/MC+2/page-4.png, dist/preview/MC+2/page-5.png, dist/preview/MC+2/page-6.png, dist/preview/MC+2/page-7.png, dist/preview/MC+2/page-8.png, dist/preview/MC+2/page-9.png, dist/preview/MC+2/page-10.png, dist/preview/MC+2/page-11.png, dist/preview/MC+2/page-12.png, dist/preview/MC+2/page-13.png, dist/preview/MC+2/page-14.png. Small print details of pages 1, 2, 5-9 and 11-13 were also viewed as enlarged crops of the same PNGs. The MC-1 parts (gears, pins, knob) have no preview among this judge's inputs; they were checked against parts.json and features.json only.",
-  "Q5.1, page-2.png parts tray: board x1, bar x1, handle x1, small gear x1, big gear x1, pin x3, knob x1 match parts.json. Board silhouette, window ribs, D-shaped guide holes, triangles, numbers and four feet match board.png; bar teeth, slot and scale match bar.png.",
-  "Q5.2, page-2.png callouts triangle, guide holes, pointer, teeth, slot, arrow, point, key, flat side and tail tips all end on the real feature. page-7.png step 2 lens: flat side of the pin head towards the pointer, as in features.json and print_notes.md.",
-  "Q5.3, page-7.png steps 1-6: bar over the guide holes, two guide pins through the slot, bar right to its 0 stop, gear on the pin before the board, choice of hole. Order and poses are feasible and agree with print_notes.md.",
-  "page-8.png step 10 (a 6-8 step), against handle.png: the raised knob covers the handle's large middle hole and the pin head, the knob's thin peg is not visible, and the arrowhead covers most of the small hole it points at. The knob reads as sitting over the middle of the handle. The correct hole is told only by the caption (Q3.1, and the rubric pitfall of a camera angle that hides the feature a step depends on).",
-  "page-2.png handle tile and page-8.png step 9, against handle.png: the handle is seen almost edge-on, so its two holes of different size, its main distinguishing features, are hardly visible at print size. In the step pages the seated handle with its big hole is first clear at step 15 on page 9, which ages 6-8 skip. Only small comic drawings on pages 1 and 5 show it earlier.",
-  "page-9.png steps 15-22: handle and knob lifted together at triangle 15, tail tips squeezed under the board, big gear with its knob hole to the right of the arrow, triangle 30, half turn ending with the arrow at the bar and the knob on the left. All agree with features.json.",
-  "page-11.png: gear in hole 30 clear of the bar at 0, gear in hole 15 meshed, bar slid left with the pointer just past 3. page-12.png panel 17: mark 4 at the pointer, the right guide pin at the slot's end, big gear about 0.64 turn round. page-13.png: the slide drawn is about 0.58 of the bar's length, which is 94 mm. All correct.",
-  "Q5.5: the technical figures are projected from the CAD solids by content/MC+2/illustrations/cadfig.py, not redrawn by hand."
+  "Viewed as images: cad/out/preview/bar.png, board.png, handle.png, handle_loose.png, and dist/preview/MC+2/page-1.png to page-6.png; every figure also as an enlarged crop of the page PNG, but judged at A4 page scale.",
+  "page-4.png step 6 (Q3.1, sets the score): in the close-up the leader of the label 'key' ends in the empty gap between handle and gear, left of the key. In step-6.svg the dot is at x=72.00, y=26.53 (r 0.7) and the key's left edge is at x=73.25: the callout is near the feature, not on it. handle.png confirms the arrow-shaped key under the handle's point. The key is the feature this 6-8 step depends on; the text still lets the step be done.",
+  "board.png against page-1, page-3, page-4: same window grid, solid panel at holes 15 and 30, two guide holes, pointer, triangles, four feet. The preview is in print pose (face down, feet up); the pages show use pose, not mirrored (features.json: triangle 15 to the upper left, triangle 30 at the back, pointer at the reader).",
+  "bar.png against page-1 hero, page-4 steps 1-3, page-5 guess pictures, page-6 answer: long slot, teeth on one long edge, scale 0-4 on the other, 0 at the left; proportions match.",
+  "handle.png against page-2 knob figure, page-1 and page-4 step 6: pointed end, large bore, small knob hole opposite the point, key below. The step 6 close-up is a second view that shows the key above the gear's arrow, both pointing the same way.",
+  "Counts: board 1, bar 1, handle 1, small gear 1, pins 3, knob 1, big gear 1 on page-1.png match parts.json and spec section 5; step tags give 2 pins (step 2) + 1 pin (step 4). handle_loose is a fit variant named only in the page 2 text, correctly not in the parts picture.",
+  "Order is feasible: bar, guide pins through the slot, bar to its stop, gear on its pin before the board, pin into hole 15, handle over the pin head. Flat sides of the guide pins face the reader, as the D-shaped holes in board.png require (step 2 callout is on the flat side).",
+  "Motion: page-5 step 7 and page-6 show clockwise turning and the bar moving left, as in features.json; page-6 answer puts the pointer just before the 95 mm mark, matching 94 mm; page-6 and page-2 big gear: arrow at triangle 30, knob in the gear's own hole on the right, matching features.json.",
+  "page-3.png: pinch rings 1, 2, 3 sit on teeth, slot beside a pin, and handle edge; the view from below shows split pin tails with arrows closing the split; the 40 cm strip is to scale with the 130 mm board.",
+  "Limit: the MC-1 parts (gears, pin, knob) have no preview in this episode's cad/out/preview; they were checked against parts.json sizes and features.json positions, not against a render. design/style/assets.svg has no symbol for these parts; the figures are the episode's own drawings."
  ],
  "blocking_fixes": [
-  "content/MC+2/illustrations/make_figs.py, step-10.svg (page 8, step 10): redraw so the knob does not cover the handle's middle hole. Use a side-on pose or camera (as in step-15.svg, still with the neutral '?' badge), lift the knob clear of the handle with its thin peg visible, show the large hole with the pin head in it and the small round hole both uncovered, and end the arrow just above the small hole instead of on it.",
-  "content/MC+2/illustrations/make_figs.py, bom.svg (page 2, handle tile): raise the camera so the large hole and the small knob hole are both clearly open, as in the left view of handle.png, with the key still visible below; add a callout 'knob hole' to the small hole."
+  "content/MC+2/illustrations/step-6.svg (page 4, step 6; change it in its generator make_figs.py and rebuild): move the end dot of the 'key' leader from (72.00, 26.53) onto the visible key below the handle, about (74.5, 26.5), so that the whole dot lies on the grey key."
  ],
  "non_blocking": [
-  "page 8, step 8: the caption says 'the hole this triangle points at', but the gear hides the 30 and no triangle is in the picture. Widen or shift the crop of step-8.svg so the triangle shows, with the '?' badge used in steps 9-11.",
-  "page 8, step 11: the hand and the knob hide the handle's middle; the same side-on pose as the new step 10 would keep the two pictures consistent.",
-  "page 2, small gear tile: the callout dot sits on the arrow's tip and hides part of it; end the leader beside the arrow."
+  "content/MC+2/illustrations/parts.svg (page 1, What you need): the dashed line under the small gear's pin runs into the head of the left guide pin, because hole 15 is hidden behind the bar; it looks as if the gear goes on that pin. Shift the exploded gear, handle and knob, or the guide pins, so that the line visibly ends at hole 15.",
+  "content/MC+2/illustrations/answer.svg (page 6): triangle 15 is cropped at the top edge; show it, so that the handle is seen pointing at 15 again."
  ],
- "judged_hash": "2b96ae7afa9c60b847770d875f62638adf0f533698c01830e3eeba85aa42d4cd",
+ "judged_hash": "77f727dc0f8830666ce4fbd0f867c85fdec4c43a9775f979e6f9a5c3900a36ae",
  "pages_viewed": [
   "dist/preview/MC+2/page-1.png",
   "dist/preview/MC+2/page-2.png",
   "dist/preview/MC+2/page-3.png",
   "dist/preview/MC+2/page-4.png",
   "dist/preview/MC+2/page-5.png",
-  "dist/preview/MC+2/page-6.png",
-  "dist/preview/MC+2/page-7.png",
-  "dist/preview/MC+2/page-8.png",
-  "dist/preview/MC+2/page-9.png",
-  "dist/preview/MC+2/page-10.png",
-  "dist/preview/MC+2/page-11.png",
-  "dist/preview/MC+2/page-12.png",
-  "dist/preview/MC+2/page-13.png",
-  "dist/preview/MC+2/page-14.png"
+  "dist/preview/MC+2/page-6.png"
  ],
  "confidence": "med"
 }

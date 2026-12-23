@@ -4,24 +4,19 @@
  "round": 3,
  "score": 5,
  "evidence": [
-  "Viewed as images: dist/preview/MC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, page-7.png, page-8.png, page-9.png, page-10.png, page-11.png, page-12.png, page-13.png, page-14.png. No logo, brand mark, photo or outside character on any page.",
-  "L1/L2: nothing is adapted. experiments/MC+2/spec.md front matter (licence_provenance: redesign-from-concept) and section 11 say no geometry, text or images were copied, so no attribution line or NOTICE.md row is due. Page 14 carries the credit: original work by The StemJourney contributors, Apache-2.0, see NOTICE.md.",
-  "L3/L11: the one source candidate, CAND-126, is cited by title and URL in spec.md section 11, its licence is 'not verified, treated as not allowed', and research/url_ledger.csv line 1134 lists the same URL as 'not fetched - seed, cited only'. Nothing in the files is attributed to it as content. This rests on the project's own provenance statements; the source page was not opened by this judge.",
-  "L4: a text search of experiments/MC+2 and content/MC+2 finds no reference to a quarantined file.",
-  "L5: printer names appear only in cad/print_notes.md 'Printer compatibility', spec.md section 7 (Printing), the generated bed-plate data (cad/check_mesh.json, cad/out/bed_180mm, with source URL) and the print lines of the booklet's Grown-up check on page 2 ('A1 mini'). None is in the title, comic, illustrations or a file name; no endorsement is implied.",
-  "L6: the references are factual; the source model has its URL in spec.md section 11, the printer data its URL in cad/check_mesh.json. No commercial kit or book is named.",
-  "L7: no quotation from an outside work in story.md, script.md or premise.md. The comic (pages 4-6, 11-12), activity (page 14) and tiles use the project's cast and generic mechanisms (steering, rack train, microscope, greenhouse).",
-  "L8: design/STORY_BIBLE.md sections 8 and 8.2 mark Mira, Teo, Pia, Coil and Ines DISTINCT with reasons; section 8.1 keeps dated provenance. The five drawn on page 2 and in the comics match the traits of section 3; no new character is added.",
-  "L9: experiments/MC+2/cad/mc_plus_2.py is the parametric build123d source of bar, board and handle; its header says original design, Apache-2.0, no outside geometry, and it imports the interfaces from the project's own MC-1 source. print_notes.md 'Licence' records the same for the three parts. The source sits beside the meshes, so it is not STL-only.",
-  "Figures: make_figs.py, make_comic_figs.py, make_comic.py and cadfig.py generate the SVGs from the CAD solids and the project's asset library; no <image>, base64 or @font-face was found in the episode's files, and the PDF holds no raster image.",
-  "L10 is a repository-run item; checked as far as the inputs go: LICENSE is the Apache 2.0 text and NOTICE.md exists and keeps third-party items separate.",
-  "Independence: contract.json and spec.md, both listed inputs, contain short tags or notes about earlier rounds. They were not used for this score."
+  "Images viewed: dist/preview/MC+2/page-1.png to page-6.png; experiments/MC+2/cad/out/preview/bar.png, board.png, handle.png, handle_loose.png.",
+  "L1, L2, L11: no adapted element found. experiments/MC+2/spec.md section 9 names the one source candidate, CAND-126 'Educational Gear Examples 1' (printables.com/model/1425715), as not fetched, licence not verified and treated as not allowed; front matter says licence_provenance: redesign-from-concept. research/url_ledger.csv line 1134 has the same URL, 'not fetched - seed, cited only'. With nothing adapted, no per-file attribution line or NOTICE.md row is needed.",
+  "L3, L9: experiments/MC+2/cad/mc_plus_2.py (header: 'Original design, Apache-2.0'; 'no outside geometry, no outside number') builds the bar, board and handle from primitives and named parameters; it imports the shared interfaces from experiments/MC-1/cad/mc_1.py and imports no outside mesh. The bar is a generic straight-sided 20 degree, module-2 rack. cad/print_notes.md 'Licence' records the licence for the card's parts; gear15, gear30, pin_M and crank are marked as reused from MC-1. The parametric source is tracked by git beside the notes, so the release is not mesh-only.",
+  "L3, L7: content/MC+2/illustrations/make_figs.py draws the 21 SVGs from the project's own CAD through tools/cadfig.py. A search of the SVGs found no <image>, data:image, base64, @font-face or remote link except the SVG namespace; dist/pdf-a4/MC+2.pdf holds no raster image. Pages 1-6 show no third-party character, logo, mascot, panel or instruction sheet, and no quotation from an outside work.",
+  "L4: no reference to 'quarantine' in experiments/MC+2/ or content/MC+2/.",
+  "L5, L6: the only product name in the booklet is 'A1 mini' on page 2, 'Print' part of the Grown-up check, as a factual bed-size reference. Bambu Lab, Prusa, Creality and OrcaSlicer appear in cad/print_notes.md as printer or slicer compatibility; the A1 mini source URL is in cad/check_mesh.json. No brand in the title, child-facing text, pictures or file names, and nothing implies endorsement.",
+  "L8: the card has no characters (pages 1-6 show only two anonymous hands and an eye icon). design/STORY_BIBLE.md section 8 has the distinctiveness table with every row DISTINCT and a reason, and sections 8.1-8.2 keep dated provenance; design/comparison_set.md is present.",
+  "L10 (repository-run item, checked as far as the inputs allow): LICENSE is Apache-2.0; NOTICE.md exists, scopes third-party items and discloses the open system-font question. The PDF embeds subsets of Avenir Next, Menlo and Arial, all families named there.",
+  "Limits: the candidate's web page was not opened, so originality rests on the CAD source and the declared provenance, not on a side-by-side comparison. The card's print pack was not inspected (not an input)."
  ],
  "blocking_fixes": [],
- "non_blocking": [
-  "NOTICE.md 'Open point: fonts': the MC+2 PDF embeds subsets of Avenir Next, Menlo, Arial and Apple Symbols, the system fonts NOTICE.md already declares as not Apache-2.0 and not legally reviewed. This is a repository-wide open point, not specific to MC+2."
- ],
- "judged_hash": "33210173260fede5ab6fe2ea20a83799a1124128c5c2b1ab5a9f5c501920d47e",
+ "non_blocking": [],
+ "judged_hash": "cd8f7ad66d0657ee12234bb6c943086dc781535fca866cf378e72f7430c4dca5",
  "confidence": "high",
  "checklist": [
   {

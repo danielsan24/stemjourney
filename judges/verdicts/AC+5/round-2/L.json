@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "AC+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1, L2, L11: nothing is adapted, so no attribution line or NOTICE.md row is due. spec.md §10 names the one source of the idea, CAND-468 (L. Virgin, Duke University, ASME IDETC session gallery), with its URL and 'licence not stated', and treats it as cited only. The URL is in research/url_ledger.csv line 786 (fetched 2026-10-26, HTTP 200, read).",
+  "L3, L9: the source is a one-piece printed cantilever comb. This card is a different object: an arch in two feet, a bar on two string loops and three separate hanging teeth (cad/ac_plus_5.py). Every part is built there from build123d primitives and named parameters; no mesh, STEP or image is imported.",
+  "L9: cad/print_notes.md 'Licence' covers all five parts: original design, Apache-2.0, no outside geometry. The editable source cad/ac_plus_5.py sits in the episode folder beside the STL and 3MF outputs in cad/out/.",
+  "L3, L7: pages 1-6 of the PDF viewed as images. All pictures are the project's own flat drawings of its CAD parts plus simple hands, a face, an eye and a playground swing, made by content/AC+5/illustrations/make_figs.py. The 22 SVG files hold no <image> element, no href and no embedded data; the PDF holds no raster image.",
+  "L5: company names (Bambu Lab, Prusa, Creality) are only in cad/print_notes.md 'Printer compatibility' and as the tech-specs source URL in cad/check_mesh.json. The card names only 'A1 mini', in the print section of page 2. None is in the title, part names, pictures or file names, and nothing implies endorsement.",
+  "L6, L7: no commercial kit, book or programme is named on the card. There is no quotation from an outside work; the only outside title is 'Sympathetic Resonance' in spec.md §10, as a citation.",
+  "L4: a search of experiments/AC+5 and content/AC+5 finds no reference to a quarantined file.",
+  "L8: design/STORY_BIBLE.md §8 has the distinctiveness table, every row DISTINCT with a reason, and dated provenance in §8.1. The card has no named character; the child on the swing (page 6) and the face (page 3) are generic.",
+  "L10 is a repository-run item; the part visible from here holds: LICENSE is Apache-2.0 text, NOTICE.md exists and states the scope of third-party items, including the fonts embedded in the PDFs (Avenir Next, Arial and Menlo here, all listed).",
+  "Independence: a folder listing showed the file names of round-1 verdicts; none was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/AC+5/expected.md, 'Which string?', and model.py droop_limit(): Peirce's bending-length test is named without a source. It is a textbook method and formula, nothing is copied; a short bibliographic reference would make it traceable."
+ ],
+ "judged_hash": "52fd82c79034c88f65084e2c13d8ac745138a2a3c37c165521aacddf76b74a99",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

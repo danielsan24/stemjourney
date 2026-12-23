@@ -188,6 +188,8 @@ Why: an A1 mini version keeps every such fit at its native value (HUMAN_DIRECTIV
 
 **Result:** 334 rows; **91 of the 98 specs** have at least one such feature; 7 have none (CH+3, DY-4, LO-2, MA+3, MA+4, MC+2, MC-1). This is more than the "roughly 46" of the earlier text scan because the survey was inclusive: it also lists features that only rest on or touch a household object (a rim on a yoghurt pot, feet in a shoebox lid, a clamp on a table edge, marks measured against a cup). Rows with no figure ("not stated", or a ladder step without millimetres) are a to-do for each spec's CAD stage: the size must be fixed and listed in `A1MINI_FITS` before the CAD is judged.
 
+The rows of MS+3, FL+3 and AC+5 describe the prepared specs. Their activity cards (2026-12-23) were redesigned: see each `experiments/<id>/spec.md`. All three fit the 180 mm bed.
+
 Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still names MC-1's old 4.5 mm crank holes (MC-1 now has 6.3 mm); MC+1 §4 still mentions a paper flag on the MC-1 15-tooth gear, which MC-1 no longer uses; MS-1's row lists the week-1 fit coupon (a separate print); FL-3's divers are listed because their 18 mm width must pass a bottle neck of about 21 mm.
 
 | experiment | printed feature | bought object | size named in the spec |

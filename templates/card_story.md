@@ -10,7 +10,7 @@ session_minutes: {{6-8: 20, 9-12: 30}}
 reading_scope: all-read-aloud
 ---
 
-+++ page card cover
++++ page bom card cover
 
 <p class="adv">Extra from station {station} · {id}</p>
 
@@ -45,7 +45,7 @@ TODO: every line of experiments/CARD_A_BRIEF.md section 4 that applies, in the o
 
 +++ page card build
 
-## Build it and try it
+## Build it
 
 <span class="reader">grown-up reads</span> TODO: who stays, who holds, the safety line of these steps.
 

@@ -1,0 +1,32 @@
+{
+ "judge": "R",
+ "item": "AC+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/AC+5/page-1.png, dist/preview/AC+5/page-2.png, dist/preview/AC+5/page-3.png, dist/preview/AC+5/page-4.png, dist/preview/AC+5/page-5.png, dist/preview/AC+5/page-6.png; also greyscale copies of all six pages, made in a temporary folder outside the repository.",
+  "R5.1 met: font sizes read from dist/pdf-a4/AC+5.pdf. Body text is 11 to 11.5 pt, picture labels 11 to 11.2 pt; only the page number is 9 pt. Side margins are about 14 mm (templates/booklet-a4.css @page 14/14/16/14 mm).",
+  "R5.2 met: in the greyscale copies the green, purple and blue parts become similar dark greys, but every part is told apart by shape, length and position, and named by a label or a text tag (pages 1 and 4). The good/too stiff pictures on page 2 use tick/cross plus words. The guess pictures on page 5 use dashed outlines, question marks and A/B/C. Page 6 uses arrow lengths and the labels 'a little', 'you pushed', 'copycat!'.",
+  "R5.3 met: Avenir Next sans-serif, left-aligned ragged-right text, line spacing 1.4 (templates/booklet-card.css), no italic or all-caps paragraphs, no text over busy pictures, dark text on pale boxes. Only the three short guess captions on page 5 are centred.",
+  "R5.4 not fully met (R3.1 applies): the grown-up cuts and ties all string, sets up and tapes the arch, and page 4 offers 'Small hooks are hard? A grown-up hangs the loops. You say where each one goes.' That covers the loops in steps 1 to 3. Steps 4 and 5 (page 4) ask a child of 6 to 8 to guide thin string (at most 1.5 mm) into a narrow slanted slot of a tooth while the bar hangs loose on two loops. No alternative is stated for these two steps on page 4, and page 3 'You do' also names only the loops. The adult could reasonably step in, so this is the 3 anchor, not the 1 anchor.",
+  "R5.5 met: a flat indoor table, about 1.5 m of string and tape; pencil, marker and pot are only nice to have, and 'or say it aloud' replaces writing. No garden, car, appliance or top-up (page 1; experiments/AC+5/spec.md section 5).",
+  "R5.6 met as far as it applies to a card: hands with different skin tones act as ordinary participants (pages 1, 2, 4, 5, 6), and the text says 'grown-up', so no family form is assumed. There is no cast on a card."
+ ],
+ "blocking_fixes": [
+  "content/AC+5/story.md, '+++ page card build' (page 4), the line under step 6: replace '**Small hooks are hard?** A grown-up hangs the loops. You say where each one goes.' with '**Small hooks or slots are hard?** A grown-up hangs the loops and the teeth. You say where each one goes.' This gives steps 4 and 5 a stated fine-motor alternative."
+ ],
+ "non_blocking": [
+  "content/AC+5/story.md, 'Together' (page 3), 'You do': extend 'hang the loops if small hooks are hard' to 'hang the loops and the teeth if small hooks or slots are hard', to match page 4 (and the same words in experiments/AC+5/spec.md section 6).",
+  "Page 5, guess captions A and B: centred text over two lines; left-aligned would match the rest of the card."
+ ],
+ "judged_hash": "b46a5c4e762ce109738d14c03f9f892bd06400a0e33d2791d7c87e625bd5dcc8",
+ "pages_viewed": [
+  "dist/preview/AC+5/page-1.png",
+  "dist/preview/AC+5/page-2.png",
+  "dist/preview/AC+5/page-3.png",
+  "dist/preview/AC+5/page-4.png",
+  "dist/preview/AC+5/page-5.png",
+  "dist/preview/AC+5/page-6.png"
+ ],
+ "confidence": "med"
+}
