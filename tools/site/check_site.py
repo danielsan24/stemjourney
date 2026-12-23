@@ -337,7 +337,7 @@ def main():
                 else:
                     keys.add(f"{pre}{k}")
         walk(d)
-        core = {k for k in keys if not k.startswith("episodes.")}
+        core = {k for k in keys if not k.startswith(("episodes.", "extras_page."))}    # the extras page is English only
         if base is None:
             base = core
         elif core != base:

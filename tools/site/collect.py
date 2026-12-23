@@ -14,6 +14,8 @@ Sources, per field (first that has the field wins):
   session      release/INDEX.md
   parts, grams, hours   experiments/<id>/cad/print_notes.md (the estimate model), or release/slicer.json when it has the episode
   places       locales/<lang>/map.yaml (place.N, theme.N)
+  extras       the passed activity cards (Optional episodes, English only): title, question and minutes from content/<id>/story.md,
+               parts from experiments/<id>/contract.json, grams and hours from release/slicer.json
 For en-US the word table of locales/en-US/shared.yaml is applied to English text (tools/l10n.py word_table).
 """
 import argparse, json, os, re, sys
@@ -182,6 +184,32 @@ def story_title(ep):
     return str(yaml.safe_load(m.group(1))["title"])
 
 
+def extras():
+    """the Optional episodes that passed as cards, in the order of their branch stations"""
+    import booklet_format
+    import ids
+    topics = load(os.path.join(ROOT, "design", "topic_codes.yaml"))["topics"]
+    slicer = json.load(open(os.path.join(ROOT, "release", "slicer.json"), encoding="utf-8"))["episodes"]
+    out = []
+    for i in ids.optional_ids():
+        story = os.path.join(ROOT, "content", i, "story.md")
+        if not booklet_format.is_card(i) or not os.path.exists(story) or ids.status(i) != "passed":
+            continue
+        t = open(story, encoding="utf-8").read()
+        fm = yaml.safe_load(re.match(r"---\n(.*?)\n---", t, re.S).group(1))
+        q = re.search(r"(?ms)^::: *question\b[^\n]*\n(.*?)^:::", t)
+        if not q or i not in slicer:
+            sys.exit(f"collect: {i}: no question box in story.md, or not in release/slicer.json")
+        parts = json.load(open(os.path.join(ROOT, "experiments", i, "contract.json"), encoding="utf-8"))["parts"]
+        reused = sorted({p["reused_from"] for p in parts if p.get("reused_from")}, key=ids.journey_key)
+        out.append({"id": i, "title": str(fm["title"]), "question": clean(q.group(1)), "branches_from": ids.branches_from(i),
+                    "topic": topics[ids.topic(i)]["name"], "topic_code": ids.topic(i), "bands": fm["band"], "difficulty": fm["difficulty"],
+                    "session": {str(b): int(m) for b, m in fm["session_minutes"].items()},
+                    "parts": sum(int(p["qty"]) for p in parts if not p.get("reused_from")), "reuses": reused,
+                    "grams": slicer[i]["grams"], "hours": slicer[i]["hours"]})
+    return sorted(out, key=lambda e: (ids.station_no(e["branches_from"]), e["id"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sync-strings", action="store_true", help="append missing episodes.<ID>.<field> keys to the strings files")
@@ -207,7 +235,7 @@ def main():
     # every edition to .../releases/latest/download/<name>, and build_site.py stops on a name the manifest lacks. An
     # edition that passes between two releases is merged with its verdicts and goes live with the next release.
     released = json.load(open(os.path.join(ROOT, "release", "assets.json"), encoding="utf-8")).get("episodes_offered", {})
-    out = {"fit_gauge": fit_gauge(), "languages": {}}
+    out = {"fit_gauge": fit_gauge(), "extras": extras(), "languages": {}}
     counts = {"judged": 0, "missing": 0}
     missing = {}     # lang -> [(ep, field, english)]
     for L in cfg["languages"]:

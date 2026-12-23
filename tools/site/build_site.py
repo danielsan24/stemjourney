@@ -283,6 +283,64 @@ def band_text(bands, S):
     return S("units.ages_sep").join(b.replace("-", "–") for b in bands)
 
 
+def extra_anchor(i):
+    return i.replace("+", "-plus-")       # the same spelling as the download names (tools/release_assets.py asset_id)
+
+
+def more_like_this(c, S, lang, path, ep):
+    """links from a Core adventure to the extras that branch from it; the extras are in English only"""
+    xs = [x for x in c.data["extras"] if x["branches_from"] == ep["id"]]
+    if not xs:
+        return ""
+    note = "" if lang["dir"] in ("en", "en-us") else f' <span class="muted">{esc(S("extras.in_english"))}</span>'
+    items = "".join(f'<li><a href="{esc(rel(path, "en/extras/"))}#{extra_anchor(x["id"])}" lang="en" hreflang="en">{esc(x["title"])}</a>{note}</li>' for x in xs)
+    return f'<div class="more"><h4>{esc(S("extras.more"))}</h4><ul>{items}</ul></div>'
+
+
+def extras_page(c):
+    """en/extras/: every activity card, by topic. English only, so its words are only in strings/en.yaml (extras_page.*)."""
+    lang = c.by_dir["en"]
+    S, d, dec = c.strings["en"], "en", lang["decimal"]
+    X = lambda k, **kw: S("extras_page." + k, **kw)
+    path = "en/extras/index.html"
+    core = {e["id"]: (k + 1, e["fields"]["title"]) for k, e in enumerate(c.data["languages"]["en"]["episodes"])}
+    xs = c.data["extras"]
+    out = [head(c, S, lang["lang"], f'{X("title")} \u2013 {S("site.name")}', path, X("lead")), "<body>", top(c, S, path),
+           f'<main id="main" class="wrap"><h1>{esc(X("title"))}</h1><p class="lead">{esc(X("lead"))}</p>',
+           f'<div class="note" role="note"><p><strong>{esc(S("honest.line"))}</strong></p><p>{esc(X("safety"))}</p>'
+           f'{btn(rel(path, "en/safety/"), S("honest.safety_button"))}</div>']
+    topics = list(dict.fromkeys(x["topic"] for x in sorted(xs, key=lambda x: x["topic"])))
+    if len(topics) > 1:
+        out.append(f'<nav aria-label="{esc(X("jump"))}"><p class="muted">{esc(X("jump"))}</p><ul class="jump">'
+                   + "".join(f'<li><a href="#topic-{next(x["topic_code"] for x in xs if x["topic"] == t)}">{esc(t)}</a></li>' for t in topics) + "</ul></nav>")
+    def link(i):
+        n, title = core[i]
+        return f'<a href="{esc(rel(path, "en/"))}#{i}">{esc(S("episode.number", n=n))}, {esc(title)}</a>'
+    for t in topics:
+        code = next(x["topic_code"] for x in xs if x["topic"] == t)
+        out.append(f'<section aria-labelledby="topic-{code}"><h2 id="topic-{code}">{esc(t)}</h2>')
+        for x in sorted((x for x in xs if x["topic"] == t), key=lambda x: (x["difficulty"], x["id"])):
+            bk, p220, p180 = (c.asset(k, lang, id=extra_anchor(x["id"])) for k in ("card", "print220", "print180"))
+            times = " \u00b7 ".join(S("episode.time_band", minutes=m, ages=b.replace("-", "\u2013")) for b, m in sorted(x["session"].items()))
+            pkey = "episode.print_value_one" if x["parts"] == 1 else "episode.print_value"
+            printv = S(pkey, parts=x["parts"], hours=num(x["hours"], dec, 1), grams=num(x["grams"], dec))
+            out.append(f'<article class="ep extra" id="{extra_anchor(x["id"])}"><h3>{esc(x["title"])}</h3><div class="ep-body"><dl>'
+                       f'<dt>{esc(S("episode.question"))}</dt><dd>{esc(x["question"])}</dd>'
+                       f'<dt>{esc(S("episode.time_title"))}</dt><dd>{esc(times)}<br>{esc(X("level_" + str(x["difficulty"])))}</dd>'
+                       f'<dt>{esc(S("episode.print_title"))}</dt><dd>{esc(printv)}<br><span class="muted">{esc(S("episode.print_note"))}</span></dd>'
+                       + (f'<dt>{esc(X("reuses"))}</dt><dd>{", ".join(link(i) for i in x["reuses"])}<br><span class="muted">{esc(X("reuses_note"))}</span></dd>' if x["reuses"] else "")
+                       + f'<dt>{esc(X("goes_with"))}</dt><dd>{link(x["branches_from"])}</dd></dl>'
+                       f'<p class="muted">{esc(S("bed.rule"))}</p><div class="btns">'
+                       + btn(bk[0], X("button", size=size_text(bk[1], S, dec)))
+                       + btn(p220[0], S("button.print220", size=size_text(p220[1], S, dec)), alt=True)
+                       + btn(p180[0], S("button.print180", size=size_text(p180[1], S, dec)), alt=True) + "</div></div></article>")
+        out.append("</section>")
+    al = c.asset("extras_all")
+    out.append(f'<h2>{esc(X("all_title"))}</h2><p>{esc(X("all_text"))}</p>{btn(al[0], X("all_button", size=size_text(al[1], S, dec)), alt=True)}')
+    out += [f'<p><a href="{esc(rel(path, "en/"))}">{esc(S("safety.back"))}</a></p></main>', foot(c, S, path, lang), "</body></html>"]
+    return "\n".join(out) + "\n"
+
+
 def episode_card(c, S, lang, path, ep, n, opened=False):
     dec = lang["decimal"]
     title = field(c, S, lang, ep, "title")
@@ -313,7 +371,7 @@ def episode_card(c, S, lang, path, ep, n, opened=False):
             f'<dt>{esc(S("episode.prep_title"))}</dt><dd>{esc(S("episode.prep_note"))}</dd>'
             f'<dt>{esc(S("episode.buy_title"))}</dt><dd>{buyh}</dd></dl>'
             f'<p class="muted">{esc(S("bed.rule"))}</p>'
-            f'<div class="btns">{"".join(btns)}</div></div></details>')
+            f'<div class="btns">{"".join(btns)}</div>{more_like_this(c, S, lang, path, ep)}</div></details>')
 
 
 def start_block(c, S, lang, eps):
@@ -386,6 +444,9 @@ def lang_page(c, lang):
         for e in group:
             out.append(episode_card(c, S, lang, path, e, number[e["id"]], opened=(e["id"] == eps[0]["id"])))
         out.append('</section>')
+    if c.data["extras"]:
+        en = "" if d in ("en", "en-us") else " " + S("extras.in_english")
+        out.append(f'<p>{esc(S("extras.line"))}<br><a href="{esc(rel(path, "en/extras/"))}" lang="en" hreflang="en">{esc(c.strings["en"]("extras_page.title"))}</a>{esc(en)}</p>')
     # all in one
     a220, a180 = c.asset("all220", lang), c.asset("all180", lang)
     out.append(f'<h2>{esc(S("all.title"))}</h2><p>{esc(S("all.text"))}</p>'
@@ -453,6 +514,8 @@ def render_all(c):
     for l in c.langs:
         files[f'{l["dir"]}/index.html'] = lang_page(c, l).encode()
         files[f'{l["dir"]}/safety/index.html'] = safety_page(c, l).encode()
+    if c.data["extras"]:
+        files["en/extras/index.html"] = extras_page(c).encode()
     files["qr/index.html"] = qr_page(c).encode()
     files["style.css"] = open(os.path.join(HERE, "templates", "style.css"), "rb").read()
     files[".nojekyll"] = b""
@@ -487,8 +550,8 @@ def main():
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     c = Ctx()
-    # same keys in every strings file (the per-episode block excepted)
-    base = sorted(k for k in flat_keys(c.strings["en"].d) if not k.startswith("episodes."))
+    # same keys in every strings file (the per-episode block excepted, and the English-only extras page)
+    base = sorted(k for k in flat_keys(c.strings["en"].d) if not k.startswith(("episodes.", "extras_page.")))
     for d, S in c.strings.items():
         ks = sorted(k for k in flat_keys(S.d) if not k.startswith("episodes."))
         if ks != base:

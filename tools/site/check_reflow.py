@@ -13,6 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SITE = os.path.join(ROOT, "site")
 PAGES = ["", "it/", "en-us/", "en/", "fr/", "es/", "de/", "it/safety/", "en/safety/", "qr/", "404.html"]
+if os.path.exists(os.path.join(SITE, "en", "extras", "index.html")):
+    PAGES.append("en/extras/")
 WRAP = """<!doctype html><body><pre id=out></pre><script>
 const pages=%s, res=[];let i=0;
 function next(){ if(i>=pages.length){document.getElementById('out').textContent='RESULT '+JSON.stringify(res);return}
