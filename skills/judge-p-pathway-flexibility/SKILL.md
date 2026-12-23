@@ -35,7 +35,8 @@ resolved in `docs/how-this-was-made.md`. Files they name that are not in this re
    `make judge-plan EP=<id>`, and you judge only if `P` is on its `run:` line.
 2. If `.venv/` does not exist, run `make setup` once. Build what you read: `make build EP=<id>`.
    Then `.venv/bin/python tools/booklet_format.py <id>` prints the page plan (12, 14 or 16 pages; where the comic,
-   the steps and the answer are).
+   the steps and the answer are). An Optional episode (`+` in the id) is a 4- or 6-page card: the tool prints what the
+   rubric's page numbers mean there, and `references/scoring.md` "Cards" says which criteria do not apply.
 3. Record the hash of what you judge: `.venv/bin/python tools/gate.py hash <id>`. Keep the 64-character line.
 4. Read `references/scoring.md` (scores, the pass rule, the rounds), then your rubric at the end of this file: it is
    your letter's section of `judges/JUDGES.md`, verbatim, so you do not need to open that file.
@@ -98,6 +99,7 @@ english:
     not_for: legacy_all_at_4     # tools/judge_plan.py passed(): LEGACY booklets need 4 everywhere
 ```
 
+You do not judge cards (Optional episodes, `cards:` in the same file).
 For judge P this gives: 3 or more (`advisory`); 4 for the booklets listed in `legacy_all_at_4`. A row of yours about safety or a wrong instruction is blocking whatever the score. Your score follows the rubric, never the pass line.
 
 ## Verdict

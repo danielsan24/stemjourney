@@ -173,6 +173,23 @@ def english_only(i):
     return "+" in i
 
 
+def is_card(i):
+    """an Optional episode in the card format (judges/JUDGES.md "Cards"): '+' in the id, unless pages.json records a long
+    booklet (12, 14 or 16 pages), which gets the full panel. The same rule as tools/booklet_format.py is_card()."""
+    if "+" not in i:
+        return False
+    try:
+        n = json.load(open(os.path.join(ROOT, "experiments", i, "pages.json"), encoding="utf-8"))["pages"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+    return n not in (12, 14, 16)
+
+
+def english_lines(i):
+    """the block of judges/pass_lines.yaml an English booklet is judged by"""
+    return lines()["cards" if is_card(i) else "english"]
+
+
 def editions(i):
     """[None, 'en-US', 'it-IT', ...]: None is the English master"""
     out = [None]
@@ -337,7 +354,7 @@ def classify(paths):
 
 def required(i, locale, changes):
     """-> {letter: [reason, ...]} for one booklet and its changed files"""
-    pl = lines()
+    pl = dict(lines(), english=english_lines(i))
     req = {}
     if locale is None:
         for p in changes:
@@ -347,7 +364,8 @@ def required(i, locale, changes):
             else:
                 letters, row = FULL, "not in the table: full panel (stricter reading)"
             for j in letters:
-                req.setdefault(j, set()).add(f"{p} ({row})")
+                if j in pl["english"]["panel"]:
+                    req.setdefault(j, set()).add(f"{p} ({row})")
         for j in pl["english"]["always_rerun"]:
             req.setdefault(j, set()).add("always runs again")
     else:
@@ -383,12 +401,12 @@ def line_of(i, locale, j):
     if locale:
         ed = registry()[locale]["edition"]
         return pl["localized"][ed].get(j)
-    e = pl["english"]
+    e = english_lines(i)
     if j in e["checklist"]:
         return e["checklist"][j]
-    if i in e["legacy_all_at_4"]:
+    if i in e.get("legacy_all_at_4", ()):
         return e["default"]
-    return e["advisory"].get(j, e["default"])
+    return e.get("advisory", {}).get(j, e["default"])
 
 
 class Problems(list):
@@ -404,7 +422,7 @@ def load_rounds(i, locale, cur, probs):
     rounds, closing = {}, {}
     if not os.path.isdir(d):
         return rounds, closing
-    panel = set(lines()["english"]["panel"]) if locale is None else set(LOCALE_RULES[registry()[locale]["edition"]]["layout"])
+    panel = set(english_lines(i)["panel"]) if locale is None else set(LOCALE_RULES[registry()[locale]["edition"]]["layout"])
     nums = []
     for name in sorted(os.listdir(d)):
         if name in SKIP_NAMES:
@@ -418,9 +436,9 @@ def load_rounds(i, locale, cur, probs):
     if nums and nums != list(range(1, nums[-1] + 1)):
         miss = sorted(set(range(1, nums[-1] + 1)) - set(nums))
         probs.add("MALFORMED", rel, f"round folders skip round {', '.join(map(str, miss))} (rounds are numbered 1, 2, 3 ...)")
-    pl = lines()
-    maxr = pl["localized"]["max_rounds"] if locale else (
-        pl["english"]["max_rounds_legacy"] if i in pl["english"]["legacy_all_at_4"] else pl["english"]["max_rounds"])
+    pl = english_lines(i)
+    maxr = lines()["localized"]["max_rounds"] if locale else (
+        pl["max_rounds_legacy"] if i in pl.get("legacy_all_at_4", ()) else pl["max_rounds"])
     if nums and nums[-1] > maxr:
         probs.add("MALFORMED", rel, f"round {nums[-1]} is over the limit of {maxr} rounds: the booklet is HELD")
     for n in nums:
@@ -541,7 +559,7 @@ def check_closing(v, i, n):
 
 def closing_allows(i, rounds, closing, latest, cur):
     """the closing-check rule of judges/JUDGES.md "Rounds" and tools/judge_plan.py --decide"""
-    cc = lines()["english"]["closing_check"]
+    cc = english_lines(i)["closing_check"]
     if i in lines()["english"]["legacy_all_at_4"] or not rounds:
         return False, "the closing check does not apply to the nine booklets passed under the old rule"
     last = max(rounds)

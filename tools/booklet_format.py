@@ -32,20 +32,41 @@ PLANS = {
     16: {"cover": (1,), "adult": (2, 3), "comic1": (4, 5, 6), "instructions": (7, 8, 9, 10, 11, 12), "comic2": (13, 14),
          "map": (15,), "last": (16,)},
 }
+# The activity cards of the Optional episodes ('+' in the id; HUMAN_DIRECTIVES 34; design/CARD_TEMPLATE.md): 4 pages, or 6
+# when the safety text or the steps measurably do not fit (experiments/<id>/pages.json: {"pages": 6, "reason": "..."}).
+# A card has no comic, no map page and no activity page. An Optional episode whose pages.json says 12, 14 or 16 is a
+# booklet in the long format and follows every rule of one.
+CARD_PLANS = {
+    4: {"cover": (1,), "adult": (2,), "instructions": (3,), "result": (4,), "comic1": (), "comic2": (), "map": (), "last": ()},
+    6: {"cover": (1,), "adult": (2, 3), "instructions": (4, 5), "result": (6,), "comic1": (), "comic2": (), "map": (), "last": ()},
+}
+CARD_PAGES = 4
 DEFAULT_PAGES = 14          # a new episode before tools/page_ladder.py has decided
 PAGE_POINTS = {12: 0, 14: 1, 16: 2}   # the penalty of a longer booklet (HUMAN_DIRECTIVES 25)
 
 
-def page_count(item):
-    """12 for the nine passed booklets; else the decision in experiments/<id>/pages.json (12, 14 or 16); else 14."""
-    if item in PAGES_12_IDS:
-        return 12
+def _recorded(item):
     try:
         import json
-        n = int(json.load(open(os.path.join(ROOT, "experiments", item, "pages.json"), encoding="utf-8"))["pages"])
-        return n if n in PLANS else DEFAULT_PAGES
+        return int(json.load(open(os.path.join(ROOT, "experiments", item, "pages.json"), encoding="utf-8"))["pages"])
     except (OSError, ValueError, KeyError, TypeError):
-        return DEFAULT_PAGES
+        return None
+
+
+def is_card(item):
+    """True for an Optional episode in the card format: '+' in the id, unless pages.json records a long booklet.
+    tools/gate.py is_card() is the same rule (the gate imports nothing from this folder)."""
+    return "+" in (item or "") and _recorded(item) not in PLANS
+
+
+def page_count(item):
+    """12 for the nine passed booklets; a card 4 or 6; else pages.json (12, 14 or 16); else 14."""
+    if item in PAGES_12_IDS:
+        return 12
+    n = _recorded(item)
+    if is_card(item):
+        return n if n in CARD_PLANS else CARD_PAGES
+    return n if n in PLANS else DEFAULT_PAGES
 
 
 def legacy(item):
@@ -55,7 +76,7 @@ def legacy(item):
 
 
 def plan(item):
-    return PLANS[page_count(item)]
+    return (CARD_PLANS if is_card(item) else PLANS)[page_count(item)]
 
 
 def pages(item, role):
@@ -82,12 +103,16 @@ def label(item, role):
 
 
 def reveal_page(item):
-    """the first page that may show the answer: the first page of comic part 2 (12 pages: 9; 14 pages: 11)"""
+    """the first page that may show the answer: the first page of comic part 2 (12 pages: 9; 14 pages: 11); a card: its last page"""
+    if is_card(item):
+        return first(item, "result")
     return first(item, "comic2")
 
 
 def resolution_page(item):
-    """the page where the story uses the result: the last page of comic part 2 (12 pages: 10; 14 pages: 12)"""
+    """the page where the story uses the result: the last page of comic part 2 (12 pages: 10; 14 pages: 12); a card: its last page"""
+    if is_card(item):
+        return last(item, "result")
     return last(item, "comic2")
 
 
@@ -118,6 +143,13 @@ def rubric_page_map(item):
     12-page booklet). It changes no criterion, threshold or score."""
     if page_count(item) == 12:
         return ""
+    if is_card(item):
+        lab = lambda r: label(item, r)
+        return (f"Card (judges/JUDGES.md \"Cards\"): {page_count(item)} pages, no comic. Page 1 is the title, the question and what you need; "
+                f"the Grown-up check is {lab('adult')}; build and try {lab('instructions')}; what did you see, help, why it works and "
+                f"9-12 {lab('result')}. \"Page 2\" in a rubric means {lab('adult')}, and page 1 for the What-you-need list. "
+                "A criterion about the comic, the characters, the story, the map or the activity page does not apply and never lowers "
+                "a score; every other criterion, anchor and score is unchanged.")
     new, rows = plan(item), []
     for role, old in PLANS[12].items():
         if new[role] != old:
@@ -137,8 +169,15 @@ def main(argv):
         print(msg)
         return 1
     print(f"{argv[0]}: {page_count(argv[0])} pages")
+    if is_card(argv[0]):
+        print(rubric_page_map(argv[0]))
     for role, ps in plan(argv[0]).items():
+        if not ps:
+            continue
         print(f"  {role:<13}{'-'.join(map(str, (ps[0], ps[-1]) if len(ps) > 1 else ps))}")
+    if is_card(argv[0]):
+        print(f"  answer shown from page {reveal_page(argv[0])}")
+        return 0
     print(f"  answer shown from page {reveal_page(argv[0])}; result used on page {resolution_page(argv[0])}; "
           f"names spoken by page {name_by_page(argv[0])}")
     return 0

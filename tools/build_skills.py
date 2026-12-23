@@ -58,7 +58,7 @@ def block(src, text):
 # ----------------------------------------------------------------------------------------------------- the judges
 JUDGES_MD = "judges/JUDGES.md"
 JUDGE_RX = re.compile(r"^([A-Z]) — (.+)$")
-GENERAL = ("0. How to use this file", "Added checks", "Gate", "Pass rule", "Rounds", "Which judges see what")
+GENERAL = ("0. How to use this file", "Added checks", "Gate", "Pass rule", "Rounds", "Cards", "Which judges see what")
 VIEW_ALL = set("FDQR")          # tools/gate.py VIEW_ALL: pages_viewed must name every page image
 VIEW_HARD = set("DQR")          # "✓ viewed" in the table; tools/judge_prompt.py: a verdict that names no PNG is invalid
 
@@ -144,6 +144,15 @@ def english_line(letter):
         return (f"{e['advisory'][letter]} or more (`advisory`); {e['default']} for the booklets listed in `legacy_all_at_4`. "
                 "A row of yours about safety or a wrong instruction is blocking whatever the score")
     return f"{e['default']} or more (`default`); a 3 passes only through the closing check (`closing_check`), never for the booklets in `legacy_all_at_4`"
+
+
+def card_line(letter):
+    """the line of a judge of the card panel (pass_lines.yaml `cards`); nothing for a judge that is not on it"""
+    c = yaml.safe_load(read("judges/pass_lines.yaml"))["cards"]
+    if letter not in c["panel"]:
+        return "You do not judge cards (Optional episodes, `cards:` in the same file).\n"
+    return (f"On a card (Optional episode, block `cards:`) your line is {c['checklist'].get(letter, c['default'])}, and an input that a card "
+            "does not have (`premise.md`, the cast) is not missing.\n")
 
 
 def fmt_inputs(items):
@@ -233,7 +242,8 @@ resolved in `docs/how-this-was-made.md`. Files they name that are not in this re
    `make judge-plan EP=<id>`, and you judge only if `{letter}` is on its `run:` line.
 2. If `.venv/` does not exist, run `make setup` once. Build what you read: {", ".join(f"`{c}`" for c in cmds) if cmds else "nothing (every input is a source file)"}.
    Then `.venv/bin/python tools/booklet_format.py <id>` prints the page plan (12, 14 or 16 pages; where the comic,
-   the steps and the answer are).
+   the steps and the answer are). An Optional episode (`+` in the id) is a 4- or 6-page card: the tool prints what the
+   rubric's page numbers mean there, and `references/scoring.md` "Cards" says which criteria do not apply.
 3. Record the hash of what you judge: `.venv/bin/python tools/gate.py hash <id>`. Keep the 64-character line.
 4. Read `references/scoring.md` (scores, the pass rule, the rounds), then your rubric at the end of this file: it is
    your letter's section of `judges/JUDGES.md`, verbatim, so you do not need to open that file.
@@ -256,7 +266,7 @@ Pass lines live in `judges/pass_lines.yaml` (read by `tools/gate.py`; a protecte
 {pass_block("english")}
 ```
 
-For judge {letter} this gives: {english_line(letter)}. Your score follows the rubric, never the pass line.
+{card_line(letter)}For judge {letter} this gives: {english_line(letter)}. Your score follows the rubric, never the pass line.
 
 ## Verdict
 

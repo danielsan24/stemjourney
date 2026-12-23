@@ -14,6 +14,10 @@ confirms every blocking row is closed, and the episode is passed with its notes.
 most), then the closing check or HELD. --touched takes at most 2 letters: a fixer that "touches" every judge re-ran
 all 15 in every round of run 5, and the passed judges gave the same score again.
 
+Cards (Optional episodes, HUMAN_DIRECTIVES 34): seven judges, F and L at 5, K M Q A R at 4. Every round runs all seven on
+the same files (the gate accepts only verdicts on the final files, so a carried one is useless). At most 2 rounds,
+then one closing round: all seven once more and a closing checker.
+
 The rule (judges/JUDGES.md "Rounds", MASTER_PROMPT U4.6c step 4): round 1 is the full panel. After a fix, the next
 round runs every judge under its pass line, every judge the fixer's regression table names, plus F and L. Every other
 judge is NOT dispatched: its verdict is copied with carried_from_round set. A judge that has not run yet runs.
@@ -30,6 +34,8 @@ PANEL = ["F", "L", "K", "D", "M", "Q", "A", "R", "B", "E", "H", "G", "C", "N", "
 CHECKLIST = {"F", "L"}                                                               # need 5; always re-run
 MAX_ROUNDS, MAX_AT_3, MAX_TOUCHED = 3, 4, 2                                          # HUMAN_DIRECTIVES 26
 ADVISORY = {"C", "D", "E", "H", "P"}   # HUMAN_DIRECTIVES 27: engagement, visual and written story, journey, pathway pass at 3
+CARD_PANEL, CARD_MAX_AT_3 = ["F", "L", "K", "M", "Q", "A", "R"], 2                    # judges/JUDGES.md "Cards" (HUMAN_DIRECTIVES 34)
+CARD = False                           # set in main() for an Optional episode in the card format (tools/booklet_format.py)
 LEGACY = False                         # set in main() for the nine booklets passed under the old rule
 
 
@@ -59,6 +65,8 @@ def plan(i, touched):
     rs = rounds(i)
     if not rs:
         return 1, PANEL, {}, "round 1: the full panel"
+    if CARD:
+        return rs[-1] + 1, PANEL, {}, "a card: every round runs all seven judges on the same files"
     last = {}
     for r in rs:                       # the latest verdict of each judge, whatever round it is in
         last.update(verdicts(i, r))
@@ -121,7 +129,15 @@ def decide(i):
         low = [j for j in under if j not in CHECKLIST and last[j]["score"] < 3]
         chk = [j for j in under if j in CHECKLIST]
         at3 = [j for j in under if j not in CHECKLIST and j not in low]
-        if rs[-1] >= 2 and not low and not chk and len(at3) <= MAX_AT_3:
+        if CARD and rs[-1] >= MAX_ROUNDS:
+            ok = not low and not chk and len(at3) <= MAX_AT_3
+            print((f"CLOSING CHECK: {' '.join(at3)} at 3 on the final files: closing checker (closing.json). A row left open: HELD.") if ok
+                  else f"HELD: after round {MAX_ROUNDS}: {' '.join(chk + low + at3)} under the line")
+        elif CARD:
+            last_one = rs[-1] == MAX_ROUNDS - 1
+            print(f"{'CLOSING ROUND' if last_one else 'ROUND'} {rs[-1] + 1}: fixer on every blocking row ({' '.join(under)} under the line), "
+                  f"then all seven again" + (" and one closing checker (experiments/CLOSING_CHECK_BRIEF.md)" if last_one else ""))
+        elif rs[-1] >= 2 and not low and not chk and len(at3) <= MAX_AT_3:
             print(f"CLOSING CHECK: {' '.join(at3)} at 3. One fixer on their blocking rows, then F and L "
                   f"(judge_plan.py {i} --write), then one closing checker (experiments/CLOSING_CHECK_BRIEF.md).")
         elif rs[-1] < MAX_ROUNDS:
@@ -159,7 +175,12 @@ def main():
     i = a[0]
     if not os.path.isdir(os.path.join(ROOT, "experiments", i)):
         sys.exit(f"no experiments/{i}")
-    global LEGACY
+    global LEGACY, CARD, PANEL, MAX_AT_3
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import booklet_format
+    CARD = booklet_format.is_card(i)
+    if CARD:
+        PANEL, MAX_AT_3 = CARD_PANEL, CARD_MAX_AT_3
     LEGACY = i in ("MS-1", "MC-1", "MC-2", "MA-1", "MC-3", "MA-2", "FL-1", "FL-2", "FL-3")
     if "--audit" in a:
         return audit(i)

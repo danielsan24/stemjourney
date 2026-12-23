@@ -217,6 +217,8 @@ def booklet_html(story_path, fmt):
         content = md_to_html(body, os.path.dirname(story_path), used)
     css =open(os.path.join(ROOT, "templates", TEMPLATE[fmt]), encoding="utf-8").read()
     base_css = open(os.path.join(ROOT, "templates", "booklet-base.css"), encoding="utf-8").read()
+    if fm.get("format") == "card":       # the activity card of an Optional episode (design/CARD_TEMPLATE.md)
+        css += "\n" + open(os.path.join(ROOT, "templates", "booklet-card.css"), encoding="utf-8").read()
     title = html.escape(str(fm.get("title", "")))
     return (f"<!doctype html><html lang='{fm.get('lang', 'en')}'><head><meta charset='utf-8'><title>{title}</title>"
             f"<style>{base_css}\n{css}</style></head><body class='booklet'>{defs_block(used)}"

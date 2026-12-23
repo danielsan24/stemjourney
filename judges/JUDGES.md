@@ -1433,6 +1433,15 @@ is "not run", never a pass.
 - Judges never see each other's verdicts, earlier rounds or the author's reasoning
   (rule 30).
 
+## Cards
+
+The activity cards of the Optional episodes (`+` in the id; HUMAN_DIRECTIVES 34, 2026-12-23): 4 pages, or 6 when the safety text or the steps do not fit; English only; no comic, no characters, no map page, no activity page. The page plan is `tools/booklet_format.py <id>`, the format `design/CARD_TEMPLATE.md`.
+
+- **Panel:** seven judges: F and L at 5; K, M, Q, A and R at 4. The story, engagement, journey and facilitation judges (B, C, D, E, G, H, N, P) do not run; the writer checks their few lines that still apply in the self-review (`experiments/CARD_B_BRIEF.md`).
+- **Rubrics:** unchanged. A criterion about the comic, the characters, the story, the map or the activity page does not apply and never lowers a score. An input that a card does not have (`premise.md`, `script.md`, `design/STORY_BIBLE.md` for the cast) is not missing. Every safety item of F applies in full: fewer pages are never a reason for a missing line.
+- **Rounds:** every round runs all seven on the same files, so nothing is carried. At most 2 rounds, then one closing round. The closing round needs F and L at 5, no judge under 3, at most 2 judges at 3 and a closing checker who confirms every blocking row (`experiments/CLOSING_CHECK_BRIEF.md`).
+- An Optional episode whose `experiments/<id>/pages.json` records 12, 14 or 16 pages is a booklet in the long format: the full panel and every rule above.
+
 ## Which judges see what
 
 Every judge sees the artefact, `judges/JUDGES.md` (its own letter), and `design/GUIDANCE.md`.
