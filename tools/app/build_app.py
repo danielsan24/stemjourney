@@ -468,7 +468,7 @@ def _check_local(a):
     bad = [f"{exp} {d}: the judged unit {i} is not in the app, whole and unchanged: {w[:80]!r}" for i, w in para if w not in flat]
     said = {re.sub(r"\s+", "", l.get("t") or l["s"]) for s in data["sections"] for b in B.walk(s["blocks"]) if b["t"] == "comic" for q in b["panels"] for l in q.get("lines") or []}
     drawn = ["".join(re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", "", x))) for x in re.findall(r"<text.*?</text>", b["text"], re.S))
-             for s in data["sections"] for b in B.walk(s["blocks"]) if b.get("text")]
+             for s in data["sections"] for b in B.walk(s["blocks"]) if b.get("text")] + ["".join(re.sub(r"\s+", "", x) for x in b["inside"]) for s in data["sections"] for b in B.walk(s["blocks"]) if b.get("inside")]
     lines = [(i, w) for i, w in lines if not any(w in x for x in drawn)]       # a bubble that is not on a story page is in its picture
     if d != "en-us":
         bad += [f"{exp} {d}: the comic line {i} is not in the app: {w[:80]!r}" for i, w in lines if w not in said]

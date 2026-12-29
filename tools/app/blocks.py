@@ -213,7 +213,9 @@ class Builder:
         if f.overlay:
             d["text"] = "".join(f.overlay)
             d["mm"] = round(f.min_mm, 2)
-            self.words += [t["s"] for t in f.texts]
+        if any(f.inside):
+            d["inside"] = [t["s"] for t in f.inside if t]        # words that stay in the drawing, behind a part of it
+            d["mm"] = round(min([t["mm"] for t in f.inside if t] + [d.get("mm") or 99]), 2)
         return d
 
     def blocks(self, el):

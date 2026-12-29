@@ -4,7 +4,7 @@
 //   sj-books-v1        pictures (their names are hashes of their content: they never change) and the texts of the adventures.
 // Nothing outside this folder is touched, and nothing is ever sent anywhere.
 const CORE = ["./", "css/home.css", "css/notes.css", "css/reader.css", "css/shell.css", "css/tokens.css", "data/index.json", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "icons/maskable-192.png", "icons/maskable-512.png", "icons/shot-narrow.webp", "icons/shot-wide.webp", "index.html", "js/app.js", "js/backup.js", "js/colour.js", "js/core.js", "js/home.js", "js/ink.js", "js/map.js", "js/notebook.js", "js/notes.js", "js/offline.js", "js/profiles.js", "js/progress.js", "js/pwa.js", "js/reader-blocks.js", "js/reader-comic.js", "js/reader-do.js", "js/reader-voice.js", "js/reader.js", "js/safety.js", "js/settings.js", "js/shell.js", "js/store.js", "js/timer.js", "manifest.webmanifest", "strings/de.json", "strings/en-us.json", "strings/en.json", "strings/es.json", "strings/fr.json", "strings/it.json"];
-const VERSION = '8f142aab887e';
+const VERSION = '6889c6606ead';
 const SHELL = `sj-core-${VERSION}`, BOOKS = 'sj-books-v1';
 const HOME = new URL('./', self.location.href);
 const FRAME = new Set(CORE);

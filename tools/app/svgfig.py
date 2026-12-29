@@ -101,7 +101,12 @@ def tf_str(m):
     return "matrix(" + " ".join(num(v, 4) for v in m[:4]) + " " + num(m[4]) + " " + num(m[5]) + ")"
 
 
-def slim_path(d, q):
+def near_colour(a, b):
+    a, b = a or "", b or ""
+    return len(a) == len(b) == 7 and all(abs(int(a[i:i + 2], 16) - int(b[i:i + 2], 16)) <= 10 for i in (1, 3, 5))
+
+
+def slim_path(d, q, slivers=False):
     """fewer points: a straight-line path is snapped to the grid q and repeated or collinear points go"""
     if not re.fullmatch(r"[MLZ\d\s,.\-]*", d):
         return d
@@ -128,7 +133,7 @@ def slim_path(d, q):
             pts.pop()
         if len(pts) < (3 if z else 2):
             continue
-        if z and len(pts) < 8 and max(max(c) - min(c) for c in zip(*pts)) <= 2:
+        if slivers and z and len(pts) < 8 and max(max(c) - min(c) for c in zip(*pts)) <= 2:
             continue          # a sliver under two grid steps (about a screen pixel): its neighbours' outlines cover it
         s = f"M{num(pts[0][0] * q, dec)}{'' if pts[0][1] < 0 else ' '}{num(pts[0][1] * q, dec)}l"
         (px, py), first = pts[0], True
@@ -138,6 +143,211 @@ def slim_path(d, q):
             first, px, py = False, x, y
         out.append(s + ("z" if z else ""))
     return "".join(out)
+
+
+CMD = re.compile(r"([MmLlHhVvCcSsQqTtAaZz])|(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)")
+ARGS = dict(M=2, L=2, H=1, V=1, C=6, S=4, Q=4, T=2, A=7, Z=0)
+
+
+def rings(d):
+    """a path as lists of points (curves in eight pieces, an arc through its bulge): good enough to see what it covers"""
+    out, cur, x, y, sx, sy, cmd, nums, last = [], [], 0.0, 0.0, 0.0, 0.0, None, [], None
+    toks = [(a, b) for a, b in CMD.findall(d)] + [("Z0", "")]
+
+    def run(c, n):
+        nonlocal cur, x, y, sx, sy, last
+        rel, k = c.islower(), c.upper()
+        ox, oy = (x, y) if rel else (0.0, 0.0)
+        if k == "Z":
+            if cur:
+                cur.append((sx, sy))
+            x, y = sx, sy
+        elif k == "M":
+            if len(cur) > 1:
+                out.append(cur)
+            x, y = ox + n[0], oy + n[1]
+            sx, sy, cur = x, y, [(x, y)]
+        elif k in "LT":
+            x, y = ox + n[0], oy + n[1]
+            cur.append((x, y))
+        elif k == "H":
+            x = ox + n[0]
+            cur.append((x, y))
+        elif k == "V":
+            y = oy + n[0]
+            cur.append((x, y))
+        elif k in "CSQ":
+            p = [(ox + n[i], oy + n[i + 1]) for i in range(0, len(n), 2)]
+            if k == "S":
+                p = [(2 * x - last[0], 2 * y - last[1]) if last else (x, y)] + p
+            q = [(x, y)] + p
+            for i in range(1, 9):
+                t, r = i / 8, q
+                while len(r) > 1:
+                    r = [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for a, b in zip(r, r[1:])]
+                cur.append(r[0])
+            last = p[-2]
+            x, y = p[-1]
+            return
+        elif k == "A":
+            ex, ey = ox + n[5], oy + n[6]
+            r, dx, dy = max(n[0], n[1]), ex - x, ey - y
+            c2 = math.hypot(dx, dy) / 2
+            r = max(r, c2)
+            if c2 > 1e-6:
+                h = r + (1 if n[3] else -1) * math.sqrt(max(0, r * r - c2 * c2))
+                sgn = 1 if n[4] else -1
+                cur.append(((x + ex) / 2 + sgn * dy / (2 * c2) * h, (y + ey) / 2 - sgn * dx / (2 * c2) * h))
+            x, y = ex, ey
+            cur.append((x, y))
+        last = None
+    for a, b in toks:
+        if b:
+            nums.append(float(b))
+        if a or (cmd and ARGS.get(cmd.upper(), 0) and len(nums) == ARGS[cmd.upper()]):
+            if cmd and (cmd.upper() == "Z" or len(nums) == ARGS[cmd.upper()]) and (nums or cmd.upper() == "Z"):
+                run(cmd, nums)
+                nums = []
+                cmd = {"M": "L", "m": "l"}.get(cmd, None if cmd in "Zz" else cmd)
+            if a:
+                cmd, nums = (None if a == "Z0" else a), []
+    if len(cur) > 1:
+        out.append(cur)
+    return out
+
+
+def shapes(el, m, inh, symbols, depth=0):
+    """what el paints: [(rings, fill?, half stroke width)] in the picture's own units"""
+    t = tag(el)
+    if t in ("", "title", "desc", "defs", "symbol", "clipPath", "text", "style"):
+        return
+    look = {**inh, **{a: el.get(a) for a in ("fill", "stroke", "stroke-width", "opacity", "fill-opacity") if el.get(a)}}
+    if el.get("visibility") == "hidden" or float(look.get("opacity") or 1) < .5 or float(look.get("fill-opacity") or 1) < .5:
+        return
+    if t in ("g", "a", "svg"):
+        k = mul(m, nested_tf(el)) if t == "svg" else mul(m, parse_tf(el.get("transform")))
+        for c in el:
+            yield from shapes(c, k, look, symbols, depth)
+        return
+    m = mul(m, parse_tf(el.get("transform")))
+    if t == "use":
+        ref = next((v[1:] for a, v in el.attrib.items() if a.endswith("href")), "")
+        if ref in symbols and depth < 4:
+            sy = symbols[ref]
+            box = etree.Element("svg", {k: el.get(k, "0") for k in ("x", "y", "width", "height")}, viewBox=sy.get("viewBox") or "")
+            k = mul(m, nested_tf(box))
+            for c in sy:
+                yield from shapes(c, k, look, symbols, depth + 1)
+        return
+    f = lambda a: fl(el.get(a))
+    if t == "rect":
+        x, y, w, h = f("x"), f("y"), f("width"), f("height")
+        rs = [[(x, y), (x + w, y), (x + w, y + h), (x, y + h), (x, y)]]
+    elif t in ("circle", "ellipse"):
+        rx, ry = (f("r"), f("r")) if t == "circle" else (f("rx"), f("ry"))
+        rs = [[(f("cx") + rx * math.cos(i * math.pi / 12), f("cy") + ry * math.sin(i * math.pi / 12)) for i in range(25)]]
+    elif t == "line":
+        rs = [[(f("x1"), f("y1")), (f("x2"), f("y2"))]]
+    elif t in ("polygon", "polyline"):
+        n = [float(v) for v in NUM.findall(el.get("points") or "")]
+        rs = [list(zip(n[::2], n[1::2]))]
+    elif t == "path":
+        rs = rings(el.get("d") or "")
+    else:
+        return
+    fill = t != "line" and (look.get("fill") or "#000") != "none"
+    sw = fl(look.get("stroke-width"), 1.0) * scale_of(m) / 2 if (look.get("stroke") or "none") != "none" else 0
+    if fill or sw:
+        yield [[(m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]) for x, y in r] for r in rs], fill, sw
+
+
+def covers(shape, pts):
+    """does this shape paint over one of the points?"""
+    rs, fill, sw = shape
+    xs = [x for r in rs for x, _ in r]
+    ys = [y for r in rs for _, y in r]
+    if not xs:
+        return False
+    x0, x1, y0, y1 = min(xs) - sw, max(xs) + sw, min(ys) - sw, max(ys) + sw
+    for x, y in pts:
+        if not (x0 <= x <= x1 and y0 <= y <= y1):
+            continue
+        inside = False
+        for r in rs:
+            for (ax, ay), (bx, by) in zip(r, r[1:] + r[:1] if fill else r[1:]):
+                if fill and (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+                    inside = not inside
+                if sw:
+                    dx, dy = bx - ax, by - ay
+                    q = dx * dx + dy * dy
+                    t = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / q)) if q else 0
+                    if math.hypot(ax + t * dx - x, ay + t * dy - y) <= sw:
+                        return True
+        if inside:
+            return True
+    return False
+
+
+def text_points(el, m, inh):
+    """points over the words of a <text>: where the letters are, roughly"""
+    m = mul(m, parse_tf(el.get("transform")))
+    out, lines = [], []
+    size = fl(el.get("font-size") or inh.get("font-size"), 4.0)
+    anchor = el.get("text-anchor") or inh.get("text-anchor") or "start"
+    x, y = fl(el.get("x")), fl(el.get("y"))
+    lines.append((x, y, el.text or ""))
+    for sp in el.iter(f"{{{SVG}}}tspan"):
+        if sp.get("x") or sp.get("y") or sp.get("dy"):
+            x, y = fl(sp.get("x"), x), fl(sp.get("y"), y) + fl(sp.get("dy"))
+            lines.append((x, y, "".join(sp.itertext())))
+        else:
+            lines[-1] = (*lines[-1][:2], lines[-1][2] + "".join(sp.itertext()))
+    for x, y, words in lines:
+        words = words.strip()
+        if not words:
+            continue
+        w = len(words) * size * .55
+        x -= {"middle": w / 2, "end": w}.get(anchor, 0)
+        n = max(3, min(12, len(words) * 2))
+        out += [(x + w * (i + .5) / n, y - size * k) for i in range(n) for k in (.12, .36, .6)]
+    return [(m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]) for x, y in out]
+
+
+_syms = {}
+
+
+def symbol_tree():
+    if not _syms:
+        for k, v in render.symbols().items():
+            if k != "__defs__":
+                _syms[k] = etree.fromstring(f'<x xmlns="{SVG}" xmlns:xlink="{XL}">{v}</x>')[0]
+    return _syms
+
+
+def hidden_words(root):
+    """the <text> elements that something drawn later covers in part: they stay in the drawing, in their place in the
+    order of drawing (a sound word behind a speech bubble, a question mark behind an arrow)"""
+    todo, stay = [], set()
+
+    def go(el, m, inh):
+        for ch in el:
+            t = tag(ch)
+            if t in ("", "defs", "symbol", "clipPath", "title", "desc"):
+                continue
+            if t == "text":
+                todo.append((ch, text_points(ch, m, inh)))
+                continue
+            if t in ("g", "svg", "a") and next(ch.iter(f"{{{SVG}}}text"), None) is not None:
+                look = {**inh, **{a: ch.get(a) for a in INHERIT + ("opacity",) if ch.get(a)}}
+                go(ch, mul(m, nested_tf(ch)) if t == "svg" else mul(m, parse_tf(ch.get("transform"))), look)
+                continue
+            if any(e not in stay for e, _ in todo):
+                for sh in shapes(ch, m, inh, symbol_tree()):
+                    for e, pts in todo:
+                        if e not in stay and covers(sh, pts):
+                            stay.add(e)
+    go(root, ID, {a: root.get(a) for a in INHERIT if root.get(a)})
+    return stay
 
 
 def _text_markup(el, m, inh, texts):
@@ -185,6 +395,7 @@ class Figure:
     def __init__(self, root, vb, title):
         self.root, self.vb, self.title = root, vb, title
         self.overlay, self.texts, self.ticks = [], [], []
+        self.stay, self.inside = set(), []         # words covered in part by the drawing: they stay in it
 
     @property
     def min_mm(self):
@@ -206,6 +417,7 @@ def load(path):
 
 
 def _walk(el, m, inh, fig, q, top_scale=1.0):
+    prev = None
     for ch in list(el):
         t = tag(ch)
         if t in ("title", "desc", ""):
@@ -215,6 +427,13 @@ def _walk(el, m, inh, fig, q, top_scale=1.0):
             continue
         if t == "text" and fl(ch.get("font-size") or inh.get("font-size"), 4.0) * scale_of(mul(m, parse_tf(ch.get("transform")))) < 1.2:
             continue          # a word inside a miniature (a picture within a round portrait): part of the drawing
+        if t == "text" and ch in fig.stay:
+            _text_markup(ch, m, inh, fig.texts)       # its words count, its picture stays where it is
+            fig.inside.append(fig.texts.pop() if fig.texts else None)
+            for a, v in inh.items():
+                if a == "font-family" and not ch.get(a):
+                    ch.set(a, v)
+            continue
         if t == "text":
             fig.overlay.append(_text_markup(ch, m, inh, fig.texts))
             tail = ch.tail
@@ -223,7 +442,10 @@ def _walk(el, m, inh, fig, q, top_scale=1.0):
         cm = mul(m, nested_tf(ch)) if t == "svg" else mul(m, parse_tf(ch.get("transform")))
         k = scale_of(cm)
         if t == "path" and ch.get("d"):
-            d = slim_path(ch.get("d"), q / max(k, 1e-6))
+            c = ch.get("fill")
+            beside = c == ch.get("stroke") and any(n is not None and tag(n) == "path" and near_colour(c, n.get("fill")) for n in (prev, ch.getnext()))
+            prev = ch
+            d = slim_path(ch.get("d"), q / max(k, 1e-6), beside)
             if not d:
                 el.remove(ch)
                 continue
@@ -436,6 +658,9 @@ def _finish(fig, root, used, vb):
     if "xlink:" not in s.split(">", 1)[1]:
         s = s.replace(f' xmlns:xlink="{XL}"', "", 1)
     s = _classes(s)
+    lost = set(re.findall(r"(?:url\(#|href=\"#)([^)\"]+)", s)) - set(re.findall(r'\bid="([^"]+)"', s))
+    if lost:
+        raise ValueError(f"a drawing refers to {sorted(lost)}, which it does not hold")
     # clip ids are unique per file already; the picture is an <img>, so no id leaves it
     fig.base = s
     fig.name = hashlib.sha256(s.encode("utf-8")).hexdigest()[:12]
@@ -449,6 +674,7 @@ def figure(path, width_px=1500):
     fig = Figure(root, vb, title.strip())
     q = vb[2] / width_px
     inh = {a: root.get(a) for a in INHERIT if root.get(a)}
+    fig.stay = hidden_words(root)
     _walk(root, ID, inh, fig, q)
     return _finish(fig, root, used, vb)
 
@@ -468,8 +694,13 @@ def panels(path, width_px=1400):
         sub = etree.Element(f"{{{SVG}}}svg", nsmap={None: SVG, "xlink": XL})
         g.set("transform", "translate(0 0)")
         del g.attrib["transform"]
+        inside = set(g.iter(f"{{{SVG}}}defs"))
+        for df in root.iter(f"{{{SVG}}}defs"):
+            if df not in inside:                       # patterns that the page defines once, in whichever panel
+                sub.append(copy.deepcopy(df))
         sub.append(copy.deepcopy(g))
         fig = Figure(sub, None, "")
+        fig.stay = hidden_words(sub)
         _walk(sub, ID, {}, fig, w / width_px)
         _finish(fig, sub, used, [-0.6, -0.6, w + 1.2, h + 1.2])
         out.append((y, x, fig))
