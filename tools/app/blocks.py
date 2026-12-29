@@ -1,0 +1,464 @@
+"""A booklet's rendered page HTML (tools/render.py, the same HTML that becomes the PDF) -> typed blocks for the app.
+
+Nothing is rewritten: every word stays, in the booklet's order. What changes is only the layout (one column that wraps),
+the places to write (they become fields) and the links. tools/app/build_app.py proves the word-for-word match.
+"""
+import html
+import os
+import re
+import sys
+
+from lxml import etree
+from lxml import html as LH
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+for _p in (HERE, os.path.join(ROOT, "tools")):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+import render  # noqa: E402
+import svgfig  # noqa: E402
+
+BLOCKY = {"p", "div", "figure", "table", "ul", "ol", "h1", "h2", "h3", "h4", "style", "section"}
+WRITE_CLS = {"wl", "wline", "write-lines"}
+KEEP_CLS = {"reader", "nb", "tt", "key", "qkey", "sw", "st", "nw", "bx"}
+TICK_FILE = re.compile(r"tick|find|card|choice|guess")
+OPEN_FILE = re.compile(r"^(activity|chart|mapmark|colour|color|draw|log|dot|graph|maze|scene|plot)|chart|draw|colour")
+BLANK = re.compile(r"_{2,}")
+STEP_NO = re.compile(r"^\s*(T?\d{1,2}[a-z]?)\s*[.):]?\s*$")
+STEP_LEAD = re.compile(r"^\s*(T?\d{1,2}[a-z]?)[.)]\s")
+
+# how each language writes "page 13", "step 10", "circle 19", "Adventure 19"
+WORDS = {
+    "en": dict(page=r"pages?|p\.", step=r"steps?", circle=r"circle", adv=r"Adventure", band="–|-"),
+    "it": dict(page=r"pagin[ae]|pagg?\.|pp?\.", step=r"pass[oi]", circle=r"cerchio", adv=r"[Aa]vventura"),
+    "fr": dict(page=r"pages?|pp?\.", step=r"étapes?", circle=r"cercle", adv=r"[Aa]venture"),
+    "es": dict(page=r"páginas?|págs?\.|pp?\.", step=r"pasos?", circle=r"círculo", adv=r"[Aa]ventura"),
+    "de": dict(page=r"Seiten?|S\.", step=r"Schritt(?:e|en)?", circle=r"Kreis", adv=r"Abenteuer"),
+}
+NBSP = "[ \u00a0\u202f]"
+TIME = re.compile(rf"(?<![\d.,–-])(\d{{1,2}}){NBSP}?(minuti|minuto|minutes?|minutos?|Minuten?|min|seconds?|secondi|secondo|secondes?|segundos?|Sekunden?|sec|Sek|s)\b(?!\w)")
+
+
+def norm(s):
+    """the words of a text: blanks, tick boxes and spacing are layout, not words"""
+    s = BLANK.sub(" ", s.replace("☐", " "))
+    return re.sub(r"[\s\u00a0\u202f\u200b]+", " ", s).strip()
+
+
+class Builder:
+    def __init__(self, exp, loc, lang, ldir, story, ill, numbers, figure_sink, gloss=None, panel_src=None):
+        """numbers: {episode id: adventure number}; figure_sink(Figure) stores the picture and returns its name;
+        gloss(panel number) -> the translated lines of a comic panel; panel_src: the folder with the comic pages to cut"""
+        self.exp, self.loc, self.lang, self.ldir = exp, loc, lang, ldir
+        self.story, self.ill, self.sink = story, ill, figure_sink
+        self.numbers, self.by_no = numbers, {n: i for i, n in numbers.items()}
+        self.gloss, self.panel_src = gloss, panel_src or ill
+        self.page = 0
+        self.count = 0
+        self.fields, self.figs, self.links, self.words = [], set(), [], []
+
+    # ------------------------------------------------------------ source
+    def pages(self):
+        txt = open(self.story, encoding="utf-8").read()
+        self.fm, body = render.split_front_matter(txt)
+        keep = render.inline_svg
+        render.inline_svg = lambda p, used: f'<svg data-src="{html.escape(os.path.basename(p))}"></svg>'
+        try:
+            chunks = render.PAGE_RE.split(body)
+            base = os.path.dirname(self.story)
+            out = []
+            for cls, chunk in zip(chunks[1::2], chunks[2::2]):
+                h = render.md_to_html(chunk, base, set())
+                out.append((cls.strip(), LH.fragment_fromstring(h, create_parent="section")))
+            return out
+        finally:
+            render.inline_svg = keep
+
+    # ------------------------------------------------------------ ids
+    def nid(self):
+        self.count += 1
+        return f"p{self.page}.{self.count}"
+
+    def field(self, kind, **kw):
+        self.fcount += 1
+        fid = f"{self.cur}.{self.fcount}"
+        self.fields.append([fid, kind])
+        return fid
+
+    # ------------------------------------------------------------ inline html
+    def _esc_text(self, s):
+        """text -> html with fields and links"""
+        if not s:
+            return ""
+        out, pos = [], 0
+        for m in re.finditer(r"_{2,}|☐", s):
+            out.append(self._link(s[pos:m.start()]))
+            k = "check" if m.group(0) == "☐" else "blank"
+            out.append(f'<span data-nf="{self.field(k)}" data-nk="{k}"></span>')
+            pos = m.end()
+        out.append(self._link(s[pos:]))
+        return "".join(out)
+
+    def _link(self, s):
+        w = WORDS[self.lang]
+        rx = (rf"\b(?P<pw>{w['page']}){NBSP}?(?P<p>\d{{1,2}})(?!\d)|\b(?P<sw>{w['step']}){NBSP}(?P<s>\d{{1,2}})(?!\d)"
+              rf"|\b(?P<cw>{w['circle']}){NBSP}(?P<c>\d{{1,2}})(?!\d)|\b(?P<aw>{w['adv']}){NBSP}(?P<a>\d{{1,2}})(?!\d)"
+              rf"|\b(?P<id>[A-Z]{{2}}[-+]\d)\b")
+        out, pos = [], 0
+        for m in re.finditer(rx, s):
+            to = None
+            if m.group("p") and 1 <= int(m.group("p")) <= self.npages:
+                to = f"{self.exp}/p{int(m.group('p'))}"
+            elif m.group("s"):
+                to = f"{self.exp}/step-{int(m.group('s'))}"
+                self.links.append(("step", int(m.group("s"))))
+            elif m.group("c") and int(m.group("c")) in self.by_no:
+                to = f"map/{self.by_no[int(m.group('c'))]}"
+            elif m.group("a") and int(m.group("a")) in self.by_no and self.by_no[int(m.group("a"))] != self.exp:
+                to = self.by_no[int(m.group("a"))]
+            elif m.group("id") and m.group("id") in self.numbers and m.group("id") != self.exp:
+                to = m.group("id")
+            if to is None:
+                continue
+            out.append(html.escape(s[pos:m.start()], quote=False))
+            out.append(f'<a href="#/{self.ldir}/{to}">{html.escape(m.group(0), quote=False)}</a>')
+            pos = m.end()
+        out.append(html.escape(s[pos:], quote=False))
+        return "".join(out)
+
+    def inline(self, el, text=None):
+        """inner html of el, cleaned"""
+        out = [self._esc_text(el.text if text is None else text)]
+        for ch in el:
+            if not isinstance(ch.tag, str):
+                out.append(self._esc_text(ch.tail))
+                continue
+            t = ch.tag
+            cls = [c for c in (ch.get("class") or "").split()]
+            if t == "svg":
+                raw = etree.tostring(ch, encoding="unicode", with_tail=False)
+                raw = re.sub(r'\sxmlns(:\w+)?="[^"]*"', "", raw)
+                raw = re.sub(r'(width|height)="([\d.]+)mm"', lambda m: f'{m.group(1)}="{float(m.group(2)) * 5:g}"', raw)
+                out.append(raw)
+            elif t == "br":
+                out.append("<br>")
+            elif t == "span" and set(cls) & {"wl", "tb"} and not (ch.text or len(ch)):
+                k = "check" if "tb" in cls else "blank"
+                big = ' data-size="long"' if "wl" in cls else ""
+                out.append(f'<span data-nf="{self.field(k)}" data-nk="{k}"{big}></span>')
+            else:
+                if t in ("strong", "b"):
+                    t = "b"
+                elif t in ("em", "i"):
+                    t = "i"
+                elif t == "a" and (ch.get("href") or "").startswith("#"):
+                    t = "span"
+                elif t not in ("span", "sub", "sup", "code", "small", "li", "ul", "ol"):
+                    t = "span"
+                kc = [c for c in cls if c in KEEP_CLS]
+                a = f' class="{" ".join(kc)}"' if kc else ""
+                out.append(f"<{t}{a}>{self.inline(ch)}</{t}>")
+            out.append(self._esc_text(ch.tail))
+        return "".join(out)
+
+    # ------------------------------------------------------------ blocks
+    def start(self):
+        self.cur = self.nid()
+        self.fcount = 0
+        return self.cur
+
+    def fig(self, el):
+        svg = el.find(".//svg")
+        src = svg.get("data-src") if svg is not None else None
+        i = self.start()
+        if src is None:
+            return dict(t="text", id=i, html=self.inline(el))
+        cap = el.find(".//figcaption")
+        name = src[:-4]
+        if self.role_comic and re.fullmatch(r"comic-\d+", name):
+            out = []
+            for n, f, desc in svgfig.panels(os.path.join(self.panel_src, src)):
+                b = dict(t="panel", id=f"panel-{n}", n=n, **self._pic(f, name))
+                b["alt"] = desc
+                g = self.gloss(n) if self.gloss else []
+                if g:
+                    b["lines"] = g
+                out.append(b)
+            return dict(t="comic", id=i, panels=out)
+        f = svgfig.figure(os.path.join(self.ill, src))
+        b = dict(t="fig", id=i, name=name, **self._pic(f, name))
+        b["alt"] = f.title
+        if f.ticks and TICK_FILE.search(name):
+            b["ticks"] = [dict(id=self.field("check"), x=x, y=y, w=w, h=h) for x, y, w, h in sorted(f.ticks, key=lambda t: (round(t[1]), t[0]))]
+        b["draw"] = "open" if OPEN_FILE.search(name) else "offer"
+        cls = [c for c in (el.get("class") or "").split() if c not in ("fig", "comic")]
+        if cls:
+            b["cls"] = " ".join(cls)
+        if cap is not None and (cap.text or "").strip():
+            self.start()
+            b["cap"] = self.inline(cap)
+        return b
+
+    def _pic(self, f, name):
+        self.figs.add(self.sink(f))
+        x, y, w, h = f.vb
+        d = dict(src=f"img/{f.name}.svg", vb=[round(v, 2) for v in f.vb])
+        if f.overlay:
+            d["text"] = "".join(f.overlay)
+            d["mm"] = round(f.min_mm, 2)
+            self.words += [t["s"] for t in f.texts]
+        return d
+
+    def blocks(self, el):
+        out = []
+
+        def loose(txt):
+            if txt and txt.strip():
+                out.append(dict(t="text", id=self.start(), html=self._esc_text(txt.strip())))
+        loose(el.text)
+        run = []           # inline children that stand between blocks (md_in_html leaves some without a <p>)
+
+        def flush():
+            if run:
+                w = etree.Element("p")
+                for r in run:
+                    w.append(r)
+                if norm("".join(w.itertext())) or w.find(".//svg") is not None:
+                    out.append(dict(t="text", id=self.start(), html=self.inline(w).strip()))
+                run.clear()
+        for ch in list(el):
+            if not isinstance(ch.tag, str):
+                continue
+            if ch.tag not in BLOCKY:
+                run.append(ch)
+                continue
+            flush()
+            tail, ch.tail = ch.tail, None
+            out += self.block(ch)
+            loose(tail)
+        flush()
+        return out
+
+    def block(self, el):
+        t, cls = el.tag, (el.get("class") or "").split()
+        if t == "style":
+            return []
+        if t in ("h1", "h2", "h3", "h4") or "half-title" in cls:
+            return [dict(t="head", id=self.start(), level=1 if t == "h1" else 3 if t in ("h3", "h4") else 2, html=self.inline(el))]
+        if t == "figure":
+            b = self.fig(el)
+            return [b]
+        if t == "p":
+            if el.find("figure") is not None:
+                return self.blocks(el)
+            b = dict(t="text", id=self.start(), html=self.inline(el).strip())
+            for c in ("adv", "poe", "credit"):
+                if c in cls:
+                    b["cls"] = c
+            if "ans" in cls and 'data-nk="blank"' not in b["html"]:
+                return [b, dict(t="lines", id=self.start(), rows=2, nf=self.field("lines"))]
+            return [b] if b["html"] else []
+        if t in ("ul", "ol"):
+            lis = [x for x in el if x.tag == "li"]
+            items = []
+            simple = all(not any(c.tag in BLOCKY and c.tag not in ("ul", "ol", "p") for c in li) for li in lis)
+            i = self.start()
+            if simple:
+                for li in lis:
+                    for p in li.findall("p"):      # a loose list: the paragraph marks are layout
+                        p.tag = "span"
+                    items.append(self.inline(li).strip())
+                b = dict(t="list", id=i, items=items)
+                if t == "ol":
+                    b["ol"] = int(el.get("start") or 1)
+                return [b]
+            return [dict(t="group", id=i, blocks=[b for li in lis for b in self.blocks(li)])]
+        if t == "table":
+            i = self.start()
+            rows = []
+            for tr in el.iter("tr"):
+                row = []
+                for c in tr:
+                    if c.tag not in ("td", "th"):
+                        continue
+                    h = self.inline(c).strip()
+                    if not h and c.tag == "td":
+                        h = f'<span data-nf="{self.field("cell")}" data-nk="cell"></span>'
+                    cell = dict(h=h)
+                    if c.tag == "th":
+                        cell["th"] = 1
+                    for a in ("colspan", "rowspan"):
+                        if c.get(a):
+                            cell[a] = int(c.get(a))
+                    row.append(cell)
+                rows.append(row)
+            return [dict(t="table", id=i, rows=rows)]
+        # div / section
+        empty = not norm("".join(el.itertext())) and el.find(".//svg") is None
+        if empty:
+            n = len([c for c in cls if c in WRITE_CLS]) or sum(1 for x in el.iter("div") if x is not el and "border-bottom" in (x.get("style") or ""))
+            if n or "ruled" in cls or "write" in cls:
+                mm = re.search(r"height:\s*([\d.]+)mm", el.get("style") or "")
+                rows = max(1, round(float(mm.group(1)) / 9)) if mm else 1
+                return [dict(t="lines", id=self.start(), rows=max(rows, n if n > 1 else 1), nf=self.field("lines"))]
+            if el.find(".//span[@class='tb']") is not None or "tb" in cls:
+                return [dict(t="text", id=self.start(), html=self.inline(el))]
+            return []
+        if "box" in cls:
+            kind = next((c for c in cls if c not in ("box", "compact")), "note")
+            i, title = self.start(), ""
+            kids = list(el)
+            if kids and "box-title" in (kids[0].get("class") or ""):
+                title = self.inline(kids[0])
+                el.remove(kids[0])
+            return [dict(t="box", id=i, kind=kind, title=title, blocks=self.blocks(el))]
+        if "nine-twelve" in cls:
+            return [dict(t="box", id=self.start(), kind="nine", title="", blocks=self.blocks(el))]
+        if "upside" in cls:
+            return [dict(t="box", id=self.start(), kind="upside", title="", blocks=self.blocks(el))]
+        if cls and cls[0] in WRITE_CLS:             # a writing line that also holds words
+            b = dict(t="text", id=self.start(), html=self.inline(el).strip())
+            return [b, dict(t="lines", id=self.start(), rows=1, nf=self.field("lines"))]
+        kids = [c for c in el if isinstance(c.tag, str) and c.tag != "style"]
+        if kids and not any(c.tag in BLOCKY for c in kids) or not kids:
+            return [dict(t="text", id=self.start(), html=self.inline(el).strip())]
+        cells = [c for c in kids if c.tag == "div"]
+        if len(cells) >= 2 and len(cells) == len(kids) and not (el.text or "").strip():
+            i = self.start()
+            items = []
+            for c in cells:
+                bs = self.blocks(c) if not ({"box", "nine-twelve", "upside"} & set((c.get("class") or "").split())) else self.block(c)
+                if bs:
+                    items.append(dict(blocks=bs))
+            kind = ("choice" if set(cls) & {"choice-grid", "guess3", "gq"} else "tiles" if "tiles" in cls
+                    else "bubbles" if "bubbles" in cls else "grid")
+            g = dict(t="grid", id=i, kind=kind, items=items)
+            return [self.steps_of(g)]
+        return self.blocks(el)
+
+    # ------------------------------------------------------------ steps
+    def lead_no(self, b):
+        """the step number a text block starts with, or None"""
+        if b["t"] != "text":
+            return None
+        m = re.match(r"\s*(?:<span class=\"reader\">[^<]*</span>\s*)?<(b|span)(?: class=\"tt\")?>([^<]*)</\1>", b["html"])
+        if not m:
+            return None
+        s = html.unescape(m.group(2))
+        k = STEP_NO.match(s) or STEP_LEAD.match(s)
+        return k.group(1) if k else None
+
+    def steps_of(self, g):
+        found = 0
+        for it in g["items"]:
+            for b in it["blocks"]:
+                n = self.lead_no(b)
+                if n:
+                    it["step"] = n
+                    found += 1
+                    break
+        if found:
+            g["kind"] = "steps"
+        return g
+
+    def gather(self, blocks):
+        """steps that stand loose on a page (figure, then '**3.** text', or a list) become a steps grid as well"""
+        out, k = [], 0
+        while k < len(blocks):
+            b = blocks[k]
+            if b["t"] == "list" and b.get("ol") and len(b["items"]) >= 2 and self.role == "instructions":
+                out.append(dict(t="grid", id=b["id"], kind="steps",
+                                items=[dict(step=str(b["ol"] + j), blocks=[dict(t="text", id=f"{b['id']}.{j + 1}", html=f"<b>{b['ol'] + j}.</b> {h}")])
+                                       for j, h in enumerate(b["items"])]))
+            elif self.role == "instructions" and self.lead_no(b):
+                items = []
+                while k < len(blocks):
+                    n = self.lead_no(blocks[k])
+                    if n:
+                        items.append(dict(step=n, blocks=[blocks[k]]))
+                    elif blocks[k]["t"] == "fig" and k + 1 < len(blocks) and self.lead_no(blocks[k + 1]):
+                        items.append(dict(step=self.lead_no(blocks[k + 1]), blocks=[blocks[k], blocks[k + 1]]))
+                        k += 1
+                    else:
+                        break
+                    k += 1
+                if out and out[-1]["t"] == "fig" and len(items[0]["blocks"]) == 1:
+                    items[0]["blocks"].insert(0, out.pop())
+                out.append(dict(t="grid", id=f"{items[0]['blocks'][0]['id']}g", kind="steps", items=items))
+                continue
+            else:
+                out.append(b)
+            k += 1
+        return out
+
+    def timers(self, blocks):
+        for b in blocks:
+            if b.get("kind") == "steps":
+                for it in b["items"]:
+                    ts = []
+                    for x in it["blocks"]:
+                        if x["t"] != "text":
+                            continue
+                        plain = html.unescape(re.sub(r"<[^>]+>", "", x["html"]))
+                        for m in TIME.finditer(plain):
+                            s = int(m.group(1)) * (1 if m.group(2).lower()[0] == "s" else 60)
+                            if s >= 10 and s not in [t["s"] for t in ts]:
+                                ts.append(dict(s=s, label=m.group(0)))
+                    if ts:
+                        it["timers"] = ts[:2]
+            for sub in b.get("items") or []:
+                if isinstance(sub, dict):
+                    self.timers(sub["blocks"])
+            if b.get("blocks"):
+                self.timers(b["blocks"])
+
+    # ------------------------------------------------------------ the episode
+    def build(self, role_of):
+        pages = self.pages()
+        self.npages = len(pages)
+        secs, src_words = [], []
+        for n, (cls, sec) in enumerate(pages, 1):
+            self.page, self.count = n, 0
+            self.role = role_of(n) or "other"
+            self.role_comic = "comic" in cls.split()
+            for st in sec.iter("style"):
+                st.text = ""
+            src_words.append(norm(" ".join(sec.itertext())))
+            bl = self.gather(self.blocks(sec))
+            self.timers(bl)
+            s = dict(id=f"p{n}", page=n, role=self.role, cls=cls, blocks=bl)
+            h = next((b for b in walk(bl) if b["t"] == "head" or b.get("title")), None)
+            if h:
+                s["title"] = re.sub(r"<[^>]+>", "", h.get("title") or h["html"])
+            secs.append(s)
+        return secs, src_words
+
+
+def walk(blocks):
+    for b in blocks:
+        yield b
+        if b.get("blocks"):
+            yield from walk(b["blocks"])
+        for it in b.get("items") or []:
+            if isinstance(it, dict):
+                yield from walk(it["blocks"])
+
+
+def words_of(blocks):
+    """the words the app shows for these blocks, in order (without the words inside pictures)"""
+    out = []
+    for b in blocks:
+        for k in ("title", "html", "cap"):
+            if b.get(k):
+                out.append(b[k])
+        if b["t"] == "list":
+            out += b["items"]
+        if b["t"] == "table":
+            out += [c["h"] for r in b["rows"] for c in r]
+        if b.get("blocks"):
+            out.append(words_of(b["blocks"]))
+        for it in b.get("items") or []:
+            if isinstance(it, dict):
+                out.append(words_of(it["blocks"]))
+    return norm(" ".join(html.unescape(re.sub(r"<[^>]+>", "\x00", x)).replace("\x00", "") if "<" in x else html.unescape(x) for x in out))

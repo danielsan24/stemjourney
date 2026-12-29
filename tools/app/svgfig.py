@@ -1,0 +1,401 @@
+"""Figures for the app: one judged SVG -> a small picture without words (img/<hash>.svg, shared by every language that
+draws the same picture) plus the words as SVG text (kept in the episode's data, drawn over the picture by the reader).
+
+Nothing is redrawn: paths lose only points that lie closer together than half a screen pixel on the reference tablet.
+"""
+import copy
+import hashlib
+import math
+import os
+import re
+import sys
+
+from lxml import etree
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import render  # noqa: E402
+
+SVG = "http://www.w3.org/2000/svg"
+XL = "http://www.w3.org/1999/xlink"
+NUM = re.compile(r"-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?")
+INHERIT = ("fill", "stroke", "stroke-width", "font-size", "font-weight", "font-style", "text-anchor", "opacity",
+           "letter-spacing", "stroke-linejoin", "paint-order", "fill-opacity", "font-family")
+APP_FONT = "Avenir Next, Avenir, Helvetica Neue, Helvetica, Arial, sans-serif"
+
+
+def tag(el):
+    return el.tag.rsplit("}", 1)[-1] if isinstance(el.tag, str) else ""
+
+
+def num(v, d=2):
+    s = f"{v:.{d}f}"
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    if s in ("-0", ""):
+        s = "0"
+    return s.replace("-0.", "-.", 1) if s.startswith("-0.") else s[1:] if s.startswith("0.") else s
+
+
+def mul(a, b):
+    return (a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3],
+            a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5])
+
+
+ID = (1, 0, 0, 1, 0, 0)
+
+
+def parse_tf(s):
+    m = ID
+    for f, args in re.findall(r"(\w+)\s*\(([^)]*)\)", s or ""):
+        a = [float(x) for x in NUM.findall(args)]
+        if f == "translate":
+            t = (1, 0, 0, 1, a[0], a[1] if len(a) > 1 else 0)
+        elif f == "scale":
+            t = (a[0], 0, 0, a[1] if len(a) > 1 else a[0], 0, 0)
+        elif f == "matrix":
+            t = tuple(a)
+        elif f == "rotate":
+            c, s_ = math.cos(math.radians(a[0])), math.sin(math.radians(a[0]))
+            t = (c, s_, -s_, c, 0, 0)
+            if len(a) > 2:
+                t = mul(mul((1, 0, 0, 1, a[1], a[2]), t), (1, 0, 0, 1, -a[1], -a[2]))
+        else:
+            raise ValueError(f"transform {f}")
+        m = mul(m, t)
+    return m
+
+
+def fl(v, default=0.0):
+    m = NUM.match((v or "").strip())
+    return float(m.group(0)) if m else default
+
+
+def nested_tf(el):
+    """the transform of a nested <svg x y width height viewBox>"""
+    x, y, w, h = (fl(el.get(k)) for k in ("x", "y", "width", "height"))
+    vb = [float(v) for v in NUM.findall(el.get("viewBox") or "")]
+    if len(vb) != 4 or not w or not h:
+        return (1, 0, 0, 1, x, y)
+    sx, sy = w / vb[2], h / vb[3]
+    par = el.get("preserveAspectRatio") or "xMidYMid meet"
+    dx = dy = 0
+    if "none" not in par:
+        s = min(sx, sy)
+        fx = {"xMin": 0, "xMid": .5, "xMax": 1}[par[:4]]
+        fy = {"YMin": 0, "YMid": .5, "YMax": 1}[par[4:8]]
+        dx, dy = (w - vb[2] * s) * fx, (h - vb[3] * s) * fy
+        sx = sy = s
+    return (sx, 0, 0, sy, x + dx - vb[0] * sx, y + dy - vb[1] * sy)
+
+
+def scale_of(m):
+    return math.sqrt(abs(m[0] * m[3] - m[1] * m[2]))
+
+
+def tf_str(m):
+    if m == ID:
+        return ""
+    if m[1] == m[2] == 0 and m[0] == m[3] == 1:
+        return f"translate({num(m[4])} {num(m[5])})"
+    return "matrix(" + " ".join(num(v, 4) for v in m[:4]) + " " + num(m[4]) + " " + num(m[5]) + ")"
+
+
+def slim_path(d, q):
+    """fewer points: a straight-line path is snapped to the grid q and repeated or collinear points go"""
+    if not re.fullmatch(r"[MLZ\d\s,.\-]*", d):
+        return d
+    dec = max(0, min(4, math.ceil(-math.log10(q) - 1e-9))) if q < 1 else 0
+    q = next(s * 10 ** -dec for s in (5, 2, 1) if s * 10 ** -dec <= q * 1.0001)   # a decimal step: no rounding drift
+    out = []
+    for sub in d.split("M")[1:]:
+        z = "Z" in sub
+        n = [float(x) for x in NUM.findall(sub)]
+        pts = []
+        for x, y in zip(n[::2], n[1::2]):
+            p = (round(x / q), round(y / q))
+            if pts and pts[-1] == p:
+                continue
+            while len(pts) >= 2:
+                a, b = pts[-2], pts[-1]
+                if ((b[0] - a[0]) * (p[1] - a[1]) == (b[1] - a[1]) * (p[0] - a[0])
+                        and (b[0] - a[0]) * (p[0] - b[0]) >= 0 and (b[1] - a[1]) * (p[1] - b[1]) >= 0):
+                    pts.pop()
+                else:
+                    break
+            pts.append(p)
+        if z and len(pts) > 1 and pts[0] == pts[-1]:
+            pts.pop()
+        if len(pts) < (3 if z else 2):
+            continue
+        if z and len(pts) < 8 and max(max(c) - min(c) for c in zip(*pts)) <= 2:
+            continue          # a sliver under two grid steps (about a screen pixel): its neighbours' outlines cover it
+        s = f"M{num(pts[0][0] * q, dec)}{'' if pts[0][1] < 0 else ' '}{num(pts[0][1] * q, dec)}l"
+        (px, py), first = pts[0], True
+        for x, y in pts[1:]:
+            a, b = num((x - px) * q, dec), num((y - py) * q, dec)
+            s += ("" if first or a[0] == "-" else " ") + a + ("" if b[0] == "-" else " ") + b
+            first, px, py = False, x, y
+        out.append(s + ("z" if z else ""))
+    return "".join(out)
+
+
+def _text_markup(el, m, inh, texts):
+    """one <text> as compact markup under its full transform"""
+    refs, home = [], el.getroottree()
+    t = copy.deepcopy(el)
+    t.tail = None
+    own = parse_tf(t.attrib.pop("transform", ""))
+    m = mul(m, own)
+    for k, v in inh.items():
+        if t.get(k) is None:
+            t.set(k, v)
+    size = fl(t.get("font-size"), 4.0)
+    sizes = [size]
+    for e in t.iter():
+        if (e.get("font-family") or "").startswith("Avenir Next"):
+            del e.attrib["font-family"]
+        for a, v in list(e.attrib.items()):
+            if a.endswith("href") and v.startswith("#"):      # a text on a path: its path comes with it
+                refs.append(v[1:])
+        if e is not t and e.get("font-size"):
+            sizes.append(fl(e.get("font-size")))
+        for k in ("x", "y", "font-size"):
+            if e.get(k) and re.fullmatch(r"[\d.\-]+", e.get(k)):
+                e.set(k, num(float(e.get(k))))
+    k = scale_of(m)
+    words = "".join(t.itertext())
+    if words.strip():
+        texts.append(dict(s=re.sub(r"\s+", " ", words).strip(), mm=min(sizes) * k,
+                          x=m[0] * fl(t.get("x")) + m[2] * fl(t.get("y")) + m[4],
+                          y=m[1] * fl(t.get("x")) + m[3] * fl(t.get("y")) + m[5]))
+    tf = tf_str(m)
+    if tf:
+        t.set("transform", tf)
+    s = etree.tostring(t, encoding="unicode")
+    for r in refs:
+        p = home.xpath("//*[@id=$i]", i=r)[0]
+        s = f'<path id="{r}" d="{p.get("d")}" fill="none"' + (f' transform="{tf}"' if tf else "") + "/>" + s
+    return re.sub(r'\sxmlns(:\w+)?="[^"]*"', "", s)
+
+
+class Figure:
+    """split(path) of one SVG file, or of one comic panel (box=(x, y, w, h))"""
+
+    def __init__(self, root, vb, title):
+        self.root, self.vb, self.title = root, vb, title
+        self.overlay, self.texts, self.ticks = [], [], []
+
+    @property
+    def min_mm(self):
+        return min((t["mm"] for t in self.texts), default=0)
+
+
+_cache = {}
+
+
+def load(path):
+    if path not in _cache:
+        if len(_cache) > 40:
+            _cache.clear()
+        used = set()
+        txt = render.inline_svg(path, used)
+        _cache[path] = (etree.fromstring(txt.encode("utf-8"), etree.XMLParser(huge_tree=True, remove_comments=True)), used)
+    root, used = _cache[path]
+    return copy.deepcopy(root), used
+
+
+def _walk(el, m, inh, fig, q, top_scale=1.0):
+    for ch in list(el):
+        t = tag(ch)
+        if t in ("title", "desc", ""):
+            el.remove(ch)
+            continue
+        if t in ("defs", "symbol"):
+            continue
+        if t == "text":
+            fig.overlay.append(_text_markup(ch, m, inh, fig.texts))
+            tail = ch.tail
+            el.remove(ch)
+            continue
+        cm = mul(m, nested_tf(ch)) if t == "svg" else mul(m, parse_tf(ch.get("transform")))
+        k = scale_of(cm)
+        if t == "path" and ch.get("d"):
+            d = slim_path(ch.get("d"), q / max(k, 1e-6))
+            if not d:
+                el.remove(ch)
+                continue
+            ch.set("d", d)
+        if t == "rect" and abs(cm[1]) < 1e-6:
+            w, h = fl(ch.get("width")) * k, fl(ch.get("height")) * k
+            if (3.2 <= w <= 9.5 and abs(w - h) < 0.05 and ch.get("stroke") not in (None, "none")
+                    and (ch.get("fill") or "").lower() in ("#ffffff", "#fff", "none", "white") and fl(ch.get("rx")) <= 1.6):
+                fig.ticks.append([round(cm[4] + cm[0] * fl(ch.get("x")), 2), round(cm[5] + cm[3] * fl(ch.get("y")), 2),
+                                  round(w, 2), round(h, 2)])
+        if t in ("g", "svg", "a"):
+            ni = dict(inh)
+            ni.update({a: ch.get(a) for a in INHERIT if ch.get(a)})
+            _walk(ch, cm, ni, fig, q)
+            if len(ch) == 0:
+                el.remove(ch)
+    return fig
+
+
+RUN = ("fill", "stroke", "stroke-width", "stroke-linejoin", "stroke-linecap", "fill-rule")
+
+
+def _one_ring(d):
+    """a path that is one closed straight-line ring, wound clockwise; else None"""
+    m = re.fullmatch(r"M(-?[\d.]+) ?(-?[\d.]+)l([-\d. ]+)z", d or "")
+    if not m:
+        return None
+    n = [float(v) for v in NUM.findall(m.group(3))]
+    x, y = float(m.group(1)), float(m.group(2))
+    pts = [(x, y)]
+    for dx, dy in zip(n[::2], n[1::2]):
+        x, y = x + dx, y + dy
+        pts.append((x, y))
+    area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))
+    if area >= 0:
+        return d
+    pts = [pts[0]] + pts[:0:-1]
+    s = f"M{num(pts[0][0], 4)} {num(pts[0][1], 4)}l"
+    for i, (a, b) in enumerate(zip(pts, pts[1:])):
+        dx, dy = num(b[0] - a[0], 4), num(b[1] - a[1], 4)
+        s += ("" if i == 0 or dx[0] == "-" else " ") + dx + ("" if dy[0] == "-" else " ") + dy
+    return s + "z"
+
+
+def _group_runs(el):
+    """the attributes that a run of sibling paths shares move to one <g> round them (same drawing, fewer bytes)"""
+    for ch in list(el):
+        if tag(ch) in ("g", "svg", "a"):
+            _group_runs(ch)
+    kids, i = list(el), 0
+    while i < len(kids):
+        if tag(kids[i]) != "path":
+            i += 1
+            continue
+        j = i
+        while j < len(kids) and tag(kids[j]) == "path":
+            j += 1
+        run = kids[i:j]
+        i = j
+        if len(run) < 6:
+            continue
+        g = etree.Element(f"{{{SVG}}}g")
+        for a in RUN:
+            vals = [p.get(a) for p in run]
+            if None in vals:
+                continue
+            best = max(sorted(set(vals)), key=vals.count)
+            g.set(a, best)
+            for p in run:
+                if p.get(a) == best:
+                    del p.attrib[a]
+        el.insert(el.index(run[0]), g)
+        for p in run:
+            g.append(p)
+        # fill and stroke of one shaded face are the same colour: runs of the same colour share a group
+        k = 0
+        while k < len(run):
+            m = k
+            key = (run[k].get("fill"), run[k].get("stroke"))
+            while m < len(run) and (run[m].get("fill"), run[m].get("stroke")) == key:
+                m += 1
+            if m - k >= 3 and any(key):
+                h = etree.Element(f"{{{SVG}}}g")
+                g.insert(g.index(run[k]), h)
+                for a, v in zip(("fill", "stroke"), key):
+                    if v:
+                        h.set(a, v)
+                last = None
+                for p in run[k:m]:
+                    for a in ("fill", "stroke"):
+                        p.attrib.pop(a, None)
+                    one = _one_ring(p.get("d")) if set(p.attrib) == {"d"} and key[0] == key[1] else None
+                    if one and last is not None:       # single faces of one colour: one path, all wound the same way
+                        last.set("d", last.get("d") + one)
+                        g.remove(p)
+                        continue
+                    h.append(p)
+                    last = p if one else None
+                    if one:
+                        p.set("d", one)
+                        p.set("fill-rule", "nonzero")
+            k = m
+
+
+def _finish(fig, root, used, vb):
+    _group_runs(root)
+    symbols = [s for s in used]
+    fig.vb = vb
+    if used:
+        body = etree.tostring(root, encoding="unicode")
+        need = {s for s in symbols if f'"#{s}"' in body}
+        seen, queue, parts = set(), sorted(need), []
+        syms = render.symbols()
+        while queue:
+            s = queue.pop(0)
+            if s in seen or s not in syms:
+                continue
+            seen.add(s)
+            parts.append(re.sub(r"<title>.*?</title>", "", syms[s], flags=re.S))
+            queue += re.findall(r'href="#([^"]+)"', syms[s])
+        if parts:
+            d = etree.fromstring(f'<defs xmlns="{SVG}" xmlns:xlink="{XL}">{"".join(parts)}</defs>')
+            root.insert(0, d)
+    new = etree.Element(f"{{{SVG}}}svg", nsmap={None: SVG, "xlink": XL})
+    new.set("viewBox", " ".join(num(v) for v in vb))
+    new.set("width", num(vb[2] * 10))      # intrinsic size for <img> and for a canvas: 10 px per mm
+    new.set("height", num(vb[3] * 10))
+    for c in list(root):
+        new.append(c)
+    s = etree.tostring(new, encoding="unicode")
+    s = re.sub(r'\s+aria-label="[^"]*"|\s+role="img"', "", s)
+    s = re.sub(r"(?<=[\"\s,(\-])0\.(?=\d)", ".", s) if False else s
+    s = re.sub(r'(\d+\.\d*?)0+(?=[" ,])', lambda m: m.group(1).rstrip("."), s)
+    if "xlink:" not in s.split(">", 1)[1]:
+        s = s.replace(f' xmlns:xlink="{XL}"', "", 1)
+    # clip ids are unique per file already; the picture is an <img>, so no id leaves it
+    fig.base = s
+    fig.name = hashlib.sha256(s.encode("utf-8")).hexdigest()[:12]
+    return fig
+
+
+def figure(path, width_px=1500):
+    root, used = load(path)
+    vb = [float(v) for v in NUM.findall(root.get("viewBox"))]
+    title = root.findtext(f"{{{SVG}}}title") or root.get("aria-label") or ""
+    fig = Figure(root, vb, title.strip())
+    q = vb[2] / width_px
+    inh = {a: root.get(a) for a in INHERIT if root.get(a)}
+    _walk(root, ID, inh, fig, q)
+    return _finish(fig, root, used, vb)
+
+
+def panels(path, width_px=1400):
+    """the panels of a comic story page, in reading order: [(Figure, description)]"""
+    root, used = load(path)
+    title = (root.findtext(f"{{{SVG}}}title") or "").strip()
+    desc = {int(n): t.strip() for n, t in re.findall(r"Panel (\d+)\.\s(.*?)(?=\nPanel \d+\.|\Z)", title, re.S)}
+    out = []
+    for g in [c for c in root if tag(c) == "g"]:
+        r = g[0][0] if len(g) and tag(g[0]) == "clipPath" else None
+        if r is None:
+            return []
+        x, y = parse_tf(g.get("transform"))[4:]
+        w, h = fl(r.get("width")), fl(r.get("height"))
+        sub = etree.Element(f"{{{SVG}}}svg", nsmap={None: SVG, "xlink": XL})
+        g.set("transform", "translate(0 0)")
+        del g.attrib["transform"]
+        sub.append(copy.deepcopy(g))
+        fig = Figure(sub, None, "")
+        _walk(sub, ID, {}, fig, w / width_px)
+        _finish(fig, sub, used, [-0.6, -0.6, w + 1.2, h + 1.2])
+        out.append((y, x, fig))
+    nums = sorted(desc)
+    out.sort(key=lambda t: (round(t[0]), t[1]))
+    if len(nums) != len(out):
+        raise ValueError(f"{path}: {len(out)} panels drawn, {len(nums)} described")
+    return [(n, f, desc[n]) for n, (_, _, f) in zip(nums, out)]
