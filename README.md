@@ -16,6 +16,9 @@ and build at home with a grown-up. Free.
 [Español](https://danielsan24.github.io/stemjourney/es/) ·
 [Deutsch](https://danielsan24.github.io/stemjourney/de/)
 
+On a tablet or a phone: **[open the StemJourney app](https://danielsan24.github.io/stemjourney/app/)** (comics, steps, notes
+and the map on the screen; works offline).
+
 </td>
 <td width="50%" valign="top">
 

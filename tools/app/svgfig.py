@@ -213,6 +213,8 @@ def _walk(el, m, inh, fig, q, top_scale=1.0):
             continue
         if t in ("defs", "symbol"):
             continue
+        if t == "text" and fl(ch.get("font-size") or inh.get("font-size"), 4.0) * scale_of(mul(m, parse_tf(ch.get("transform")))) < 1.2:
+            continue          # a word inside a miniature (a picture within a round portrait): part of the drawing
         if t == "text":
             fig.overlay.append(_text_markup(ch, m, inh, fig.texts))
             tail = ch.tail
@@ -365,6 +367,43 @@ def _lines(g):
         i = max(j, i + 1)
 
 
+LOOK = re.compile(r'((?: (?:fill|stroke|stroke-width|stroke-linejoin|stroke-linecap|fill-rule)="[^"()]*")+)(?=[ />])')
+
+
+def _classes(s):
+    """a look (fill, stroke ...) that many elements share is written once, as a class of the file's own <style>.
+    The attributes of one element move together, so nothing can win over them that did not before."""
+    if " class=" in s or " style=" in s or "<style" in s:
+        return s
+    n = {}
+    head, body = s.split(">", 1)
+    for m in LOOK.finditer(body):
+        n[m.group(1)] = n.get(m.group(1), 0) + 1
+    names, css = {}, []
+    for look, k in sorted(n.items(), key=lambda t: (-t[1] * len(t[0]), t[0])):
+        c = ""
+        i = len(names)
+        while True:
+            c = "abcdefghijklmnopqrstuvwxyz"[i % 26] + c
+            i = i // 26 - 1
+            if i < 0:
+                break
+        cost = len(look) + len(c) + 4
+        if k * (len(look) - len(c) - 9) <= cost:
+            continue
+        names[look] = c
+        css.append(f".{c}{{" + ";".join(f"{a}:{v}" for a, v in re.findall(r'([\w-]+)="([^"]*)"', look)) + "}")
+    if not names:
+        return s
+
+    def put(m):
+        c = names.get(m.group(1))
+        return f' class="{c}"' if c else m.group(1)
+    # an element whose looks stand apart in the tag (another attribute between them) would get two classes: leave the second
+    body = re.sub(r"<[^>]+>", lambda t: LOOK.sub(put, t.group(0), count=1), body)
+    return head + "><style>" + "".join(css) + "</style>" + body
+
+
 def _finish(fig, root, used, vb):
     _group_runs(root)
     symbols = [s for s in used]
@@ -396,6 +435,7 @@ def _finish(fig, root, used, vb):
     s = re.sub(r'(\d+\.\d*?)0+(?=[" ,])', lambda m: m.group(1).rstrip("."), s)
     if "xlink:" not in s.split(">", 1)[1]:
         s = s.replace(f' xmlns:xlink="{XL}"', "", 1)
+    s = _classes(s)
     # clip ids are unique per file already; the picture is an <img>, so no id leaves it
     fig.base = s
     fig.name = hashlib.sha256(s.encode("utf-8")).hexdigest()[:12]

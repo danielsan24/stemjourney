@@ -4,26 +4,32 @@ import { hydrate } from './notes.js';
 import { draw, stepCard, walk } from './reader-blocks.js';
 import * as tts from './reader-voice.js';
 
-/** the screens of an episode: [{ key, page, step?, blocks?, lead }] ; every block of the instruction pages is on one of them */
+/** the screens of an episode: [{ key, page, step?, blocks?, lead }]; every block of the instruction pages is on one of
+    them. lead = the page's words that go with a step: everything printed above it, and what follows its row of steps up
+    to the next heading (such as "A part cracks? Stop."). */
 export function screens(data) {
   const out = [];
   for (const s of data.sections.filter(x => x.blocks.some(b => b.kind === 'steps') || x.role === 'instructions' || x.role === 'result')) {
-    let rest = [];
-    const at = s.blocks.findIndex(b => b.kind === 'steps');
-    const lead = at < 0 ? [] : s.blocks.slice(0, at), flush = tag => { if (rest.length) out.push({ key: `${s.id}${tag}`, page: s.page, blocks: rest, lead: tag === 'a' ? [] : lead }); rest = []; };
-    let n = 0;
-    for (const b of s.blocks) {
-      if (b.kind !== 'steps') { rest.push(b); continue; }
-      flush(n++ ? `m${n}` : 'a');
-      let loose = [];
+    let rest = [], k = 0;
+    const has = s.blocks.some(b => b.kind === 'steps');
+    const flush = tag => { if (rest.some(b => b.t !== 'head')) { out.push({ key: `${s.id}${tag}`, page: s.page, blocks: rest, lead: [] }); rest = []; } };
+    s.blocks.forEach((b, at) => {
+      if (b.kind !== 'steps') { rest.push(b); return; }
+      flush(k++ ? `m${k}` : 'a');
+      const after = [];
+      for (const x of s.blocks.slice(at + 1)) { if (x.t === 'head' || x.kind === 'steps') break; after.push(x); }
+      const from = s.blocks.slice(0, at).findLastIndex(x => x.kind === 'steps') + 1;        // the words nearest to the step first
+      const lead = [...s.blocks.slice(from, at), ...after.filter(x => x.t === 'text'), ...s.blocks.slice(0, from).filter(x => x.kind !== 'steps' && !(x.id === s.blocks[0].id && x.t === 'head'))];
+      let loose = rest;                                         // a heading alone goes with the first step
+      rest = [];
       for (const i of b.items) {
         if (!i.key) { loose.push(...i.blocks); continue; }      // a picture or a line that stands before its step
         out.push({ key: i.key, page: s.page, step: i, before: loose, lead });
         loose = [];
       }
       if (loose.length) out.at(-1).after = loose;
-    }
-    flush(at < 0 ? 'a' : 'z');
+    });
+    if (rest.length) out.push({ key: `${s.id}${has ? 'z' : 'a'}`, page: s.page, blocks: rest, lead: [] });
   }
   return out;
 }
@@ -34,17 +40,17 @@ export async function doView(root, S, at) {
   const stage = h('div.do-stage', { lang: S.data.lang }), bar = h('div.do-bar');
   root.append(h('div.do', null, stage, bar));
 
-  /** the words of the page before its steps, whole; only its pictures, tables and heading stay on the page's first screen */
-  const words = bs => bs.flatMap(b => ['text', 'list', 'box'].includes(b.t) ? [b] : b.t === 'group' ? words(b.blocks) : b.t === 'grid' && b.kind !== 'steps' ? b.items.flatMap(i => words(i.blocks)) : []);
+  /** the words of the page before its steps, whole; only its pictures and tables stay on the page's first screen */
+  const words = bs => bs.flatMap(b => ['head', 'text', 'list', 'box'].includes(b.t) ? [b] : b.t === 'group' ? words(b.blocks) : b.t === 'grid' && b.kind !== 'steps' ? b.items.flatMap(i => words(i.blocks)) : []);
   async function show(k, focus = true) {
     i = Math.max(0, Math.min(list.length - 1, k));
     const x = list[i];
     bound?.destroy(); bound = null;
+    const lead = words(x.lead), rules = lead.some(b => b.t !== 'head');
     const main = x.step
-      ? h('div.do-main', null, (x.before || []).map(b => draw(b, S)), stepCard(x.step, S, true), (x.after || []).map(b => draw(b, S)))
+      ? h('div.do-main', null, rules && h('button.lead-link', { type: 'button', lang: ctx.lang, onclick: () => stage.querySelector('.do-lead').scrollIntoView({ block: 'start' }) }, '▲ ', t('reader.do_lead'), ' ↓'), (x.before || []).map(b => draw(b, S)), stepCard(x.step, S, true), (x.after || []).map(b => draw(b, S)))
       : h('div.do-main.pagepart', null, x.blocks.map(b => draw(b, S)));
-    const lead = words(x.lead);
-    const side = x.step && lead.length ? h('aside.do-lead', { 'aria-label': t('reader.do_lead') }, h('h2.do-lead-title', { lang: ctx.lang }, t('reader.do_lead')), lead.map(b => draw(b, S))) : null;
+    const side = x.step && rules ? h('aside.do-lead', { 'aria-label': t('reader.do_lead') }, h('h2.do-lead-title', { lang: ctx.lang }, t('reader.do_lead')), lead.map(b => draw(b, S))) : null;
     side?.querySelectorAll('[data-nf]').forEach(e => { e.removeAttribute('data-nf'); e.textContent = '___'; });   // the field itself is on the page's first screen
     side?.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
     stage.replaceChildren(h(side ? 'div.do-screen.with-lead' : 'div.do-screen', { 'data-key': x.key }, main, side));

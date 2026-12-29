@@ -98,7 +98,7 @@ async function book() {
   const { data, ep, dir } = S, el = h('div.book', { lang: data.lang, 'data-ep': ep });
   const slotAt = data.sections.findLast(s => s.role === 'map' || s.role === 'result') || data.sections.at(-1);
   for (const s of data.sections) {
-    const sec = h(`section.sheet.${s.role}`, { id: s.id, 'data-page': s.page, 'aria-label': t('reader.page', { n: s.page }) },
+    const sec = h(`section.sheet.${s.role === 'cover' ? 'front' : s.role}`, { id: s.id, 'data-page': s.page, 'aria-label': t('reader.page', { n: s.page }) },
       h('span.page-no', { lang: ctx.lang }, t('reader.page', { n: s.page })), s.blocks.map(b => drawBlock(b, needs(s))));
     if (s.role === 'instructions' && s.blocks.some(b => b.kind === 'steps')) {
       const k = s.blocks.find(b => b.kind === 'steps').items.find(i => i.key)?.key;

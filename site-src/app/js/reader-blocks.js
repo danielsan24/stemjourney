@@ -29,6 +29,10 @@ export function panel(p, S, open = true) {
   const f = figure({ ...p, draw: 'offer' }, 'panel');
   f.dataset.n = p.n;
   const tr = (p.lines || []).filter(l => l.t && l.k !== 'fx');
+  if (p.vb[2] > 120 && p.lines?.length) {     // a panel over the whole width: on a phone it is shown whole, with its words under it
+    f.classList.add('wide');
+    f.append(h('div.gloss.said', { lang: 'en' }, p.lines.filter(l => l.k !== 'fx').map(l => h(l.who ? 'p.line' : 'p', null, l.who && h('b', null, `${l.who}: `), ctx.dir === 'en-us' && l.t || l.s))));
+  }
   if (tr.length && ctx.dir !== 'en-us') f.append(h('div.gloss', { lang: S.data.lang }, tr.map(l => h(l.who ? 'p.line' : 'p', null, l.who && h('b', null, `${l.who}: `), l.t))));
   if (open) f.append(h('a.panel-open', { href: link(S.ep, `comic-${p.n}`), 'aria-label': t('reader.panel_open', { n: p.n }), lang: ctx.lang }, '⤢'));
   return f;

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — the tablet and phone app
+
+- **An app for tablets and phones**, at `app/` on the family site: the booklets reflowed for the screen (comics panel by panel, steps to tick), notes and drawings on the device, the journey map to colour, the six languages, and it can be installed from Chrome and used offline. The site links to it from the first page, every language page and every adventure ([docs/app.md](docs/app.md)).
+- The words are taken from the booklets and checked against them; the booklets themselves are unchanged. The words of the app's own buttons in Italian, French, Spanish, German and US English are machine-made: no native speaker has read them.
+- New: `make app`, `make app-check` (part of `make site-check`), `tools/app/`.
+- Not verified: nothing has been tried with a child or on every device.
+
 ## 0.3.0 — extras: short activity cards
 
 - **Extras: activity cards.** The Optional episodes are now short cards in English: 4 pages (6 when the safety text or the steps need them), no story, seven judges (`design/CARD_TEMPLATE.md`, `judges/JUDGES.md` "Cards"). The first four: MC+2 Turn It, Slide It; MS+3 The Stretchy Weighing Scale; FL+3 Beetle Boats; AC+5 The Copycat Comb. The site links them from their adventures ("More like this") and lists them on `en/extras/`.

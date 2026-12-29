@@ -123,3 +123,4 @@ When the writer has replaced a value, the line may stay (the list shows what had
 - `chooser.line`, `notfound.title`, `notfound.line`: now shown in all six languages side by side (identical lines of en and en-us shown once). Keep each short.
 - `episode.ages`, `episode.time_band`: ages now sit in the card's title line, time under `episode.time_title`.
 - `qr.*` keys: the QR page now takes each language's own `share.title`, `share.text`, `share.address` and `button.*`; `qr.title`, `qr.intro`, `qr.for_language`, `qr.back` are no longer shown.
+- `app.title`, `app.text`, `app.button`, `app.episode` (the tablet and phone app, 2026-12-29): all six languages are machine-made, not read by a native speaker; the words inside the app (`site-src/app/strings/{it,fr,es,de,en-us}/`) are machine-made too.

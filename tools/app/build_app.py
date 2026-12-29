@@ -18,6 +18,7 @@ import io
 import json
 import os
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -154,6 +155,20 @@ def assemble(exp, d):
         lay_inputs(x, work[-1])
         return work[-1]
     l10n.workroot = own_copy
+
+    class OwnModules:
+        """an episode's own illustrations/cadfig.py goes before tools/cadfig.py when its comic script imports `cadfig`
+        (BI-4 looks in tools/ first and finds the wrong one)"""
+        @staticmethod
+        def run_path(path, **kw):
+            own = os.path.join(os.path.dirname(path), "cadfig.py")
+            if os.path.exists(own):
+                import importlib.util
+                spec = importlib.util.spec_from_file_location("cadfig", own)
+                sys.modules["cadfig"] = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(sys.modules["cadfig"])
+            return runpy.run_path(path, **kw)
+    l10n.runpy = OwnModules
     l10n.subprocess, l10n.clipped_labels, l10n.precheck = NoPdf, lambda *a, **k: (), lambda *a, **k: "RESULT: OK"
     out = os.path.join(ROOT, "scratch", "webapp", "l10n-out")
     os.makedirs(os.path.join(out, loc), exist_ok=True)
@@ -387,7 +402,14 @@ def record(dirs, reports):
 def unit_words(exp, d):
     """the judged words of a localized edition, from locales/ itself (independent of how the data was made):
     [(id, words)] of every title and paragraph, and [(id, words)] of the comic lines"""
-    y = yaml.load(open(os.path.join(ROOT, "locales", LANGS[d]["src"], f"{exp}.yaml"), encoding="utf-8"), Loader=yaml.CSafeLoader)
+    load = lambda p: yaml.load(open(p, encoding="utf-8"), Loader=yaml.CSafeLoader) if os.path.exists(p) else {}
+    y = load(os.path.join(ROOT, "locales", LANGS[d]["src"], f"{exp}.yaml"))
+    if d == "en-us":        # a variant of the master: its own units, else the word table, else the English words
+        import l10n
+        sh = load(os.path.join(ROOT, "locales", LANGS[d]["src"], "shared.yaml"))
+        own = {u["src"]: u["tgt"] for u in sh.get("units", []) + y.get("units", []) if u.get("tgt")}
+        word = l10n.word_table(sh.get("words"))
+        y = dict(units=[dict(u, tgt=own.get(u["src"]) or word(u["src"]) or u["src"]) for u in l10n.story_units(exp)])
     para, lines = [], []
     for u in y["units"]:
         t = u.get("tgt")
@@ -445,13 +467,16 @@ def _check_local(a):
     para, lines = unit_words(exp, d)
     bad = [f"{exp} {d}: the judged unit {i} is not in the app, whole and unchanged: {w[:80]!r}" for i, w in para if w not in flat]
     said = {re.sub(r"\s+", "", l.get("t") or l["s"]) for s in data["sections"] for b in B.walk(s["blocks"]) if b["t"] == "comic" for q in b["panels"] for l in q.get("lines") or []}
+    drawn = ["".join(re.sub(r"\s+", "", html.unescape(re.sub(r"<[^>]+>", "", x))) for x in re.findall(r"<text.*?</text>", b["text"], re.S))
+             for s in data["sections"] for b in B.walk(s["blocks"]) if b.get("text")]
+    lines = [(i, w) for i, w in lines if not any(w in x for x in drawn)]       # a bubble that is not on a story page is in its picture
     if d != "en-us":
         bad += [f"{exp} {d}: the comic line {i} is not in the app: {w[:80]!r}" for i, w in lines if w not in said]
     en = json.load(open(os.path.join(OUT, "data", "en", f"{exp}.json"), encoding="utf-8"))
-    ids = lambda x: [b["id"] for s in x["sections"] for b in B.walk(s["blocks"])]
+    ids = lambda x: [b["id"] for s in x["sections"] for b in B.walk(s["blocks"]) if b["t"] == "fig"]        # drawings are kept by picture
     fields = lambda x: re.findall(r'data-nf=\\"([^"\\]+)|"nf":"([^"]+)"|"id":"(p\d+\.\d+\.\d+)"', dumps(x))
     if ids(en) != ids(data) or fields(en) != fields(data):
-        bad.append(f"{exp} {d}: blocks or places to write differ from the English edition: notes would not follow a language switch")
+        bad.append(f"{exp} {d}: pictures or places to write differ from the English edition: notes would not follow a language switch")
     return bad
 
 
