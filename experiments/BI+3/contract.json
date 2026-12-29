@@ -1,0 +1,773 @@
+{
+ "item": "BI+3",
+ "title": "Damp or Dry? A Minibeast Choice",
+ "station": null,
+ "concept": "Woodlice lose water easily. They walk more where it is dry and stop more where it is damp, so after a while more of them are in the damp room.",
+ "variable": "damp or dry paper on the floor of a room; the two rooms are otherwise the same: same size, same air slots, equally dark",
+ "explorers_question": "Six woodlice, one damp room, one dry room. Where will most of them be?",
+ "answer": {
+  "statement": "Usually in the damp room: at the last count, 4, 5 or 6 of the six in about 8 of 10 homes (model estimate).",
+  "tokens": [
+   "(?i)\\b(most|more) of (them|the woodlice) (are|were|sit|sat|rest|stop|stopped|end up|ended up) (in|on) the damp\\b",
+   "(?i)\\bwoodlice (like|prefer|love|need|choose|pick) (the |it )?(damp|wet)\\b",
+   "(?i)\\bthe damp room wins\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bdr(y|ies|ied) out (fast|quickly|easily)\\b",
+   "(?i)\\blose(s)? water\\b",
+   "(?i)\\bstop more (often )?where\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the pod being built; woodlice in the pot; woodlice on the middle bar or three on each side; empty boxes to write in. Never more woodlice in one room than in the other. The Grown-up check gives the numbers to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "In the dry room. Nobody likes wet feet.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)nobody likes wet feet"
+  },
+  {
+   "guess": "In the damp room. It smells like under the flowerpot.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)smells like under the flowerpot"
+  },
+  {
+   "guess": "Three in each. They just walk about.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)they just walk about"
+  }
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "name": "base",
+   "qty": 1,
+   "role": "floor of both rooms, hand tabs with the letters A and B",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "wall",
+   "name": "wall",
+   "qty": 1,
+   "role": "walls of both rooms, middle bar, air slots; holds the paper down",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "lid",
+   "name": "lid",
+   "qty": 1,
+   "role": "keeps both rooms equally dark",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "white kitchen paper",
+    "qty": "3 sheets"
+   },
+   {
+    "item": "bowl with a little tap water",
+    "qty": "1"
+   },
+   {
+    "item": "clean, empty yoghurt pot, at least 6 cm wide",
+    "qty": "1"
+   },
+   {
+    "item": "stiff card, about 10 cm × 8 cm",
+    "qty": "1"
+   },
+   {
+    "item": "clock or timer",
+    "qty": "1"
+   },
+   {
+    "item": "pencil and paper",
+    "qty": "1"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, grown-up only"
+   },
+   {
+    "item": "shady place outdoors where woodlice live",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "phone with a camera",
+    "why": "take a photo, put the lid back, count from the photo"
+   },
+   {
+    "item": "gloves",
+    "why": "for a child with cuts or sensitive skin"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "homes_last_count_4_or_more_pct",
+   "what": "simulated homes with 4, 5 or 6 of six in the damp room at the last count",
+   "unit": "%",
+   "planned": 80,
+   "tolerance": 3,
+   "booklet_regex": "(?i)in about 8 of 10 homes",
+   "page": 2
+  },
+  {
+   "id": "count_boxes",
+   "what": "three counts of six woodlice, added up",
+   "unit": "woodlice counted",
+   "planned": 18,
+   "tolerance": 0,
+   "booklet_regex": "(?i)out of (\\d+)",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "The woodlice do not move.",
+   "recovery": "It is too cold, or they are frightened. Leave the lid on and wait for the next count. Still nothing? Let them go and try on a milder day.",
+   "fix_regex": "(?i)try[\\s*]+on[\\s*]+a[\\s*]+milder[\\s*]+day"
+  },
+  {
+   "symptom": "Three and three, or more in the dry room.",
+   "recovery": "That is a real result: six animals can end up anywhere by chance. Add up all three counts, or do a second run with six other woodlice.",
+   "fix_regex": "(?i)second[\\s*]+run[\\s*]+with[\\s*]+six[\\s*]+other[\\s*]+woodlice"
+  },
+  {
+   "symptom": "A woodlouse has crept under the paper.",
+   "recovery": "The wall is not flat on the paper. Count it for that room. Next time, lay the paper flat and press the wall down gently before you let them in.",
+   "fix_regex": "(?i)press[\\s*]+the[\\s*]+wall[\\s*]+down[\\s*]+gently[\\s*]+before[\\s*]+you[\\s*]+let[\\s*]+them[\\s*]+in"
+  },
+  {
+   "symptom": "Water runs into the dry room.",
+   "recovery": "The paper was too wet. Let the woodlice go. Wipe the base dry. Put a little fresh water in the bowl. Squeeze a new square until it stops dripping. Lay a dry one beside it. Start again with other woodlice.",
+   "fix_regex": "(?i)squeeze[\\s*]+a[\\s*]+new[\\s*]+square[\\s*]+until[\\s*]+it[\\s*]+stops[\\s*]+dripping"
+  },
+  {
+   "symptom": "A woodlouse climbs up the wall or sits on the lid.",
+   "recovery": "That is normal. Count it for the room it is nearest to.",
+   "fix_regex": "(?i)that[\\s*]+is[\\s*]+normal\\.[\\s*]+count[\\s*]+it[\\s*]+for[\\s*]+the[\\s*]+room"
+  },
+  {
+   "symptom": "You find fewer than six.",
+   "recovery": "Four or five will do. Stop looking after 5 minutes.",
+   "fix_regex": "(?i)four[\\s*]+or[\\s*]+five[\\s*]+will[\\s*]+do"
+  },
+  {
+   "symptom": "The wall or the lid does not sit flat.",
+   "recovery": "The grown-up pulls off strings and first-layer lips. Still not flat? That part is printed again before the next session.",
+   "fix_regex": "(?i)still[\\s*]+not[\\s*]+flat"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: three sheets of white kitchen paper; a bowl with a little tap water; a clean, empty yoghurt pot, at least 6 cm wide; a piece of stiff card, about 10 cm × 8 cm, such as half a postcard; a clock or timer; a pencil and paper; scissors, for the grown-up only; a shady place outdoors where woodlice live, under a flowerpot, a stone or a log.",
+   "regex": "(?i)Needed:[\\s*]+three[\\s*]+sheets[\\s*]+of[\\s*]+white[\\s*]+kitchen[\\s*]+paper;[\\s*]+a[\\s*]+bowl[\\s*]+with[\\s*]+a[\\s*]+little[\\s*]+tap[\\s*]+water;[\\s*]+a[\\s*]+clean,[\\s*]+empty[\\s*]+yoghurt[\\s*]+pot,[\\s*]+at[\\s*]+least[\\s*]+6[\\s*]+cm[\\s*]+wide;[\\s*]+a[\\s*]+piece[\\s*]+of[\\s*]+stiff[\\s*]+card,[\\s*]+about[\\s*]+10[\\s*]+cm[\\s*]+×[\\s*]+8[\\s*]+cm,[\\s*]+such[\\s*]+as[\\s*]+half[\\s*]+a[\\s*]+postcard;[\\s*]+a[\\s*]+clock[\\s*]+or[\\s*]+timer;[\\s*]+a[\\s*]+pencil[\\s*]+and[\\s*]+paper;[\\s*]+scissors,[\\s*]+for[\\s*]+the[\\s*]+grown-up[\\s*]+only;[\\s*]+a[\\s*]+shady[\\s*]+place[\\s*]+outdoors[\\s*]+where[\\s*]+woodlice[\\s*]+live,[\\s*]+under[\\s*]+a[\\s*]+flowerpot,[\\s*]+a[\\s*]+stone[\\s*]+or[\\s*]+a[\\s*]+log\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a phone with a camera, to count from a photo; washable or throw-away gloves.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+phone[\\s*]+with[\\s*]+a[\\s*]+camera,[\\s*]+to[\\s*]+count[\\s*]+from[\\s*]+a[\\s*]+photo;[\\s*]+washable[\\s*]+or[\\s*]+throw-away[\\s*]+gloves\\.",
+   "why": "B, R"
+  },
+  {
+   "id": "season",
+   "page": 1,
+   "text": "Do this one on a mild, dry day, about 10 to 25 °C. No woodlice today? Try another day.",
+   "regex": "(?i)Do[\\s*]+this[\\s*]+one[\\s*]+on[\\s*]+a[\\s*]+mild,[\\s*]+dry[\\s*]+day,[\\s*]+about[\\s*]+10[\\s*]+to[\\s*]+25[\\s*]+°C\\.[\\s*]+No[\\s*]+woodlice[\\s*]+today\\?[\\s*]+Try[\\s*]+another[\\s*]+day\\.",
+   "why": "K: season"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download BI-plus-3-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (two plates).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+BI-plus-3-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(two[\\s*]+plates\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, your slicer's standard 0.20 mm profile, no supports, no brim. Leave the parts as they lie on the plate.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+parts[\\s*]+as[\\s*]+they[\\s*]+lie[\\s*]+on[\\s*]+the[\\s*]+plate\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings, also in the air slots, and any sharp first-layer lip by hand. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings,[\\s*]+also[\\s*]+in[\\s*]+the[\\s*]+air[\\s*]+slots,[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: set the wall on the base, inside the rim, with its bar over the rib. Put the lid on. Both sit flat and lift off without a pull.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+set[\\s*]+the[\\s*]+wall[\\s*]+on[\\s*]+the[\\s*]+base,[\\s*]+inside[\\s*]+the[\\s*]+rim,[\\s*]+with[\\s*]+its[\\s*]+bar[\\s*]+over[\\s*]+the[\\s*]+rib\\.[\\s*]+Put[\\s*]+the[\\s*]+lid[\\s*]+on\\.[\\s*]+Both[\\s*]+sit[\\s*]+flat[\\s*]+and[\\s*]+lift[\\s*]+off[\\s*]+without[\\s*]+a[\\s*]+pull\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "towels",
+   "page": 2,
+   "text": "The day before, cut four pieces of kitchen paper, 13 cm × 6.5 cm, and fold each into a square of 6.5 cm: two for the test and two spares. For the second run (9–12), cut six. Take all of them outdoors. Up to 2 mm smaller is fine, bigger is not. Only the grown-up uses the scissors; put them away before the child joins.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+cut[\\s*]+four[\\s*]+pieces[\\s*]+of[\\s*]+kitchen[\\s*]+paper,[\\s*]+13[\\s*]+cm[\\s*]+×[\\s*]+6\\.5[\\s*]+cm,[\\s*]+and[\\s*]+fold[\\s*]+each[\\s*]+into[\\s*]+a[\\s*]+square[\\s*]+of[\\s*]+6\\.5[\\s*]+cm:[\\s*]+two[\\s*]+for[\\s*]+the[\\s*]+test[\\s*]+and[\\s*]+two[\\s*]+spares\\.[\\s*]+For[\\s*]+the[\\s*]+second[\\s*]+run[\\s*]+\\(9–12\\),[\\s*]+cut[\\s*]+six\\.[\\s*]+Take[\\s*]+all[\\s*]+of[\\s*]+them[\\s*]+outdoors\\.[\\s*]+Up[\\s*]+to[\\s*]+2[\\s*]+mm[\\s*]+smaller[\\s*]+is[\\s*]+fine,[\\s*]+bigger[\\s*]+is[\\s*]+not\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+uses[\\s*]+the[\\s*]+scissors;[\\s*]+put[\\s*]+them[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+joins\\.",
+   "why": "K, F14"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, build the pod once with both squares: the wall must hold every paper edge down. Then look for woodlice: grey, many legs, 8 mm long or more. You need six.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+build[\\s*]+the[\\s*]+pod[\\s*]+once[\\s*]+with[\\s*]+both[\\s*]+squares:[\\s*]+the[\\s*]+wall[\\s*]+must[\\s*]+hold[\\s*]+every[\\s*]+paper[\\s*]+edge[\\s*]+down\\.[\\s*]+Then[\\s*]+look[\\s*]+for[\\s*]+woodlice:[\\s*]+grey,[\\s*]+many[\\s*]+legs,[\\s*]+8[\\s*]+mm[\\s*]+long[\\s*]+or[\\s*]+more\\.[\\s*]+You[\\s*]+need[\\s*]+six\\.",
+   "why": "K: untested fit and the animals are checked before the session"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "place",
+   "page": 3,
+   "text": "Place: outdoors, in the shade, on flat ground, away from roads, ponds and wasps. Never in hot sun: the woodlice would dry out.",
+   "regex": "(?i)Place:[\\s*]+outdoors,[\\s*]+in[\\s*]+the[\\s*]+shade,[\\s*]+on[\\s*]+flat[\\s*]+ground,[\\s*]+away[\\s*]+from[\\s*]+roads,[\\s*]+ponds[\\s*]+and[\\s*]+wasps\\.[\\s*]+Never[\\s*]+in[\\s*]+hot[\\s*]+sun:[\\s*]+the[\\s*]+woodlice[\\s*]+would[\\s*]+dry[\\s*]+out\\.",
+   "why": "F, animal care"
+  },
+  {
+   "id": "skip_places",
+   "page": 3,
+   "text": "Do scorpions, venomous snakes or dangerous spiders live where you are? Then do not do this card.",
+   "regex": "(?i)Do[\\s*]+scorpions,[\\s*]+venomous[\\s*]+snakes[\\s*]+or[\\s*]+dangerous[\\s*]+spiders[\\s*]+live[\\s*]+where[\\s*]+you[\\s*]+are\\?[\\s*]+Then[\\s*]+do[\\s*]+not[\\s*]+do[\\s*]+this[\\s*]+card\\.",
+   "why": "F"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, cut the paper, lift the flowerpot or stone, look first, watch the clock, wash the parts. The child does: builds the pod, guides the woodlice into the pot, guesses, counts, writes and lets them go.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+cut[\\s*]+the[\\s*]+paper,[\\s*]+lift[\\s*]+the[\\s*]+flowerpot[\\s*]+or[\\s*]+stone,[\\s*]+look[\\s*]+first,[\\s*]+watch[\\s*]+the[\\s*]+clock,[\\s*]+wash[\\s*]+the[\\s*]+parts\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+builds[\\s*]+the[\\s*]+pod,[\\s*]+guides[\\s*]+the[\\s*]+woodlice[\\s*]+into[\\s*]+the[\\s*]+pot,[\\s*]+guesses,[\\s*]+counts,[\\s*]+writes[\\s*]+and[\\s*]+lets[\\s*]+them[\\s*]+go\\.",
+   "why": "F17"
+  },
+  {
+   "id": "look_first",
+   "page": 3,
+   "text": "Only you lift a flowerpot, stone or log. The child keeps hands and feet clear. Look first: is there anything but woodlice, worms or snails, or any animal dirt or broken glass? Put it back and try another place.",
+   "regex": "(?i)Only[\\s*]+you[\\s*]+lift[\\s*]+a[\\s*]+flowerpot,[\\s*]+stone[\\s*]+or[\\s*]+log\\.[\\s*]+The[\\s*]+child[\\s*]+keeps[\\s*]+hands[\\s*]+and[\\s*]+feet[\\s*]+clear\\.[\\s*]+Look[\\s*]+first:[\\s*]+is[\\s*]+there[\\s*]+anything[\\s*]+but[\\s*]+woodlice,[\\s*]+worms[\\s*]+or[\\s*]+snails,[\\s*]+or[\\s*]+any[\\s*]+animal[\\s*]+dirt[\\s*]+or[\\s*]+broken[\\s*]+glass\\?[\\s*]+Put[\\s*]+it[\\s*]+back[\\s*]+and[\\s*]+try[\\s*]+another[\\s*]+place\\.",
+   "why": "F: crushing, stings, dirt"
+  },
+  {
+   "id": "only_woodlice",
+   "page": 3,
+   "text": "Only woodlice go into the pod. Never bees, wasps, ants, spiders, centipedes or anything you do not know.",
+   "regex": "(?i)Only[\\s*]+woodlice[\\s*]+go[\\s*]+into[\\s*]+the[\\s*]+pod\\.[\\s*]+Never[\\s*]+bees,[\\s*]+wasps,[\\s*]+ants,[\\s*]+spiders,[\\s*]+centipedes[\\s*]+or[\\s*]+anything[\\s*]+you[\\s*]+do[\\s*]+not[\\s*]+know\\.",
+   "why": "F"
+  },
+  {
+   "id": "animal_care",
+   "page": 3,
+   "text": "At most six woodlice, for at most 20 minutes from the first one caught until they are back. Nobody squeezes, shakes or keeps them.",
+   "regex": "(?i)At[\\s*]+most[\\s*]+six[\\s*]+woodlice,[\\s*]+for[\\s*]+at[\\s*]+most[\\s*]+20[\\s*]+minutes[\\s*]+from[\\s*]+the[\\s*]+first[\\s*]+one[\\s*]+caught[\\s*]+until[\\s*]+they[\\s*]+are[\\s*]+back\\.[\\s*]+Nobody[\\s*]+squeezes,[\\s*]+shakes[\\s*]+or[\\s*]+keeps[\\s*]+them\\.",
+   "why": "animal care, triage"
+  },
+  {
+   "id": "no_fingers",
+   "page": 3,
+   "text": "Guide the woodlice with the card, not with fingers. An allergy to shellfish, insects or mould? Then that child only looks. Cover cuts, or wear gloves.",
+   "regex": "(?i)Guide[\\s*]+the[\\s*]+woodlice[\\s*]+with[\\s*]+the[\\s*]+card,[\\s*]+not[\\s*]+with[\\s*]+fingers\\.[\\s*]+An[\\s*]+allergy[\\s*]+to[\\s*]+shellfish,[\\s*]+insects[\\s*]+or[\\s*]+mould\\?[\\s*]+Then[\\s*]+that[\\s*]+child[\\s*]+only[\\s*]+looks\\.[\\s*]+Cover[\\s*]+cuts,[\\s*]+or[\\s*]+wear[\\s*]+gloves\\.",
+   "why": "F: allergy, dirt"
+  },
+  {
+   "id": "mouth",
+   "page": 3,
+   "text": "Keep hands away from mouth and eyes, and do not eat, until all hands are washed. The parts are never used for food or drink.",
+   "regex": "(?i)Keep[\\s*]+hands[\\s*]+away[\\s*]+from[\\s*]+mouth[\\s*]+and[\\s*]+eyes,[\\s*]+and[\\s*]+do[\\s*]+not[\\s*]+eat,[\\s*]+until[\\s*]+all[\\s*]+hands[\\s*]+are[\\s*]+washed\\.[\\s*]+The[\\s*]+parts[\\s*]+are[\\s*]+never[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+or[\\s*]+drink\\.",
+   "why": "F7, F18"
+  },
+  {
+   "id": "water",
+   "page": 3,
+   "text": "Use only a little water in the bowl. Wipe spills at once: wet ground is slippery. Empty the bowl straight after wetting the paper.",
+   "regex": "(?i)Use[\\s*]+only[\\s*]+a[\\s*]+little[\\s*]+water[\\s*]+in[\\s*]+the[\\s*]+bowl\\.[\\s*]+Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+wet[\\s*]+ground[\\s*]+is[\\s*]+slippery\\.[\\s*]+Empty[\\s*]+the[\\s*]+bowl[\\s*]+straight[\\s*]+after[\\s*]+wetting[\\s*]+the[\\s*]+paper\\.",
+   "why": "F16"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "Nothing a child handles here is smaller than 30 mm. Do not add small stones, seeds or beads to the pod.",
+   "regex": "(?i)Nothing[\\s*]+a[\\s*]+child[\\s*]+handles[\\s*]+here[\\s*]+is[\\s*]+smaller[\\s*]+than[\\s*]+30[\\s*]+mm\\.[\\s*]+Do[\\s*]+not[\\s*]+add[\\s*]+small[\\s*]+stones,[\\s*]+seeds[\\s*]+or[\\s*]+beads[\\s*]+to[\\s*]+the[\\s*]+pod\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the base, the wall and the lid for cracks and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+wall[\\s*]+and[\\s*]+the[\\s*]+lid[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the base, the wall or the lid cracks, if a stinging or unknown animal turns up, if a woodlouse looks hurt, or if it gets hot or starts to rain: let the woodlice go where you found them.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+wall[\\s*]+or[\\s*]+the[\\s*]+lid[\\s*]+cracks,[\\s*]+if[\\s*]+a[\\s*]+stinging[\\s*]+or[\\s*]+unknown[\\s*]+animal[\\s*]+turns[\\s*]+up,[\\s*]+if[\\s*]+a[\\s*]+woodlouse[\\s*]+looks[\\s*]+hurt,[\\s*]+or[\\s*]+if[\\s*]+it[\\s*]+gets[\\s*]+hot[\\s*]+or[\\s*]+starts[\\s*]+to[\\s*]+rain:[\\s*]+let[\\s*]+the[\\s*]+woodlice[\\s*]+go[\\s*]+where[\\s*]+you[\\s*]+found[\\s*]+them\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the woodlice, the pot, the bowl, the parts and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+woodlice,[\\s*]+the[\\s*]+pot,[\\s*]+the[\\s*]+bowl,[\\s*]+the[\\s*]+parts[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): at the last count 4, 5 or 6 of the six sit on the damp paper in about 8 of 10 homes, and 3 or fewer in about 2 of 10. After one minute there is often no pattern yet. Any result is a real result: write down what you see.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+at[\\s*]+the[\\s*]+last[\\s*]+count[\\s*]+4,[\\s*]+5[\\s*]+or[\\s*]+6[\\s*]+of[\\s*]+the[\\s*]+six[\\s*]+sit[\\s*]+on[\\s*]+the[\\s*]+damp[\\s*]+paper[\\s*]+in[\\s*]+about[\\s*]+8[\\s*]+of[\\s*]+10[\\s*]+homes,[\\s*]+and[\\s*]+3[\\s*]+or[\\s*]+fewer[\\s*]+in[\\s*]+about[\\s*]+2[\\s*]+of[\\s*]+10\\.[\\s*]+After[\\s*]+one[\\s*]+minute[\\s*]+there[\\s*]+is[\\s*]+often[\\s*]+no[\\s*]+pattern[\\s*]+yet\\.[\\s*]+Any[\\s*]+result[\\s*]+is[\\s*]+a[\\s*]+real[\\s*]+result:[\\s*]+write[\\s*]+down[\\s*]+what[\\s*]+you[\\s*]+see\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: put both paper squares in the bin the same day, so nothing can grow on them. Wash the three parts and the pot in lukewarm water with dish soap and dry them. The yoghurt pot is not used for food afterwards. Then everybody washes hands with soap.",
+   "regex": "(?i)Clean-up:[\\s*]+put[\\s*]+both[\\s*]+paper[\\s*]+squares[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+the[\\s*]+same[\\s*]+day,[\\s*]+so[\\s*]+nothing[\\s*]+can[\\s*]+grow[\\s*]+on[\\s*]+them\\.[\\s*]+Wash[\\s*]+the[\\s*]+three[\\s*]+parts[\\s*]+and[\\s*]+the[\\s*]+pot[\\s*]+in[\\s*]+lukewarm[\\s*]+water[\\s*]+with[\\s*]+dish[\\s*]+soap[\\s*]+and[\\s*]+dry[\\s*]+them\\.[\\s*]+The[\\s*]+yoghurt[\\s*]+pot[\\s*]+is[\\s*]+not[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+afterwards\\.[\\s*]+Then[\\s*]+everybody[\\s*]+washes[\\s*]+hands[\\s*]+with[\\s*]+soap\\.",
+   "why": "F7, F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the dry parts in a bag, out of reach of children under 3.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+dry[\\s*]+parts[\\s*]+in[\\s*]+a[\\s*]+bag,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What was it like where you found them?\" \"Why do we count more than once?\"",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+was[\\s*]+it[\\s*]+like[\\s*]+where[\\s*]+you[\\s*]+found[\\s*]+them\\?\"[\\s*]+\"Why[\\s*]+do[\\s*]+we[\\s*]+count[\\s*]+more[\\s*]+than[\\s*]+once\\?\"",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: at the steps"
+  },
+  {
+   "id": "squeeze_rule",
+   "page": 4,
+   "text": "Lay the dry square flat in room B. Wet another square and squeeze it until it stops dripping. Open it out and lay it flat in room A.",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+dry[\\s*]+square[\\s*]+flat[\\s*]+in[\\s*]+room[\\s*]+B\\.[\\s*]+Wet[\\s*]+another[\\s*]+square[\\s*]+and[\\s*]+squeeze[\\s*]+it[\\s*]+until[\\s*]+it[\\s*]+stops[\\s*]+dripping\\.[\\s*]+Open[\\s*]+it[\\s*]+out[\\s*]+and[\\s*]+lay[\\s*]+it[\\s*]+flat[\\s*]+in[\\s*]+room[\\s*]+A\\.",
+   "why": "K"
+  },
+  {
+   "id": "water_step",
+   "page": 4,
+   "text": "Wipe spills at once: wet ground is slippery. The grown-up empties the bowl straight away.",
+   "regex": "(?i)Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+wet[\\s*]+ground[\\s*]+is[\\s*]+slippery\\.[\\s*]+The[\\s*]+grown-up[\\s*]+empties[\\s*]+the[\\s*]+bowl[\\s*]+straight[\\s*]+away\\.",
+   "why": "F16: at the step"
+  },
+  {
+   "id": "edges_rule",
+   "page": 4,
+   "text": "The wall holds every paper edge down. No paper sticks up, and the two squares do not touch.",
+   "regex": "(?i)The[\\s*]+wall[\\s*]+holds[\\s*]+every[\\s*]+paper[\\s*]+edge[\\s*]+down\\.[\\s*]+No[\\s*]+paper[\\s*]+sticks[\\s*]+up,[\\s*]+and[\\s*]+the[\\s*]+two[\\s*]+squares[\\s*]+do[\\s*]+not[\\s*]+touch\\.",
+   "why": "K: loose towels hide the woodlice"
+  },
+  {
+   "id": "look_first_step",
+   "page": 5,
+   "text": "Only a grown-up lifts a flowerpot, stone or log and looks first. Keep your hands and feet clear.",
+   "regex": "(?i)Only[\\s*]+a[\\s*]+grown-up[\\s*]+lifts[\\s*]+a[\\s*]+flowerpot,[\\s*]+stone[\\s*]+or[\\s*]+log[\\s*]+and[\\s*]+looks[\\s*]+first\\.[\\s*]+Keep[\\s*]+your[\\s*]+hands[\\s*]+and[\\s*]+feet[\\s*]+clear\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "only_woodlice_step",
+   "page": 5,
+   "text": "Only woodlice, at most six. Never bees, wasps, ants, spiders, centipedes or anything you do not know.",
+   "regex": "(?i)Only[\\s*]+woodlice,[\\s*]+at[\\s*]+most[\\s*]+six\\.[\\s*]+Never[\\s*]+bees,[\\s*]+wasps,[\\s*]+ants,[\\s*]+spiders,[\\s*]+centipedes[\\s*]+or[\\s*]+anything[\\s*]+you[\\s*]+do[\\s*]+not[\\s*]+know\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "no_fingers_step",
+   "page": 5,
+   "text": "Guide them with the card, not with your fingers. Do not squeeze them.",
+   "regex": "(?i)Guide[\\s*]+them[\\s*]+with[\\s*]+the[\\s*]+card,[\\s*]+not[\\s*]+with[\\s*]+your[\\s*]+fingers\\.[\\s*]+Do[\\s*]+not[\\s*]+squeeze[\\s*]+them\\.",
+   "why": "F, animal care: at the step"
+  },
+  {
+   "id": "mouth_step",
+   "page": 5,
+   "text": "Keep hands away from mouth and eyes until they are washed.",
+   "regex": "(?i)Keep[\\s*]+hands[\\s*]+away[\\s*]+from[\\s*]+mouth[\\s*]+and[\\s*]+eyes[\\s*]+until[\\s*]+they[\\s*]+are[\\s*]+washed\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "pot_back",
+   "page": 5,
+   "text": "The grown-up puts the flowerpot or stone back gently, exactly as it was, before the test starts.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+flowerpot[\\s*]+or[\\s*]+stone[\\s*]+back[\\s*]+gently,[\\s*]+exactly[\\s*]+as[\\s*]+it[\\s*]+was,[\\s*]+before[\\s*]+the[\\s*]+test[\\s*]+starts\\.",
+   "why": "animal care: nothing is set down on the released woodlice"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "let_in",
+   "page": 5,
+   "text": "Hold the pot low and tip the woodlice out gently over the middle bar.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+pot[\\s*]+low[\\s*]+and[\\s*]+tip[\\s*]+the[\\s*]+woodlice[\\s*]+out[\\s*]+gently[\\s*]+over[\\s*]+the[\\s*]+middle[\\s*]+bar\\.",
+   "why": "K: no head start for one room"
+  },
+  {
+   "id": "lid_rule",
+   "page": 5,
+   "text": "No woodlouse on the top edge? Then put the lid on gently.",
+   "regex": "(?i)No[\\s*]+woodlouse[\\s*]+on[\\s*]+the[\\s*]+top[\\s*]+edge\\?[\\s*]+Then[\\s*]+put[\\s*]+the[\\s*]+lid[\\s*]+on[\\s*]+gently\\.",
+   "why": "animal care"
+  },
+  {
+   "id": "count_rule",
+   "page": 5,
+   "text": "After 4, 8 and 12 minutes: lift the lid straight up, count both rooms, write it down, put the lid back.",
+   "regex": "(?i)After[\\s*]+4,[\\s*]+8[\\s*]+and[\\s*]+12[\\s*]+minutes:[\\s*]+lift[\\s*]+the[\\s*]+lid[\\s*]+straight[\\s*]+up,[\\s*]+count[\\s*]+both[\\s*]+rooms,[\\s*]+write[\\s*]+it[\\s*]+down,[\\s*]+put[\\s*]+the[\\s*]+lid[\\s*]+back\\.",
+   "why": "K"
+  },
+  {
+   "id": "count_where",
+   "page": 5,
+   "text": "One on the bar, the wall or the lid counts for the room it is nearest to.",
+   "regex": "(?i)One[\\s*]+on[\\s*]+the[\\s*]+bar,[\\s*]+the[\\s*]+wall[\\s*]+or[\\s*]+the[\\s*]+lid[\\s*]+counts[\\s*]+for[\\s*]+the[\\s*]+room[\\s*]+it[\\s*]+is[\\s*]+nearest[\\s*]+to\\.",
+   "why": "K"
+  },
+  {
+   "id": "time_limit_step",
+   "page": 5,
+   "text": "The woodlice are back home 20 minutes after the first one is caught, at the latest.",
+   "regex": "(?i)The[\\s*]+woodlice[\\s*]+are[\\s*]+back[\\s*]+home[\\s*]+20[\\s*]+minutes[\\s*]+after[\\s*]+the[\\s*]+first[\\s*]+one[\\s*]+is[\\s*]+caught,[\\s*]+at[\\s*]+the[\\s*]+latest\\.",
+   "why": "animal care: at the step"
+  },
+  {
+   "id": "release_carry",
+   "page": 5,
+   "text": "Let them go: keep the lid on. Carry the pod level by its two hand tabs. Set it down beside the place where you found them.",
+   "regex": "(?i)Let[\\s*]+them[\\s*]+go:[\\s*]+keep[\\s*]+the[\\s*]+lid[\\s*]+on\\.[\\s*]+Carry[\\s*]+the[\\s*]+pod[\\s*]+level[\\s*]+by[\\s*]+its[\\s*]+two[\\s*]+hand[\\s*]+tabs\\.[\\s*]+Set[\\s*]+it[\\s*]+down[\\s*]+beside[\\s*]+the[\\s*]+place[\\s*]+where[\\s*]+you[\\s*]+found[\\s*]+them\\.",
+   "why": "animal care"
+  },
+  {
+   "id": "release",
+   "page": 5,
+   "text": "Take off the lid. Lift the wall straight up. Let them walk out by themselves. Look under both papers.",
+   "regex": "(?i)Take[\\s*]+off[\\s*]+the[\\s*]+lid\\.[\\s*]+Lift[\\s*]+the[\\s*]+wall[\\s*]+straight[\\s*]+up\\.[\\s*]+Let[\\s*]+them[\\s*]+walk[\\s*]+out[\\s*]+by[\\s*]+themselves\\.[\\s*]+Look[\\s*]+under[\\s*]+both[\\s*]+papers\\.",
+   "why": "animal care"
+  },
+  {
+   "id": "hands_step",
+   "page": 5,
+   "text": "Now everybody washes hands with soap.",
+   "regex": "(?i)Now[\\s*]+everybody[\\s*]+washes[\\s*]+hands[\\s*]+with[\\s*]+soap\\.",
+   "why": "F7: at the last step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "add_up",
+   "page": 6,
+   "text": "Add up each room's counts. Six woodlice: out of 18. Five: 15. Four: 12.",
+   "regex": "(?i)Add[\\s*]+up[\\s*]+each[\\s*]+room's[\\s*]+counts\\.[\\s*]+Six[\\s*]+woodlice:[\\s*]+out[\\s*]+of[\\s*]+18\\.[\\s*]+Five:[\\s*]+15\\.[\\s*]+Four:[\\s*]+12\\.",
+   "why": "K: three counts show it more surely than one"
+  },
+  {
+   "id": "second_run_step",
+   "page": 6,
+   "text": "Let the first six go before you catch six others. Again: a grown-up lifts and looks first. Again: at most 20 minutes. Wash hands with soap at the end.",
+   "regex": "(?i)Let[\\s*]+the[\\s*]+first[\\s*]+six[\\s*]+go[\\s*]+before[\\s*]+you[\\s*]+catch[\\s*]+six[\\s*]+others\\.[\\s*]+Again:[\\s*]+a[\\s*]+grown-up[\\s*]+lifts[\\s*]+and[\\s*]+looks[\\s*]+first\\.[\\s*]+Again:[\\s*]+at[\\s*]+most[\\s*]+20[\\s*]+minutes\\.[\\s*]+Wash[\\s*]+hands[\\s*]+with[\\s*]+soap[\\s*]+at[\\s*]+the[\\s*]+end\\.",
+   "why": "F: at the 9-12 step"
+  },
+  {
+   "id": "no_garden",
+   "page": 2,
+   "text": "No garden? None is needed. A shady corner of a park, a schoolyard or a neighbour's garden will do, where you are allowed to look: under a loose stone or log.",
+   "regex": "(?i)No[\\s*]+garden\\?[\\s*]+None[\\s*]+is[\\s*]+needed\\.[\\s*]+A[\\s*]+shady[\\s*]+corner[\\s*]+of[\\s*]+a[\\s*]+park,[\\s*]+a[\\s*]+schoolyard[\\s*]+or[\\s*]+a[\\s*]+neighbour's[\\s*]+garden[\\s*]+will[\\s*]+do,[\\s*]+where[\\s*]+you[\\s*]+are[\\s*]+allowed[\\s*]+to[\\s*]+look:[\\s*]+under[\\s*]+a[\\s*]+loose[\\s*]+stone[\\s*]+or[\\s*]+log\\.",
+   "why": "R"
+  },
+  {
+   "id": "not_outdoors",
+   "page": 2,
+   "text": "Cannot stay outdoors? Do not take the woodlice home: they must be back within 20 minutes. Build the pod and guess indoors, and do the test on a day when you can get to a shady place.",
+   "regex": "(?i)Cannot[\\s*]+stay[\\s*]+outdoors\\?[\\s*]+Do[\\s*]+not[\\s*]+take[\\s*]+the[\\s*]+woodlice[\\s*]+home:[\\s*]+they[\\s*]+must[\\s*]+be[\\s*]+back[\\s*]+within[\\s*]+20[\\s*]+minutes\\.[\\s*]+Build[\\s*]+the[\\s*]+pod[\\s*]+and[\\s*]+guess[\\s*]+indoors,[\\s*]+and[\\s*]+do[\\s*]+the[\\s*]+test[\\s*]+on[\\s*]+a[\\s*]+day[\\s*]+when[\\s*]+you[\\s*]+can[\\s*]+get[\\s*]+to[\\s*]+a[\\s*]+shady[\\s*]+place\\.",
+   "why": "R, animal care"
+  },
+  {
+   "id": "animal_turns_up",
+   "page": 3,
+   "text": "A stinging or unknown animal turns up? The child moves away first. Then you let the woodlice go, close by in the shade if the animal is still where you found them.",
+   "regex": "(?i)A[\\s*]+stinging[\\s*]+or[\\s*]+unknown[\\s*]+animal[\\s*]+turns[\\s*]+up\\?[\\s*]+The[\\s*]+child[\\s*]+moves[\\s*]+away[\\s*]+first\\.[\\s*]+Then[\\s*]+you[\\s*]+let[\\s*]+the[\\s*]+woodlice[\\s*]+go,[\\s*]+close[\\s*]+by[\\s*]+in[\\s*]+the[\\s*]+shade[\\s*]+if[\\s*]+the[\\s*]+animal[\\s*]+is[\\s*]+still[\\s*]+where[\\s*]+you[\\s*]+found[\\s*]+them\\.",
+   "why": "F"
+  },
+  {
+   "id": "squeeze_help",
+   "page": 4,
+   "text": "Tricky to squeeze or open? The grown-up squeezes the wet square and opens it out. You smooth it flat.",
+   "regex": "(?i)Tricky[\\s*]+to[\\s*]+squeeze[\\s*]+or[\\s*]+open\\?[\\s*]+The[\\s*]+grown-up[\\s*]+squeezes[\\s*]+the[\\s*]+wet[\\s*]+square[\\s*]+and[\\s*]+opens[\\s*]+it[\\s*]+out\\.[\\s*]+You[\\s*]+smooth[\\s*]+it[\\s*]+flat\\.",
+   "why": "R"
+  },
+  {
+   "id": "six_caught",
+   "page": 5,
+   "text": "Six caught? Stand the yoghurt pot up. The grown-up puts the flowerpot or stone back gently, exactly as it was, before the test starts. Tricky? You point. The grown-up holds the card or the pot. 6 Hold the pot low",
+   "regex": "(?i)Six[\\s*]+caught\\?[\\s*]+Stand[\\s*]+the[\\s*]+yoghurt[\\s*]+pot[\\s*]+up\\.[\\s*]+The[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+flowerpot[\\s*]+or[\\s*]+stone[\\s*]+back[\\s*]+gently,[\\s*]+exactly[\\s*]+as[\\s*]+it[\\s*]+was,[\\s*]+before[\\s*]+the[\\s*]+test[\\s*]+starts\\.[\\s*]+Tricky\\?[\\s*]+You[\\s*]+point\\.[\\s*]+The[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+card[\\s*]+or[\\s*]+the[\\s*]+pot\\.[\\s*]+6[\\s*]+Hold[\\s*]+the[\\s*]+pot[\\s*]+low",
+   "why": "K: read between steps 5 and 6"
+  },
+  {
+   "id": "top_edge_help",
+   "page": 5,
+   "text": "One holds on in the pot, sits on the top edge or climbs out? Each time before the lid goes on, guide it in with the card.",
+   "regex": "(?i)One[\\s*]+holds[\\s*]+on[\\s*]+in[\\s*]+the[\\s*]+pot,[\\s*]+sits[\\s*]+on[\\s*]+the[\\s*]+top[\\s*]+edge[\\s*]+or[\\s*]+climbs[\\s*]+out\\?[\\s*]+Each[\\s*]+time[\\s*]+before[\\s*]+the[\\s*]+lid[\\s*]+goes[\\s*]+on,[\\s*]+guide[\\s*]+it[\\s*]+in[\\s*]+with[\\s*]+the[\\s*]+card\\.",
+   "why": "K"
+  },
+  {
+   "id": "lift_help",
+   "page": 5,
+   "text": "Tricky to lift, carry or write? The grown-up lifts, carries and writes. You count and say when.",
+   "regex": "(?i)Tricky[\\s*]+to[\\s*]+lift,[\\s*]+carry[\\s*]+or[\\s*]+write\\?[\\s*]+The[\\s*]+grown-up[\\s*]+lifts,[\\s*]+carries[\\s*]+and[\\s*]+writes\\.[\\s*]+You[\\s*]+count[\\s*]+and[\\s*]+say[\\s*]+when\\.",
+   "why": "R"
+  },
+  {
+   "id": "animal_row",
+   "page": 6,
+   "text": "Something cracks, or a stinging or unknown animal turns up? Stop. The child moves away first. Then the grown-up lets the woodlice go where you found them, or close by in the shade if the animal is still there. The grown-up puts a broken bit in the bin straight away.",
+   "regex": "(?i)Something[\\s*]+cracks,[\\s*]+or[\\s*]+a[\\s*]+stinging[\\s*]+or[\\s*]+unknown[\\s*]+animal[\\s*]+turns[\\s*]+up\\?[\\s*]+Stop\\.[\\s*]+The[\\s*]+child[\\s*]+moves[\\s*]+away[\\s*]+first\\.[\\s*]+Then[\\s*]+the[\\s*]+grown-up[\\s*]+lets[\\s*]+the[\\s*]+woodlice[\\s*]+go[\\s*]+where[\\s*]+you[\\s*]+found[\\s*]+them,[\\s*]+or[\\s*]+close[\\s*]+by[\\s*]+in[\\s*]+the[\\s*]+shade[\\s*]+if[\\s*]+the[\\s*]+animal[\\s*]+is[\\s*]+still[\\s*]+there\\.[\\s*]+The[\\s*]+grown-up[\\s*]+puts[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "woodlice": [
+   "pill bugs",
+   "roly-polies",
+   "slaters",
+   "isopods"
+  ],
+  "pod": [
+   "cage",
+   "trap"
+  ],
+  "damp": [
+   "moist",
+   "humid"
+  ],
+  "bar": [
+   "divider",
+   "bridge"
+  ],
+  "kitchen paper": [
+   "tissue",
+   "napkin"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings,[\\s*]+also[\\s*]+in[\\s*]+the[\\s*]+air[\\s*]+slots,[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+set[\\s*]+the[\\s*]+wall[\\s*]+on[\\s*]+the[\\s*]+base,[\\s*]+inside[\\s*]+the[\\s*]+rim,[\\s*]+with[\\s*]+its[\\s*]+bar[\\s*]+over[\\s*]+the[\\s*]+rib\\.[\\s*]+Put[\\s*]+the[\\s*]+lid[\\s*]+on\\.[\\s*]+Both[\\s*]+sit[\\s*]+flat[\\s*]+and[\\s*]+lift[\\s*]+off[\\s*]+without[\\s*]+a[\\s*]+pull\\."
+  },
+  {
+   "id": "towels",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+cut[\\s*]+four[\\s*]+pieces[\\s*]+of[\\s*]+kitchen[\\s*]+paper,[\\s*]+13[\\s*]+cm[\\s*]+×[\\s*]+6\\.5[\\s*]+cm,[\\s*]+and[\\s*]+fold[\\s*]+each[\\s*]+into[\\s*]+a[\\s*]+square[\\s*]+of[\\s*]+6\\.5[\\s*]+cm:[\\s*]+two[\\s*]+for[\\s*]+the[\\s*]+test[\\s*]+and[\\s*]+two[\\s*]+spares\\.[\\s*]+For[\\s*]+the[\\s*]+second[\\s*]+run[\\s*]+\\(9–12\\),[\\s*]+cut[\\s*]+six\\.[\\s*]+Take[\\s*]+all[\\s*]+of[\\s*]+them[\\s*]+outdoors\\.[\\s*]+Up[\\s*]+to[\\s*]+2[\\s*]+mm[\\s*]+smaller[\\s*]+is[\\s*]+fine,[\\s*]+bigger[\\s*]+is[\\s*]+not\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+uses[\\s*]+the[\\s*]+scissors;[\\s*]+put[\\s*]+them[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+joins\\."
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+build[\\s*]+the[\\s*]+pod[\\s*]+once[\\s*]+with[\\s*]+both[\\s*]+squares:[\\s*]+the[\\s*]+wall[\\s*]+must[\\s*]+hold[\\s*]+every[\\s*]+paper[\\s*]+edge[\\s*]+down\\.[\\s*]+Then[\\s*]+look[\\s*]+for[\\s*]+woodlice:[\\s*]+grey,[\\s*]+many[\\s*]+legs,[\\s*]+8[\\s*]+mm[\\s*]+long[\\s*]+or[\\s*]+more\\.[\\s*]+You[\\s*]+need[\\s*]+six\\."
+  },
+  {
+   "id": "place",
+   "when": "the day itself",
+   "regex": "(?i)Place:[\\s*]+outdoors,[\\s*]+in[\\s*]+the[\\s*]+shade,[\\s*]+on[\\s*]+flat[\\s*]+ground,[\\s*]+away[\\s*]+from[\\s*]+roads,[\\s*]+ponds[\\s*]+and[\\s*]+wasps\\.[\\s*]+Never[\\s*]+in[\\s*]+hot[\\s*]+sun:[\\s*]+the[\\s*]+woodlice[\\s*]+would[\\s*]+dry[\\s*]+out\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+wall[\\s*]+and[\\s*]+the[\\s*]+lid[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean-up:[\\s*]+put[\\s*]+both[\\s*]+paper[\\s*]+squares[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+the[\\s*]+same[\\s*]+day,[\\s*]+so[\\s*]+nothing[\\s*]+can[\\s*]+grow[\\s*]+on[\\s*]+them\\.[\\s*]+Wash[\\s*]+the[\\s*]+three[\\s*]+parts[\\s*]+and[\\s*]+the[\\s*]+pot[\\s*]+in[\\s*]+lukewarm[\\s*]+water[\\s*]+with[\\s*]+dish[\\s*]+soap[\\s*]+and[\\s*]+dry[\\s*]+them\\.[\\s*]+The[\\s*]+yoghurt[\\s*]+pot[\\s*]+is[\\s*]+not[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+afterwards\\.[\\s*]+Then[\\s*]+everybody[\\s*]+washes[\\s*]+hands[\\s*]+with[\\s*]+soap\\."
+  },
+  {
+   "id": "storage",
+   "when": "clean-up",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+dry[\\s*]+parts[\\s*]+in[\\s*]+a[\\s*]+bag,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "water",
+   "text": "A woodlouse loses water through its skin more easily than most insects do, and it breathes with parts that must stay damp. In a dry place it slowly dries out.",
+   "true_for": [
+    "dry room"
+   ],
+   "false_for": [
+    "damp room"
+   ]
+  },
+  {
+   "id": "stop_more",
+   "text": "Woodlice walk more where it is dry and stop more often where it is damp. So, bit by bit, more of them end up in the damp room.",
+   "true_for": [
+    "damp room against dry room, both equally dark"
+   ],
+   "false_for": [
+    "two rooms that are the same"
+   ]
+  },
+  {
+   "id": "chance",
+   "text": "One woodlouse can end up anywhere by chance. Six woodlice, counted three times, show a pattern better.",
+   "true_for": [
+    "always"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "swap_912",
+   "text": "In the second run the damp paper is in room B. If more of them are on the damp paper again, it was probably the damp, not the room or the side. More runs would make it surer.",
+   "true_for": [
+    "9–12 second run"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 5, finding woodlice",
+   "part": "flowerpot, stone or log",
+   "load_off_by": "grown-up lifts it, holds it or lays it aside flat, and puts it back",
+   "hands_away": "child's hands and feet stay clear while it is lifted and put back",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 5, counting",
+   "part": "lid",
+   "load_off_by": "child or grown-up lifts it straight up, about 15 g",
+   "hands_away": "none: no spring, nothing heavy",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "4, 5 or 6 of six in about 8 of 10 homes, 3 or fewer in about 2 of 10",
+   "model_output": "homes_last_count_4_or_more_pct = 80; 3: 12; 2 or fewer: 9",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "after one minute there is often no pattern yet",
+   "model_output": "homes_more_in_damp_after_1_min_pct = 46; mean 3.4 of 6 in the damp room",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 result",
+   "text": "add up the three counts, out of 18 with six woodlice, 15 with five, 12 with four; more than half is more on the damp side",
+   "model_output": "homes_three_counts_more_in_damp_pct = 87, tie 4",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "two runs added up show it more surely than one",
+   "model_output": "homes_two_runs_all_counts_more_in_damp_pct = 93 against 87",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 edges rule",
+   "text": "the wall holds every paper edge down",
+   "model_output": "loose paper: only 30 % of homes instead of 80 %; CAD: edge at least 1.4 mm under the wall for squares of 63 to 65 mm, wall and paper off-centre",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why",
+   "text": "they walk more where it is dry and stop more where it is damp",
+   "model_output": "the only rule in model.py that differs between the rooms; assumed animal behaviour, not measured",
+   "result": "ok"
+  }
+ ]
+}

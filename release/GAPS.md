@@ -71,6 +71,33 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   page 6 says "exact" and "about" of the same number, and its writing blanks are small; the scissors come back for the
   floor tape unless it is cut beforehand; the wheel can rub the fork lightly, and no remedy is named for a tight or loose
   bore; small drawing and wording points in the other rows.
+- **Card BI+3** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The animals' behaviour is a model
+  estimate; a first build must show that most of six woodlice are in the damp room at the last count, and that the wall
+  holds the paper flat so that none gets under it. Notes left open (none blocks; `judges/verdicts/BI+3/round-2/`):
+  `research/url_ledger.csv` has no row for the cited weirdscience.eu page; the island in the base's letter A may not
+  print; the second run does not say to refill the bowl and wet a new square, and page 1 does not say to take water
+  outdoors; the totals assume three counts; the first help row is too firm about woodlice that sit still; the 8 mm bar
+  sits under a woodlouse drawn about three times as long; a few pictures hide letters or lack woodlice; no line for a
+  child who cannot crouch or kneel; Prusa and Creality profiles were not sliced; small wording and layout points in the
+  other rows.
+- **Card OP+1** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The dimming is a model estimate; a
+  first build must show that a bought film makes the window clearly dimmer at 3 than at 12 on a real phone screen, and
+  that taped-in film and real tape colours behave as described. Notes left open (none blocks;
+  `judges/verdicts/OP+1/round-2/`): page 2 names no cure for a darkest place nearer 2 or 4, or for a tight dial; a clear
+  lid with a raised rim may catch; page 6 gives 75 % and 25 % without saying they are for perfect films, and its "lid"
+  pointer line can be read as the rim; step 7 shows no hands; the numbers on the small dials are about 2 mm high; the
+  dial's 0.60 mm play is above the free-fit class (declared in `experiments/OP+1/cad/print_notes.md`); the price link in
+  `topups.csv` has no row in `research/url_ledger.csv`; the OP+1 rows of `print/a1mini.md` still describe the dropped
+  design with 41 mm discs; small wording and drawing points in the other rows.
+- **Card LO+4** (2026-12-29) passed its seven AI judges in round 3, by closing check, and was sliced. The handling is a
+  model estimate; a first build must show that every bead snaps onto its rod, stays on, slides and stays put, and that
+  counted beads can be told from waiting ones. Notes left open (none blocks; `judges/verdicts/LO+4/round-3/`): there is
+  no looser bead for a family without CAD tools; only the A1 mini plate was sliced; the first-layer lip in the groove and
+  the sag of the 5.7 mm groove roof are open; page 5 does not repeat the crack or missing-bead stop line; page 2 has no
+  line for beads that are tight everywhere; page 6 has no hint for taking 4 away from 6 in 58 + 67, can blur what counts
+  as one swap, and its grown-up parts carry no reader tag; the "narrow place" label on page 4 touches the end bar;
+  `research/url_ledger.csv` has no rows for the two cited Wikipedia pages; lines 527 and 528 of `print/a1mini.md` were
+  reported for correction; how easily a six-year-old moves one bead is untested.
 - **The other 58 prepared Optional episodes:** their specs were written before any CAD existed. The triage
   (`experiments/OPTIONAL_TRIAGE.md`) says which to build, simplify, merge or hold. Eleven of the 13 that were known to reuse
   Core parts name wrong sizes, so check the real CAD first (`experiments/CARD_A_BRIEF.md`).

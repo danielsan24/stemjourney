@@ -1,0 +1,23 @@
+{
+ "judge": "K",
+ "item": "BI+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: all six pages of dist/pdf-a4/BI+3.pdf rendered at 110 dpi, and experiments/BI+3/cad/out/preview/base.png, wall.png, lid.png. The existing build was used, not rebuilt: the PDF and CAD outputs are newer than their sources.",
+  "K5.1 met. Page 6 states success: more woodlice in the damp room, 'damp: often 4, 5 or 6', added over three counts. The child sees it by counting (page 5, table 4/8/12 min). expected.md (model estimate, animal behaviour assumed, no bench run): 4 or more of 6 at the last count in 80 % of simulated homes, 87 % on the three added counts; page 2 tells the grown-up about 8 of 10 homes and that one minute shows no pattern yet.",
+  "Conditions that would make it fail are declared or designed out: cold or hot day (page 1: mild, dry, 10 to 25 °C, shade), loose dry paper used as a hiding place (model 30 %; the wall clamps every edge, page 4 step 3), one bright room (one lid over both rooms), too short a wait (three counts).",
+  "K5.2 fit: assembly_checks.json gives total clearances of 3.0 mm wall in rim, 1.0 mm lid, 1.2 mm groove, worst case 2.7 / 0.7 / 0.9 mm; no force fit. A 63 mm paper square pushed fully off centre still lies at least 1.4 mm under the wall, matching page 2 'up to 2 mm smaller is fine, bigger is not'. Any kitchen paper works; print_notes.md names the parameter to change if a joint binds.",
+  "K5.2 recovery: pages 4-6 give a visible symptom and an action for rocking base, torn paper, paper sticking up, woodlouse clinging to the pot or top edge, no movement, three and three or more in the dry room, one under the paper, water in the dry room, one on wall or lid, fewer than six, part not flat, cracks, unknown animal.",
+  "No unstated skill: squeezing and opening the wet square, guiding, lifting and writing each have a grown-up fallback (pages 4-5). The day-before trial build (page 2) catches paper and fit faults before animals are involved.",
+  "K5.3 met on the spec's estimates: 35 min for 6-8 (cap 45) and 60 min for 9-12 (cap 60) with the second run, which may wait for another day (page 6); 10 min preparation the day before; page 3 gives a running-late rule for the 20-minute limit."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/BI+3/story.md, page 6 '9-12' box: the bowl was emptied after run 1, and the box only says 'Take new squares: now the damp one goes in room B'. Add before it: 'Put a little fresh water in the bowl. Wet one new square and squeeze it until it stops dripping.'",
+  "content/BI+3/story.md, page 1 Needed: the bowl is used outdoors, and both run 2 and the 'Water runs into the dry room?' row need fresh water. Say 'a bowl and a small bottle of tap water, to take outdoors'.",
+  "content/BI+3/story.md, page 6 'Add up each room's counts': page 3 allows leaving out the last count, but the totals 18 / 15 / 12 assume three. Add 'Only two counts? Out of 12, 10 or 8.'"
+ ],
+ "judged_hash": "b7a93280342c554f9fd1660e65d9e7482e303503a248a68feaf00bae33b19a75",
+ "confidence": "med"
+}

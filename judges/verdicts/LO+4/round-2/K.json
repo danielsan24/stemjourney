@@ -1,0 +1,22 @@
+{
+ "judge": "K",
+ "item": "LO+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: all six pages of dist/pdf-a4/LO+4.pdf (rendered p1 to p6) and experiments/LO+4/cad/out/preview/frame.png, bead_1.png, bead_5.png. No expected.md exists; the result is a count, not a measured quantity.",
+  "K5.1 met: pages 5-6. The effect is arithmetic and does not depend on print quality. The child sees labelled targets ('This is 4 / 5 / 9'), makes the guess on the counter and counts it: A still 9, B 19, C 10. Page 5 step 9 gives 'Not 10? Show 9 again. Then try another guess'; page 6 shows the finished pattern for 10.",
+  "K5.2, fits: print_notes.md 'Fits' and lo_plus_4.py. Side, mouth and narrow-place gaps are 1.0 mm, roof 0.6 mm; 0.7 and 0.3 mm remain with opening -0.15 and rod +0.15. The retaining overlap is 3.0 mm, 2.7 mm at worst. Named parameters SIDE_CLEAR, TOP_CLEAR, WINDOW_CLEAR adjust each fit. No bought object is needed, so no material variant can break it.",
+  "K5.2, recoveries: page 2 (test all 15 beads, clean, reprint a bead, 'Every bead sticks at one spot?' clean or reprint the frame), page 4 (will not go on, sticks or scrapes, cracks or missing), page 6 (slides by itself, which beads count, 19 not 10, 13 not 12, a bead came off). Each has a visible sign and an action. The single_parts folder of the print pack holds the frame and both beads.",
+  "Unstated skills: steps 2-4 on page 4 show the narrow place, groove direction and slide direction; pages 4-5 say one hand holds the frame, and 'Tricky?' lines give a grown-up alternative. No rehearsal is needed. For 9-12, page 6 works 47 + 38 through, including the 5-bead swap on the tens rod; checked by hand, it gives 85.",
+  "K5.3 met: 25 min (6-8) and 40 min (9-12) against caps of 45 and 60; about 10 min preparation and 2 min clean-up (pages 1 and 3).",
+  "Why not 5: a bead is 32 mm wide but guided over only 12 mm with 1.0 mm side play (lo_plus_4.py BEAD_W, BEAD_L, SIDE_CLEAR), so a push at one end can turn it by about 5 degrees and make it drag. Pages 1 and 5 (steps 5 and 7) draw the finger near the right end, and no line says to push near the middle. By my estimate it should still slide at ordinary plastic friction, so this is polish. Not bench-tested; print_notes.md says nothing has been printed."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/LO+4/story.md, page 5 step 5 or its 'Tricky?' line: add 'Push near the middle of the bead. A bead goes crooked? Straighten it and push near the 1.' In the step-5 and step-7 figures (and the page 1 hero), move the fingertip closer to the number.",
+  "content/LO+4/story.md, page 2: 'One bead to print again? It is in the download's folder single_parts' could also name the frame, since the line above may ask for a frame reprint."
+ ],
+ "judged_hash": "cdeb4e1492b8cd0d1a7f76ee73cf4d1474a3750ceadf0d6161ee707b8dd1e37b",
+ "confidence": "med"
+}

@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "OP+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check run by me: base and dial ok=True, 38.3 g / 1.22 h by the volume model, light tier, 1 plate; under the 72 g / 3.6 h design target, so no shrink pass is needed (A5.1, A5.3).",
+  "cad/out/base and dial, .stl and .3mf loaded separately: all watertight, one body, same volume in both formats; bbox 106 x 106 x 6.2 and 70 x 75.5 x 12 mm, inside 170 mm. No bridges.",
+  "Own section check at 10 heights: no wall under 1.6 mm in either part except the 0.8 mm deep surface islands between number strokes, which carry nothing. Film floor 1.6 mm, dial ring 2.5 mm at the hollows.",
+  "Overhang: all sloped undersides are at or under 45 deg from vertical, except two horizontal slivers (about 0.4 mm2 in total by my face list) under the pointer root at z = 4.0, x = +/-5.4 to 6.3, where the pointer crosses the neighbouring finger hollows. check_mesh reports 2 mm2 and passes; it prints without support.",
+  "cad/op_plus_1.py: every fit is a named parameter (DIAL_D, TURN_CLEAR, FILM_L/W, FILM_CLEAR, POCKET_T), and the assembly checks test +/-0.15 mm. Dial play 0.45 / 0.60 / 0.75 mm; film pocket 0.85 / 1.0 / 1.15 mm and still covers the window by 1.13 mm. Adjustable features: tape strip round the dial's foot, tape on the film, trimming.",
+  "The dial's nominal clearance, 0.60 mm, is 0.10 mm above the rule-25 free class (0.35 to 0.50). print_notes.md 'Fits' records the reason (+0.15 for tape edges) and an alternative (tape shim), so A3.3 is not reached; A5.3 is met only with this deviation, hence 4.",
+  "print_notes.md records PLA, orientation, 0.20 mm layer, infill, time, grams, the stock profile for all five printers (names match print/compatibility.md) and says which were sliced and that nothing was printed. The coupon is addressed: no coupon size is needed. The slicing claim cites release/slicer.json, which is not one of my inputs, so I did not check it.",
+  "A1 mini: native fit, no brim, tightest margin 37 mm; out/bed_180mm/plate_1.3mf and plate_2.3mf load, are watertight and match the part volumes; stated in spec section 8.",
+  "Viewed as images: cad/out/preview/base.png, cad/out/preview/dial.png. No LW-PLA part (A5.4 does not apply)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/OP+1/cad/op_plus_1.py TURN_CLEAR: set 0.6 to 0.5 (0.35 to 0.65 at the machine variation) to stay in the free class, change the assembly assert to match, and update the Fits table in print_notes.md; or state there plainly that 0.60 lies outside the 0.35 to 0.50 class.",
+  "experiments/OP+1/cad/op_plus_1.py TAPE_STRIP / CUP_D: the corner of a 3 cm strip lies 30.9 mm from the axis and the dial's cup wall is at 31.0 mm, so a hand-cut strip slightly long or off-centre climbs the wall. Make the strip 2.5 cm long here, in print_notes.md, spec.md and contract.json.",
+  "experiments/OP+1/cad/print_notes.md 'Mesh checks': 'no overhang above 45 deg' is not strictly true. Name the two slivers at the pointer root, or fill the hollows beneath the pointer up to PTR_Z in dial().",
+  "experiments/OP+1/cad/print_notes.md part table: hours 0.72 and 0.35 differ from cad-check's 0.82 and 0.45 per part; say that the setup share is left out, or use the same figures.",
+  "print/a1mini.md section 8, the four OP+1 rows: they still describe the dropped design (41 mm film discs, snap retainer, disc template); update to the 45 x 35 mm film pocket."
+ ],
+ "judged_hash": "6e37f03a80c9ba2947656f862fc634644aa1ece79c14f38c93ad71935dddc15d",
+ "confidence": "high"
+}

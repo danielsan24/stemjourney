@@ -1,0 +1,74 @@
+{
+ "judge": "L",
+ "item": "OP+1",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1: No adapted element. spec.md section 11 declares redesign-from-concept; CAND-012 has no URL and no verified licence, and the spec says nothing was taken from it.",
+  "L2: Nothing adapted, so no attribution line or episode row in NOTICE.md is due. op_plus_1.py and print_notes.md state original design, Apache-2.0.",
+  "L3: No sign of copied text, tracing or outside geometry; figures are drawn by make_figs.py from the project CAD through tools/cadfig.py. Crossed polarisers and tape colours are classical demonstrations. No fair-use claim.",
+  "L4: No reference to a quarantined file in experiments/OP+1 or content/OP+1. Repository-run part not applicable to an episode run.",
+  "L5: Only 'A1 mini' in the booklet, in the Grown-up Print box (page 2). Bambu Lab, Prusa and Creality appear only in print_notes.md and HOW_TO_PRINT.md as compatibility facts. None in title, pictures or file names; no endorsement implied.",
+  "L6: Commercial references are nominative: printer profiles in print files, and one listing for a film price in topups.csv, with its URL.",
+  "L7: No quotation, reproduced panel, diagram, character or commercial layout seen on pages 1-6.",
+  "L8: STORY_BIBLE.md section 8 has the table, every row DISTINCT with a reason, and dated provenance in 8.1. The card itself prints no characters.",
+  "L9: Both printed parts (base, dial) are original; editable build123d source experiments/OP+1/cad/op_plus_1.py sits with the generated meshes; per-part licence note in print_notes.md 'Licence'.",
+  "L10: Repository-run item; nothing in the episode conflicts. LICENSE is Apache-2.0 and NOTICE.md exists, with third-party scope stated.",
+  "L11: No adapted asset, so nothing to trace; the idea's provenance and its missing source page are stated openly in spec.md section 11.",
+  "Pages viewed as images: dist/preview/OP+1/page-1.png to page-6.png; part previews viewed: experiments/OP+1/cad/out/preview/base.png and dial.png.",
+  "PDF dist/pdf-a4/OP+1.pdf: 6 pages, no embedded raster images; 3MF print files carry no third-party metadata.",
+  "research/candidates.jsonl is not an input of judge L, so the CAND-012 entry was read only as spec.md section 11 reports it."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/OP+1/topups.csv: the eBay price URL (item 387680495723) has no row in research/url_ledger.csv, and the note says it came from a search result. Fetch it and add the ledger row, or remove the URL and keep 'estimate'. It is a price reference, not an adapted asset, so L11 is not affected."
+ ],
+ "judged_hash": "55856f6b111a116483e39feb6bfb8a09870fe738ea1ecdc69a31cc95d198fb6f",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

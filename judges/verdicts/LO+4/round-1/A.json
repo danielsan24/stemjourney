@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "LO+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run clean: frame, bead_1 and bead_5 exist as .stl and .3mf. I loaded all six files myself: watertight, one body, matching sizes (104 x 108.2 x 7.8 and 32 x 12 x 7.8 mm), z min 0, well inside the 170 mm envelope.",
+  "Overhang and bridge: validator reports no overhang islands; my own check finds only corner-facet slivers at 46-47 degrees within the 0.4 mm first-layer chamfer. The only bridge is the groove roof, 5.7 mm at z 5.6 (cap 20). No supports, raft or brim.",
+  "Walls (sections cut through the meshes): rod 4.0 mm at foot and narrow places, 8.0 mm at widest; bead roof 2.2 mm, 1.6 mm under the mark. The --minwall frame=0.9 override is explained in cad/print_notes.md 'Mesh checks': lands between 0.6 mm deep digits, not walls. Accepted.",
+  "Caps: 42.7 g / 1.34 h by the volume model; print_notes.md records a slicer estimate of 36.8 g / 1.58 h, stated as sliced, not printed. Light tier, so no shrink pass is needed.",
+  "Fits (cad/lo_plus_4.py): SIDE_CLEAR, TOP_CLEAR, WINDOW_CLEAR, ROD_W, ROD_FOOT are named parameters. Mesh sections confirm 1.0 mm total side play and 0.6 mm roof gap. At opening -0.15 and rod +0.15 together, 0.7 and 0.3 mm remain, so the fits hold. No bought object goes in a bore.",
+  "A5.2 and A5.3 are not met to the letter: print_notes.md 'Fits' labels the gaps class 'free', but 1.0 and 0.6 mm total are looser than the +0.35 to +0.50 mm class of GUIDANCE 5.3 and no deviation is recorded; the adjustable feature is 'none needed'. The extra play is on the safe side for these sliding beads and unnoticed in use, and cleaning or reprinting one bead is documented, so I count it as polish.",
+  "Printers: print_notes.md names the stock PLA profile for all five printers, matching print/compatibility.md; it says honestly which were sliced (A1, P2S, A1 mini) and which not (CORE One+, K3). No LW-PLA, so A5.4 does not apply.",
+  "A1 mini: spec section 8 says 'A1 mini: native fit'. Plate is in cad/out/bed_180mm/ (plate_1.3mf, plates.json): I counted 16 objects, bounds 180 x 126.2 x 7.8 mm, corner keep-free zone clear.",
+  "Images viewed: cad/out/preview/frame.png, bead_1.png, bead_5.png."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/LO+4/cad/print_notes.md, 'Fits': say that the 1.0 mm side/window/mouth gaps and the 0.6 mm roof gap are deliberately looser than the +0.35 to +0.50 mm free class, and why (worst case of both parts, first-layer lip, sagging roof).",
+  "experiments/LO+4/cad/print_notes.md, 'Fits': replace 'none needed' by a stated adjustment route, e.g. for a tight bead raise SIDE_CLEAR / TOP_CLEAR by 0.15 mm and re-export, with a loose bead variant or the remedy named.",
+  "experiments/LO+4/cad/print_notes.md, 'Fits', row 'groove's mouth under the wide rod': the two variation columns show the favourable direction (3.15, 3.3). Give the worst case for retention, opening +0.15 and rod -0.15: 2.7 mm.",
+  "print/a1mini.md, the two LO+4 rows of the bought-object fit table still describe skewer sockets and 20 bored beads: remove or replace, the built design has no bought object."
+ ],
+ "judged_hash": "33488a86a5157294974b0737bec52c5a86d7aa3a73b3ee4ee0cc6842b39e941c",
+ "confidence": "high"
+}

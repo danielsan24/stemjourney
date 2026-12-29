@@ -1,0 +1,25 @@
+{
+ "judge": "K",
+ "item": "OP+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: all 6 pages of dist/pdf-a4/OP+1.pdf (rendered at 130 dpi) and experiments/OP+1/cad/out/preview/base.png and dial.png. Read: spec.md, expected.md, print_notes.md, op_plus_1.py, parts.json, features.json, check_mesh.json, design/GUIDANCE.md.",
+  "K5.1 met: p5 asks for the darkest and brightest numbers and gives a record clock; p6 shows 12 bright, 3 dark, 6 bright, 9 dark and says 'Very dim counts as dark'; p3 'What to expect' tells the grown-up the same. expected.md rates brightest against darkest 'clear' (12.6 times the noise in the 5th-percentile home) and the card's arrangement works in 97.1 % of simulated homes. This is a model estimate, not a bench test.",
+  "K5.1 conditions declared on p3: plain white screen, full brightness, automatic brightness off, screen stays on, dim room away from a sunny window, base and dial turned together to the brightest place. The last one removes the dependence on the phone's own light direction (84.2 % without it).",
+  "K5.2 fits (op_plus_1.py, print_notes.md): dial in well 0.60 mm play (0.45 to 0.75 at +/-0.15 mm); film pocket 1.0 mm oversize; a piece 0.8 mm small still covers the window by 1.1 mm. Film askew (2.4 degrees at most per piece) plus cut error stays under half a number (15 degrees), so the nearest number is still 3. The film must be linear, at most 0.8 mm thick, not sticky-backed (p1).",
+  "K5.2 recoveries in the booklet: base turns or tips, dial stiff, not bright at 12, screen goes off or dims (p4); nothing changes, between two numbers (p5); dim all round, dark at 12 and bright at 3, never really dark, no colours (p6). Each has a visible sign and an action. The turn-over-like-a-page fix is right for film whose direction is at 45 degrees to the edge, and the new-piece fix covers a piece cut the other way. A 10 x 10 cm sheet has room for the new piece.",
+  "No rehearsal or hidden technique for the child: the grown-up's film check the day before (p2) finds a wrongly laid piece before the session, and step 4 (p4) checks 'bright at 12' again before the guess.",
+  "K5.3 met: about 15 min the day before, 5 min set-up, 20 min (6-8) or 35 min (9-12) session, 2 min clean-up; under the 45 and 60 min caps. Print about 1.3 h.",
+  "Not 5 because of small gaps in recovery and in the 9-12 extra (see non_blocking); none stops the main effect.",
+  "Conditions that would make it fail: strong room light on the film (81.2 % beside a sunny window in the model), or film that is not linear; both are named in the booklet."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/OP+1/story.md, p2 'Check the film': there is no line for a darkest place clearly off 3 (for example at 2 or 4). Add: 'Darkest nearer 2 or 4? A piece lies crooked: straighten it and tape it again.' (spec.md section 6 already has this cure.)",
+  "content/OP+1/story.md, p2 'Test fit': it says what a good fit does but not what to do if the dial is tight. Add: 'Tight? Peel off more strings and first-layer lip round the dial's foot and in the well.' (from print_notes.md 'Fits')",
+  "content/OP+1/story.md, p1 'Nice to have' and p6 'go further with tape': many clear lids have a raised rim, which can catch the 70 mm dial or the edge of the well when the lid is slid. Say 'a flat, clear plastic lid without a raised rim', or give the rim's direction and what to do if the lid catches."
+ ],
+ "judged_hash": "55856f6b111a116483e39feb6bfb8a09870fe738ea1ecdc69a31cc95d198fb6f",
+ "confidence": "med"
+}

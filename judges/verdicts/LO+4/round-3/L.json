@@ -1,0 +1,68 @@
+{
+ "judge": "L",
+ "item": "LO+4",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "L1/L2/L3: experiments/LO+4/spec.md section 11 names CAND-396 (Edward Barinque, torontomu.ca, licence not stated; iknowit.com, copyright) as cited only, redesign from concept. Nothing is adapted, so no attribution line or NOTICE.md row is needed. The part design (one-piece frame, rods with narrow places, grooved 32 mm bars) has nothing in common with a popsicle-stick build.",
+  "L11: both CAND-396 URLs are in research/url_ledger.csv (lines 627 and 1023, status 200, read) and research/candidates.jsonl line 396. The two Wikipedia pages in spec.md section 11 are cited by URL for historical facts only, with the date opened.",
+  "L4: a search of experiments/LO+4 and content/LO+4 finds no reference to quarantine.",
+  "L5/L6: brand names appear only in cad/print_notes.md (Estimates, Printer compatibility), in the printer-spec source URL of check_mesh.json and out/bed_180mm/plates.json, and as 'A1 mini' in the Print section of the card, page 2. None in the title, pictures, story text or file names; no endorsement is implied.",
+  "L7: viewed all 6 pages of dist/pdf-a4/LO+4.pdf, rendered to images: no quotation, outside diagram, character, mascot or logo. content/LO+4/illustrations/*.svg have no embedded or linked image; make_figs.py draws them from the project's own CAD.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table, every row DISTINCT with a reason, and dated provenance. The card shows no character.",
+  "L9: experiments/LO+4/cad/lo_plus_4.py is the editable build123d source of all three parts (frame, bead_1, bead_5), with an Apache-2.0 original-design note; cad/print_notes.md section Licence says the same. Viewed cad/out/preview/frame.png, bead_1.png and bead_5.png: they match the script. Marks use the project's own stroke font (tools/cadlib.stroke_text).",
+  "L10: repository-run item; checked here only that LICENSE is Apache-2.0 and NOTICE.md exists and states the scope of third-party items."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "research/url_ledger.csv: add rows for https://en.wikipedia.org/wiki/Roman_abacus and https://en.wikipedia.org/wiki/Soroban (opened 2026-12-29, spec.md section 11); they are cited but not in the ledger."
+ ],
+ "judged_hash": "da5512896f9ee884f99ac041eef6af8fff03cde489136c2e347e04e3595d6dd0",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

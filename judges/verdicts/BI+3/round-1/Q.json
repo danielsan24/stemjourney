@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "BI+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/BI+3/cad/out/preview/base.png, experiments/BI+3/cad/out/preview/wall.png, experiments/BI+3/cad/out/preview/lid.png and dist/preview/BI+3/page-1.png to page-6.png; pages 1, 2, 4 and 5 also enlarged from dist/pdf-a4/BI+3.pdf to check details. Judged on the page images at page scale.",
+  "Q5.1 count: spec.md section 8 and parts.json give base x1, wall x1, lid x1. page-1.png shows and labels exactly these three in What you need; the steps bring in 1 x base (step 1), 1 x wall (step 3) and 1 x lid (step 7).",
+  "Q5.1 base: experiments/BI+3/cad/out/preview/base.png against page-1.png (parts row) and page-4.png step 1: low rim open at both ends, two hand tabs with A left and B right, rib across the middle. Same outline and proportions, not mirrored.",
+  "Q5.1 wall: experiments/BI+3/cad/out/preview/wall.png against page-1.png (parts row), page-4.png step 3 and page-5.png step 10: rectangular ring, inward foot, low bevelled middle bar, 7 slots per room on each long side and slots in the ends, small groove notch under the bar. All match bi_plus_3.py (SLOTS_SIDE 7, SLOTS_END 5).",
+  "Q5.1 lid: experiments/BI+3/cad/out/preview/lid.png (print pose, lip up) against page-1.png: the parts row shows it lip up, the hero, adult-fit (page-2.png) and steps 7 to 9 (page-5.png) show it turned over, flat face up and lip down, which is the assembly pose in the CAD (lid_in_use).",
+  "Q5.2 labels: page-1.png lid, wall, base, middle bar, rib, air slots, room A/B paper and page-2.png lid, wall, rim, rib all end on the named feature, and each exists in features.json. page-4.png step 3 close-up: 'paper edge' ends on the paper under the foot and 'wall' on the cut wall; foot, 45 degree slope, gap to the rim and floor agree with the CAD section.",
+  "Q5.3 order: base, papers, wall, woodlice over the bar, lid, count, closed pod carried by the tabs, lid off, wall off. Nothing blocks a later part; the wall drops inside the rim and the woodlice leave by the 40 mm rim openings, drawn at both ends in page-5.png step 10.",
+  "page-4.png guesses and page-6.png answer and swap figures: top views keep A left and B right; the swap moves the papers, not the letters. No picture shows a part that does not exist. page-3.png has only a time bar, consistent with its text (5 + 12 + 3 = 20).",
+  "Q5.5: the figures are generated from the CAD solids (content/BI+3/illustrations/make_figs.py calls the base, wall and lid functions), so a CAD change carries through to the pictures; design/style/assets.svg holds no redrawn version of these parts.",
+  "4 and not 5: every 5-anchor is met apart from the small polish items in non_blocking; none makes a step wrong."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/BI+3/illustrations/step-10.svg (page 5, step 10): the text starts with 'Take off the lid', but the picture shows only the wall being lifted. Draw the lid lying on the grass beside the pod.",
+  "content/BI+3/illustrations/step-10.svg (page 5, step 10): one hand pinches the wall at end A while the arrow says straight up; the CAD grip points (features.json grip_A, grip_B) are the two long sides. Add a second hand at the other end or show the grip on the long sides.",
+  "content/BI+3/illustrations/step-3.svg (page 4, step 3): the close-up has no mark showing where on the pod it is taken. Add a small ring at the B end of the wall with a line to the close-up.",
+  "content/BI+3/illustrations/step-5.svg (page 5, step 5): one woodlouse overlaps the edge of the card and looks as if it sits on it. Move it a few millimetres towards the pot."
+ ],
+ "judged_hash": "cea0a89c2cf5f360f2005e17a38058a46d3546d07a1075daf63d0b219ef924ad",
+ "pages_viewed": [
+  "dist/preview/BI+3/page-1.png",
+  "dist/preview/BI+3/page-2.png",
+  "dist/preview/BI+3/page-3.png",
+  "dist/preview/BI+3/page-4.png",
+  "dist/preview/BI+3/page-5.png",
+  "dist/preview/BI+3/page-6.png"
+ ],
+ "confidence": "high"
+}

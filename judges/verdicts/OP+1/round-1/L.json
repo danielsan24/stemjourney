@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "OP+1",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "L1/L2/L3/L11: no adapted element found. experiments/OP+1/spec.md front matter and section 11 declare redesign-from-concept; CAND-012 ('Polarization 101') has no URL and an unverified licence, and the spec states that nothing (geometry, text, picture, number) was taken from it. No attribution line or NOTICE.md row is therefore due. Crossed polarisers and Malus's law are common physics.",
+  "L3: model.py and expected.md label the film, screen, room and tape values 'assumed, not measured'; no outside data set is used. A polarised-light kit page is in research/url_ledger.csv (row 758); no file of OP+1 names or cites it. That page was not opened (not an input), so no side-by-side comparison was made.",
+  "L4: text search of experiments/OP+1 and content/OP+1 finds no reference to quarantine; repository-run parts of L4 and L10 were not judged here.",
+  "L5/L6: printer names occur in cad/print_notes.md (Printer compatibility), in the bambulab.com source URL in cad/check_mesh.json, and as 'a small printer such as the A1 mini' in the print section on page 2. None in the title, child text, pictures or file names; no endorsement implied. The film is named by type and size, not by brand.",
+  "L7: all 6 pages of dist/pdf-a4/OP+1.pdf viewed as dist/preview/OP+1/page-1.png to page-6.png: own text, own flat drawings of the project's parts, generic hands, eye and sun; no third-party character, logo, quotation or source credit seen. illustrations/make_figs.py draws the pictures from the project's CAD with tools/cadfig.py; a search of the SVGs finds no embedded image or remote link, and the PDF holds no raster image.",
+  "L8: design/STORY_BIBLE.md section 8 and 8.2 give a DISTINCT verdict with reason for every row, section 8.1 keeps dated provenance. The card itself shows no characters.",
+  "L9: experiments/OP+1/cad/op_plus_1.py is the editable build123d source ('Original design, Apache-2.0 ... No outside geometry'); print_notes.md 'Licence' says the same for both parts. cad/out/preview/base.png and dial.png viewed: a plain numbered ring and a scalloped cup with a pointer, as in the source.",
+  "L10: LICENSE opens as Apache License 2.0; NOTICE.md exists, states the outbound licence and lists third-party items with their licence scope."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/OP+1/topups.csv, source_url: the ebay.de example URL has no row in research/url_ledger.csv. Fetch it and add the row, or replace it with a fetched source.",
+  "experiments/OP+1/spec.md section 11: CAND-012 has no URL, while NOTICE.md ('Third-party references that are citations only') says each spec names its candidates with URL and licence. Add the URL if it can be found, or word the NOTICE.md sentence to allow for seeds without one.",
+  "dist/pdf-a4/OP+1.pdf embeds subsets of Avenir Next, Arial and Menlo; this is the font question NOTICE.md already discloses as open ('Open point: fonts'), not new to this card."
+ ],
+ "judged_hash": "6e37f03a80c9ba2947656f862fc634644aa1ece79c14f38c93ad71935dddc15d",
+ "confidence": "med",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

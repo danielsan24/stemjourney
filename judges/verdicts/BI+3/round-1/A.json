@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "BI+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check EP=BI+3 (run by me): base, wall, lid all ok=True, watertight, one body, no overhang islands; longest part 167.2 mm (base), under 170 mm. Only bridge reported: 3.6 mm under the middle bar at z 1.6; air slots are 1.0 mm wide.",
+  "cad/check_mesh.json: volume model 53.5 g / 1.64 h, print tier light, under the 72 g / 3.6 h design target, so no shrink pass line is needed.",
+  "Walls: base floor and lid 1.2 mm (not load-bearing), wall 1.6 mm. The 0.37 mm minimum reported for base was traced by ray sampling to tiny ribs of the engraved letter A at x about -76, z 1.3 to 1.8, not to a structural wall.",
+  "cad/bi_plus_3.py: editable parametric source; fit dimensions are named (WALL_GAP, LID_GAP, GROOVE_W, RIB_W, TOWEL, TOWEL_MIN, FOOT, BAR_W, TOL). Total clearances 3.0 / 1.0 / 1.2 mm nominal, 2.7 / 0.7 / 0.9 mm with both parts 0.15 mm off: nothing can jam. No bought object goes in a bore and no part is LW-PLA, so the +0.15 mm bore rule and A5.4 do not apply.",
+  "cad/print_notes.md 'Fits': adjustable feature is 'none needed' for the three printed joints and 'cut the square again' for the paper; the coupon is mentioned as not needed. Sound for set-down joints with 1 mm or more of play, but not the adjustable feature A5.2 describes.",
+  "cad/print_notes.md 'Fits' and assembly_checks(): the paper cover is computed with the wall centred. The groove lets the wall slide 0.6 mm along x and WALL_GAP lets it slide 1.5 mm in y. With a 62 mm square pushed to the rim the bar then covers 0.4 mm, not the stated 'at least 1.0 mm'; the side foot covers 0.6 mm. A 65 mm square keeps over 3 mm.",
+  "A1 mini: native fit; cad/out/bed_180mm/plate_1.3mf (base + lid, 167.2 x 141.6 mm) and plate_2.3mf (wall), opened by me: volumes match the exported parts, all watertight, all inside 180 x 180 mm. The 220 mm plate in dist/print/BI+3 also holds all three parts.",
+  "print/compatibility.md has a sourced bed size and named stock PLA profile for all four target printers and the A1 mini. print_notes.md says A1, P2S and A1 mini profiles were sliced and says plainly that Prusa and Creality were not; release/slicer.json records 50.1 g / 1.55 h on the A1 only. I did not re-slice (no slicer on the path).",
+  "Images viewed: cad/out/preview/base.png, wall.png, lid.png: flat first layers, open side up, no geometry needing supports; consistent with the declared orientations."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/BI+3/cad/print_notes.md, 'Fits', paper-square row: replace 'at least 1.0 mm under (62 mm square)' with the off-centre figure (0.4 mm at the bar), or raise TOWEL_MIN in cad/bi_plus_3.py to 63 mm; add the wall's sideways play to check 3 in assembly_checks().",
+  "experiments/BI+3/cad/print_notes.md, 'Fits': say what to do if a loose joint still binds on a badly tuned printer (for example, clear the first-layer lip, or raise LID_GAP / GROOVE_W and re-export), and name print/fit_coupon as the optional check.",
+  "experiments/BI+3/cad/print_notes.md, 'Printer compatibility': record grams and hours for the P2S and A1 mini slices too, so the claim can be checked beyond the A1 row in release/slicer.json."
+ ],
+ "judged_hash": "cea0a89c2cf5f360f2005e17a38058a46d3546d07a1075daf63d0b219ef924ad",
+ "confidence": "high"
+}

@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "LO+4",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run by this judge: frame x1, bead_1 x12, bead_5 x3 all ok=True; 42.7 g / 1.34 h (volume model), tier light, A1 mini native fit, 1 plate. cad/print_notes.md states 36.8 g / 1.58 h from a slicer. Both are far under 72 g / 3.6 h, so no shrink pass is due.",
+  "Own mesh check of the exported .stl and .3mf: every part watertight, one body, standing on z = 0; frame 104 x 108.2 x 7.8 mm, beads 32 x 12 x 7.8 mm (envelope 170 mm met). The only large downward face is the bead's groove roof at z 5.6 mm, a 5.7 mm bridge (cap 20 mm).",
+  "Section of bead_1.stl: groove 5.4 mm at the mouth, 9.0 mm at the widest, roof at 5.6 mm; section of frame.stl: rod 4.0 mm at foot and narrow place, 8.0 mm at the widest, sides at 45 degrees. These match cad/print_notes.md and lo_plus_4.py.",
+  "lo_plus_4.py: each fit is a named parameter (SIDE_CLEAR, TOP_CLEAR, WINDOW_CLEAR, ROD_W, ROD_FOOT). assembly_checks() holds each at opening -0.15 and rod +0.15 together: 0.7, 0.3, 0.7 and 1.1 mm still free; the holding overlap is 2.3 mm at worst. No bought object goes in a bore, so the +0.15 mm bore rule does not apply.",
+  "cad/print_notes.md 'Fits': gaps of 0.6 to 1.4 mm are looser than the +0.35 to +0.50 mm free class, with reasons and alternatives. This judge re-ran assembly_checks() in memory for the four listed parameter changes: all pass, and SIDE_CLEAR 0.65 stops as the notes say.",
+  "Walls: bead roof 2.2 mm, 1.6 mm under the mark; rods 4.0 mm. The 0.98 mm reading on the frame is explained in the notes as the land between digits cut 0.6 mm deep, not a wall (--minwall frame=0.9).",
+  "cad/print_notes.md 'Printer compatibility' names a stock PLA profile for all five printers, and each matches print/compatibility.md, which also has the beds. It says honestly that the files were sliced for A1, P2S and A1 mini only, not for CORE One+ and K3, and that nothing was printed.",
+  "A1 mini: cad/out/bed_180mm/ (the current name of the a1mini folder, tools/a1mini.py) holds plate_1.3mf with 16 objects within 180 x 126.2 mm, detection corner free. spec.md section 8: 'A1 mini: native fit'.",
+  "A5.4 does not apply: no LW-PLA. A5.2 is met but for polish: the coupon is referenced (as not needed), and the adjustment is a CAD parameter, not a slot, shim or ready looser bead.",
+  "Images viewed: cad/out/preview/frame.png, bead_1.png, bead_5.png; cad/out/bed_180mm/plate_1.svg (rendered to PNG). The part shapes and flat print poses agree with the notes.",
+  "Disclosure: the LO+4 totals in release/slicer.json, which is not a listed input, were also seen; they equal the figures in print_notes.md."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/LO+4/cad/lo_plus_4.py and cad/print_notes.md 'Fits': a family without CAD tools can only clean and reprint the same bead. Export a looser bead (SIDE_CLEAR 0.6, already checked) for each mark at quantity 0 into single_parts and name it in 'If a fit is wrong, without CAD tools'.",
+  "cad/print_notes.md 'Printer compatibility': slice the plate for the CORE One+ and K3 profiles too, and record the result.",
+  "cad/print_notes.md 'Needs a human': a bench print is still open for the first-layer lip in the groove and the sag of the 5.7 mm groove roof."
+ ],
+ "judged_hash": "da5512896f9ee884f99ac041eef6af8fff03cde489136c2e347e04e3595d6dd0",
+ "confidence": "high"
+}

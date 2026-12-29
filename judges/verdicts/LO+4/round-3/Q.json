@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "LO+4",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: experiments/LO+4/cad/out/preview/frame.png, experiments/LO+4/cad/out/preview/bead_1.png, experiments/LO+4/cad/out/preview/bead_5.png and dist/preview/LO+4/page-1.png to page-6.png; also enlarged crops of pages 1, 2, 4 and 5 for small detail.",
+  "Q5.1 counts: dist/preview/LO+4/page-1.png 'What you need' shows 1 frame, 12 beads marked 1 and 3 beads marked 5; text, spec.md section 8 and parts.json say 1, 12, 3. Page 4 part tags add up: 1 frame, 1 + 11 1-beads, 3 5-beads. page-3.png count picture shows 12 and 3.",
+  "Q5.1 shape: experiments/LO+4/cad/out/preview/frame.png against page-1.png parts picture and page-4.png step 1: three rods, long side towards the child, two narrow places per rod with slanted shoulders, higher middle bar marked 100, 10, 1 left to right, two end bars. Not mirrored.",
+  "Q5.1 shape: experiments/LO+4/cad/out/preview/bead_1.png and bead_5.png against page-2.png (bead turned over) and page-4.png step 2 close-up: wide bar, bevelled long top edges, one groove across the short way, narrower at its mouth, mark on top. The beads differ by the marks 1 and 5, not by colour only.",
+  "Q5.2 labels: page-1.png 5-bead, middle bar, rod, 1-bead; page-2.png groove and both narrow places; page-4.png step 2 groove and narrow place, step 4 narrow place behind the bar; page-5.png step 9 marks 10 and 1; page-6.png 'one ten' and 'clear' all end on the named real feature (features.json, lo_plus_4.py window_y, groove_profile).",
+  "Q5.3 order: page-4.png steps 1 to 4 are possible. The narrow place on the child's side is 13 mm for a 12 mm bead and stays free with three beads resting at the end bar, so the fourth goes on. The 5-beads use their own narrow place. Step 2 shows the bead groove down, above the narrow place, with drop lines and a down arrow.",
+  "Q5.3 states: page-5.png steps 5, 6, 7 show 4, 5 and 9 with the right beads touching the bar; guesses A, B, C show 9, 19 and 10 as their text says; page-6.png answer shows 10. page-2.png lifts a bead off at the narrow place with three beads left on that rod, which the geometry allows. Arrows match the movements in the text.",
+  "Q5.4: judged on the A4 page images; the marks, grooves and narrow places are readable there.",
+  "Q5.5: make_figs.py draws the card's figures from the solids of lo_plus_4.py and its positions(number), so proportions follow the CAD. design/style/assets.svg has no separate drawing of these parts."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/LO+4/illustrations/step-2.svg, page 4 step 2: the 'narrow place' label box touches the right corner of the near end bar; moving it about 2 mm to the right or making it smaller would leave the frame outline whole."
+ ],
+ "judged_hash": "da5512896f9ee884f99ac041eef6af8fff03cde489136c2e347e04e3595d6dd0",
+ "pages_viewed": [
+  "dist/preview/LO+4/page-1.png",
+  "dist/preview/LO+4/page-2.png",
+  "dist/preview/LO+4/page-3.png",
+  "dist/preview/LO+4/page-4.png",
+  "dist/preview/LO+4/page-5.png",
+  "dist/preview/LO+4/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,68 @@
+{
+ "judge": "L",
+ "item": "LO+4",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "L1/L2/L3: experiments/LO+4/spec.md front matter 'redesign-from-concept' and section 11: CAND-396 (Edward Barinque page, licence not stated; iknowit.com page, ©) is cited by URL only and stated as not copied. No adapted element was found in the files, so no attribution line or NOTICE.md row is required. The outside pages were not re-opened by this judge.",
+  "L11: both CAND-396 URLs are in research/url_ledger.csv (rows 627 and 1023, status 200, read).",
+  "L9: experiments/LO+4/cad/lo_plus_4.py is an editable build123d source with every size as a named parameter and an 'Original design, Apache-2.0' header; frame, bead_1 and bead_5 are built from primitives and polygons, with no imported mesh. cad/print_notes.md 'Licence' says the same for the episode's parts. Rods with narrow places and grooved bar beads differ in construction from a craft-stick counter.",
+  "L3/L7: content/LO+4/illustrations/make_figs.py draws the pictures from the project's CAD through tools/cadfig.py; none of the 21 SVGs holds an <image>, embedded data or @font-face. All 6 pages viewed as a contact sheet of dist/preview/LO+4/page-1..6.png: no outside character, logo, diagram or quotation seen.",
+  "L4: search of experiments/LO+4 and content/LO+4 finds no reference to quarantine.",
+  "L5/L6: the only commercial name in the booklet is 'A1 mini' in the page 2 Print box, factual. Bambu Lab, Prusa and Creality are named only in cad/print_notes.md, the bambulab.com URL in cad/check_mesh.json and the generated HOW_TO_PRINT.md, for compatibility. None in the title, child pages, pictures or file names; no endorsement implied.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table, all rows DISTINCT with reasons, and dated provenance in 8.1. The card prints no characters; content/LO+4/premise.md uses only the existing cast.",
+  "L10: repository-run item. LICENSE is Apache-2.0 and NOTICE.md exists and scopes third-party items; nothing in this episode conflicts."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/LO+4/spec.md section 11: 'a centuries-old public tool' has no source; add a reference URL for the traditional five-and-one bead counter if one is at hand."
+ ],
+ "judged_hash": "33488a86a5157294974b0737bec52c5a86d7aa3a73b3ee4ee0cc6842b39e941c",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}
