@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "CH+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/CH+1/cad/out/preview/pull_disc.png and pull_disc_below.png, and dist/preview/CH+1/page-1.png to page-6.png (all 6). Also viewed enlarged crops of pages 1, 2, 3, 4, 5 and 6; fidelity was judged first on the page images.",
+  "Count: parts.json and spec section 8 list one part, pull disc x1. page-1.png shows 'pull disc x1' in the parts picture and the text; page-5.png step 4, where it is first used, shows '1 x pull disc'. No invented or missing printed part.",
+  "Shape: page-1.png parts picture against pull_disc.png and pull_disc_below.png: same wide flat knob with sloping underside, plain stem, flared root, wider disc with slanted lower edge, and three open channels between four ribs. The same shape at the same proportions is on page-2.png (plate, fit) and page-5.png steps 4 to 7. make_figs.py draws it from pull_disc() in ch_plus_1.py, so a CAD change reaches the pictures on regeneration.",
+  "Labels: page-1.png knob, stem, disc, channel, and page-2.png channel, rib, rim, touches, knob up, disc down all end on the named feature; each printed-part feature exists in the CAD.",
+  "Print orientation: page-2.png shows disc down, knob up, as print_notes.md says. Test fit: the disc touches the left wall, a finger fits on the right, the knob is well above the rim, as the CAD checks require (40 mm disc, 55 mm pot).",
+  "Order and feasibility: page-4.png steps 1 to 3 and page-5.png steps 4 to 8 can be done in this order; the disc passes the rim and stands on its ribs. Step 4 shows the other hand on the pot; steps 5 and 7 show no hand on the pot, as the text says. In steps 5 and 7 the fingers lie under the knob's slope.",
+  "Step 7 on page-5.png: the dashed knob is about two knob widths higher (about 68 mm at the picture's scale), which matches the 70 mm stop. Step 6 shows the disc lying on the tray with its channels visible.",
+  "page-6.png answer picture: slow, the disc is at the goo surface and the pot on the tray; fast, disc, goo and pot are off the tray together. This matches oracle.json. page-3.png set-up and face pictures match their text."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+1/illustrations/make_figs.py step2 (page 4, step 2): the picture shows only the powder going in; add a small stirring inset like the one in step 4, since the text says to stir each spoon in.",
+  "make_figs.py step1 (page 4, step 1): 'Then dry the spoon' is not pictured; a small spoon-and-paper-towel inset would show it.",
+  "make_figs.py step7 (page 5, step 7): 'Lower it to the tray' is not pictured; a small down arrow beside the stop height would show it.",
+  "make_figs.py adult_fit (page 2): the finger is drawn longer than the 85 mm pot is deep; shorten it so that it reaches down beside the disc less unnaturally. The width, which is what the test checks, is right.",
+  "make_figs.py hero and adult_table (pages 1 and 3): the cornstarch stands in a green bowl that 'What you need' does not list; draw it in its packet or name the bowl."
+ ],
+ "judged_hash": "eeaaad0f83573df77ac73b9b680fe449ea9abc463a4b63f786c03292d5caa940",
+ "pages_viewed": [
+  "dist/preview/CH+1/page-1.png",
+  "dist/preview/CH+1/page-2.png",
+  "dist/preview/CH+1/page-3.png",
+  "dist/preview/CH+1/page-4.png",
+  "dist/preview/CH+1/page-5.png",
+  "dist/preview/CH+1/page-6.png"
+ ],
+ "confidence": "high"
+}

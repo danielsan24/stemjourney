@@ -1,0 +1,238 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "DY+6",
+  "total_grams": 30.9,
+  "total_hours": 1.01,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 1,
+   "total_hours": 1.01,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "post",
+    63.0
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/DY+6/cad/out/clip_heavy.stl",
+   "faces": 1068,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 16.459,
+   "area_mm2": 4655.7,
+   "bodies": 1,
+   "bbox_mm": [
+    49.96,
+    33.93,
+    19.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.97,
+    "p01_mm": 1.6,
+    "min_mm": 1.6,
+    "median_mm": 33.89
+   },
+   "est_grams": 8.0,
+   "est_hours": 0.32,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     49.96,
+     33.93
+    ],
+    "height_mm": 19.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 65.02,
+     "y": 73.03,
+     "z": 161.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY+6/cad/out/clip_light.stl",
+   "faces": 2312,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 4.129,
+   "area_mm2": 5448.2,
+   "bodies": 1,
+   "bbox_mm": [
+    49.96,
+    33.93,
+    19.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.56,
+    "p01_mm": 1.55,
+    "min_mm": 1.54,
+    "median_mm": 1.6
+   },
+   "est_grams": 5.1,
+   "est_hours": 0.24,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     49.96,
+     33.93
+    ],
+    "height_mm": 19.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 65.02,
+     "y": 73.03,
+     "z": 161.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY+6/cad/out/clip_middle.stl",
+   "faces": 2490,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 7.991,
+   "area_mm2": 5578.7,
+   "bodies": 1,
+   "bbox_mm": [
+    49.96,
+    33.93,
+    19.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 2.04,
+    "p01_mm": 1.6,
+    "min_mm": 1.6,
+    "median_mm": 3.87
+   },
+   "est_grams": 6.7,
+   "est_hours": 0.29,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     49.96,
+     33.93
+    ],
+    "height_mm": 19.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 65.02,
+     "y": 73.03,
+     "z": 161.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/DY+6/cad/out/post.stl",
+   "faces": 48,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 9.268,
+   "area_mm2": 10450.1,
+   "bodies": 1,
+   "bbox_mm": [
+    54.0,
+    46.0,
+    36.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.8,
+    "p01_mm": 1.26,
+    "min_mm": 1.26,
+    "median_mm": 20.0
+   },
+   "est_grams": 11.1,
+   "est_hours": 0.41,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     54.0,
+     46.0
+    ],
+    "height_mm": 36.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 63.0,
+     "y": 67.0,
+     "z": 144.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

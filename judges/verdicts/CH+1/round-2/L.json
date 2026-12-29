@@ -1,0 +1,73 @@
+{
+ "judge": "L",
+ "item": "CH+1",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/CH+1/page-1.png to page-6.png (rendered from dist/pdf-a4/CH+1.pdf after make build) and experiments/CH+1/cad/out/preview/pull_disc.png and pull_disc_below.png. No logo, mascot, outside photo, copied diagram or catch-phrase; no characters appear on the card.",
+  "L1/L2/L3: spec.md section 10 declares redesign-from-concept for CAND-280 with three URLs and their licence status (two copyright, one not stated) and says that no geometry, text or images were copied. I did not open those three pages, so this rests on the declaration and on the generic wording of the card. Nothing is adapted, so no NOTICE.md row is owed.",
+  "L3: model.py uses published constants and a published relation from two arXiv papers as facts, in its own code. I opened both abstract pages: each links the arXiv non-exclusive distribution licence 1.0, as spec.md section 10 states. No text or figure of either abstract appears in the card.",
+  "L4: a search of experiments/CH+1, content/CH+1 and HOW_TO_PRINT.md found no reference to quarantine. Its repository-run part was not judged.",
+  "L5/L6: printer and slicer names appear only in spec.md section 7, cad/print_notes.md, the CAD check and plate files, dist/print/CH+1/HOW_TO_PRINT.md and the Print section of booklet page 2 ('A1 mini'). None in the title, child text, illustrations or file names. Cornstarch, pot and spoon are named generically.",
+  "L7: no quotation found. The popular name of the goo appears only inside source URLs, and spec.md section 10 keeps it out of the title and child-facing text.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table, all rows DISTINCT with reasons, and section 8.1 has dated provenance. The card shows no cast; premise.md uses only the project's own characters.",
+  "L9: one printed part, built from primitives in experiments/CH+1/cad/ch_plus_1.py (cylinders, cones, boxes), with 'Original design, Apache-2.0' in its header and a Licence section in cad/print_notes.md. The parametric source is in the repository.",
+  "Illustrations: content/CH+1/illustrations/make_figs.py draws from the project's CAD and simple solids; no embedded raster or outside image reference was found in the SVG files.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md exists and states the scope of third-party items; the full repository run was not done here.",
+  "L11: no adapted asset, so nothing is left untraceable. The three CAND-280 pages are in research/url_ledger.csv (lines 359, 875, 1041), marked read."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "research/url_ledger.csv: add rows for https://arxiv.org/pdf/1711.02196, https://arxiv.org/abs/1603.02247 and https://beam.ucla.edu/files/oobleck.pdf, cited as read in experiments/CH+1/spec.md section 10 but absent from the ledger. Not an L11 fail because nothing is adapted from them.",
+  "experiments/CH+1/model.py docstring, source 1: the arXiv page gives the title as 'Constitutive relations for shear fronts in shear-thickening suspensions'; use the full title.",
+  "experiments/CH+1/model.py docstring and spec.md section 10: 'numbers only' understates source 1, whose equation 11 is also used; write 'numbers and equation 11 only, no text or figures'."
+ ],
+ "judged_hash": "eeaaad0f83573df77ac73b9b680fe449ea9abc463a4b63f786c03292d5caa940",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "judge": "K",
+ "item": "DY+6",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: booklet dist/pdf-a4/DY+6.pdf pages 1-6 (rendered at 110 dpi); cad/out/preview/clip_light.png, clip_middle.png, clip_heavy.png, post.png.",
+  "K5.1 met on the estimate: p.6 states and draws success (light flutters, middle glides, heavy dives; middle about 1 m farther). expected.md: middle clip wins in 93.1 % of simulated homes, by more than 20 cm in 85 %; gentle pushes of 2 to 2.8 m/s still 80.5 %. Three practice flights and three counted flights absorb a bad push (p.5 steps 6-7). All modelled, nothing printed or flown.",
+  "K5.2 mostly met: grip gap 0.35 mm for card 0.35-0.60 mm with tape as the adjustment, a shake test and a 4-5.5 cm balance check the day before (p.2), and symptom/fix lines on pp.4, 5 and 6 for a loose clip, turning, fluttering, equal landings, wrong winner, bent card and a glider that will not balance.",
+  "K5.2 not met for the likeliest print error. The clips need 100 % infill, set by hand: print_notes.md says 'The plate file does not store the infill'. The instruction is bold on p.2, but there is no way to see that it was missed, and the recovery text then misdirects. At stock infill the clips weigh about 5.1, 6.7 and 8.0 g (print_notes.md table) instead of 5.1, 10.0 and 20.5 g. I ran the episode's own model with those masses (clip balance points unchanged): the middle clip wins in 14.8 % of homes instead of 93.1 %, and the heavy clip usually flies farthest.",
+  "In that case the p.2 balance check reads about 5.7 cm on nominal card (0.365 kg/m2) and 6.2 cm on 0.45 kg/m2; the booklet says 'Further back? It is too thick. Cut another one.' On thin card (0.28 kg/m2) it reads 5.1 cm and passes. On the day, p.6 'The heavy clip flies farthest?' says flatten the back edge or take thinner card. Neither names the infill, so the family recuts good card or gets the opposite answer. That is K3.1: recovery relies on troubleshooting knowledge that is not supplied.",
+  "K5.3 met: about 25 min of preparation the day before, 40/50 min session, 5 min clean-up, within 45/60 min.",
+  "Bands: 6-8 have the grown-up's hand round theirs for the launch and help with folding; 9-12 have the same steps plus measuring. No unstated precise technique in the build: the grown-up holds the glider still while the balance line is drawn (p.5 step 9)."
+ ],
+ "blocking_fixes": [
+  "content/DY+6/story.md, Grown-up check p.2, 'Test fit and balance' (and experiments/DY+6/contract.json if it holds the line): add a check that catches clips not printed at 100 % infill, before the card is judged, e.g. 'Weigh the clips on a kitchen scale: about 5, 10 and 20 g. Is the heavy clip much lighter? It was not printed at 100 % infill: print the clips again.' Give a check without a scale too, and change 'Further back? It is too thick. Cut another one.' to 'Further back? First check that the clips were printed at 100 % infill. If they were, the card is too thick: cut another one.'",
+  "content/DY+6/story.md, p.6 'If it doesn't work', row 'The heavy clip flies farthest?': add the third cause, e.g. 'Were the clips printed at 100 % infill? If not, the grown-up prints them again.' Add the same cause to the table in experiments/DY+6/spec.md section 6."
+ ],
+ "non_blocking": [
+  "p.5 step 7: from behind the start line it is hard to see where the glider first touched, and it slides on. Add 'The grown-up watches the spot too'.",
+  "p.5 step 7: slips of earlier flights lie where the next flight lands, and a sliding glider can move them. Say to put a moved slip back, or mark at the side of the lane.",
+  "p.3 'Stop if ... the keel comes loose' has no recovery: add 'tape the keel down again'.",
+  "p.5 step 6: say which clip to practise with (the middle one shows a real glide first, but gives the answer away; or 'any clip')."
+ ],
+ "judged_hash": "65e7974beb275852cbd7bd63a9ef7be297af75f0ce5dd58d42bb630f4b16df65",
+ "confidence": "med"
+}

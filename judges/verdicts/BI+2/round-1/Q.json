@@ -1,0 +1,38 @@
+{
+ "judge": "Q",
+ "item": "BI+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed part renders experiments/BI+2/cad/out/preview/windpipe.png, nut.png and handle.png, and every page image dist/preview/BI+2/page-1.png to page-6.png; also viewed enlarged crops of the figures from dist/pdf-a4/BI+2.pdf (pages 1, 3, 4, 5, 6) to settle details. The builds already in dist/ and cad/out/ were read; they were not rebuilt.",
+  "windpipe.png, nut.png, handle.png against page-1.png 'What you need': windpipe x1 (threaded stem, double cone, two branches with end rims), nut x1 (ten-lobed, threaded bore), handle x1 (lobed grip, shaft, round head) all match in silhouette, proportion and count with spec.md section 8 and parts.json (Q5.1 met). Four bands are drawn: two on lungs, one on the handle, one on the bottle, as listed.",
+  "windpipe.png against page-4.png step 2 and its close-up: band sits in the groove above the end rim; 'band' and 'little rim' point at the real SPIG_D groove and LIP_D lip (Q5.2 met).",
+  "windpipe.png against page-4.png step 3: bottle upside down, thread first through the cut end, cone seats inside the neck, thread out below. Matches the CAD pose; order is feasible because the windpipe goes in before the sheet closes the end.",
+  "windpipe.png and nut.png against page-4.png step 4: nut is the right way round under the neck, and the arrow direction tightens a right-hand thread. But the caption begins 'Hold the thread', and the panel is cropped at the lower face of the nut. The thread end that comes out below the nut (about 7 mm in the CAD pose: 37 mm of stem above the start of the neck, 20 mm neck, 10 mm nut) is cut off and no hand holds it. The feature the action depends on, and the finished state, are not shown. This is a 6-8 step, where the picture must carry the step (Q3.1; band rule: any mismatch blocks).",
+  "The title/alt text of content/BI+2/illustrations/step-4.svg describes a 'round close-up' that is not in the drawing on page-4.png.",
+  "handle.png against page-4.png steps 5 and 6: film over the head, band directly under the head, head-first insertion, top of grip level with the taped edge, then band and tape outside. All match the features band, head and level in features.json; feasible.",
+  "windpipe.png and nut.png against page-3.png clean-up picture: nut first, windpipe out at the open end is the right order, but the windpipe is drawn bare. The lungs are tied on deep inside the bottle and come out with it (spec.md section 2 'Apart again': nut off, windpipe out, then bands and lungs off). The text above lists the lungs as taken off before the windpipe is mentioned, so the picture reinforces a wrong order (Q3.1).",
+  "handle.png against page-5.png steps 7 to 9 and page-6.png answer and thumb pictures: grip level when up, whole shaft and head below the edge when down, film cone from under the head to the edge. Consistent with the CAD (UP = 32 mm each way), no scale drift within a row.",
+  "page-1.png hero and close-up: 'hole at the top', windpipe, bottle, film sheet, handle and two lungs all point at the right things. page-2.png: cut line 15 cm from the ring, tape inside and outside, bag cuts to scale (9 cm corners, 20 cm square on a 22 x 32 cm bag).",
+  "Figures are drawn from the CAD solids by content/BI+2/illustrations/make_figs.py; design/style/assets.svg has no separate, possibly stale, symbol for these parts (searched as text) (Q5.5 met)."
+ ],
+ "blocking_fixes": [
+  "content/BI+2/illustrations/make_figs.py _step4() -> step-4.svg, page 4 step 4: move or widen the crop so the whole nut and the thread end coming out below it are visible, and show a second hand (or a labelled pointer 'hold here') on that thread end, so that the picture shows 'Hold the thread and turn the nut'. Correct the alt text: remove the 'round close-up' or draw it.",
+  "content/BI+2/illustrations/make_figs.py adult_apart() -> adult-apart.svg, page 3 Clean-up: draw the windpipe coming out with its two lungs and bands still on (S.pipe('flop', ...)). In content/BI+2/story.md, Clean-up, state the order to match: sheet and its tape off, nut off, windpipe out at the open end, then bands and lungs off."
+ ],
+ "non_blocking": [
+  "step-1.svg, page 4: the opened pocket is drawn about twice as deep as the flat corner beside it at the same width; opening a corner does not make it deeper. Draw the flat corner larger or the pocket shallower.",
+  "guess-a/b/c.svg, page 5: the lungs' rubber bands are missing, and in A the lungs are thin rods starting under the branches instead of film over them.",
+  "thumb.svg, page 6: the hand on the hole is a pointing-finger hand; the text says thumb."
+ ],
+ "judged_hash": "9c691e32beaac9c7dd353e8571ceaae47a41ba272d0de1149532ab40ce6b88a2",
+ "pages_viewed": [
+  "dist/preview/BI+2/page-1.png",
+  "dist/preview/BI+2/page-2.png",
+  "dist/preview/BI+2/page-3.png",
+  "dist/preview/BI+2/page-4.png",
+  "dist/preview/BI+2/page-5.png",
+  "dist/preview/BI+2/page-6.png"
+ ],
+ "confidence": "med"
+}

@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "DY+6",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=DY+6 run on the current source: clip_light, clip_middle, clip_heavy and post all ok=True, watertight, one body, no overhang or bridge flagged. All four .stl and .3mf files were also opened here with trimesh: watertight, 1 body, resting at z = 0, steepest downward face 38.8 deg from vertical.",
+  "Viewed as images: cad/out/preview/clip_light.png, clip_middle.png, clip_heavy.png, post.png. Clips stand on a flat side with an open slot between the fingers; the post lies on its profile. All support-free as print_notes.md states.",
+  "Sizes: clips 50 x 34 x 19 mm, post 54 x 46 x 36 mm, far inside 170 mm. Walls: FINGER_T 1.6, POST_T 1.8, light ball WALL 1.6 nominal; cad/check_mesh.json measures 1.54 mm minimum on the faceted light ball.",
+  "Caps: print_notes.md Estimates and spec.md section 7 state a slicer estimate of 44.9 g and 1.79 h, one plate; under 72 g / 3.6 h, light tier, so no shrink pass is needed. The notes explain why the volume model (30.9 g, 1.01 h, stock infill) is too low for solid clips. Solid masses recomputed from the meshes: 5.1, 9.9 and 20.4 g, matching the stated 5, 10 and 20 g.",
+  "Fits (cad/dy_plus_6.py; print_notes.md Fits): GRIP_GAP 0.35, SLOT 1.2, CARD_T, TAPE_T, BED_CHAMFER 0.4 and MACHINE_VAR 0.15 are named parameters. Both openings are evaluated at -0.15 / +0.15. The card grip is a spring grip, adjusted with strips of tape; the worst case (thin card, loose print) loses its grip with one strip and holds with 1.3 N with three (model). A test fit is prescribed. The coupon is cited, with the reason that it has no ladder for card. No bought object enters a bore.",
+  "First-layer risk is handled: the ridges are chamfered on the bed side (1.15 mm gap on the bed), confirmed in the source and by assembly_checks().",
+  "Compatibility: print_notes.md names the stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini, matching print/compatibility.md, and says it was sliced on A1, P2S and A1 mini only and not printed. No LW-PLA, so A5.4 does not apply.",
+  "A1 mini: native fit; one plate in cad/out/bed_180mm/ (plate_1.3mf, 4 objects, extents 165.9 x 73.9 x 36 mm, detection corner free). tools/a1mini.py defines this folder as the current name of out/a1mini/. No brim.",
+  "4 and not 5: every 5-anchor is met except the two small points in non_blocking (measured 1.54 mm wall; 100 % infill not carried by the plate file). The slicer figures were read as quoted in the notes; release/slicer.json is not an input of this judge and was not opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+6/cad/dy_plus_6.py, WALL: raise 1.6 to 1.7 mm, or export clip_light with a finer mesh tolerance, so that the measured minimum in check_mesh.json (now 1.54 mm) is at least 1.6 mm; then update the light clip's mass in model.py and the notes if it moves.",
+  "experiments/DY+6/cad/print_notes.md, Print settings: the plate file does not store the clips' 100 % infill, on which the experiment depends. Store it as a per-object setting in the plates if the slicers accept it; until then the present instruction and the weighing check are an adequate safeguard."
+ ],
+ "judged_hash": "98887e1dfff98521a0a40fdb211288ee2004d92c42b1d5cc67593f80164c533c",
+ "confidence": "high"
+}

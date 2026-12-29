@@ -1,0 +1,30 @@
+{
+ "judge": "K",
+ "item": "CH+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: experiments/CH+5/cad/out/preview/tray.png; dist/pdf-a4/CH+5.pdf pages 1 to 6, each rendered to an image and opened.",
+  "K5.1 met. Page 6 shows and names what success looks like (small cubes, long needles, white crust); page 2 gives when (first crystals after about 2 days, all three shapes within a week in about 9 of 10 homes, marked as a model estimate). expected.md and oracle.json agree: 89 %; first crystals salt 1.8, Epsom 2.0, soda 0.2 days in the middle home. The number and shape of the crystals are assumed there, and no bench run exists.",
+  "K5.2 met in part, apparatus: no mating fits (print_notes.md 'Fits'); 5 ml stands 4 mm deep in a 10 mm well that holds 12.5 ml; tilt to spill 16.6 degrees (15.4 overfilled); each well has its own wall and the strip holds 23.4 ml, more than all three wells; overnight leak test with 10 ml per well and a stated pass sign (page 2). Good margins for sloppy filling and carrying.",
+  "K5.2 met in part, materials: page 1 and page 2 name plain salt and anti-caking agents, with a picture; dark PLA and the shell settings that make the wells solid are stated.",
+  "K5.2 NOT met, Epsom recovery: page 6 'No needles in well E? Drop in two or three dry grains of Epsom salt. Look again tomorrow.' This works only while the well is still wet. expected.md puts the Epsom well dry at 3.2 days in the middle home and 6.6 at the 95 % end, so a family that compares after a week (spec step 8) usually has a dry well, where dry grains do nothing. The recovery that would work, 5 ml of warm water and let it grow again, is printed only as a 9-12 extension and is not linked to this fault.",
+  "K5.2 NOT met, salt recovery: page 6 'Salt well still wet after a week? Normal ... Keep waiting.' has no limit and no action. model.py sets the brine in balance with air at 75 % humidity (aw 0.75): in a damper room the well never dries. expected.md: over 30 days at the 95 % end; the damp-room arrangement gives salt cubes in 23 % of homes. The move to a drier room is on page 5 only under 'Nothing to see after three days?', a sign such a family does not have, because the soda and Epsom wells do show crystals.",
+  "K5.2 weaker point, dissolving: page 4 step 3 says stir 'until the water is clear', then 'Still grains in pot S or E? Stir one more minute.' and stops. With the spec's own ranges (spoon 3.5 to 6 ml, level 0.7 to 1.35, packing 1.0 to 1.3 g/ml) my check of 100000 draws gives more than 3.59 g of kitchen salt in 10 ml, more than can dissolve, in about 15 % of homes. Those grains never go, and the card says that leftovers are fine only for baking soda.",
+  "K5.3 met: 30 min (6-8) and 40 min (9-12) today plus 2 minutes a day fit the 45 and 60 minute caps; preparation is 5 min for the leak test, 5 min the day before and 5 min set-up; clean-up is short.",
+  "Skills: level spoon, dark ring at 10 and at 5, tilting the pot are all stated and drawn, and step 4 gives help ('Tricky? The grown-up holds the pot, or pulls while you say stop'). No rehearsal needed, so K1.1 does not apply.",
+  "Score: K5.1 and K5.3 are met, but two of the likeliest poor results lead to a recovery that cannot work in the state the family is likely to be in; what would help is troubleshooting knowledge the card does not supply there (K3.1). The lowest criterion sets the score."
+ ],
+ "blocking_fixes": [
+  "content/CH+5/story.md, page 6 'If it doesn't work, and when you finish', row 'No needles in well E?' (and the matching failure row in experiments/CH+5/contract.json): split by what the child sees. Change to: 'No needles in well E? Still wet: drop in two or three dry grains of Epsom salt. Look again tomorrow. Already dry: the grown-up checks the warm tap water. Put 5 ml in well E, stir gently until the crystals are gone, and wait again.' Keep every existing safety line.",
+  "content/CH+5/story.md, page 6, row 'Salt well still wet after a week?' (and the matching failure row in experiments/CH+5/contract.json): add the action and the reason for a damp room. Change to: 'Salt well still wet after a week? Salt holds on to its water. Wait another week. No cubes yet? The room is too damp: the grown-up carries the plate, level and slowly, with both hands, to a drier, warmer room.'",
+  "content/CH+5/story.md, page 4, line under step 3 'Still grains in pot S or E? Stir one more minute.': add the end of the check: 'Some grains still left? That is fine: use only the clear water above them.'"
+ ],
+ "non_blocking": [
+  "content/CH+5/story.md, page 5 'If something goes wrong': add a row for water on the tray floor round the wells while the paper is dry (a spill or a slow seep, the case the strip is built for): what to do and when to stop.",
+  "content/CH+5/story.md, page 5 step 4: add one short hint for air in the syringe ('Air in the syringe? Push it back into the pot and pull again').",
+  "content/CH+5/story.md, page 6: salt cubes can be as small as 0.4 mm (oracle.json, 5 % end); add 'Too small to see? Take a photo and make it bigger' beside the picture; page 1 has it only under Nice to have."
+ ],
+ "judged_hash": "6662161e5c594ae506ce77320e0567423b096497d5e27ba99538e98f1901ecff",
+ "confidence": "med"
+}

@@ -10,94 +10,110 @@ row: R07
 bands: [6-8, 9-12]
 difficulty: 1
 session_minutes: {6-8: 35, 9-12: 45}
-print_hours: 1.7
-filament_grams: 38
+print_hours: 1.9
+filament_grams: 17.0
 source_candidates: [CAND-280]
 licence_provenance: redesign-from-concept
 status: prepared
 ---
 
-# CH+1 — The Goo That Fights Back
+# CH+1: The Goo That Fights Back (activity card)
 
-## 1. Concept
-Cornstarch stirred into a little water makes a goo that flows like a liquid when pushed slowly but turns stiff, almost solid, when hit or pulled fast.
-- **6–8:** pull the disc out slowly and it slides out; yank it fast and the goo grabs it, and the whole pot comes up too. A dropped marble makes no splash.
-- **9–12:** the goo is a crowd of solid cornstarch grains with just enough water between them. Moved slowly, water lets the grains slide past each other; pushed or pulled fast, the grains jam together before the water can move, and the goo acts like a solid. It is a mixture (a suspension), not a new substance: the cornstarch settles out if left. More cornstarch makes the jamming stronger.
+## 1. What the card does
+The child mixes cornstarch and water in a yoghurt pot until a tap feels hard but the goo still runs. A printed pull disc is pushed to the bottom and pulled out twice: slowly, then fast.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+- **Question:** Pull the disc out slowly, then fast. What will the pot do?
+- **Result:** slowly, the disc slides out and the pot stays on the tray. Fast, the goo locks stiff, holds the disc, and the pot comes up with it for a moment.
+- **Idea:** goo is a crowd of tiny solid grains with water between them. Moved slowly, the grains slide past each other; moved fast, they jam.
+- **One thing to change:** how fast you pull.
+- **9–12, go further:** the second recipe. Stir in 3 more spoons of water, guess, and pull fast again: the pot stays down.
+
+## 2. Steps (pages 4 and 5)
+1. Spoon 6 level dessert spoons of water into the pot. Dry the spoon.
+2. Stir in 8 level spoons of cornstarch, one at a time, slowly.
+3. Tap the goo with the back of the spoon. Soft or splashing: one more spoon, tap again. Hard, but it still runs off the spoon: ready.
+4. Push the pull disc slowly down to the bottom. The goo covers the disc.
+5. Guess first. Then the slow pull: straight up, count slowly to ten until the disc is out of the goo. Look at the pot and tick.
+6. Stir slowly, right down to the bottom. Push the disc down again.
+7. Fast pull: one quick pull, straight up; stop a hand's width up. Look at the pot and tick. Lower it onto the tray.
+8. Do both pulls two more times, and stir before each one.
+
+Then the grown-up bins the goo; everybody washes hands.
+
+**Who holds what:** one hand on the knob, fingers under its slope; nobody holds the pot. How it comes apart: the disc lifts out of the goo; nothing is joined.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`; model estimates)
+| | |
+|---|---|
+| cornstarch to 6 level dessert spoons of water | 9 to 14 level spoons (9 of 10 homes) |
+| cornstarch in one batch | 46 to 86 g (9 of 10 homes), at most 109 g |
+| pot and goo weigh | about 105 to 177 g |
+| slow pull: the pot stays on the tray | 99 % of homes |
+| fast pull: the pot comes up, first go | 86 % of homes ("about 17 of 20") |
+| both, after the help row (pull quicker, then one more spoon of cornstarch, up to three; the model counts the spoons only) | 99 % |
+| 9–12: the pot stays down after 1, 2, 3 more spoons of water | 55 %, 96 %, 100 % |
+
+**6000 simulated homes**, everything varied at once (spoon size, packed or fluffy powder, make of cornstarch, pot, speed of the hand, how hard the goo grips):
+
+| arrangement | works first go | after the help row |
 |---|---|---|
-| child's role | mixes the goo with a spoon, slides the tower's trapdoor to drop the marble (the adult seats it in the gate) into water and into goo, does the slow and fast disc pulls | mixes two recipes (3:2 and 2:1 cornstarch:water by spoonfuls); runs the drop test from 3 heights in both; scores the fast-pull test (pot lifts / disc slips) for each recipe |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | 2 drops (water, goo) + slow and fast pull | 3 heights × 2 liquids + pull test × 2 recipes; table |
-| prediction form | pick a picture: splash or no splash; disc slips or pot lifts | sentence + reason for each test |
-| why-it-works | contrast picture: slow pull (grains slide, water between) vs fast pull (grains jammed) + ≤ 2 sentences | Claim–Evidence–Reasoning from their table |
+| **a spoon at a time until a tap feels hard, 40 mm disc with ribs (this card)** | **85 %** | **99 %** |
+| the same with a plain flat disc: it sticks to the bottom | 61 % | 72 % |
+| the same with the prepared 45 mm disc | 89 % | 97 % |
+| fixed recipe 3 to 2 (prepared) | 45 % | |
+| fixed recipe 2 to 1 (prepared) | 68 % | |
+| a narrow pot, 43 to 55 mm wide | 73 % | 73 % |
+| goo not stirred before the slow pull: only 62 % of pots stay down | | |
 
-## 3. Pedagogical devices used
-- **POE:** predict splash and pull → test → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the drop and pull table.
-- **Productive failure:** Pia pours all the water in at once "to save time"; the goo is runny and nothing fights back. Recovery: add cornstarch a spoonful at a time until it cracks when tapped (introduced MS-1).
-- **Dialogic prompts:** "What did your fingers feel when you pushed slowly? fast?", "Where did the water go when you squeezed?"
-- **Guided-discovery fading:** the 9–12 recipe comparison is planned by the child.
+So the tap sets the recipe, not a fixed number; the goo is stirred before every pull; a finger must fit beside the disc. The grown-up tries one batch the day before and writes down the number of spoons. The effect is modelled, not bench-tested; every assumption is in `expected.md`. The model does not say how high or how long the pot comes up.
 
-## 4. Builds on
-- **Earlier episodes:** CH-1 (kitchen ingredients measured fairly; mixtures; nothing is tasted); DY-1 (drop and launch heights as a fair test) if done; MS-2 (measuring liquids).
-- **Prerequisites for an optional entry:** CH-1 done (kitchen-lab rules: measure, don't taste, clean up). No printed part from it is needed.
+## 4. If it doesn't work
+The rows are in `contract.json` (`failure_rows`): pot stays down in the fast pull, pot comes up in the slow pull, crumbly goo, spoon will not go in, disc sticks, disc not covered, pot tips, disc cracks. In the model, one spoon of water cures 241 of the 246 slow pulls that failed in 20000 homes.
 
-## 5. Episode premise
-Pia's little cousin spilled cornstarch into the washing-up water, and now the bowl "fights back" when you poke it. The children build a marble drop tower and a pull disc to test the goo fast and slow. Side-quest off Cabbage Colour Detective (the Kitchen Lab). Full premise: `content/CH+1/premise.md`.
+## 5. Time
+Print 1.9 h (slicer estimate). Grown-up: 5 minutes for the test fit, 15 minutes for the trial the day before. Session 6–8: 35 min (set-up 3, mix and tap 12, guess 2, pulls 10, result 3, clean-up 5). 9–12: 45 min (10 more for the second recipe). Estimates.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** in water the marble splashes and drops straight down; in good goo there is no splash, a small dent, and the marble then sinks slowly. Slow pull: the disc comes out, coated. Fast pull: the disc resists strongly and the light pot lifts with it (or the goo cracks). The 2:1 recipe fights back more than 3:2.
-- **Designed expected failure (productive failure):** too much water at once → runny, no fighting back.
-- **Failure modes:**
+## 6. Reuse
+No Core part is reused. The card needs nothing from station CH-1.
 
-| symptom | cause | recovery |
-|---|---|---|
-| goo is runny, no effect | too much water | add cornstarch 1 spoon at a time and stir slowly until a tap cracks the surface |
-| goo is crumbly, won't flow | too little water | add water a teaspoon at a time |
-| pot slides instead of lifting on the fast pull | pot heavy or full | use a small yoghurt pot only half full |
-| marble sticks in the goo | it has sunk to the bottom | the adult fishes it out with the spoon, rinses it and seats it in the gate again |
-| goo dries on the table | spilled bits | let it dry, then sweep up the powder |
-
-## 7. Time
-- **Printing:** ≈ 1.7 h (drop tower with marble gate 1.1 h, pull disc with handle 0.4 h, stand ring for the pot 0.2 h). Under the 4 h cap.
-- **Family session:** 6–8: 35 min; 9–12: 45 min.
-- **Adult prep:** 5 min: lay a tray and old newspaper; measure cornstarch.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 7. Printing
+One part on one plate (220 mm bed and 180 mm bed). OrcaSlicer, Bambu Lab A1, stock profile: **17.0 g, 1.9 h**; the plates load and slice cleanly for the A1, P2S and A1 mini (printers and profiles: `print/compatibility.md`). A1 mini: native fit. Ordinary PLA, 0.20 mm layers, no supports, no brim, nothing to change in the slicer.
 
 ## 8. Bill of materials
-**Printed parts**
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| pull disc | 1 | Ø 40 × 130, knob Ø 34 | is pushed into the goo and pulled out |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| drop tower with marble gate | 160 mm post with a sliding trapdoor gate that holds one marble and drops it from 5, 10 or 15 cm above the pot, always from the same spot | 60 × 60 × 160 | PLA | marble seat S/M/L = marble ladder steps (coupon) with a tape-shim lip (adjustable) |
-| pull disc with handle | Ø 45 disc with holes, on a 100 mm handle with a finger ring | Ø 45 × 105 | PLA | — |
-| pot stand ring | ring that centres a yoghurt pot under the tower | Ø 90 × 10 | PLA | ring wedge for pots Ø 60–80 (adjustable) |
+**Needed:** cornstarch, about 250 g for the trial and the session (also sold as cornflour or maize starch); a cup of tap water, 6 level dessert spoons (9–12: 3 more) and some to rinse; a clean, empty plastic yoghurt pot, 7 to 10 cm tall, at least 200 ml, with room for a finger beside the disc; a dessert spoon; a tray with a rim; paper towel; a pencil; a bin bag. **Nice to have:** old clothes or an apron. **Top-up:** none. Pot sizes were not measured; the finger check rules out a pot that is too narrow.
 
-All parts print without supports; the tower's gate slides in a vertical slot. Walls ≥ 1.6 mm on the tower.
+## 9. Safety
+| hazard | rule |
+|---|---|
+| powder and goo | only cornstarch and tap water; nobody tastes or eats them; the pull disc never for food or drink; not with a maize allergy in the family |
+| dust | spoon low and gently, do not breathe it in, keep it away from flames and hot hobs |
+| splashing goo | faces back; the fast pull stops a hand's width up, about 7 cm, so the disc stays at or below the rim of even the lowest pot; nobody holds the pot, so no pull can build up and jerk free; rinse eyes with clean, lukewarm tap water, and get medical advice if it still hurts |
+| wet, slippery floor | work over the tray, wipe up at once |
+| blocked drain | goo goes in the bin, never down a sink or toilet; wipe first, then rinse |
+| spoiled goo | not kept: in the bin straight after the session |
+| small things | no marbles, coins or beads; disc 40 mm, knob 34 mm |
+| broken bits | check before every session, bin them; stop if the disc, the stem, the knob or the pot cracks |
+| under 3 | powder, goo, pull disc and broken bits out of reach, during and after the session |
 
-**Home kit (named exactly):** cornstarch (maize starch), about 8 level tablespoons; tap water, about 5 tablespoons; 2 yoghurt pots; a spoon; 1 marble; water for the comparison pot; a tray and newspaper; a measuring jug; optional: 2 drops of food colouring.
+No magnets, heat, pressure, sharp tools, light or noise. All lines, word for word: `contract.json` `required_lines`.
 
-**Top-up:** none.
+## 10. Licence provenance
+- CAND-280: https://www.scientificamerican.com/article/oobleck-bring-science-home/ (©), https://www.funwithmama.com/how-to-make-goop-with-cornstarch-and-water/ (©), https://kitchenlab4kids.ignatianum.edu.pl/eksperyment/making-slime-with-cornstarch/ (licence not stated). **Redesign from concept: no geometry, text or images copied.** Cornstarch goo is a public classroom recipe. The book character's name associated with it is not used in the title or in child-facing text.
+- Read for the model, numbers only, cited by URL: https://arxiv.org/pdf/1711.02196 (how the goo locks), https://arxiv.org/abs/1603.02247 (a 25 mm plate pulled out of cornstarch goo: about 50 Pa slowly, up to about 70 kPa fast). Licence as found on both arXiv pages: arXiv non-exclusive distribution licence 1.0, which gives no right to adapt; nothing is copied or adapted.
+- Read as evidence that the effect exists: https://beam.ucla.edu/files/oobleck.pdf, a lesson plan that lets a light bowl or cup of goo rise for a moment with a quickly lifted hand or spoon (licence not stated; nothing is copied or adapted).
 
-## 9. Safety notes (feeds the Grown-up check)
-- **Chemicals (rule 17, F4):** cornstarch (maize starch) and tap water only, plus optional food colouring; nothing is eaten or tasted. No other kitchen chemicals are mixed in.
-- **Water (F16):** small pots on a tray; the adult supervises; spills wiped; pots emptied at the end.
-- **Disposal:** **never pour the goo down the sink** (it can block the drain); scrape it into the bin, or let it dry and throw away the powder.
-- **Small parts (rule 21, F13):** the marble is under 30 mm, so only the adult handles it: the adult seats it in the tower gate, fishes it out with the spoon after each drop and keeps it in a lidded pot between drops; the child only slides the trapdoor. Younger children in the house: marbles are a choking hazard; the adult puts it away straight after.
-- **Food contact (F18):** printed parts are not used as spoons or cups; the goo is mixed with a kitchen spoon that is washed afterwards.
-- **Magnets, heat, pressure, batteries, tools, launched parts:** none (the marble only falls 15 cm into a pot).
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** sets up the tray; measures cornstarch; seats the marble in the gate before each drop and fishes it out after; asks "what did your fingers feel?"
-- **What the child does:** mixes, slides the trapdoor to drop the marble, pulls, records, cleans up.
-- **Clean-up:** goo in the bin; rinse parts and pots; wipe the tray.
+## 11. Not yet known
+Nothing has been printed and no goo has been mixed. A bench run must confirm the spoons, both pulls in two pots and with two makes of cornstarch, how high the pot comes up, and how much goo splashes (`cad/print_notes.md`, "Needs a human").
 
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — states of matter and properties of materials; mixtures; observe and describe transformations.
-- **NGSS (K–6 practices):** planning and carrying out investigations; constructing explanations. Content pointer: 2-PS1-1 (classify materials by observable properties), 5-PS1-3.
-
-## 11. Licence provenance
-- Source candidate CAND-280: Scientific American "Oobleck: Bring Science Home" (https://www.scientificamerican.com/article/oobleck-bring-science-home/), ©; Fun with Mama (https://www.funwithmama.com/how-to-make-goop-with-cornstarch-and-water/), ©; Kitchen Lab 4 Kids (https://kitchenlab4kids.ignatianum.edu.pl/eksperyment/making-slime-with-cornstarch/), licence not stated.
-- **Redesign from concept: no geometry, text or images copied.** Cornstarch goo is a public classroom recipe; the drop tower, gate and pull disc are original designs. The book character's name associated with the goo is not used in any title or child-facing text.
+## 12. Changes from the prepared spec
+- **Out:** the drop tower, the marble (choking hazard) and the pot ring. One printed part is left.
+- **Disc 40 mm, not 45 mm, without holes, with channels underneath.** A flat disc sticks to the bottom even in a slow pull; a smaller one leaves room for the goo to flow past.
+- **A knob instead of a finger ring:** no finger is caught when the hand pulls fast.
+- **The tap test sets the recipe.** The fixed 3 to 2 recipe works in 45 % of the simulated homes. The second recipe is now 3 more spoons of water, for 9–12.
+- **The fast pull has a stop height,** nobody holds the pot, and the goo is stirred before every pull.
+- **New safety lines:** dust, eyes, maize allergy, slippery floor.
+- **Out:** story sections and food colouring (it stains). Grams and hours are the slicer's: 38 g, 1.7 h → 17.0 g, 1.9 h.

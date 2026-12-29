@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "CH+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/CH+1/cad/out/preview/pull_disc.png (the only part preview) and dist/preview/CH+1/page-1.png to page-6.png; small figures also checked on enlarged crops of dist/pdf-a4/CH+1.pdf. make cad and make build were not re-run, because other judges may be reading the same files: the existing outputs (19:38:01) are newer than the CAD, figure and story sources by file date, and the hash was the same before and after judging.",
+  "Q5.1 count and shape met: spec section 8 and parts.json give one part, pull disc x1; page-1.png (BOM picture and text) and page-5.png step 4 ('1 x pull disc') agree. Against pull_disc.png the silhouette, wide knob with sloping underside, thin stem, flared root and bevelled disc edge match on page-1, page-2, page-3, page-5 and page-6. The preview does not show the underside; the three channels and four ribs drawn on page-1.png 'from below' and page-2.png 'Clear the print' match pull_disc() in ch_plus_1.py and features.json.",
+  "Q5.2 met: knob, stem, disc, channel (page-1.png), knob up, disc down, plate, channel, rib, loose string, rim, touches, a finger fits (page-2.png) all end on the named feature.",
+  "Q5.3 order is feasible: disc down into goo, up slowly, laid on the tray while stirring, down again, up fast to a dashed knob one hand's width higher. Print orientation (page-2.png) equals use orientation, as in print_notes.md.",
+  "Hand action wrong, page-5.png steps 5 and 7 (also step 4, page-1.png cover, page-6.png answer): the caption of step 5 says 'Fingers under the knob' and features.json knob_under says 'fingers pull here', but the hand has one finger on the top edge of the knob and the lower finger in the air beside the slope, with a visible gap. No finger is under the knob, so the drawn grip cannot lift the disc. This is the central action of the card and ages 6-8 follow the picture. Reaches Q3.1; the step can still be done with the adult reading.",
+  "Step 3, page-4.png, middle picture 'hard?': the spoon tip is drawn below the goo surface, just as in the 'soft?' picture. Hard goo should stop the back of the spoon at the surface; the two pictures differ only by drops and impact lines.",
+  "Steps 2 and 4, page-4.png and page-5.png: captions say 'Your other hand holds the pot', but no second hand is drawn. Step 4 therefore looks the same as step 5, where the hand must be off the pot."
+ ],
+ "blocking_fixes": [
+  "content/CH+1/illustrations/make_figs.py knob_hand(), used by step-4, step-5, step-7 (page 5); the same hand is drawn in hero() (page 1) and answer() (page 6): redraw the hand so that for steps 5 and 7, the cover and the answer the fingers lie under the knob's sloping underside and touch it (features.json knob_under), with no gap; correct the comment and rebuild.",
+  "content/CH+1/illustrations/make_figs.py step3(), page 4 step 3, middle picture 'hard?': raise or flatten the spoon so that the back of its bowl rests on the goo surface with no part of it below the surface; keep the 'soft?' picture sinking in.",
+  "content/CH+1/illustrations/make_figs.py step4(), page 5 step 4: draw the other hand holding the outside of the pot, so that it differs from step 5 where no hand holds it.",
+  "content/CH+1/illustrations/make_figs.py step2(), page 4 step 2: draw the other hand holding the outside of the pot, as the caption says."
+ ],
+ "non_blocking": [
+  "page-5.png step 6: the lying disc is cut off by the picture frame; move it so that the whole pull disc shows, and consider a small inset for 'Push the disc down again'.",
+  "page-5.png step 8: the tick-table pots are pale blue, like water; use the goo colour as in the other figures.",
+  "experiments/CH+1/cad/out/preview/pull_disc.png shows no view from below; a second view would show the channels."
+ ],
+ "judged_hash": "e28084542581f5814d1518f208f60676a639e2bea6d17e4186643ca8a3777f51",
+ "pages_viewed": [
+  "dist/preview/CH+1/page-1.png",
+  "dist/preview/CH+1/page-2.png",
+  "dist/preview/CH+1/page-3.png",
+  "dist/preview/CH+1/page-4.png",
+  "dist/preview/CH+1/page-5.png",
+  "dist/preview/CH+1/page-6.png"
+ ],
+ "confidence": "high"
+}

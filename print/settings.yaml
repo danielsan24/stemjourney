@@ -26,6 +26,14 @@ episodes:
     fr: ['Seulement si tu fais le poids lourd (il faut 2 rondelles M8) : ajoute une pause avant la couche de 5,6 mm. Ce qu''il faut faire pendant la pause est dans les pages de l''adulte du livret.']
     es: ['Solo si haces la pesa lastrada (hacen falta 2 arandelas M8): pon una pausa antes de la capa de 5,6 mm. Lo que hay que hacer en la pausa está en las páginas del adulto del cuadernillo.']
     de: ['Nur für das schwere Gewicht (dafür brauchst du 2 M8-Scheiben): eine Pause vor der Schicht bei 5,6 mm einfügen. Was in der Pause zu tun ist, steht auf den Seiten für Erwachsene im Heft.']
+  BI+2:
+    source: print notes
+    slicer: [{brim: 5}]
+    en: ['Whole plate: 5 mm brim. The windpipe is tall and stands on two small feet.']
+    it: ['Tutto il piatto: brim di 5 mm. La trachea (windpipe) è alta e sta su due piedini.']
+    fr: ['Tout le plateau : bordure de 5 mm. La trachée (windpipe) est haute et tient sur deux petits pieds.']
+    es: ['Toda la placa: borde (brim) de 5 mm. La tráquea (windpipe) es alta y se apoya en dos pies pequeños.']
+    de: ['Ganze Platte: 5 mm Brim. Die Luftröhre (windpipe) ist hoch und steht auf zwei kleinen Füßen.']
   BI-2:
     source: print notes
     slicer: [{walls: 3, top: 5, bottom: 4}]
@@ -66,6 +74,22 @@ episodes:
     fr: ['Tout le plateau : 3 parois, 5 couches dessus, 6 couches dessous.']
     es: ['Toda la placa: 3 perímetros, 5 capas superiores, 6 capas inferiores.']
     de: ['Ganze Platte: 3 Wandlinien, 5 obere Schichten, 6 untere Schichten.']
+  CH+5:
+    source: print notes
+    slicer: [{walls: 3, top: 6, bottom: 6}]
+    en: ['The tray: wall loops 3, top shell layers 6, bottom shell layers 6. That makes the wells hold water.']
+    it: ['Il vassoio (tray): 3 perimetri, 6 strati sopra, 6 strati sotto. Così i pozzetti tengono l''acqua.']
+    fr: ['Le plateau à puits (tray) : 3 parois, 6 couches dessus, 6 couches dessous. Les puits retiennent ainsi l''eau.']
+    es: ['La bandeja (tray): 3 perímetros, 6 capas superiores, 6 capas inferiores. Así los pocillos retienen el agua.']
+    de: ['Die Schale (tray): 3 Wandlinien, 6 obere Schichten, 6 untere Schichten. So halten die Mulden das Wasser.']
+  DY+6:
+    source: print notes
+    slicer: [{parts: [clip_light, clip_middle, clip_heavy], infill: 100}]
+    en: ['The three clips (clip_light, clip_middle, clip_heavy): 100 % infill. Their weight makes the experiment work.']
+    it: ['Le tre clip (clip_light, clip_middle, clip_heavy): riempimento 100 %. È il loro peso che fa funzionare l''esperimento.']
+    fr: ['Les trois clips (clip_light, clip_middle, clip_heavy) : remplissage 100 %. C''est leur poids qui fait marcher l''expérience.']
+    es: ['Los tres clips (clip_light, clip_middle, clip_heavy): relleno 100 %. Es su peso lo que hace funcionar el experimento.']
+    de: ['Die drei Clips (clip_light, clip_middle, clip_heavy): 100 % Füllung. Auf ihr Gewicht kommt es im Versuch an.']
   DY-1:
     source: print notes
     slicer_note: the launcher has faces at exactly 45 degrees (hole roofs, z 99 to 104), so the slicer suggests support; none is needed by the geometry, a print has not confirmed it

@@ -2,6 +2,8 @@
 
 **Optional side-quest · branches from DY-1 (Straw Rocket Range) · Arc 4, The Courtyard · bands 6–8, 9–12 · difficulty 1 · 40/50 min**
 
+> **Superseded.** This is the story idea of the prepared spec. The card has no story and another design: three clips of about 5, 10 and 20 g, no flight without a clip, a flat back edge and a post with a straight top edge. `experiments/DY+6/spec.md` holds the design that is built; its section 13 lists what changed. The text below is kept as history only and is not used in the card.
+
 **Hook.** A gust snatches a paper plate off the courtyard picnic table. It sails, almost flying, for three whole metres, then flips and flops onto the flagstones next to Coil, whose antennae go "!". Teo runs after it: "It was flying! Then it forgot how." Pia is already turning a cereal box over in her hands.
 
 **Explorer's Question.** What does a card glider need to glide instead of flipping?

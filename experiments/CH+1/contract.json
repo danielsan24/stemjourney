@@ -1,0 +1,683 @@
+{
+ "item": "CH+1",
+ "title": "The Goo That Fights Back",
+ "station": null,
+ "concept": "A thick mix of cornstarch and water flows when it is moved slowly and locks stiff for a moment when it is moved fast.",
+ "variable": "how fast the disc is pulled: slowly or fast; the goo, the pot, the disc and the start at the bottom stay the same",
+ "explorers_question": "Pull the disc out slowly, then fast. What will the pot do?",
+ "answer": {
+  "statement": "Pulled slowly, the disc slides out and the pot stays on the tray. Pulled fast, the goo locks stiff, holds the disc, and the pot comes up with it for a moment.",
+  "tokens": [
+   "(?i)\\bpot (comes|came|jumps|goes|lifts) up with\\b",
+   "(?i)\\blifts? the pot\\b",
+   "(?i)\\bgoo (locks|grabs|grips)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bgrains?\\b",
+   "(?i)\\btraffic jam\\b",
+   "(?i)\\bjam(s|med)?\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "spooning, stirring, tapping; the disc at the bottom of the pot; the disc on its way up with an arrow and the count of ten; for the fast pull only the hand, the short arrow and the stop height, with a ? over the pot. Never the pot off the tray, never goo hanging from the disc. The Grown-up check gives the result to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "The pot stays on the tray both times. The goo is wet and slippery.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)the goo is wet and slippery"
+  },
+  {
+   "guess": "The pot comes up in the fast pull. The goo turns stiff.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)the goo turns stiff"
+  },
+  {
+   "guess": "The pot comes up in the slow pull. The goo has more time to stick.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)more time to stick"
+  }
+ ],
+ "parts": [
+  {
+   "id": "pull_disc",
+   "name": "pull disc",
+   "qty": 1,
+   "role": "pulled out of the goo",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "cornstarch",
+    "qty": "about 250 g, trial and session together"
+   },
+   {
+    "item": "cup of tap water",
+    "qty": "6 level dessert spoons; 9–12: 3 more; and water to rinse"
+   },
+   {
+    "item": "plastic yoghurt pot",
+    "qty": "1, 7 to 10 cm tall, holds at least 200 ml, room for a finger beside the disc"
+   },
+   {
+    "item": "dessert spoon",
+    "qty": "1"
+   },
+   {
+    "item": "tray with a rim",
+    "qty": "1"
+   },
+   {
+    "item": "paper towel",
+    "qty": "a few sheets"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "bin bag",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "old clothes or an apron",
+    "why": "goo splashes; it brushes off when dry"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "spoons_starch_low",
+   "what": "level dessert spoons of cornstarch to 6 of water until a tap feels hard, low end (9 of 10 homes)",
+   "unit": "spoons",
+   "tolerance": 0,
+   "booklet_regex": "(?i)(\\d+) to 14 level spoons of cornstarch",
+   "page": 2
+  },
+  {
+   "id": "spoons_starch_high",
+   "what": "the same, high end (9 of 10 homes)",
+   "unit": "spoons",
+   "tolerance": 0,
+   "booklet_regex": "(?i)9 to (\\d+) level spoons of cornstarch",
+   "page": 2
+  },
+  {
+   "id": "spoons_water",
+   "what": "level dessert spoons of water at the start",
+   "unit": "spoons",
+   "tolerance": 0,
+   "booklet_regex": "(?i)cornstarch to (\\d) spoons of water",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "In the fast pull the pot stays down.",
+   "recovery": "You pulled too slowly, or the goo is too thin. Stir, push the disc down and pull quicker. Still down? Stir in one more level spoon of cornstarch. Push the disc down and pull fast again. Do this up to three times. Keep your face back. Nobody holds the pot down. Stop a hand's width up.",
+   "fix_regex": "(?i)pulled too slowly, or the goo is too thin[\\s\\S]{0,100}one more level spoon of cornstarch[\\s\\S]{0,80}up to three times"
+  },
+  {
+   "symptom": "In the slow pull the pot comes up.",
+   "recovery": "The goo has settled, or the pull was too fast. Stir to the bottom and count slowly to ten. Still up? Stir in one spoon of water and try again.",
+   "fix_regex": "(?i)settled[\\s\\S]{0,140}one spoon of water and try again"
+  },
+  {
+   "symptom": "The goo is crumbly and does not run.",
+   "recovery": "There is too much cornstarch. Stir in water, half a spoon at a time, until it runs off the spoon again.",
+   "fix_regex": "(?i)water, half a spoon at a time"
+  },
+  {
+   "symptom": "The spoon or the disc will not go in.",
+   "recovery": "You are pushing too fast. Push slowly and let it sink.",
+   "fix_regex": "(?i)push slowly and let it sink"
+  },
+  {
+   "symptom": "The disc sticks to the bottom.",
+   "recovery": "Do not tug. Lean the stem a little to one side and wait. Goo creeps under the disc and lets it go.",
+   "fix_regex": "(?i)lean the stem a little to one side and wait"
+  },
+  {
+   "symptom": "The goo does not cover the disc.",
+   "recovery": "The pot is too wide. Scrape the goo into a narrower pot. A finger must still fit beside the disc.",
+   "fix_regex": "(?i)into a narrower pot"
+  },
+  {
+   "symptom": "The pot tips over.",
+   "recovery": "Pull straight up, not to the side. Stand the pot up and wipe up the goo at once: it is slippery.",
+   "fix_regex": "(?i)wipe up the goo at once: it is slippery"
+  },
+  {
+   "symptom": "The pull disc cracks.",
+   "recovery": "Stop. The grown-up bins the broken bits and prints a new one before the next session.",
+   "fix_regex": "(?i)bins the broken bits and prints a new one before the next session"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: cornstarch, about 250 g, enough for the trial and the session (also sold as cornflour or maize starch: a fine white powder, never yellow maize meal); a cup of tap water; a clean, empty plastic yoghurt pot, 7 to 10 cm tall, that holds at least 200 ml; a dessert spoon; a tray with a rim; paper towel; a pencil; a bin bag.",
+   "regex": "(?i)Needed:[\\s*]+cornstarch,[\\s*]+about[\\s*]+250[\\s*]+g,[\\s*]+enough[\\s*]+for[\\s*]+the[\\s*]+trial[\\s*]+and[\\s*]+the[\\s*]+session[\\s*]+\\(also[\\s*]+sold[\\s*]+as[\\s*]+cornflour[\\s*]+or[\\s*]+maize[\\s*]+starch:[\\s*]+a[\\s*]+fine[\\s*]+white[\\s*]+powder,[\\s*]+never[\\s*]+yellow[\\s*]+maize[\\s*]+meal\\);[\\s*]+a[\\s*]+cup[\\s*]+of[\\s*]+tap[\\s*]+water;[\\s*]+a[\\s*]+clean,[\\s*]+empty[\\s*]+plastic[\\s*]+yoghurt[\\s*]+pot,[\\s*]+7[\\s*]+to[\\s*]+10[\\s*]+cm[\\s*]+tall,[\\s*]+that[\\s*]+holds[\\s*]+at[\\s*]+least[\\s*]+200[\\s*]+ml;[\\s*]+a[\\s*]+dessert[\\s*]+spoon;[\\s*]+a[\\s*]+tray[\\s*]+with[\\s*]+a[\\s*]+rim;[\\s*]+paper[\\s*]+towel;[\\s*]+a[\\s*]+pencil;[\\s*]+a[\\s*]+bin[\\s*]+bag\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: old clothes or an apron.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+old[\\s*]+clothes[\\s*]+or[\\s*]+an[\\s*]+apron\\.",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download CH-plus-1-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (one plate).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+CH-plus-1-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(one[\\s*]+plate\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, your slicer's standard 0.20 mm profile, no supports, no brim. Leave the pull disc as it stands on the plate: disc down, knob up.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+pull[\\s*]+disc[\\s*]+as[\\s*]+it[\\s*]+stands[\\s*]+on[\\s*]+the[\\s*]+plate:[\\s*]+disc[\\s*]+down,[\\s*]+knob[\\s*]+up\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the print: pull off strings and any sharp first-layer lip by hand, also in the channels under the disc. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+in[\\s*]+the[\\s*]+channels[\\s*]+under[\\s*]+the[\\s*]+disc\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: stand the pull disc in the empty pot, right against one side. A finger must fit between the disc and the other side, and the knob must stand well above the rim. Pot too narrow or too tall? Take another pot; the print is fine.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+the[\\s*]+pull[\\s*]+disc[\\s*]+in[\\s*]+the[\\s*]+empty[\\s*]+pot,[\\s*]+right[\\s*]+against[\\s*]+one[\\s*]+side\\.[\\s*]+A[\\s*]+finger[\\s*]+must[\\s*]+fit[\\s*]+between[\\s*]+the[\\s*]+disc[\\s*]+and[\\s*]+the[\\s*]+other[\\s*]+side,[\\s*]+and[\\s*]+the[\\s*]+knob[\\s*]+must[\\s*]+stand[\\s*]+well[\\s*]+above[\\s*]+the[\\s*]+rim\\.[\\s*]+Pot[\\s*]+too[\\s*]+narrow[\\s*]+or[\\s*]+too[\\s*]+tall\\?[\\s*]+Take[\\s*]+another[\\s*]+pot;[\\s*]+the[\\s*]+print[\\s*]+is[\\s*]+fine\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, try it once yourself, from the first spoon to the fast pull. Write down how many spoons of cornstarch your goo needed. Put that goo in the bin; mix fresh goo with the child.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+it[\\s*]+once[\\s*]+yourself,[\\s*]+from[\\s*]+the[\\s*]+first[\\s*]+spoon[\\s*]+to[\\s*]+the[\\s*]+fast[\\s*]+pull\\.[\\s*]+Write[\\s*]+down[\\s*]+how[\\s*]+many[\\s*]+spoons[\\s*]+of[\\s*]+cornstarch[\\s*]+your[\\s*]+goo[\\s*]+needed\\.[\\s*]+Put[\\s*]+that[\\s*]+goo[\\s*]+in[\\s*]+the[\\s*]+bin;[\\s*]+mix[\\s*]+fresh[\\s*]+goo[\\s*]+with[\\s*]+the[\\s*]+child\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): 9 to 14 level spoons of cornstarch to 6 spoons of water. In the slow pull the pot stays on the tray. In the fast pull the pot comes up with the disc for a moment, then slides off.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+9[\\s*]+to[\\s*]+14[\\s*]+level[\\s*]+spoons[\\s*]+of[\\s*]+cornstarch[\\s*]+to[\\s*]+6[\\s*]+spoons[\\s*]+of[\\s*]+water\\.[\\s*]+In[\\s*]+the[\\s*]+slow[\\s*]+pull[\\s*]+the[\\s*]+pot[\\s*]+stays[\\s*]+on[\\s*]+the[\\s*]+tray\\.[\\s*]+In[\\s*]+the[\\s*]+fast[\\s*]+pull[\\s*]+the[\\s*]+pot[\\s*]+comes[\\s*]+up[\\s*]+with[\\s*]+the[\\s*]+disc[\\s*]+for[\\s*]+a[\\s*]+moment,[\\s*]+then[\\s*]+slides[\\s*]+off\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "first_go",
+   "page": 2,
+   "text": "In our computer model, the fast pull lifts the pot on the first go in about 17 of 20 homes. The pot stays down? Pull quicker, or stir in one more spoon of cornstarch, up to three times. That nearly always cures it.",
+   "regex": "(?i)In[\\s*]+our[\\s*]+computer[\\s*]+model,[\\s*]+the[\\s*]+fast[\\s*]+pull[\\s*]+lifts[\\s*]+the[\\s*]+pot[\\s*]+on[\\s*]+the[\\s*]+first[\\s*]+go[\\s*]+in[\\s*]+about[\\s*]+17[\\s*]+of[\\s*]+20[\\s*]+homes\\.[\\s*]+The[\\s*]+pot[\\s*]+stays[\\s*]+down\\?[\\s*]+Pull[\\s*]+quicker,[\\s*]+or[\\s*]+stir[\\s*]+in[\\s*]+one[\\s*]+more[\\s*]+spoon[\\s*]+of[\\s*]+cornstarch,[\\s*]+up[\\s*]+to[\\s*]+three[\\s*]+times\\.[\\s*]+That[\\s*]+nearly[\\s*]+always[\\s*]+cures[\\s*]+it\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: put the tray on a steady table, and the pot on the tray. Have the cornstarch, the water, the spoon and the paper towel ready.",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table,[\\s*]+and[\\s*]+the[\\s*]+pot[\\s*]+on[\\s*]+the[\\s*]+tray\\.[\\s*]+Have[\\s*]+the[\\s*]+cornstarch,[\\s*]+the[\\s*]+water,[\\s*]+the[\\s*]+spoon[\\s*]+and[\\s*]+the[\\s*]+paper[\\s*]+towel[\\s*]+ready\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, check, set out, wipe up spills and throw the goo away. The child does: spoons, stirs, taps, guesses, pulls and writes.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+set[\\s*]+out,[\\s*]+wipe[\\s*]+up[\\s*]+spills[\\s*]+and[\\s*]+throw[\\s*]+the[\\s*]+goo[\\s*]+away\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+spoons,[\\s*]+stirs,[\\s*]+taps,[\\s*]+guesses,[\\s*]+pulls[\\s*]+and[\\s*]+writes\\.",
+   "why": "F17"
+  },
+  {
+   "id": "small_hands",
+   "page": 3,
+   "text": "Easier for small hands: you fill and level the spoon and the child tips it in. You stir when the goo gets stiff, or the child counts and you pull.",
+   "regex": "(?i)Easier[\\s*]+for[\\s*]+small[\\s*]+hands:[\\s*]+you[\\s*]+fill[\\s*]+and[\\s*]+level[\\s*]+the[\\s*]+spoon[\\s*]+and[\\s*]+the[\\s*]+child[\\s*]+tips[\\s*]+it[\\s*]+in\\.[\\s*]+You[\\s*]+stir[\\s*]+when[\\s*]+the[\\s*]+goo[\\s*]+gets[\\s*]+stiff,[\\s*]+or[\\s*]+the[\\s*]+child[\\s*]+counts[\\s*]+and[\\s*]+you[\\s*]+pull\\.",
+   "why": "R"
+  },
+  {
+   "id": "no_taste",
+   "page": 3,
+   "text": "Use only cornstarch and tap water. Nobody tastes or eats the powder or the goo. The pull disc is never used for food or drink.",
+   "regex": "(?i)Use[\\s*]+only[\\s*]+cornstarch[\\s*]+and[\\s*]+tap[\\s*]+water\\.[\\s*]+Nobody[\\s*]+tastes[\\s*]+or[\\s*]+eats[\\s*]+the[\\s*]+powder[\\s*]+or[\\s*]+the[\\s*]+goo\\.[\\s*]+The[\\s*]+pull[\\s*]+disc[\\s*]+is[\\s*]+never[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+or[\\s*]+drink\\.",
+   "why": "F4, F18"
+  },
+  {
+   "id": "allergy",
+   "page": 3,
+   "text": "Is someone in the family allergic to maize (corn)? Then do not do this experiment.",
+   "regex": "(?i)Is[\\s*]+someone[\\s*]+in[\\s*]+the[\\s*]+family[\\s*]+allergic[\\s*]+to[\\s*]+maize[\\s*]+\\(corn\\)\\?[\\s*]+Then[\\s*]+do[\\s*]+not[\\s*]+do[\\s*]+this[\\s*]+experiment\\.",
+   "why": "F"
+  },
+  {
+   "id": "dust",
+   "page": 3,
+   "text": "Spoon the powder low and gently, so no dust flies up. Do not breathe it in, and keep it away from flames and hot hobs.",
+   "regex": "(?i)Spoon[\\s*]+the[\\s*]+powder[\\s*]+low[\\s*]+and[\\s*]+gently,[\\s*]+so[\\s*]+no[\\s*]+dust[\\s*]+flies[\\s*]+up\\.[\\s*]+Do[\\s*]+not[\\s*]+breathe[\\s*]+it[\\s*]+in,[\\s*]+and[\\s*]+keep[\\s*]+it[\\s*]+away[\\s*]+from[\\s*]+flames[\\s*]+and[\\s*]+hot[\\s*]+hobs\\.",
+   "why": "F1, F4"
+  },
+  {
+   "id": "splash",
+   "page": 3,
+   "text": "Goo can splash. Keep faces back, never over the pot. In the fast pull the hand stops a child's hand's width up, about 7 cm, so the disc stays inside the pot or level with its rim.",
+   "regex": "(?i)Goo[\\s*]+can[\\s*]+splash\\.[\\s*]+Keep[\\s*]+faces[\\s*]+back,[\\s*]+never[\\s*]+over[\\s*]+the[\\s*]+pot\\.[\\s*]+In[\\s*]+the[\\s*]+fast[\\s*]+pull[\\s*]+the[\\s*]+hand[\\s*]+stops[\\s*]+a[\\s*]+child's[\\s*]+hand's[\\s*]+width[\\s*]+up,[\\s*]+about[\\s*]+7[\\s*]+cm,[\\s*]+so[\\s*]+the[\\s*]+disc[\\s*]+stays[\\s*]+inside[\\s*]+the[\\s*]+pot[\\s*]+or[\\s*]+level[\\s*]+with[\\s*]+its[\\s*]+rim\\.",
+   "why": "F15, F16"
+  },
+  {
+   "id": "nobody_holds",
+   "page": 3,
+   "text": "Nobody holds the pot down in a fast pull. It could jerk free and throw goo.",
+   "regex": "(?i)Nobody[\\s*]+holds[\\s*]+the[\\s*]+pot[\\s*]+down[\\s*]+in[\\s*]+a[\\s*]+fast[\\s*]+pull\\.[\\s*]+It[\\s*]+could[\\s*]+jerk[\\s*]+free[\\s*]+and[\\s*]+throw[\\s*]+goo\\.",
+   "why": "F15"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "text": "Keep goo and powder out of eyes. Some in an eye? Rinse it with clean, lukewarm tap water. Does it still hurt after rinsing? Get medical advice.",
+   "regex": "(?i)Keep[\\s*]+goo[\\s*]+and[\\s*]+powder[\\s*]+out[\\s*]+of[\\s*]+eyes\\.[\\s*]+Some[\\s*]+in[\\s*]+an[\\s*]+eye\\?[\\s*]+Rinse[\\s*]+it[\\s*]+with[\\s*]+clean,[\\s*]+lukewarm[\\s*]+tap[\\s*]+water\\.[\\s*]+Does[\\s*]+it[\\s*]+still[\\s*]+hurt[\\s*]+after[\\s*]+rinsing\\?[\\s*]+Get[\\s*]+medical[\\s*]+advice\\.",
+   "why": "F"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "text": "Work over the tray. Wipe up spilled water, goo and powder at once: a floor with goo on it is slippery.",
+   "regex": "(?i)Work[\\s*]+over[\\s*]+the[\\s*]+tray\\.[\\s*]+Wipe[\\s*]+up[\\s*]+spilled[\\s*]+water,[\\s*]+goo[\\s*]+and[\\s*]+powder[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+floor[\\s*]+with[\\s*]+goo[\\s*]+on[\\s*]+it[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F16"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "The disc is 40 mm across, the knob 34 mm. Use no marbles, coins, beads or other small things: they can choke.",
+   "regex": "(?i)The[\\s*]+disc[\\s*]+is[\\s*]+40[\\s*]+mm[\\s*]+across,[\\s*]+the[\\s*]+knob[\\s*]+34[\\s*]+mm\\.[\\s*]+Use[\\s*]+no[\\s*]+marbles,[\\s*]+coins,[\\s*]+beads[\\s*]+or[\\s*]+other[\\s*]+small[\\s*]+things:[\\s*]+they[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the pull disc, its stem and the pot for cracks and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+pull[\\s*]+disc,[\\s*]+its[\\s*]+stem[\\s*]+and[\\s*]+the[\\s*]+pot[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the disc, the stem, the knob or the pot cracks: take it away, and put the goo and all broken bits in the bin.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+disc,[\\s*]+the[\\s*]+stem,[\\s*]+the[\\s*]+knob[\\s*]+or[\\s*]+the[\\s*]+pot[\\s*]+cracks:[\\s*]+take[\\s*]+it[\\s*]+away,[\\s*]+and[\\s*]+put[\\s*]+the[\\s*]+goo[\\s*]+and[\\s*]+all[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the powder, the goo, the pull disc and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+powder,[\\s*]+the[\\s*]+goo,[\\s*]+the[\\s*]+pull[\\s*]+disc[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up, straight after the session: scrape the goo from the pot into the bin bag and put it in the bin. Empty the water cup into the sink straight away. Never pour goo down a sink or toilet: it can block the drain. Wipe the pot, the spoon and the pull disc with paper towel, then rinse them. Wash the spoon with dish soap before it is used for food again. Wipe the tray and the table, and wash hands.",
+   "regex": "(?i)Clean-up,[\\s*]+straight[\\s*]+after[\\s*]+the[\\s*]+session:[\\s*]+scrape[\\s*]+the[\\s*]+goo[\\s*]+from[\\s*]+the[\\s*]+pot[\\s*]+into[\\s*]+the[\\s*]+bin[\\s*]+bag[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin\\.[\\s*]+Empty[\\s*]+the[\\s*]+water[\\s*]+cup[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away\\.[\\s*]+Never[\\s*]+pour[\\s*]+goo[\\s*]+down[\\s*]+a[\\s*]+sink[\\s*]+or[\\s*]+toilet:[\\s*]+it[\\s*]+can[\\s*]+block[\\s*]+the[\\s*]+drain\\.[\\s*]+Wipe[\\s*]+the[\\s*]+pot,[\\s*]+the[\\s*]+spoon[\\s*]+and[\\s*]+the[\\s*]+pull[\\s*]+disc[\\s*]+with[\\s*]+paper[\\s*]+towel,[\\s*]+then[\\s*]+rinse[\\s*]+them\\.[\\s*]+Wash[\\s*]+the[\\s*]+spoon[\\s*]+with[\\s*]+dish[\\s*]+soap[\\s*]+before[\\s*]+it[\\s*]+is[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+again\\.[\\s*]+Wipe[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+the[\\s*]+table,[\\s*]+and[\\s*]+wash[\\s*]+hands\\.",
+   "why": "F16, F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Do not keep the goo: it goes bad. Keep the dry pull disc and the cornstarch out of reach of children under 3.",
+   "regex": "(?i)Do[\\s*]+not[\\s*]+keep[\\s*]+the[\\s*]+goo:[\\s*]+it[\\s*]+goes[\\s*]+bad\\.[\\s*]+Keep[\\s*]+the[\\s*]+dry[\\s*]+pull[\\s*]+disc[\\s*]+and[\\s*]+the[\\s*]+cornstarch[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F7, F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What did your hand feel, slow and fast?\" Let the child guess and find out first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+did[\\s*]+your[\\s*]+hand[\\s*]+feel,[\\s*]+slow[\\s*]+and[\\s*]+fast\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+and[\\s*]+find[\\s*]+out[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "no_taste_step",
+   "page": 4,
+   "text": "Use only cornstarch and tap water. Nobody tastes or eats the powder or the goo.",
+   "regex": "(?i)Use[\\s*]+only[\\s*]+cornstarch[\\s*]+and[\\s*]+tap[\\s*]+water\\.[\\s*]+Nobody[\\s*]+tastes[\\s*]+or[\\s*]+eats[\\s*]+the[\\s*]+powder[\\s*]+or[\\s*]+the[\\s*]+goo\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "dust_step",
+   "page": 4,
+   "text": "Spoon the powder low and gently, so no dust flies up. Do not breathe it in, and keep it away from flames and hot hobs.",
+   "regex": "(?i)Spoon[\\s*]+the[\\s*]+powder[\\s*]+low[\\s*]+and[\\s*]+gently,[\\s*]+so[\\s*]+no[\\s*]+dust[\\s*]+flies[\\s*]+up\\.[\\s*]+Do[\\s*]+not[\\s*]+breathe[\\s*]+it[\\s*]+in,[\\s*]+and[\\s*]+keep[\\s*]+it[\\s*]+away[\\s*]+from[\\s*]+flames[\\s*]+and[\\s*]+hot[\\s*]+hobs\\.",
+   "why": "F: repeated at the spooning step"
+  },
+  {
+   "id": "eyes_step",
+   "page": 4,
+   "text": "Keep goo and powder out of eyes.",
+   "regex": "(?i)Keep[\\s*]+goo[\\s*]+and[\\s*]+powder[\\s*]+out[\\s*]+of[\\s*]+eyes\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "spills_step",
+   "page": 4,
+   "text": "Work over the tray. Wipe up spilled water, goo and powder at once: a floor with goo on it is slippery.",
+   "regex": "(?i)Work[\\s*]+over[\\s*]+the[\\s*]+tray\\.[\\s*]+Wipe[\\s*]+up[\\s*]+spilled[\\s*]+water,[\\s*]+goo[\\s*]+and[\\s*]+powder[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+floor[\\s*]+with[\\s*]+goo[\\s*]+on[\\s*]+it[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "tap_rule",
+   "page": 4,
+   "text": "Tap the goo with the back of the spoon. It feels soft or splashes? Stir in one more level spoon of cornstarch and tap again. It feels hard, but still runs off the spoon? Your goo is ready.",
+   "regex": "(?i)Tap[\\s*]+the[\\s*]+goo[\\s*]+with[\\s*]+the[\\s*]+back[\\s*]+of[\\s*]+the[\\s*]+spoon\\.[\\s*]+It[\\s*]+feels[\\s*]+soft[\\s*]+or[\\s*]+splashes\\?[\\s*]+Stir[\\s*]+in[\\s*]+one[\\s*]+more[\\s*]+level[\\s*]+spoon[\\s*]+of[\\s*]+cornstarch[\\s*]+and[\\s*]+tap[\\s*]+again\\.[\\s*]+It[\\s*]+feels[\\s*]+hard,[\\s*]+but[\\s*]+still[\\s*]+runs[\\s*]+off[\\s*]+the[\\s*]+spoon\\?[\\s*]+Your[\\s*]+goo[\\s*]+is[\\s*]+ready\\.",
+   "why": "K"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "splash_step",
+   "page": 5,
+   "text": "Goo can splash. Keep your face back, never over the pot.",
+   "regex": "(?i)Goo[\\s*]+can[\\s*]+splash\\.[\\s*]+Keep[\\s*]+your[\\s*]+face[\\s*]+back,[\\s*]+never[\\s*]+over[\\s*]+the[\\s*]+pot\\.",
+   "why": "F: repeated at the pulling step"
+  },
+  {
+   "id": "tug_stop",
+   "page": 5,
+   "text": "Stop a hand's width up.",
+   "regex": "(?i)Stop[\\s*]+a[\\s*]+hand's[\\s*]+width[\\s*]+up\\.",
+   "why": "F: repeated at the fast pull; the disc stays at or below the rim"
+  },
+  {
+   "id": "nobody_holds_step",
+   "page": 5,
+   "text": "Nobody holds the pot down. It could jerk free and throw goo.",
+   "regex": "(?i)Nobody[\\s*]+holds[\\s*]+the[\\s*]+pot[\\s*]+down\\.[\\s*]+It[\\s*]+could[\\s*]+jerk[\\s*]+free[\\s*]+and[\\s*]+throw[\\s*]+goo\\.",
+   "why": "F, K: repeated at the pulling step"
+  },
+  {
+   "id": "stir_rule",
+   "page": 5,
+   "text": "Before every pull, stir the goo slowly, right down to the bottom.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+pull,[\\s*]+stir[\\s*]+the[\\s*]+goo[\\s*]+slowly,[\\s*]+right[\\s*]+down[\\s*]+to[\\s*]+the[\\s*]+bottom\\.",
+   "why": "K: settled goo holds the disc even in a slow pull"
+  },
+  {
+   "id": "slow_rule",
+   "page": 5,
+   "text": "Pull straight up. Count slowly to ten until the disc is out of the goo.",
+   "regex": "(?i)Pull[\\s*]+straight[\\s*]+up\\.[\\s*]+Count[\\s*]+slowly[\\s*]+to[\\s*]+ten[\\s*]+until[\\s*]+the[\\s*]+disc[\\s*]+is[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+goo\\.",
+   "why": "K"
+  },
+  {
+   "id": "easier_step",
+   "page": 5,
+   "text": "Tricky? Count aloud: the grown-up pulls.",
+   "regex": "(?i)Tricky\\?[\\s*]+Count[\\s*]+aloud:[\\s*]+the[\\s*]+grown-up[\\s*]+pulls\\.",
+   "why": "R"
+  },
+  {
+   "id": "clean_up_step",
+   "page": 5,
+   "text": "A grown-up puts the goo in the bin, never down a sink or toilet. Wash your hands.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+goo[\\s*]+in[\\s*]+the[\\s*]+bin,[\\s*]+never[\\s*]+down[\\s*]+a[\\s*]+sink[\\s*]+or[\\s*]+toilet\\.[\\s*]+Wash[\\s*]+your[\\s*]+hands\\.",
+   "why": "F: repeated at the last step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "extra_water_step",
+   "page": 6,
+   "text": "Keep your face back: thin goo splashes more. Nobody holds the pot down. Stop a hand's width up.",
+   "regex": "(?i)Keep[\\s*]+your[\\s*]+face[\\s*]+back:[\\s*]+thin[\\s*]+goo[\\s*]+splashes[\\s*]+more\\.[\\s*]+Nobody[\\s*]+holds[\\s*]+the[\\s*]+pot[\\s*]+down\\.[\\s*]+Stop[\\s*]+a[\\s*]+hand's[\\s*]+width[\\s*]+up\\.",
+   "why": "F: 9–12 step"
+  },
+  {
+   "id": "fast_row",
+   "page": 6,
+   "text": "You pulled too slowly, or the goo is too thin. Stir, push the disc down and pull quicker. Still down? Stir in one more level spoon of cornstarch. Push the disc down and pull fast again. Do this up to three times. Keep your face back. Nobody holds the pot down. Stop a hand's width up.",
+   "regex": "(?i)You[\\s*]+pulled[\\s*]+too[\\s*]+slowly,[\\s*]+or[\\s*]+the[\\s*]+goo[\\s*]+is[\\s*]+too[\\s*]+thin\\.[\\s*]+Stir,[\\s*]+push[\\s*]+the[\\s*]+disc[\\s*]+down[\\s*]+and[\\s*]+pull[\\s*]+quicker\\.[\\s*]+Still[\\s*]+down\\?[\\s*]+Stir[\\s*]+in[\\s*]+one[\\s*]+more[\\s*]+level[\\s*]+spoon[\\s*]+of[\\s*]+cornstarch\\.[\\s*]+Push[\\s*]+the[\\s*]+disc[\\s*]+down[\\s*]+and[\\s*]+pull[\\s*]+fast[\\s*]+again\\.[\\s*]+Do[\\s*]+this[\\s*]+up[\\s*]+to[\\s*]+three[\\s*]+times\\.[\\s*]+Keep[\\s*]+your[\\s*]+face[\\s*]+back\\.[\\s*]+Nobody[\\s*]+holds[\\s*]+the[\\s*]+pot[\\s*]+down\\.[\\s*]+Stop[\\s*]+a[\\s*]+hand's[\\s*]+width[\\s*]+up\\.",
+   "why": "K: both causes and the repeat; F: safety sentences"
+  },
+  {
+   "id": "slow_row",
+   "page": 6,
+   "text": "Still up? Stir in one spoon of water and try again.",
+   "regex": "(?i)Still[\\s*]+up\\?[\\s*]+Stir[\\s*]+in[\\s*]+one[\\s*]+spoon[\\s*]+of[\\s*]+water[\\s*]+and[\\s*]+try[\\s*]+again\\.",
+   "why": "K"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "goo": [
+   "slime",
+   "paste",
+   "dough"
+  ],
+  "pull disc": [
+   "plunger",
+   "paddle"
+  ],
+  "pot": [
+   "tub",
+   "beaker"
+  ],
+  "cornstarch": [
+   "starch powder"
+  ],
+  "fast pull": [
+   "yank"
+  ],
+  "tray": [
+   "platter"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+in[\\s*]+the[\\s*]+channels[\\s*]+under[\\s*]+the[\\s*]+disc\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+the[\\s*]+pull[\\s*]+disc[\\s*]+in[\\s*]+the[\\s*]+empty[\\s*]+pot,[\\s*]+right[\\s*]+against[\\s*]+one[\\s*]+side\\.[\\s*]+A[\\s*]+finger[\\s*]+must[\\s*]+fit[\\s*]+between[\\s*]+the[\\s*]+disc[\\s*]+and[\\s*]+the[\\s*]+other[\\s*]+side,[\\s*]+and[\\s*]+the[\\s*]+knob[\\s*]+must[\\s*]+stand[\\s*]+well[\\s*]+above[\\s*]+the[\\s*]+rim\\.[\\s*]+Pot[\\s*]+too[\\s*]+narrow[\\s*]+or[\\s*]+too[\\s*]+tall\\?[\\s*]+Take[\\s*]+another[\\s*]+pot;[\\s*]+the[\\s*]+print[\\s*]+is[\\s*]+fine\\."
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+it[\\s*]+once[\\s*]+yourself,[\\s*]+from[\\s*]+the[\\s*]+first[\\s*]+spoon[\\s*]+to[\\s*]+the[\\s*]+fast[\\s*]+pull\\.[\\s*]+Write[\\s*]+down[\\s*]+how[\\s*]+many[\\s*]+spoons[\\s*]+of[\\s*]+cornstarch[\\s*]+your[\\s*]+goo[\\s*]+needed\\.[\\s*]+Put[\\s*]+that[\\s*]+goo[\\s*]+in[\\s*]+the[\\s*]+bin;[\\s*]+mix[\\s*]+fresh[\\s*]+goo[\\s*]+with[\\s*]+the[\\s*]+child\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+pull[\\s*]+disc,[\\s*]+its[\\s*]+stem[\\s*]+and[\\s*]+the[\\s*]+pot[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table,[\\s*]+and[\\s*]+the[\\s*]+pot[\\s*]+on[\\s*]+the[\\s*]+tray\\.[\\s*]+Have[\\s*]+the[\\s*]+cornstarch,[\\s*]+the[\\s*]+water,[\\s*]+the[\\s*]+spoon[\\s*]+and[\\s*]+the[\\s*]+paper[\\s*]+towel[\\s*]+ready\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session",
+   "regex": "(?i)Clean-up,[\\s*]+straight[\\s*]+after[\\s*]+the[\\s*]+session:[\\s*]+scrape[\\s*]+the[\\s*]+goo[\\s*]+from[\\s*]+the[\\s*]+pot[\\s*]+into[\\s*]+the[\\s*]+bin[\\s*]+bag[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin\\.[\\s*]+Empty[\\s*]+the[\\s*]+water[\\s*]+cup[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away\\.[\\s*]+Never[\\s*]+pour[\\s*]+goo[\\s*]+down[\\s*]+a[\\s*]+sink[\\s*]+or[\\s*]+toilet:[\\s*]+it[\\s*]+can[\\s*]+block[\\s*]+the[\\s*]+drain\\.[\\s*]+Wipe[\\s*]+the[\\s*]+pot,[\\s*]+the[\\s*]+spoon[\\s*]+and[\\s*]+the[\\s*]+pull[\\s*]+disc[\\s*]+with[\\s*]+paper[\\s*]+towel,[\\s*]+then[\\s*]+rinse[\\s*]+them\\.[\\s*]+Wash[\\s*]+the[\\s*]+spoon[\\s*]+with[\\s*]+dish[\\s*]+soap[\\s*]+before[\\s*]+it[\\s*]+is[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+again\\.[\\s*]+Wipe[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+the[\\s*]+table,[\\s*]+and[\\s*]+wash[\\s*]+hands\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Do[\\s*]+not[\\s*]+keep[\\s*]+the[\\s*]+goo:[\\s*]+it[\\s*]+goes[\\s*]+bad\\.[\\s*]+Keep[\\s*]+the[\\s*]+dry[\\s*]+pull[\\s*]+disc[\\s*]+and[\\s*]+the[\\s*]+cornstarch[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "mix",
+   "text": "Goo is a crowd of tiny solid cornstarch grains with water between them.",
+   "true_for": [
+    "slow pull",
+    "fast pull"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "slow",
+   "text": "Pull slowly, and the water has time to move. The grains slide past each other and the goo flows.",
+   "true_for": [
+    "slow pull"
+   ],
+   "false_for": [
+    "fast pull"
+   ]
+  },
+  {
+   "id": "fast",
+   "text": "Pull fast, and the grains are pushed against each other and rub. They jam like people in a doorway, and the goo is stiff for a moment.",
+   "true_for": [
+    "fast pull"
+   ],
+   "false_for": [
+    "slow pull"
+   ]
+  },
+  {
+   "id": "grip",
+   "text": "The stiff goo holds the disc and the pot together, so the pot comes up too. When the pull stops, the jam loosens and the goo flows again.",
+   "true_for": [
+    "fast pull"
+   ],
+   "false_for": [
+    "slow pull"
+   ]
+  },
+  {
+   "id": "thin",
+   "text": "More water gives the grains more room. Then they jam less easily, even in a fast pull.",
+   "true_for": [
+    "fast pull, 3 more spoons of water"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 5, slow and fast pull",
+   "part": "pull disc in the goo",
+   "load_off_by": "child stops pulling; the pot slides off or is set down on the tray",
+   "hands_away": "all other hands away from the pot; faces back",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "9 to 14 level spoons of cornstarch to 6 spoons of water",
+   "model_output": "spoons_starch_9_of_10_homes = [9, 14]; spoons_water = 6",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "slow: the pot stays on the tray; fast: it comes up",
+   "model_output": "pot_slow = stays down; pot_fast = comes up; homes_slow_pot_stays_pct = 99",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 first go",
+   "text": "in our computer model about 17 of 20 homes on the first go; pull quicker, or one more spoon, up to three times, nearly always cures it",
+   "model_output": "homes_fast_pot_lifts_first_go_pct = 86; homes_both_after_help_row_pct = 99 (up to three more spoons)",
+   "result": "ok"
+  },
+  {
+   "where": "page 1 needed",
+   "text": "about 250 g of cornstarch for trial and session",
+   "model_output": "starch_g_most = 109 for one batch",
+   "result": "ok"
+  },
+  {
+   "where": "page 1 needed",
+   "text": "a pot that holds at least 200 ml",
+   "model_output": "goo_ml_most_with_3_more_water = 188",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 fast pull",
+   "text": "stop a hand's width up",
+   "model_output": "tug_mm = 70.0; lowest pot 70 mm: the disc ends level with the rim",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "3 more spoons of water and the pot stays down",
+   "model_output": "homes_pot_stays_after_1_2_3_more_water_pct = [55, 96, 100]",
+   "result": "ok"
+  }
+ ]
+}

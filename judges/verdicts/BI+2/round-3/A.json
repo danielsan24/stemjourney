@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "BI+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check ran clean: handle, nut, windpipe ok=True; one watertight body each. Independent trimesh check of the .stl and .3mf of all three parts: watertight, consistent winding, 1 body, lowest point at z = 0. Editable build123d source: experiments/BI+2/cad/bi_plus_2.py.",
+  "Envelope: longest part is the windpipe, 74.0 mm (cap 170). Overhang: nut and handle have no face over 50 deg; windpipe has 8.3 mm2 over 45.5 deg at z 12 to 16 mm, where the two branches meet, as print_notes.md 'Mesh checks' states. No bridge or overhang island in cad/check_mesh.json.",
+  "Walls, from cross-sections of windpipe.stl: branch 1.70 mm, stem core 2.29 mm, fork 2.64 mm or more; nut 8.35 mm (assembly_checks.json). Rays under 1.6 mm fall only on thread crests and chamfered edges or on the small lip at the branch ends, not on walls.",
+  "Caps: volume model 22.3 g / 0.78 h; print_notes.md 'Estimates' gives the slicer figure 21.4 g / 1.35 h on one plate. Both are far below 72 g / 3.6 h, so no shrink pass is needed.",
+  "Fits (print_notes.md 'Fits', bi_plus_2.py): named parameters throughout. Thread THREAD_CLEAR 0.5 mm on the diameter (free class), THREAD_AX 0.4 mm; smallest flank gap 0.268 mm in assembly_checks.json, 0.12 mm left with both parts 0.15 mm off. Bought neck: cone 27 to 19 mm is a wedge for bores 21 to 25 mm, pulled tight by the nut, posed on the solids for three bores and two neck lengths. Film joints are tied with bands. No bought object goes in a printed bore, so the +0.15 mm bore compensation does not apply.",
+  "The fit-gauge coupon is referenced with the reason it is not needed (print_notes.md 'Fits': no straw any more).",
+  "Profiles: print_notes.md 'Printer compatibility' names stock PLA profiles that match print/compatibility.md for A1, P2S, A1 mini, CORE One+ and K3, each with a recorded bed. It reports sliced plates for A1, P2S and A1 mini and says plainly that Prusa and Creality were not sliced. I did not re-slice.",
+  "A1 mini: native fit. cad/out/bed_180mm/plate_1.3mf holds the three parts within 0 to 145 mm by 0 to 41 mm, with 5.1 mm left for the brim; all watertight, detection corner free. Image viewed: cad/out/bed_180mm/plate_1.svg (rasterised).",
+  "The brim is requested with its reason: 74 mm tall windpipe on two feet, 112 mm2 of bed contact measured. No LW-PLA, so A5.4 does not apply. Nothing has been printed yet; print_notes.md 'Needs a human' says so."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/BI+2/cad/print_notes.md, 'Fits', thread row: the remedy names only 'X-Y hole compensation at +0.1 mm', an Orca/Bambu setting name. Add the equivalent for PrusaSlicer users, for example 'PrusaSlicer: XY Size Compensation -0.1 mm, nut only'.",
+  "experiments/BI+2/cad/print_notes.md, parts table, 'est. h (each)': 0.28 / 0.13 / 0.22 differ from the per-part figures cad-check prints (0.38 / 0.23 / 0.32). Say which overhead is left out, or use the printed figures; the 0.78 h total agrees.",
+  "experiments/BI+2/cad/print_notes.md, 'Printer compatibility': slice the plate once with the Prusa CORE One+ and Creality K3 profiles and add the two rows."
+ ],
+ "judged_hash": "441b677033da6dc35603c6e46207faa9290dde360dd5c620ba419d8b728ec8df",
+ "confidence": "high"
+}

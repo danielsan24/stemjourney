@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "CH+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad EP=CH+1 rebuilt out/pull_disc.stl and .3mf from the build123d source ch_plus_1.py; make cad-check: ok=True, watertight, 1 body, bbox 40 x 39.99 x 130 mm, no overhang area, no problems. Own trimesh check of the .stl, the .3mf and bed_180mm/plate_1.3mf: all watertight, one body, same volume, on z = 0.",
+  "A5.3: caps met. Own face-angle check: disc edge leans 40 to 43 degrees, knob underside about 42 degrees (rule 45); three channel bridges of 7 mm (rule 20); ribs 3 mm (rule 1.6); height 130 mm (envelope 170). 17.0 g / 1.9 h as sliced per spec section 7, 18.0 g / 0.65 h in the volume model: light tier, under the 72 g / 3.6 h target, so no shrink pass is due.",
+  "A5.2: print_notes.md 'Fits': nothing is pressed or clipped. Both clearances use named parameters (DISC_D, POT_W_MIN; HEIGHT, POT_H_MAX), have an adjustment (another or lower pot, finger check) and hold at +/-0.15 mm (14.7 mm left beside the disc). The coupon is named and correctly stated as not needed. No bore, so the +0.15 mm bore rule has no object.",
+  "Question 3: print_notes.md 'Printer compatibility' names the stock PLA profile of all five printers, matching print/compatibility.md, which records each bed and profile check. The notes say honestly that A1, P2S and A1 mini were sliced, Prusa and Creality were not, and nothing was printed. I did not re-run a slicer.",
+  "Question 4: A1 mini native fit, 70 mm margin per side and 50 mm headroom; layout in cad/out/bed_180mm/ (plate_1.3mf, .svg, plates.json), the current folder name in tools/a1mini.py. The optional 5 mm brim (about 50 mm footprint) also fits.",
+  "A5.4: no LW-PLA part, not applicable.",
+  "Viewed as image: experiments/CH+1/cad/out/preview/pull_disc.png (disc, flared stem, knob; ribs down, knob up, as the print notes state).",
+  "Why not 5: first-layer contact is only 260 mm2 on four ribs under a 130 mm tall part with a 34 mm knob on top. The notes disclose this and give a brim fallback, but its effect on the channels is underexplained, and the hours table disagrees with the sliced time. Both are polish; no 3-anchor criterion is reached."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/CH+1/cad/print_notes.md, parts table: the bold total 0.65 h (and 0.50 h each) sits above the sliced 1.9 h, about three times longer. Put the slicer figures (17.0 g, 1.9 h) in the table and move the volume-model figures to the 'Estimates' text.",
+  "experiments/CH+1/cad/print_notes.md, parts table: est. h (each) says 0.50, while cad/check_mesh.json gives est_hours 0.6 for the part; state which figure is meant.",
+  "experiments/CH+1/cad/print_notes.md, 'Mesh checks', last bullet: a 5 mm brim from both sides fills the 7 mm channels. Say so, and add 'or use an outer brim only', so that the adult knows the channels must be fully open again before use."
+ ],
+ "judged_hash": "e28084542581f5814d1518f208f60676a639e2bea6d17e4186643ca8a3777f51",
+ "confidence": "high"
+}

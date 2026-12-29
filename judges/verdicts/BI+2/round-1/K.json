@@ -1,0 +1,27 @@
+{
+ "judge": "K",
+ "item": "BI+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: experiments/BI+2/cad/out/preview/windpipe.png, nut.png, handle.png; all six pages of dist/pdf-a4/BI+2.pdf rendered to PNG (pages 1 to 6).",
+  "K5.1 met: expected.md estimates a lung 8 mm or more wider (four times the 2 mm eye error) in 99 % of simulated homes and both lungs in 88 %; middle growth 20.6 mm. An estimate with assumed film stiffness and leaks, not a bench test. Booklet p.6 shows success as two pictures (up: flat, down: fat) and in words; p.3 'What to expect' says one or both lungs may change.",
+  "K5.2 mostly met: the 19 to 27 mm cone and the nut take necks of 21 to 25 mm (print_notes Fits, assembly_checks.json); the thread has 0.2 mm smallest gap; the handle's length is the gauge for the starting place (p.4 step 6a); bands are adjusted by turns. Symptoms with recoveries: p.5 (hard to push up, stiff nut, neck not closed) and p.6 (neither lung, still nothing or lung slips off, only one lung).",
+  "K5.2 NOT met at the day-before trial, p.2 'Try it once': the grown-up is told to build 'with rubber bands but no tape on the sheet' and to judge the bag by that. expected.md 'Simulated homes' gives this exact arrangement (band, no tape) 75 % for one lung, against 99 % for the taped card. So about 1 home in 4 is predicted to see 'no change' with a bag that would work on the day.",
+  "The recovery there ('Turn the nut tighter and wind the lungs' bands tighter. Still not? Use another, thinner bag.') never names the untaped edge as the likely leak. I ran model.homes() for the untaped sheet: 75 %; with a tight cone 79 %; with tight bands as well 81 %. The stated fixes barely help, and the family is sent to replace a good bag. The knowledge that the tape is what matters is not supplied (K3.1: recovery relies on troubleshooting knowledge that is not supplied).",
+  "The same page promises (p.3) 'at least one lung changes clearly in nearly every home ... so try your bag the day before': that figure is for the taped sheet, not for the trial the grown-up does.",
+  "K5.3 met: p.1 and spec section 5: session 35 min (6-8) and 45 min (9-12) including 5 min tidy, under the 45 and 60 min caps; 25 min of grown-up preparation the day before is stated on p.1.",
+  "No rehearsed skill in the session: p.4 'Tricky?' and p.3 'Little hands?' pass the band winding and the nut to the grown-up; pull speed (about one second) and end point (sheet tight) are stated in p.5 step 8.",
+  "Conditions that would make it fail: stiff film (model: 75 %), sheet fixed flat instead of pushed in (19 %), untaped edge (75 %)."
+ ],
+ "blocking_fixes": [
+  "content/BI+2/story.md, Grown-up check 'Try it once (10 min)' (booklet p.2): make the trial match the card or name its known weakness. Replace 'No change? Turn the nut tighter and wind the lungs' bands tighter. Still not? Use another, thinner bag.' with 'No change? Air often leaks in at the untaped sheet. Stick tape over the film's whole edge and pull again. Still not? Turn the nut tighter and wind the lungs' bands tighter. Still not? Use another, thinner bag.' (Or have the trial taped from the start and say to cut a new sheet if the film tears when the tape comes off.) Make the same change in experiments/BI+2/cad/print_notes.md 'After printing (adult)' item 3, which also says 'build once without tape on the sheet', and in any matching line of experiments/BI+2/contract.json."
+ ],
+ "non_blocking": [
+  "content/BI+2/story.md, 'If it doesn't work', row 'Still nothing' (p.6): it ends with rebuilding the same film. Add a last line such as 'Still nothing? Next time the grown-up tries a thinner bag.', since stiff film is the largest unknown.",
+  "content/BI+2/story.md, step 4 (p.4): with a long neck (24 mm) only 2 to 6 mm of thread stand above the nut (assembly_checks.json), little to hold. Add that the grown-up can reach in and hold the windpipe if it spins.",
+  "content/BI+2/story.md, 'Try it once' (p.2): the lungs and sheet are taken off and used again the next day; add 'Torn? Cut a new one from the spare bag.'"
+ ],
+ "judged_hash": "9c691e32beaac9c7dd353e8571ceaae47a41ba272d0de1149532ab40ce6b88a2",
+ "confidence": "med"
+}

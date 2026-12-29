@@ -1,0 +1,38 @@
+{
+ "judge": "Q",
+ "item": "DY+6",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/DY+6/cad/out/preview/clip_light.png, clip_middle.png, clip_heavy.png, post.png, and dist/preview/DY+6/page-1.png to page-6.png; figures on pages 1, 2, 4, 5 and 6 also enlarged from the PDF.",
+  "Q5.1 parts: page-1.png 'What you need' shows light (big hole), middle (small hole), heavy (no hole) and the A-shaped post with cross-bar, each x1 in the text. Compared with the four CAD previews: ball cut flat on the sides, two fingers with notch, hole sizes and post outline match. Count matches parts.json (4 parts, qty 1 each).",
+  "page-2.png card drawing: 26 x 17 cm outline, 3 cm folds, 10 cm corner cuts are in proportion to the CAD parameters. Test-fit picture against clip_middle.png: notch and slot labels are on the real features. Balance picture against post.png: post and clip in scale with the card, post about 4.8 cm behind the front edge.",
+  "page-4.png steps 1-4: folded sides, T keel with two flaps, keel 5 cm behind the front edge on the upside-down card, clip pushed on from the front with the line in the notch (clip_light.png). Order is physically feasible. Guess pictures show the correct three clips.",
+  "page-5.png step 8: all three clips told apart by the hole and named. Step 9 against post.png: glider upside down, sides hanging, keel up, mark parallel to and in line with the post's top edge; feasible.",
+  "page-5.png step 6 (and the same hand on page-1.png hero): the text says 'Pinch the keel', but thumb and finger are both drawn on the same near face of the keel, side by side. Nothing is behind the keel, so the drawn hand cannot hold it. For ages 6-8 the picture has to carry this launch grip.",
+  "page-6.png 'What did you see?': the label 'light flutters' covers the nose of the light glider, so its clip cannot be seen; the glider looks as if it flies without a clip, unlike the other three gliders. It also lies across the green line of the middle clip, not on its own dotted line (Q3.1).",
+  "page-6.png '9-12' picture: the bent-up back edge is seen almost edge-on and reads as the thickness of the card or a strip hanging below it. The state the reader must make (edge 5 mm above the card) is not visible; only the arrow and the label say 'up'.",
+  "page-6.png 'Why it works': clip shapes, balance points (about 6.6, 5.2, 3.2 cm) and keel front end (about 5 cm) agree with the CAD numbers. page-3.png: small gliders and lane only, no part mismatch.",
+  "Score set by the lowest criterion: Q3.1 is reached by the page 6 answer picture and the step 6 grip; no 1-anchor is reached. No text from other judges or earlier rounds was read."
+ ],
+ "blocking_fixes": [
+  "content/DY+6/illustrations/make_figs.py answer() -> answer.svg, page 6 'What did you see?': move the label 'light flutters' clear of the light glider so that its blue clip is fully visible, and place that glider on its own dotted path, not across the green middle line.",
+  "content/DY+6/illustrations/make_figs.py step6() -> step-6.svg, page 5 step 6: draw a real pinch: one digit on the near face of the keel and the other passing behind it (hidden by the keel), near the front end of the keel. Make the same change in hero() -> hero.svg, page 1.",
+  "content/DY+6/illustrations/make_figs.py bend() -> bend.svg, page 6 '9-12: go further': show the back edge visibly raised above the card, for example with a side-view close-up of the back edge bent up 5 mm (the alt text already promises 'a close-up from the side')."
+ ],
+ "non_blocking": [
+  "adult-fit.svg, page 2: the arrow points past the right-hand end of the tape; aim it along the clip's axis at the centre line. The bottom of the clip is cropped.",
+  "step-4.svg, page 4: the badge says '1 x light clip' while the text says 'Choose a clip'; '1 x clip' would fit better.",
+  "step-7.svg, page 5: the label 'it slid on' covers part of the near folded side."
+ ],
+ "judged_hash": "65e7974beb275852cbd7bd63a9ef7be297af75f0ce5dd58d42bb630f4b16df65",
+ "pages_viewed": [
+  "dist/preview/DY+6/page-1.png",
+  "dist/preview/DY+6/page-2.png",
+  "dist/preview/DY+6/page-3.png",
+  "dist/preview/DY+6/page-4.png",
+  "dist/preview/DY+6/page-5.png",
+  "dist/preview/DY+6/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,114 @@
+{
+ "judge": "F",
+ "item": "BI+2",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/BI+2/page-1.png, dist/preview/BI+2/page-2.png, dist/preview/BI+2/page-3.png, dist/preview/BI+2/page-4.png, dist/preview/BI+2/page-5.png, dist/preview/BI+2/page-6.png.",
+  "F1-F8, F11: no flame, mains, heat, chemical, laser, mirror, culture, magnet or battery in story.md, spec.md section 8 or on any page; page 3 says 'never use a balloon'.",
+  "F2/F9: page 1 puts printing on the day before; page 2 says printing is a grown-up job, ventilated room, children away from the running printer, ordinary PLA, brim and strings cleared by the grown-up, and a new part is never printed during the session.",
+  "F10: no magnets (story.md, spec.md section 9, cad/parts.json).",
+  "F12: the windpipe's 9 mm bore stays open in steps 7-9 (page 5; cad/bi_plus_2.py BORE). The thumb test (page 6) is pull only, gently, thumb off before pushing, so it only lowers the pressure. A handle that is hard to push: push gently, wait, never force it. Nothing is stored or pumped; only hand force acts.",
+  "F13: cad/check_mesh.json: windpipe 34 x 27 x 74 mm, nut 36.4 x 35 x 10 mm, handle 36.4 x 35 x 53.9 mm; each over 30 mm. Rubber bands are 5 to 8 cm long flat; the bottle's cap is put away by the grown-up. Page 3 has the pre-session crack check, broken bits in the bin and an under-3s line naming film, bands, bottle, parts and broken bits.",
+  "F14: page 2: the grown-up cuts bottle and film the day before, without the child; scissors, cut-off bottom and scraps are put away before the child joins; two layers of tape on the whole cut edge. Step 3 on page 4 repeats the edge check before the child works at the open end. No cutting in any child step.",
+  "Film (suffocation): full warning on page 3 with pieces handed out one at a time and counted back (three), repeated on page 4 before step 1, page 5 before step 7 and in the fix box on page 6; adult present throughout.",
+  "F15: nothing launched or spinning; rubber bands are wound, never stretched near a face or shot (pages 3, 4, 6).",
+  "F16: no water in the session; the bottle is rinsed and dried by the grown-up the day before.",
+  "F17: pages 2-3 have hazards, 'You do / The child does', under-3s note, Stop if line, clean-up, disposal and storage.",
+  "F18: no mouth on the windpipe, no blowing or sucking, parts never used for food or drink (page 3; repeated on pages 5 and 6).",
+  "F19: BOM is in spec.md section 8 and page 1 (no separate bom.md); sizes, tools, roles and film handling can all be checked from the inputs. No bench run is recorded, and spec.md section 11 says so."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/BI+2/story.md, page 3, 'Children under 3 in the house': change 'during and after the session' to 'from the day before until after the session', because the cut film and the bottle wait overnight.",
+  "content/BI+2/story.md, page 6, 'Still nothing, or a lung slips off?': after 'lets the windpipe out' add 'and checks that tape is still on the whole cut edge', because peeling the sheet's tape can lift it (step 3 already asks for this check on a rebuild)."
+ ],
+ "judged_hash": "d7dc1acde387b3a83326e1e7d1da0fa1984d286b62fe37409d4a20c0914e0414",
+ "pages_viewed": [
+  "dist/preview/BI+2/page-1.png",
+  "dist/preview/BI+2/page-2.png",
+  "dist/preview/BI+2/page-3.png",
+  "dist/preview/BI+2/page-4.png",
+  "dist/preview/BI+2/page-5.png",
+  "dist/preview/BI+2/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

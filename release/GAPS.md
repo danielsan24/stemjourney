@@ -98,9 +98,48 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   as one swap, and its grown-up parts carry no reader tag; the "narrow place" label on page 4 touches the end bar;
   `research/url_ledger.csv` has no rows for the two cited Wikipedia pages; lines 527 and 528 of `print/a1mini.md` were
   reported for correction; how easily a six-year-old moves one bead is untested.
+- **Card CH+1** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The effect is a model estimate; a first
+  build must show that the pot stays down in the slow pull and comes up for a moment in the fast one, and that the 130 mm
+  disc stays on the bed on its four ribs. Notes left open (none blocks; `judges/verdicts/CH+1/round-2/`): a brim, the
+  remedy for a loose print, fills the channels and must be cleared; the Prusa and Creality profiles were not sliced, and
+  the mesh-check files still say the A1 mini plate was not; page 2 does not say to read page 3 before the trial, and puts
+  "slides off after a moment" under the model estimate; the pot's width condition is missing from page 1; page 5 does not
+  say where to watch in the fast pull; page 6 has no line for a pot that still comes up with the thinner goo, and its
+  grains change colour between the two halves; the Needed list is one long sentence; the fate of the yoghurt pot is not
+  stated; `research/url_ledger.csv` has no rows for the two arXiv pages and the UCLA plan cited in the spec, and one
+  paper's title is cut in `experiments/CH+1/model.py`; the CH+1 rows of `print/a1mini.md` still describe the dropped drop
+  tower; small wording and drawing points in the other rows.
+- **Card CH+5** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The drying and the crystal shapes are
+  model estimates; a first build must show that the tray holds salt water for a week and that all three wells show their
+  own shape in that time. Notes left open (none blocks; `judges/verdicts/CH+5/round-2/`): the syringe is not rinsed after
+  the baking soda, and page 6 needs it clean; page 6 states damp as the one cause of late cubes and calls the salt's
+  shape its own a little too firmly, and its "No needles in well E?" row does not say to wash hands; the water in the
+  tilted pot on page 5 has a straight side edge; no easier way for the minute of stirring or the slow push; the drawing
+  circles are small; two phrases on page 4 are idiomatic; no other base is named for a home without a wide flat plate;
+  the CH+5 row of `print/a1mini.md` still lists the thread-holder bar; `research/url_ledger.csv` has no rows for the two
+  cited fact pages; `experiments/CH+5/cad/print_notes.md` does not explain the 0.38 mm wall sample in the mesh check;
+  small drawing and preview points in the other rows.
 - **The other 58 prepared Optional episodes:** their specs were written before any CAD existed. The triage
   (`experiments/OPTIONAL_TRIAGE.md`) says which to build, simplify, merge or hold. Eleven of the 13 that were known to reuse
   Core parts name wrong sizes, so check the real CAD first (`experiments/CARD_A_BRIEF.md`).
+- **Card DY+6** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The flight is a model estimate; a first
+  build must show that the glider with the middle clip flies farthest with real card and a child's push. Notes left open
+  (none blocks; `judges/verdicts/DY+6/round-2/`): the light clip's ball measures 1.54 mm against a 1.6 mm wall, and the
+  plate file does not store the clips' 100 % infill; page 2 does not say which box to cut a new card from; page 6 has no
+  help row for a glider that dives with every clip, says "about 1 m shorter" where the model gives 0.76 m for the heavy
+  clip, and names no subject in "too far back" and "too far forward"; page 5 step 6 gives no sign that the push is hard
+  enough, and step 9 does not tell the three balance lines apart or offer to swap roles; heavy books are only "Nice to
+  have"; the post is not named in the under-3 line; page 1 does not point to the hall on page 3; small drawing points on
+  pages 2, 5 and 6.
+- **Card BI+2** (2026-12-29) passed its seven AI judges in round 3 and was sliced. The lungs' movement is a model
+  estimate; a first build must show that at least one lung gets clearly wider when the sheet is pulled, five times in a
+  row, that the nut turns, and that the cone closes the neck of the bottle. Notes left open (none blocks;
+  `judges/verdicts/BI+2/round-3/`): no spare film square is cut for a sheet torn while peeling; page 4 does not say who
+  holds the bottle at step 6, and a grown-up alone gets no way to steady it for the trial; page 5 step 9 has no
+  "Tricky?" line; clear lungs may be hard to see without the pen; the under-3 and no-mouth lines and the old sheet's
+  disposal could be repeated; "Air leaks in." and "Up: flat." could be worded more clearly; `NOTICE.md` does not name
+  `experiments/BI+2/cad/bi_plus_2.py` in the BOSL2 row; the BI+2 rows of `print/a1mini.md` still describe the dropped
+  design; the Prusa and Creality profiles were not sliced; small drawing and print-note points in the other rows.
 
 ## 3. Languages
 

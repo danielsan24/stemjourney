@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "DY+6",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/pdf-a4/DY+6.pdf pages 1 to 6; experiments/DY+6/cad/out/preview/clip_light.png, clip_middle.png, clip_heavy.png, post.png.",
+  "K5.1 met: the child compares three named paper slips on the floor (page 5 steps 7-8) and three ways of coming down. Page 6 states success: the middle clip flies farthest, about 2 to 4 m, the others about 1 m shorter; light flutters, heavy dives. All labelled as estimates.",
+  "First-try robustness (expected.md, model only, nothing flown): the middle clip wins in 93.1 % of simulated homes with the middle of three flights, by over 20 cm in 85 %; median lead 0.94 m over light and 0.76 m over heavy. Steps 6-7 build in three practice flights and three counted flights, keeping the middle slip.",
+  "What would make it fail (expected.md, spec section 2): thin card 63 %, thick card 73.9 %, very gentle pushes 80.5 %, clips not at 100 % infill 14.8 %. Page 2 screens for infill (weigh 5, 10, 20 g, or the ruler on the post) and for card (balance 4 to 5.5 cm behind the front edge) the day before; page 6 gives the push remedy. So the sensitivity is checked and stated, not hidden.",
+  "K5.2, fit: assembly_checks.json gives grip 0.9 to 3.1 N against 0.2 N for the heavy clip's weight; a thin card in a loose print has no grip with one strip of tape. Tape is the adjustment: test fit on page 2, repeated on page 4, both loose and tight cases on page 2.",
+  "K5.2, recoveries by visible symptom: loose clip (pages 2, 4); hard to push level, turns, will not balance (page 5); flutters with every clip, all three land together, light farthest, heavy farthest, card bent or soft (page 6); loose keel (page 3). Every failure mode of spec section 6 is in the booklet.",
+  "K5.3 met on the stated plan: session 40 min (6-8) and 50 min (9-12) plus 5 min clean-up, within the 45 and 60 min caps; about 25 min of grown-up preparation, printing and a night under books are announced on page 1. Times are estimates.",
+  "Bands: 6-8 have pictures for each step, a shared launch and a grown-up fallback for folding, taping and clips (pages 4-5); measuring and the back-edge test are kept for 9-12 (page 6). No step needs an unstated skill.",
+  "Score 4, not 5: the small gaps in non_blocking remain; none stops a family from getting or seeing the effect."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+6/story.md, page 2, 'Check the card': 'The card is too thin: cut another one' and 'the card is too thick: cut another one' do not say from what. A second piece of the same box fails again. Write 'cut another one from a thicker box' and 'from a thinner box'.",
+  "content/DY+6/story.md, page 6, 'If it doesn't work': there is no line for the opposite of 'It flutters down with every clip'. Add: 'It dives with every clip? Push level, not downwards. Flatten the card and the back edge: it must not bend down.'",
+  "content/DY+6/story.md, page 5, step 6: practice has no sign that the push is right, and 'as if you slide it off a table' may lead to very gentle pushes, the model's weak spot. Add for the grown-up: 'Lands nearer than about 1.5 m every time? Push a little harder.'",
+  "content/DY+6/story.md, page 1: heavy books are under 'Nice to have', but page 3 (press overnight) and the recovery on page 5 rely on them. Move them to 'Needed'."
+ ],
+ "judged_hash": "98887e1dfff98521a0a40fdb211288ee2004d92c42b1d5cc67593f80164c533c",
+ "confidence": "med"
+}

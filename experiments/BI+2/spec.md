@@ -10,97 +10,109 @@ row: R08
 bands: [6-8, 9-12]
 difficulty: 1
 session_minutes: {6-8: 35, 9-12: 45}
-print_hours: 1.6
-filament_grams: 36
+print_hours: 1.35
+filament_grams: 21.4
 source_candidates: [CAND-316]
 licence_provenance: redesign-from-concept
 status: prepared
 ---
 
-# BI+2 — The Bottle That Breathes
+# BI+2: The Bottle That Breathes (activity card)
 
-## 1. Concept
-When the diaphragm under the lungs pulls down, the space in the chest gets bigger, the air pressure inside drops, and outside air flows in to fill the lungs.
-- **6–8:** pull the bottom sheet down and the little lung bags puff up; push it up and they go flat, like our own breathing.
-- **9–12:** pulling the diaphragm down increases the volume of the sealed chest, which lowers the pressure inside it below the air pressure outside; air is pushed in through the straw "windpipe" until the pressures match. Pushing up does the reverse. The model has limits: real lungs are not bags floating in empty space, ribs also move, and the chest is not a rigid bottle.
+## 1. What the card does
+A cut drinks bottle is the chest. Two lungs made of food-bag film hang in it from a printed windpipe. A loose film sheet closes the bottom. The child pulls the sheet down by a printed handle: the lungs get fatter, though nobody blows. Pushed up, they go flat.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+- **Question:** Nobody blows. What do the bottle's lungs do when you pull the sheet down?
+- **Idea:** more room inside means less pressure inside, so the air outside pushes air in through the windpipe. The diaphragm under our lungs does the same.
+- **One thing to change:** the handle, down or up.
+- **9–12, go further:** a thumb on the hole. Pull only, gently: the lungs stay flat, because the windpipe is the way in.
+- **The model's limits (say them):** real lungs fill almost the whole chest and are spongy, ribs move too, the bottle's sides stay still.
+
+## 2. Steps (both ages)
+The day before, the grown-up cuts and tapes the bottle, cuts the film and tries it once.
+1. Open a film corner with the fingers, put it over one branch, wind a rubber band tightly round it above the little rim.
+2. The same with the other lung. Both hang loose.
+3. Bottle upside down, the grown-up holds the taped end. Let the windpipe slide in, thread first, until the thread sticks out of the neck.
+4. Turn the nut on, finger-tight. The cone now closes the neck.
+5. Lay the middle of the sheet on the handle's head; rubber band round the film, right under the head.
+6. Bottle still upside down: push the handle in, head first, until its grip is level with the taped edge, and hold it. The grown-up folds the sheet down over the outside, bands it and tapes it all round.
+7. Guess first: flat, fat, or nothing?
+8. Right way up, held by the neck. Pull down in about one second until the sheet is tight, push back up, five times. Then a hand on the belly: breathe as usual.
+
+**Who holds what:** step 3 and 4: grown-up one hand at the taped end, child two at the neck. Step 6: child one hand on the bottle and one on the grip, grown-up two for band and tape. Step 8: one hand at the neck (the grown-up's, for ages 6 to 8), one on the grip.
+
+**Apart again:** sheet and its tape off, nut off, the windpipe comes out at the open end with its lungs on, then bands and lungs off. The tape on the cut edge stays on.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`; model estimates)
+- At least one lung clearly wider (8 mm or more) in **nearly every home** (99 %), both lungs in **about 9 of 10** (88 %).
+- The fatter lung ends about 2.5 to 4 cm wide.
+- Thumb on the hole: 0 % of homes see a lung grow.
+
+**1500 simulated homes for each arrangement** (bottle width, starting place, length and speed of the pull, stiffness of each lung, creases, leaks, slack: all varied at once):
+
+| arrangement | at least one lung grows | both grow |
 |---|---|---|
-| child's role | pulls the diaphragm tab, watches the cling-film lungs fill, puts a hand on their own belly to feel the same movement | same model; then tests a "leaky chest" (opens the side vent) and a "blocked windpipe" (thumb on the straw), predicting each; counts own breaths per minute at rest |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | pull and push 5 times; copy with their own breath | 3 conditions: sealed, leaky, blocked; own breathing count |
-| prediction form | pick a picture: lungs fat or flat when the tab is pulled | sentence + reason for each condition |
-| why-it-works | contrast picture: diaphragm up (small space, flat lungs) vs down (big space, full lungs) + ≤ 2 sentences | Claim–Evidence–Reasoning with the three conditions |
+| **food-bag corners, wide windpipe, sheet fixed pushed in and taped (this card)** | **99 %** | **88 %** |
+| the same with lungs of cling film, which sticks to itself | 78 % | 35 % |
+| the prepared plan: cling-film lungs, a 5 mm straw | 76 % | 28 % |
+| sheet fixed flat instead of pushed in | 19 % | 0 % |
+| sheet with a rubber band but no tape | 75 % | 29 % |
 
-## 3. Pedagogical devices used
-- **POE:** predict lung shape → pull → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the three conditions (the leaky chest is the key evidence that a sealed chest matters).
-- **Productive failure:** Pia's first chest has an untaped gap round the straw at the cap; pulling the diaphragm does nothing to the lungs, because air leaks in round the side instead. Sealing it fixes it, and becomes the 9–12 "leaky chest" test (introduced MS-1).
-- **Dialogic prompts:** "Where does the air come in from?", "Why did the leak stop the lungs filling?", "What moves in your own body when you breathe in?"
-- **Guided-discovery fading:** build pictured; the 9–12 conditions are planned by the child.
+**How far to trust this:** the film's stiffness and every leak are assumed, not measured. With film three times as stiff, one lung still grows in 75 % of homes. A bench run decides. That is why the grown-up tries it once **the day before**, with the family's own bag and bottle.
 
-## 4. Builds on
-- **Earlier episodes:** BI-1 (looking closely at living things); FL-3 (squeezing air in a closed space changes it) if done; BI-4 (listening to the heart) if done.
-- **Prerequisites for an optional entry:** BI-1 done. No printed part needed from it.
+**Bottle:** clear, smooth, 0.5 litre, 6 to 7 cm wide, at least 20 cm tall, ordinary cap about 3 cm wide (neck 21 to 25 mm inside). Not measured on real bottles; the check is the trial. **Food bag:** thin, clear, flat, no zip, at least 22 × 32 cm, straight seam along the bottom. No food bag? Cling film can be tried; it works less often.
 
-## 5. Episode premise
-After running up nine floors of stairs, Teo is puffing and wonders how air "gets sucked in". The children build a breathing chest from a cut bottle, cling-film lungs and a pull-down diaphragm. Side-quest off A Drop that Magnifies (looking at living things). Full premise: `content/BI+2/premise.md`.
+## 4. If it doesn't work
+The rows are in `contract.json` (`failure_rows`): no lung changes; still nothing; only one changes; hard to push up; a lung slips off; the neck is not closed; the nut is stiff.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** pulling the diaphragm tab down 2–3 cm makes the two cling-film lung pouches puff up; pushing it up makes them shrink. With the side vent open, the lungs barely move; with a thumb on the windpipe straw, the diaphragm resists and the lungs don't fill.
-- **Designed expected failure (productive failure):** leak at the cap → lungs don't move.
-- **Failure modes:**
+No change at the grown-up's trial, the day before: the untaped sheet often leaks (section 3), so tape it first (`required_lines`, `trial_recovery`).
 
-| symptom | cause | recovery |
-|---|---|---|
-| lungs don't move | leak at the cap, the diaphragm edge or the lung ties | tape round the straw where it enters the cap insert; tighten the clamp ring; re-tie the lungs with a rubber band |
-| lungs pop off the Y connector | rubber band loose | wrap the band twice on the moulded groove |
-| diaphragm tears | film pulled too hard | use two layers of cling film; pull gently, 2–3 cm only |
-| only one lung moves | one pouch stuck to the bottle | shake gently so both hang free |
-| bottle edge sharp | cut edge rough | the adult covers the cut edge with the printed clamp ring and tape before the session |
+## 5. Time
+Print 1.35 h (slicer estimate). Grown-up the day before: about 25 minutes (cut and tape 10, film 5, trial 10). Session 35 min: lungs 8, windpipe and nut 4, handle and sheet 10, guess 3, pull and watch 5, talk and tidy 5. For 9–12, 10 more for the thumb and the reasons. Estimates.
 
-## 7. Time
-- **Printing:** ≈ 1.6 h (cap insert 0.2 h, Y bronchi connector 0.3 h, diaphragm clamp ring 0.7 h, pull tab 0.2 h, side-vent plug 0.2 h). Under the 4 h cap.
-- **Family session:** 6–8: 35 min; 9–12: 45 min.
-- **Adult prep:** 10 min: cut the bottom off a 500 ml plastic bottle and drill/poke a 6 mm side vent with the scissors' point (adult only); cover the cut edge with tape.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 6. Reuse
+No Core part is reused; nothing from station BI-1 is needed. One figure is shared with FL-1: the inside of a common bottle neck, 21.74 mm (`experiments/FL-1/cad/fl_1.py`, `NECK_LIP_ID`), checked against that file. The prepared spec's straw sizes (fit coupon) are not used any more.
+
+## 7. Printing
+One plate on a 220 mm and on a 180 mm bed. OrcaSlicer, Bambu Lab A1, stock profile and 5 mm brim: **21.4 g, 1.35 h**; the plates load and slice cleanly for the A1, P2S and A1 mini (`print/compatibility.md`). A1 mini: native fit. Ordinary PLA, 0.20 mm layers, no supports. The brim is the only setting to change (`print/settings.yaml`).
 
 ## 8. Bill of materials
-**Printed parts**
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| windpipe | 1 | 34 × 27 × 74 | 9 mm hole at the top, two branches with 8 mm bores, a cone that closes the neck from inside, a thread |
+| nut | 1 | 36.4 × 35 × 10 | pulls the cone tight from outside |
+| handle | 1 | 36.4 × 35 × 53.9 | grip, shaft and head; holds the sheet without a hole in it; its length sets the starting place |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| cap insert | push-in plug for the bottle neck with a straw bore (the windpipe) | Ø 30 × 20 | PLA | straw bore S/M/L by straw ladder #3/#4/#5 + tape shim (adjustable) |
-| Y bronchi connector | Y piece: one inlet from the straw, two lung spigots with rubber-band grooves | 50 × 40 × 15 | PLA | inlet bore by straw ladder |
-| diaphragm clamp ring | ring that clamps a double cling-film sheet over the cut bottle bottom and hides the sharp edge | Ø 75 × 15 | PLA | wedge clamp for bottles Ø 62–70 (adjustable) |
-| pull tab | Ø 35 disc with a handle, taped to the middle of the diaphragm | Ø 35 × 20 | PLA | — |
-| side-vent plug | plug on a tether that closes the 6 mm side vent (9–12 leaky-chest test) | 40 × 15 × 10 (tethered) | PLA | — |
+**Needed:** a clear, smooth drinks bottle (0.5 litre); a thin, clear food bag; four rubber bands, 5 to 8 cm long when flat; sticky tape; ruler; scissors (grown-up only). **Nice to have:** a felt pen that writes on plastic, to colour the lungs; a second bag. **Top-up:** none: the food bag is an ordinary kitchen item, though it is not on the home-kit list.
 
-All parts print without supports. Walls ≥ 1.6 mm on the clamp ring.
+## 9. Safety
+| hazard | rule |
+|---|---|
+| film (suffocation) | the full warning, on the Grown-up check and at the step; cut pieces, no whole bag for the child; handed out one at a time and counted back; in the bin straight after; any whole bag is put away before the child joins |
+| cut plastic edge | the grown-up cuts, alone, the day before; two layers of tape over the whole edge; checked again at the step; then the sheet covers it |
+| scissors | grown-up only, put away before the child joins |
+| mouth | nobody puts the mouth on the windpipe, blows or sucks |
+| pressure | nothing is sealed: the 9 mm hole is always open. With a thumb on it (9–12), only pull, which lowers the pressure; thumb off before pushing |
+| balloons | none, at any age |
+| rubber bands | wound on, never stretched near a face or shot; latex allergy: tape instead |
+| own breathing | as usual; no deep or fast breathing, no holding |
+| small things | every printed part is over 30 mm; the bottle's cap is kept away by the grown-up |
+| broken bits | check before every session, bin them; stop if a part cracks, the bottle splits, the edge shows, the film tears or a band snaps |
+| under 3 | film, bands, bottle, parts and broken bits out of reach |
 
-**Home kit:** a 500 ml smooth plastic bottle with its cap; 1 straw; cling film (lungs: two pouches about 10 × 10 cm, gathered; diaphragm: a double sheet); 3 rubber bands; tape; scissors for the adult; clock or timer.
+No magnets, heat, water in the session, light, noise, launched or turning parts. All lines, word for word: `contract.json` `required_lines`.
 
-**Top-up:** none (the source's balloons are replaced by cling film, so the model is safe for 6–8; the pushpin is not used).
+## 10. Licence provenance
+CAND-316: "Lung model" (https://www.kiwico.com/diy/stem/anatomy-biology/lung-model) and "How to make a lung model" (https://science.anu.edu.au/engagement/science-lab-experiments-home-school/how-make-lung-model). Licence not stated: treated as not allowed, cited by URL only. **Redesign from concept: no geometry, text or images copied.** The bottle lung is a long-standing classroom model. Neck figures (bore 21.74 mm, thread base 24.20 mm): BOSL2, `bottlecaps.scad`, by Revar Desmera and BOSL2 contributors (BSD-2-Clause, https://github.com/BelfrySCAD/BOSL2/blob/master/bottlecaps.scad), read for FL-1; no code or geometry copied.
 
-## 9. Safety notes (feeds the Grown-up check)
-- **Balloons (rule 17, F8):** none in either band; cling film only.
-- **Tools (F14):** the adult cuts the bottle and makes the side vent; the cut edge is covered by the clamp ring and tape before children handle it.
-- **Pressure (rule 20, F12):** the model is never pressurised: pulling the diaphragm only lowers the pressure gently, and the windpipe stays open to the room. Nobody blows into the straw (hygiene) and nobody puts the straw in their mouth.
-- **Cling film:** keep away from faces; never over nose or mouth; younger children in the house must not play with cling film (suffocation risk).
-- **Small parts (rule 21, F13):** the side-vent plug is tethered to the bottle; all other parts are ≥ 30 mm. Rubber bands put away after.
-- **Food contact (F18):** no mouth contact with the straw or any part.
-- **Magnets, heat, chemicals, water, batteries, launched or rotating parts:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** cuts and tapes the bottle; checks the seals; asks "where does the air come in?"
-- **What the child does:** assembles lungs and diaphragm, pulls and pushes, tests conditions, counts own breaths.
-- **Clean-up:** cling film in the bin; bottle recycled or kept as the model.
+## 11. Not yet known
+Nobody has made this. A bench run must confirm that both lungs move with real bags, that the cone closes real necks and that the tall windpipe stands on the plate (`cad/print_notes.md`, "Needs a human").
 
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — the human body (breathing), air and its pressure; models.
-- **NGSS (K–6 practices):** developing and using models (and their limits); constructing explanations. Content pointer: 4-LS1-1 (internal structures support function), 5-PS1-1 (air is matter that takes up space).
-
-## 11. Licence provenance
-- Source candidate CAND-316: KiwiCo DIY "Lung model" (https://www.kiwico.com/diy/stem/anatomy-biology/lung-model), licence not stated; ANU "How to make a lung model" (https://science.anu.edu.au/engagement/science-lab-experiments-home-school/how-make-lung-model), licence not stated.
-- **Redesign from concept: no geometry, text or images copied.** The bottle lung model is a long-standing public classroom model; the cap insert, Y connector, clamp ring, pull tab and vent plug are original. No brand name appears in the title or child-facing text.
+## 12. Changes from the prepared spec
+- **Lungs from the corners of a thin food bag, not cling film.** Cling film sticks to itself and leaks at a gathered neck. A bag's corner is already closed on two sides.
+- **A printed windpipe instead of a straw, a cap plug and a Y piece.** One part with a wide bore: air gets into the lungs more easily than through the leaks. It wedges in the neck from inside and a nut pulls it tight, so necks of 21 to 25 mm need no S/M/L parts and no coupon.
+- **The sheet starts pushed in.** Fixed flat, it works in 19 % of homes. The handle's length is the gauge.
+- **The handle is tied into the film**, not taped on: no hole, and it cannot pull out.
+- **Tape, not a printed clamp ring, for the cut edge.** A ring for every bottle width cannot seal, and a hand-cut edge is wavy. Two layers of tape cover the edge and the sheet covers the tape. The sheet's edge is taped too: it closes the leaks.
+- **Out (triage):** side vent, plug, leaky-chest test. The 9–12 test is the thumb on the hole, which needs no part. The planned failure and the story sections are out too.
+- Grams and hours are now the slicer's: 36 g, 1.6 h → 21.4 g, 1.35 h.
