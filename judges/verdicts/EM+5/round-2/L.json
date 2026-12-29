@@ -1,0 +1,78 @@
+{
+ "judge": "L",
+ "item": "EM+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+5/page-1.png to page-6.png; experiments/EM+5/cad/out/preview/plate.png and pad_frame.png.",
+  "experiments/EM+5/spec.md section 10: CAND-325 named with two URLs, '(c) Exploratorium, all rights reserved' and 'licence not stated', declared redesign from concept. Both URLs are in research/url_ledger.csv, lines 456 and 548 (status 200, read). The source pages were not re-opened: not in the judge's inputs, so the no-copying finding rests on the declaration, the original CAD and the generated figures.",
+  "experiments/EM+5/cad/em_plus_5.py: parametric build123d source, both parts built from boxes, cylinders and cones; header 'Original design, Apache-2.0'. print_notes.md has a Licence section covering both parts.",
+  "content/EM+5/illustrations/make_figs.py draws the pictures from the project's CAD through tools/cadfig.py; a search of the illustrations folder found no embedded image, data URI or @font-face.",
+  "Text search of content/EM+5 and experiments/EM+5: company names only in cad/print_notes.md and the printer-data source URL in check_mesh.json. dist/print/EM+5/HOW_TO_PRINT.md also names printers factually. Page 2 'Print' names the A1 mini as a bed size; no brand elsewhere on the card.",
+  "experiments/EM+5/model.py: states an original calculation from textbook electrostatics, inputs marked assumed.",
+  "While checking files a directory listing showed that a round-1 verdict folder exists; nothing in it was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+5/story.md title, experiments/EM+5/spec.md and contract.json: 'Charge You Can Carry' is close to the source activity's title 'Charge and Carry' (spec section 10). It is a short descriptive phrase with different wording, so L7 passes; a title further from the source, such as 'The Finger Trick', would remove the echo."
+ ],
+ "judged_hash": "f766c35a1d89ed29d1689fec6d1aa619e8fc6f680c80bd8987b61e14bbd80943",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "Nothing is adapted; both concept sources are cited by URL only."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapting file, so no attribution line or NOTICE.md row is due; A1 mini bed data already has its NOTICE.md row."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "Exploratorium and education.com sources are not allowed inbound; spec 10 declares redesign from concept, and no sign of copying was found in text, figures or CAD."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No reference to a quarantined file. Repository-run part not applicable."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Printer names only in print files; 'A1 mini' on the card only in the Print section of page 2. None in title, steps, pictures or file names."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "Factual mentions only; the source list in spec 10 carries URLs."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation, no third-party panel, character or layout seen on pages 1-6."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "The card has no characters; the STORY_BIBLE 8 table and 8.1 provenance exist, all rows DISTINCT."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "Both parts are authored from primitives in em_plus_5.py, with a licence note in the source and in print_notes.md."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "LICENSE is Apache-2.0 and NOTICE.md exists; the full repository run was not done here."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "No adapted asset; both concept-source URLs are in url_ledger.csv (rows 456 and 548)."
+  }
+ ]
+}

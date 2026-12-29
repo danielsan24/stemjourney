@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "AC+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "A5.1: `make cad EP=AC+1` rebuilt bar, handle and rack from experiments/AC+1/cad/ac_plus_1.py. My own load of every .stl and .3mf in cad/out/: watertight, one body, z = 0, sizes equal to parts.json (140x14x2.4, 140x19x4.4, 34x168x7.6 mm).",
+  "A5.1/A5.3: `make cad-check EP=AC+1`: all 3 parts ok=True, no problems, no overhang islands, no bridges; minimum walls bar 1.8, handle 2.45, rack 1.6 mm. cad/print_notes.md records settings, orientation, layer, infill, time and grams per part.",
+  "A5.3 caps: 60.8 g / 2.0 h by the volume model; 53.1 g / 2.59 h in release/slicer.json (cited by print_notes.md). Both are under 72 g / 3.6 h: light tier, so no shrink pass is due (spec.md section 8 says so). Longest part 168 mm, inside the 170 mm envelope.",
+  "A5.2 fits, ac_plus_1.py: HOLE_D, SLIT_TOP, SLIT_END, SLOT_CLEAR and MID_HOLE_D are named. Rack slot +0.50 (free), +0.35 / +0.65 at -/+0.15. String holes are +1.5 and +2.0 over the thickest string, above free fit plus 0.15 bore compensation. The tapered slit is the adjustable feature: strings of 0.7 to 1.5 mm jam 3.8 to 7.7 mm above the edge over +/-0.15, always above the slit end at 3.2 mm. A test fit with recoveries is in spec.md section 6.",
+  "Q3: print/compatibility.md records a bed and a named stock PLA profile for all four target printers and the A1 mini; print_notes.md names the same profiles. No print is claimed; the untested points are listed under 'Needs a human'. No LW-PLA: A5.4 does not apply.",
+  "Q4 A1 mini: native fit, no brim, tightest part the rack with 6.0 mm per side. cad/out/bed_180mm/ (the current name of the a1mini folder) has two plates that together hold 12 bars, 2 handles and 2 racks, inside 180x180 and clear of the detection corner.",
+  "Viewed as images: cad/out/preview/bar.png, handle.png, rack.png; cad/out/bed_180mm/plate_1.svg and plate_2.svg (rasterised). Keyholes, slits and fins stand upright on the bed.",
+  "Not a 5: the Week 1 fit-gauge coupon is not mentioned in the spec or the print notes (A5.2), and one slicing claim points to a file that does not hold its evidence (see non_blocking). Neither changes a print or a fit in use.",
+  "Beyond the listed inputs I also read release/slicer.json, tools/slice_check.py (a search) and dist/print/AC+1/HOW_TO_PRINT.md, to check the slicer and plate claims. No verdict or log was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/AC+1/cad/print_notes.md, 'Fits': add one line: 'The Week 1 fit-gauge coupon (print/fit_coupon/) has no ladder for string; the test fit of one bar with the string you will use takes its place.'",
+  "experiments/AC+1/cad/print_notes.md, 'Estimates': 'Clean on all three slicer profiles (Bambu Lab A1, P2S and A1 mini)' cites release/slicer.json, which records only the A1. Name the slice_check run or log that shows the P2S and A1 mini results, or limit the claim to the A1; also say that the CORE One+ and K3 were not sliced.",
+  "experiments/AC+1/cad/print_notes.md, 'Assembly geometry' item 6: the 29.8 MPa treats the 4.4 mm handle as solid. With 5 top and 3 bottom layers and 15 % infill it is about 26 % hollow in bending at worst, so roughly 37 to 40 MPa at 30 N, near the assumed limit of 40. Say 'solid section assumed' or compute the shell section. The load in use is 1.6 N, so the part is not at risk.",
+  "print/a1mini.md, rows 'AC+1' of the bought-object table: they still describe the old design (25 bars, zig-zag channels, door hook, bottle). Replace them with the keyhole, slit and middle hole of the present parts.",
+  "experiments/AC+1/cad/assembly_checks.json says 61.6 g in all and print_notes.md 60.8 g (different infill assumption): use one figure."
+ ],
+ "judged_hash": "e1e06aacb43e3d793547109a4a1b534260b2fc624af53d0db2d3c59df78b7c06",
+ "confidence": "high"
+}

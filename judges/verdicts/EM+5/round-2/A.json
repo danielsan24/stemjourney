@@ -1,0 +1,23 @@
+{
+ "judge": "A",
+ "item": "EM+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "A5.1: make cad and make cad-check ran clean on em_plus_5.py. cad/out/ holds .stl and .3mf for pad_frame and plate; loaded separately, all four are watertight with one body, standing at z = 0 in the stated orientation. cad/check_mesh.json equals the fresh cad/out/check_mesh.json.",
+  "A5.1: cad/print_notes.md gives profile, 0.20 mm layer, stock infill, orientation, grams and hours; it separates the volume model (43.1 g, 1.36 h) from the slicer estimate (38.7 g, 2.42 h) and says 'Sliced, not printed'. The slicer totals match release/slicer.json (looked up only to confirm this number). The slicer was not re-run by this judge.",
+  "A5.3: bounding boxes 110 x 100 x 5 and 80 x 80 x 120 mm (envelope 170); no overhang area or bridge reported; own check of face normals: steepest underside 45 degrees (bottom edge chamfer), knob underside 42 degrees; thinnest walls 2.4 mm (ribs) and 3.0 mm (disc). Both estimates are under 72 g / 3.6 h: light tier, no shrink pass needed.",
+  "A5.2: no printed part mates with another and there is no bore for a bought object, so press, location and free classes and the bore compensation do not arise. print_notes.md 'Fits' gives the two clearances (plate between tapes, tape round the frame) with named parameters, values at +/-0.15 mm (0.85 / 5.85 mm; 1.35 mm) and an adjustment; recomputed from the parameters in em_plus_5.py and correct. The fit coupon is named, with the reason it is not needed.",
+  "Q3: print/compatibility.md records a verified bed and an exact stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; print_notes.md names the same five and states openly that the Prusa and Creality profiles were not sliced for this card.",
+  "Q4: native fit on 180 x 180 x 180 mm; tightest margin 35 mm per side. Two plates in cad/out/bed_180mm/ (the current folder name set in tools/a1mini.py, in place of out/a1mini/), each mesh loads, watertight, inside the bed. The fallback 5 mm brim on the plate gives about 90 mm: still fits.",
+  "A5.4: no LW-PLA part; not applicable.",
+  "Images viewed: experiments/EM+5/cad/out/preview/plate.png and pad_frame.png; shapes agree with source and print orientation."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/EM+5/cad/print_notes.md, 'After printing (adult)' item 5 (wobble while printing, brim): it concerns the print itself; move it to a short 'While printing' paragraph above that list.",
+  "experiments/EM+5/cad/print_notes.md, print table: the per-part hours 0.50 and 0.71 leave out the 0.1 h overhead that cad-check prints (0.60 and 0.81); add a short note so the two can be compared."
+ ],
+ "judged_hash": "f766c35a1d89ed29d1689fec6d1aa619e8fc6f680c80bd8987b61e14bbd80943",
+ "confidence": "high"
+}

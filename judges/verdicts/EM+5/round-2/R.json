@@ -1,0 +1,32 @@
+{
+ "judge": "R",
+ "item": "EM+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "R5.1 met: tools/check_pdf.py on dist/pdf-a4/EM+5.pdf reports min_text_pt 11.0 and no small text; templates/booklet-card.css sets 11.5 pt body and 11 pt fix rows; templates/booklet-a4.css has 14-16 mm margins. Confirmed on all six page images.",
+  "R5.2 met: greyscale copies of pages 1-6 were made from the PDF and viewed. page-5.png guesses use tick/cross shapes plus words; page-6.png charges use + and - signs, numbers and labels; page-2.png cut lines are dashed and the pen line is labelled; page-4.png part swatches carry names. No instruction is lost.",
+  "R5.3 met: left-aligned ragged-right sans-serif text, line height 1.4, dark text on pale plain boxes, no all-caps or italic paragraphs (page-1.png to page-6.png).",
+  "R5.4 met: ages 9-12 only. page-4.png gives 'Folding, cutting or taping is tricky? Show the grown-up where. The grown-up does it.'; page-5.png gives 'Two hands are tricky? One of you holds the knob, the other touches the foil.' and lets a grown-up do the foil touch. The knob is 34 mm. Only the 30 hard strokes of step 5 have no stated helper (polish).",
+  "R5.5 met: indoor table activity, home materials, no top-up, no garden or car; paper towel is enough and wool is only 'Nice to have' (page-1.png). A damp day has help rows or a wait (page-2.png, page-6.png).",
+  "R5.6 met as far as a card without characters allows: hands of several skin tones do the same jobs (page-1.png, page-4.png, page-5.png, page-6.png); the adult is 'grown-up' with no family assumed. A person who must stay back for a medical device has a real job on page-3.png: counts to five aloud and calls out what the strip does.",
+  "Plain English (added check): short literal sentences and no back-reference to another episode is needed; one idiom on page 3 ('Run your eye round the pad')."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+5/story.md, page 4, line under the safety box: change 'Folding, cutting or taping is tricky? Show the grown-up where. The grown-up does it.' to 'Folding, cutting, taping or rubbing is tricky? Show the grown-up where. The grown-up does it.' so that the 30 hard strokes of step 5 also have an alternative.",
+  "content/EM+5/story.md, page 3, Set-up: replace the idiom 'Run your eye round the pad: every edge of the sheet must be under tape.' with 'Look all round the pad: every edge of the sheet must be under tape.'",
+  "content/EM+5/story.md, page 1, 'Needed': set the ten items as a short bulleted list instead of one run-on paragraph with semicolons; it is easier for a dyslexic reader to check off.",
+  "content/EM+5/story.md, page 3, Keep it safe: the card bars a hearing implant and keeps hearing aids off the table, but does not say whether someone wearing hearing aids may take part. Add one sentence that settles it, with the wording confirmed by judge F; do not soften the existing lines."
+ ],
+ "judged_hash": "f766c35a1d89ed29d1689fec6d1aa619e8fc6f680c80bd8987b61e14bbd80943",
+ "pages_viewed": [
+  "dist/preview/EM+5/page-1.png",
+  "dist/preview/EM+5/page-2.png",
+  "dist/preview/EM+5/page-3.png",
+  "dist/preview/EM+5/page-4.png",
+  "dist/preview/EM+5/page-5.png",
+  "dist/preview/EM+5/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "EM+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/EM+5/cad/out/preview/pad_frame.png and plate.png, and dist/preview/EM+5/page-1.png to page-6.png. All figures except the page 3 table and the page 5 guess pictures were also viewed as enlarged crops of dist/pdf-a4/EM+5.pdf; the score rests on the pages at print scale.",
+  "Q5.1, page-1.png 'What you need' against pad_frame.png and plate.png: frame with 3 x 3 inner ribs (16 cells, outer cells narrower), wide rim, round corners and top bevel; plate with thin disc, cone at the stem foot, slim stem, cone under the knob and rounded knob. Silhouettes and proportions match. Pad frame x1 and plate x1 match spec.md section 8 and parts.json (qty 1 each); no other printed part is shown.",
+  "Q5.1, page-4.png: step 1 introduces 1 x plate and 1 x foil, step 5 introduces 1 x pad (the taped frame). Foil stops in a ragged ring at the stem foot, as the CAD check says (13 mm from the stem axis), and the stem and knob stay bare.",
+  "Q5.2: knob, stem, pad frame, plate (page-1.png), underside (page-4.png step 2), tape (page-2.png inset) and felt pen line (page-2.png) name real features or items and sit beside them. Three pointers or gaps are slightly loose, see non_blocking.",
+  "Q5.3, page-2.png: frame lies on the sheet with its 100 mm side along the 10 cm arrow (CAD FRAME_W); both short sides are already taped while the long-side tape comes down, matching 'short sides first'; the cut-open inset shows sheet on the rim, tape over the edge, down the side and under.",
+  "Q5.3, page-4.png steps 1-5 and page-5.png steps 6-9: disc down and knob up on the pad, knob down only in step 2 when the plate is turned over; wrapped disc fits inside the tape (80 mm on a 110 x 100 pad); the finger touches the top of the disc at the rim; touch, finger away, lift is a possible order with two hands. Nothing is mirrored.",
+  "page-3.png: pad at one end, strip at the table edge, consistent with page-1.png and page-4.png step 4. page-6.png: the answer picture uses the same plate and strip; the science strip is a plain cross-section of plate, foil and sheet (cone and frame left out), readable as a diagram.",
+  "Q5.5: make_figs.py draws the frame and plate from the CAD parts and constants, so proportions follow a CAD change."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+5/illustrations/step-6.svg (page 5, step 6): the 'only the knob' pointer ends where the sloping underside of the knob meets the stem; move the dot up to the side of the knob (feature knob_side, z 116).",
+  "content/EM+5/illustrations/step-5.svg (page 4, step 5): the holding hand lies flat across the tape and its fingertips reach the edge of the sheet, while the text says to hold the frame by its edge and keep fingers off the sheet; move the hand outwards so that it grips only the outer side.",
+  "content/EM+5/illustrations/step-7.svg (page 5, step 7): the view angle makes the 26 mm gap look like about 18 mm beside the 80 mm disc; draw two fingers in the gap or turn the view so that it reads as two fingers.",
+  "content/EM+5/illustrations/adult-cut.svg (page 2): the 'felt pen line' dot sits on the border between line and frame; put it fully on the red line."
+ ],
+ "judged_hash": "df85bda2b626aef3a90d78a3ff9b8940d5374a79799c7c8390162c56413c77c0",
+ "pages_viewed": [
+  "dist/preview/EM+5/page-1.png",
+  "dist/preview/EM+5/page-2.png",
+  "dist/preview/EM+5/page-3.png",
+  "dist/preview/EM+5/page-4.png",
+  "dist/preview/EM+5/page-5.png",
+  "dist/preview/EM+5/page-6.png"
+ ],
+ "confidence": "high"
+}

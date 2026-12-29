@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "MA+4",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: experiments/MA+4/cad/out/preview/long_stick.png, experiments/MA+4/cad/out/preview/cross_stick.png, experiments/MA+4/cad/out/preview/deck.png, experiments/MA+4/cad/out/preview/deck_ring_side.png; all six dist/preview/MA+4/page-1.png, dist/preview/MA+4/page-2.png, dist/preview/MA+4/page-3.png, dist/preview/MA+4/page-4.png, dist/preview/MA+4/page-5.png, dist/preview/MA+4/page-6.png; also enlarged crops of the figures from dist/pdf-a4/MA+4.pdf. Fidelity was judged on the page images.",
+  "Q5.1 counts: page-1.png What-you-need picture shows 6 long sticks, 3 cross sticks, 1 deck, the same as spec.md section 8 and cad/parts.json (6/3/1). Step chips on page-4.png and page-5.png add up: 3 cross + 2 long (step 1), 1 long (2), 1 long (3), 2 long (4), 1 deck (6).",
+  "Q5.1 shape: long stick on page-1.png against long_stick.png: one notch mid top edge, two near the ends of the other edge, rounded ends. Cross stick against cross_stick.png: two ring marks, bevelled ends. Deck against deck_ring_side.png and deck.png: two rings, small cross, rounded corners, lip on the underside inset on two sides. All match.",
+  "Q5.2 labels: page-4.png step 1 'middle notch up' and 'ring mark' end on those features, the 'flat side' close-up shows the flat on the table; steps 2 and 4 'under' ends at the outer cross stick crossing and 'over' at the middle cross stick crossing; page-5.png step 6 'rings up' ends on the inner ring and 'lip down' on the lip. All exist in features.json.",
+  "Q5.3 order: page-4.png steps 1 to 4 are level pair, near left stick, far left stick, right pair outermost. This is the order of stage()/bridge() in ma_plus_4.py, whose built checks report 0.0 mm3 overlap for step 1, step 2 and the pile. Step 3 close-ups show the middle notch below the left cross stick and the end notch above the middle one, as in the CAD pose.",
+  "Page-5.png steps 6 and 7: deck lip down over the top ends, pot centred on the rings. Step 9: middle cross stick slides out along its own axis while the front and back stick tops are held; the empty middle notch shows. page-3.png hold picture and page-2.png solo picture agree with these poses; page-2.png test-fit and table views match the parts.",
+  "Page-6.png: whole bridge has three cross sticks, the flat pile only two; heights 8 cm and 2 cm agree with the CAD (76.8 and 20.0 mm). Why-it-works arrows are on the left and middle cross sticks. Go-further picture removes the left cross stick, as the text says.",
+  "Q5.5: design/style/assets.svg holds no MA+4 drawing; make_figs.py draws every figure from the CAD parts and model poses, so a CAD change carries into the pictures."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+4/illustrations/make_figs.py step4(): the near grown-up hand covers part of the crossing of the right cross stick and the near long stick; a grip 3 to 4 mm further out would show 'under' more clearly.",
+  "content/MA+4/illustrations/make_figs.py step1(): the 'flat side' label touches the close-up but has no pointer to the flat; a short pointer to the flat would help.",
+  "content/MA+4/illustrations/make_figs.py guess('b'): the left cross stick, seen almost end-on, can read as a small stack of balls."
+ ],
+ "judged_hash": "3c19ee17ffb08ec31a2faad6ec110d9c3bc021add2f952909f662af0ff253adb",
+ "pages_viewed": [
+  "dist/preview/MA+4/page-1.png",
+  "dist/preview/MA+4/page-2.png",
+  "dist/preview/MA+4/page-3.png",
+  "dist/preview/MA+4/page-4.png",
+  "dist/preview/MA+4/page-5.png",
+  "dist/preview/MA+4/page-6.png"
+ ],
+ "confidence": "high"
+}

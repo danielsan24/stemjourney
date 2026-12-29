@@ -1,0 +1,25 @@
+{
+ "judge": "K",
+ "item": "EM+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/EM+1/cad/out/preview/stand.png; dist/preview/EM+1/page-1.png to page-6.png (all six pages of dist/pdf-a4/EM+1.pdf, whose text was also read).",
+  "K5.1 met: success is stated and visible to the child. Page 4 step 3 'it sticks', page 5 step 5 'Look: it floats!', step 6 'When does it fall?', page 6 'gap of about two fingers. Often 22 to 28 mm'. expected.md: widest gap 22.5 to 28.0 mm (5 to 95 %) against 1.5 mm reading noise, so the effect is far above noise. This is a model estimate; spec section 11 says no bench run exists.",
+  "K5.1, sheet test: page 5 step 8 fixes the string with tape at 15 mm, where the modelled pull is 4.3 to 7.7 times the clip's weight, so a nudge should not drop the clip. The same test 3 mm before the end of the reach is modelled to hold in only 40 % of homes, and the card avoids it.",
+  "K5.2, fit: em_plus_1.py PLAY 0.40 mm per side and OVER 0.60 mm stay free at +/-0.15 mm (print_notes.md 'Fits'); nothing is pressed or glued. Gravity and the 1.2 mm ridge hold the wand. The adjustment for a loose fit (tape on the drawer's roof) is in print_notes.md but not in the booklet.",
+  "K5.2, materials: clip 30 to 35 mm steel, thin string or sewing thread, sheets cut to 60 mm for a 66 mm opening (page 2). The model varies clip, wire, steel and magnet over ranges and the result stays usable.",
+  "K5.2, recovery: page 6 has symptom and recovery for no stick, falls at once, will not sink, numbers far apart, falls when a sheet goes in, and cracks or a loose clip; page 4 repeats the no-stick recovery at step 3. The light stand (tips at about 0.2 N, pull-off about 0.4 N) is handled by taping both feet and a hand on a foot (steps 1 and 5).",
+  "Question 3: no rehearsed skill is needed. The gap is read after the fall by lifting the clip on the still string (step 7), not caught in the instant it falls; three tries and the middle number absorb jerks; page 3 gives a two-person fallback. Scale reading is explained on page 5.",
+  "K5.3 met: 40 min session (spec section 5: 5+3+5+10+10+7) is inside the 60 min cap for 9-12; preparation about 15 min and clean-up 7 min are stated on pages 1 to 3.",
+  "Not a 5 because of small gaps in the recovery text for the grown-up's trial, listed in non_blocking. None stops the effect with the stated materials and fit."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+1/story.md, page 2 'Test fit': add what to do if it fails, e.g. 'It does not go in? Clear any strings or lip inside the drawer. It slips out? Put a strip of tape on the drawer's roof, inside.' (the tape remedy is already in cad/print_notes.md).",
+  "content/EM+1/story.md, page 2 'The day before, try steps 3 to 6 once': change to 'try steps 1 to 6 once', because the untaped stand can slide or tip at less than the pull that frees the clip; add 'If not, see If it doesn't work on page 6.'",
+  "content/EM+1/story.md, page 6 'If it doesn't work': add 'The clip never falls? The string is stiff and holds it up. Use sewing thread.' print_notes.md 'Needs a human' names this possibility and sewing thread as the safe choice."
+ ],
+ "judged_hash": "f68980e04058f6ca84f4378cefaf7efec9891b0f96a4fd31871ce415bf0d23ab",
+ "confidence": "med"
+}

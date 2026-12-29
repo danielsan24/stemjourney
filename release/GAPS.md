@@ -179,6 +179,55 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   page 3 has no line for a child who sits or cannot walk quickly; the print notes' part hours and the handle's minimum
   wall in `parts.json` need one basis; Prusa and Creality profiles were not sliced; small wording and drawing points in
   the other rows.
+- **Card EM+1** (2026-12-29) passed its seven AI judges in round 1 and was sliced. The floating clip is a model estimate; a
+  first build must show that the clip lets go of the stand, floats and then falls with the chosen string, that paper, card
+  and foil at 15 mm leave it up, and that the lines of the scale read well. Notes left open (none blocks;
+  `judges/verdicts/EM+1/round-1/`): page 2 does not say what to do if the test fit fails, has the trial skip the step that
+  tapes the stand down, and page 6 has no help for a clip that never falls (use sewing thread); page 6 states the reach and
+  the pull without the word "estimate" and draws no string force; page 3 omits the base from the crack check and does not
+  say to take the clip off the discarded string; steps 7 and 8 offer no help beside them for a child who needs it, and the
+  reading line is faint in greyscale; the string tail, the tape flag, two labels, one callout end and the part chips on
+  page 4 are drawing points; one fit's clearance is above the free class and two rows name no adjustment; the 19.9 mm
+  bridge is 0.1 mm under its cap; the Prusa and Creality profiles were not sliced.
+- **Card DY+5** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The melting is a model estimate; a
+  first build must show that after 30 minutes the bare pot gives clearly more water than the pot under the coat, that
+  common yoghurt pots fit under the coat, and that they do not crack with 60 ml frozen in them. Notes left open (none
+  blocks; `judges/verdicts/DY+5/round-2/`): page 3 has no check that both pots are frozen hard; page 6 gives no number
+  for "hardly any water", marks the two amounts as estimates only in the box below the picture, and does not repeat the
+  under-3 ice and sink lines for the towel race; on page 4 the reason beside the right guess does not explain it, and
+  the leak row states a cracked pot as certain; page 5 step 9 points back to steps that say to do the bare pot first,
+  step 6 does not name the syringe, the ml blanks are small for a young child, and the help line covers only pouring and
+  pulling; the jug's material is not named; steps 5 and 9 show small drawing points; the Prusa CORE One+ and K3 profiles
+  were not sliced.
+- **Card EM+5** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The charging is a model estimate; a
+  first build must show that the strip swings over in at least two of three lifts after a touch and hangs still without
+  one, on a dry day and from one rubbing. Notes left open (none blocks; `judges/verdicts/EM+5/round-2/`): page 6's row for
+  a strip that never swings over does not name a finger left on the foil at the lift, nor say to use the shorter distance
+  in both tests; page 5 step 6 draws only the lift, and step 7's "two fingers away" can be read as finger lengths; page 2
+  describes the grown-up's trial before page 3's medical-device and spark lines; page 3 has one idiom and does not say
+  whether a hearing-aid wearer may take part; page 4 names no helper for the 30 hard strokes; page 6 gives no reason why
+  uncharged paper is pulled, and "again and again" is firm; page 1's needs list is one run-on paragraph; the title is
+  close to its source activity's title; small drawing points on pages 4 and 6; in the print notes, the wobble advice sits
+  under "After printing" and the part hours leave out the overhead; the Prusa and Creality profiles were not sliced.
+- **Card MA+4** (2026-12-30) passed its seven AI judges in round 3 and was sliced. The bridge is a model estimate; a first
+  build must show that a child of 6 with one helper can weave it, that it carries the pot with 200 ml of water, and that
+  without the middle cross stick the other sticks drop into a flat pile and do not catch on each other. Notes left open
+  (none blocks; `judges/verdicts/MA+4/round-3/`): the ring marks on the cross stick reach about 56 degrees just above the
+  bed, and the CORE One+ and K3 plates were not sliced; step 8 on page 5 does not say to empty the pot or keep it from
+  small children; "It falls or slips?" on page 2 points to page 4 only, though the towel row is on page 5; no cure if the
+  smaller bridge also falls; a ruler with a blank edge before 0 is not covered; "Why notches?" on page 6 simplifies what
+  holds each long stick; `content/MA+4/premise.md` still has the old sliding-feet story (not printed on the card); the
+  dark stick is named by tone only; "goes" in the question can be misread; small drawing and label points in the other
+  rows.
+- **Card AC+1** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The wave is a model estimate; a first
+  build must show that the strings jam in the slits and stay there, and that the middle bar swings twice with a clear
+  pause, on the same side with the bottom free and on the other side with it held. Notes left open (none blocks;
+  `judges/verdicts/AC+1/round-2/`): the 30 cm string may be too short for a wide roll or two rolls; page 2's "1.3 to 1.8"
+  seconds leaves out a light roll (model: up to about 1.9); "Elbows against your sides" and "an arm's length from every
+  face" pull two ways; the other way for a child who cannot stand needs a second adult and only lets the child watch; the
+  "Tricky for your fingers?" line comes last among the help rows; small wording and drawing points on pages 4 to 6; the
+  print notes do not state the assumed string squeeze or label the episode total as the volume model; the AC+1 rows of
+  `print/a1mini.md` still describe the dropped design with 25 bars.
 
 ## 3. Languages
 

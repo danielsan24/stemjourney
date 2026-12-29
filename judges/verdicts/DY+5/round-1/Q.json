@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "DY+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed experiments/DY+5/cad/out/preview/coat.png (the only part preview) against dist/preview/DY+5/page-1.png to page-6.png, all six viewed; pages 1, 2, 4, 5 and 6 also as enlarged crops of the PDF for detail, the score is taken at page scale.",
+  "Q5.1: spec section 8 and parts.json list one printed part, coat x1. coat.png shows a straight round cup, 110 x 83.8 mm, with a narrow flared hem at the open end and two holes in the closed end. page-1.png 'What you need' shows the same silhouette and proportions with 'coat x1'; page-4.png step 2 has the tag '1 x coat'. No invented part, none missing.",
+  "Orientation: coat.png shows the print pose (open end up). Every booklet picture shows it turned over, hem down and snowflake up, as in use, which agrees with print_notes.md and features.json; page-2.png says it prints upside down.",
+  "Air holes: 2 in CAD at 30 and 210 degrees, radius 20 mm. page-2.png 'air hole' callouts land at the correct mirrored places (upper left, lower right, seen from the closed end), between the snowflake arms. The snowflake (six separate arms) is the CAD mark dy_plus_5.py cuts 0.6 mm deep; coat.png does not show that face, so it was checked in the source.",
+  "Q5.2: page-2.png section: 'hem flat' points at the hem, 'air all round' at the gap; thin wall, closed top and 45 degree hem match the CAD. page-6.png 'still air' points into the gap.",
+  "Q5.3: page-4.png steps 1-3 and page-5.png steps 4-9 are feasible in this order: pots down, coat lowered over the right pot, wait, coat lifted straight up, wipe, pour, draw up, read, repeat with the coat already off. The coat clears the pot (3.5 mm a side at the widest allowed pot). Pot, coat, jug and syringe keep their scale from step to step.",
+  "Q5.5: make_figs.py draws the coat from the CAD source through cadfig, so the pictures follow a CAD change; the coat is not redrawn by hand."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+5/illustrations/make_figs.py adult_holes() (page 2, 'Clear the print' picture): the callout dots sit on top of both air holes, so the picture that asks the grown-up to check that the holes are open hides them. End each pointer at the edge of its hole and leave the 4 mm hole visible. The same for the 'air hole x2' pointer in parts() on page 1.",
+  "content/DY+5/illustrations/step-9.svg (page 5, step 9): the grown-up's hand on the jug handle is drawn across the front of the coat and can be read as holding the coat. Move the coat further right or back so that hand and coat do not overlap.",
+  "content/DY+5/illustrations/adult-fit.svg (page 2, Test fit): the pot is drawn about 74 mm wide and 70 mm tall, but its dimension arrows read 'at most 95 mm' and 'at most 78 mm', so the air gap looks about four times wider than with the widest allowed pot. Draw the limit pot (95 x 78 mm) in this section."
+ ],
+ "judged_hash": "e02e29679343dc2b7e61746c04e38183e7a56cdc28feb8828d036eee98971dda",
+ "pages_viewed": [
+  "dist/preview/DY+5/page-1.png",
+  "dist/preview/DY+5/page-2.png",
+  "dist/preview/DY+5/page-3.png",
+  "dist/preview/DY+5/page-4.png",
+  "dist/preview/DY+5/page-5.png",
+  "dist/preview/DY+5/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "EM+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/EM+5/cad/out/preview/pad_frame.png, experiments/EM+5/cad/out/preview/plate.png and dist/preview/EM+5/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png; also crops of the figures from dist/pdf-a4/EM+5.pdf for detail.",
+  "Q5.1 count and shape: page-1.png BOM figure shows pad frame x1 and plate x1, as in spec section 8 and parts.json. The frame has the 4 x 4 cells, wide rim and round corners of pad_frame.png; the plate has the thin disc, conical foot, slim stem and cone-under knob of plate.png. No invented or missing printed part on any page.",
+  "Q5.2 labels: page-1.png 'knob', 'stem', 'plate', 'pad frame', 'pad', 'plate in foil' and 'paper strip' end on their referents; page-4.png 'underside' ends on the foil under the disc, '2 cm on the table' on the taped end; page-5.png 'only the knob' ends on the knob.",
+  "page-2.png: cutting figure lays the frame with its 10 cm short side along the bottle, pen line outside the frame; taping figure has tape on both short sides, a long-side tape coming down, and a section with tape over the sheet, down the side and under the frame, as in the CAD tape allowance.",
+  "page-3.png: pad at one end of the table, strip hanging from the other edge an arm's length away, consistent with the hero and step 4.",
+  "Q5.3 order: page-4.png steps 1-5 (stand on foil and fold, turn over and stroke, split paper and cut 12 x 1 cm, tape to table edge, rub taped pad) and page-5.png steps 6-9 are possible with these parts. The wrapped disc sits inside the tape on the pad (CAD: 0.85 mm room at front and back) and is held by the knob with bare stem. Step 9 separates touch, finger away and lift.",
+  "page-5.png step 7: the drawn gap is about 2 cm against the 80 mm plate, right for 'two fingers'. page-6.png: answer panels keep the same parts and view; the science section shows disc and stem inside foil above the charged sheet, a recognisable schematic.",
+  "Q5.4/Q5.5: judged on the A4 page PNGs. assets.svg has no EM+5 symbol; make_figs.py draws both printed parts from the CAD module, so proportions follow the CAD. Kept at 4 because of the small picture gaps in non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+5/illustrations/step-6.svg (page 5, step 6): the text asks to touch the foil in the air and set the plate on the pad before lifting, but only the lift is drawn. Add a small first panel with the finger on the foil in the air, as in step-8.svg.",
+  "content/EM+5/illustrations/answer.svg (page 6): the labels 'just lifted' and 'touched, then lifted' cover the bottom end of the hanging strip and the front edge of the plate. Move both labels clear of strip and plate.",
+  "content/EM+5/illustrations/step-4.svg (page 4, step 4): add a '1 x tape' tag; the tape is mostly hidden by the finger and is not named in the picture."
+ ],
+ "judged_hash": "f766c35a1d89ed29d1689fec6d1aa619e8fc6f680c80bd8987b61e14bbd80943",
+ "pages_viewed": [
+  "dist/preview/EM+5/page-1.png",
+  "dist/preview/EM+5/page-2.png",
+  "dist/preview/EM+5/page-3.png",
+  "dist/preview/EM+5/page-4.png",
+  "dist/preview/EM+5/page-5.png",
+  "dist/preview/EM+5/page-6.png"
+ ],
+ "confidence": "high"
+}

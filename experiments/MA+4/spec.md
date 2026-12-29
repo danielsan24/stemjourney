@@ -9,102 +9,128 @@ branches_from: MA-1
 row: R10
 bands: [6-8, 9-12]
 difficulty: 2
-session_minutes: {6-8: 40, 9-12: 50}
-print_hours: 1.6
-filament_grams: 52
-mass_model: corrected
+session_minutes: {6-8: 30, 9-12: 40}
+print_hours: 1.7
+filament_grams: 49
 source_candidates: [CAND-119]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# MA+4 — The Bridge That Holds Itself Up
+# MA+4: The Bridge That Holds Itself Up (activity card)
 
-## 1. Concept
-Short sticks woven over and under each other lock into an arch that holds itself up with no glue or ties, because each stick rests on one neighbour and is pressed down by another, and a load presses the crossings tighter.
-- **6–8:** Each stick sits on top of one stick and under another, so they hold each other; if you press on the top, it holds tighter, but the feet must not slide apart.
-- **9–12:** The weave turns a downward load into pushes along the sticks (compression) and pressure at each crossing, where friction stops slipping; the arch also pushes its two feet outward (thrust), so the feet need a stop. More sticks make a longer, flatter span, and a flatter arch pushes its feet outward harder.
+An activity card (`design/CARD_TEMPLATE.md`), English only. The words to print are in `contract.json`.
 
-Science note (judge M): the bridge does not "hold itself up by magic" and is not "weightless": it is a reciprocal structure in compression. Friction at the crossings and the end stops are both needed; the text says so. The notches only locate the sticks; the same weave also stands without notches on a grippy surface (9–12 test).
+## 1. What the card does
+Nine sticks, woven over and under each other, make a bridge with no glue and no string. It carries a pot with 200 ml of water. Then the pot comes off, the middle cross stick slides out, and the child sees what the other eight sticks do.
 
-## 2. Bands and what differs
+- **Question:** The bridge carries a pot of water. What if the middle cross stick goes?
+- **One thing changes:** the middle cross stick, in or out.
+- **Answer:** the whole bridge comes down. The other eight sticks drop into a flat pile, about 2 cm high instead of 8.
+- **Idea:** each long stick is held up by cross sticks and pressed down by another, all the way round. Take one out of the circle and the others lose their hold.
+- **Honest wording:** it is not magic. The weave and the notches work together: the notches stop the cross sticks from rolling and sliding. Weight on top presses the sticks harder into their notches; it does not push them apart.
+
+## 2. How it works, and the numbers
+From the side: the **level pair** lies over the left and the right cross stick and under the middle one. The **left pair** stands on the table, goes under the left cross stick and over the middle one. The **right pair** is its mirror image. Every contact only has to push.
+
+Model: `model.py` (rigid sticks, contacts that push and rub), results `expected.md`. All are **model estimates, not bench-tested**.
+
+| | model | read by a child, 9 of 10 homes |
+|---|---|---|
+| whole bridge, highest point | 77 mm | 73 to 81 mm |
+| without the middle cross stick: flat pile | 20 mm | 17 to 23 mm |
+| 9–12, without the left cross stick: smaller bridge | 44 mm | 40 to 47 mm |
+| foot to foot | 219 mm | |
+
+**2000 simulated homes** (print size, rubbing of sticks and table, table out of level, water, pot, where the pot stands and a sideways touch, all varied at once):
+
+| arrangement | stands in |
+|---|---|
+| **chosen: notched sticks, with the full pot** | 99 % |
+| the same, with no friction anywhere | 100 % |
+| smooth round cross sticks, long sticks without notches | 0 % (they roll) |
+| the same without notches, feet held by stops | 0 % |
+| chosen sticks, middle cross stick out | 0 % |
+| chosen sticks, left cross stick out: the smaller bridge | 100 % |
+
+The last 1 % is a very slippery table and a firm sideways touch together: the feet slide. Building it on a flat towel helps. The model does not know a child's hands: the build itself is the least certain part, so the grown-up builds it once the day before.
+
+## 3. Ages
 | | 6–8 | 9–12 |
 |---|---|---|
-| child's role | builds the 3-bay bridge from notched sticks following the picture, presses on it, then tests the bank stops | builds the 3-bay and 5-bay bridges, measures span and height, loads them with snail blocks, tries the sticks turned on their sides (no notches in play) |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | lay 2 long sticks, slide a cross stick under, weave 2 more over it, add the next cross stick (5 steps, each pictured); push gently on top; remove the bank stops and press again | the same, then a table (bays · span mm · height mm · blocks held), and the no-notch build: the same sticks turned a quarter turn, so the notches face sideways and only plain faces touch |
-| prediction form | pick a picture: "falls flat / stands / stands only with the banks" | sentence + reason: "With 5 bays the bridge will be longer / flatter / hold more blocks, because…" |
-| why-it-works | contrast picture: bridge with bank stops (stands) vs without (feet slide, flat) + ≤ 2 sentences | Claim–Evidence–Reasoning from the table (span, height, blocks, feet sliding) |
+| does | pushes the sticks in, presses, measures the height, guesses, pulls out the cross stick | the same, then the "go further" |
+| guess | points at one of three pictures | the same, with a reason: "What was that stick holding up?" |
+| go further | | Build it again. Which sticks still hold if the **left** cross stick goes? The grown-up lifts the left ends of the level pair a little, the child slides the left cross stick out, the grown-up lowers them. A smaller bridge, about 4 cm high, still stands |
+| session | about 30 min | about 40 min |
 
-## 3. Pedagogical devices used
-- **POE:** Prediction Moment (will it stand? with or without banks?), Try It (press, load), Why It Works. Introduced in MS-1.
-- **CER (9–12):** in Why It Works, using the child's span/height/blocks table. Introduced in MC-1.
-- **Productive failure:** the first build is laid on a smooth table without the bank stops; when pressed, the feet slide and the bridge flattens. Framed in the Prediction Moment as "let's find out what it needs".
-- **Dialogic prompts:** "Which way do the feet move when you press?", "What is holding this stick up?", "What would happen with one more bay?" (MS-1 helper section).
-- **Guided discovery:** the 3-bay weave is fully pictured; the 5-bay extension is "find a way to make it longer" (fading, late Arc 1).
-- **Trail of discovery stamps:** MS-1.
+## 4. Reuse of other parts: none
+The card needs no part of another station. The prepared spec asked for ten MS-1 blocks as loads. Checked against `experiments/MS-1/cad/ms_1.py`, lines 87 and 88: there are 8, about 2 g each, about 16 g in all. That is too little to load a bridge. A pot with 200 ml of water weighs about 210 g.
 
-## 4. Builds on
-- **Earlier episodes:** MA-1 (branch station): shape decides behaviour (the rounded triangle carried a book because of its shape, not its material); here the arrangement, not glue, makes the bridge stand. MS-1: snail blocks as identical counting loads; estimate then measure.
-- **Prerequisites for an optional entry:** the family has done MA-1 (and so the Arc 1 run MS-1, MC-1, MC-2, MA-1). Needed from them: the 10 snail blocks from MS-1 (loads) and the habit of loading one identical unit at a time. Recap in the booklet: "a snail block is our unit of weight; add one at a time and count".
-- **Parts made here for later:** none required by later episodes.
+## 5. Steps (pages 4-5; the same for both ages)
+1. **Level pair:** two cross sticks on the table. Two long sticks across them, single middle notch up, just outside the ring marks. The third cross stick in the two middle notches, on top.
+2. **Left pair:** the grown-up lifts the left cross stick by both ends, about 5 cm. The child, middle notch up, pushes a long stick under it and over the middle cross stick, just outside the level stick, until its middle notch is under the left cross stick and its end notch is on the middle one; then one on the other side. The grown-up lowers it. This half stands by itself.
+3. **Right pair:** the same with the right cross stick, about 6 cm up, outermost.
+4. **Let go.** Press straight down with two fingers. Measure the height.
+5. **Deck** on, lip down over the four top ends, rings up: the child, or the grown-up if it is tricky. The grown-up sets the pot with 200 ml of water on the rings. Count to ten.
+6. **Guess first.** The grown-up takes the pot off, then the deck. Which of the three pictures?
+7. **Test:** the grown-up holds the outer long sticks at the top, two in each hand, and lifts them a very little. The child slides the middle cross stick out sideways. Hands out. 3, 2, 1: the grown-up lets go.
 
-## 5. Episode premise
-The plank bridge over the courtyard drain gutter has been taken away for repair, and Teo wants to make a bridge from the short sticks in the scrap bin, with no glue and no string. In the Hum Room the children discover that sticks woven the right way hold each other up. Full premise: `content/MA+4/premise.md`.
+**Why the grown-up holds and lets go:** if the child pulled the stick out alone, it would drag the light bridge along, and nobody could say what brought it down.
+**It comes apart again:** pot off, deck off, then the sticks lift apart. Nothing clicks or sticks.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** the 3-bay woven bridge stands about 35–45 mm high over a span of about 220 mm. Pressed gently from above, it holds and gets tighter. Without the bank stops on a smooth table, the feet slide apart and it sags flat. With the stops it carries the 10 snail blocks on its crown (9–12: the 5-bay bridge is longer and flatter and its feet push harder on the stops).
-- **Designed expected failure (productive failure):** first build on the bare table with no bank stops. Press the top and the feet skate outward; the bridge flattens. The child sees which way the feet move and adds the banks.
-
-| symptom | cause | recovery |
+## 6. If it doesn't work
+| sign | cause | do |
 |---|---|---|
-| Bridge flattens as soon as it is touched | Feet sliding outward on a smooth table (no thrust stop) | Put the two bank stops at the feet and push them up to the sticks; or build on a tea towel |
-| Sticks pop up at one crossing | Weave order wrong (a stick goes over where it should go under) | Check the picture's over/under pattern; the notches face the stick they meet |
-| Bridge twists sideways | Long sticks not parallel; a cross stick off-centre | Line up the long sticks with the printed centre tick on each cross stick |
-| Notches too tight, sticks won't seat | Over-extrusion | Use the slack side of the notch (it is 0.4 mm wider on one side); if still tight, the adult reprints the cross sticks with the "loose" notch parameter (+0.2 mm) |
-| Blocks slide off the crown | Crown is curved | Lay a flat card deck across the top and load onto the card |
-| No-notch bridge (9–12) slides apart | Not enough friction on smooth printed faces | Wrap a rubber band once round each cross stick for grip, and record the difference |
+| a stick will not go in, or pops out | wrong over or under | under the outer cross stick, over the middle one |
+| sticks slide about, cross sticks roll away | long sticks upside down | turn them over: the single middle notch faces up |
+| it falls or slips when you let go | a stick sits beside its notch, or only one of the pair is in | the grown-up lifts the cross stick again and holds it up; slide both long sticks until the cross sticks sit in their notches |
+| the bridge rocks | a stick lies beside its notch | take the pot off first; lift the cross stick and slide the long stick until the cross stick sits in its notch |
+| the feet slide | shiny table | take the pot off first, then the deck; take the bridge apart, lay a flat towel on the table and build it again on the towel |
+| the deck leans | a stick end is outside the lip | take the pot off first; all four top ends go inside the lip |
+| the middle cross stick will not slide out | weight on it | the grown-up lifts the outer sticks a little more; do not pull hard |
+| the cross stick is too hard to grip | small or stiff fingers | the child pushes the far end with one finger, as far as the long sticks, never under the bridge; the near end then sticks out 26 mm, not 13: pull it with the whole hand. Or a second helper slides it out |
+| it drops before the count | the grown-up let go, or a stick slipped, during the pull | build it again; the grown-up holds on until the cross stick is right out |
 
 ## 7. Time
-- **Printing:** ≈ 1.6 h, 52 g on the corrected mass model (Q-009), one plate. The pre-Q-009 plan (66 g, 2.8 h) re-estimates to about 83 g, 3.4 h, most of it in 14 solid sticks and two solid 60 × 40 × 30 wedges. The four plain sticks are dropped: the notched sticks turned a quarter turn (notches facing sideways) give the same plain-face weave; the wedges become light angle stops with gussets. Stick sizes, notch spacing, span, height and the 10-block load are unchanged. Per part (corrected model: shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - long stick (×6): 110 × 8 × 7; volume ≈ 6.2 cm³, area ≈ 34 cm² → 4.4 g, 0.12 h each
-  - cross stick (×4): 80 × 8 × 7; volume ≈ 4.5 cm³, area ≈ 25 cm² → 3.2 g, 0.09 h each
-  - bank stop (×2): angle 40 wide, 28 × 2 ribbed base, 22 × 2.4 upright, two gussets; volume ≈ 5.7 cm³, area ≈ 56 cm² → 6.1 g, 0.17 h each
-  - plate overhead (1 plate) 0.15 h. Total 51.6 g, 1.59 h (rounded to 52 g, 1.6 h); stop walls ≥ 2 mm (load-bearing).
-- **Shrink pass:** 82.5 g, 3.42 h → 52 g, 1.6 h (target met). Tried: turned sticks instead of a plain set, angle stops instead of solid wedges, thinner sticks (rejected: 8 × 7 sets the arch height and notch depth the observations rely on). Not lower: the ten notched sticks are the bridge.
-- **Family session:** 6–8: 40 min (≤ 45); 9–12: 50 min (≤ 60).
-- **Adult prep:** 10 min: remove parts, check notches seat, clear a table, find the tea towel.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+- **Printing:** 1 plate, about 1.7 h, about 49 g (slicer estimate: 49.0 g, 1.72 h; `release/slicer.json`; sliced, not printed).
+- **Grown-up before:** about 15 min, with one build the day before. **Session:** 30 or 40 min. **Clearing up:** 5 min.
 
-## 8. Bill of materials
-**Printed parts**
+## 8. What you need
+| printed part | size (mm) | what it does |
+|---|---|---|
+| long stick ×6 | 152 × 8 × 6 | three notches; all six are the same |
+| cross stick ×3 | 88 long, 8 across | round with one flat; two ring marks; all three are the same |
+| deck ×1 | 72 × 72 × 6.4 | lip on one side, two rings for the pot on the other |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Long sticks ×6 | woven run of the bridge; notch on the top face at each end, one on the underside at the middle; centre tick | 110 × 8 × 7 | PLA | no bought object; each notch has a wide side (+0.4 mm) as the adjustable feature |
-| Cross sticks ×4 | the sticks the long ones weave across; notches spaced for a 50 mm bridge width; centre tick | 80 × 8 × 7 | PLA | — |
-| Bank stops ×2 | angle stops with gussets and a non-slip ribbed base; the stick ends stand on the base in front of the upright, so the bridge's own load holds the stop down; slid up to the feet, so they suit any span (the adjustable feature) | 40 × 28 × 24 | PLA | — |
+**Needed, from home:** a yoghurt pot of 250 to 500 ml, low and wide, its bottom 5 to 7 cm across; 200 ml of water; a measuring jug; a ruler; a pencil; 1 sheet of paper; two towels, one for spills and one to lay under the bridge if its feet slide; a firm, level table with 60 cm free.
+**Nice to have:** a smartphone to film the test in slow motion, once the pot is off the table; kitchen paper to dry the sticks.
+**Bought:** nothing.
 
-Episode total: **≈ 52 g, ≈ 1.6 h** (corrected-model plan, not yet confirmed by CAD).
+A1 mini: native fit.
 
-**Home kit:** MS-1 snail blocks ×10; ruler ×1; card ×1 (deck for loading); tea towel ×1; rubber bands ×4 (9–12 grip test); pencil and paper.
+## 9. Safety
+In full in `contract.json`, `required_lines`.
+- **Designed out:** no launched, spinning, hot or magnetic part, no pressure, no glass. The falling test is done with nothing on the bridge: no water falls. The deck has a lip that holds it on the four stick ends. All stick ends and edges are rounded or bevelled.
+- **Pot of water:** at most 200 ml, poured away from the bridge, set down and taken off by the grown-up, in the middle of a level table, 20 cm from every edge, away from phones and plugs. A push of about 0.9 N at the water's middle tips pot and deck (model estimate), so all hands are off. Spills are wiped at once.
+- **Falling sticks:** from 8 cm, about 5 g each (sliced weight below 9 g solid). Hands and faces are out from under before the grown-up lets go.
+- **Overload:** two fingers only. At 50 N (5 kg) a long stick sees 23 MPa; a child's whole weight would break it and leave a sharp edge.
+- **Eyes and mouths:** long, thin sticks: nobody runs with them, points them at a face or puts them in the mouth.
+- **Small parts:** every printed part is at least 7 cm long; nothing from home is under 30 mm. Sticks and broken bits stay out of reach of children under 3.
 
-**Top-up:** none.
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** none of the listed hazards. Printing is adult-only, in a ventilated room; children stay away from the running printer.
-- **Rule 18 (magnets):** none. **Rule 19 (batteries):** none. **Rule 20 (pressure):** none.
-- **Rule 21 (small parts, tools):** every part is ≥ 30 mm (smallest part 40 mm long; snail blocks 30 mm). Sticks have 1 mm rounded ends. No cutting tools in the session; the adult checks every notch seats before the session. A collapsing bridge can drop blocks: build on the table, not over toes.
-- **Water, rotating or launched parts:** none.
-- **Rule 22 (Grown-up check):** hazards: dropping loads; small-part caution for under-3s (the stick set is a pile of thin parts; keep it in a lidded box). Adult: prepares parts, checks notches, asks "what is holding this stick up?". Child: weaves, presses, loads, measures. Clean-up: count sticks (10) and blocks (10) back into the box.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Tecnologia: "realizzare un oggetto … descrivendo e documentando la sequenza delle operazioni"; Matematica (spazio e figure): riconoscere e costruire figure, simmetria; Scienze: osservare forze e equilibrio in oggetti di uso comune.
-- **NGSS:** developing and using models (the bridge as a model of an arch); planning and carrying out investigations (span vs load); constructing explanations; 3-5-ETS1-3 (fair tests on a model); 3-PS2-1 (balanced forces, 9–12).
+## 10. Curriculum
+- NGSS: 3-PS2-1 (balanced and unbalanced forces), 3-5-ETS1-3 (fair tests on a model). Indicazioni Nazionali: Tecnologia (build and describe the steps), Matematica (shapes, symmetry), Scienze (balance in everyday things).
 
 ## 11. Licence provenance
-- CAND-119 (seed SEED-119, "Report part 1, §1 kit-family inventory, Math row"): a commercial kit-family title only; no URL, contents or instructions were read; licence: commercial, not allowed.
-- The woven stick bridge is a centuries-old public structural idea (reciprocal frame); no source geometry was used.
-- **Redesign from concept: no geometry, text or images copied.** No kit or brand name appears in the title or child-facing text.
+CAND-119: a commercial kit-family title only; no URL, contents or instructions were read. Licence status: commercial kit, no open licence established, so treated as all rights reserved; nothing was adapted from it. The over-and-under stick bridge is a centuries-old public idea. Redesign from concept: no geometry, text or picture copied; no outside source or number was used for the CAD.
+
+## 12. Needs a human
+No part has been printed. Still to try on a bench: the build by a child of 6 with one helper, the drop into a flat pile (do sticks catch on each other?), the pull without a knock, the breaking push. The grown-up's build the day before is the check in each home.
+
+## 13. Changes from the prepared spec
+- **The 5-bay bridge is gone** (it needed 16 sticks; the set has fewer) and so are the ten blocks: a pot of water is the load.
+- **The bank stops are gone, and with them the planned "feet slide flat" test.** With notched sticks the bridge stands even with no friction, so taking stops away would show nothing. Without notches, round cross sticks roll and the bridge falls even with stops.
+- **New question:** the middle cross stick, in or out. It falls from 77 to 20 mm: 20 times a child's reading error.
+- **One cross stick less** (3, not 4) and round, not square: turned any way, it sits in its notch.
+- **Longer long sticks** (152, not 110 mm): the four top ends stand far enough apart to carry a deck. **New deck** with a lip, so that the pot stands level.
+- **No plain-side build, no rubber bands.** The story sections went out.
+- **Print:** 52 g and 1.6 h planned, now 49 g and 1.7 h (slicer).

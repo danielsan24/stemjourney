@@ -1,0 +1,77 @@
+{
+ "judge": "L",
+ "item": "DY+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/DY+5/page-1.png to page-6.png and experiments/DY+5/cad/out/preview/coat.png. No logo, brand mark, mascot, photo or third-party artwork; the only product name is 'A1 mini' in the print text of page 2.",
+  "experiments/DY+5/spec.md front matter and §10: licence_provenance redesign-from-concept; CAND-076 has no URL and licence 'title only, no source page'. research/candidates.jsonl line 76 says the same.",
+  "experiments/DY+5/cad/dy_plus_5.py: a parametric cylinder, hem, two holes and a snowflake cut from boxes, all from build123d primitives; header 'Original design, Apache-2.0'. cad/print_notes.md 'Licence' records it for the only part, the coat.",
+  "content/DY+5/illustrations/make_figs.py draws every figure from the CAD and plain solids through tools/cadfig.py; the SVGs hold no <image>, embedded data or external link.",
+  "experiments/DY+5/model.py is described as standard-library code and uses general heat-transfer formulas and physical constants; no copied code or outside text seen.",
+  "NOTICE.md: no row is needed for this card; the A1 mini figures reused in check_mesh.json have their existing row and the source URL is in the file. PDF system fonts are disclosed under 'Open point: fonts'.",
+  "LICENSE is Apache-2.0. .gitignore has no quarantine/ line and no quarantine folder exists in this repository; that is part of the repository run, not of this episode.",
+  "The dispatch text gave no earlier verdict or summary; none was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "e355b55bdf3913e4b68bbae1cff331a0001d35551b066682e6535b4b412c4032",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No adapted element found; source is a title-only concept (CAND-076), nothing adapted."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapting file, so no attribution line or NOTICE.md row is due."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "spec.md §10 states commercial kit, title only, redesign from concept; no copied text, image or geometry found."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "Search of experiments/DY+5 and content/DY+5: no reference to quarantine."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Printer names only in spec.md §7, cad/print_notes.md, mesh/plate check JSON and the print box on page 2; none in title, story text, figures or file names."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "Printer mentions are factual; the kit is not named as a commercial product beyond its generic catalogue title, and the absence of a URL is stated."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation, reproduced panel, character or catch-phrase on the six pages."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "Card has no cast; STORY_BIBLE §8 table is present, all rows DISTINCT, provenance dated."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "One part, original build123d solid; editable source cad/dy_plus_5.py with licence line sits beside the meshes."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "Repository-run item: LICENSE is Apache-2.0 and NOTICE.md exists with third-party notices."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "No adapted asset to trace; CAND-076 resolves in research/candidates.jsonl as cited by the spec."
+  }
+ ]
+}

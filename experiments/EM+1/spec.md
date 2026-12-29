@@ -9,108 +9,110 @@ branches_from: EM-1
 row: R05
 bands: [9-12]
 difficulty: 2
-session_minutes: {9-12: 50}
-print_hours: 1.1
-filament_grams: 33
-mass_model: corrected
+session_minutes: {9-12: 40}
+print_hours: 1.8
+filament_grams: 58.7
 source_candidates: [CAND-333]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# EM+1 — How Far Does the Magnet Reach?
+# EM+1: How Far Does the Magnet Reach? (activity card)
 
-## 1. Concept
-A magnet can hold a steel paper clip up in mid-air across an empty gap, but only while its pull is stronger than the clip's weight; the pull fades quickly as the gap grows, passes through paper, card, plastic and aluminium unchanged, and is diverted by a sheet of steel.
-- **6–8:** not a target band (see §2).
-- **9–12:** The clip "floats" because three forces balance: the magnet pulls it up, gravity pulls it down, and the thread holds it from flying up. As the gap grows the pull falls steeply, so there is a largest gap at which the clip still floats; a heavier load (two clips) has a smaller largest gap. Non-magnetic sheets in the gap change nothing; a steel sheet gives the magnetic field an easier path through itself, so little reaches the clip and it drops.
+## 1. What the card does
+The magnet wand of station 21 lies in the drawer of a small stand. A steel paper clip on a string sticks to the stand's underside, right below the magnet. The child pulls the string slowly: the clip lets go and floats in the air. Pull on, and the gap grows, until the clip falls. A scale behind the clip shows how wide the gap was.
 
-Science note (judge M): steel does not "absorb" or "block" magnetism like a wall stopping a ball; it carries the field sideways through itself (shielding by diversion), and it is itself pulled to the magnet. Aluminium foil is a metal but is not attracted, which corrects the "all metals are magnetic" idea already met in EM-1.
+- **Question:** How far away can the magnet still hold up a paper clip?
+- **Idea:** a magnet pulls steel across a gap without touching it, and the pull fades very fast as the gap grows.
+- **One thing to change:** the gap.
+- **Then, at a gap of 15 mm:** paper, card and foil slid into the gap. Many children expect the foil, a metal, to drop the clip. The pull goes through all three.
+- **Go further:** a second clip hooked under the first. Twice the weight, but the gap is only about 4 mm smaller, not half.
+- **Band:** 9–12.
 
-**Concept change from the source (required by safety rule 18).** The source candidate is a "levitating pencil" that needs six ring magnets (four in a base, two on the pencil). Rule 18 allows at most one magnet per build and never two loose magnets, and gluing several magnets into separate parts would still put more than one magnet into the build. The redesign keeps the source's idea (magnetic force holding something up in mid-air, with an adjustable spacing that changes height and stability) but uses only the year's **single Ø 25 mm magnet, already enclosed in the EM-1 wand**. No new magnet is bought.
+## 2. Steps
+1. A grown-up tapes both feet of the stand to the table.
+2. Slide the wand into the drawer: three dots down, handle to the right. One dot shows from below, under the handle, beside the stand.
+3. Lift the clip to the stand's underside, over the hole in the base. It sticks.
+4. Guess first: how wide can the gap get before the clip falls?
+5. One hand on a foot of the stand. Pull the string slowly until the clip lets go. It floats!
+6. Pull on, slowly. The clip falls? Keep the string still.
+7. With the other hand, lift the clip until the string is tight. Read the number at its top, eyes level. Three times, middle number.
+8. Set the clip to 15 and stick the string to the table with tape. Guess, then slide paper, card and foil into the gap, one at a time, flat and close under the stand, without touching the clip.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
-|---|---|---|
-| child's role | not a target band. A younger sibling may slide the carriage up slowly and shout "now!" when the clip falls | sets up the ruler tower, finds the largest floating gap three times, repeats with two clips, tests five sheets in the gap, writes a CER |
-| reading | (adult reads two captions to the sibling) | reads alone |
-| steps the child does | (slide and watch) | stand the ruler in the foot and drop the wand into the carriage ring; adult ties the clip; set the thread on the cleat; lower the carriage slowly until the clip lifts and floats; raise it 1 mm at a time until the clip falls; read the carriage pointer and the clip tip on the ruler; subtract; repeat; sheet tests at 3/4 of the largest gap, each sheet slid in on its card paddle |
-| prediction form | (point: stays or falls) | sentence + reason with a number: "The clip will float up to a gap of __ mm, and the __ sheet will make it fall, because…" |
-| why-it-works | — | Claim–Evidence–Reasoning using the gap table and the sheet results |
+**Who holds what:** one hand pulls the string, the other holds the foot, later the clip. The grown-up can hold the string still. It comes apart by sliding the wand out of the front; the clip stays on its string.
 
-## 3. Pedagogical devices used
-- **POE:** Prediction Moment (largest gap; which sheet), Try It, Why It Works.
-- **CER (9–12):** introduced in MC-1.
-- **Productive failure:** most children predict the aluminium foil (a metal) will drop the clip, and that a thick card will; only the thin steel lid does. A second designed failure: bringing the wand down too fast, so the clip jumps up and sticks to the wand; the fix is to raise the carriage, pull the clip back down by winding its thread on the cleat, and lower the wand slowly.
-- **Dialogic prompts:** "What is holding the clip up? What is pulling it down?", "Why did it fall at that gap and not before?", "Which sheets are made of the same stuff as the clip?"
-- **Guess-then-Go** (Arc 2); **Best Wrong Guesses** (Arc 3).
-- **Guided discovery:** set-up pictured; the order of sheet tests and the repeat count are the child's design.
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`; model estimates)
+| | 9 of 10 simulated homes |
+|---|---|
+| widest gap, one clip | about 22 to 28 mm, often about 25 |
+| largest minus smallest of three tries | 1 to 6 mm, often about 3 |
+| pull at a gap of 15 mm | 4 to 8 times the clip's weight, often about 6 |
+| widest gap, two clips | about 19 to 24 mm; about 4 mm less than one clip |
+| pull that takes the clip off the underside | about 0.4 N |
 
-## 4. Builds on
-- **Branches from:** EM-1 (The Invisible Pull Maze): a magnet pulls steel through card across a gap; the pull falls off quickly with distance; only some metals are pulled. It also supplies the **magnet wand** (the year's single magnet, enclosed), which this episode reuses unchanged.
-- **Earlier skills:** MS-1 measuring and reading a scale; EM-1's spacer-tile gap test.
-- **Prerequisites for an optional entry:** EM-1 done and its magnet wand kept. Nothing else.
-- **Why difficulty 2:** one new device: reading two positions on a scale and subtracting to get a gap, then repeating for a reliable value.
+**4000 simulated homes** (strength of the magnet, play of the wand, length and wire of the clip, steel, knot and string, a jerky hand and the reading, all varied at once):
 
-## 5. Episode premise
-A neighbour's fridge-magnet trick, "the floating clip", turns up in the courtyard, and Pia wants to know how far the magic reaches. The children build a ruler tower with a sliding magnet to measure the gap. Full premise: `content/EM+1/premise.md`.
+| arrangement | works in |
+|---|---|
+| the clip floats across more than 15 mm | 100 % |
+| "about 25 mm" is the nearest of the three guesses (0, 10, 25 mm) | 100 % |
+| **this card: sheets in a 15 mm gap,** the clip is pulled with at least twice its weight, so a small nudge does not drop it | **100 %** |
+| the same sheets 3 mm before the end of the reach | 40 % |
+| the prepared card: a steel jar lid at 3/4 of the reach drops the clip (150 homes) | 18 % |
+| two clips: at least 1.5 mm less | 93 % |
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** one standard steel paper clip floats below the wand up to a gap of roughly 10–25 mm (it depends on the clip; the three repeats agree within about 2 mm); two clips chained float only to a smaller gap. Paper, card, plastic lid and aluminium foil in the gap change nothing; the steel jar lid makes the clip drop at once.
-- **Designed expected failure (productive failure):** the foil is predicted to "block" and doesn't; the clip jumping up and sticking to the wand when the wand comes down too fast.
+The 100 % are the model's, over the ranges it assumes; no bench run has checked them. The model works out the pull from the shape of the magnet and the clip; its largest unknown is the real steel (65 to 110 % of the model's pull, assumed). The pull fades so fast that this moves the reach by only about 4 mm. **The day before,** the grown-up tries steps 3 to 6 once.
 
-| symptom | cause | recovery |
-|---|---|---|
-| Clip jumps up and sticks to the wand | wand brought down too fast or too far | raise the carriage to a gap of about 30 mm, wind the thread on the cleat to pull the clip down, then lower the carriage slowly until the clip just lifts and floats |
-| Clip swings and won't settle | thread not straight up under the wand centre | slide the base so the cleat sits under the wand's centre mark; wait 5 s before reading |
-| Readings vary a lot | carriage moved in jumps, or read at a slant | raise 1 mm at a time; read the ruler at eye level; repeat three times and take the middle |
-| Carriage slips down, or the ruler leans | wedge not pushed in | push the wedge into the carriage (or foot) slot against the ruler (adjustable feature); add a tape shim for a thin ruler |
-| Wand tilts in the ring | wand head diameter varies by printer | use the S/M/L seat ring (Ø 32.2 / 32.5 / 32.8); one tape wrap round the head |
-| Foot slides when the carriage moves | foot not taped down | two strips of tape over the foot bars onto the table |
+**Never on the card:** that steel "blocks" the pull or drops the clip. See section 12.
 
-## 7. Time
-- **Printing:** ≈ 1.1 h, 33 g on the corrected mass model (Q-009), one plate. The pre-Q-009 plan (60 g, 3.3 h) re-estimates to 75 g, 4.03 h; re-planned in the shrink pass (§8): a home-kit ruler is the column and its scale, the base shrinks to a taped-down foot, the sheet holder becomes card paddles. Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - ruler foot with cleat: socket 42 × 11 × 25 (36 × 5 ruler slot), cross bar 120 × 14 × 6, arm 60 × 14 × 6, two Ø 8 × 12 cleat posts; volume ≈ 23.4 cm³, area ≈ 136 cm² → shell ≈ 11.6 cm³ → 17.3 g, 0.48 h
-  - carriage: channel 42 × 11 × 30 on the ruler, 30 mm arm, seat ring Ø 36.5 / 32.5 × 12 with a 1.2 mm lip, pointer tab; volume ≈ 14.2 cm³, area ≈ 118 cm² → shell ≈ 10.0 cm³ → 13.5 g, 0.38 h
-  - wedges (×2): 40 × 10 × 6 tapered → 2.5 g, 0.07 h
-  - plate overhead (1 plate) 0.15 h. Total 33.3 g, 1.08 h (rounded to 33 g, 1.1 h); walls ≥ 1.6 mm on the socket, channel and ring, ≥ 1.2 mm on the lip.
-- **Family session:** 9–12: 50 min (≤ 60).
-- **Adult prep:** 10 min: check the wand cap is still glued; tie one clip to 20 cm of thread (double knot) and a second clip on a separate thread for the two-clip test; check the steel lid's edge; collect the five sheets.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 4. If it doesn't work
+The rows are in `contract.json` (`failure_rows`): does not stick, falls at once, will not sink, numbers far apart, falls when a sheet goes in.
+
+## 5. Time
+Print 1.8 h (slicer estimate). Grown-up: 5 minutes for clearing, test fit and scale, 10 minutes the day before for string, sheets and one try. Session 40 min: set-up 5, guess 3, first float 5, three tries 10, sheets 10, clean-up 7. The go-further takes about 10 minutes more. Estimates.
+
+## 6. Reuse, checked against the CAD
+From station 21 (EM-1): the wand. `cad/em_plus_1.py` imports `experiments/EM-1/cad/em_1.py` and poses the real part. Checked there: head Ø 32, handle 16 wide, length 120 (line `HEAD_D, HANDLE_W, WAND_L`), height 10.5 (`HEAD_H`), skin over the magnet 1.0 (`SKIN`), three dots on the skin face (`wand()`). The magnet's face is on the flat side, so the wand lies flat, dots down. The prepared ring for an upright wand could not hold it.
+A family without the wand prints it alone (12.1 g, model estimate) with a pause at 6.2 mm and one disc magnet.
+
+## 7. Printing
+One plate on both beds. OrcaSlicer, Bambu Lab A1, stock profile: **58.7 g, 1.8 h**; the plates load and slice cleanly for the A1, P2S and A1 mini (printers and profiles: `print/compatibility.md`). A1 mini: native fit. Ordinary PLA, 0.20 mm layers, no supports, no brim, nothing to change in the slicer.
 
 ## 8. Bill of materials
-**Printed parts**
+| part | count | size (mm) | what it does |
+|---|---|---|---|
+| stand (printed) | 1 | 102 × 122.3 × 46 | drawer for the wand, gap with a scale from 0 to 50 mm, hole for the string, two feet for tape |
+| wand (from EM-1) | 1 | 120 × 32 × 10.5 | holds the one magnet, sealed inside |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Ruler foot with cleat | T-foot taped to the table: a socket that holds a 20–30 cm ruler upright (0 at the bottom), a cross bar, and an arm with a two-post thread cleat right under the wand's centre; centre mark | 120 × 74 × 25 | PLA (load-bearing, walls ≥ 1.6) | ruler slot 36 × 5 takes rulers 20–35 mm wide, 1.5–4 mm thick; wedge + tape shim |
-| Carriage | C-channel that slides on the ruler; a seat ring on a 30 mm arm holds the EM-1 wand upright, head down, resting on a 1.2 mm lip (no clamp needed); a pointer at the lip's underside reads the ruler | 70 × 42 × 30 | PLA | seat ring S/M/L Ø 32.2 / 32.5 / 32.8 for the Ø 32 wand head; wedge + tape shim adjustable |
-| Wedges (×2) | lock the carriage at any height and the ruler in the foot | 40 × 10 × 6 each | PLA | — |
+**Needed:** 1 paper clip, plain steel, 30 to 35 mm long; string, thin, or sewing thread, 50 cm; tape; paper, card and aluminium foil, a piece of each about 10 × 15 cm; a pencil and paper to write on. **Nice to have:** a second paper clip of the same size (go further); a marker for the lines of the scale. **Top-up:** none; the magnet, Ø 25 × 5 mm, is the one bought for EM-1.
 
-All parts print flat, no supports, on one plate; every part is ≥ 40 mm. The ruler's own mm scale replaces the printed column scale; readings are subtracted, so where the ruler's zero sits does not matter.
+## 9. Safety
+| hazard | rule |
+|---|---|
+| magnet | one only, Ø 25 mm, sealed in the wand, the wand held in a drawer; no other magnet out; never opened. 10 cm from phones, bank cards, pacemakers and other implants |
+| pinch | designed out: no steel sheet goes near the magnet any more, and the drawer's floor keeps the clip 3 mm from it. Then: no finger between the wand and any steel; scissors away |
+| small parts | the clip is at least 30 mm long, tied to its string, and a tape flag keeps the string in the base. The second clip is the grown-up's |
+| stand tips | light, so both feet are taped down before the wand goes in |
+| cutting | the grown-up cuts string and sheets |
+| broken bits | check wand, drawer, columns, base and feet before every session; bin bits; a wand that opens is never used again |
+| under 3 | wand, clips, string and broken bits out of reach, during and after the session |
+| sealing a new wand | grown-up alone, at the print pause; hot nozzle and bed; loose magnet never in a child's hand |
 
-Episode total: **≈ 33 g, ≈ 1.1 h** (corrected-model plan, not yet confirmed by CAD).
+No water, heat, chemicals, pressure, batteries, light, noise, or thrown or spinning parts. All lines, word for word: `contract.json` `required_lines`.
 
-- **Shrink pass:** 75.0 g, 4.03 h → 33 g, 1.1 h. Tried and kept: the printed 160 mm column with its raised scale (≈ 1.1 h) becomes a home-kit ruler standing in a printed socket, and its mm scale is the reading scale; the 150 × 100 lattice base becomes a T-foot taped to the table (the wand is light and sits only 45 mm in front of the ruler); the clamp ring becomes a seat ring with a lip, since the wand's own weight and the clip's pull both press it down; the sheet holder goes, and each test sheet is taped to the end of a 25 cm card strip (a paddle), which also keeps fingers 15 cm from the wand when the steel lid snaps up. Tried and rejected: dropping the foot (the ruler must stand square to the table and the cleat must sit exactly under the wand) and taping the thread to the table (the cleat is the only fine adjustment of the clip's height). Lost: the column's tactile 10 mm bars; a tape tab every 10 mm on the ruler edge gives back a touch mark. Under the design target.
+## 10. Licence provenance
+CAND-333: "'Tuneable' levitating pencil", workshop contribution (L. Dvořák, World Conference on Physics Education 2024; licence not stated), https://indico.cern.ch/event/1162407/contributions/5930470, cited by URL only. **Redesign from concept: no geometry, text or images copied.** The floating paper clip is a long-standing public classroom demonstration. The wand is the project's own part.
 
-**Home kit:** the EM-1 magnet wand (contains the year's single magnet); a 20 or 30 cm ruler (the column and its scale); steel paper clips ×2 (standard ≈ 33 mm); thread 2 × 20 cm; test sheets about 70 × 70 mm: paper, card, aluminium foil, a plastic lid, a steel jar lid, each taped to the end of a 25 × 3 cm card strip (paddle); pencil and paper; tape.
+## 11. Not yet known
+Nobody has made this design yet. A bench run must confirm the reach, the three sheets and the second clip, and that the lines of the scale read well (`cad/print_notes.md`, "Needs a human").
 
-**Top-up:** none. The magnet is the one bought for EM-1 (€3.02, already counted). The source's six ring magnets (triage estimate €6) are **not** bought.
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** no fire, mains, heat, chemicals, lasers or glass. Printing adult-only, ventilated room.
-- **Rule 18 (magnets, F10):** exactly one magnet, Ø 25 mm, enclosed in the glued EM-1 wand (120 mm long); no other magnet anywhere in the session. The adult checks the wand cap is intact before use. Keep the wand ≥ 10 cm from phones and bank cards, and away from anyone with a pacemaker or other implant. Steel objects (the lid) can snap to the wand: every test sheet goes in on its 25 cm card paddle, so fingers stay about 15 cm away.
-- **Rule 19 (batteries):** none. **Rule 20 (pressure):** none.
-- **Rule 21 (small parts, tools):** paper clips (≈ 33 mm) are tied to thread by the adult and stay tied; they are counted out and back in. The steel lid's edge is checked by the adult (rolled edge, no burrs). The adult cuts the thread and foil. Printed parts ≥ 40 mm.
-- **Water (F16):** none.
-- **Rule 22 (Grown-up check):** hazards: magnet near phones/cards/implants, fingers between wand and lid (card paddles), clips as small parts. Adult: checks wand, ties clips, checks the lid, keeps phones away. Child: assembles the ruler tower and tapes the foot down, adjusts, measures, tests sheets, records. Younger children in the house: clips and wand stored in the wand's box straight after. Clean-up: count clips back, wand in its box (reused in EM-2 if not yet done).
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Scienze: forze, magnetismo, materiali magnetici e non; misurare e registrare; Matematica: misura, differenza, mediana di tre misure.
-- **NGSS:** 3-PS2-3 (questions about magnetic interactions between objects not in contact); 3-PS2-4 (design problem with magnets, as a link); planning and carrying out investigations; constructing explanations (CER).
-
-## 11. Licence provenance
-- CAND-333: "'Tuneable' levitating pencil" workshop contribution (L. Dvořák, World Conference on Physics Education 2024; licence not stated), https://indico.cern.ch/event/1162407/contributions/5930470. Not an allowed licence: cited only.
-- **Redesign from concept: no geometry, text or images copied.** The concept itself was changed (one enclosed magnet, floating clip) for rule 18; the ruler foot, carriage, cleat and card paddles are original, and the wand is the project's own EM-1 part.
+## 12. Changes from the prepared spec
+- **One printed part, not four.** Out: ruler, ruler foot, sliding carriage and two wedges. The magnet stays still and the string moves the clip, so nothing heavy slides and nothing must be wedged. The scale is part of the stand.
+- **The wand lies flat in a drawer,** dots down, as the triage asks.
+- **The clip starts stuck and is pulled away.** The prepared card lowered the magnet until the clip jumped; "it jumps up and sticks" was its main failure. Now that is the start.
+- **The steel lid is out.** The prepared card promised that it drops the clip at once. By the model it does so in 18 % of homes: a thin lid cannot carry all the field of this strong magnet, so the clip still floats. It was also the pinch hazard, and not in the home kit.
+- **The sheet test (from EM+3) stays with paper, card and foil,** at 15 mm and not at 3/4 of the reach, so that a nudge does not drop the clip.
+- **The gap:** "10 to 25 mm" is now about 22 to 28 mm.
+- **Two clips** became the go-further.
+- **Out:** story sections, bar scale, card paddles. 33 g, 1.1 h (planned) → 58.7 g, 1.8 h (slicer).
+- EM+2 was to use this card's ruler stand. It gets a fixed drawer and a 0 to 50 mm gap instead; its spec must be checked against this CAD.

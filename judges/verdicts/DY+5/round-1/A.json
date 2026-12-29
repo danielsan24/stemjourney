@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "DY+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run on the judged files: coat ok=True, problems []. Own check of cad/out/coat.stl, coat.3mf and bed_180mm/plate_1.3mf: each watertight, consistent winding, 1 body, 110.43 x 110.47 x 83.8 mm (envelope 170 mm).",
+  "Image viewed: experiments/DY+5/cad/out/preview/coat.png. One round open cup, open end and hem up, two open air holes in the closed end; stands on its full closed end, no support needed. The picture does not show the bed face; the mesh section at z = 0.3 mm shows 8 separate openings there (6 snowflake arms, 2 holes).",
+  "Overhang and bridge: the hem's underside is a 45 degree cone (mesh faces at z 80.2 to 81.2 mm measure 45.0 degrees). check_mesh.json reports 16.1 mm for each snowflake arm (cap 20 mm); print_notes.md 'Mesh checks' explains that the free span is the 1.6 mm line width.",
+  "Walls: p05 1.25 mm, min 1.2 mm (1.8 mm closed end less the 0.6 mm mark), at or above the 1.2 mm limit for a part that carries no load (cad/dy_plus_5.py WALL, TOP_T, MARK_DEPTH; assembly_checks.json raised_load).",
+  "Caps: volume model 63.7 g / 1.93 h; slicer figure 57.9 g / 1.82 h (print_notes.md 'Estimates', spec section 7). Both are under the 72 g / 3.6 h design target, so no shrink pass is due. I did not re-run the slicer.",
+  "Fits (A5.2): one part, nothing mates. The only bought object, the yoghurt pot, stands loose: POT_MAX_W, POT_MAX_H, GAP_SIDE and GAP_TOP are named parameters; 3.5 mm air each side, 3.42 mm at -0.15 mm, 3.85 mm on top. Notes say what to do for a larger pot and why the fit coupon is not needed.",
+  "Printers (A5.1, Q3): print_notes.md 'Printer compatibility' names a stock PLA profile for all five printers and each matches print/compatibility.md, which records bed and profile. The notes report slicing for A1, P2S and A1 mini and say openly that the Prusa and Creality profiles were not sliced and that nobody has printed the coat.",
+  "A1 mini: native fit, 34.8 mm margin per side; one plate laid out in cad/out/bed_180mm/ (the current name of the a1mini folder, tools/a1mini.py), clear of the detection corner.",
+  "cad/check_mesh.json summary.print_settings says 'stock 0.20 mm PLA profile, then wall loops 3 (print/settings.yaml)'. print_notes.md says 'Stock 0.20 mm PLA profile, nothing to change', and print/settings.yaml has no DY+5 entry. tools/cad_check.py carries unknown keys over from the old summary, so this is a leftover. The family's instructions are right; the mesh record contradicts them. This keeps the score at 4.",
+  "A5.4 does not apply: no LW-PLA."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+5/cad/check_mesh.json, summary.print_settings: delete the whole stale block (walls 3, 'wall loops 3'), then run `make cad-check EP=DY+5 WRITE=1` and confirm the block does not come back.",
+  "print/a1mini.md, planned-fit table, rows DY+5 (Box B, C, D, 30 x 30 x 28 mm cavity): these parts no longer exist; replace them with one row for the coat (yoghurt pot up to 95 x 78 mm, inside diameter 102 x 82 mm).",
+  "experiments/DY+5/cad/print_notes.md, 'Needs a human': the first real print of the coat is still to be recorded; until then the evidence is mesh checks and slicing only."
+ ],
+ "judged_hash": "e02e29679343dc2b7e61746c04e38183e7a56cdc28feb8828d036eee98971dda",
+ "confidence": "high"
+}

@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "EM+5",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "L1/L2: spec.md section 10, cad/print_notes.md 'Licence' and the header of cad/em_plus_5.py all declare redesign from concept (CAND-325), no geometry, text or images copied; so no adapted element, no NOTICE.md row and no attribution line is needed.",
+  "L3/L11: the two sources, howtosmile.org/node/1749 (recorded as Exploratorium, all rights reserved) and education.com Electrical_Zapper (licence not stated), are cited by URL only in spec.md section 10; both URLs are in research/url_ledger.csv (2026-10-26, status 200, read). The source pages themselves are not among my inputs, so non-copying rests on the declared provenance and on the card's own content: a bottle-sheet pad on a printed grid, a tissue strip at the table edge, a two-way test, all with the project's own model and CAD.",
+  "L4: no file of the episode mentions quarantine.",
+  "L5/L6: rendered page 2, 'Print' box of the Grown-up check: 'The A1 mini has a 180 mm bed', a bare factual printer name in the print box; no other brand on pages 1-6, in the illustrations or in file names. Bambu Lab, Prusa, Creality and OrcaSlicer appear only in cad/print_notes.md and spec.md section 7 as compatibility facts; check_mesh.json carries the tech-specs URL (in the ledger). Household items are generic.",
+  "L7: no quotation from a source in story.md, premise.md or spec.md beyond the two source titles; no outside panel, diagram, character or layout recognised on the pages. The SVGs hold no <image>, base64, font-face or remote link; make_figs.py draws them from the project's CAD.",
+  "L8: design/STORY_BIBLE.md section 8 has the table with every row DISTINCT and a reason, 8.1 dated provenance; the card prints no characters (premise.md uses only the project's own cast).",
+  "L9: both parts (pad frame, plate) are simple original solids with the parametric build123d source cad/em_plus_5.py, Apache-2.0, beside STL and 3MF output; licence recorded in print_notes.md.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md exists; the repository-run parts of L4 and L10 were not run here. The embedded PDF fonts (Avenir Next, Arial, Menlo, Lucida Grande) are families disclosed in NOTICE.md 'Open point: fonts'.",
+  "Viewed as images: dist/preview/EM+5/page-1.png to page-6.png (rendered from dist/pdf-a4/EM+5.pdf); experiments/EM+5/cad/out/preview/plate.png and pad_frame.png."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+5/story.md, title: 'Charge You Can Carry' is near the title of the cited all-rights-reserved source, 'Charge and Carry' (spec.md section 10). It is a different, descriptive phrase and not a reproduced name, so L7 passes; a title further away, for example 'Touch, Then Lift', would remove the echo."
+ ],
+ "judged_hash": "df85bda2b626aef3a90d78a3ff9b8940d5374a79799c7c8390162c56413c77c0",
+ "confidence": "med",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

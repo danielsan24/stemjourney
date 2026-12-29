@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MA+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check run on the current files: long_stick x6 (152 x 8 x 6 mm), cross_stick x3 (88 x 8 x 6.83), deck x1 (72 x 72 x 6.4): all ok=True, watertight, one body, no overhang islands, no bridges, walls p05 6.0 / 6.66 / 2.4 mm. All assembly checks passed.",
+  "Independent mesh load (trimesh) of every .stl and .3mf in experiments/MA+4/cad/out/: all watertight, one body, z minimum 0, and STL and 3MF volumes equal (7.018 / 3.972 / 14.359 cm3).",
+  "Caps: 54.4 g and 1.7 h (volume model), light tier, under the 72 g / 3.6 h design target, so no shrink pass is due; print_notes.md records the slicer figures 49.0 g / 1.72 h and says plainly that nothing was printed. I did not re-run the slicer; the figures are taken as print_notes.md states them.",
+  "Fits: M.D_ROD 8.0 and M.NOTCH_CLEAR 0.40 (experiments/MA+4/model.py, imported by cad/ma_plus_4.py) give an 8.4 mm open notch, free-fit class; asserted at -0.15/+0.15 and with both parts off (0.10 mm play left). LIP_CLEAR 2.0 is a named, deliberately loose fit. No bought object enters a bore; print_notes.md 'Fits' names the week 1 coupon and says why it is not needed. The open notch is the adjustable feature; no hand-finishing beyond removing strings and first-layer lip.",
+  "Walls: deck 2.4 mm, 1.6 mm left under the 0.8 mm V grooves (asserted on the solid), lip 2.4 mm, long stick 6 mm under a notch: all at or above 1.6 mm.",
+  "180 mm bed: spec.md section 8 and print_notes.md say 'A1 mini: native fit'; out/bed_180mm/plate_1.3mf holds all 10 bodies within 180 x 170 x 6.83 mm; plates.json: 6 mm between parts, detection corner x 156-180, y 152-180 left free; no brim asked for.",
+  "Printer profiles: the five PLA profiles in print_notes.md match print/compatibility.md. Three are stated as sliced (A1, P2S, A1 mini); the CORE One+ and K3 are honestly stated as compatible by bed size and stock profile only.",
+  "LW-PLA (A5.4) does not apply: PLA only.",
+  "Images viewed: experiments/MA+4/cad/out/preview/long_stick.png, cross_stick.png, deck.png: shapes agree with the source and the declared print faces.",
+  "Score 4, not 5: every 5-anchor criterion is met except the minor polish in non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+4/cad/ma_plus_4.py cross_stick() and cad/print_notes.md 'Mesh checks': the floor of each ring groove (radius 3.4 mm, cut by the flat at 2.83 mm) reaches about 56 degrees next to the bed, about 3 mm2 per stick, while the notes say 'no overhang above 45 degrees'. It prints without supports. Either stop the ring marks above the 45 degree line, or write 'only the 1.2 mm wide floors of the ring marks pass 45 degrees, about 3 mm2 per stick, no support needed'.",
+  "experiments/MA+4/spec.md section 5 heading says 'page 3'; the card now has 6 pages with the steps on pages 4-5: change it to 'pages 4-5'."
+ ],
+ "judged_hash": "dfb16bf49fa9ce12488fb866f43d2b86974a26356ce3673f19456bfdbb9b4d19",
+ "confidence": "high"
+}

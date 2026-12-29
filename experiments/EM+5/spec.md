@@ -10,101 +10,111 @@ row: R05
 bands: [9-12]
 difficulty: 2
 session_minutes: {6-8: null, 9-12: 45}
-print_hours: 1.6
-filament_grams: 47
-mass_model: corrected
+print_hours: 2.4
+filament_grams: 38.7
 source_candidates: [CAND-325]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# EM+5 — Charge You Can Carry
+# EM+5: Charge You Can Carry (activity card)
 
-## 1. Concept
-A metal plate set on a charged plastic sheet can be charged without rubbing it, by induction: touch it, lift it by an insulating handle, and it carries charge away, again and again from one rubbing.
-- **6–8:** not a 6–8 episode (the "touch, then lift" order and the induction idea are hard to see at that age). A younger sibling can be the "flag watcher": they say "up!" when the foil flag on the plate lifts. The one true sentence for them: "The plate got a charge from the sheet, without being rubbed."
-- **9–12:** the rubbed plastic sheet holds charge that stays put (plastic is an insulator). Set the foil plate on it: the sheet's charge pushes the plate's movable electrons to one side. A finger touch lets some leave (or arrive), so when the plate is lifted by its plastic handle it keeps an opposite charge. The sheet has not lost its own charge, so the plate can be recharged many times. The work of lifting the plate apart from the sheet is where the energy comes from.
+English only, six pages (`pages.json`). The words to print are in `contract.json`.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 1. What the card does
+The grown-up tapes a flat sheet, cut from a plastic bottle, on a printed frame: the pad. The child wraps a printed plate in foil and hangs a strip of thin paper from the table edge. The pad is rubbed once. The plate goes on the pad and off again, held by its knob, and is brought near the strip.
+
+- **Question:** Just lift the plate, or touch it first? Which way carries charge away?
+- **Result:** just lifted, the plate leaves the strip hanging. Touched on the pad, finger away, then lifted, it makes the strip swing over. It works again and again from one rubbing.
+- **Idea:** the − on the sheet pushes − in the foil to the top; too much + is left at the underside. The finger is a bridge: − flows from the foil into the child. Lifted, the plate has too much +.
+- **One thing to change:** a finger touches the foil on the pad, or not.
+- **9–12, go further:** without rubbing again, how many charged lifts does one rubbing give? Count to 10, then stop. In the model 10 or more in about 13 of 20 homes.
+
+Ages 9–12 only. A younger child can watch the strip and call out when it moves.
+
+## 2. Steps (pages 4 and 5)
+Before (grown-up): cut, rinse, dry and tape the sheet; do both tests once the day before.
+1. Put the plate on the foil square. Fold the foil up over the edge and press it down on top, corners flat and off the stem. Stroke the underside smooth.
+2. Pull the layers of toilet paper apart. Use one. Cut a strip 1 cm × 12 cm. Tape the top 2 cm to the table edge; 10 cm hang free, an arm's length from the pad.
+3. Rub the pad hard with dry paper towel, 30 strokes. Then fingers off the sheet.
+4. Guess first.
+5. **Just lift:** empty the plate (touch the foil in the air), plate on the pad, lift straight up by the knob, bring its edge to the bottom of the strip, stop two fingers away, count to five. Tick.
+6. Empty the plate: touch the foil in the air.
+7. **Touch, then lift:** plate on the pad, one finger on the foil, finger away, lift, to the strip, count to five. Tick.
+8. Do both two more times without rubbing again between tries; empty the plate before each one.
+
+**Hands:** one hand on the knob, one finger of the other for the touch; while rubbing, one hand holds the frame by its edge. Nothing needs a third hand; two people can share the jobs.
+
+## 3. How sure is the effect (`model.py`, `expected.md`)
+4000 simulated homes per row; charge on the pad, humidity, foil gap, paper, distance, a missed touch and soap on the sheet all vary at once. "Clear": in three rounds each, the strip swings over at least twice after a touch, and at least two times more often than without one.
+
+| arrangement | first go | after the help rows |
 |---|---|---|
-| child's role | not in band; sibling role: flag watcher, calls "up!" | rubs the charge pad; runs four orders (lift without touch, touch without lift, touch then lift, lift then touch); counts how many charged lifts one rubbing gives |
-| reading | read-aloud by the adult (sibling role only) | reads alone |
-| steps the child does | (sibling) watch and call | 4 orders × 3 tries, flag scored 0–3; then the "how many lifts" count |
-| prediction form | (sibling) pick a picture: flag up or flag down | sentence + reason: "The plate will be charged only if…" |
-| why-it-works | (sibling) contrast picture: plate lifted without a touch (flag down) vs after a touch (flag up) | Claim–Evidence–Reasoning with the order table |
+| **this card** | **85 %** | **99 %** |
+| prepared design: a foil flag on the plate's rim | 4 % | 10 % |
+| two paper strips on a foil-covered stem | 55 % | 85 % |
+| the sheet taped flat on the table, no frame | 41 % | 90 % |
+| a loose, curled sheet on the table | 2 % | 86 % |
+| the strip not split, both layers | 74 % | 99 % |
+| a plate of 60 mm / 90 mm | 75 % / 88 % | 99 % / 99 % |
+| this card on a damp day (60 to 75 %) | 32 % | 66 % |
 
-## 3. Pedagogical devices used
-- **POE:** predict which order charges the plate → test → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the four-order table.
-- **Productive failure:** the first try lifts the plate without the finger touch; the flag stays down. Recovery comes from the table: only "touch, then lift" works (introduced MS-1).
-- **Dialogic prompts:** "What did your finger do?", "Did the sheet lose its charge?", "Where could the energy for ten flags come from?"
-- **Guided-discovery fading:** build pictured; the four-order test table is given empty and planned by the child.
+- Without a touch the strip stays still in 99 % of homes (0 or 1 of 3 tries).
+- After a touch the strip swings over from 2 to 6 cm (5th to 95th percentile; 6 cm is the model's limit); without one from about 1 cm at most.
+- The frame earns its place: with the sheet on the table, most of its pull goes into the table instead of the foil.
+- Charge on a hand-rubbed bottle sheet is the largest unknown (assumed 1.6 to 12.6 µC/m²). Everything is modelled, not bench-tested.
 
-## 4. Builds on
-- **Earlier episodes:** EM-1 (forces that act without touching). If the family has done side-quest EM+4, its electroscope can be used as a second detector, but it is not needed.
-- **Prerequisites for an optional entry:** EM-1 done. The booklet recaps in one box: "rubbing plastic gives it a charge; like charges push apart" (taught by the flag itself).
+## 4. If it doesn't work
+Eight rows in `contract.json`: six on page 6 (`failure_rows`), two beside the steps they belong to (`failure_rows_on_page_4`). The three that matter: more strokes or a woollen sock and one finger nearer; wipe the sheet with water and dry it; touch the foil on the pad and take the finger away before the lift.
 
-## 5. Episode premise
-Pia wants to "carry" the static from the stairwell to the Hum Room. The children build a foil plate on a long plastic handle and a charge pad from a flattened bottle panel, and discover a way to fill the plate with charge again and again without rubbing it. Side-quest off the Invisible Pull Maze. Full premise: `content/EM+5/premise.md`.
+## 5. Time
+Print 2.4 h (slicer estimate). Grown-up: 20 minutes in the days before (cut, rinse, dry, tape), 10 minutes for the trial. Session 45 minutes: wrap 8, strip 5, rub 3, guess 2, six rounds 10, what did you see 5, go further 7, tidy up 5. Estimates.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** after the pad is rubbed 20 times with a dry paper towel: lifting the plate without a touch → flag stays down (or barely moves); touch then lift → flag stands up, and a knuckle near the plate may give a tiny tick; touching the lifted plate empties it. One rubbing typically gives 5–20 charged lifts on a dry day. Fewer on a humid day.
-- **Designed expected failure (productive failure):** lifting without touching gives no charge.
-- **Failure modes:**
+## 6. Reuse
+No Core part is reused. The card needs nothing from EM-1 (station 21).
 
-| symptom | cause | recovery |
-|---|---|---|
-| flag never lifts | humid day; pad not charged; flag strip too heavy | dry day; rub 20 strokes in one direction; use a single thin foil strip 5 × 40 mm, taped at one end to the foil on the plate's rim |
-| flag lifts while the plate is still on the pad, then not after lifting | finger touch forgotten | touch the plate's foil with one fingertip while it sits on the pad, take the finger away, then lift |
-| charge vanishes at once | fingers holding the foil or the bottom of the handle | hold only the top knob of the 110 mm handle |
-| pad stops working | pad charge leaked away over minutes | re-rub; keep the pad on its printed frame, not on a damp table |
-| foil tears or wrinkles | foil wrapped unevenly | smooth foil over the underside and rounded edge of the printed disc; tape it on the top face only |
-
-## 7. Time
-- **Printing:** ≈ 1.6 h, 47 g on the corrected mass model (Q-009), two plates. The pre-Q-009 plan (58 g, 2.6 h) re-estimates to 72.5 g, 3.17 h; re-planned in the shrink pass (§8): an open pad frame, the plate disc and handle as one part, a taped foil flag. Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - charge-pad frame: open rim 150 × 110 (8 mm wide, 2 mm thick), two 6 × 2 diagonal ribs under the panel, four 10 mm feet 6 mm high, four corner clip wedges; volume ≈ 17.8 cm³ (almost all shell) → 20.9 g, 0.59 h
-  - plate with handle: Ø 80 × 1.6 disc, Ø 14 × 110 handle rod, 45° cone under a Ø 30 × 15 knob; volume ≈ 38.8 cm³, area ≈ 192 cm² → shell ≈ 16.3 cm³ → 25.8 g, 0.72 h
-  - plate overhead (2 plates; the frame and the disc do not share a 170 mm envelope) 0.3 h. Total 46.7 g, 1.61 h (rounded to 47 g, 1.6 h); walls ≥ 1.6 mm on the handle, rim and ribs.
-- **Family session:** 9–12: 45 min.
-- **Adult prep:** 10 min: cut a flat panel (≈ 140 × 100 mm) from the side of a 1.5–2 L smooth plastic bottle and trim its edges smooth; clip it into the frame.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 7. Printing
+Two parts, one plate on a 220 mm bed, two on a 180 mm bed. OrcaSlicer, stock profile: **38.7 g, 2.42 h**; every plate loads and slices for the A1, P2S and A1 mini. A1 mini: native fit. Ordinary PLA, 0.20 mm layers, no supports, no brim, nothing to change in the slicer.
 
 ## 8. Bill of materials
-**Printed parts**
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| pad frame | 1 | 110 × 100 × 5 | holds the bottle sheet flat and 5 mm above the table; template for cutting it |
+| plate | 1 | Ø 80 × 120, stem Ø 14, knob Ø 34 | wrapped in foil, carries the charge; one piece with its handle |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| charge-pad frame | open rim with two diagonal ribs and corner clips that holds the cut bottle panel flat, raised 6 mm off the table on feet | 150 × 110 × 10 | PLA | clip wedges take panels 0.2–0.5 mm thick (adjustable) |
-| plate with handle | Ø 80 mm disc, 1.6 mm, rounded edge, with the 110 mm insulating handle and Ø 30 knob grown from its centre in one piece; the child wraps the disc's underside and edge in kitchen foil and tapes the foil on the top face; the 5 × 40 mm foil flag is taped to the foil at the rim | Ø 80 × 127 | PLA | — |
+**Needed:** a smooth, clear plastic drinks bottle, 1.5 or 2 litres, with a smooth wall at least 10 cm tall; aluminium foil, two squares of 14 cm; toilet paper, two sheets still joined together; clear tape, at least 15 mm wide (wider is easier); paper towel, 2 sheets, dry; round-tip scissors, 1 pair; sharp kitchen scissors for the grown-up; a ruler; a felt pen; a pencil. **Nice to have:** a woollen sock or scarf. **Top-up:** none.
 
-All parts print without supports: the frame flat; the plate disc flat on the bed with the handle rising from it and a 45° cone under the knob. Walls ≥ 1.6 mm on the handle. The Ø 80 plate sits wholly on the 140 × 100 panel with 10 mm to spare.
+Real bottles were not measured. The check for the family: the pad frame laid along the bottle must find a smooth wall as tall as its short side.
 
-Episode total: **≈ 47 g, ≈ 1.6 h** (corrected-model plan, not yet confirmed by CAD).
+## 9. Safety
+| hazard | rule |
+|---|---|
+| electricity | only charge from rubbing; no battery, plug, socket or jar that collects charge |
+| the tick | at most 0.14 mJ in the model, about a ninth of a modest door-handle spark (1.25 mJ: a person of 100 pF at 5 kV); announced first; nobody has to touch; never on face, ears or eyes |
+| implants and medical devices | that person does not rub, touch or lift anything: they watch from an arm's length |
+| a spark near fumes or gas | away from gas hobs, flames, petrol, solvents, spray cans, wet hand gel |
+| electronics | phones, tablets, computers and hearing aids off the table |
+| cut plastic | the grown-up cuts the bottle with sharp kitchen scissors and puts them away out of the child's reach; round corners; every edge under tape; checked before every session |
+| scissors | the child cuts only foil and paper, round-tip, grown-up beside |
+| wet floor | drips from rinsing or wiping the sheet are wiped up at once |
+| small things | plate 80 mm, knob 34 mm, frame 110 mm; no coins, beads or balls |
+| broken bits | bin them; stop if the plate, stem, knob, pad frame or sheet cracks, or an edge comes out from under the tape |
+| under 3 | parts, foil, tape, paper, cut bottle and broken bits out of reach |
 
-- **Shrink pass:** 72.5 g, 3.17 h → 47 g, 1.6 h. Tried and kept: the solid frame plate becomes an open rim with two ribs under the panel; the disc and the threaded handle become one part (no thread to print or strip); the flag post goes, and the foil flag is taped straight to the plate's foil at the rim (it still touches the plate, so it still lifts when the plate is charged); the disc drops from Ø 110 to Ø 80 and the handle from 120 to 110 mm. Design fix found on the way: the old Ø 110 plate was wider than the 100 mm bottle panel, so its foil edge hung over the frame clips instead of lying on the charged sheet; Ø 80 now sits fully on the panel. Tried and rejected: no frame at all (a curled bottle panel will not lie flat, and the feet keep it off a damp table) and a card plate (it bends, so the foil would not lie flat on the sheet). Under the design target.
+No magnets, heat, pressure, chemicals, height, loud noise, launched or spinning parts. All lines, word for word: `contract.json` `required_lines`.
 
-**Home kit:** 1 smooth plastic bottle (1.5–2 L) for the pad panel; aluminium foil; tape; a dry paper towel (to rub with); card; ruler.
+## 10. Licence provenance
+- CAND-325: "Charge and Carry", https://howtosmile.org/node/1749 (© Exploratorium, all rights reserved); "Electrical Zapper", https://www.education.com/activity/article/Electrical_Zapper (licence not stated). **Redesign from concept: no geometry, text or images copied.** The instrument itself is a public 18th-century one.
+- The model is an own calculation with no outside numbers.
 
-**Top-up:** none (the source's foam plate, pie pan and jar are replaced by a bottle panel, a printed foil plate and no storage jar).
+## 11. Not yet known
+Nothing has been made and nobody has rubbed a bottle sheet for this card. A bench run must confirm the swing with two makes of bottle, the distance, the number of lifts and the size of the tick (`cad/print_notes.md`, "Needs a human").
 
-## 9. Safety notes (feeds the Grown-up check)
-- **Electricity (rule 17, F2):** static only; no batteries, no mains, **no charge-storing jar or capacitor** (the source's film-can jar is deliberately left out because it stores enough charge to give a painful shock). A tick from the plate is like a door-handle spark. People with pacemakers or implants skip the knuckle test.
-- **Tools (F14):** the adult cuts the bottle panel with scissors and smooths the cut edges with tape; the child never cuts the bottle.
-- **Small parts (rule 21, F13):** every printed part is ≥ 30 mm; the flag is a foil strip. Younger children in the house: nothing small is used.
-- **Magnets, heat, chemicals, water, pressure, launched or rotating parts:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** cuts and tapes the bottle panel; chooses a dry day; asks "what did your finger do?"
-- **What the child does:** wraps the plate, rubs the pad, runs the four orders, counts lifts, records.
-- **Clean-up:** recycle the bottle remains; store the plate and pad together.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — electrical phenomena, conductors and insulators; technology — build and use a device.
-- **NGSS (K–6 practices):** planning and carrying out investigations (testing every order); constructing explanations; engaging in argument from evidence. Content pointer: 3-PS2-3 (electric interactions without contact); 4-PS3-2 (energy can be transferred by electric currents and forces).
-
-## 11. Licence provenance
-- Source candidate CAND-325: Exploratorium "Charge and Carry" Science Snack via Howtosmile (https://howtosmile.org/node/1749), © Exploratorium, all rights reserved; Education.com "Electrical Zapper" (https://www.education.com/activity/article/Electrical_Zapper), licence not stated.
-- **Redesign from concept: no geometry, text or images copied.** The electrophorus is a public 18th-century instrument; the pad frame and the foil plate with its handle are original designs, and the Leyden jar and neon tube are removed.
+## 12. Changes from the prepared spec
+- **The foil flag on the plate is out.** Kitchen foil is too stiff to swing: 4 % of simulated homes. A soft paper strip now hangs from the table edge and the plate is held beside it.
+- **Two tests instead of four orders.** "Just lift" and "touch, then lift" carry the idea.
+- **The frame** is 110 × 100 × 5 mm, not 150 × 110: open grid, flat on the table, no feet and no clip wedges. Tape holds the sheet and covers all its cut edges. The frame is also the cutting template.
+- **The knuckle test is out.** People with an implant or a medical device now stay out of the whole experiment, not only of one test.
+- **New safety lines:** flames and fumes, electronics, taped edges, wet floor.
+- **"5 to 20 lifts from one rubbing" is out:** the model gives anything from none to 50.
+- Plate 80 mm as planned, 3 mm thick; handle 120 mm over all. Story sections are out. Grams and hours are the slicer's: 47 g, 1.6 h → 38.7 g, 2.4 h.

@@ -1,0 +1,635 @@
+{
+ "item": "DY+5",
+ "title": "The Ice Cube Race",
+ "station": null,
+ "concept": "Ice melts because warmth from the room gets into it; a layer of still air lets that warmth through only slowly, so ice under a coat melts slower.",
+ "variable": "a coat over the pot, or no coat; same pots, same water, same freezer, same tray, same time",
+ "explorers_question": "Ice puts on a coat. Will it melt faster or slower?",
+ "answer": {
+  "statement": "Slower: after 30 minutes the pot under the coat gives about 2 ml of water, the bare pot about 10 ml. The coat makes no warmth; it slows down the warmth that comes in from the room.",
+  "tokens": [
+   "(?i)\\bless water (came )?(from|in|under)\\b[^.]{0,25}\\bcoat\\b",
+   "(?i)\\bcoat (melted|melts|lost|gave) (less|slower|more slowly)\\b",
+   "(?i)\\bbare (pot|ice) (melted|melts|lost|gave) (more|faster)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bstill air\\b",
+   "(?i)\\bslows? (the )?warmth\\b",
+   "(?i)\\bkeeps? (the )?(room's )?warmth (out|away)\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "both pots full of ice at the start; the coat going on and coming off; one pot tipped over the jug and one syringe, without an amount; never both amounts of water side by side. The Grown-up check gives the numbers to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "Faster. Coats are warm.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)coats are warm"
+  },
+  {
+   "guess": "Slower. The ice can hide in there.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)ice can hide in there"
+  },
+  {
+   "guess": "Both the same. It is the same ice.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)it is the same ice"
+  }
+ ],
+ "parts": [
+  {
+   "id": "coat",
+   "name": "coat",
+   "qty": 1,
+   "role": "cover that keeps still air round one pot",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "yoghurt pots, small, equal, plastic, at most 95 mm across the rim and 78 mm tall",
+    "qty": "2"
+   },
+   {
+    "item": "tap water",
+    "qty": "60 ml for each pot"
+   },
+   {
+    "item": "needle-free syringe, 20 ml",
+    "qty": "1"
+   },
+   {
+    "item": "measuring jug",
+    "qty": "1"
+   },
+   {
+    "item": "tray",
+    "qty": "1"
+   },
+   {
+    "item": "towel",
+    "qty": "1"
+   },
+   {
+    "item": "clock or timer",
+    "qty": "1"
+   },
+   {
+    "item": "pencil and paper",
+    "qty": "1"
+   },
+   {
+    "item": "freezer, room for two pots overnight",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "towel, a second dry one",
+    "why": "9–12: the towel race, another day"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "water_bare_ml",
+   "what": "water from the bare pot after 30 minutes",
+   "unit": "ml",
+   "tolerance": 1,
+   "booklet_regex": "(?i)bare pot gives about (\\d+)",
+   "page": 3
+  },
+  {
+   "id": "water_coat_ml",
+   "what": "water from the pot under the coat after 30 minutes",
+   "unit": "ml",
+   "tolerance": 1,
+   "booklet_regex": "(?i)pot under the coat about (\\d+)",
+   "page": 3
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "Hardly any water in either pot.",
+   "recovery": "A cool room or a very cold freezer. Put the coat on again and wait 15 more minutes. Measure again and add. The session gets longer than 45 or 50 minutes.",
+   "fix_regex": "(?i)wait 15 more minutes"
+  },
+  {
+   "symptom": "Nearly the same water in both pots.",
+   "recovery": "Did each pot get three full syringes? Was the coat lifted, or one pot in the sun or near a heater? Freeze both pots again and leave the coat on.",
+   "fix_regex": "(?i)freeze both pots again"
+  },
+  {
+   "symptom": "No water at all under the coat.",
+   "recovery": "That can happen. Write 0 ml. A grown-up handles that ice.",
+   "fix_regex": "(?i)write 0 ml"
+  },
+  {
+   "symptom": "The coat does not stand flat, or it touches the pot.",
+   "recovery": "The pot is too big or stands off the middle. Move it to the middle, or use two smaller pots next time.",
+   "fix_regex": "(?i)two smaller pots"
+  },
+  {
+   "symptom": "A pot leaks on the tray.",
+   "recovery": "The ice has cracked it. Stop, tip it into the sink and freeze two other pots.",
+   "fix_regex": "(?i)freeze two other pots"
+  },
+  {
+   "symptom": "The ice slides out into the jug.",
+   "recovery": "Lift the ice out and put it back in its pot. The water stays in the jug.",
+   "fix_regex": "(?i)lift the ice out"
+  },
+  {
+   "symptom": "More water than the syringe holds.",
+   "recovery": "Write the first 20 ml, empty the syringe into the sink, pull up the rest and add.",
+   "fix_regex": "(?i)pull up the rest and add"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: two equal small plastic yoghurt pots, empty and washed, at most 95 mm across the rim and 78 mm tall; tap water, 60 ml for each pot; a needle-free 20 ml syringe; a measuring jug; a tray; a towel; a clock or timer; a pencil and paper; room in the freezer overnight.",
+   "regex": "(?i)Needed:[\\s*]+two[\\s*]+equal[\\s*]+small[\\s*]+plastic[\\s*]+yoghurt[\\s*]+pots,[\\s*]+empty[\\s*]+and[\\s*]+washed,[\\s*]+at[\\s*]+most[\\s*]+95[\\s*]+mm[\\s*]+across[\\s*]+the[\\s*]+rim[\\s*]+and[\\s*]+78[\\s*]+mm[\\s*]+tall;[\\s*]+tap[\\s*]+water,[\\s*]+60[\\s*]+ml[\\s*]+for[\\s*]+each[\\s*]+pot;[\\s*]+a[\\s*]+needle-free[\\s*]+20[\\s*]+ml[\\s*]+syringe;[\\s*]+a[\\s*]+measuring[\\s*]+jug;[\\s*]+a[\\s*]+tray;[\\s*]+a[\\s*]+towel;[\\s*]+a[\\s*]+clock[\\s*]+or[\\s*]+timer;[\\s*]+a[\\s*]+pencil[\\s*]+and[\\s*]+paper;[\\s*]+room[\\s*]+in[\\s*]+the[\\s*]+freezer[\\s*]+overnight\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a second dry towel (9–12, another day).",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+second[\\s*]+dry[\\s*]+towel[\\s*]+\\(9–12,[\\s*]+another[\\s*]+day\\)\\.",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download DY-plus-5-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (one plate).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+DY-plus-5-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(one[\\s*]+plate\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, 0.20 mm layers, the slicer's stock settings; no supports, no brim. The coat prints upside down: leave it as it lies.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+0\\.20[\\s*]+mm[\\s*]+layers,[\\s*]+the[\\s*]+slicer's[\\s*]+stock[\\s*]+settings;[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+The[\\s*]+coat[\\s*]+prints[\\s*]+upside[\\s*]+down:[\\s*]+leave[\\s*]+it[\\s*]+as[\\s*]+it[\\s*]+lies\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the print: pull off strings and any sharp first-layer lip by hand. Put them in the bin straight away. Both air holes in the coat must be open.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+Both[\\s*]+air[\\s*]+holes[\\s*]+in[\\s*]+the[\\s*]+coat[\\s*]+must[\\s*]+be[\\s*]+open\\.",
+   "why": "F"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: stand the coat over each empty yoghurt pot on the tray. The hem lies flat all round and the coat touches no pot. If not, find smaller pots.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+the[\\s*]+coat[\\s*]+over[\\s*]+each[\\s*]+empty[\\s*]+yoghurt[\\s*]+pot[\\s*]+on[\\s*]+the[\\s*]+tray\\.[\\s*]+The[\\s*]+hem[\\s*]+lies[\\s*]+flat[\\s*]+all[\\s*]+round[\\s*]+and[\\s*]+the[\\s*]+coat[\\s*]+touches[\\s*]+no[\\s*]+pot\\.[\\s*]+If[\\s*]+not,[\\s*]+find[\\s*]+smaller[\\s*]+pots\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "evening_before",
+   "page": 2,
+   "text": "The evening before: put three full 20 ml syringes of tap water (60 ml) into each pot. Stand both pots level in the freezer overnight, side by side.",
+   "regex": "(?i)The[\\s*]+evening[\\s*]+before:[\\s*]+put[\\s*]+three[\\s*]+full[\\s*]+20[\\s*]+ml[\\s*]+syringes[\\s*]+of[\\s*]+tap[\\s*]+water[\\s*]+\\(60[\\s*]+ml\\)[\\s*]+into[\\s*]+each[\\s*]+pot\\.[\\s*]+Stand[\\s*]+both[\\s*]+pots[\\s*]+level[\\s*]+in[\\s*]+the[\\s*]+freezer[\\s*]+overnight,[\\s*]+side[\\s*]+by[\\s*]+side\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "plastic_pots",
+   "page": 2,
+   "text": "Use plastic pots only, never glass: glass can crack in the freezer.",
+   "regex": "(?i)Use[\\s*]+plastic[\\s*]+pots[\\s*]+only,[\\s*]+never[\\s*]+glass:[\\s*]+glass[\\s*]+can[\\s*]+crack[\\s*]+in[\\s*]+the[\\s*]+freezer\\.",
+   "why": "F"
+  },
+  {
+   "id": "syringe_cap",
+   "page": 2,
+   "text": "Use a syringe that never had a needle. Put its small cap in the bin before the session: it can choke.",
+   "regex": "(?i)Use[\\s*]+a[\\s*]+syringe[\\s*]+that[\\s*]+never[\\s*]+had[\\s*]+a[\\s*]+needle\\.[\\s*]+Put[\\s*]+its[\\s*]+small[\\s*]+cap[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+before[\\s*]+the[\\s*]+session:[\\s*]+it[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13, F14"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: put the tray on a steady table, out of the sun and away from heaters and draughts. Never use a heater, a lamp, a hair-dryer or hot water to speed it up.",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table,[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+sun[\\s*]+and[\\s*]+away[\\s*]+from[\\s*]+heaters[\\s*]+and[\\s*]+draughts\\.[\\s*]+Never[\\s*]+use[\\s*]+a[\\s*]+heater,[\\s*]+a[\\s*]+lamp,[\\s*]+a[\\s*]+hair-dryer[\\s*]+or[\\s*]+hot[\\s*]+water[\\s*]+to[\\s*]+speed[\\s*]+it[\\s*]+up\\.",
+   "why": "F3, N"
+  },
+  {
+   "id": "frozen",
+   "page": 3,
+   "text": "Ice straight from the freezer can stick to wet skin or a tongue. You take the pots out, with dry hands, by the rim. The child does not touch the ice before the 30 minutes are over. Nobody licks it.",
+   "regex": "(?i)Ice[\\s*]+straight[\\s*]+from[\\s*]+the[\\s*]+freezer[\\s*]+can[\\s*]+stick[\\s*]+to[\\s*]+wet[\\s*]+skin[\\s*]+or[\\s*]+a[\\s*]+tongue\\.[\\s*]+You[\\s*]+take[\\s*]+the[\\s*]+pots[\\s*]+out,[\\s*]+with[\\s*]+dry[\\s*]+hands,[\\s*]+by[\\s*]+the[\\s*]+rim\\.[\\s*]+The[\\s*]+child[\\s*]+does[\\s*]+not[\\s*]+touch[\\s*]+the[\\s*]+ice[\\s*]+before[\\s*]+the[\\s*]+30[\\s*]+minutes[\\s*]+are[\\s*]+over\\.[\\s*]+Nobody[\\s*]+licks[\\s*]+it\\.",
+   "why": "F"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session, and with the ice and water while you wait.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session,[\\s*]+and[\\s*]+with[\\s*]+the[\\s*]+ice[\\s*]+and[\\s*]+water[\\s*]+while[\\s*]+you[\\s*]+wait\\.",
+   "why": "F16"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, check, take the pots out of the freezer, tip out the ice and wipe up. The child does: guesses, puts the coat on, watches the clock, pours, reads and writes.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+take[\\s*]+the[\\s*]+pots[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+freezer,[\\s*]+tip[\\s*]+out[\\s*]+the[\\s*]+ice[\\s*]+and[\\s*]+wipe[\\s*]+up\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+guesses,[\\s*]+puts[\\s*]+the[\\s*]+coat[\\s*]+on,[\\s*]+watches[\\s*]+the[\\s*]+clock,[\\s*]+pours,[\\s*]+reads[\\s*]+and[\\s*]+writes\\.",
+   "why": "F17"
+  },
+  {
+   "id": "small_hands",
+   "page": 3,
+   "text": "Easier for small hands: hold the pot while the child tips it, or hold the jug while the child pulls the syringe.",
+   "regex": "(?i)Easier[\\s*]+for[\\s*]+small[\\s*]+hands:[\\s*]+hold[\\s*]+the[\\s*]+pot[\\s*]+while[\\s*]+the[\\s*]+child[\\s*]+tips[\\s*]+it,[\\s*]+or[\\s*]+hold[\\s*]+the[\\s*]+jug[\\s*]+while[\\s*]+the[\\s*]+child[\\s*]+pulls[\\s*]+the[\\s*]+syringe\\.",
+   "why": "R"
+  },
+  {
+   "id": "no_eat",
+   "page": 3,
+   "text": "Nobody eats the ice or drinks the water.",
+   "regex": "(?i)Nobody[\\s*]+eats[\\s*]+the[\\s*]+ice[\\s*]+or[\\s*]+drinks[\\s*]+the[\\s*]+water\\.",
+   "why": "F4, F18"
+  },
+  {
+   "id": "syringe_rule",
+   "page": 3,
+   "text": "Never put the syringe in your mouth. Never point it at anyone.",
+   "regex": "(?i)Never[\\s*]+put[\\s*]+the[\\s*]+syringe[\\s*]+in[\\s*]+your[\\s*]+mouth\\.[\\s*]+Never[\\s*]+point[\\s*]+it[\\s*]+at[\\s*]+anyone\\.",
+   "why": "F, GUIDANCE 7.3"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "text": "Wipe spills at once: a wet floor is slippery.",
+   "regex": "(?i)Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F16"
+  },
+  {
+   "id": "coat_face",
+   "page": 3,
+   "text": "The coat goes over a yoghurt pot, never over a face. Its two air holes stay open: do not tape them.",
+   "regex": "(?i)The[\\s*]+coat[\\s*]+goes[\\s*]+over[\\s*]+a[\\s*]+yoghurt[\\s*]+pot,[\\s*]+never[\\s*]+over[\\s*]+a[\\s*]+face\\.[\\s*]+Its[\\s*]+two[\\s*]+air[\\s*]+holes[\\s*]+stay[\\s*]+open:[\\s*]+do[\\s*]+not[\\s*]+tape[\\s*]+them\\.",
+   "why": "F"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "text": "Do not put coins, beads, beans or marbles in the pots: anything under 30 mm can choke.",
+   "regex": "(?i)Do[\\s*]+not[\\s*]+put[\\s*]+coins,[\\s*]+beads,[\\s*]+beans[\\s*]+or[\\s*]+marbles[\\s*]+in[\\s*]+the[\\s*]+pots:[\\s*]+anything[\\s*]+under[\\s*]+30[\\s*]+mm[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13, GUIDANCE 7.3"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the coat, both pots and the syringe for cracks and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+coat,[\\s*]+both[\\s*]+pots[\\s*]+and[\\s*]+the[\\s*]+syringe[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the coat, a pot or the syringe cracks, or a pot leaks: tip the ice and water into the sink and wipe up.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+coat,[\\s*]+a[\\s*]+pot[\\s*]+or[\\s*]+the[\\s*]+syringe[\\s*]+cracks,[\\s*]+or[\\s*]+a[\\s*]+pot[\\s*]+leaks:[\\s*]+tip[\\s*]+the[\\s*]+ice[\\s*]+and[\\s*]+water[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+and[\\s*]+wipe[\\s*]+up\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: a piece of ice can choke. Keep the ice, the pots, the syringe, the coat and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+a[\\s*]+piece[\\s*]+of[\\s*]+ice[\\s*]+can[\\s*]+choke\\.[\\s*]+Keep[\\s*]+the[\\s*]+ice,[\\s*]+the[\\s*]+pots,[\\s*]+the[\\s*]+syringe,[\\s*]+the[\\s*]+coat[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (model estimate): after 30 minutes the bare pot gives about 10 ml of water (5 to 18), the pot under the coat about 2 ml (0 to 5). A warm room gives more, a cool room less.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+after[\\s*]+30[\\s*]+minutes[\\s*]+the[\\s*]+bare[\\s*]+pot[\\s*]+gives[\\s*]+about[\\s*]+10[\\s*]+ml[\\s*]+of[\\s*]+water[\\s*]+\\(5[\\s*]+to[\\s*]+18\\),[\\s*]+the[\\s*]+pot[\\s*]+under[\\s*]+the[\\s*]+coat[\\s*]+about[\\s*]+2[\\s*]+ml[\\s*]+\\(0[\\s*]+to[\\s*]+5\\)\\.[\\s*]+A[\\s*]+warm[\\s*]+room[\\s*]+gives[\\s*]+more,[\\s*]+a[\\s*]+cool[\\s*]+room[\\s*]+less\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: tip the ice and water into the sink straight after the session. Dry the coat, the pots, the syringe, the tray and the floor.",
+   "regex": "(?i)Clean-up:[\\s*]+tip[\\s*]+the[\\s*]+ice[\\s*]+and[\\s*]+water[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+after[\\s*]+the[\\s*]+session\\.[\\s*]+Dry[\\s*]+the[\\s*]+coat,[\\s*]+the[\\s*]+pots,[\\s*]+the[\\s*]+syringe,[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+the[\\s*]+floor\\.",
+   "why": "F16"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the coat, the pots and the syringe in a closed box, out of reach of children under 3.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+coat,[\\s*]+the[\\s*]+pots[\\s*]+and[\\s*]+the[\\s*]+syringe[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Where does the warmth come from?\" Let the child guess and find out first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"Where[\\s*]+does[\\s*]+the[\\s*]+warmth[\\s*]+come[\\s*]+from\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+and[\\s*]+find[\\s*]+out[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "frozen_step",
+   "page": 4,
+   "text": "Ice straight from the freezer can stick to wet skin or a tongue. You take the pots out, with dry hands, by the rim. The child does not touch the ice before the 30 minutes are over. Nobody licks it.",
+   "regex": "(?i)Ice[\\s*]+straight[\\s*]+from[\\s*]+the[\\s*]+freezer[\\s*]+can[\\s*]+stick[\\s*]+to[\\s*]+wet[\\s*]+skin[\\s*]+or[\\s*]+a[\\s*]+tongue\\.[\\s*]+You[\\s*]+take[\\s*]+the[\\s*]+pots[\\s*]+out,[\\s*]+with[\\s*]+dry[\\s*]+hands,[\\s*]+by[\\s*]+the[\\s*]+rim\\.[\\s*]+The[\\s*]+child[\\s*]+does[\\s*]+not[\\s*]+touch[\\s*]+the[\\s*]+ice[\\s*]+before[\\s*]+the[\\s*]+30[\\s*]+minutes[\\s*]+are[\\s*]+over\\.[\\s*]+Nobody[\\s*]+licks[\\s*]+it\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "Stay with the child for the whole session, and with the ice and water while you wait.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session,[\\s*]+and[\\s*]+with[\\s*]+the[\\s*]+ice[\\s*]+and[\\s*]+water[\\s*]+while[\\s*]+you[\\s*]+wait\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "no_eat_step",
+   "page": 4,
+   "text": "Nobody eats the ice or drinks the water.",
+   "regex": "(?i)Nobody[\\s*]+eats[\\s*]+the[\\s*]+ice[\\s*]+or[\\s*]+drinks[\\s*]+the[\\s*]+water\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "coat_face_step",
+   "page": 4,
+   "text": "The coat goes over a yoghurt pot, never over a face. Its two air holes stay open: do not tape them.",
+   "regex": "(?i)The[\\s*]+coat[\\s*]+goes[\\s*]+over[\\s*]+a[\\s*]+yoghurt[\\s*]+pot,[\\s*]+never[\\s*]+over[\\s*]+a[\\s*]+face\\.[\\s*]+Its[\\s*]+two[\\s*]+air[\\s*]+holes[\\s*]+stay[\\s*]+open:[\\s*]+do[\\s*]+not[\\s*]+tape[\\s*]+them\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "syringe_step",
+   "page": 5,
+   "text": "Never put the syringe in your mouth. Never point it at anyone.",
+   "regex": "(?i)Never[\\s*]+put[\\s*]+the[\\s*]+syringe[\\s*]+in[\\s*]+your[\\s*]+mouth\\.[\\s*]+Never[\\s*]+point[\\s*]+it[\\s*]+at[\\s*]+anyone\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "spills_step",
+   "page": 5,
+   "text": "Wipe spills at once: a wet floor is slippery.",
+   "regex": "(?i)Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "under_3_step",
+   "page": 4,
+   "text": "Children under 3 in the house: a piece of ice can choke. Keep the ice, the pots, the syringe, the coat and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+a[\\s*]+piece[\\s*]+of[\\s*]+ice[\\s*]+can[\\s*]+choke\\.[\\s*]+Keep[\\s*]+the[\\s*]+ice,[\\s*]+the[\\s*]+pots,[\\s*]+the[\\s*]+syringe,[\\s*]+the[\\s*]+coat[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "wait_rule",
+   "page": 4,
+   "text": "Do not lift the coat before the 30 minutes are over.",
+   "regex": "(?i)Do[\\s*]+not[\\s*]+lift[\\s*]+the[\\s*]+coat[\\s*]+before[\\s*]+the[\\s*]+30[\\s*]+minutes[\\s*]+are[\\s*]+over\\.",
+   "why": "K"
+  },
+  {
+   "id": "wipe_rule",
+   "page": 5,
+   "text": "Wipe the outside of the pot dry before you pour. The drops there come from the air, not from the ice.",
+   "regex": "(?i)Wipe[\\s*]+the[\\s*]+outside[\\s*]+of[\\s*]+the[\\s*]+pot[\\s*]+dry[\\s*]+before[\\s*]+you[\\s*]+pour\\.[\\s*]+the[\\s*]+drops[\\s*]+there[\\s*]+come[\\s*]+from[\\s*]+the[\\s*]+air,[\\s*]+not[\\s*]+from[\\s*]+the[\\s*]+ice\\.",
+   "why": "K, M"
+  },
+  {
+   "id": "clean_up_step",
+   "page": 5,
+   "text": "A grown-up tips the ice and water into the sink straight after the session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+tips[\\s*]+the[\\s*]+ice[\\s*]+and[\\s*]+water[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F16: repeated at the last step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "towel_step",
+   "page": 6,
+   "text": "Wrap only the pot, never a person's face or neck. A grown-up takes the frozen pots out, with dry hands, by the rim.",
+   "regex": "(?i)Wrap[\\s*]+only[\\s*]+the[\\s*]+pot,[\\s*]+never[\\s*]+a[\\s*]+person's[\\s*]+face[\\s*]+or[\\s*]+neck\\.[\\s*]+A[\\s*]+grown-up[\\s*]+takes[\\s*]+the[\\s*]+frozen[\\s*]+pots[\\s*]+out,[\\s*]+with[\\s*]+dry[\\s*]+hands,[\\s*]+by[\\s*]+the[\\s*]+rim\\.",
+   "why": "F: 9-12 step"
+  },
+  {
+   "id": "keep_ice",
+   "page": 5,
+   "text": "Keep the ice in the pots. First compare the two numbers on page 6.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+ice[\\s*]+in[\\s*]+the[\\s*]+pots\\.[\\s*]+First[\\s*]+compare[\\s*]+the[\\s*]+two[\\s*]+numbers[\\s*]+on[\\s*]+page[\\s*]+6\\.",
+   "why": "K r1"
+  },
+  {
+   "id": "coat_stays_on",
+   "page": 5,
+   "text": "Leave the coat on. Bare pot first: wipe the outside dry.",
+   "regex": "(?i)Leave[\\s*]+the[\\s*]+coat[\\s*]+on\\.[\\s*]+Bare[\\s*]+pot[\\s*]+first:[\\s*]+wipe[\\s*]+the[\\s*]+outside[\\s*]+dry\\.",
+   "why": "M r1"
+  },
+  {
+   "id": "coat_beside_pot",
+   "page": 5,
+   "text": "Put it down next to its pot.",
+   "regex": "(?i)Put[\\s*]+it[\\s*]+down[\\s*]+next[\\s*]+to[\\s*]+its[\\s*]+pot\\.",
+   "why": "K r1"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "coat": [
+   "jacket",
+   "dome",
+   "cloche"
+  ],
+  "warmth": [
+   "thermal energy",
+   "coldness"
+  ],
+  "pot": [
+   "tub",
+   "beaker"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+Both[\\s*]+air[\\s*]+holes[\\s*]+in[\\s*]+the[\\s*]+coat[\\s*]+must[\\s*]+be[\\s*]+open\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+the[\\s*]+coat[\\s*]+over[\\s*]+each[\\s*]+empty[\\s*]+yoghurt[\\s*]+pot[\\s*]+on[\\s*]+the[\\s*]+tray\\.[\\s*]+The[\\s*]+hem[\\s*]+lies[\\s*]+flat[\\s*]+all[\\s*]+round[\\s*]+and[\\s*]+the[\\s*]+coat[\\s*]+touches[\\s*]+no[\\s*]+pot\\.[\\s*]+If[\\s*]+not,[\\s*]+find[\\s*]+smaller[\\s*]+pots\\."
+  },
+  {
+   "id": "evening_before",
+   "when": "the evening before",
+   "regex": "(?i)The[\\s*]+evening[\\s*]+before:[\\s*]+put[\\s*]+three[\\s*]+full[\\s*]+20[\\s*]+ml[\\s*]+syringes[\\s*]+of[\\s*]+tap[\\s*]+water[\\s*]+\\(60[\\s*]+ml\\)[\\s*]+into[\\s*]+each[\\s*]+pot\\.[\\s*]+Stand[\\s*]+both[\\s*]+pots[\\s*]+level[\\s*]+in[\\s*]+the[\\s*]+freezer[\\s*]+overnight,[\\s*]+side[\\s*]+by[\\s*]+side\\."
+  },
+  {
+   "id": "syringe_cap",
+   "when": "before the session",
+   "regex": "(?i)Use[\\s*]+a[\\s*]+syringe[\\s*]+that[\\s*]+never[\\s*]+had[\\s*]+a[\\s*]+needle\\.[\\s*]+Put[\\s*]+its[\\s*]+small[\\s*]+cap[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+before[\\s*]+the[\\s*]+session:[\\s*]+it[\\s*]+can[\\s*]+choke\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+coat,[\\s*]+both[\\s*]+pots[\\s*]+and[\\s*]+the[\\s*]+syringe[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table,[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+sun[\\s*]+and[\\s*]+away[\\s*]+from[\\s*]+heaters[\\s*]+and[\\s*]+draughts\\.[\\s*]+Never[\\s*]+use[\\s*]+a[\\s*]+heater,[\\s*]+a[\\s*]+lamp,[\\s*]+a[\\s*]+hair-dryer[\\s*]+or[\\s*]+hot[\\s*]+water[\\s*]+to[\\s*]+speed[\\s*]+it[\\s*]+up\\."
+  },
+  {
+   "id": "frozen",
+   "when": "the day itself",
+   "regex": "(?i)Ice[\\s*]+straight[\\s*]+from[\\s*]+the[\\s*]+freezer[\\s*]+can[\\s*]+stick[\\s*]+to[\\s*]+wet[\\s*]+skin[\\s*]+or[\\s*]+a[\\s*]+tongue\\.[\\s*]+You[\\s*]+take[\\s*]+the[\\s*]+pots[\\s*]+out,[\\s*]+with[\\s*]+dry[\\s*]+hands,[\\s*]+by[\\s*]+the[\\s*]+rim\\.[\\s*]+The[\\s*]+child[\\s*]+does[\\s*]+not[\\s*]+touch[\\s*]+the[\\s*]+ice[\\s*]+before[\\s*]+the[\\s*]+30[\\s*]+minutes[\\s*]+are[\\s*]+over\\.[\\s*]+Nobody[\\s*]+licks[\\s*]+it\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session",
+   "regex": "(?i)Clean-up:[\\s*]+tip[\\s*]+the[\\s*]+ice[\\s*]+and[\\s*]+water[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+after[\\s*]+the[\\s*]+session\\.[\\s*]+Dry[\\s*]+the[\\s*]+coat,[\\s*]+the[\\s*]+pots,[\\s*]+the[\\s*]+syringe,[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+the[\\s*]+floor\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+coat,[\\s*]+the[\\s*]+pots[\\s*]+and[\\s*]+the[\\s*]+syringe[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "warmth_in",
+   "text": "The room is warmer than the ice. Warmth moves from the room into the ice, and the ice melts.",
+   "true_for": [
+    "pot under the coat",
+    "bare pot"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "still_air",
+   "text": "The coat keeps a layer of still air round the pot. Warmth crosses still air slowly, so less of it reaches the ice.",
+   "true_for": [
+    "pot under the coat"
+   ],
+   "false_for": [
+    "bare pot"
+   ]
+  },
+  {
+   "id": "no_heat",
+   "text": "A coat makes no warmth and no cold. Your coat slows the warmth that leaves you. The ice's coat slows the warmth that comes in.",
+   "true_for": [
+    "pot under the coat",
+    "bare pot"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "slower_not_stopped",
+   "text": "The coat slows the melting. It does not stop it.",
+   "true_for": [
+    "pot under the coat"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 5, lifting the coat",
+   "part": "coat",
+   "load_off_by": "child lifts it straight up",
+   "hands_away": "none: no load, no spring",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5, pouring",
+   "part": "pot with ice and water",
+   "load_off_by": "child tips it over the jug; the grown-up steadies the jug",
+   "hands_away": "none: no load, no spring",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "bare pot about 10 ml (5 to 18), pot under the coat about 2 ml (0 to 5)",
+   "model_output": "water_bare_ml_5_50_95 = [5.0, 10.4, 17.7], water_coat_ml_5_50_95 = [0.0, 2.0, 5.4] ml",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "the bare pot gives clearly more water",
+   "model_output": "homes_seen_share = 0.976 (at least 3 ml more and 1.4 times as much); homes_at_least_1_ml_more_share = 0.999",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 help",
+   "text": "wait 15 more minutes",
+   "model_output": "expected.md, 45 minutes: 18.1 and 5.6 ml in the middle, seen in 99.9 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "share of the 60 ml that melted: about 10 of 60 and about 2 of 60; the towel race has no promised winner",
+   "model_output": "water_frozen_ml = 60; water_towel_ml_5_50_95 = [0.0, 0.9, 3.8] ml, about the same as the coat or a little less",
+   "result": "ok"
+  }
+ ]
+}

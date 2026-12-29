@@ -1,0 +1,20 @@
+{"judge": "A", "item": "EM+5", "round": 1, "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=EM+5 ran clean: pad_frame 110 x 100 x 5 mm, 17.7 g, wall p05 2.4 mm; plate 79.95 x 79.98 x 120 mm, 25.4 g, wall p05 3.0 mm; both ok=True, no problems, no bridges. Total 43.1 g / 1.36 h (volume model), light tier, no shrink pass needed.",
+  "Own trimesh check of the STL, 3MF and both 180 mm plate 3MF files: each watertight, one body, millimetres, on z = 0; steepest downward face 45.0 degrees from upright (the edge chamfers); the knob underside is 42 degrees by parameter LEAN. Flat bed contact 34.5 cm2 (frame) and 48.2 cm2 (plate).",
+  "cad/out/preview/plate.png viewed: disc down, slim stem with a cone at the root, knob on top with a sloping underside; no face needs support. cad/out/preview/pad_frame.png viewed: flat open grid with round corners.",
+  "cad/em_plus_5.py: editable build123d source; every size that meets the sheet, foil or tape is a named parameter (PLATE_D, FRAME_W, TAPE_ON_SHEET, FOIL_ROOM, TAPE_W_MIN, SHEET_T). assembly_checks() asserts the room between plate and tape with 0.15 mm variation taken off: 0.85 mm and 5.85 mm.",
+  "No bought object goes in a bore and there is no press, slot or snap fit, so the +0.15 mm bore allowance and S/M/L variants have nothing to act on. print_notes.md 'Fits' names the fit coupon and says why it is not needed, and gives an adjustment for both joints (less tape on the sheet; wider tape).",
+  "A1 mini: native fit. Tightest part pad_frame, 35 mm margin per side in x; plate 60 mm headroom. Plates present: cad/out/bed_180mm/plate_1.3mf and plate_2.3mf (the folder tools/a1mini.py uses for new episodes), both inside 180 x 180 mm and clear of the detection corner in the layout SVGs.",
+  "print/compatibility.md records a bed and a stock PLA profile for all five printers; print_notes.md 'Printer compatibility' names the same profiles. The notes report slicing for the A1, P2S and A1 mini (38.7 g, 2.42 h) and state plainly that the Prusa and Creality profiles were not sliced and that nothing was printed. release/slicer.json is not an input of judge A and was not opened, so the slicer figures are taken as reported.",
+  "No LW-PLA part: A5.4 does not apply.",
+  "Why 4 and not 5: every 5-criterion is met except for small gaps in the print notes, listed in non_blocking; none changes the parts or stops a family printing them."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/EM+5/cad/print_notes.md, 'Fits', row 'wrapped plate between the tapes on the pad': class 'free' means +0.35 to +0.50 mm in the project's fit classes, but the room is 1.0 mm and 6.0 mm. Write 'clearance only (looser than the free class)'.",
+  "experiments/EM+5/cad/print_notes.md, 'Fits', row 'bottle sheet on the frame': the '+/-0.15 mm' cell is a dash. Write '1.35 mm' (FRAME_H 0.15 mm taller, 0.5 mm sheet).",
+  "experiments/EM+5/cad/print_notes.md, 'After printing' or 'Needs a human': the plate is 120 mm tall on a 14 mm stem and unprinted. Add one line of what to do if it comes loose or wobbles while printing: clean the bed and add the slicer's default 5 mm brim, then trim it smooth; it still fits the 180 mm bed."
+ ],
+ "judged_hash": "df85bda2b626aef3a90d78a3ff9b8940d5374a79799c7c8390162c56413c77c0",
+ "confidence": "high"}

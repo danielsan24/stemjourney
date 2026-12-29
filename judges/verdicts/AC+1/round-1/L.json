@@ -1,0 +1,67 @@
+{
+ "judge": "L",
+ "item": "AC+1",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Images viewed: dist/preview/AC+1/page-1.png to page-6.png, and experiments/AC+1/cad/out/preview/bar.png, handle.png, rack.png (the three as one side-by-side sheet).",
+  "L1/L2/L11: nothing is adapted. experiments/AC+1/spec.md declares licence_provenance: redesign-from-concept; its section 10 names CAND-245 (3B Scientific wave-machine manual, all rights reserved) with URL as 'cited only'. The same URL is in research/url_ledger.csv line 264 (HTTP 200, read) and research/candidates.jsonl CAND-245. No NOTICE.md adaptation row is therefore due. The A1 mini bed facts linked in cad/check_mesh.json are covered by the NOTICE.md Bambu Lab row (numeric facts only).",
+  "L3: the source could not be compared side by side (the manual itself is not among the inputs), so this rests on the files: its text is not quoted, spec.md section 10 and the cad/ac_plus_1.py docstring say no outside geometry or number, and the numbers are derived in model.py. The recorded concept of the source is a double-pendulum chain on bifilar thread; the bars, keyhole slits, racks and tape roll are parametric in the project's own CAD.",
+  "L4: a search of content/AC+1 and experiments/AC+1 (built CAD output excluded) finds no reference to quarantine. The repository-run part of L4 does not apply to an episode run.",
+  "L5/L6: printer names appear only in cad/print_notes.md (print, compatibility) and as 'A1 mini' in the print box on page 2; 3B Scientific appears only in spec.md section 10, with its URL. No company or product name in the title, card text, figures seen or file names; the roll of tape and the kitchen scale are drawn unbranded.",
+  "L7: pages 1 to 6 show no quotation, logo, mascot or outside picture. The figure generator content/AC+1/illustrations/make_figs.py draws from the project CAD through tools/cadfig.py; the SVGs hold no <image>, base64 data or @font-face, and the PDF has no embedded raster image.",
+  "L8: a card has no cast; the two people on page 3 and the one on page 5 are unnamed generic figures. design/STORY_BIBLE.md section 8 has the distinctiveness table, all rows DISTINCT with a reason, and dated provenance in 8.1.",
+  "L9: bar, handle and rack are built from primitives in experiments/AC+1/cad/ac_plus_1.py (build123d), the editable source kept with the episode; cad/print_notes.md 'Licence' states original design, Apache-2.0, and covers all three parts.",
+  "L10: repository-run item; LICENSE is Apache-2.0 and NOTICE.md exists with third-party rows. The PDF embeds subsets of Avenir Next, Arial and Menlo, which NOTICE.md discloses under 'Open point: fonts'."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "e1e06aacb43e3d793547109a4a1b534260b2fc624af53d0db2d3c59df78b7c06",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

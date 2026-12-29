@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "EM+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/EM+5/cad/out/preview/pad_frame.png, plate.png, and all six pages of dist/pdf-a4/EM+5.pdf rendered to PNG.",
+  "K5.1: success is a yes/no event the child can see. Page 5 table: tick 'swings over', dash 'hangs still', three tries each; page 6 shows and states both outcomes; page 2 gives the grown-up the distances (about 1 cm or less without a touch, about 2 cm or more with one).",
+  "expected.md: clear on the first go in 85 % of simulated homes, 99 % after the help rows; no swing without a touch in 99 %. Swing threshold 1.4 kV against 5.6 kV nominal after a touch and 0.13 kV without. Swing distance after a touch has a 5th percentile of 22-26 mm, about the two-finger stop of 20-34 mm, so a weakly charged pad fails first. This is a model, not a bench test, and spec section 11 says so.",
+  "Failing condition is declared: damp air (32 % first go, 66 % after help). Pages 1 and 2 say to choose a dry day, page 2 gives 'about 6 of 20' and a trial the day before that decides whether the day is dry enough.",
+  "K5.2, fit: nothing is pressed or clipped. The wrapped plate has 0.85 mm (front/back) and 5.85 mm (left/right) to the tape at the worst tolerance (assembly_checks.json), and a plate resting on tape still works (print_notes.md). Page 2 has a test fit the family can see (about 1 cm of frame at front and back, no rocking).",
+  "K5.2, materials: page 1 states the bottle check (smooth wall at least as tall as the frame's 10 cm side), tape at least 15 mm wide, one layer of toilet paper; the model still gives 74 % on the first go when the layers are not split.",
+  "K5.2, recovery: pages 4 and 6 cover no swing, swing that stops, swing without a touch or away from the plate, strip that sticks or tears, strip that moves all the time, layers that stay together, plate that rocks, cracks and lifted tape. Each starts from something the child sees. Missing: on page 6 the row 'never swings over' does not name a finger still on the foil at the lift.",
+  "Skill: page 5 step 9 draws touch, finger away, then lift as three panels; step 6 says hold only the knob; page 5 offers a two-person split and page 4 a grown-up for folding, cutting or taping. No rehearsal is needed by the child.",
+  "K5.3: 45 min session (spec section 5 adds up to 45 including 5 min tidy-up) plus 5 min grown-up set-up on the day is under the 60 min cap for 9-12; 20 + 10 min preparation on earlier days is stated on page 1.",
+  "tools/gate.py hash gave the same value before and after judging."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+5/story.md, page 6, 'The strip never swings over?': add a first check, 'Did you touch the foil on the pad and take your finger away before you lifted?'. Now it is only in the next row, whose symptom is 'one try, then no more'; a child who always lifts with the finger on is sent to rub more.",
+  "content/EM+5/story.md, page 6, same row: after 'stop one finger away instead of two' add 'in both tests', so the comparison stays fair at the shorter distance.",
+  "content/EM+5/story.md, page 5, step 7: say 'two fingers wide' (or 'about 3 cm'), since 'two fingers away' can be read as finger lengths; the picture shows the gap without a hand for scale."
+ ],
+ "judged_hash": "f766c35a1d89ed29d1689fec6d1aa619e8fc6f680c80bd8987b61e14bbd80943",
+ "confidence": "med"
+}

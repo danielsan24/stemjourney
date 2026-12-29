@@ -1,0 +1,30 @@
+{
+ "judge": "K",
+ "item": "MA+4",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: pages 1-6 of dist/pdf-a4/MA+4.pdf (rendered to PNG), an enlargement of page 4 steps 2-5, and experiments/MA+4/cad/out/preview/long_stick.png, cross_stick.png, deck.png. The existing build was used; it was not rebuilt.",
+  "K5.1 met: the effect is large and visible. Page 6 states success: 'The whole bridge comes down', about 8 cm to about 2 cm. expected.md rates it 'clear' (56.8 mm, ratio 20.1); model estimate, not bench-tested.",
+  "K3.1 reached (sensitive to alignment, with the needed knowledge not supplied at the step): the bridge depends on the notches. spec.md section 2 and expected.md give 0 % of homes standing with sticks without notches (cross sticks roll). Yet page 4 steps 2, 3 and 4 say only 'under' and 'over' for the four outer long sticks. They never say that the middle notch faces up for these sticks, how far to push, or that the outer cross stick must sit in the middle notch and the end notch must sit on the middle cross stick before the grown-up lowers it. 'The single notch faces up' is said only in step 1, for the inner pair.",
+  "The page 4 pictures do not supply it: in steps 2-4 the engaged notches are hidden by the cross sticks or a hand, and no label or inset shows a seated notch; only the unused end notches are visible.",
+  "Recovery is incomplete for that likely failure: page 4 covers wrong over/under, sticks upside down and only one stick in, but not a stick pushed too far or too short. The notch advice appears only on page 6, under 'The bridge rocks?', not for a bridge that falls. Nothing on page 4 covers the whole bridge falling at step 4 or 5.",
+  "Page 5 'The feet slide?': 'takes the pot off first, then lays a flat towel under the bridge'. The bridge is loose sticks held only by contact, so a towel cannot be laid under it without taking it apart; the row does not say to take it apart and rebuild on the towel.",
+  "Fits tolerate variation: ma_plus_4.py D_ROD 8.0 with NOTCH_CLEAR gives an 8.4 mm open notch, 0.10 mm play left with both parts 0.15 mm off; deck lip 2.0 mm loose. Page 2 gives a test fit and its recovery. Pot 250-500 ml with a 5-7 cm bottom matches the 50 and 65 mm rings; it may stand 19 mm off centre (print_notes.md).",
+  "The test is robust: the grown-up holds the four outer sticks, the child slides the cross stick out, all four are released together (pages 3, 5). A stuck cross stick (page 5) and a caught heap (page 6) have a symptom and a recovery.",
+  "K5.3 met: set-up 5 min, session 30 or 40 min and clean-up 5 min fit the 45 and 60 min caps; the 10 min trial build is the day before (pages 1-3).",
+  "Bands: for 6-8 the grown-up can do the pushing ('Tricky?', page 4); 9-12 rebuild and get a stated expected result (page 6). Both bands depend on the same missing seating instruction."
+ ],
+ "blocking_fixes": [
+  "content/MA+4/story.md, page 4, steps 2-4: say that every outer long stick goes in with its middle notch up, and is pushed until the outer cross stick sits in its middle notch and its end notch sits on the middle cross stick; the grown-up lowers only then. For example, step 2: 'Middle notch up. Push until the left cross stick sits in the middle notch.' Step 4: repeat 'middle notch up, cross sticks in the notches'.",
+  "content/MA+4/illustrations/make_figs.py (step-2.svg or step-3.svg), page 4: add a side-view inset or label that shows the outer long stick seated: middle notch under the left cross stick, end notch over the middle cross stick.",
+  "content/MA+4/story.md, page 4, recovery list: add a row for a bridge that falls or slips when lowered or let go: 'The bridge falls when you let go? A stick sits beside its notch. Lift the cross stick again and slide the long stick until both cross sticks sit in its notches.'",
+  "content/MA+4/story.md, page 5, row 'The feet slide?': make the recovery doable: 'The grown-up takes the pot off first, then the deck. Take the bridge apart, lay a flat towel on the table and build it again on the towel.'"
+ ],
+ "non_blocking": [
+  "Page 2, 'Try it once': say what to do if the bridge does not stand for one minute (check the notches, see the rows on page 4).",
+  "Page 6, 'The bridge rocks?': an outer stick lies under its outer cross stick, so 'Lift it and let it drop in' does not fit that contact; say to lift the cross stick and slide the long stick into place."
+ ],
+ "judged_hash": "cf332584207a6c4605466af6cebf5149c98ec3b37146a441b29742fd0459577c",
+ "confidence": "med"
+}

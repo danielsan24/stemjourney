@@ -1,0 +1,66 @@
+{
+ "judge": "L",
+ "item": "MA+4",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Images opened and viewed: dist/preview/MA+4/page-1.png, dist/preview/MA+4/page-2.png, dist/preview/MA+4/page-3.png, dist/preview/MA+4/page-4.png, dist/preview/MA+4/page-5.png, dist/preview/MA+4/page-6.png (page images of dist/pdf-a4/MA+4.pdf, which carry all 20 figures of the card); experiments/MA+4/cad/out/preview/long_stick.png, cross_stick.png, deck.png, deck_ring_side.png (viewed together on one contact sheet).",
+  "L1, L2, L11: spec.md section 11 declares redesign-from-concept from CAND-119. research/candidates.jsonl row CAND-119 has no URL and the licence note 'title only, no source page', which matches the spec's statement that only a kit-family title was known and that it is treated as all rights reserved. No adapted element was found, so no attribution line and no NOTICE.md row are due.",
+  "L3, L9: cad/ma_plus_4.py is a parametric build123d source (long stick, cross stick, deck) that takes the weave sizes from model.py; its header and print_notes.md 'Licence' state original design, Apache-2.0, no outside geometry and no outside number. It imports no outside mesh. The editable source sits beside the generated STL and 3MF. The over-and-under stick bridge is used as an idea only.",
+  "L3, L7: content/MA+4/illustrations/make_figs.py draws the figures from the project's own CAD with tools/cadfig.py; no <image>, data:image or @font-face in any SVG. Pages 1-6 show plain instruction figures and the project's own card layout; no quotation, character, mascot or reproduced sheet.",
+  "L4: no text file of the episode mentions quarantine; no quarantine folder exists in the tree.",
+  "L5, L6: the only product name in the card is 'A1 mini' in the page 2 Print box, a factual bed-size mention. Printer names otherwise appear in cad/print_notes.md and dist/print/MA+4/HOW_TO_PRINT.md (print and compatibility use). The A1 mini source URL is in cad/out/check_mesh.json and NOTICE.md. No brand in title, story text, figures or file names; spec.md section 11 names no kit maker.",
+  "L8: the card has no characters. design/STORY_BIBLE.md sections 8, 8.1 and 8.2 hold the distinctiveness table with every row DISTINCT and dated provenance; the cast named in premise.md (Mira, Teo, Pia, Coil, Ines) is covered.",
+  "L10 is a repository-run item; seen here: LICENSE is Apache-2.0 and NOTICE.md exists, lists third-party items and states its open points (fonts, printer profile licence)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "3c19ee17ffb08ec31a2faad6ec110d9c3bc021add2f952909f662af0ff253adb",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

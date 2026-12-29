@@ -1,0 +1,20 @@
+{"judge": "A", "item": "AC+1", "round": 2, "score": 4,
+ "evidence": [
+  "make cad and make cad-check run on the current files: bar x12 (140 x 14 x 2.4 mm), handle x2 (140 x 19 x 4.4), rack x2 (34 x 168 x 7.6) all ok=True; watertight, one body, no overhang island, no bridge; thinnest walls 1.8 / 2.45 / 1.6 mm (cad/check_mesh.json).",
+  "Own reading of cad/out/*.stl and *.3mf: STL and 3MF volumes agree for all three parts, all watertight, one body, flat on z = 0. Slit width measured on bar.stl: 0.35 mm at y 3.4, 0.85 at 5.4, 1.275 at 7.1, 1.75 at 9; hole 3.0 mm. This matches slit_w() in cad/ac_plus_1.py.",
+  "Caps: volume model 60.8 g / 2.0 h, tier light; cad/print_notes.md reports a slicer estimate of 53.1 g / 2.59 h. Both are under 72 g / 3.6 h, so no shrink pass is needed.",
+  "Fits: named parameters in cad/ac_plus_1.py (HOLE_D, SLIT_TOP, SLIT_END, SLOT_CLEAR, MID_HOLE_D). cad/print_notes.md 'Fits' gives class, nominal, -0.15/+0.15 and the adjustable feature. Rack slot 0.50 (0.35 to 0.65) is a free fit; holes have +1.5 and +2.0 mm on the thickest string. The tapered slit is self-adjusting; the coupon is referenced and a test fit replaces it because it has no string ladder.",
+  "The jam at +0.15 mm for a 0.7 mm string is 3.8 mm against a slit end at 3.2 mm, but only with SQUEEZE = 0.85, an assumed value. The opening at the slit end is then 0.45 mm, so a string that squeezes below 64 % of its thickness reaches the end. The test fit in spec.md section 6 catches this and offers a thicker string.",
+  "Printers: cad/print_notes.md names the stock PLA profile of all four reference printers and the A1 mini, matching print/compatibility.md (beds and profiles verified). It says openly that the CORE One+ and K3 were not sliced and that nothing was printed. No supports, no brim, stock settings.",
+  "A1 mini: native fit, tightest margin 6 mm (rack). Two plates in cad/out/bed_180mm/ (the A1 mini plates; there is no folder cad/out/a1mini/): 3MF contents checked, 12 bars + 2 handles + 2 racks, all inside 180 x 180, 6 mm apart, volumes equal to the current part meshes.",
+  "Viewed as images: cad/out/preview/bar.png, handle.png, rack.png; cad/out/bed_180mm/plate_1.svg and plate_2.svg (rendered to PNG in scratch).",
+  "No LW-PLA part: A5.4 does not apply. No 1- or 3-anchor is reached; the 4 is for the polish listed below."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/AC+1/cad/print_notes.md, 'Fits', row 'string in the slit': add that the jam heights assume a string squeezed to 85 % of its thickness (SQUEEZE), and that with a slit 0.15 mm wide of nominal a 0.7 mm string squeezed below about 64 % reaches the slit's end: then use a thicker string.",
+  "print/a1mini.md section 8: the five AC+1 rows still describe the prepared spec (25 bars, zig-zag channels, door hook, bottle loop). Add AC+1 to the sentence 'The rows of MS+3, FL+3 and AC+5 describe the prepared specs' and say it fits the 180 mm bed.",
+  "experiments/AC+1/cad/print_notes.md, episode total row: label 60.8 g / 2.0 h as the volume model in the row itself, since the card quotes the slicer figure of about 53 g / 2.6 h."
+ ],
+ "judged_hash": "f1485a8ad0dbbf06a64a397520ed95d1d68d539d853a50a9d2f6b820df4b73e2",
+ "confidence": "high"}

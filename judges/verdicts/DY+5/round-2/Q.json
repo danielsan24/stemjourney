@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "DY+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/DY+5/cad/out/preview/coat.png (the only part preview) and dist/preview/DY+5/page-1.png, dist/preview/DY+5/page-2.png, dist/preview/DY+5/page-3.png, dist/preview/DY+5/page-4.png, dist/preview/DY+5/page-5.png, dist/preview/DY+5/page-6.png; pages 1, 2, 4 and 5 also re-rendered from the PDF at higher resolution to check small details. The verdict is set on the page images.",
+  "Count: spec.md, parts.json and print_notes.md give one printed part, coat x1. page-1.png shows 'coat x1' in the What-you-need picture and text; page-4.png step 2, the step that uses it, shows '1 x coat'. No printed part is missing or invented.",
+  "Shape: coat.png (print orientation, open end up) shows a plain round cup, slightly wider than high, with a narrow flared hem at the open end and two small holes in the closed end. page-1.png, page-4.png (steps 2, 3, guesses), page-5.png (steps 8, 9) and page-6.png show the same silhouette and proportions, correctly turned over: hem down on the tray, closed end with snowflake on top. The snowflake is not visible in coat.png (it is on the hidden bed face); it is confirmed in dy_plus_5.py and features.json: six separate arms with small strokes, as drawn.",
+  "Air holes: page-2.png top view shows two round holes between arms, upper left and lower right. The CAD has them at (17.3, 10) and (-17.3, -10) in the print frame, which gives exactly these places after turning over; not mirrored. Both leaders end at the holes; page-1.png 'air hole x2' ends at a hole too.",
+  "page-2.png test-fit section: the 95 x 78 mm limit pot stands inside the 102 x 82 mm coat with a thin gap at the sides and top; 'air all round' points into the gap, 'hem flat' at the hem on the tray. This agrees with the CAD.",
+  "Order: page-4.png steps 1 to 3 (pots down, coat lowered over the pot, clock) and page-5.png steps 4 to 9 (wipe, pour, draw up, read, lift the coat straight up, second pot) are possible with this loose cover; nothing blocks a later step. Arrows go the right way, and the round close-up in step 2 shows the hem flat on the tray. Step 9 shows the coat standing off its pot, as step 8 says.",
+  "page-5.png step 7: 'read here' points at the top of the water, not at the black ring. page-6.png: the syringes stand at 10 and 2 ml as labelled; 'still air' points between coat and pot; page-6.png towel picture shows the wrapped pot and the coat correctly. page-3.png shows the pot held by the rim, matching its text.",
+  "Q5.5: make_figs.py draws the coat from the CAD function coat() itself, so a CAD change changes the pictures; design/style/assets.svg has no separate drawing of this part.",
+  "Why not 5: on page-5.png step 5 the tray is visible to its right corner but the coat, which step 4 says to leave on its pot, is not in the picture. The step itself does not use the coat and the text of step 4 is clear, so this is polish."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+5/illustrations/make_figs.py, step5() / pour(), page 5 step 5: show the coat still standing over its pot on the tray, clear of the jug, or crop the picture so that the empty right part of the tray is not seen.",
+  "content/DY+5/illustrations/make_figs.py, pour(), page 5 steps 5 and 9: the tipped pot looks opaque white and the hand covers most of the ice; draw it see-through as in steps 1 to 4, with the ice in sight at the bottom of the pot (step 9 without showing an amount)."
+ ],
+ "judged_hash": "e355b55bdf3913e4b68bbae1cff331a0001d35551b066682e6535b4b412c4032",
+ "pages_viewed": [
+  "dist/preview/DY+5/page-1.png",
+  "dist/preview/DY+5/page-2.png",
+  "dist/preview/DY+5/page-3.png",
+  "dist/preview/DY+5/page-4.png",
+  "dist/preview/DY+5/page-5.png",
+  "dist/preview/DY+5/page-6.png"
+ ],
+ "confidence": "high"
+}

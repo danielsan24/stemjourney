@@ -1,0 +1,122 @@
+{
+ "judge": "F",
+ "item": "AC+1",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/AC+1/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png. Also read story.md, spec.md, print_notes.md, parts.json, check_mesh.json (summary, bar and handle entries), ac_plus_1.py (geometry and assembly checks) and GUIDANCE section 7. experiments/AC+1/bom.md does not exist; the BOM was read on page 1 and in spec section 8.",
+  "F1: No flame in any step or preparation.",
+  "F2: No mains item in the experiment; printing is separate adult work before the day (pages 1 and 2).",
+  "F3: No heat source or warm step.",
+  "F4: No chemical, ingredient or cleaning product used.",
+  "F5: No laser or other light source.",
+  "F6: No mirror.",
+  "F7: Nothing that can grow.",
+  "F8: No balloon.",
+  "F9: Page 2: 'Printing is a grown-up job', ventilated room, children away from the running printer; plastic clearing and test fit are adult work right after printing. Plain PLA, no LW-PLA.",
+  "F10: No magnet in spec, BOM or CAD.",
+  "F11: No battery or cell.",
+  "F12: Nothing sealed or pressurised.",
+  "F13: Smallest long dimension of a printed part is 140 mm (parts.json, check_mesh.json). Roll at least 30 mm across; coins, beads, marbles excluded (page 3). Shed bits (slit towers, rack fins) are checked for before every session, binned at once; under-3 note names choking.",
+  "F14: Scissors are grown-up only (pages 1, 2, 4), string pre-cut the day before and scissors put away; no cutting hidden in a child step.",
+  "F15: Nothing is launched. Bars are 2.4 mm thick, about 3 g, with 3 mm rounded outer corners, turned by hand at most a quarter turn, below face height; distance from faces, no swinging, clear floor and keeping out from under the 50 to 120 g roll are stated on pages 3, 5 and 6. The strings form a closed loop through both handles.",
+  "F16: No water used.",
+  "F17: Pages 2-3: hazards (printing, sharp print ends, scissors, strings at neck/wrist/finger, falling roll, ladder near faces, standing on a chair, broken bits), 'You do', 'The child does', younger children, clean-up and disposal are all present.",
+  "F18: No food or mouth contact; the string tip is stiffened with tape.",
+  "F19: Sizes, loads, weights, tools, roles and stop conditions could all be checked in the inputs.",
+  "Strength and hold of the strings are model estimates (print_notes.md: 30 N pull gives at most 29.8 MPa; use load about 1.6 N), not bench-tested; the adult test fit, pull test and pre-session check cover this in each home."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+1/story.md, pages 3, 5 and 6: 'an arm's length from every face' is hard for the child to meet literally with 'Elbows against your sides' (page 5, step 5). Add to step 5, without removing the existing line: 'Hold the ladder in front of you, below your chin. Do not bend your face towards it.' The hazard itself is low (light, blunt, hand-turned bars held at chest height), so F15 passes.",
+  "content/AC+1/story.md, page 4, step 4: about 28 cm of string is left at each end before tying (print_notes.md, Assembly geometry 3). Add: 'The grown-up cuts the loose ends to about 2 cm and puts the scissors away.' This removes long loose ends near the hands and bars; page 2 now has the scissors put away before this step."
+ ],
+ "judged_hash": "e1e06aacb43e3d793547109a4a1b534260b2fc624af53d0db2d3c59df78b7c06",
+ "pages_viewed": [
+  "dist/preview/AC+1/page-1.png",
+  "dist/preview/AC+1/page-2.png",
+  "dist/preview/AC+1/page-3.png",
+  "dist/preview/AC+1/page-4.png",
+  "dist/preview/AC+1/page-5.png",
+  "dist/preview/AC+1/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}
