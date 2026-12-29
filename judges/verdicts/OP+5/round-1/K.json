@@ -1,0 +1,29 @@
+{
+ "judge": "K",
+ "item": "OP+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: all 6 pages of dist/pdf-a4/OP+5.pdf (rendered from the PDF; steps 7 and 8 on page 5 also enlarged), experiments/OP+5/cad/out/preview/drum.png and base.png. The PDF, meshes and previews already built from the current sources were read; they were not rebuilt.",
+  "K5.1 main effect: met on paper. Page 6 states and shows what success looks like (over the rim a smear; through the slits sharp balls, each going up and down on its spot). expected.md: works in 92 % of simulated homes under assumed, unmeasured inputs; the card says 'estimate, nobody has built it yet' (page 3). My geometry check from op_plus_5.py: with the eye 30 cm away and 10 cm above the rim, a slit shows the far wall from below the floor to 31.6 mm, so the whole strip (1.6 to 25.6 mm) is in view. Step 6 is right.",
+  "K3.1, step 7 (page 5) is sensitive to an eye height that is not given. At the step 6 position (30 cm away, 10 cm above the rim, 'Stay there') the line over the near rim meets the far wall at 39.3 mm; the strip ends at 25.6 mm, so no strip is visible over the rim. At 30 cm the eye must be about 15 cm above the rim to see the strip's top edge and about 21 to 23 cm to see all of it. Step 7 says only 'Look over the rim first', and its picture shows a head only a little higher than in step 8, with a flat line of sight that ends high in the drum. A child who follows it sees dark wall and slits, not the promised smear; 'If it doesn't work' (page 6) has no row for this.",
+  "K3.1, hidden preparation: page 2 has the grown-up copy the strip once and then try it by following steps 1 to 8, which colours, cuts and tapes that copy. The child's step 1 on page 4 needs an uncut, uncoloured strip. Nothing says to make two copies, and page 1 lists '1 sheet for the picture strip'. A family that follows the card has no fresh strip on the day.",
+  "Unstated skill: steps 6 and 8 and the 'You see everything twice?' row need the child to shut one eye and hold it shut for about 10 seconds. Some children of 6 to 8 cannot do that; no alternative (cover the eye with a hand) is given.",
+  "K5.2, what is anticipated well: turning clearance 0.40 mm, 0.25 to 0.55 mm with both parts 0.15 mm off, rim dip 2.4 mm at most against a 4 mm gap (print_notes.md, assembly_checks.json); a test fit with a visible pass mark (about 3 seconds, not touching the base) and a recovery (page 2); dark filament or a blackened outside; strip length to measure (14.4 cm, and the PDF strip measures 144 x 24 mm); the tab takes up strip length error; rows for part of the balls, jerks, grey, double image and climbing strip (page 6), and pop-up, rubbing and cracks (page 4).",
+  "K5.3: session 35 min (6-8) and 45 min (9-12) are inside the 45 and 60 minute caps; the plan in spec.md section 5 adds up to 35 min. Clean-up is one line (page 3)."
+ ],
+ "blocking_fixes": [
+  "content/OP+5/story.md, page 5, step 7, and content/OP+5/illustrations/step-7.svg (through make_figs.py): give the height for the look over the rim. Text, for example: 'Now go higher, about 20 cm above the rim, and look down over the rim until you see the paper strip. The grown-up turns the drum. What do you see?' Redraw the head clearly higher than in step 8, with the line of sight passing over the near rim down to the strip on the far wall. Keep the 30 cm distance.",
+  "content/OP+5/story.md, page 6, 'If it doesn't work': add a row, for example 'Over the rim you see no paper strip? Go higher and look down into the drum.'",
+  "content/OP+5/story.md, page 2, 'Copy the strip and try it', and page 1, 'Needed': ask for two copies of the strip, one for the grown-up's trial and one left uncoloured and uncut for the child; change page 1 to '2 sheets for the picture strip (one for the trial) and 1 more for 9-12'. Make the same change in experiments/OP+5/spec.md section 8.",
+  "content/OP+5/story.md, page 5, steps 6 and 8, and page 6, row 'You see everything twice?': add the alternative, for example 'Shut one eye, or cover it with your hand.'"
+ ],
+ "non_blocking": [
+  "Page 6, 'You see only a smear?' names one cause, looking over the rim. Add the second one: the drum turns too fast; let it slow down to one or two turns a second.",
+  "Page 4, step 3 names box 6 and box 7, but the numbers stand outside the cut line and are gone after step 2. Say 'the half with tab A' and 'the first box of the half with tab B', or have the numbers pencilled on the back.",
+  "Page 2, heading 'about 15 min': the trial includes colouring, cutting and taping a strip, and perhaps blackening a light drum. Say that a light drum takes longer.",
+  "Bench run still open (print_notes.md, 'Needs a human'): friction at the pin's tip, push speed and what a child needs to see are assumptions. In the model very gentle pushes work in only 13 % of homes and a rough pin in 78 %."
+ ],
+ "judged_hash": "9ec29bda335b61251fc1f75da1f474c070a4a93f1f626365631a30b7398a1ae9",
+ "confidence": "med"
+}

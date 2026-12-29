@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "CH+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/CH+2/cad/out/preview/base.png, experiments/CH+2/cad/out/preview/lid.png, experiments/CH+2/cad/out/preview/sieve_1.png, experiments/CH+2/cad/out/preview/sieve_3.png, experiments/CH+2/cad/out/preview/sieve_6.png; dist/preview/CH+2/page-1.png, dist/preview/CH+2/page-2.png, dist/preview/CH+2/page-3.png, dist/preview/CH+2/page-4.png, dist/preview/CH+2/page-5.png, dist/preview/CH+2/page-6.png. Every figure was also viewed as an enlarged crop of dist/pdf-a4/CH+2.pdf; the finding below is judged at A4 print scale (300 dpi crop) and on the page PNG.",
+  "Q3.1 (sets the score): page-4.png step 1 (step-1.svg) against preview/sieve_1.png. The floor of sieve 1 is drawn as an almost plain, light purple disc with faint pin-prick dots and a toothed back edge; the crossed bars and holes of the mesh cannot be made out at print scale, so it reads as a solid plate. Sieves 6 and 3 beside it show clear grids, and sieve 1 shows its bars on page-1.png (parts) and in steps 2 and 5. Step 1 asks the child to look at the sieves and their holes, so the feature missing from the picture is its subject. The 1 mm square below and the caption let an adult rescue it; on a 6-8 step any mismatch is blocking.",
+  "Q5.1: base, sieve 6, sieve 3, sieve 1 and lid, x1 each, agree in spec.md section 8, parts.json, the page-1.png list and the parts picture. Silhouettes, stepped foot, inner cone, front number, base height and lid ring match the five previews. No part is invented or left out.",
+  "Q5.3: page-4.png steps 2-4 and page-5.png steps 5-9. Tower A is base-6-3-1, tower B base-1-3-6, in agreement with text, record boxes and tower() in ch_plus_2.py. Sieves stand foot down, the lid is ring down when closed and ring up when laid on the tray; that is the use orientation, not confused with the print orientation. The emptied sieve in step 6 is turned with its open side to the bowl and its number turned with it. The order is possible: nothing is blocked or glued.",
+  "Q5.2: page-2.png 'foot sits inside' points at the foot of sieve 3 inside the wall of sieve 6, which agrees with NEST_DEEP and the cone in the CAD. page-1.png lid, base and bottle cap pointers land on their parts. page-4.png hole squares measure 6.04, 3.02 and 1.01 mm in the PDF.",
+  "page-6.png: answer levels match the two stacking orders; the cut in 'Why it works' shows bars of sieve 6 at the CAD spacing (about 6 mm gap, 2 mm high); the upturned lid as a dish and sieve 1 on the base match the previews.",
+  "Q5.5: the figures are drawn directly from the CAD solids by make_figs.py (P.cad, heights from tower()), so no hand-drawn part symbol in assets.svg can drift."
+ ],
+ "blocking_fixes": [
+  "content/CH+2/illustrations/make_figs.py step1() -> step-1.svg, page 4 step 1: draw the floor of sieve 1 with visible bars and holes at print scale, as sieve 1 already appears in parts.svg and step-2.svg (for example a steeper view angle, or draw the bar edges / fill the 1 mm openings dark), so that it no longer reads as a solid plate."
+ ],
+ "non_blocking": [
+  "content/CH+2/illustrations/adult-table.svg, page 3: the floor of sieve 1 has the same washed-out look; redraw it the same way. The 'bottle cap' label also covers the front edge of the lid; move it to the right or up.",
+  "content/CH+2/illustrations/step-2.svg, page 4: the chip names only '1 x base', though the three sieves also join the tower here; add them to the chip.",
+  "content/CH+2/illustrations/hero.svg, page 1: '3 sieves' has one pointer, to the green sieve numbered 3, and can be read as 'sieve 3'; point to all three sieves or use a bracket.",
+  "content/CH+2/illustrations/filter.svg, page 6: the unlabelled mug has the blue of sieve 6; use a colour that no printed part has, or label it 'mug'."
+ ],
+ "judged_hash": "7988c8744139f48f690828fdd3a87fcf4a0a15a08c7671d22d4b590aac76da7b",
+ "pages_viewed": [
+  "dist/preview/CH+2/page-1.png",
+  "dist/preview/CH+2/page-2.png",
+  "dist/preview/CH+2/page-3.png",
+  "dist/preview/CH+2/page-4.png",
+  "dist/preview/CH+2/page-5.png",
+  "dist/preview/CH+2/page-6.png"
+ ],
+ "confidence": "med"
+}

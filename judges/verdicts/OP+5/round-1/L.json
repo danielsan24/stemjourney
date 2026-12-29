@@ -1,0 +1,78 @@
+{
+ "judge": "L",
+ "item": "OP+5",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/OP+5/page-1.png to page-6.png and cad/out/preview/drum.png and base.png. Plain drum, base, ball strip, hands and a generic child's head; no logo, mascot, photo or outside artwork.",
+  "experiments/OP+5/cad/op_plus_5.py: both parts are built from cylinders, cones and boxes with named parameters; header 'Original design, Apache-2.0 ... no outside geometry'. The picture strip is computed by ball_z() and strip_svg() in the same file.",
+  "content/OP+5/illustrations/make_figs.py draws every figure from the CAD and own primitives; no embedded or linked image in the SVGs, no raster image in the PDF.",
+  "experiments/OP+5/spec.md section 10 and print_notes.md 'Licence': redesign from concept, CAND-078, title only, no URL and no kit contents; nothing copied.",
+  "Search of the episode and print pack for brand names, URLs, quarantine and the comparison-set catch-phrase and characters: only printer and slicer names in print and compatibility text, and page 2 'such as the A1 mini' in the print instructions.",
+  "content/OP+5/premise.md uses only the project's own cast, covered by STORY_BIBLE.md section 8.",
+  "Not verified: originality was judged from the files and their provenance notes, not by an outside image or model search."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "The PDF embeds macOS system font subsets (Avenir Next, Arial, Helvetica, Menlo): the project-wide point already disclosed in NOTICE.md 'Open point: fonts'; not specific to this card."
+ ],
+ "judged_hash": "9ec29bda335b61251fc1f75da1f474c070a4a93f1f626365631a30b7398a1ae9",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No adapted element. The concept (a zoetrope, a 19th-century device under its generic name) is redesigned; no inbound licence is relied on."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapted asset, so no attribution line is due; the A1 mini bed facts behind the 180 mm plate have their NOTICE.md row (numbers only)."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "spec.md section 10: CAND-078 is a title only, with no source page read; nothing to copy. No trace of outside text, art or geometry found."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No reference to a quarantined file in experiments/OP+5, content/OP+5 or the print pack. The repository-run part is not judged here."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Brand names only in spec.md section 7, print_notes.md, check_mesh.json and HOW_TO_PRINT.md; the card has only 'A1 mini' in its print text (page 2). File names are neutral."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "Printer and slicer mentions are factual compatibility notes; the bed fact carries its URL in check_mesh.json. The kit concept is mentioned without a name."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation, reproduced panel, instruction sheet or character on pages 1-6."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "STORY_BIBLE.md section 8 has the table, every row DISTINCT with a reason, and dated provenance (8.1). The card itself has no characters."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "drum and base are authored in op_plus_5.py from primitives; the per-part source is published and print_notes.md 'Licence' records original, Apache-2.0."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "LICENSE is Apache-2.0 and NOTICE.md exists with licence scope for third-party items. Full repository run not done here."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "No adapted asset to trace; CAND-078 resolves in research/candidates.jsonl as cited by spec.md."
+  }
+ ]
+}

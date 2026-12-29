@@ -1,0 +1,67 @@
+{
+ "judge": "L",
+ "item": "OP+4",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/OP+4/page-1.png to page-6.png (built from dist/pdf-a4/OP+4.pdf in this run) and the four part previews in experiments/OP+4/cad/out/preview/ (arrow_plate, cradle, phone_stand, stripe_plate; seen on one contact sheet). All drawings are plain project line art of the project's own parts; no logo, mascot, character, photo or third-party diagram. The PDF embeds no raster image.",
+  "L1, L2, L3, L11: experiments/OP+4/spec.md section 11 names CAND-462 (TeachEngineering, (c) 2007 Regents of the University of Colorado; Home Science Tools article, (c)) with both URLs, says neither licence is allowed and that no geometry, text, picture or number is taken. Both URLs are in research/url_ledger.csv (rows 769 and 766, status 200, read) and the candidate is in research/candidates.jsonl. Nothing is adapted, so no attribution line or NOTICE.md row is due; NOTICE.md covers concept-only sources in 'Third-party references that are citations only'. The sources themselves were not re-fetched by this judge.",
+  "L4: a search of experiments/OP+4 and content/OP+4 finds no reference to quarantine.",
+  "L5, L6: company and printer names appear only in cad/print_notes.md 'Printer compatibility', cad/check_mesh.json and cad/out/bed_180mm/plates.json (with the vendor's tech-specs URL), dist/print/OP+4/HOW_TO_PRINT.md, spec.md section 8 (print line) and, as 'the A1 mini', the Print part of the Grown-up check on page 2 (story.md, contract.json 'settings'). None in the title, a figure, a file name or the child's pages; nothing implies endorsement. Home items are generic ('a phone', 'a cereal box').",
+  "L7: no quotation from any source in story.md, premise.md, spec.md or the pages; the only quoted lines are the project's own questions and the cast's own lines.",
+  "L8: design/STORY_BIBLE.md section 8 has the table, every row DISTINCT with a reason; 8.1 has dated provenance, 8.2 the check against comparison-set row 1. The card shows no character; premise.md uses only the listed cast.",
+  "L9: cad/op_plus_4.py (build123d, parametric) states 'Original design, Apache-2.0 ... No outside geometry'; print_notes.md 'Licence' says the same. It imports the project's own camera, experiments/OP-1/cad/op_1.py, whose header and print notes also state original geometry (CAND-233, concept only). The source sits beside the mesh output folder and print_notes.md names both. The .3mf files hold only these parts and carry no third-party metadata.",
+  "Figures: content/OP+4/illustrations/make_figs.py draws every SVG from the project's CAD through tools/cadfig.py; no <image> element or base64 data in the SVGs.",
+  "L10: repository-run item; checked as far as the inputs allow: LICENSE is Apache-2.0, NOTICE.md exists and lists third-party items with their licence scope. The repository-only parts of L4 were not run."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "4eea7fceab604900ed50af80533cd5754a1dbe5e90d94200eeb079e6b1980448",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

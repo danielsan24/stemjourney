@@ -140,6 +140,45 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   disposal could be repeated; "Air leaks in." and "Up: flat." could be worded more clearly; `NOTICE.md` does not name
   `experiments/BI+2/cad/bi_plus_2.py` in the BOSL2 row; the BI+2 rows of `print/a1mini.md` still describe the dropped
   design; the Prusa and Creality profiles were not sliced; small drawing and print-note points in the other rows.
+- **Card CH+2** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The sorting is a model estimate; a first
+  build must show that the stack with the holes getting smaller downwards leaves one thing on each of its four levels in
+  50 slides, and that the 1 mm holes of sieve 1 come out open. Notes left open (none blocks;
+  `judges/verdicts/CH+2/round-2/`): the Prusa and Creality profiles were not sliced; the Fits table in
+  `experiments/CH+2/cad/print_notes.md` words the cone and the 0.60 mm clearance loosely and names no fix for closed
+  holes; page 2 gives no remedy for a tight foot and leaves the quarter turn out of the retry; page 5 has a floor line
+  with no actor, leaves chia seeds out of the "one level too low" row, and its step 7 picture shows only the stacking;
+  page 6 does not say where the water goes or tie the salt to the paper, has unnumbered paragraphs and no help for making
+  single drops; the "base" label on page 1 lies partly over sieve 6; the holes of sieve 3 look solid in two pictures.
+- **Card OP+5** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The effect is a model estimate; a first
+  build must show that the drum keeps turning on its pin for about 3 seconds after one brisk push without touching the
+  base, and that the balls are clearly seen to go up and down through the slits. Notes left open (none blocks;
+  `judges/verdicts/OP+5/round-2/`): on page 5 the arrows in the second guess picture run against the turning direction of
+  steps 7 and 8; "your brain joins them: the ball moves" and "sharp balls" on page 6 are too firm; the help row for a
+  jerky or stopping drum gives no target speed, and there is no way to judge the speed; no next step if the drum still
+  rubs; no easier way to colour or to put the strip in; no line for a seizure or a child who does not respond; page 2's
+  time does not allow for a traced strip; small drawing points on pages 4 and 5; the print notes do not say why the easy
+  base's play is above the free class or what coupon result means tight holes; Prusa and Creality profiles were not
+  sliced; `NOTICE.md` says every source candidate has a URL, and CAND-078 has none.
+- **Card OP+4** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The picture's size and visibility are
+  model estimates; a first build must show that in a dark room the arrow's picture is seen at 20, 40 and 60 cm, and that
+  about half as many stripes are counted at 40 cm as at 20 cm. Notes left open (none blocks;
+  `judges/verdicts/OP+4/round-2/`): no line says to smooth or replace the folded paper square after the try-out, to cover
+  bright gaps beside a slot cut too wide, or what to do with a loose camera; the table-edge warning does not name the
+  camera's rim; page 5 does not say that the child's seat or wheelchair stays when the floor is cleared, and gives no
+  easier way to count for a child who sees poorly; page 6 can be read as saying the lines land nearer the hole, names
+  light from behind as the only cause of grey paper, and draws the arrow upright without saying the view is from above;
+  the 0.80 mm cradle play is above the free-fit class (declared in `experiments/OP+4/cad/print_notes.md`), the stripe
+  plate's play in an L viewer is not given there, and `experiments/OP+4/cad/parts.json` lists the stand's 1.4 mm floor as
+  its load-path wall; the OP+4 rows of `print/a1mini.md` still describe the dropped lantern design; the Prusa CORE One+
+  and K3 profiles were not sliced; small drawing points on pages 1, 4 and 5.
+- **Card PL+5** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The turning is a model estimate; a first
+  build must show that the rotor turns on for at least 5 seconds after a gentle push, that the pointed backs go first in
+  the wind, and that the open place gives clearly more turns than behind a wall. Notes left open (none blocks;
+  `judges/verdicts/PL+5/round-2/`): the spin check names no cure for a blob on the nib or a fault in the rotor's seat;
+  the indoor walk gives no corridor length; the step 7 picture can suggest that the grown-up stands in the wind's way;
+  page 3 has no line for a child who sits or cannot walk quickly; the print notes' part hours and the handle's minimum
+  wall in `parts.json` need one basis; Prusa and Creality profiles were not sliced; small wording and drawing points in
+  the other rows.
 
 ## 3. Languages
 

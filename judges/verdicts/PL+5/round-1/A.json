@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "PL+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "make cad + make cad-check PL+5 (run by me): handle 50.0x50.0x161.0 mm and rotor 162.4x162.4x56.2 mm, both ok, watertight, one body; .stl and .3mf of each reloaded with equal size and volume. A5.1 met: parametric build123d source, settings, grams and hours in cad/print_notes.md.",
+  "Support-free confirmed on the mesh: steepest sloping face 45.7 deg (facet rounding of the 45 deg design); flat undersides only the 4 mm hub seat (z 41) and the four 4 mm cup corners (z 55), well under the 20 mm bridge limit.",
+  "Wall cap exceeded (A5.3 not met, A3.3 reached): cad/print_notes.md 'Mesh checks' states cups 0.87 mm (lower sides) and 1.02 mm (roof) against the 1.2 mm minimum, passed only with --minwall rotor=0.85; check_mesh.json wall p05 0.87 mm. My level sections give about 1.0-1.1 mm at z 10-28, also under 1.2. The reason is written (lighter rotor starts in less wind), but no alternative is offered: no 1.2 mm rotor file or setting. GUIDANCE 5.3 allows thinner skins for flight parts only, and this rotor is not one. The notes themselves say a 1.2 mm wall still turns on a walk in 93 % of simulated homes, and list the drop strength of the thin cups as untested.",
+  "A5.2: only one joint, rotor hanging on the nib; named parameters HOLE_R0, SEAT_R, NECK_R0, NECK_R1, TIP_R; free lean 11.1 deg nominal, 10.6 / 11.5 deg at the +-0.15 mm cases. No bought object, no press or slip fit, so the coupon and an adjustable feature have nothing to act on; the notes say so.",
+  "Caps: 54.1 g / 1.67 h by the volume model; print_notes.md and spec section 7 state 48.8 g / 2.8 h from a slicer. Both under 72 g / 3.6 h, tier light, no shrink pass needed.",
+  "Printers: print/compatibility.md has bed and stock PLA profile for each; print_notes.md names all five and says plainly that A1, P2S and A1 mini were sliced and Prusa and Creality were not. I did not re-run a slicer.",
+  "A1 mini: native fit, 8.8 mm margin per side for the rotor, 19 mm headroom for the handle, no brim; two plates in cad/out/bed_180mm (plate_1.3mf, plate_2.3mf) match the part meshes in size and volume.",
+  "Viewed as images: cad/out/preview/rotor.png, cad/out/preview/handle.png.",
+  "A5.4 does not apply: no LW-PLA."
+ ],
+ "blocking_fixes": [
+  "experiments/PL+5/cad/pl_plus_5.py, parameters WALL_CORNER and WALL_MIN_THROUGH: raise WALL_CORNER from 1.5 to about 2.1 mm so that every cup wall is at least 1.2 mm straight through, set WALL_MIN_THROUGH to 1.2, drop the rotor=0.85 minwall override, rebuild, update the model inputs, and replace the 'Wall deviation' item, sizes, grams and hours in cad/print_notes.md and spec.md sections 3, 7 and 8. (If the thin cups are kept instead, ship a second rotor file with 1.2 mm walls and name it in cad/print_notes.md 'Mesh checks' and 'Print quantities per file' as the alternative; that removes the missing alternative but leaves the cap exceeded.)"
+ ],
+ "non_blocking": [
+  "cad/print_notes.md 'Printer compatibility': slice the plate with the Prusa CORE One+ and Creality K3 profiles too, if available.",
+  "cad/check_mesh.json and out/bed_180mm/plates.json say \"sliced\": false while print_notes.md says the A1 mini plates were sliced; add a short note that the flag belongs to the volume model.",
+  "cad/print_notes.md, table: the handle is 161 mm tall on a 44 mm foot, printed without a brim; add one line on what to do if it comes loose (clean the plate, add the slicer's default brim)."
+ ],
+ "judged_hash": "a0c0d24cd68a422b7d1114e4f59cd48c8471d1d15f94b0ac81aae19420c6a935",
+ "confidence": "high"
+}

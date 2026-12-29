@@ -1,0 +1,27 @@
+{
+ "judge": "K",
+ "item": "OP+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: all six pages of dist/pdf-a4/OP+4.pdf, and cad/out/preview/arrow_plate.png, cradle.png, phone_stand.png, stripe_plate.png.",
+  "K5.1 met, on estimates only: page 2 declares the conditions (dark room with a usable test, 'with the phone covered, you cannot read this page'; full brightness; two minutes of waiting) and page 6 shows what success looks like (about 6, 3 and 2 stripes). expected.md rates 20 against 40 cm at 5.1 times the counting noise (clear); 40 against 60 cm is 1.7 (marginal), but the answer rests on 20 and 40 cm. The arrangement works in 91.8 % of simulated homes. Nothing was printed or bench-tested.",
+  "The effect is sensitive to stray light: expected.md gives 9.1 % with a lamp in the corridor and 0 % without the shield. The card declares both conditions, has a grown-up try-out the evening before (page 2) and gives recoveries on page 6 for 'no picture at all' and 'grey all over', so this is not hidden preparation.",
+  "K5.2 met apart from polish: the camera has 0.8 mm play in the cradle, the trough takes phones 7 to 14 mm thick, and the stripe plate has 0.55 mm play (0.40 at -0.15 mm) between the viewer's ribs (print_notes.md, assembly_checks.json). Pages 4 to 6 give a visible sign and an action for a slipping stripe plate, bars on their side, phone sliding or too straight, blurred stripes, no picture, grey paper, a cut-off end, the wrong lid and a count one off.",
+  "Eye position, own calculation from the CAD numbers (46 mm opening, 77 mm from paper to rim, eye 300 mm from the paper): at 20 cm an eye more than about 4.5 cm to one side loses one end of the picture. With the assumed ranges for stand offset and cradle turn the picture always fits (100 % in expected.md), so an eye off centre is the likelier cause of a cut-off end. Page 6 names only the stand; sliding it still brings the end back, so the recovery is usable but not the simplest.",
+  "Page 4 step 3 says push 'until it stops'. The paper hides the tube and the stripe plate has only 0.55 mm play, so a viewer caught on the plate's edge also stops. The finished picture with a tick, the two-finger hint and 'The grown-up does it' help, but this sign is not named.",
+  "Page 6, 9-12: 'cm x stripes about 120 every time'. The 5 to 95 % counts in expected.md (2.5 to 4 at 40 cm, 1.5 to 3 at 60 cm) give products of 100 to 160 and 90 to 180.",
+  "K5.3 met on the stated times: 25 min (6-8) and 40 min (9-12), 5 min clean-up, 20 min of preparation the day before; the sessions are under the 45 and 60 min caps of design/GUIDANCE.md section 1.",
+  "Bands: for 6-8 the grown-up reads aloud, repeats the guess in the dark and writes the numbers; counting part stripes is explained with a picture (page 5 step 8). 9-12 adds one prediction and a multiplication."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/OP+4 page 6, 'If it doesn't work', 'One end of the picture is cut off?': put first 'Move your head until your eye is straight behind the middle of the camera.' Then keep the line about sliding the stand.",
+  "content/OP+4 page 4, help list under the steps: add 'The viewer stops too early? It sits on the edge of the stripe plate. Lift it off, put the plate back in the middle and push again.'",
+  "content/OP+4 page 6, '9-12: go further': replace 'about 120 every time' with a stated spread, for example 'about 120, often between 90 and 180: one stripe more or less changes it a lot at 60 cm'.",
+  "content/OP+4 page 6, 'Your number is one more or one less than ours?': add 'Not about half? Count again at 20 and at 40 cm.'",
+  "content/OP+4 page 3, 'Take the camera apart': say how, as spec.md section 5 does: tape off the shield's legs, shield up, camera out of the cradle, viewer off, stripe plate out."
+ ],
+ "judged_hash": "4eea7fceab604900ed50af80533cd5754a1dbe5e90d94200eeb079e6b1980448",
+ "confidence": "med"
+}

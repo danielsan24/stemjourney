@@ -1,0 +1,68 @@
+{
+ "judge": "L",
+ "item": "PL+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Independence note: a repository text search for CAND-359 printed one truncated evidence line about L3 from judges/verdicts/PL+5/round-1/L.json. I did not open that file and did not use the line; every item below was checked on the inputs.",
+  "Viewed as images: dist/preview/PL+5/page-1.png to page-6.png; experiments/PL+5/cad/out/preview/rotor.png and handle.png. No logo, brand, character of another publisher or reproduced panel on any of them.",
+  "L1/L2/L11: no element is adapted. spec.md front matter says licence_provenance: redesign-from-concept; section 10 names both sources of CAND-359 with URL and 'all rights reserved'. Both URLs are in research/url_ledger.csv (howtosmile.org line 527, meteored.com.ar line 513; HTTP 200, read), so provenance resolves and no NOTICE.md adaptation row is due.",
+  "L3: spec.md section 10, print_notes.md Licence and the pl_plus_5.py header all say no geometry, text or images copied. The design (one-piece printed rotor with four-sided pyramid cups, hand-held turned handle with guard disc) differs from the foil-muffin-cup and cardboard-cross concept recorded in experiments/triage.md and selection.md. Limit: I did not open the source pages, so absence of paraphrase rests on the recorded provenance and the visible difference in design.",
+  "L4: a search of experiments/PL+5 and content/PL+5 (md, py, json, svg) finds no reference to a quarantined file. Repository-run part not applicable.",
+  "L5/L6: Bambu Lab, Prusa, Creality and OrcaSlicer appear only in print_notes.md, spec.md section 7, mesh/plate data and HOW_TO_PRINT.md, as compatibility facts; the card has only 'The A1 mini has a 180 mm bed' in the Print part of the Grown-up check (page 2). None in title, child text, figures or file names; no endorsement implied.",
+  "L7: no quotation from an outside work in story.md, pages 1-6. Figures come from content/PL+5/illustrations/make_figs.py, which draws from the project's own CAD through tools/cadfig.py; no embedded image, base64 or font in the SVGs.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table with every row DISTINCT, reasons and dated provenance. The card itself has no characters.",
+  "L9: rotor and handle are built from primitives, lofts and a revolve in experiments/PL+5/cad/pl_plus_5.py (build123d, named parameters, Apache-2.0 header); no mesh or outside geometry is imported. The editable source sits in the published cad folder, and HOW_TO_PRINT.md points to it.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md exists with scope statements; the rest is the repository run."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "927a10b088ee65feb8fc0c97a16748f2a86ec946071128c51e31c6eba504d730",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

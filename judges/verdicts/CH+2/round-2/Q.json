@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "CH+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/CH+2/cad/out/preview/base.png, lid.png, sieve_1.png, sieve_3.png, sieve_6.png; dist/preview/CH+2/page-1.png to page-6.png at page scale; and every figure cropped from dist/pdf-a4/CH+2.pdf at higher resolution to check line ends and hidden edges.",
+  "Q5.1 count: spec section 8, parts.json and the page-1 list agree: base x1, sieve 6 x1, sieve 3 x1, sieve 1 x1, lid x1. The parts picture on page-1.png shows exactly these five. page-4.png step 2 carries '1 x base' and '3 x sieve', step 3 '1 x lid'. No invented or missing printed part.",
+  "Q5.1 shape: page-1.png parts picture against base.png (plain open dish), lid.png (flange with a narrower ring, shown ring up) and sieve_6/3/1.png (two crossed bar layers, inside cone, narrower foot, raised number on the front): silhouettes, proportions and hole density match.",
+  "Q5.2: page-1.png hero, the lines from 'lid', '3 sieves' (three lines), 'base' and 'bottle cap' end on those objects. page-2.png close-up 'foot sits inside' ends on the green foot inside the blue wall of sieve 6, as the CAD joint is built (foot 5.7 mm deep, cone on the rim).",
+  "page-4.png step 1: 'one hole, real size' squares measure 6.0, 3.0 and 1.0 mm on the A4 page, equal to HOLES in ch_plus_2.py. The round close-up of sieve 1 has square holes slightly narrower than the bars, as in the top view of sieve_1.png (1.0 against 1.2 mm).",
+  "Q5.3: tower A is base, 6, 3, 1 on page-1.png, page-2.png and page-4.png steps 2 to 4 and page-5.png step 5; tower B is base, 1, 3, 6 on page-5.png steps 7 to 9. The order is feasible: all sieves share one outside, each foot drops into the part below, and the lid is turned smooth side up with its ring down in step 3.",
+  "page-4.png step 4 and page-5.png step 8: one hand on the lid, one at the base, tower on the tray, two-way arrow, as the text says. page-5.png steps 5 and 9: the lower part is held and the top sieve lifts straight up. Step 6: sieve 1 is tipped with its open rim towards the bowl and its foot by the hand.",
+  "page-5.png record chart and page-6.png answer picture use the same colours, numbers and top-to-bottom order as the two towers. page-6.png 'Why it works' section: the bean is wider than the 6 mm gap, lentil, chia seeds and salt pass; 'too wide: stays' points at the bean.",
+  "page-6.png 9-12 pictures: sieve 1 sits on the base with the paper corners above the rim; the lid is upturned, ring up, with drops inside the ring, matching lid.png.",
+  "Q5.5: the card's parts are drawn by content/CH+2/illustrations/make_figs.py directly from the solids and tower heights of ch_plus_2.py, so a CAD change reaches the figures; they are not separate drawings in design/style/assets.svg.",
+  "Why 4 and not 5: small polish remains (see non_blocking); none of it would mislead a reader building or using the parts."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "page 5, content/CH+2/illustrations/step-7.svg: the text has three actions (stack, put in the mix, lid on) but the picture shows only the stacking with an empty sieve 6. Add a small '1 x lid' chip or an inset of the filled sieve 6 with the lid coming down, as in step 3.",
+  "page 1, content/CH+2/illustrations/hero.svg: the 'base' label box lies partly over sieve 6; its line ends correctly on the base. Move the box down, level with the base.",
+  "page 4 step-1.svg and page 3 adult-table.svg: the holes of sieve 3 look solid dark while those on page 1 are see-through; let the tray show through as it does in sieve 6 on step 1."
+ ],
+ "judged_hash": "0624b90afcd12d94665799c39b3a49d043684c2cebcdab707103d3a325302533",
+ "pages_viewed": [
+  "dist/preview/CH+2/page-1.png",
+  "dist/preview/CH+2/page-2.png",
+  "dist/preview/CH+2/page-3.png",
+  "dist/preview/CH+2/page-4.png",
+  "dist/preview/CH+2/page-5.png",
+  "dist/preview/CH+2/page-6.png"
+ ],
+ "confidence": "high"
+}

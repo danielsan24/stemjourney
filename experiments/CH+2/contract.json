@@ -1,0 +1,826 @@
+{
+ "item": "CH+2",
+ "title": "The Sieve Tower",
+ "station": null,
+ "concept": "A stack of sieves sorts a mix by size in one go only when the holes get smaller from top to bottom, because each sieve stops the bits that are too wide for its holes.",
+ "variable": "the order of the same three sieves: tower A has 1 on top, tower B has 6 on top; the mix and the 50 slides stay the same",
+ "explorers_question": "Same three sieves, two towers. Which one sorts the mix in one go?",
+ "answer": {
+  "statement": "Tower B, with the widest holes on top. Beans, lentils, chia seeds and salt each stop on their own level. In tower A only the salt falls through, and the other three stay together on the top sieve.",
+  "tokens": [
+   "(?i)\\btower B (sorts|sorted|wins|is the one)\\b",
+   "(?i)\\b(each|every) (level|sieve) (holds|has|stops|stopped|keeps) (just |only )?one thing\\b",
+   "(?i)\\bbeans, lentils and chia( seeds)? (stay|stayed|are|lie) together\\b",
+   "(?i)\\bwidest holes on top\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\btoo wide for (its|the|their) holes\\b",
+   "(?i)\\bnever reach(es)? the (other|next|lower)\\b",
+   "(?i)\\bwidest bits that are left\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "empty parts; the two closed towers with their numbers; the mixed bowl; the mix on the top sieve before the lid goes on; open levels with a '?' in them and empty boxes to draw in. Never what lies on which level after the sliding. The Grown-up check gives the numbers of filled levels to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "Tower A, 1 on top. Its small holes let almost nothing escape.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)let almost nothing escape"
+  },
+  {
+   "guess": "Tower B, 6 on top. The big holes let most things start their way down.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)start their way down"
+  },
+  {
+   "guess": "No difference. They are the same three sieves.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)No difference\\. They are the same three sieves"
+  }
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "name": "base",
+   "qty": 1,
+   "role": "stands under the tower and catches what falls through every sieve",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "sieve_6",
+   "name": "sieve 6",
+   "qty": 1,
+   "role": "sieve with holes 6 mm wide",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "sieve_3",
+   "name": "sieve 3",
+   "qty": 1,
+   "role": "sieve with holes 3 mm wide",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "sieve_1",
+   "name": "sieve 1",
+   "qty": 1,
+   "role": "sieve with holes 1 mm wide",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "lid",
+   "name": "lid",
+   "qty": 1,
+   "role": "closes the tower; upside down, a dish for drops of salt water (9–12)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "large dried beans, each wider than a pencil (kidney, borlotti)",
+    "qty": "15"
+   },
+   {
+    "item": "small red split lentils",
+    "qty": "1 level bottle cap"
+   },
+   {
+    "item": "chia seeds",
+    "qty": "1 level bottle cap"
+   },
+   {
+    "item": "fine table salt",
+    "qty": "1 level bottle cap"
+   },
+   {
+    "item": "screw cap of a plastic drink bottle, not a wide milk bottle cap",
+    "qty": "1, to measure with"
+   },
+   {
+    "item": "baking tray with a rim",
+    "qty": "1"
+   },
+   {
+    "item": "bowl",
+    "qty": "1"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "marker",
+    "why": "to go over the numbers on the sieves if they are hard to see"
+   },
+   {
+    "item": "tap water, 30 ml",
+    "why": "9–12: go further"
+   },
+   {
+    "item": "fine table salt, half a bottle cap",
+    "why": "9–12: go further"
+   },
+   {
+    "item": "mug",
+    "why": "9–12: to mix the salt water in"
+   },
+   {
+    "item": "syringe, 10 ml, never had a needle",
+    "why": "9–12: to measure the water and to let the drops fall"
+   },
+   {
+    "item": "paper towel, one sheet",
+    "why": "9–12: the finest filter"
+   },
+   {
+    "item": "phone with a torch",
+    "why": "9–12: to see a thin layer of salt on the lid"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "levels_with_a_pile_tower_A",
+   "what": "levels of tower A (three sieves and the base) that hold a pile after sliding",
+   "unit": "levels",
+   "tolerance": 0,
+   "booklet_regex": "(?i)tower A fills (\\d) levels",
+   "page": 2
+  },
+  {
+   "id": "levels_with_a_pile_tower_B",
+   "what": "the same for tower B",
+   "unit": "levels",
+   "tolerance": 0,
+   "booklet_regex": "(?i)tower B fills (\\d) levels",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "Tower B is still mixed, or there is salt on sieve 1 in either tower.",
+   "recovery": "Some bits have not met a hole yet. The grown-up stacks the tower again in the same order and puts the lid on. Turn the whole tower a quarter turn on the tray, so that the upper bars lie along the slide. Then slide it 50 times more, quickly.",
+   "fix_regex": "(?i)slide[\\s*]+it[\\s*]+50[\\s*]+times[\\s*]+more"
+  },
+  {
+   "symptom": "Beans or lentils are one level too low.",
+   "recovery": "They are too small for this tower. A few do not matter. Many? Look at what stopped where, and use bigger ones next time.",
+   "fix_regex": "(?i)use[\\s*]+bigger[\\s*]+ones[\\s*]+next[\\s*]+time"
+  },
+  {
+   "symptom": "Bits are stuck in the holes.",
+   "recovery": "Bits stuck in the holes? The grown-up turns the empty sieve over above the tray and taps it.",
+   "fix_regex": "(?i)The[\\s*]+grown-up[\\s*]+turns[\\s*]+the[\\s*]+empty[\\s*]+sieve[\\s*]+over[\\s*]+above[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+taps[\\s*]+it\\."
+  },
+  {
+   "symptom": "The salt sticks together and stays on top.",
+   "recovery": "It is damp. The grown-up dries the parts and takes dry salt from a new pack.",
+   "fix_regex": "(?i)dry[\\s*]+salt[\\s*]+from[\\s*]+a[\\s*]+new[\\s*]+pack"
+  },
+  {
+   "symptom": "A part does not drop in, or sits crooked.",
+   "recovery": "A bit lies on the rim, or a string of plastic. The grown-up wipes the rim. Still crooked? That part is printed again before the next session.",
+   "fix_regex": "(?i)The[\\s*]+grown-up[\\s*]+wipes[\\s*]+the[\\s*]+rim"
+  },
+  {
+   "symptom": "9–12: no salt on the lid the next day.",
+   "recovery": "A drop is still wet: wait one more day. Dry, but nothing to see? Shine the phone torch from the side.",
+   "fix_regex": "(?i)wait[\\s*]+one[\\s*]+more[\\s*]+day"
+  },
+  {
+   "symptom": "9–12: water stays in the sieve.",
+   "recovery": "Water can hang in 1 mm holes. Lift sieve 1 a little and tap it gently on the rim of the base.",
+   "fix_regex": "(?i)tap[\\s*]+it[\\s*]+gently[\\s*]+on[\\s*]+the[\\s*]+rim[\\s*]+of[\\s*]+the[\\s*]+base"
+  },
+  {
+   "symptom": "9–12: the paper towel tears.",
+   "recovery": "Lay a new piece flat on the sieve and pour slowly. Do not press on it.",
+   "fix_regex": "(?i)Lay[\\s*]+a[\\s*]+new[\\s*]+piece[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+sieve"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: 15 large dried beans, each wider than a pencil, such as kidney or borlotti beans; 1 level bottle cap each of small red split lentils, chia seeds and fine table salt; the screw cap of a plastic drink bottle, not a wide milk bottle cap; a baking tray with a rim; a bowl; a pencil.",
+   "regex": "(?i)Needed:[\\s*]+15[\\s*]+large[\\s*]+dried[\\s*]+beans,[\\s*]+each[\\s*]+wider[\\s*]+than[\\s*]+a[\\s*]+pencil,[\\s*]+such[\\s*]+as[\\s*]+kidney[\\s*]+or[\\s*]+borlotti[\\s*]+beans;[\\s*]+1[\\s*]+level[\\s*]+bottle[\\s*]+cap[\\s*]+each[\\s*]+of[\\s*]+small[\\s*]+red[\\s*]+split[\\s*]+lentils,[\\s*]+chia[\\s*]+seeds[\\s*]+and[\\s*]+fine[\\s*]+table[\\s*]+salt;[\\s*]+the[\\s*]+screw[\\s*]+cap[\\s*]+of[\\s*]+a[\\s*]+plastic[\\s*]+drink[\\s*]+bottle,[\\s*]+not[\\s*]+a[\\s*]+wide[\\s*]+milk[\\s*]+bottle[\\s*]+cap;[\\s*]+a[\\s*]+baking[\\s*]+tray[\\s*]+with[\\s*]+a[\\s*]+rim;[\\s*]+a[\\s*]+bowl;[\\s*]+a[\\s*]+pencil\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a marker, for the numbers on the sieves. 9–12: 30 ml of tap water, half a bottle cap of fine table salt, a mug, a clean 10 ml syringe that never had a needle, a sheet of paper towel, a phone with a torch.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+marker,[\\s*]+for[\\s*]+the[\\s*]+numbers[\\s*]+on[\\s*]+the[\\s*]+sieves\\.[\\s*]+9–12:[\\s*]+30[\\s*]+ml[\\s*]+of[\\s*]+tap[\\s*]+water,[\\s*]+half[\\s*]+a[\\s*]+bottle[\\s*]+cap[\\s*]+of[\\s*]+fine[\\s*]+table[\\s*]+salt,[\\s*]+a[\\s*]+mug,[\\s*]+a[\\s*]+clean[\\s*]+10[\\s*]+ml[\\s*]+syringe[\\s*]+that[\\s*]+never[\\s*]+had[\\s*]+a[\\s*]+needle,[\\s*]+a[\\s*]+sheet[\\s*]+of[\\s*]+paper[\\s*]+towel,[\\s*]+a[\\s*]+phone[\\s*]+with[\\s*]+a[\\s*]+torch\\.",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download CH-plus-2-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (two plates).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+CH-plus-2-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(two[\\s*]+plates\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA in any colour but white, so the salt shows. Your slicer's standard 0.20 mm profile, no supports, no brim. Leave the parts as they lie on the plate.",
+   "regex": "(?i)Ordinary[\\s*]+PLA[\\s*]+in[\\s*]+any[\\s*]+colour[\\s*]+but[\\s*]+white,[\\s*]+so[\\s*]+the[\\s*]+salt[\\s*]+shows\\.[\\s*]+Your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+parts[\\s*]+as[\\s*]+they[\\s*]+lie[\\s*]+on[\\s*]+the[\\s*]+plate\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: stack the base, the three sieves in any order, and the lid. Each part drops in, sits flat and lifts off easily.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stack[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+three[\\s*]+sieves[\\s*]+in[\\s*]+any[\\s*]+order,[\\s*]+and[\\s*]+the[\\s*]+lid\\.[\\s*]+Each[\\s*]+part[\\s*]+drops[\\s*]+in,[\\s*]+sits[\\s*]+flat[\\s*]+and[\\s*]+lifts[\\s*]+off[\\s*]+easily\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "hole_check",
+   "page": 2,
+   "text": "Hold sieve 1 up to a window. A few closed holes do not matter. Is a whole patch closed? Print that sieve again.",
+   "regex": "(?i)Hold[\\s*]+sieve[\\s*]+1[\\s*]+up[\\s*]+to[\\s*]+a[\\s*]+window\\.[\\s*]+A[\\s*]+few[\\s*]+closed[\\s*]+holes[\\s*]+do[\\s*]+not[\\s*]+matter\\.[\\s*]+Is[\\s*]+a[\\s*]+whole[\\s*]+patch[\\s*]+closed\\?[\\s*]+Print[\\s*]+that[\\s*]+sieve[\\s*]+again\\.",
+   "why": "K"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, try it over the tray: the 15 beans on sieve 6, 1 level bottle cap of lentils on sieve 3, 1 level bottle cap of chia seeds on sieve 1. Level means full and flat on top. Slide each sieve a little, then lift it. Many bits left on the tray? They are too small: buy bigger ones. Keep the good ones for the session, out of the child's reach.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+it[\\s*]+over[\\s*]+the[\\s*]+tray:[\\s*]+the[\\s*]+15[\\s*]+beans[\\s*]+on[\\s*]+sieve[\\s*]+6,[\\s*]+1[\\s*]+level[\\s*]+bottle[\\s*]+cap[\\s*]+of[\\s*]+lentils[\\s*]+on[\\s*]+sieve[\\s*]+3,[\\s*]+1[\\s*]+level[\\s*]+bottle[\\s*]+cap[\\s*]+of[\\s*]+chia[\\s*]+seeds[\\s*]+on[\\s*]+sieve[\\s*]+1\\.[\\s*]+Level[\\s*]+means[\\s*]+full[\\s*]+and[\\s*]+flat[\\s*]+on[\\s*]+top\\.[\\s*]+Slide[\\s*]+each[\\s*]+sieve[\\s*]+a[\\s*]+little,[\\s*]+then[\\s*]+lift[\\s*]+it\\.[\\s*]+Many[\\s*]+bits[\\s*]+left[\\s*]+on[\\s*]+the[\\s*]+tray\\?[\\s*]+They[\\s*]+are[\\s*]+too[\\s*]+small:[\\s*]+buy[\\s*]+bigger[\\s*]+ones\\.[\\s*]+Keep[\\s*]+the[\\s*]+good[\\s*]+ones[\\s*]+for[\\s*]+the[\\s*]+session,[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+child's[\\s*]+reach\\.",
+   "why": "K"
+  },
+  {
+   "id": "allergy",
+   "page": 2,
+   "text": "Ask first: is anybody allergic to beans, lentils or chia seeds? Leave that one out. Tower B then fills 3 levels, not 4.",
+   "regex": "(?i)Ask[\\s*]+first:[\\s*]+is[\\s*]+anybody[\\s*]+allergic[\\s*]+to[\\s*]+beans,[\\s*]+lentils[\\s*]+or[\\s*]+chia[\\s*]+seeds\\?[\\s*]+Leave[\\s*]+that[\\s*]+one[\\s*]+out\\.[\\s*]+Tower[\\s*]+B[\\s*]+then[\\s*]+fills[\\s*]+3[\\s*]+levels,[\\s*]+not[\\s*]+4\\.",
+   "why": "F"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): tower A fills 2 levels, tower B fills 4 levels. In tower A only the salt falls through. A few stray bits on a wrong level are normal.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+tower[\\s*]+A[\\s*]+fills[\\s*]+2[\\s*]+levels,[\\s*]+tower[\\s*]+B[\\s*]+fills[\\s*]+4[\\s*]+levels\\.[\\s*]+In[\\s*]+tower[\\s*]+A[\\s*]+only[\\s*]+the[\\s*]+salt[\\s*]+falls[\\s*]+through\\.[\\s*]+A[\\s*]+few[\\s*]+stray[\\s*]+bits[\\s*]+on[\\s*]+a[\\s*]+wrong[\\s*]+level[\\s*]+are[\\s*]+normal\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "first_go",
+   "page": 2,
+   "text": "In most simulated homes (a computer estimate, not a real test) this works the first time. Not sorted yet? Stack the tower again in the same order, lid on, and slide it 50 times more.",
+   "regex": "(?i)In[\\s*]+most[\\s*]+simulated[\\s*]+homes[\\s*]+\\(a[\\s*]+computer[\\s*]+estimate,[\\s*]+not[\\s*]+a[\\s*]+real[\\s*]+test\\)[\\s*]+this[\\s*]+works[\\s*]+the[\\s*]+first[\\s*]+time\\.[\\s*]+Not[\\s*]+sorted[\\s*]+yet\\?[\\s*]+Stack[\\s*]+the[\\s*]+tower[\\s*]+again[\\s*]+in[\\s*]+the[\\s*]+same[\\s*]+order,[\\s*]+lid[\\s*]+on,[\\s*]+and[\\s*]+slide[\\s*]+it[\\s*]+50[\\s*]+times[\\s*]+more\\.",
+   "why": "K"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: put the tray on a steady table. Put the bowl, the bottle cap and the five parts on it. Keep the packets out of the child's reach.",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table\\.[\\s*]+Put[\\s*]+the[\\s*]+bowl,[\\s*]+the[\\s*]+bottle[\\s*]+cap[\\s*]+and[\\s*]+the[\\s*]+five[\\s*]+parts[\\s*]+on[\\s*]+it\\.[\\s*]+Keep[\\s*]+the[\\s*]+packets[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+child's[\\s*]+reach\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, check, measure and put in the mix, open the tower, empty the sieves and clear up. The child does: guesses, stacks the empty parts, slides the closed tower, looks, names and writes; for 9–12, also fills the syringe, pours and drips the salt water.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+measure[\\s*]+and[\\s*]+put[\\s*]+in[\\s*]+the[\\s*]+mix,[\\s*]+open[\\s*]+the[\\s*]+tower,[\\s*]+empty[\\s*]+the[\\s*]+sieves[\\s*]+and[\\s*]+clear[\\s*]+up\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+guesses,[\\s*]+stacks[\\s*]+the[\\s*]+empty[\\s*]+parts,[\\s*]+slides[\\s*]+the[\\s*]+closed[\\s*]+tower,[\\s*]+looks,[\\s*]+names[\\s*]+and[\\s*]+writes;[\\s*]+for[\\s*]+9–12,[\\s*]+also[\\s*]+fills[\\s*]+the[\\s*]+syringe,[\\s*]+pours[\\s*]+and[\\s*]+drips[\\s*]+the[\\s*]+salt[\\s*]+water\\.",
+   "why": "F17"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "text": "Beans, lentils, chia seeds and the bottle cap are small: they can choke, or get stuck in a nose or an ear. Only the grown-up handles them. The lid stays on until the grown-up opens the tower.",
+   "regex": "(?i)Beans,[\\s*]+lentils,[\\s*]+chia[\\s*]+seeds[\\s*]+and[\\s*]+the[\\s*]+bottle[\\s*]+cap[\\s*]+are[\\s*]+small:[\\s*]+they[\\s*]+can[\\s*]+choke,[\\s*]+or[\\s*]+get[\\s*]+stuck[\\s*]+in[\\s*]+a[\\s*]+nose[\\s*]+or[\\s*]+an[\\s*]+ear\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+handles[\\s*]+them\\.[\\s*]+The[\\s*]+lid[\\s*]+stays[\\s*]+on[\\s*]+until[\\s*]+the[\\s*]+grown-up[\\s*]+opens[\\s*]+the[\\s*]+tower\\.",
+   "why": "F13"
+  },
+  {
+   "id": "no_taste",
+   "page": 3,
+   "text": "Nobody tastes or eats anything from the tower: raw beans and salt can make a child ill. The parts, the bottle cap and the syringe are never used for food, drink or medicine afterwards.",
+   "regex": "(?i)Nobody[\\s*]+tastes[\\s*]+or[\\s*]+eats[\\s*]+anything[\\s*]+from[\\s*]+the[\\s*]+tower:[\\s*]+raw[\\s*]+beans[\\s*]+and[\\s*]+salt[\\s*]+can[\\s*]+make[\\s*]+a[\\s*]+child[\\s*]+ill\\.[\\s*]+The[\\s*]+parts,[\\s*]+the[\\s*]+bottle[\\s*]+cap[\\s*]+and[\\s*]+the[\\s*]+syringe[\\s*]+are[\\s*]+never[\\s*]+used[\\s*]+for[\\s*]+food,[\\s*]+drink[\\s*]+or[\\s*]+medicine[\\s*]+afterwards\\.",
+   "why": "F18"
+  },
+  {
+   "id": "swallowed",
+   "page": 3,
+   "text": "Swallowed beans or a lot of salt? Call a doctor or poison centre at once. Something stuck in a nose or an ear? Do not pull at it: see a doctor.",
+   "regex": "(?i)Swallowed[\\s*]+beans[\\s*]+or[\\s*]+a[\\s*]+lot[\\s*]+of[\\s*]+salt\\?[\\s*]+Call[\\s*]+a[\\s*]+doctor[\\s*]+or[\\s*]+poison[\\s*]+centre[\\s*]+at[\\s*]+once\\.[\\s*]+Something[\\s*]+stuck[\\s*]+in[\\s*]+a[\\s*]+nose[\\s*]+or[\\s*]+an[\\s*]+ear\\?[\\s*]+Do[\\s*]+not[\\s*]+pull[\\s*]+at[\\s*]+it:[\\s*]+see[\\s*]+a[\\s*]+doctor\\.",
+   "why": "F13, F18"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "text": "Keep salty fingers away from eyes. Salt in an eye? Rinse it with clean, lukewarm tap water.",
+   "regex": "(?i)Keep[\\s*]+salty[\\s*]+fingers[\\s*]+away[\\s*]+from[\\s*]+eyes\\.[\\s*]+Salt[\\s*]+in[\\s*]+an[\\s*]+eye\\?[\\s*]+Rinse[\\s*]+it[\\s*]+with[\\s*]+clean,[\\s*]+lukewarm[\\s*]+tap[\\s*]+water\\.",
+   "why": "F"
+  },
+  {
+   "id": "slide_rule",
+   "page": 3,
+   "text": "The tower stays on the tray: never lift it or shake it in the air. One hand on the lid, one hand on the base.",
+   "regex": "(?i)The[\\s*]+tower[\\s*]+stays[\\s*]+on[\\s*]+the[\\s*]+tray:[\\s*]+never[\\s*]+lift[\\s*]+it[\\s*]+or[\\s*]+shake[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+air\\.[\\s*]+One[\\s*]+hand[\\s*]+on[\\s*]+the[\\s*]+lid,[\\s*]+one[\\s*]+hand[\\s*]+on[\\s*]+the[\\s*]+base\\.",
+   "why": "F13, K"
+  },
+  {
+   "id": "floor",
+   "page": 3,
+   "text": "Pick up anything that falls on the floor at once: it is slippery, and a small child could swallow it.",
+   "regex": "(?i)Pick[\\s*]+up[\\s*]+anything[\\s*]+that[\\s*]+falls[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+at[\\s*]+once:[\\s*]+it[\\s*]+is[\\s*]+slippery,[\\s*]+and[\\s*]+a[\\s*]+small[\\s*]+child[\\s*]+could[\\s*]+swallow[\\s*]+it\\.",
+   "why": "F13"
+  },
+  {
+   "id": "no_push",
+   "page": 3,
+   "text": "Do not push fingers or a pencil into the holes: a bar could break.",
+   "regex": "(?i)Do[\\s*]+not[\\s*]+push[\\s*]+fingers[\\s*]+or[\\s*]+a[\\s*]+pencil[\\s*]+into[\\s*]+the[\\s*]+holes:[\\s*]+a[\\s*]+bar[\\s*]+could[\\s*]+break\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the base, the three sieves and the lid for cracks, loose bars and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+three[\\s*]+sieves[\\s*]+and[\\s*]+the[\\s*]+lid[\\s*]+for[\\s*]+cracks,[\\s*]+loose[\\s*]+bars[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the base, a sieve, one of its bars or the lid cracks or breaks: take it away, and put the mix with the broken bits in the bin.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+base,[\\s*]+a[\\s*]+sieve,[\\s*]+one[\\s*]+of[\\s*]+its[\\s*]+bars[\\s*]+or[\\s*]+the[\\s*]+lid[\\s*]+cracks[\\s*]+or[\\s*]+breaks:[\\s*]+take[\\s*]+it[\\s*]+away,[\\s*]+and[\\s*]+put[\\s*]+the[\\s*]+mix[\\s*]+with[\\s*]+the[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F17"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "Every printed part is more than 67 mm wide.",
+   "regex": "(?i)Every[\\s*]+printed[\\s*]+part[\\s*]+is[\\s*]+more[\\s*]+than[\\s*]+67[\\s*]+mm[\\s*]+wide\\.",
+   "why": "F13"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the beans, lentils, chia seeds, salt, the bottle cap, the syringe, the five parts and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+beans,[\\s*]+lentils,[\\s*]+chia[\\s*]+seeds,[\\s*]+salt,[\\s*]+the[\\s*]+bottle[\\s*]+cap,[\\s*]+the[\\s*]+syringe,[\\s*]+the[\\s*]+five[\\s*]+parts[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "water_adult",
+   "page": 3,
+   "text": "Using water (9–12)? You stay beside it. Work on the tray, wipe up spills at once, and pour the salt water away straight after. Nobody drinks it. The syringe never goes in a mouth. Point it down, never at anyone, and push slowly.",
+   "regex": "(?i)Using[\\s*]+water[\\s*]+\\(9–12\\)\\?[\\s*]+You[\\s*]+stay[\\s*]+beside[\\s*]+it\\.[\\s*]+Work[\\s*]+on[\\s*]+the[\\s*]+tray,[\\s*]+wipe[\\s*]+up[\\s*]+spills[\\s*]+at[\\s*]+once,[\\s*]+and[\\s*]+pour[\\s*]+the[\\s*]+salt[\\s*]+water[\\s*]+away[\\s*]+straight[\\s*]+after\\.[\\s*]+Nobody[\\s*]+drinks[\\s*]+it\\.[\\s*]+The[\\s*]+syringe[\\s*]+never[\\s*]+goes[\\s*]+in[\\s*]+a[\\s*]+mouth\\.[\\s*]+Point[\\s*]+it[\\s*]+down,[\\s*]+never[\\s*]+at[\\s*]+anyone,[\\s*]+and[\\s*]+push[\\s*]+slowly\\.",
+   "why": "F16"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: count the beans, all 15 must be there. Put the whole mix in the bin, not back in the packets and not down the sink: chia seeds swell. After the water test, empty the base and the mug. Wash the mug, the bowl, the bottle cap and the syringe. Rinse and dry the parts, wipe the tray, sweep the floor, and wash hands.",
+   "regex": "(?i)Clean-up:[\\s*]+count[\\s*]+the[\\s*]+beans,[\\s*]+all[\\s*]+15[\\s*]+must[\\s*]+be[\\s*]+there\\.[\\s*]+Put[\\s*]+the[\\s*]+whole[\\s*]+mix[\\s*]+in[\\s*]+the[\\s*]+bin,[\\s*]+not[\\s*]+back[\\s*]+in[\\s*]+the[\\s*]+packets[\\s*]+and[\\s*]+not[\\s*]+down[\\s*]+the[\\s*]+sink:[\\s*]+chia[\\s*]+seeds[\\s*]+swell\\.[\\s*]+After[\\s*]+the[\\s*]+water[\\s*]+test,[\\s*]+empty[\\s*]+the[\\s*]+base[\\s*]+and[\\s*]+the[\\s*]+mug\\.[\\s*]+Wash[\\s*]+the[\\s*]+mug,[\\s*]+the[\\s*]+bowl,[\\s*]+the[\\s*]+bottle[\\s*]+cap[\\s*]+and[\\s*]+the[\\s*]+syringe\\.[\\s*]+Rinse[\\s*]+and[\\s*]+dry[\\s*]+the[\\s*]+parts,[\\s*]+wipe[\\s*]+the[\\s*]+tray,[\\s*]+sweep[\\s*]+the[\\s*]+floor,[\\s*]+and[\\s*]+wash[\\s*]+hands\\.",
+   "why": "F17, F16"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the packets, the bottle cap, the syringe and the parts out of reach of children under 3, and the lid too while its salt water dries.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+packets,[\\s*]+the[\\s*]+bottle[\\s*]+cap,[\\s*]+the[\\s*]+syringe[\\s*]+and[\\s*]+the[\\s*]+parts[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3,[\\s*]+and[\\s*]+the[\\s*]+lid[\\s*]+too[\\s*]+while[\\s*]+its[\\s*]+salt[\\s*]+water[\\s*]+dries\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 2,
+   "text": "Ask, don't tell: \"What decides if a bit gets through?\" Let the child guess and find out first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+decides[\\s*]+if[\\s*]+a[\\s*]+bit[\\s*]+gets[\\s*]+through\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+and[\\s*]+find[\\s*]+out[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "amounts_step",
+   "page": 4,
+   "text": "15 beans and 1 level bottle cap each of lentils, chia seeds and salt",
+   "regex": "(?i)15[\\s*]+beans[\\s*]+and[\\s*]+1[\\s*]+level[\\s*]+bottle[\\s*]+cap[\\s*]+each[\\s*]+of[\\s*]+lentils,[\\s*]+chia[\\s*]+seeds[\\s*]+and[\\s*]+salt",
+   "why": "B, K: the measure at the step"
+  },
+  {
+   "id": "small_parts_step",
+   "page": 4,
+   "text": "Beans, lentils, chia seeds and the bottle cap are small: they can choke, or get stuck in a nose or an ear. Only the grown-up handles them. The lid stays on until the grown-up opens the tower.",
+   "regex": "(?i)Beans,[\\s*]+lentils,[\\s*]+chia[\\s*]+seeds[\\s*]+and[\\s*]+the[\\s*]+bottle[\\s*]+cap[\\s*]+are[\\s*]+small:[\\s*]+they[\\s*]+can[\\s*]+choke,[\\s*]+or[\\s*]+get[\\s*]+stuck[\\s*]+in[\\s*]+a[\\s*]+nose[\\s*]+or[\\s*]+an[\\s*]+ear\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+handles[\\s*]+them\\.[\\s*]+The[\\s*]+lid[\\s*]+stays[\\s*]+on[\\s*]+until[\\s*]+the[\\s*]+grown-up[\\s*]+opens[\\s*]+the[\\s*]+tower\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "no_taste_step",
+   "page": 4,
+   "text": "Nobody tastes or eats anything from the tower: raw beans and salt can make a child ill.",
+   "regex": "(?i)Nobody[\\s*]+tastes[\\s*]+or[\\s*]+eats[\\s*]+anything[\\s*]+from[\\s*]+the[\\s*]+tower:[\\s*]+raw[\\s*]+beans[\\s*]+and[\\s*]+salt[\\s*]+can[\\s*]+make[\\s*]+a[\\s*]+child[\\s*]+ill\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "no_push_step",
+   "page": 4,
+   "text": "Do not push fingers or a pencil into the holes: a bar could break.",
+   "regex": "(?i)Do[\\s*]+not[\\s*]+push[\\s*]+fingers[\\s*]+or[\\s*]+a[\\s*]+pencil[\\s*]+into[\\s*]+the[\\s*]+holes:[\\s*]+a[\\s*]+bar[\\s*]+could[\\s*]+break\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "slide_step",
+   "page": 4,
+   "text": "The tower stays on the tray: never lift it or shake it in the air. One hand on the lid, one hand on the base.",
+   "regex": "(?i)The[\\s*]+tower[\\s*]+stays[\\s*]+on[\\s*]+the[\\s*]+tray:[\\s*]+never[\\s*]+lift[\\s*]+it[\\s*]+or[\\s*]+shake[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+air\\.[\\s*]+One[\\s*]+hand[\\s*]+on[\\s*]+the[\\s*]+lid,[\\s*]+one[\\s*]+hand[\\s*]+on[\\s*]+the[\\s*]+base\\.",
+   "why": "F: repeated at the sliding step"
+  },
+  {
+   "id": "slide_how",
+   "page": 4,
+   "text": "Slide it left and right 50 times, quickly. Each time, go as far as your hand is wide.",
+   "regex": "(?i)Slide[\\s*]+it[\\s*]+left[\\s*]+and[\\s*]+right[\\s*]+50[\\s*]+times,[\\s*]+quickly\\.[\\s*]+Each[\\s*]+time,[\\s*]+go[\\s*]+as[\\s*]+far[\\s*]+as[\\s*]+your[\\s*]+hand[\\s*]+is[\\s*]+wide\\.",
+   "why": "K"
+  },
+  {
+   "id": "easier_step",
+   "page": 4,
+   "text": "Tired arms? Take turns with the grown-up.",
+   "regex": "(?i)Tired[\\s*]+arms\\?[\\s*]+Take[\\s*]+turns[\\s*]+with[\\s*]+the[\\s*]+grown-up\\.",
+   "why": "R"
+  },
+  {
+   "id": "open_step",
+   "page": 5,
+   "text": "The grown-up opens the tower: hold the lower part still, lift off the part above, and stand it on the tray.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+opens[\\s*]+the[\\s*]+tower:[\\s*]+hold[\\s*]+the[\\s*]+lower[\\s*]+part[\\s*]+still,[\\s*]+lift[\\s*]+off[\\s*]+the[\\s*]+part[\\s*]+above,[\\s*]+and[\\s*]+stand[\\s*]+it[\\s*]+on[\\s*]+the[\\s*]+tray\\.",
+   "why": "K, F13"
+  },
+  {
+   "id": "empty_step",
+   "page": 5,
+   "text": "The grown-up tips everything back into the bowl. Bits stuck in the holes? The grown-up turns the empty sieve over above the tray and taps it.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+tips[\\s*]+everything[\\s*]+back[\\s*]+into[\\s*]+the[\\s*]+bowl\\.[\\s*]+Bits[\\s*]+stuck[\\s*]+in[\\s*]+the[\\s*]+holes\\?[\\s*]+The[\\s*]+grown-up[\\s*]+turns[\\s*]+the[\\s*]+empty[\\s*]+sieve[\\s*]+over[\\s*]+above[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+taps[\\s*]+it\\.",
+   "why": "K, F13"
+  },
+  {
+   "id": "slide_step_b",
+   "page": 5,
+   "text": "The tower stays on the tray: never lift it or shake it in the air. One hand on the lid, one hand on the base.",
+   "regex": "(?i)The[\\s*]+tower[\\s*]+stays[\\s*]+on[\\s*]+the[\\s*]+tray:[\\s*]+never[\\s*]+lift[\\s*]+it[\\s*]+or[\\s*]+shake[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+air\\.[\\s*]+One[\\s*]+hand[\\s*]+on[\\s*]+the[\\s*]+lid,[\\s*]+one[\\s*]+hand[\\s*]+on[\\s*]+the[\\s*]+base\\.",
+   "why": "F: repeated at the sliding step"
+  },
+  {
+   "id": "floor_step",
+   "page": 5,
+   "text": "Pick up anything that falls on the floor at once: it is slippery, and a small child could swallow it.",
+   "regex": "(?i)Pick[\\s*]+up[\\s*]+anything[\\s*]+that[\\s*]+falls[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+at[\\s*]+once:[\\s*]+it[\\s*]+is[\\s*]+slippery,[\\s*]+and[\\s*]+a[\\s*]+small[\\s*]+child[\\s*]+could[\\s*]+swallow[\\s*]+it\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "clean_up_step",
+   "page": 5,
+   "text": "The grown-up puts the whole mix in the bin. Wash your hands.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+whole[\\s*]+mix[\\s*]+in[\\s*]+the[\\s*]+bin\\.[\\s*]+Wash[\\s*]+your[\\s*]+hands\\.",
+   "why": "F: repeated at the last step"
+  },
+  {
+   "id": "say_it_step",
+   "page": 5,
+   "text": "Fill in the boxes for tower A, or say it: the grown-up writes.",
+   "regex": "(?i)Fill[\\s*]+in[\\s*]+the[\\s*]+boxes[\\s*]+for[\\s*]+tower[\\s*]+A,[\\s*]+or[\\s*]+say[\\s*]+it:[\\s*]+the[\\s*]+grown-up[\\s*]+writes\\.",
+   "why": "R"
+  },
+  {
+   "id": "easier_step_b",
+   "page": 5,
+   "text": "Tired arms? You can take turns.",
+   "regex": "(?i)Tired[\\s*]+arms\\?[\\s*]+You[\\s*]+can[\\s*]+take[\\s*]+turns\\.",
+   "why": "R"
+  },
+  {
+   "id": "again_row",
+   "page": 5,
+   "text": "The grown-up stacks it in the same order, lid on. Turn the whole tower a quarter turn on the tray, then slide it 50 times more, quickly. The tower stays on the tray: never lift it or shake it in the air. One hand on the lid, one hand on the base.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+stacks[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+same[\\s*]+order,[\\s*]+lid[\\s*]+on\\.[\\s*]+Turn[\\s*]+the[\\s*]+whole[\\s*]+tower[\\s*]+a[\\s*]+quarter[\\s*]+turn[\\s*]+on[\\s*]+the[\\s*]+tray,[\\s*]+then[\\s*]+slide[\\s*]+it[\\s*]+50[\\s*]+times[\\s*]+more,[\\s*]+quickly\\.[\\s*]+The[\\s*]+tower[\\s*]+stays[\\s*]+on[\\s*]+the[\\s*]+tray:[\\s*]+never[\\s*]+lift[\\s*]+it[\\s*]+or[\\s*]+shake[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+air\\.[\\s*]+One[\\s*]+hand[\\s*]+on[\\s*]+the[\\s*]+lid,[\\s*]+one[\\s*]+hand[\\s*]+on[\\s*]+the[\\s*]+base\\.",
+   "why": "K, F: the safety line stays with the action"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "water_step",
+   "page": 6,
+   "text": "A grown-up stays beside the water. Work on the tray and wipe up spills at once. Nobody tastes the salt water. The syringe never goes in a mouth. Point it down, never at anyone, and push slowly.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+beside[\\s*]+the[\\s*]+water\\.[\\s*]+Work[\\s*]+on[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+wipe[\\s*]+up[\\s*]+spills[\\s*]+at[\\s*]+once\\.[\\s*]+Nobody[\\s*]+tastes[\\s*]+the[\\s*]+salt[\\s*]+water\\.[\\s*]+The[\\s*]+syringe[\\s*]+never[\\s*]+goes[\\s*]+in[\\s*]+a[\\s*]+mouth\\.[\\s*]+Point[\\s*]+it[\\s*]+down,[\\s*]+never[\\s*]+at[\\s*]+anyone,[\\s*]+and[\\s*]+push[\\s*]+slowly\\.",
+   "why": "F16: 9–12 step"
+  },
+  {
+   "id": "water_amounts_step",
+   "page": 6,
+   "text": "half a bottle cap of salt",
+   "regex": "(?i)half[\\s*]+a[\\s*]+bottle[\\s*]+cap[\\s*]+of[\\s*]+salt",
+   "why": "B, K: the measure at the step"
+  },
+  {
+   "id": "water_fill_step",
+   "page": 6,
+   "text": "Fill the syringe to 10 ml three times",
+   "regex": "(?i)Fill[\\s*]+the[\\s*]+syringe[\\s*]+to[\\s*]+10[\\s*]+ml[\\s*]+three[\\s*]+times",
+   "why": "B, K: 30 ml, the base holds it below the sieve"
+  },
+  {
+   "id": "water_away_step",
+   "page": 6,
+   "text": "Pour the salt water away straight after. Dry the lid out of reach of children under 3.",
+   "regex": "(?i)Pour[\\s*]+the[\\s*]+salt[\\s*]+water[\\s*]+away[\\s*]+straight[\\s*]+after\\.[\\s*]+Dry[\\s*]+the[\\s*]+lid[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F16: 9–12 step"
+  },
+  {
+   "id": "no_seed_step",
+   "page": 6,
+   "text": "The grown-up rinses sieve 1 and the base and checks that no seed is left.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+rinses[\\s*]+sieve[\\s*]+1[\\s*]+and[\\s*]+the[\\s*]+base[\\s*]+and[\\s*]+checks[\\s*]+that[\\s*]+no[\\s*]+seed[\\s*]+is[\\s*]+left\\.",
+   "why": "F"
+  },
+  {
+   "id": "syringe_help_step",
+   "page": 6,
+   "text": "Syringe hard to push? The grown-up helps.",
+   "regex": "(?i)Syringe[\\s*]+hard[\\s*]+to[\\s*]+push\\?[\\s*]+The[\\s*]+grown-up[\\s*]+helps\\.",
+   "why": "R"
+  },
+  {
+   "id": "phone_torch_step",
+   "page": 6,
+   "text": "Shine the phone torch from the side.",
+   "regex": "(?i)Shine[\\s*]+the[\\s*]+phone[\\s*]+torch[\\s*]+from[\\s*]+the[\\s*]+side\\.",
+   "why": "F5, F11"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "sieve": [
+   "strainer",
+   "colander",
+   "mesh"
+  ],
+  "base": [
+   "catch pot",
+   "saucer"
+  ],
+  "holes": [
+   "openings"
+  ],
+  "slide": [
+   "jiggle",
+   "wiggle"
+  ],
+  "mix": [
+   "mixture",
+   "blend"
+  ],
+  "level": [
+   "storey"
+  ],
+  "bits": [
+   "particles",
+   "pieces of food"
+  ],
+  "bottle cap": [
+   "teaspoon",
+   "tablespoon"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stack[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+three[\\s*]+sieves[\\s*]+in[\\s*]+any[\\s*]+order,[\\s*]+and[\\s*]+the[\\s*]+lid\\.[\\s*]+Each[\\s*]+part[\\s*]+drops[\\s*]+in,[\\s*]+sits[\\s*]+flat[\\s*]+and[\\s*]+lifts[\\s*]+off[\\s*]+easily\\."
+  },
+  {
+   "id": "hole_check",
+   "when": "right after printing",
+   "regex": "(?i)Hold[\\s*]+sieve[\\s*]+1[\\s*]+up[\\s*]+to[\\s*]+a[\\s*]+window\\.[\\s*]+A[\\s*]+few[\\s*]+closed[\\s*]+holes[\\s*]+do[\\s*]+not[\\s*]+matter\\.[\\s*]+Is[\\s*]+a[\\s*]+whole[\\s*]+patch[\\s*]+closed\\?[\\s*]+Print[\\s*]+that[\\s*]+sieve[\\s*]+again\\."
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+it[\\s*]+over[\\s*]+the[\\s*]+tray:[\\s*]+the[\\s*]+15[\\s*]+beans[\\s*]+on[\\s*]+sieve[\\s*]+6,[\\s*]+1[\\s*]+level[\\s*]+bottle[\\s*]+cap[\\s*]+of[\\s*]+lentils[\\s*]+on[\\s*]+sieve[\\s*]+3,[\\s*]+1[\\s*]+level[\\s*]+bottle[\\s*]+cap[\\s*]+of[\\s*]+chia[\\s*]+seeds[\\s*]+on[\\s*]+sieve[\\s*]+1\\.[\\s*]+Level[\\s*]+means[\\s*]+full[\\s*]+and[\\s*]+flat[\\s*]+on[\\s*]+top\\.[\\s*]+Slide[\\s*]+each[\\s*]+sieve[\\s*]+a[\\s*]+little,[\\s*]+then[\\s*]+lift[\\s*]+it\\.[\\s*]+Many[\\s*]+bits[\\s*]+left[\\s*]+on[\\s*]+the[\\s*]+tray\\?[\\s*]+They[\\s*]+are[\\s*]+too[\\s*]+small:[\\s*]+buy[\\s*]+bigger[\\s*]+ones\\.[\\s*]+Keep[\\s*]+the[\\s*]+good[\\s*]+ones[\\s*]+for[\\s*]+the[\\s*]+session,[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+child's[\\s*]+reach\\."
+  },
+  {
+   "id": "allergy",
+   "when": "the day before",
+   "regex": "(?i)Ask[\\s*]+first:[\\s*]+is[\\s*]+anybody[\\s*]+allergic[\\s*]+to[\\s*]+beans,[\\s*]+lentils[\\s*]+or[\\s*]+chia[\\s*]+seeds\\?[\\s*]+Leave[\\s*]+that[\\s*]+one[\\s*]+out\\.[\\s*]+Tower[\\s*]+B[\\s*]+then[\\s*]+fills[\\s*]+3[\\s*]+levels,[\\s*]+not[\\s*]+4\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+three[\\s*]+sieves[\\s*]+and[\\s*]+the[\\s*]+lid[\\s*]+for[\\s*]+cracks,[\\s*]+loose[\\s*]+bars[\\s*]+and[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table\\.[\\s*]+Put[\\s*]+the[\\s*]+bowl,[\\s*]+the[\\s*]+bottle[\\s*]+cap[\\s*]+and[\\s*]+the[\\s*]+five[\\s*]+parts[\\s*]+on[\\s*]+it\\.[\\s*]+Keep[\\s*]+the[\\s*]+packets[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+child's[\\s*]+reach\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session",
+   "regex": "(?i)Clean-up:[\\s*]+count[\\s*]+the[\\s*]+beans,[\\s*]+all[\\s*]+15[\\s*]+must[\\s*]+be[\\s*]+there\\.[\\s*]+Put[\\s*]+the[\\s*]+whole[\\s*]+mix[\\s*]+in[\\s*]+the[\\s*]+bin,[\\s*]+not[\\s*]+back[\\s*]+in[\\s*]+the[\\s*]+packets[\\s*]+and[\\s*]+not[\\s*]+down[\\s*]+the[\\s*]+sink:[\\s*]+chia[\\s*]+seeds[\\s*]+swell\\.[\\s*]+After[\\s*]+the[\\s*]+water[\\s*]+test,[\\s*]+empty[\\s*]+the[\\s*]+base[\\s*]+and[\\s*]+the[\\s*]+mug\\.[\\s*]+Wash[\\s*]+the[\\s*]+mug,[\\s*]+the[\\s*]+bowl,[\\s*]+the[\\s*]+bottle[\\s*]+cap[\\s*]+and[\\s*]+the[\\s*]+syringe\\.[\\s*]+Rinse[\\s*]+and[\\s*]+dry[\\s*]+the[\\s*]+parts,[\\s*]+wipe[\\s*]+the[\\s*]+tray,[\\s*]+sweep[\\s*]+the[\\s*]+floor,[\\s*]+and[\\s*]+wash[\\s*]+hands\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+packets,[\\s*]+the[\\s*]+bottle[\\s*]+cap,[\\s*]+the[\\s*]+syringe[\\s*]+and[\\s*]+the[\\s*]+parts[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3,[\\s*]+and[\\s*]+the[\\s*]+lid[\\s*]+too[\\s*]+while[\\s*]+its[\\s*]+salt[\\s*]+water[\\s*]+dries\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "stop",
+   "text": "A sieve stops every bit that is too wide for its holes. Smaller bits fall through.",
+   "true_for": [
+    "tower A",
+    "tower B"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "tower_a",
+   "text": "With 1 on top, beans, lentils and chia seeds are all too wide for the first holes. They never reach the other sieves.",
+   "true_for": [
+    "tower A"
+   ],
+   "false_for": [
+    "tower B"
+   ]
+  },
+  {
+   "id": "tower_b",
+   "text": "With 6 on top, each sieve stops only the widest bits that are left. The holes get smaller on the way down, so the bits are sorted by size.",
+   "true_for": [
+    "tower B"
+   ],
+   "false_for": [
+    "tower A"
+   ]
+  },
+  {
+   "id": "dissolved",
+   "text": "In water, salt splits into parts far too small to see, much smaller than the holes in paper towel. They go through with the water. When the water dries into the air, the salt stays behind.",
+   "true_for": [
+    "9–12 water test"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "pages 4 and 5, sliding",
+   "part": "closed tower on the tray",
+   "load_off_by": "nobody: it stands on the tray, at most about 93 g with the mix",
+   "hands_away": "none: nothing springs, falls or pinches",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5, opening",
+   "part": "sieve with loose bits",
+   "load_off_by": "grown-up lifts each part off while the other hand holds the part below",
+   "hands_away": "the child looks and does not touch",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "tower A fills 2 levels, tower B fills 4 levels",
+   "model_output": "levels_with_a_pile_tower_A = 2, levels_with_a_pile_tower_B = 4",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 first go",
+   "text": "in most simulated homes this works the first time",
+   "model_output": "homes_both_pct = 97.3; after 50 more slides homes_both_after_50_more_pct = 100.0 (rounded)",
+   "result": "ok"
+  },
+  {
+   "where": "page 1 needed",
+   "text": "15 beans wider than a pencil (about 7 mm); 1 level bottle cap each of red split lentils, chia seeds and salt; cap of a drink bottle",
+   "model_output": "both towers right in 97.3 % of homes with a cap of 4 to 7 ml; with a milk bottle cap of 8 to 10 ml 88.0 %; with beans 5 to 6.5 mm wide 59.4 %, with poppy seeds for chia 74.3 % (expected.md)",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 slide",
+   "text": "50 times left and right",
+   "model_output": "slides_left_and_right = 50; with 5 times left and right 1.8 % of homes (expected.md)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "look the next day, and once more a day later if a drop is still wet",
+   "model_output": "drop_dry_h_p05_p50_p95 = [3, 8, 22], salt_in_one_drop_mg = [2.1, 13.3]",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "10 ml from the syringe three times: 30 ml of water stay in the base, below the sieve; half a cap of salt goes into it",
+   "model_output": "water_in_base_mm = 8.9, room in the base 12.7 mm (assembly_checks.json room_in_base_mm); salt 2.1 to 5.0 g, the water can take about 10 g",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 part size",
+   "text": "every printed part is more than 67 mm wide",
+   "model_output": "smallest_part_width_mm = 67.8",
+   "result": "ok"
+  }
+ ]
+}

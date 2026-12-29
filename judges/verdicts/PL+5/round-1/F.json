@@ -1,0 +1,111 @@
+{
+ "judge": "F",
+ "item": "PL+5",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/PL+5/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png.",
+  "F1-F8, F10-F12: What you need (page 1) lists only two printed parts, paper, tape, pencil, a marker and a timer. The steps on pages 4-6 add no flame, mains, heat, chemical, laser, mirror, culture, balloon, magnet, battery or pressure. spec.md section 9 agrees.",
+  "F9: page 2 'Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.' Ordinary PLA, no LW-PLA. Clearing strings and first-layer lip is in the grown-up check before the day; 'A new part is printed before the next session, never during it.'",
+  "F13: parts.json and check_mesh.json: rotor 162.4 x 162.4 x 56.2 mm, handle 50 x 50 x 161 mm, each one body; no loose printed part under 30 mm. The cups are thin (0.87 mm straight through), and page 3 covers fragments: check cups, cross and tip before every session, broken bit in the bin, rotor, handle, strip and broken bits out of reach of under-3s during and after the session.",
+  "F14: the only cut is the paper strip, listed under 'You do' (page 3) and done the day before (page 2); no cutting in the child steps on pages 4-6.",
+  "F15: pl_plus_5.py: 50 mm hand guard, rotor 16 mm above it, corners cut flat, blunt 4 mm backs, nib radius 1 mm on an 8 mm shoulder, inside the hub in use; 41 mm lift before the rotor comes off. print_notes.md: about 12 mJ at 3 turns a second (model estimate, not bench-tested). Keep faces, hair and fingers away, hold it out to the side and never towards anyone is on pages 3, 5 and 6. Nothing is launched.",
+  "F16: no water is used; the place is chosen away from water, traffic and steep drops (pages 1 and 2).",
+  "F17: pages 2-3 name the hazards (spinning rotor, running with the handle, climbing, sun, strong wind, lightning, place), a 'You do / The child does' split, stay for the whole session, an under-3s line, a 'Stop if' line, and clean-up and storage. The outdoor rules are repeated at the steps on page 5, and the no-climbing rule at the 9-12 task on page 6.",
+  "F18: nothing is eaten, tasted or put to the mouth.",
+  "F19: spec, CAD sources, mesh checks and print notes were enough to check every item. There is no bom.md; the parts list is in spec.md section 8. The design has not been printed or bench-tested, as print_notes.md says."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+5/story.md, page 4, 'The paper strip comes loose?': 'Hold the rotor still' could be read as grabbing a turning rotor. Put 'Lower the rotor out of the wind and let it slow down by itself.' before it.",
+  "content/PL+5/story.md, page 3 'Stop if' and page 4 last fix row: page 3 says to take the rotor inside when the wind lifts it off; page 4 allows hanging it on again in a calmer spot after a crack check. Make page 4 match the stricter page 3 line for the lifted-off case."
+ ],
+ "judged_hash": "a0c0d24cd68a422b7d1114e4f59cd48c8471d1d15f94b0ac81aae19420c6a935",
+ "pages_viewed": [
+  "dist/preview/PL+5/page-1.png",
+  "dist/preview/PL+5/page-2.png",
+  "dist/preview/PL+5/page-3.png",
+  "dist/preview/PL+5/page-4.png",
+  "dist/preview/PL+5/page-5.png",
+  "dist/preview/PL+5/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "judge": "L",
+ "item": "AC+2",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Images viewed: dist/preview/AC+2/page-1.png to page-6.png; experiments/AC+2/cad/out/preview/whistle_big.png and whistle_small.png. They show generic flat-drawn people, two plain bar whistles, straws, a phone without a brand and a note symbol; no logo, mascot, known character or commercial panel.",
+  "L1/L2/L3: spec.md section 10 cites the idea source CAND-489 (Terence Eden blog post, CC BY-SA, URL) and a related post (rasterweb.net, licence not stated, URL) as not allowed, cited only, with no geometry, text, image, model file or frequency taken. No adapted element was found, so no attribution line or NOTICE.md row is due.",
+  "L11: both cited URLs are in research/url_ledger.csv (lines 831 and 1031, status 200, read 2026-10-26).",
+  "L3/L9: experiments/AC+2/cad/ac_plus_2.py builds both whistles from project parameters with build123d primitives (a long closed tube, limiter and tapered straw hole); it imports no outside mesh or CAD. The editable source is beside the mesh outputs. print_notes.md 'Licence' records original design, Apache-2.0, for both parts. This rests on the files' own provenance statement and the code; the source model itself was not among the inputs.",
+  "L3/L7: content/AC+2/illustrations/make_figs.py draws the figures from the project's CAD and hand-written shapes; no SVG has an <image>, base64 data, embedded font or remote link.",
+  "L4: a search of experiments/AC+2, content/AC+2 and dist/print/AC+2 found no reference to a quarantined file.",
+  "L5/L6: the story text and SVG texts carry no company name. 'A1 mini' appears only in the Print part of the Grown-up check (page 2). Bambu Lab, Prusa and Creality appear only in print_notes.md and HOW_TO_PRINT.md as compatibility facts. No brand in a file name, title or part name; the sound app is unnamed.",
+  "L7: no quotation from an outside source in the card or spec; the page text is plain instructions with no known catch-phrase.",
+  "L8: design/STORY_BIBLE.md section 8 has the table, all rows DISTINCT with reasons, and section 8.1 the dated provenance. The card itself has no cast.",
+  "L10: LICENSE is Apache-2.0; NOTICE.md exists and states the scope of third-party items, including the open point on fonts embedded in PDFs."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/AC+2/spec.md section 10: the CC BY-SA licence of the cited post has no version number; add the version shown at the source. Nothing is adapted from it, so no obligation depends on it.",
+  "content/AC+2/premise.md: still describes the earlier design (title 'Three Sizes of Whistle', 2400/2700/3200 readings); add a line that it is superseded by spec.md section 12, so that the design record is clear."
+ ],
+ "judged_hash": "be0235a98b03f87ed6466077ff2321319dd2b144b8306191a5d30d5dadfb65e9",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

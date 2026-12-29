@@ -1,0 +1,126 @@
+{
+ "judge": "F",
+ "item": "CH+2",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/CH+2/page-1.png, dist/preview/CH+2/page-2.png, dist/preview/CH+2/page-3.png, dist/preview/CH+2/page-4.png, dist/preview/CH+2/page-5.png, dist/preview/CH+2/page-6.png",
+  "dist/preview/CH+2/page-3.png: 'Stay with the child for the whole session'; 'You do' and 'The child does' lists; choking, nose and ear hazard with 'Only the grown-up handles them'; swallowed: doctor or poison centre; syringe never in a mouth; under-3 list includes food, bottle cap, syringe, parts and broken bits; clean-up counts all 15 beans, mix goes in the bin.",
+  "dist/preview/CH+2/page-4.png and page-5.png: the grown-up measures, fills, opens and empties; the child stacks empty parts and slides the closed tower. Choking, no-tasting, tray and crack lines are repeated beside the steps.",
+  "dist/preview/CH+2/page-6.png: water test has grown-up beside the water, tray, spills, no tasting, syringe rule, water poured away, lid dried out of reach of children under 3.",
+  "dist/preview/CH+2/page-2.png: printing is a grown-up job, ventilated room, children away from the running printer; allergy question before the food is used.",
+  "experiments/CH+2/cad/check_mesh.json: all five parts at least 67.76 mm wide, one body each, watertight. ch_plus_2.py: foot sits 5.7 mm in the part below; sieve bars 1.2 to 1.7 mm wide, about 7 N finger push estimate, and the card forbids pushing into the holes, asks for a check before every session and says to stop and bin broken bits.",
+  "No bom.md exists for this card; the need list on page 1 and spec.md section 8 were used. Nothing has been printed or bench-tested (print_notes.md); no safety item depends on that result."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+2/story.md, page 5, line under the steps: 'Pick up anything that falls on the floor at once' has no actor; 'The grown-up picks up anything that falls on the floor at once' would match 'Only the grown-up handles them' on pages 3 and 4."
+ ],
+ "judged_hash": "0624b90afcd12d94665799c39b3a49d043684c2cebcdab707103d3a325302533",
+ "pages_viewed": [
+  "dist/preview/CH+2/page-1.png",
+  "dist/preview/CH+2/page-2.png",
+  "dist/preview/CH+2/page-3.png",
+  "dist/preview/CH+2/page-4.png",
+  "dist/preview/CH+2/page-5.png",
+  "dist/preview/CH+2/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS",
+   "note": "no flame"
+  },
+  {
+   "item": "F2",
+   "result": "PASS",
+   "note": "no mains; printing done before the day (p2)"
+  },
+  {
+   "item": "F3",
+   "result": "PASS",
+   "note": "no heat; tap water only"
+  },
+  {
+   "item": "F4",
+   "result": "PASS",
+   "note": "beans, lentils, chia seeds, salt and water with amounts (p1); no cleaning product; nothing eaten or drunk (p3, p4, p6)"
+  },
+  {
+   "item": "F5",
+   "result": "PASS",
+   "note": "no laser; phone torch only (p6)"
+  },
+  {
+   "item": "F6",
+   "result": "PASS",
+   "note": "no mirror"
+  },
+  {
+   "item": "F7",
+   "result": "PASS",
+   "note": "no culturing; mix binned the same day, water poured away"
+  },
+  {
+   "item": "F8",
+   "result": "PASS",
+   "note": "no balloons"
+  },
+  {
+   "item": "F9",
+   "result": "PASS",
+   "note": "p2: grown-up job, ventilated room, children away from running printer; strings and lip cleared by the adult; ordinary PLA"
+  },
+  {
+   "item": "F10",
+   "result": "PASS",
+   "note": "no magnets"
+  },
+  {
+   "item": "F11",
+   "result": "PASS",
+   "note": "no batteries"
+  },
+  {
+   "item": "F12",
+   "result": "PASS",
+   "note": "no sealed pressure; open syringe pushed slowly, never at anyone"
+  },
+  {
+   "item": "F13",
+   "result": "PASS",
+   "note": "smallest printed part 67.8 mm; food and bottle cap handled by the grown-up only; broken bars addressed; under-3 note"
+  },
+  {
+   "item": "F14",
+   "result": "PASS",
+   "note": "no cutting tool in any step"
+  },
+  {
+   "item": "F15",
+   "result": "PASS",
+   "note": "nothing rotates or is launched; tower stays on the tray, two hands"
+  },
+  {
+   "item": "F16",
+   "result": "PASS",
+   "note": "30 ml water: grown-up beside it, tray, spills wiped, base and mug emptied"
+  },
+  {
+   "item": "F17",
+   "result": "PASS",
+   "note": "p2-3: hazards, You do, The child does, under-3 note, clean-up and disposal all present"
+  },
+  {
+   "item": "F18",
+   "result": "PASS",
+   "note": "nobody tastes; parts, cap and syringe never for food, drink or medicine afterwards"
+  },
+  {
+   "item": "F19",
+   "result": "PASS",
+   "note": "every item could be checked from the inputs"
+  }
+ ]
+}

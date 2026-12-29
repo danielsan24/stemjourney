@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "AC+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check ran without errors: whistle_big 150.4 x 16.8 x 14.4 mm and whistle_small 119.8 x 12.6 x 14.4 mm, both ok, no problems, 30.1 g / 0.99 h, 1 plate, tier light. Under the 72 g / 3.6 h design target, so no shrink-pass line is needed (cad/out/check_mesh.json).",
+  "I loaded both .stl and .3mf files myself: all four watertight, STL and 3MF extents and volumes agree; one body each per check_mesh.",
+  "Supports: no overhang islands (0.2 mm2 of overhang area per part). Longest bridge measured 14.6 mm (big) and 10.9 mm (small), under 20 mm; print_notes.md 'Mesh checks' explains the figure and how the cheek over the window is held at both ends. The straw hole has a 45 degree peaked roof.",
+  "Viewed cad/out/preview/whistle_big.png and whistle_small.png (straw hole, marks 100 and 75, flat on the side), and my own cross-sections of both STLs at mid height, near the tube roof and along the length: slot open, limiter opens into the room, edge present, solid block between room and tube, no stray skins.",
+  "Walls: 1.73 / 1.30 mm in front of the slot, 1.6 mm at the straw-hole rim, 1.35 mm over its peak. The only thickness under 1.2 mm is the sounding edge, 0.64 / 0.48 mm, the tip of a 20 degree wedge that carries no load; print_notes.md records it as an intended exception with the reason. I read it as a functional taper, not an exceeded wall cap (A3.3).",
+  "Fits: SOCK_D0 9.4, SOCK_D1 4.5, SOCK_L 28 and STRAW_OD are named parameters in ac_plus_2.py. The taper is itself the adjustable feature: straws of 5 to 8 mm wedge at 25.1 to 8.0 mm deep, and still 24.3 to 7.1 mm (hole -0.15) and 26.0 to 8.9 mm (hole +0.15); tape is the shim. This makes a fixed +0.15 mm bore allowance unnecessary. print_notes.md names the Week 1 straw ladder and says why it is not needed. The slot gap is listed as an air gap, with its +/-0.15 mm values.",
+  "Printers: print_notes.md names the stock PLA profile for the A1, P2S, CORE One+, K3 and A1 mini; the names match print/compatibility.md, where beds and profiles are recorded. print_notes.md reports a clean slicer run on A1, P2S and A1 mini (30.6 g, 1.08 h); release/slicer.json is not one of my inputs, so I did not confirm that run.",
+  "A1 mini: native fit, no brim; cad/out/bed_180mm/plate_1.3mf holds both parts within 169.0 x 119.8 mm, detection corner free. tools/a1mini.py documents bed_180mm as the current name of the a1mini folder.",
+  "No LW-PLA part: A5.4 does not apply. Nothing has been printed, and the files say so.",
+  "Independence: a directory listing showed me that round-1 and round-2 verdict folders exist; I opened no verdict, log or history."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "print/a1mini.md, the four AC+2 rows (lines 409-412): they still describe the prepared design (87.5 % whistle, S/M/L straw sockets, test stand with phone ledge). Replace them with two rows, big and small whistle: straw 5 to 8 mm in one tapered straw hole, native fit.",
+  "cad/print_notes.md, parts table: est. h (each) says 0.52 and 0.35, while make cad-check prints 0.62 and 0.45. Say in the line under the table what the 0.10 h difference per part is, or use the printed figures.",
+  "cad/print_notes.md, 'Estimates': add that the CORE One+ and the K3 are covered by bed size and stock profile only, not by a slicer run.",
+  "cad/print_notes.md, 'Fits', slot gap row: the small slot (0.83 mm) has no adjustment on a machine that over-extrudes. Add a recovery for a slot that prints too narrow, for example rebuilding with a larger SLOT_GAP."
+ ],
+ "judged_hash": "1f91099981f7665557bd54dea45cd65cce016816c7c8098a397d21cced0ec288",
+ "confidence": "high"
+}

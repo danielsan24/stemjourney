@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "AC+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Built files: used the existing experiments/AC+2/cad/out/ (whistle_big and whistle_small, .stl and .3mf); I did not re-run `make cad`. My own load of both formats: watertight, 1 body, same size and same volume in .stl and .3mf; both sit flat at z = 0.",
+  "`make cad-check EP=AC+2`: both parts ok=True with no problems; 150.4 x 16.8 x 14.4 mm and 119.8 x 12.6 x 14.4 mm (inside the 170 mm envelope); overhang area 0.2 mm2 with no islands; longest bridge 14.6 mm (big) and 10.9 mm (small), under 20 mm; wall p05 1.73 / 1.65 mm, p01 1.35 / 1.30 mm.",
+  "Weight and time: 30.1 g, 0.99 h, light tier, 1 plate; no shrink pass needed. cad/print_notes.md also quotes a slicer estimate of 30.6 g / 1.08 h, clean on three slicer profiles; release/slicer.json is not one of my inputs, so I did not confirm it.",
+  "Sections I cut through the meshes and viewed (z = 6.4, just under and just over the tube roof): straw hole, limiter, room, slot, window and edge are open and are outlines in the bed plane; the straw hole has a 45-degree peaked roof. The cheek above the window is held on both sides (front wall and ramp), so it bridges and needs no support.",
+  "Fits: cad/ac_plus_2.py names every fit size (SOCK_D0, SOCK_D1, SOCK_L, STRAW_OD, SLOT_GAP, LIMITER, TOL). One taper (9.4 to 4.5 mm over 28 mm) wedges 5, 6 and 8 mm straws; assembly_checks() asserts at least 6 mm depth at -0.15 / 0 / +0.15 mm (worst case 7.1 mm, 8 mm straw). Adjustment: push depth and one turn of tape. The Week 1 straw ladder is named, with the reason why the taper replaces it. The slot is an air gap, with its effect at +/-0.15 mm recorded.",
+  "Walls: no wall is under 1.2 mm except the sounding edge, a ramp tip of 0.64 / 0.48 mm. It is the function of the part, one printed line, and cad/print_notes.md gives the reason; I do not count it as a wall over the cap.",
+  "Printers: cad/print_notes.md names a stock PLA profile for all four target printers and the A1 mini; each has its bed size and verified profile in print/compatibility.md. 0.20 mm layers, stock settings, no brim, no supports.",
+  "A1 mini: native fit, margin 14.8 mm; out/bed_180mm/plate_1.3mf holds both parts inside 180 x 180 mm (viewed plate_1.svg).",
+  "Viewed as images: cad/out/preview/whistle_big.png, cad/out/preview/whistle_small.png, cad/out/bed_180mm/plate_1.svg (converted to PNG) and my own section drawing of both meshes.",
+  "No LW-PLA, so A5.4 and A3.2 do not apply. Not a 5: the print notes understate the longest bridge and the edge is not listed as a wall exception (polish, no effect on the print)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/AC+2/cad/print_notes.md, 'Mesh checks': the roof bridge is given as 12 mm (big) and 9 mm (small), but check_mesh.json measures 14.6 and 10.9 mm where the roof runs out over the window. Give both figures and say the cheek over the window is held by the front wall and the ramp.",
+  "experiments/AC+2/cad/print_notes.md, 'Mesh checks': state that the edge (0.64 / 0.48 mm) is an intended exception to the 1.2 mm wall rule; the text gives the reason but does not name the rule.",
+  "experiments/AC+2/cad/print_notes.md, parts table: the hours per part (0.52, 0.35, plus 0.15 per plate) add up to 1.02 h and the grams to 31.1, but the total row says 0.99 h and 30.1 g. Add one line saying why the total differs.",
+  "print/a1mini.md, AC+2 rows of the fit survey: they still list S/M/L straw sockets, an 87.5 % whistle and a test stand from the old design. Mark them as replaced (shared file, in its own change)."
+ ],
+ "judged_hash": "be0235a98b03f87ed6466077ff2321319dd2b144b8306191a5d30d5dadfb65e9",
+ "confidence": "high"
+}

@@ -1,0 +1,789 @@
+{
+ "item": "OP+4",
+ "title": "How Big Is the Pinhole Picture?",
+ "station": null,
+ "concept": "Light goes in straight lines through the small hole, so the picture of an arrow gets shorter in proportion as the arrow goes farther away: twice as far, half as long.",
+ "variable": "how far the arrow is from the hole",
+ "explorers_question": "The arrow goes twice as far away. How long is its picture now?",
+ "answer": {
+  "statement": "Half as long: about 6 stripes at 20 cm, about 3 at 40 cm. At 60 cm, three times as far, about 2.",
+  "tokens": [
+   "(?i)\\bhalf as long:",
+   "(?i)\\bhalf the length\\b",
+   "(?i)\\btwice as far away,? half\\b",
+   "(?i)\\ba third as long\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bstraight lines?\\b(?! of tape)",
+   "(?i)\\bcross(es)? (at|in) the hole\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the arrow, the camera and a row of empty stripes; never the picture at 40 or 60 cm, never a count. The Grown-up check gives the numbers: it speaks to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "Just as long: it is the same arrow.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)just as long: it is the same arrow"
+  },
+  {
+   "guess": "A little shorter.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)a little shorter"
+  },
+  {
+   "guess": "Only half as long.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)only half as long"
+  }
+ ],
+ "parts": [
+  {
+   "id": "arrow_plate",
+   "name": "arrow plate",
+   "qty": 1,
+   "role": "target",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "arrow plate",
+   "reused_from": null
+  },
+  {
+   "id": "phone_stand",
+   "name": "phone stand",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "phone stand and its two posts",
+   "reused_from": null
+  },
+  {
+   "id": "cradle",
+   "name": "cradle",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "cradle",
+   "reused_from": null
+  },
+  {
+   "id": "stripe_plate",
+   "name": "stripe plate",
+   "qty": 1,
+   "role": "scale",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "thin bars of the stripe plate",
+   "reused_from": null
+  },
+  {
+   "id": "tube",
+   "name": "tube",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "camera",
+   "reused_from": "OP-1",
+   "note": "not reprinted: OP-1 out/tube"
+  },
+  {
+   "id": "viewer",
+   "name": "viewer",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "camera",
+   "reused_from": "OP-1",
+   "note": "not reprinted: OP-1 out/viewer, or viewer_L if that is the one that fitted"
+  },
+  {
+   "id": "lid_1",
+   "name": "lid 1",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "camera",
+   "reused_from": "OP-1",
+   "note": "not reprinted: OP-1 out/lid_1, or lid_1_L if that is the one that fitted; the lid with the small hole"
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "phone",
+    "qty": "1, 6.4 to 8 cm wide, 13 to 16.8 cm long, at most 1.4 cm thick with its case"
+   },
+   {
+    "item": "paper, thin and white, for printers",
+    "qty": "1 sheet; one square of 8 × 8 cm is cut from it"
+   },
+   {
+    "item": "card, stiff and thin, such as a cereal box",
+    "qty": "1 piece, 20 × 15 cm"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "tape, sticky, that a pen can write on",
+    "qty": "about 100 cm in all"
+   },
+   {
+    "item": "pen, dark",
+    "qty": "1"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, grown-up only"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencil and paper",
+    "why": "to write the numbers down"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "stripes_20",
+   "what": "light stripes across the picture, arrow at 20 cm",
+   "unit": "stripes",
+   "planned": 6,
+   "tolerance": 1,
+   "booklet_regex": "(?i)about (\\d+) light stripes long at 20 cm",
+   "page": 3
+  },
+  {
+   "id": "stripes_40",
+   "what": "the same at 40 cm",
+   "unit": "stripes",
+   "planned": 3,
+   "tolerance": 1,
+   "booklet_regex": "(?i)at 20 cm, about (\\d+) at 40 cm",
+   "page": 3
+  },
+  {
+   "id": "stripes_60",
+   "what": "the same at 60 cm",
+   "unit": "stripes",
+   "planned": 2,
+   "tolerance": 1,
+   "booklet_regex": "(?i)at 40 cm and about (\\d+) at 60 cm",
+   "page": 3
+  },
+  {
+   "id": "stripes_30",
+   "what": "the same at 30 cm (9–12)",
+   "unit": "stripes",
+   "planned": 4,
+   "tolerance": 1,
+   "booklet_regex": "(?i)at 30 cm[^.]{0,60}about (\\d+) stripes",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "no_picture",
+   "symptom": "You see no picture at all.",
+   "recovery": "Make the room darker and wait two more minutes. Then check: the phone's screen is on, white and at full brightness, and the stand's notch is on the line.",
+   "fix_regex": "(?i)no picture at all[\\s\\S]{0,160}make the room darker"
+  },
+  {
+   "id": "grey",
+   "symptom": "The paper is grey all over.",
+   "recovery": "Light comes from behind you. Close the door and the curtains, and check that the shield is up.",
+   "fix_regex": "(?i)grey all over[\\s\\S]{0,160}the shield is up"
+  },
+  {
+   "id": "cut_off",
+   "symptom": "One end of the picture is missing.",
+   "recovery": "Put your eye straight behind the camera. Still missing? The grown-up slides the phone stand, by its base, a little left or right until the whole arrow shows.",
+   "fix_regex": "(?i)picture is missing[\\s\\S]{0,160}left or right"
+  },
+  {
+   "id": "bars_lie",
+   "symptom": "The long bars lie on their side.",
+   "recovery": "Lift the camera out, turn it by one side and lay it in again. The long bars stand upright.",
+   "fix_regex": "(?i)lie on their side[\\s\\S]{0,140}lay it in again"
+  },
+  {
+   "id": "blur_eye",
+   "symptom": "The stripes look blurred.",
+   "recovery": "Your eye is too close. Move back until it is about 20 cm behind the camera.",
+   "fix_regex": "(?i)stripes look blurred[\\s\\S]{0,120}move back"
+  },
+  {
+   "id": "blob",
+   "symptom": "The picture is a big blob, not an arrow.",
+   "recovery": "That is the big hole. Put lid 1 on, the lid with the small hole.",
+   "fix_regex": "(?i)big blob[\\s\\S]{0,120}put lid 1 on"
+  },
+  {
+   "id": "counts_odd",
+   "symptom": "Your number is one more or one less than ours.",
+   "recovery": "That is fine: the edges are fuzzy. Look at the change: is it about half? Not about half? Count again at 20 and at 40 cm.",
+   "fix_regex": "(?i)one more or one less[\\s\\S]{0,140}edges are fuzzy"
+  },
+  {
+   "id": "phone_slips",
+   "symptom": "The phone slides or stands too straight.",
+   "recovery": "The grown-up lays it on its long side again, foot against the two front lips, back against both posts. A thick case comes off.",
+   "fix_regex": "(?i)stands too straight[\\s\\S]{0,180}thick case comes off"
+  },
+  {
+   "id": "viewer_early",
+   "symptom": "The viewer stops too early.",
+   "recovery": "Lift it off, lay the stripe plate back in the middle and push again.",
+   "fix_regex": "(?i)viewer stops too early[\\s\\S]{0,140}push again"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: a phone, 6.4 to 8 cm wide, 13 to 16.8 cm long and at most 1.4 cm thick, with its case; one sheet of thin white printer paper; stiff thin card, at least 20 × 15 cm, such as a cereal box; a ruler; sticky tape that a pen can write on; a dark pen; scissors (grown-up only). You work at a table at least 80 cm long.",
+   "regex": "(?i)Needed:[\\s*]+a[\\s*]+phone,[\\s*]+6\\.4[\\s*]+to[\\s*]+8[\\s*]+cm[\\s*]+wide,[\\s*]+13[\\s*]+to[\\s*]+16\\.8[\\s*]+cm[\\s*]+long[\\s*]+and[\\s*]+at[\\s*]+most[\\s*]+1\\.4[\\s*]+cm[\\s*]+thick,[\\s*]+with[\\s*]+its[\\s*]+case;[\\s*]+one[\\s*]+sheet[\\s*]+of[\\s*]+thin[\\s*]+white[\\s*]+printer[\\s*]+paper;[\\s*]+stiff[\\s*]+thin[\\s*]+card,[\\s*]+at[\\s*]+least[\\s*]+20[\\s*]+×[\\s*]+15[\\s*]+cm,[\\s*]+such[\\s*]+as[\\s*]+a[\\s*]+cereal[\\s*]+box;[\\s*]+a[\\s*]+ruler;[\\s*]+sticky[\\s*]+tape[\\s*]+that[\\s*]+a[\\s*]+pen[\\s*]+can[\\s*]+write[\\s*]+on;[\\s*]+a[\\s*]+dark[\\s*]+pen;[\\s*]+scissors[\\s*]+\\(grown-up[\\s*]+only\\)\\.[\\s*]+You[\\s*]+work[\\s*]+at[\\s*]+a[\\s*]+table[\\s*]+at[\\s*]+least[\\s*]+80[\\s*]+cm[\\s*]+long\\.",
+   "why": "B, K"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a pencil and paper to write the numbers down.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+pencil[\\s*]+and[\\s*]+paper[\\s*]+to[\\s*]+write[\\s*]+the[\\s*]+numbers[\\s*]+down\\.",
+   "why": "B"
+  },
+  {
+   "id": "camera_parts",
+   "page": 1,
+   "text": "From station 13, Upside-down Window: the camera, that is the tube, the viewer and lid 1. No camera yet? Print those three from the files of station 13: about 57 g more.",
+   "regex": "(?i)From[\\s*]+station[\\s*]+13,[\\s*]+Upside-down[\\s*]+Window:[\\s*]+the[\\s*]+camera,[\\s*]+that[\\s*]+is[\\s*]+the[\\s*]+tube,[\\s*]+the[\\s*]+viewer[\\s*]+and[\\s*]+lid[\\s*]+1\\.[\\s*]+No[\\s*]+camera[\\s*]+yet\\?[\\s*]+Print[\\s*]+those[\\s*]+three[\\s*]+from[\\s*]+the[\\s*]+files[\\s*]+of[\\s*]+station[\\s*]+13:[\\s*]+about[\\s*]+57[\\s*]+g[\\s*]+more\\.",
+   "why": "A, K: reused parts"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm (one plate), or bed_180mm (two plates) for a small printer such as the A1 mini. PLA, the printer's standard 0.20 mm setting, no supports, no brim.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\),[\\s*]+or[\\s*]+bed_180mm[\\s*]+\\(two[\\s*]+plates\\)[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer[\\s*]+such[\\s*]+as[\\s*]+the[\\s*]+A1[\\s*]+mini\\.[\\s*]+PLA,[\\s*]+the[\\s*]+printer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "dark_colour",
+   "page": 2,
+   "text": "Choose black or another dark colour: light shines through a pale arrow plate.",
+   "regex": "(?i)Choose[\\s*]+black[\\s*]+or[\\s*]+another[\\s*]+dark[\\s*]+colour:[\\s*]+light[\\s*]+shines[\\s*]+through[\\s*]+a[\\s*]+pale[\\s*]+arrow[\\s*]+plate\\.",
+   "why": "K: a pale plate glows"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any sharp first-layer lip, above all on the bars of the stripe plate. Bin them straight away.",
+   "regex": "(?i)Peel[\\s*]+off[\\s*]+loose[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip,[\\s*]+above[\\s*]+all[\\s*]+on[\\s*]+the[\\s*]+bars[\\s*]+of[\\s*]+the[\\s*]+stripe[\\s*]+plate\\.[\\s*]+Bin[\\s*]+them[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: lay the camera in the cradle. It drops in and lifts out with two fingers. Stand the arrow plate and the phone in the phone stand: both lean back against the two posts.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+lay[\\s*]+the[\\s*]+camera[\\s*]+in[\\s*]+the[\\s*]+cradle\\.[\\s*]+It[\\s*]+drops[\\s*]+in[\\s*]+and[\\s*]+lifts[\\s*]+out[\\s*]+with[\\s*]+two[\\s*]+fingers\\.[\\s*]+Stand[\\s*]+the[\\s*]+arrow[\\s*]+plate[\\s*]+and[\\s*]+the[\\s*]+phone[\\s*]+in[\\s*]+the[\\s*]+phone[\\s*]+stand:[\\s*]+both[\\s*]+lean[\\s*]+back[\\s*]+against[\\s*]+the[\\s*]+two[\\s*]+posts\\.",
+   "why": "K"
+  },
+  {
+   "id": "cut_shield",
+   "page": 2,
+   "text": "The day before, the grown-up cuts the shield from stiff thin card, 20 cm wide and 15 cm high. Cut a slot in the middle of the long lower edge, 5.2 cm wide and 6.6 cm high. Cut one paper square too, 8 × 8 cm. Cut four short pieces of tape for the shield too, about 3 cm each: two for the try-out, two for the day. Only the grown-up cuts; put the scissors away before the child joins.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+the[\\s*]+grown-up[\\s*]+cuts[\\s*]+the[\\s*]+shield[\\s*]+from[\\s*]+stiff[\\s*]+thin[\\s*]+card,[\\s*]+20[\\s*]+cm[\\s*]+wide[\\s*]+and[\\s*]+15[\\s*]+cm[\\s*]+high\\.[\\s*]+Cut[\\s*]+a[\\s*]+slot[\\s*]+in[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+long[\\s*]+lower[\\s*]+edge,[\\s*]+5\\.2[\\s*]+cm[\\s*]+wide[\\s*]+and[\\s*]+6\\.6[\\s*]+cm[\\s*]+high\\.[\\s*]+Cut[\\s*]+one[\\s*]+paper[\\s*]+square[\\s*]+too,[\\s*]+8[\\s*]+×[\\s*]+8[\\s*]+cm\\.[\\s*]+Cut[\\s*]+four[\\s*]+short[\\s*]+pieces[\\s*]+of[\\s*]+tape[\\s*]+for[\\s*]+the[\\s*]+shield[\\s*]+too,[\\s*]+about[\\s*]+3[\\s*]+cm[\\s*]+each:[\\s*]+two[\\s*]+for[\\s*]+the[\\s*]+try-out,[\\s*]+two[\\s*]+for[\\s*]+the[\\s*]+day\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+cuts;[\\s*]+put[\\s*]+the[\\s*]+scissors[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+joins\\.",
+   "why": "F14, K"
+  },
+  {
+   "id": "tape_line",
+   "page": 2,
+   "text": "Lay out the table: stick a straight line of tape, 75 cm long, from the middle of one table edge. Put the cradle on it, its back edge level with the table edge, the line in both V notches. Tape both side wings down. From the cradle's front edge measure 20, 40 and 60 cm along the line and draw a mark across the tape at each.",
+   "regex": "(?i)Lay[\\s*]+out[\\s*]+the[\\s*]+table:[\\s*]+stick[\\s*]+a[\\s*]+straight[\\s*]+line[\\s*]+of[\\s*]+tape,[\\s*]+75[\\s*]+cm[\\s*]+long,[\\s*]+from[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+one[\\s*]+table[\\s*]+edge\\.[\\s*]+Put[\\s*]+the[\\s*]+cradle[\\s*]+on[\\s*]+it,[\\s*]+its[\\s*]+back[\\s*]+edge[\\s*]+level[\\s*]+with[\\s*]+the[\\s*]+table[\\s*]+edge,[\\s*]+the[\\s*]+line[\\s*]+in[\\s*]+both[\\s*]+V[\\s*]+notches\\.[\\s*]+Tape[\\s*]+both[\\s*]+side[\\s*]+wings[\\s*]+down\\.[\\s*]+From[\\s*]+the[\\s*]+cradle's[\\s*]+front[\\s*]+edge[\\s*]+measure[\\s*]+20,[\\s*]+40[\\s*]+and[\\s*]+60[\\s*]+cm[\\s*]+along[\\s*]+the[\\s*]+line[\\s*]+and[\\s*]+draw[\\s*]+a[\\s*]+mark[\\s*]+across[\\s*]+the[\\s*]+tape[\\s*]+at[\\s*]+each\\.",
+   "why": "K"
+  },
+  {
+   "id": "set_up",
+   "page": 2,
+   "text": "Set-up, with the lamp on: unplug the phone from its charger. Make the whole phone screen plain white, for example with an empty note (dark mode off, keyboard closed). Full brightness, automatic brightness off, and set the screen to stay on. Lay the phone on its long side in the phone stand, the side without the on/off button down, and stand the arrow plate in front of it. White shows all over the arrow.",
+   "regex": "(?i)Set-up,[\\s*]+with[\\s*]+the[\\s*]+lamp[\\s*]+on:[\\s*]+unplug[\\s*]+the[\\s*]+phone[\\s*]+from[\\s*]+its[\\s*]+charger\\.[\\s*]+Make[\\s*]+the[\\s*]+whole[\\s*]+phone[\\s*]+screen[\\s*]+plain[\\s*]+white,[\\s*]+for[\\s*]+example[\\s*]+with[\\s*]+an[\\s*]+empty[\\s*]+note[\\s*]+\\(dark[\\s*]+mode[\\s*]+off,[\\s*]+keyboard[\\s*]+closed\\)\\.[\\s*]+Full[\\s*]+brightness,[\\s*]+automatic[\\s*]+brightness[\\s*]+off,[\\s*]+and[\\s*]+set[\\s*]+the[\\s*]+screen[\\s*]+to[\\s*]+stay[\\s*]+on\\.[\\s*]+Lay[\\s*]+the[\\s*]+phone[\\s*]+on[\\s*]+its[\\s*]+long[\\s*]+side[\\s*]+in[\\s*]+the[\\s*]+phone[\\s*]+stand,[\\s*]+the[\\s*]+side[\\s*]+without[\\s*]+the[\\s*]+on/off[\\s*]+button[\\s*]+down,[\\s*]+and[\\s*]+stand[\\s*]+the[\\s*]+arrow[\\s*]+plate[\\s*]+in[\\s*]+front[\\s*]+of[\\s*]+it\\.[\\s*]+White[\\s*]+shows[\\s*]+all[\\s*]+over[\\s*]+the[\\s*]+arrow\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "dark_enough",
+   "page": 2,
+   "text": "Dark enough means: with the phone covered, you cannot read this page. Wait for the evening, or close shutters and doors.",
+   "regex": "(?i)Dark[\\s*]+enough[\\s*]+means:[\\s*]+with[\\s*]+the[\\s*]+phone[\\s*]+covered,[\\s*]+you[\\s*]+cannot[\\s*]+read[\\s*]+this[\\s*]+page\\.[\\s*]+Wait[\\s*]+for[\\s*]+the[\\s*]+evening,[\\s*]+or[\\s*]+close[\\s*]+shutters[\\s*]+and[\\s*]+doors\\.",
+   "why": "K"
+  },
+  {
+   "id": "try_once",
+   "page": 2,
+   "text": "Try it once the evening before: do steps 1 to 8 yourself. After two minutes in the dark you see a pale arrow on the paper, about 6 stripes long. No picture? Make the room darker first.",
+   "regex": "(?i)Try[\\s*]+it[\\s*]+once[\\s*]+the[\\s*]+evening[\\s*]+before:[\\s*]+do[\\s*]+steps[\\s*]+1[\\s*]+to[\\s*]+8[\\s*]+yourself\\.[\\s*]+After[\\s*]+two[\\s*]+minutes[\\s*]+in[\\s*]+the[\\s*]+dark[\\s*]+you[\\s*]+see[\\s*]+a[\\s*]+pale[\\s*]+arrow[\\s*]+on[\\s*]+the[\\s*]+paper,[\\s*]+about[\\s*]+6[\\s*]+stripes[\\s*]+long\\.[\\s*]+No[\\s*]+picture\\?[\\s*]+Make[\\s*]+the[\\s*]+room[\\s*]+darker[\\s*]+first\\.",
+   "why": "K: untried by anyone, so checked in each home"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "text": "Children under 3 in the house: keep the stripe plate, the tape and broken bits out of reach: small bits can choke.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+stripe[\\s*]+plate,[\\s*]+the[\\s*]+tape[\\s*]+and[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach:[\\s*]+small[\\s*]+bits[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, the cutting, the tape, the phone, the shield, the lamp and sliding the phone stand. The child does: putting the camera together, looking, guessing and counting.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+the[\\s*]+printing,[\\s*]+the[\\s*]+cutting,[\\s*]+the[\\s*]+tape,[\\s*]+the[\\s*]+phone,[\\s*]+the[\\s*]+shield,[\\s*]+the[\\s*]+lamp[\\s*]+and[\\s*]+sliding[\\s*]+the[\\s*]+phone[\\s*]+stand\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+putting[\\s*]+the[\\s*]+camera[\\s*]+together,[\\s*]+looking,[\\s*]+guessing[\\s*]+and[\\s*]+counting\\.",
+   "why": "F17"
+  },
+  {
+   "id": "dark_room",
+   "page": 3,
+   "text": "Before the lamp goes off, clear the floor of things to trip over, chairs too. The grown-up stays at the lamp switch. In the dark, only the grown-up walks about, to the phone stand and back to the switch.",
+   "regex": "(?i)Before[\\s*]+the[\\s*]+lamp[\\s*]+goes[\\s*]+off,[\\s*]+clear[\\s*]+the[\\s*]+floor[\\s*]+of[\\s*]+things[\\s*]+to[\\s*]+trip[\\s*]+over,[\\s*]+chairs[\\s*]+too\\.[\\s*]+The[\\s*]+grown-up[\\s*]+stays[\\s*]+at[\\s*]+the[\\s*]+lamp[\\s*]+switch\\.[\\s*]+In[\\s*]+the[\\s*]+dark,[\\s*]+only[\\s*]+the[\\s*]+grown-up[\\s*]+walks[\\s*]+about,[\\s*]+to[\\s*]+the[\\s*]+phone[\\s*]+stand[\\s*]+and[\\s*]+back[\\s*]+to[\\s*]+the[\\s*]+switch\\.",
+   "why": "F: trips"
+  },
+  {
+   "id": "dark_stop",
+   "page": 3,
+   "text": "If the child does not like the dark, put the lamp on and stop for now.",
+   "regex": "(?i)If[\\s*]+the[\\s*]+child[\\s*]+does[\\s*]+not[\\s*]+like[\\s*]+the[\\s*]+dark,[\\s*]+put[\\s*]+the[\\s*]+lamp[\\s*]+on[\\s*]+and[\\s*]+stop[\\s*]+for[\\s*]+now\\.",
+   "why": "F, N"
+  },
+  {
+   "id": "no_sun",
+   "page": 3,
+   "text": "Never point the camera at the sun, and never look at the sun: it can blind you.",
+   "regex": "(?i)Never[\\s*]+point[\\s*]+the[\\s*]+camera[\\s*]+at[\\s*]+the[\\s*]+sun,[\\s*]+and[\\s*]+never[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+sun:[\\s*]+it[\\s*]+can[\\s*]+blind[\\s*]+you\\.",
+   "why": "F: eyes"
+  },
+  {
+   "id": "only_light",
+   "page": 3,
+   "text": "The arrow on the phone's white screen is the only light. Never use the torch, and do not stare straight at the arrow in the dark.",
+   "regex": "(?i)The[\\s*]+arrow[\\s*]+on[\\s*]+the[\\s*]+phone's[\\s*]+white[\\s*]+screen[\\s*]+is[\\s*]+the[\\s*]+only[\\s*]+light\\.[\\s*]+Never[\\s*]+use[\\s*]+the[\\s*]+torch,[\\s*]+and[\\s*]+do[\\s*]+not[\\s*]+stare[\\s*]+straight[\\s*]+at[\\s*]+the[\\s*]+arrow[\\s*]+in[\\s*]+the[\\s*]+dark\\.",
+   "why": "F: eyes"
+  },
+  {
+   "id": "eye_distance",
+   "page": 3,
+   "text": "Keep your eye about 20 cm behind the camera: nobody presses an eye against it.",
+   "regex": "(?i)Keep[\\s*]+your[\\s*]+eye[\\s*]+about[\\s*]+20[\\s*]+cm[\\s*]+behind[\\s*]+the[\\s*]+camera:[\\s*]+nobody[\\s*]+presses[\\s*]+an[\\s*]+eye[\\s*]+against[\\s*]+it\\.",
+   "why": "F: eyes"
+  },
+  {
+   "id": "table_edge",
+   "page": 3,
+   "text": "Kneel down slowly and mind the table edge with your face: do it once with the lamp on.",
+   "regex": "(?i)Kneel[\\s*]+down[\\s*]+slowly[\\s*]+and[\\s*]+mind[\\s*]+the[\\s*]+table[\\s*]+edge[\\s*]+with[\\s*]+your[\\s*]+face:[\\s*]+do[\\s*]+it[\\s*]+once[\\s*]+with[\\s*]+the[\\s*]+lamp[\\s*]+on\\.",
+   "why": "F: head and table edge"
+  },
+  {
+   "id": "phone_steady",
+   "page": 3,
+   "text": "Slide the phone stand by its base, never by the phone.",
+   "regex": "(?i)Slide[\\s*]+the[\\s*]+phone[\\s*]+stand[\\s*]+by[\\s*]+its[\\s*]+base,[\\s*]+never[\\s*]+by[\\s*]+the[\\s*]+phone\\.",
+   "why": "K, F"
+  },
+  {
+   "id": "test_objects",
+   "page": 3,
+   "text": "The child handles only the camera, the paper square, the stripe plate and the cradle: nothing smaller than 4 cm.",
+   "regex": "(?i)The[\\s*]+child[\\s*]+handles[\\s*]+only[\\s*]+the[\\s*]+camera,[\\s*]+the[\\s*]+paper[\\s*]+square,[\\s*]+the[\\s*]+stripe[\\s*]+plate[\\s*]+and[\\s*]+the[\\s*]+cradle:[\\s*]+nothing[\\s*]+smaller[\\s*]+than[\\s*]+4[\\s*]+cm\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the arrow plate, the phone stand and its posts, the cradle, the thin bars of the stripe plate, and the camera.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+arrow[\\s*]+plate,[\\s*]+the[\\s*]+phone[\\s*]+stand[\\s*]+and[\\s*]+its[\\s*]+posts,[\\s*]+the[\\s*]+cradle,[\\s*]+the[\\s*]+thin[\\s*]+bars[\\s*]+of[\\s*]+the[\\s*]+stripe[\\s*]+plate,[\\s*]+and[\\s*]+the[\\s*]+camera\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the arrow plate, the phone stand, the cradle, the stripe plate or the camera cracks, if the phone slips, or if it gets hot.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+arrow[\\s*]+plate,[\\s*]+the[\\s*]+phone[\\s*]+stand,[\\s*]+the[\\s*]+cradle,[\\s*]+the[\\s*]+stripe[\\s*]+plate[\\s*]+or[\\s*]+the[\\s*]+camera[\\s*]+cracks,[\\s*]+if[\\s*]+the[\\s*]+phone[\\s*]+slips,[\\s*]+or[\\s*]+if[\\s*]+it[\\s*]+gets[\\s*]+hot\\.",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (estimate): the picture is about 6 light stripes long at 20 cm, about 3 at 40 cm and about 2 at 60 cm, one more or less. It is pale, a little fuzzy at the edges, and points the other way. Keep it to yourself until the child has counted.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(estimate\\):[\\s*]+the[\\s*]+picture[\\s*]+is[\\s*]+about[\\s*]+6[\\s*]+light[\\s*]+stripes[\\s*]+long[\\s*]+at[\\s*]+20[\\s*]+cm,[\\s*]+about[\\s*]+3[\\s*]+at[\\s*]+40[\\s*]+cm[\\s*]+and[\\s*]+about[\\s*]+2[\\s*]+at[\\s*]+60[\\s*]+cm,[\\s*]+one[\\s*]+more[\\s*]+or[\\s*]+less\\.[\\s*]+It[\\s*]+is[\\s*]+pale,[\\s*]+a[\\s*]+little[\\s*]+fuzzy[\\s*]+at[\\s*]+the[\\s*]+edges,[\\s*]+and[\\s*]+points[\\s*]+the[\\s*]+other[\\s*]+way\\.[\\s*]+Keep[\\s*]+it[\\s*]+to[\\s*]+yourself[\\s*]+until[\\s*]+the[\\s*]+child[\\s*]+has[\\s*]+counted\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What did we change, and what stayed the same?\" \"Which way does the arrow in the picture point?\"",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+did[\\s*]+we[\\s*]+change,[\\s*]+and[\\s*]+what[\\s*]+stayed[\\s*]+the[\\s*]+same\\?\"[\\s*]+\"Which[\\s*]+way[\\s*]+does[\\s*]+the[\\s*]+arrow[\\s*]+in[\\s*]+the[\\s*]+picture[\\s*]+point\\?\"",
+   "why": "N"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: put the lamp on first. Put the phone's settings back. Peel the tape off the table and bin it. Keep the four printed parts, the shield and the camera together in a box, out of reach of children under 3.",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+put[\\s*]+the[\\s*]+lamp[\\s*]+on[\\s*]+first\\.[\\s*]+Put[\\s*]+the[\\s*]+phone's[\\s*]+settings[\\s*]+back\\.[\\s*]+Peel[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+bin[\\s*]+it\\.[\\s*]+Keep[\\s*]+the[\\s*]+four[\\s*]+printed[\\s*]+parts,[\\s*]+the[\\s*]+shield[\\s*]+and[\\s*]+the[\\s*]+camera[\\s*]+together[\\s*]+in[\\s*]+a[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F17"
+  },
+  {
+   "id": "step_shield",
+   "page": 4,
+   "text": "The grown-up hangs the shield over the tube, between lid 1 and the cradle, and tapes its two legs to the cradle.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+hangs[\\s*]+the[\\s*]+shield[\\s*]+over[\\s*]+the[\\s*]+tube,[\\s*]+between[\\s*]+lid[\\s*]+1[\\s*]+and[\\s*]+the[\\s*]+cradle,[\\s*]+and[\\s*]+tapes[\\s*]+its[\\s*]+two[\\s*]+legs[\\s*]+to[\\s*]+the[\\s*]+cradle\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_phone",
+   "page": 4,
+   "text": "The grown-up stands the phone, its whole screen white, and the arrow plate in the phone stand.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+stands[\\s*]+the[\\s*]+phone,[\\s*]+its[\\s*]+whole[\\s*]+screen[\\s*]+white,[\\s*]+and[\\s*]+the[\\s*]+arrow[\\s*]+plate[\\s*]+in[\\s*]+the[\\s*]+phone[\\s*]+stand\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_no_sun",
+   "page": 4,
+   "text": "Never point the camera at the sun, and never look at the sun: it can blind you.",
+   "regex": "(?i)Never[\\s*]+point[\\s*]+the[\\s*]+camera[\\s*]+at[\\s*]+the[\\s*]+sun,[\\s*]+and[\\s*]+never[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+sun:[\\s*]+it[\\s*]+can[\\s*]+blind[\\s*]+you\\.",
+   "why": "F, camera in hand"
+  },
+  {
+   "id": "step_dark",
+   "page": 5,
+   "text": "Before the lamp goes off, clear the floor of things to trip over, chairs too. The grown-up stays at the lamp switch. In the dark, only the grown-up walks about, to the phone stand and back to the switch.",
+   "regex": "(?i)Before[\\s*]+the[\\s*]+lamp[\\s*]+goes[\\s*]+off,[\\s*]+clear[\\s*]+the[\\s*]+floor[\\s*]+of[\\s*]+things[\\s*]+to[\\s*]+trip[\\s*]+over,[\\s*]+chairs[\\s*]+too\\.[\\s*]+The[\\s*]+grown-up[\\s*]+stays[\\s*]+at[\\s*]+the[\\s*]+lamp[\\s*]+switch\\.[\\s*]+In[\\s*]+the[\\s*]+dark,[\\s*]+only[\\s*]+the[\\s*]+grown-up[\\s*]+walks[\\s*]+about,[\\s*]+to[\\s*]+the[\\s*]+phone[\\s*]+stand[\\s*]+and[\\s*]+back[\\s*]+to[\\s*]+the[\\s*]+switch\\.",
+   "why": "F, before the lamp goes off"
+  },
+  {
+   "id": "step_eye",
+   "page": 5,
+   "text": "Keep your eye about 20 cm behind the camera: nobody presses an eye against it.",
+   "regex": "(?i)Keep[\\s*]+your[\\s*]+eye[\\s*]+about[\\s*]+20[\\s*]+cm[\\s*]+behind[\\s*]+the[\\s*]+camera:[\\s*]+nobody[\\s*]+presses[\\s*]+an[\\s*]+eye[\\s*]+against[\\s*]+it\\.",
+   "why": "F, at the first look"
+  },
+  {
+   "id": "step_only_light",
+   "page": 5,
+   "text": "The arrow on the phone's white screen is the only light. Never use the torch, and do not stare straight at the arrow in the dark.",
+   "regex": "(?i)The[\\s*]+arrow[\\s*]+on[\\s*]+the[\\s*]+phone's[\\s*]+white[\\s*]+screen[\\s*]+is[\\s*]+the[\\s*]+only[\\s*]+light\\.[\\s*]+Never[\\s*]+use[\\s*]+the[\\s*]+torch,[\\s*]+and[\\s*]+do[\\s*]+not[\\s*]+stare[\\s*]+straight[\\s*]+at[\\s*]+the[\\s*]+arrow[\\s*]+in[\\s*]+the[\\s*]+dark\\.",
+   "why": "F, at the first look"
+  },
+  {
+   "id": "step_table_edge",
+   "page": 5,
+   "text": "Kneel down slowly and mind the table edge with your face: do it once with the lamp on.",
+   "regex": "(?i)Kneel[\\s*]+down[\\s*]+slowly[\\s*]+and[\\s*]+mind[\\s*]+the[\\s*]+table[\\s*]+edge[\\s*]+with[\\s*]+your[\\s*]+face:[\\s*]+do[\\s*]+it[\\s*]+once[\\s*]+with[\\s*]+the[\\s*]+lamp[\\s*]+on\\.",
+   "why": "F, before kneeling"
+  },
+  {
+   "id": "step_wait",
+   "page": 5,
+   "text": "Wait two minutes or more. Your eyes must get used to the dark.",
+   "regex": "(?i)Wait[\\s*]+two[\\s*]+minutes[\\s*]+or[\\s*]+more\\.[\\s*]+Your[\\s*]+eyes[\\s*]+must[\\s*]+get[\\s*]+used[\\s*]+to[\\s*]+the[\\s*]+dark\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_part_stripes",
+   "page": 5,
+   "text": "Count the light stripes, not the dark bars. Two part stripes, one at each end, make one.",
+   "regex": "(?i)Count[\\s*]+the[\\s*]+light[\\s*]+stripes,[\\s*]+not[\\s*]+the[\\s*]+dark[\\s*]+bars\\.[\\s*]+Two[\\s*]+part[\\s*]+stripes,[\\s*]+one[\\s*]+at[\\s*]+each[\\s*]+end,[\\s*]+make[\\s*]+one\\.",
+   "why": "K: the count"
+  },
+  {
+   "id": "step_slide",
+   "page": 5,
+   "text": "The grown-up slides the phone stand by its base, never by the phone.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+slides[\\s*]+the[\\s*]+phone[\\s*]+stand[\\s*]+by[\\s*]+its[\\s*]+base,[\\s*]+never[\\s*]+by[\\s*]+the[\\s*]+phone\\.",
+   "why": "K, F"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess: now the arrow goes twice as far away, from 20 to 40 cm. How long is its picture?",
+   "regex": "(?i)Guess:[\\s*]+now[\\s*]+the[\\s*]+arrow[\\s*]+goes[\\s*]+twice[\\s*]+as[\\s*]+far[\\s*]+away,[\\s*]+from[\\s*]+20[\\s*]+to[\\s*]+40[\\s*]+cm\\.[\\s*]+How[\\s*]+long[\\s*]+is[\\s*]+its[\\s*]+picture\\?",
+   "why": "G"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "extra_dark",
+   "page": 6,
+   "text": "Before the lamp goes off, clear the floor of things to trip over, chairs too. The grown-up stays at the lamp switch. In the dark, only the grown-up walks about, to the phone stand and back to the switch.",
+   "regex": "(?i)Before[\\s*]+the[\\s*]+lamp[\\s*]+goes[\\s*]+off,[\\s*]+clear[\\s*]+the[\\s*]+floor[\\s*]+of[\\s*]+things[\\s*]+to[\\s*]+trip[\\s*]+over,[\\s*]+chairs[\\s*]+too\\.[\\s*]+The[\\s*]+grown-up[\\s*]+stays[\\s*]+at[\\s*]+the[\\s*]+lamp[\\s*]+switch\\.[\\s*]+In[\\s*]+the[\\s*]+dark,[\\s*]+only[\\s*]+the[\\s*]+grown-up[\\s*]+walks[\\s*]+about,[\\s*]+to[\\s*]+the[\\s*]+phone[\\s*]+stand[\\s*]+and[\\s*]+back[\\s*]+to[\\s*]+the[\\s*]+switch\\.",
+   "why": "F, at 9–12: go further"
+  },
+  {
+   "id": "extra_eye",
+   "page": 6,
+   "text": "Keep your eye about 20 cm behind the camera: nobody presses an eye against it.",
+   "regex": "(?i)Keep[\\s*]+your[\\s*]+eye[\\s*]+about[\\s*]+20[\\s*]+cm[\\s*]+behind[\\s*]+the[\\s*]+camera:[\\s*]+nobody[\\s*]+presses[\\s*]+an[\\s*]+eye[\\s*]+against[\\s*]+it\\.",
+   "why": "F, at 9–12: go further"
+  },
+  {
+   "id": "seated_way",
+   "page": 3,
+   "text": "Kneeling is hard? The child sits at the table edge on a low seat or in a wheelchair and leans down until the eye is level. Set the seat in place and try it before the lamp goes off.",
+   "regex": "(?i)Kneeling[\\s*]+is[\\s*]+hard\\?[\\s*]+The[\\s*]+child[\\s*]+sits[\\s*]+at[\\s*]+the[\\s*]+table[\\s*]+edge[\\s*]+on[\\s*]+a[\\s*]+low[\\s*]+seat[\\s*]+or[\\s*]+in[\\s*]+a[\\s*]+wheelchair[\\s*]+and[\\s*]+leans[\\s*]+down[\\s*]+until[\\s*]+the[\\s*]+eye[\\s*]+is[\\s*]+level\\.[\\s*]+Set[\\s*]+the[\\s*]+seat[\\s*]+in[\\s*]+place[\\s*]+and[\\s*]+try[\\s*]+it[\\s*]+before[\\s*]+the[\\s*]+lamp[\\s*]+goes[\\s*]+off\\.",
+   "why": "R r1: a way to look without kneeling"
+  },
+  {
+   "id": "step_seated",
+   "page": 5,
+   "text": "Kneel or sit at the table edge, eye level with the camera.",
+   "regex": "(?i)Kneel[\\s*]+or[\\s*]+sit[\\s*]+at[\\s*]+the[\\s*]+table[\\s*]+edge,[\\s*]+eye[\\s*]+level[\\s*]+with[\\s*]+the[\\s*]+camera\\.",
+   "why": "R r1"
+  },
+  {
+   "id": "product_spread",
+   "page": 6,
+   "text": "One stripe more or less changes that a lot when the arrow is far away. At 60 cm, 90 to 180 is fine.",
+   "regex": "(?i)One[\\s*]+stripe[\\s*]+more[\\s*]+or[\\s*]+less[\\s*]+changes[\\s*]+that[\\s*]+a[\\s*]+lot[\\s*]+when[\\s*]+the[\\s*]+arrow[\\s*]+is[\\s*]+far[\\s*]+away\\.[\\s*]+At[\\s*]+60[\\s*]+cm,[\\s*]+90[\\s*]+to[\\s*]+180[\\s*]+is[\\s*]+fine\\.",
+   "why": "K, M r1: the model's 1.5 to 3 stripes at 60 cm"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "stripe": [
+   "band",
+   "grid"
+  ],
+  "picture": [
+   "image",
+   "projection"
+  ],
+  "arrow plate": [
+   "mask",
+   "stencil"
+  ],
+  "shield": [
+   "hood",
+   "curtain"
+  ],
+  "hole": [
+   "aperture",
+   "lens"
+  ],
+  "mark": [
+   "knot",
+   "tag"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any sharp first-layer lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit, right after printing"
+  },
+  {
+   "id": "cut_shield",
+   "when": "the day before",
+   "regex": "(?i)the day before, the grown-up cuts the shield"
+  },
+  {
+   "id": "tape_line",
+   "when": "the day before, or just before the session",
+   "regex": "(?i)lay out the table: stick a straight line of tape"
+  },
+  {
+   "id": "try_once",
+   "when": "the evening before",
+   "regex": "(?i)try it once the evening before"
+  },
+  {
+   "id": "set_up",
+   "when": "for the try-out and again just before the session",
+   "regex": "(?i)set-up, with the lamp on"
+  },
+  {
+   "id": "dark_enough",
+   "when": "for the try-out and just before the session",
+   "regex": "(?i)dark enough means"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up: put the lamp on first"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "lines",
+   "text": "Light goes in straight lines. Light from the right end of the arrow goes through the hole and lands on the left of the paper. Light from the left end lands on the right. So the picture points the other way.",
+   "true_for": [
+    "every distance"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "shorter",
+   "text": "When the arrow is farther away, the lines from its two ends come in closer together. They land closer together on the paper too: the picture is shorter.",
+   "true_for": [
+    "arrow farther away, paper at the same place"
+   ],
+   "false_for": [
+    "arrow nearer"
+   ]
+  },
+  {
+   "id": "half",
+   "text": "Twice as far away: half as long. Three times as far: a third as long.",
+   "true_for": [
+    "lengths measured from the hole, paper at the same place"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "product",
+   "text": "Distance in cm × number of stripes comes out about the same every time, about 120.",
+   "true_for": [
+    "20, 30, 40 and 60 cm"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "no_focus",
+   "text": "You never had to make the picture sharp: there is no glass to set. It is about as fuzzy near as far, because the hole is the same size.",
+   "true_for": [
+    "20 to 60 cm"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "extra_edge",
+   "text": "The picture always looks a tiny bit too long, because the hole makes its ends fuzzy.",
+   "true_for": [
+    "every distance"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, phone in the stand",
+   "part": "phone_stand",
+   "load_off_by": "grown-up holds the phone until it leans on both posts",
+   "hands_away": "none; nothing is under spring load",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 5, sliding the stand",
+   "part": "phone_stand",
+   "load_off_by": "grown-up slides it by its base",
+   "hands_away": "child's hands stay at the table edge",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect, page 6 answer",
+   "text": "about 6, 3 and 2 stripes, one more or less",
+   "model_output": "straight lines: 5.8, 2.9, 1.9; counted in 9 of 10 homes: 5.5–6.5, 2.5–4, 1.5–3; all three within one stripe in 81.9 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 test, page 6 answer",
+   "text": "twice as far, half as long",
+   "model_output": "seen, whole, countable and nearer to half than to the other guesses in 93.1 % of simulated homes",
+   "result": "clear"
+  },
+  {
+   "where": "page 6 why it works",
+   "text": "distance × stripes is about 120",
+   "model_output": "117 at every distance (90 mm × 65 mm ÷ 5 mm); with the nearest half stripes 6, 4, 3, 2 it is 120",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why it works",
+   "text": "about as fuzzy near as far",
+   "model_output": "spot 3.2 mm at 20 cm, 2.7 mm at 60 cm",
+   "result": "ok with 'about'"
+  },
+  {
+   "where": "page 2 and 3, dark room and shield",
+   "text": "dark enough: you cannot read this page",
+   "model_output": "with a lamp in the corridor it works in about 10 % of homes; without the shield in none",
+   "result": "ok: both are required lines"
+  }
+ ]
+}

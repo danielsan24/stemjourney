@@ -1,0 +1,30 @@
+{
+ "judge": "A",
+ "item": "OP+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "A5.1 met: make cad and make cad-check run clean. drum and base each have .stl and .3mf, watertight, one body, 0 mm2 unsupported overhang in the declared orientation (cad/out/check_mesh.json). print_notes.md records orientation, layer, infill, time and grams.",
+  "A5.3 caps met: longest part 143.96 mm (envelope 170); bridges 10.4 mm (hub ceiling, z 14.4) and 4 mm (slit tops), limit 20; walls 1.6 mm drum, 3.0 mm base; volume model 66.1 g / 2.0 h, print_notes slicer figure 62.9 g / 2.07 h, both under 72 g / 3.6 h, so no shrink pass is due. TURN_CLEAR 0.40 mm is in the free class (0.35-0.50).",
+  "A1 mini: native fit, one plate, cad/out/bed_180mm/plate_1.3mf holds both parts inside 144 x 161.6 mm with the detection corner free (plates.json); spec section 7 and print_notes.md say so.",
+  "Printers: print/compatibility.md has a bed and a stock PLA profile for all five; print_notes.md names each and honestly says the Prusa and Creality profiles were not sliced for this card. The slicing claim itself was read in print_notes.md, not re-run.",
+  "A5.2 NOT met: print_notes.md 'Fits', row 'drum on the base's pin', says adjustable feature 'none needed'. The rubric and GUIDANCE 5.3 ask for one on every fit. There is no slot, shim, wedge or looser variant, and the fit-gauge coupon is not mentioned in print_notes.md, spec.md or story.md (text search).",
+  "The written rescue does not work as a rescue: 'still stiff: reprint the base' (Fits table and After printing 2) prints the same 10.00 mm pin on the same machine, so the same fit comes back.",
+  "The tolerance row is mislabelled: 'both parts 0.15 mm off: 0.25 to 0.55 mm' is TURN_CLEAR -/+ one TOL (op_plus_5.py assembly_checks). With pin and bore each 0.15 mm off on the diameter, the clearance is 0.10 to 0.70 mm. My arithmetic: the loose end still clears (rim dip 45.8 x 0.70 / 10.4 = 3.1 mm of the 4 mm gap); the tight end, 0.10 mm, is below the free class and is the case with no working remedy.",
+  "A5.4 does not apply: no LW-PLA. No bought object goes in a bore, so the +0.15 mm compensation does not apply.",
+  "Score reasoning: no 1-anchor is reached. A5.2 fails on substance, not polish, so 4 is not available; conservative rule gives 3.",
+  "Images viewed: experiments/OP+5/cad/out/preview/drum.png, experiments/OP+5/cad/out/preview/base.png."
+ ],
+ "blocking_fixes": [
+  "experiments/OP+5/cad/op_plus_5.py base() and main(): make the pin diameter an argument and export a looser variant 'base_easy' (pin 9.7 mm, named parameter, e.g. PIN_EASY = 0.30), qty 0 in parts.json, with its own mark on the tab; add it to the A1 mini variants plate. In cad/print_notes.md 'Fits', 'After printing' 2 and 'Print quantities per file', replace 'none needed' and 'reprint the base' with 'still stiff: print base_easy (pin 0.3 mm thinner)'. Use the same words wherever the card says to reprint the base.",
+  "experiments/OP+5/cad/op_plus_5.py assembly_checks() and cad/print_notes.md 'Fits' column 'both parts 0.15 mm off': compute it with 2 x TOL (0.10 to 0.70 mm; rim dip 3.1 mm at most, gap 4 mm), or rename the column to '0.15 mm off in total'. Correct 'One pin and one bore work across +/-0.15 mm' to match.",
+  "experiments/OP+5/cad/print_notes.md 'Fits': add one line on the Week 1 fit-gauge coupon (print/fit_coupon): it shows whether this printer makes holes tight; if it does, start with base_easy. State that no bought object goes into this card's parts, so no ladder number is needed."
+ ],
+ "non_blocking": [
+  "cad/print_notes.md 'After printing': say how to clear the hole (which tool, grown-up only) and to remove any sagging strand on the hub ceiling, because the pin's tip rubs on that 10.4 mm bridge.",
+  "cad/print_notes.md: the parts table (66.1 g, 2.0 h) and the Estimates line (62.9 g, 2.07 h) give two totals; mark the slicer figure as the one to use in the table's total row.",
+  "Slice the plate for the Prusa CORE One+ and Creality K3 profiles too, when a slicer run is possible."
+ ],
+ "judged_hash": "9ec29bda335b61251fc1f75da1f474c070a4a93f1f626365631a30b7398a1ae9",
+ "confidence": "med"
+}

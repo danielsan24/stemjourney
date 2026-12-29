@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "OP+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed experiments/OP+5/cad/out/preview/drum.png and base.png against dist/preview/OP+5/page-1.png to page-6.png (all six opened as images), plus close crops of dist/pdf-a4/OP+5.pdf pages 1, 4, 5 and 6. The CAD outputs, figures and pages already present were used without a rebuild: their timestamps are newer than their sources (pages 21:16:50, last figure 21:16:21, meshes 21:01:18, CAD source 21:00:10).",
+  "Q5.1 parts: spec section 8, parts.json and page-1.png agree on drum x1 and base x1. The drum on page-1.png has the slits in the upper wall, closed rim and proportions of drum.png; the base has the round plate, pin with foot, ridge and rounded tab of base.png. page-4.png step 4 calls out 1 x drum, step 5 calls out 1 x base. No extra printed part is drawn.",
+  "Q5.2 labels: rim, slits, drum, paper strip, tab, base and pin on page-1.png, pin's tip on page-2.png, and tab A, tab B, box 1 and pin on page-4.png all end on the real feature.",
+  "Q5.3 build order, page-4.png: strip coloured, cut, joined, curled into the drum, drum lowered on the pin. This is possible with the CAD. The step 5 section shows the blind hub hanging on the small tip with air above the base, as in op_plus_5.py. The strip boxes run the right way and tab B lies behind box 1.",
+  "page-3.png: tab to the child's right, hand behind the ridge, push direction and turning arrow agree with each other. page-5.png step 6: eye height, 30 cm and the sight line through a near slit to the far wall are drawn to scale and agree with features.json.",
+  "Mismatch, page-5.png step 8 (Q3.1): the text sends the child back to the place from step 6, about 10 cm above the rim, but the eye is drawn about level with the rim, and the sight line stops at the drum's left edge. Compare step 6 on the same page, where the eye is more than one drum height above the rim. At rim height the slits (z 29 to 63) show only the upper part of the strip (z 1.6 to 25.6): the lowest line of sight meets the far wall at about z 17. make_figs.py turning() places the eye at a fixed page position, not from EYE_UP.",
+  "Mismatch, page-5.png step 7 (Q3.1): the eye is drawn only about 4 cm above the rim by the drum's own scale, lower than in step 6. From the CAD (inner radius 44.2, height 69, strip top at z 25.6), an eye 30 cm away must be about 15 cm or more above the rim before any of the strip shows over the near rim. The drawn line ends on the upper inside wall, so the pictured pose cannot give the smear. The page 6 over-the-rim view is itself drawn from 330 mm above the rim.",
+  "The steps can still be done from the text and the step 6 picture, so this is the 3 anchor and not the 1 anchor. For ages 6 to 8 a mismatch in a step picture is blocking."
+ ],
+ "blocking_fixes": [
+  "content/OP+5/illustrations/make_figs.py, turning() for step-8 (page 5, step 8): draw the eye at the step 6 height, about 10 cm above the rim and clearly more than one drum height above it at the drum's scale, and run the dashed line down through a near slit to the strip on the far wall. Reuse the step 6 side view (scale and EYE_UP) if the oblique view has no room.",
+  "content/OP+5/illustrations/make_figs.py, turning() for step-7 (page 5, step 7): draw the eye clearly higher than in steps 6 and 8, at least 15 cm above the rim at the drum's scale (about 20 cm is safer), with the dashed line passing over the near rim and down to the paper strip on the far wall. Do not end it on the upper wall.",
+  "content/OP+5/story.md, page 5, step 7: add that the child goes higher than in step 6, until the paper strip can be seen over the rim, so that text and corrected picture agree."
+ ],
+ "non_blocking": [
+  "page 5, steps 7 and 8: the fingertips of the hand on the tab reach the ridge, and most of the tab is hidden. Move the hand outwards so that the ridge is visible between fingers and drum, as on pages 1 and 3.",
+  "page 5 guesses A to C and page 6 'through the slits': view_from() leaves out the hub (16.4 mm wide, 16 mm high). By the CAD its top would show in the middle of the floor from this eye height. Add it.",
+  "page 5, steps 7 and 8: the 30 cm label stands on a line that is about 13 cm at the drum's scale. Add a break mark if the true distance does not fit."
+ ],
+ "judged_hash": "9ec29bda335b61251fc1f75da1f474c070a4a93f1f626365631a30b7398a1ae9",
+ "pages_viewed": [
+  "dist/preview/OP+5/page-1.png",
+  "dist/preview/OP+5/page-2.png",
+  "dist/preview/OP+5/page-3.png",
+  "dist/preview/OP+5/page-4.png",
+  "dist/preview/OP+5/page-5.png",
+  "dist/preview/OP+5/page-6.png"
+ ],
+ "confidence": "high"
+}
