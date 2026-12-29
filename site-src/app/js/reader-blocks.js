@@ -79,7 +79,7 @@ export function draw(b, S, inBox = false) {
     case 'table': return h('div.table-scroll', { id: b.id, tabindex: 0 }, h('table', null, h('tbody', null, b.rows.map(r => h('tr', null, r.map(c => h(c.th ? 'th' : 'td', { html: c.h, colspan: c.colspan, rowspan: c.rowspan })))))));
     case 'group': return h('div.group', { id: b.id }, b.blocks.map(x => draw(x, S, inBox)));
     case 'box': return box(b, S);
-    case 'grid': return h(`div.grid.${b.kind}`, { id: b.id, style: `--n:${b.items.length}` }, b.items.map(i => i.key
+    case 'grid': return h(`div.grid.${b.kind}`, { id: b.id, style: `--n:${b.items.length};--cols:${b.cols || 1}` }, b.items.map(i => i.key
       ? stepCard(i, S)
       : h('div.cell', { 'data-only': i.blocks.length === 1 ? i.blocks[0].t : null }, i.blocks.map(x => draw(x, S, inBox)))));
   }

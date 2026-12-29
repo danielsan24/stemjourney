@@ -225,7 +225,7 @@ class Builder:
                 w = etree.Element("p")
                 for r in run:
                     w.append(r)
-                if norm("".join(w.itertext())) or w.find(".//svg") is not None:
+                if norm("".join(w.itertext())) or w.find(".//svg") is not None or w.xpath(".//span[@class='tb' or @class='wl' or @class='wl long']"):
                     out.append(dict(t="text", id=self.start(), html=self.inline(w).strip()))
                 run.clear()
         for ch in list(el):
@@ -284,6 +284,8 @@ class Builder:
                     if c.tag not in ("td", "th"):
                         continue
                     h = self.inline(c).strip()
+                    if c.tag == "td" and re.search(r"\d\s*:$", h):              # "try 1:" and room to write
+                        h += f' <span data-nf="{self.field("cell")}" data-nk="cell"></span>'
                     if not h and c.tag == "td":
                         h = f'<span data-nf="{self.field("cell")}" data-nk="cell"></span>'
                     cell = dict(h=h)
@@ -341,15 +343,32 @@ class Builder:
                 own = {"box", "nine-twelve", "upside"} | WRITE_CLS
                 whole = own & set((c.get("class") or "").split()) or RULE.search(c.get("style") or "") or {"cer", "ruled"} & set(cls)
                 bs = self.block(c) if whole else self.blocks(c)
-                if bs:
+                if bs or "gq" in cls:
                     items.append(dict(blocks=bs))
             if {"cer", "ruled"} & set(cls):
                 return [dict(t="group", id=i, blocks=[b for it in items for b in it["blocks"]])]
             kind = ("choice" if set(cls) & {"choice-grid", "guess3", "gq"} else "tiles" if "tiles" in cls
                     else "bubbles" if "bubbles" in cls else "grid")
-            g = dict(t="grid", id=i, kind=kind, items=items)
+            if "gq" in cls:                             # a small table drawn as a grid: rows and columns carry the meaning
+                return [dict(t="grid", id=i, kind="matrix", cols=self.columns("gq"), items=items)]
+            g = dict(t="grid", id=i, kind=kind, items=self.pairs(items))
             return [self.steps_of(g)]
         return self.blocks(el)
+
+    def columns(self, cls):
+        """how many columns the page's own style gives to a grid"""
+        m = re.search(rf"\.{cls}\{{[^}}]*grid-template-columns:([^;}}]+)", self.style)
+        t = re.sub(r"repeat\((\d+),([^)]*)\)", lambda r: " ".join([r.group(2).strip()] * int(r.group(1))), m.group(1))
+        return len(t.split())
+
+    @staticmethod
+    def pairs(items):
+        """picture, words, picture, words: each picture goes into one cell with its words"""
+        kind = lambda i: "F" if all(b["t"] == "fig" for b in i["blocks"]) else "T" if all(b["t"] in ("text", "list") for b in i["blocks"]) else "x"
+        pat = "".join(kind(i) for i in items)
+        if len(items) >= 4 and re.fullmatch(r"(?:FT)+|(?:TF)+", pat):
+            return [dict(blocks=a["blocks"] + b["blocks"]) for a, b in zip(items[::2], items[1::2])]
+        return items
 
     # ------------------------------------------------------------ steps
     def lead_no(self, b):
@@ -470,6 +489,7 @@ class Builder:
             self.page, self.count = n, 0
             self.role = role_of(n) or "other"
             self.role_comic = "comic" in cls.split()
+            self.style = " ".join(st.text or "" for st in sec.iter("style"))
             for st in sec.iter("style"):
                 st.text = ""
             src_words.append(norm(" ".join(sec.itertext())))
