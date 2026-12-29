@@ -48,7 +48,7 @@ window.SJ = (() => {
     for (const f of root.querySelectorAll('figure .fig-stage')) { const r = f.getBoundingClientRect(), W = innerWidth; if (r.width > W * (W < 700 ? 3.2 : 1.6)) out.push({ kind: 'picture far too large', el: name(f.closest('[data-fid]')), d: `${Math.round(r.width)} px wide on a screen of ${W}` }); }
     // clipped: a box that hides overflow and holds more than it shows
     for (const e of root.querySelectorAll('*')) { if (e instanceof SVGElement || skip(e) || e.clientWidth < 3) continue; const s = getComputedStyle(e);
-      if (/(hidden|clip)/.test(s.overflowX + s.overflowY) && (e.scrollWidth > e.clientWidth + 2 && s.overflowX !== 'auto' && s.overflowX !== 'scroll' || e.scrollHeight > e.clientHeight + 2 && s.overflowY !== 'auto' && s.overflowY !== 'scroll') && vis(e) && e.innerText && e.innerText.trim() && e.tagName !== 'INPUT' && e.tagName !== 'TEXTAREA' && !e.matches('.map-port,.film,.ep-title b'))      // a long title in the bar may end in dots: the page has it in full
+      if ((/(hidden|clip)/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 2 || /(hidden|clip)/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 2) && vis(e) && e.innerText && e.innerText.trim() && e.tagName !== 'INPUT' && e.tagName !== 'TEXTAREA' && !e.matches('.map-port,.film,.ep-title b,.fig-stage'))      // a long title in the bar may end in dots: the page has it in full
         out.push({ kind: 'text cut off', el: name(e), d: `${e.scrollWidth}x${e.scrollHeight} in ${e.clientWidth}x${e.clientHeight}` }); }
     // overlap: line boxes of different leaves on top of each other
     const rects = []; for (const e of html) { if (e.closest('#overlay') || pinned(e)) continue;
@@ -122,6 +122,7 @@ window.SJ = (() => {
     for (const f of document.querySelectorAll('.do-stage [data-nf]')) if (!f.querySelector('textarea,button,input')) say('a place to write is dead', f.dataset.nf);
     const s = document.querySelector('.step.big'), l = document.querySelector('.do-lead'), pic = document.querySelector('.do-pic');
     if (s) { const a = s.getBoundingClientRect(); if (l) { const b = l.getBoundingClientRect(); if (b.left < a.right - 2) { if (b.top < a.bottom - 2 || b.top > a.bottom + 60 || (pic.firstChild && pic.getBoundingClientRect().top < b.bottom - 2)) say('the rules are not right under the words of the step', ''); } else if (b.top > l.closest('.do-pane').getBoundingClientRect().top + 40) say('the rules are not at the top beside the step', ''); }
+      { const q = s.closest('.do-pane').getBoundingClientRect(); if (a.top > q.top + 40 || a.top + 40 > q.bottom) say('the words of the step are not in the first view', `${Math.round(a.top - q.top)} px down`); const f = l && [...l.children].find(e => !/^H/.test(e.tagName)); if (f && f.getBoundingClientRect().top > l.closest('.do-pane').getBoundingClientRect().bottom - 60) say('the first rule is not in the first view', f.textContent.slice(0, 50)); }
       const t = document.querySelector('.step-timer'); if (t && innerWidth < 700 && t.getBoundingClientRect().bottom > bar.top) say('the timer is below the first screen', ''); }
     return out; };
   return { cut, step, covered, safe, find, mark, aim, hscroll, text, words, contrast, targets, links, focus, vis, name, label };

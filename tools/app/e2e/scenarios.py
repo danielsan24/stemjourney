@@ -84,7 +84,7 @@ def want(ep):
 
 
 SEV = {"picture far too large": "critical", "page scrolls sideways": "critical", "sticks out to the right": "major", "text cut off": "major", "text over text": "major", "picture words leave the picture": "minor",
-       "picture words over each other": "minor", "a picture or table is cut at the side": "critical", "the bar with Next is not on the screen": "critical", "words run under the bar": "critical", "no sign that there is more below": "critical", "a place to write is dead": "critical", "the rules are not right under the words of the step": "critical", "the rules are not at the top beside the step": "critical", "the timer is below the first screen": "major", "picture words too small": "major", "text under 16 px": "major", "contrast": "major", "small target": "major"}
+       "picture words over each other": "minor", "a picture or table is cut at the side": "critical", "the bar with Next is not on the screen": "critical", "words run under the bar": "critical", "no sign that there is more below": "critical", "a place to write is dead": "critical", "the rules are not right under the words of the step": "critical", "the rules are not at the top beside the step": "critical", "the timer is below the first screen": "major", "the words of the step are not in the first view": "critical", "the first rule is not in the first view": "critical", "picture words too small": "major", "text under 16 px": "major", "contrast": "major", "small target": "major"}
 
 
 def owner_of(el, default):
@@ -500,7 +500,7 @@ def modes(r, device, site, app, opt):
             for s in js["sections"]:
                 at = next((i for i, b in enumerate(s["blocks"]) if b.get("kind") == "steps"), None)
                 if at is not None:
-                    leads[s["page"]] = [x for x in want(dict(sections=[dict(s, blocks=s["blocks"][:at])])) if x[2]]
+                    leads[s["page"]] = [x for x in want(dict(sections=[dict(s, blocks=[b for b in s["blocks"][:at] if b.get("care")])]))]      # "grown-up reads" alone is no rule
             pages = {i["key"]: s["page"] for b, s, _ in blocks(js) for i in b.get("items", []) if isinstance(i, dict) and i.get("key") and s["role"] not in ("comic1", "comic2")}
             low = steps_n = 0
             for _ in range(80):
@@ -521,7 +521,7 @@ def modes(r, device, site, app, opt):
                     first = "".join(norm(p) for x in want(dict(sections=adult[:1])) for p in x[1])
                     r.check("step by step opens with the pages for the grown-up", bool(adult) and key == adult[0]["id"] + "g" and all(norm(p) in txt for x in want(dict(sections=adult[:1])) for p in x[1]) and bool(first), f"opens at {key}", "W1", "critical", f"{route}/do-{key}")
                 grades = {b["id"]: b.get("care", 0) if b.get("kind") != "grown-up" else 2 for b, s2, _ in blocks(js) if s2["page"] == pages.get(key)}
-                shown = [i for i in c.js("[...document.querySelectorAll('.do-lead>[id]')].filter(e=>!/^H/.test(e.tagName)).map(e=>e.id)") if i in grades]
+                shown = [i for i in c.js("[...document.querySelectorAll('.do-lead>[id]')].filter(e=>!/^H/.test(e.tagName)&&!e.dataset.own).map(e=>e.id)") if i in grades]
                 if shown and [grades[i] for i in shown] != sorted((grades[i] for i in shown), reverse=True):
                     r.check("bans and dangers come first beside a step", False, f"{key}: {[(i, grades[i]) for i in shown][:5]}", "W1", "critical", f"{route}/do-{key}")
                 report(r, c, bad, f"{route}/do-{key}", "W1", limit=6)
@@ -1076,6 +1076,19 @@ def layout(r, device, site, app, opt):
         r.noproblems(c, "layout")
 
 
+def slow(r, device, site, app, opt):
+    """a slow phone, an adventure opened directly (a link, a QR code): its fields come in late, and no table may run off the screen or widen the page"""
+    d, eps = opt
+    for ep in eps:
+        with Human(device, site) as c:
+            c.cdp("Emulation.setCPUThrottlingRate", rate=4)
+            c.goto(f"#/{d}/{ep}", timeout=40)
+            time.sleep(2.5)
+            bad = c.js("SJ.cut()") + c.js("SJ.hscroll()")
+            w = c.js("[innerWidth,document.documentElement.scrollWidth,Math.round(document.getElementById('nav').getBoundingClientRect().right)]")
+            r.check("tables stay on the screen of a slow phone", not bad and w[1] <= w[0] + 1 and w[2] <= w[0] + 1, f"{w} " + "; ".join(f"{b['el']} {b['d']}" for b in bad[:3]), "W1", "critical", f"#/{d}/{ep}", r.shot(c, f"{d}-{ep}") if bad else "")
+
+
 def places(r, device, site, app, opt):
     """Back returns to the place left; a table is the same table in both ways of reading; yes or no can be ringed; a card is ticked by its picture; pictures open large"""
     with Human(device, site) as c:
@@ -1116,9 +1129,9 @@ def places(r, device, site, app, opt):
         r.noproblems(c, "places")
 
 
-ALL = {"places": (places, [None]), "layout": (layout, [None]), "notes": (notes, [None]), "firstrun": (firstrun, [None]), "map": (mapview, [None]), "offline": (offline, [None]),
+ALL = {"places": (places, [None]), "slow": (slow, [("en", ["LO-1", "MA-3", "MA-1", "MC-3"]), ("en", ["AC-1", "AC-3", "BI-3", "BI-4"]), ("en", ["DY-5", "EM-2", "FL-4", "FL-5"]), ("de", ["AC-1", "CH-2", "PL-2", "LO-2"]), ("fr", ["FL-5", "DY-2", "OP-3", "MS-2"])]), "layout": (layout, [None]), "notes": (notes, [None]), "firstrun": (firstrun, [None]), "map": (mapview, [None]), "offline": (offline, [None]),
        "modes": (modes, [(d, k) for d in ("en", "it") for k in range(6)]), "crawl": (crawl, DIRS), "read": (read, READ), "a11y": (a11y, [None])}
-DEVICES = {"read": ["tab", "phone", "phone-land"]}
+DEVICES = {"slow": ["phone"], "read": ["tab", "phone", "phone-land"]}
 
 
 def wanted(name, device, opt):

@@ -1,6 +1,6 @@
 /* The reader (W1). Everything wraps; nothing scrolls sideways. A picture is as wide as its place; when its words come out
    under 16 px there (figure.tiny, set by reader-blocks.js from --w and --mm), they stand under it as text. */
-.reader-body{max-width:1240px;margin:0 auto}
+.reader-body{max-width:1240px;margin:0 auto;overflow-x:clip;overflow-clip-margin:12px}
 .ep-head{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 calc(-1*var(--gap));padding:4px var(--gap) 0;border-bottom:1px solid var(--line)}
 .ep-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .ep-bar .back{display:grid;place-items:center;width:var(--tap);height:var(--tap);font-size:1.6rem;text-decoration:none;color:var(--link);border-radius:50%;flex:none}
@@ -185,12 +185,19 @@ td>.fig{margin:0;min-width:110px}
 .slide.two.beside .fig-stage{width:min(calc((100cqw - 236px)/2),max(calc(var(--free)*var(--w)/var(--h)),calc(var(--w)/var(--mm)*16.2px)))}
 .lines-col{display:grid;gap:14px;align-content:center;min-width:0}
 .lines-col section{display:grid;gap:4px;min-width:0}.lines-col .line-n{color:var(--mist)}
-.lines-col .gloss{margin:0;padding:8px 12px;overflow-wrap:break-word}
+.lines-col .gloss{margin:0;padding:8px 12px;overflow-wrap:anywhere;hyphens:auto}
 .film-bar{display:flex;align-items:center;justify-content:center;gap:20px;padding:4px 0}
 .film-btn{width:60px;height:52px;border-radius:26px;border:2px solid var(--accent);background:var(--surface);color:var(--link);font-size:2rem;line-height:1;cursor:pointer}
 .film-btn:disabled{opacity:.35}.film-count{min-width:9rem;text-align:center;font-weight:650}
 .panel-end{text-align:center;max-width:30rem}.panel-end h2{border:0}.panel-end .btn{margin:0 4px 12px}
-@media (max-height:500px){.film-wrap{height:calc(100dvh - var(--bar,0px) - 8px)}.slide .panel{--free:calc(100dvh - var(--bar,0px) - 142px)!important}}
+/* a phone on its side: the panel whole, as high as the screen; its words, and the translation, beside it */
+@media (max-height:500px){
+ .film-wrap{height:calc(100dvh - var(--bar,0px) - 8px)}
+ .slide .fig-stage,.slide.two .fig-stage{width:calc((100dvh - var(--bar,0px) - 96px)*var(--w)/var(--h));max-width:calc(100cqw - 220px)}
+ .slide .panel,.slide .panel:has(>.gloss.tr){display:grid;grid-template-columns:auto minmax(200px,360px);column-gap:14px;align-items:start}
+ .slide .panel>.fig-scroll{grid-column:1!important;grid-row:1/span 4!important}.slide .panel>.gloss,.slide .panel>.fig-foot{grid-column:2!important;grid-row:auto!important}
+ .slide .gloss.said{width:auto;min-width:0}
+}
 
 /* step by step: the screen's height is shared out; each part scrolls by itself above the bar, with a sign when there is more */
 .do-view{display:flex;flex-direction:column;height:calc(100dvh - var(--bar,0px) - var(--head,70px) - 10px)}
@@ -236,3 +243,8 @@ body>.timer,#nav~.timer{position:sticky;top:0;z-index:30;margin:0 var(--gap)}
 .prose{max-width:var(--measure);margin:0 auto}
 @media print{.ep-head,.do-link,.step-tools,.panel-open,.zoom-open,.do-bar,.timer,#nav{display:none!important}.sheet{break-inside:auto}}
 .table-box.tight .nf[data-nk=cell] textarea{min-width:2.9em;padding-inline:3px}
+.tiny [data-nk=tick]{overflow:hidden}      /* a small picture opens large to be ticked: its boxes need no wide edge for the finger */
+.fig-stage:has(>[data-nk=tick]){overflow-x:clip}
+@media (max-width:640px){.step.big>p{font-size:1.2rem}}
+@media (max-width:380px){.do-bar .btn{min-width:0;padding:0 10px}.do-bar .step-tick{padding:0 10px 0 8px;gap:6px}.do-where progress{width:60px}}
+@media (max-width:640px){.do-bar{display:flex;flex-wrap:wrap}.do-where{flex:1 0 100%;order:-1}.do-bar .btn,.do-bar .step-tick{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap}}

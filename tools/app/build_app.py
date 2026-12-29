@@ -275,6 +275,33 @@ def measure_letters():
     svgfig._letters.clear()
 
 
+def required_safety(exp):
+    """[(pages, pattern)] of the lines the episode's contract requires for safety: judge F, GUIDANCE 7, or a named hazard"""
+    p = os.path.join(ROOT, "experiments", exp, "contract.json")
+    if not os.path.exists(p):
+        return []
+    out = []
+    for r in json.load(open(p, encoding="utf-8")).get("required_lines") or []:
+        if re.search(r"judge F|judges [A-Z, and]*\bF\b|\b7\.\d|safety|hazard|choking|hygiene", r.get("why") or "", re.I):
+            try:
+                out.append((r["page"] if isinstance(r["page"], list) else [r["page"]], re.compile(r["regex"])))
+            except (re.error, KeyError):
+                continue
+    return out
+
+
+def grades_en(exp):
+    """the grades of the English lines, by block (and place in a list), from the English data made just before"""
+    out = {}
+    for s in json.load(open(os.path.join(OUT, "data", "en", f"{exp}.json"), encoding="utf-8"))["sections"]:
+        for b in B.walk(s["blocks"]):
+            if b.get("care"):
+                out[b["id"]] = b["care"]
+            for n, g in enumerate(b.get("cares") or []):
+                out[f"{b['id']}/{n}"] = g
+    return out
+
+
 def build_episode(exp, d):
     """writes the pictures; returns (episode data, report)"""
     lang = LANGS[d]
@@ -290,7 +317,8 @@ def build_episode(exp, d):
     cut = ill if d in ("en", "en-us") else os.path.join(ROOT, "content", exp, "illustrations")
     numbers = {i: n for n, i in enumerate(CORE, 1)} | {x: 0 for x in EXTRAS if d == "en"}
     code = "en" if d.startswith("en") else d
-    b = B.Builder(exp, lang["locale"], code, d, story, ill, numbers, sink, comic_lines(exp, d), cut, margins(exp), None if d == "en" else safe_pictures(exp))
+    b = B.Builder(exp, lang["locale"], code, d, story, ill, numbers, sink, comic_lines(exp, d), cut, margins(exp), None if d == "en" else safe_pictures(exp),
+                  required_safety(exp) if d == "en" else None, None if d == "en" else grades_en(exp))
     secs, src_words = b.build(lambda n: BF.role_of(exp, n))
     flat = lambda s: re.sub(r"\s", "", s)
     for s, w in zip(secs, src_words):
@@ -320,7 +348,7 @@ def _job(a):
     """one episode, its languages one after the other (tools/l10n.py may make the meshes of an episode for a moment)"""
     exp, ds = a
     out = []
-    for d in ds:
+    for d in sorted(ds, key=lambda x: x != "en"):        # English first: a translation takes over its safety grades
         try:
             rep = build_episode(exp, d)[1]
             os.makedirs(os.path.join(REPORTS, d), exist_ok=True)

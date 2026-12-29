@@ -94,7 +94,14 @@ export function fit(svg) {
       if (have > want * 1.004 + .02 && want) jobs.push([el, want]);
     }
   }
-  for (const [el, n] of jobs) { el.setAttribute('textLength', n.toFixed(2)); el.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+  const set = (el, n) => { el.setAttribute('textLength', n.toFixed(2)); el.setAttribute('lengthAdjust', 'spacingAndGlyphs'); };
+  for (const [el, n] of jobs) set(el, n);
+  // two words of one line that still touch: the left one gives way a little
+  const row = [...svg.querySelectorAll('text')].filter(x => !x.children.length).map(x => ({ x, r: x.getBoundingClientRect() })).filter(q => q.r.width);
+  for (const p of row) for (const q of row) {
+    const gap = q.r.left - p.r.right, most = p.r.height * .16;
+    if (p !== q && q.r.left > p.r.left && gap < most && gap > -p.r.width * .1 && Math.abs(q.r.top - p.r.top) < p.r.height * .3 && getComputedStyle(p.x).textAnchor === 'start') set(p.x, p.x.getComputedTextLength() * Math.max(.9, 1 - (most - gap) / p.r.width));
+  }
 }
 
 /** a comic panel; in a bilingual edition the translated lines stand under it, as in the booklet */
@@ -184,13 +191,14 @@ function choice(b, S, inBox) {
 /** a table; where it has no room it becomes one card for each row, with the column's name before every value */
 const rooms = new ResizeObserver(es => { for (const e of es) stack(e.target.closest('.table-box')); });      // the table too: it grows when its places to write come in
 function stack(box) {
-  const tb = box.firstElementChild;
-  if (!box.clientWidth || (box.matches('.stack,.tight') && box.dataset.at === String(box.clientWidth))) return;
-  box.dataset.at = box.clientWidth;
+  const tb = box.firstElementChild, w = String(box.clientWidth);
+  if (!box.clientWidth) return;
   const over = () => tb.scrollWidth > box.clientWidth + 1 || tb.offsetWidth > box.clientWidth + 1;
-  box.classList.remove('stack', 'tight');
-  if (over()) box.classList.add('tight');          // first closer together, then as cards
-  if (over()) { box.classList.remove('tight'); box.classList.add('stack'); }
+  if (box.dataset.at !== w) { box.dataset.at = w; box.classList.remove('stack', 'tight'); }      // a new width: from the start
+  // the table grows when its places to write come in (they may come late): it is looked at again each time
+  if (box.matches('.stack')) return;
+  if (over()) box.classList.add('tight');                                      // first closer together,
+  if (box.matches('.tight') && over()) { box.classList.remove('tight'); box.classList.add('stack'); }      // then as cards
 }
 function table(b) {
   const top = b.rows[0].every(c => c.th) || b.rows[0].some(c => c.th) && !b.rows.slice(1).some(r => r[0]?.th && r.length === 1) ? b.rows[0] : null;

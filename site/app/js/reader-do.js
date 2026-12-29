@@ -44,13 +44,13 @@ export function screens(data) {
       while (end < all.length && all[end].t !== 'head' && all[end].kind !== 'steps') end++;
       const from = all.slice(0, at).findLastIndex(x => x.kind === 'steps' || x.t === 'head') + 1, plain = x => x.kind !== 'steps';
       const start = from && all[from - 1].t === 'head' ? from - 1 : from;
-      const lead = [...all.slice(start, at), ...all.slice(at + 1, end).filter(x => x.t === 'text'), ...all.slice(0, start).filter(plain)];
+      const lead = [...all.slice(start, at), ...all.slice(0, start).filter(plain)], next = all.slice(at + 1, end).filter(x => x.t === 'text');
       const rest = [...all.slice(at + 1, end).filter(x => x.t !== 'text'), ...all.slice(end).filter(plain)];
       let loose = wait;                                         // a heading alone goes with the first step
       wait = [];
       for (const i of b.items) {
         if (!i.key) { loose.push(...i.blocks); continue; }      // a picture or a line that stands before its step
-        out.push({ key: i.key, page: s.page, step: i, before: loose, lead, rest });
+        out.push({ key: i.key, page: s.page, step: i, before: loose, lead, next, rest });
         loose = [];
       }
       if (loose.length) out.at(-1).after = loose;
@@ -61,7 +61,18 @@ export function screens(data) {
   for (const x of out) {
     if (!x.step) continue;
     const mine = new Set([...(x.before || []), ...(x.after || [])]);
-    x.lead = [...x.lead, ...out.filter(y => y.step && y.page === x.page).flatMap(y => [...(y.before || []), ...(y.after || [])]).filter(b => b.t !== 'fig' && !mine.has(b) && !x.lead.includes(b))];
+    x.next = [...x.next, ...out.filter(y => y.step && y.page === x.page).flatMap(y => [...(y.before || []), ...(y.after || [])]).filter(b => b.t !== 'fig' && !mine.has(b) && !x.next.includes(b))];
+  }
+  // the step's own safety lines go under its words, not under its picture; those of the page's rest join the rules
+  for (const x of out) {
+    if (!x.step) continue;
+    const own = [], cut = bs => (bs || []).flatMap(b => { if (b.t === 'fig' || b.t === 'head') return [b]; const p = parts(b); own.push(...p.care.map(y => ({ ...y, own: true }))); return p.other; });
+    x.before = cut(x.before); x.after = cut(x.after);
+    const more = heads(wordsOf(x.rest)).map(({ b, h }) => ({ h, ...parts(b) })), moved = more.filter(p => p.care.length);
+    // above the steps, then the bans that stand in lists and boxes, then the lines that follow the steps
+    x.lead = [...own, ...x.lead, ...moved.flatMap(p => [...(p.h ? [p.h] : []), ...p.care]), ...x.next];
+    const kept = new Set();
+    x.rest = more.filter(p => p.other.length).flatMap(p => [...(p.h && !kept.has(p.h) ? (kept.add(p.h), [p.h]) : []), ...p.other]);
   }
   return out;
 }
@@ -70,16 +81,34 @@ export function screens(data) {
     Other pictures and frames to draw in stay on the screen that holds the block itself */
 export const wordsOf = bs => bs.flatMap(b => (b.t === 'fig' && b.cap) || ['head', 'text', 'list', 'table', 'box'].includes(b.t) ? [b] : b.t === 'group' ? wordsOf(b.blocks) : b.t === 'grid' ? b.items.flatMap(i => wordsOf(i.blocks)) : []);
 
-/** the order beside a step: bans and dangers first (generator: care 2; every Grown-up box), then the other rules (care 1), then the page's other words;
-    within each, what stands nearest to the step first. A heading goes in front of the first of its words. */
+/** a block in parts: its lines about safety (care 1 or 2; generator: blocks.py grade) apart from its other words. A ban
+    inside a list or a box ("If it doesn't work") comes out of it, whole, so that it can stand first beside the step. */
+function parts(b) {
+  if (b.kind === 'grown-up') return { care: [{ ...b, care: 2 }], other: [] };
+  if (b.t === 'list' && b.cares?.some(g => g > 1)) {
+    const take = f => ({ ...b, cares: undefined, items: b.items.filter((x, n) => f(b.cares[n])) }), left = take(g => g < 2);
+    return { care: [{ ...take(g => g > 1), id: `${b.id}c`, ol: undefined, care: 2 }], other: left.items.length ? [left] : [] };
+  }
+  if (b.t === 'box' && b.kind !== 'upside') {
+    const inner = b.blocks.map(x => [x, parts(x)]), out = inner.flatMap(([, p]) => p.care.filter(x => x.care > 1));
+    if (!out.length) return { care: [], other: [b] };
+    const left = inner.flatMap(([x, p]) => p.care.some(y => y.care > 1) ? p.other : [x]);
+    if (left.length) return { care: out, other: [{ ...b, blocks: left }] };
+    return { care: [...(b.title ? [{ t: 'text', id: `${b.id}t`, html: `<b>${b.title}</b>`, care: 2 }] : []), ...out], other: [] };
+  }
+  return b.care ? { care: [b], other: [] } : { care: [], other: [b] };
+}
+const heads = bs => { let h = null; return bs.map(b => (b.t === 'head' ? (h = b, null) : { b, h })).filter(Boolean); };
+
+/** care = in this order: the step's own lines about safety, the bans and dangers of its page, the page's other rules; more
+    = its other words. Within each what stands nearest to the step first; a heading goes in front of the first of its words. */
 export function ordered(blocks) {
-  const groups = [];
-  for (const b of blocks) { if (b.t === 'head' || !groups.length) groups.push({ head: b.t === 'head' ? b : null, list: [] }); if (b.t !== 'head') groups.at(-1).list.push(b); }
-  const care = [], more = [];
-  const used = new Set(), put = (out, g, list) => { if (!list.length) return; if (g.head && !used.has(g)) out.push(g.head); used.add(g); out.push(...list); };
-  const grade = b => b.kind === 'grown-up' ? 2 : b.care || 0;
-  for (const n of [2, 1]) for (const g of groups) put(care, g, g.list.filter(b => grade(b) === n));
-  for (const g of groups) { put(more, g, g.list.filter(b => !grade(b))); if (g.head && !used.has(g)) more.push(g.head); }
+  const all = heads(blocks).flatMap(({ b, h }) => { const p = parts(b); return [...p.care.map(x => ({ x, h, g: b.own ? 3 : x.care })), ...p.other.map(x => ({ x, h, g: 0 }))]; });
+  const used = new Set(), care = [], more = [];
+  const put = (out, { x, h, g }) => { if (h && !used.has(h) && g < 3) { out.push(h); used.add(h); } out.push(x); };
+  for (const g of [3, 2, 1]) all.filter(p => p.g === g).forEach(p => put(care, p));
+  all.filter(p => !p.g).forEach(p => put(more, p));
+  for (const b of blocks) if (b.t === 'head' && !used.has(b)) more.push(b);
   return { care, more };
 }
 
@@ -108,11 +137,11 @@ export async function doView(root, S, at) {
       const { care, more } = ordered(wordsOf(x.lead)), rest = wordsOf(x.rest), pics = b => b.t === 'fig', st = x.step;
       const said = h('article.step.big', { id: `step-${x.key}`, 'data-step': x.key }, draws(st.blocks.filter(b => !pics(b))), st.timers && h('div.step-tools', { lang: ctx.lang }, timers(st, S)));
       const pic = h('div.do-pic', null, draws(x.before), draws(st.blocks.filter(pics)), draws(x.after));
-      const lead = care.some(b => b.t !== 'head') && h('aside.do-lead', { 'aria-label': t('reader.do_lead') }, h('h2.do-lead-title', { lang: ctx.lang }, t('reader.do_lead')), draws(care));
+      const lead = care.some(b => b.t !== 'head') && h('aside.do-lead', { 'aria-label': t('reader.do_lead') }, h('h2.do-lead-title', { lang: ctx.lang }, t('reader.do_lead')), care.map(b => { const e = draw(b, S); if (b.own) e.dataset.own = 1; return e; }));
       const others = [...more, ...rest];
       const page = others.length > 0 && h('aside.do-rest', { 'aria-label': t('reader.page', { n: x.page }) }, h('h2.do-lead-title', { lang: ctx.lang }, t('reader.page', { n: x.page })), draws(others));
-      // tablet: the step on the left, the words of its page on the right. Phone: one column, the rules right under the step's words
-      panes = wide.matches ? [pane('.do-step', pic, said), (lead || page) && pane('.do-side', lead, page)] : [pane('.do-one', said, lead, pic, page)];
+      // tablet: the step on the left, its words before its picture; the words of its page on the right. Phone: one column, the rules right under the step's words
+      panes = wide.matches ? [pane('.do-step', said, pic), (lead || page) && pane('.do-side', lead, page)] : [pane('.do-one', said, lead, pic, page)];
     }
     stage.replaceChildren(h('div.do-screen', { 'data-key': x.key }, h('div.do-main', null, panes)));
     const hash = link(S.ep, `do-${x.key}`);

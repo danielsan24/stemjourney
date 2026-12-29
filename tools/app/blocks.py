@@ -52,23 +52,33 @@ SAFE = {
 }
 # lines of an instruction page that come first beside every step: rules, warnings, who does what
 CARE = {
-    "en": r"\bnever\b|don['’]t|\bdo not\b|\bstop\b|grown-?up|careful|\bonly\b|\bkeep\b|\bsnap|\bcracks?\b|\bfall|\bhot\b|\beyes\b|\bnobody\b|\bno one\b|\bwash|\bwipe|slippery|\bspill",
-    "it": r"\bmai\b|\bnon\b|fermat|\bstop\b|\bgrand[ei]\b|adult|attenzione|\bsolo\b|\btieni|spezza|\brompe|\bcrepa|\bcad(?:e|ere|ono)\b|\bocchi\b|nessuno|\blava|asciuga|scivol",
-    "fr": r"\bjamais\b|\bne\b|\bn['’]|arrêt|\bstop\b|adulte|\bgrands?\b|attention|seulement|\bgarde|casse|\bfend|fissur|\btomb|\byeux\b|personne|\blave|essuie|gliss",
-    "es": r"\bnunca\b|\bno\b|\bpara\b|detente|\bparad?\b|adult|mayor|cuidado|\bsolo\b|\bsujeta|\bmantén|rompe|agrieta|\bcaer|\bcae\b|\bojos\b|nadie|\blava|\bseca|resbal",
-    "de": r"\bnie\b|niemals|\bnicht\b|\bkein|\bstopp?\b|halt!|aufhören|erwachsen|\bgroße|vorsicht|\bnur\b|\bhalte|reißt|bricht|\briss|\bfäll|\baugen\b|niemand|\bwasch|\bwisch|rutsch",
+    "en": r"\bnever\b|don['’]t|\bdo not\b|\bstop\b|grown-?up|careful|\bonly\b|\bkeep\b|\bsnap|\bcracks?\b|\bfall|\bhot\b|\beyes\b|\bnobody\b|\bno one\b|\bwash|\bwipe|slippery|\bspill"
+          r"|out of reach|\bunder 3\b|\bsharp\b|\bpins?\b|needle|kni(?:fe|ves)|scissors|\bfar from\b|\baway\b|\bhands? (?:off|out|back)|\bsink\b",
+    "it": r"\bmai\b|\bnon\b|\bferm[aio]\b|fermat|\bstop\b|\bgrand[ei]\b|adult|attenzione|\bsolo\b|\btien[ie]|spezza|\brompe|\bcrepa|\bcad(?:e|ere|ono)\b|\bocchi\b|nessun|\blava|asciuga|scivol"
+          r"|portata|sotto i 3|giù le mani|smett|lontan|taglient|appuntit|\baghi\b|\bspill|coltell|forbici|lavello|\bmani\b",
+    "fr": r"\bjamais\b|\bne\b|\bn['’]|arrêt|\bstop\b|adulte|\bgrands?\b|attention|seulement|\bgarde|casse|\bfend|fissur|\btomb|\byeux\b|personne|\blave|essuie|gliss"
+          r"|portée|moins de 3|\bloin\b|coupant|pointu|recule|aiguille|épingle|couteau|ciseaux|visage|évier|\bmains?\b",
+    "es": r"\bnunca\b|\bno\b|\bpara\b|\bparar\b|detente|\bparad?\b|adult|mayor|cuidado|\bsolo\b|\bsujeta|\bmantén|rompe|agrieta|\bcaer|\bcae\b|\bojos\b|nadie|\blava|\bseca|resbal"
+          r"|alcance|menores de 3|\balto\b|\blejos|\baleja|afilad|punta|deja de|aguja|alfiler|cuchill|tijeras|fregadero|\bmanos?\b|\bbasta\b",
+    "de": r"\bnie\b|niemals|\bnicht\b|\bkein|\bstopp?\b|halt!|aufhören|\bhör\w*\b.{0,30}\bauf\b|erwachsen|\bgroße|vorsicht|\bnur\b|\bhalte|reißt|bricht|\briss|\bfäll|\baugen\b|niemand|\bwasch|\bwisch|rutsch"
+          r"|reichweite|unter 3|\bweg\b|\bfern|scharf|spitz|nadel|messer|schere\b|\bhände\b|becken",
 }
 STRONG = {   # a ban, a stop, a danger: before the other rules
-    "en": r"\bnever\b|don['’]t|\bdo not\b|\bstop if\b|\bstop\b[.!:]|\bcan (?:snap|fall|break|crack)|\bnobody\b|dizzy|slippery",
-    "it": r"\bmai\b|\bfermat[ei]\b|\bstop\b|nessuno|può (?:spezzarsi|cadere|rompersi)|gira la testa|vertigini|scivol",
-    "fr": r"\bjamais\b|\barrêt|\bstop\b|personne ne|peut (?:casser|tomber|céder|claquer)|vertige|la tête|gliss",
-    "es": r"\bnunca\b|\bdetente\b|\bpara(?:d)?(?: si|[.!:])|\bnadie\b|puede (?:romperse|caer|partirse)|mare|resbal",
-    "de": r"\bnie\b|niemals|\bstopp?\b|halt!|aufhören|niemand|kann (?:reißen|fallen|brechen)|schwindl|rutsch",
+    "en": r"\bnever\b|don['’]t|\bdo not\b|\bstop if\b|\bstop\b[.!:;]|\bcan (?:snap|fall|break|crack)|\bnobody\b|\bno one\b|dizzy|slippery|out of reach|\bunder 3\b|\bno sharp|\bno pins|choking|\bnot near\b"
+          r"|\bhands? (?:off|out|back|away)|\bno hands?\b|\bfirst stop\b|eyes? away|\bcracks?\b[^.]{0,40}\?",
+    "it": r"\bmai\b|\bferm[ai]\b|\bfermat[ei]\b|\bstop\b|nessun|può (?:spezzarsi|cadere|rompersi)|gira la testa|vertigini|scivol|portata|sotto i 3|giù le mani|smett|soffoc|\bnon (?:toccare|aprire|premere|stringere|forzare|avvicinar)"
+          r"|mani (?:lontan|fuori|indietro)|si (?:crepa|rompe|spezza)[^.]{0,40}\?",
+    "fr": r"\bjamais\b|\barrêt|\bstop\b|\bpersonne (?:ne|n['’]|devant|derrière|sur|dans|sous)|peut (?:casser|tomber|céder|claquer)|vertige|la tête|gliss|portée|moins de 3|recule|étouff|\bne (?:touche|force|presse|serre|ouvre|regarde|bouge|mets|lance)[^.]{0,30}\bpas\b"
+          r"|mains? (?:loin|hors|en arrière)|(?:fend|casse|fissure)[^.]{0,40}\?",
+    "es": r"\bnunca\b|\bdetente\b|\bpara(?:d)?(?: si|[.!:;])|\balto\b|\bnadie\b|puede (?:romperse|caer|partirse)|mare|resbal|alcance|menores de 3|deja de|atragant|asfix|\bno (?:toques|aprietes|abras|fuerces|mires|muevas|pongas|lances|metas)"
+          r"|manos (?:fuera|lejos|atrás)|se (?:agrieta|rompe|parte)[^.]{0,40}\?",
+    "de": r"\bnie\b|niemals|\bstopp?\b|halt!|aufhören|\bhör\w*\b.{0,30}\bauf\b|niemand|kann (?:reißen|fallen|brechen)|schwindl|rutsch|reichweite|unter 3|erstick|\bhände (?:weg|fern|raus|zurück)|\bnicht nahe\b|\b(?:fass|drück|öffne|zwing|schau|beweg|berühr)\w*\b[^.]{0,40}\bnicht\b"
+          r"|(?:reißt|bricht|riss)[^.]{0,40}\?",
 }
 WARN = {"en": r"grown-?up|adult", "it": r"adult|grandi\s*:|\bgrande\s*:", "fr": r"adulte|\bgrands?\s*:", "es": r"adult|mayor", "de": r"erwachsen|\bgroße\s*:"}
 
 
-YES_NO = r"\b(?:yes|sì|oui|sí|ja) / (?:no|non|nein)(?: / (?:not sure|non so|pas sûr|no sé|unsicher))?(?!\w)"
+YES_NO = r"\b(?:[Yy]es|[Ss]ì|[Oo]ui|[Ss]í|[Jj]a) / (?:no|non|nein)(?: / (?:not sure|non so|pas sûr|no sé|unsicher))?(?!\w)"
 # drawings that a family puts things on or measures with: only the print has their true size
 TRUE_SIZE = {("OP-2", "activity"), ("DY-5", "bom")}
 # empty elements of a booklet that are drawings of its style sheet, not places to tick
@@ -82,12 +92,13 @@ def norm(s):
 
 
 class Builder:
-    def __init__(self, exp, loc, lang, ldir, story, ill, numbers, figure_sink, gloss=None, panel_src=None, margins=None, safe_en=None):
+    def __init__(self, exp, loc, lang, ldir, story, ill, numbers, figure_sink, gloss=None, panel_src=None, margins=None, safe_en=None, required=None, grades_en=None):
         """numbers: {episode id: adventure number}; figure_sink(Figure) stores the picture and returns its name;
         gloss(panel number) -> the translated lines of a comic panel; panel_src: the folder with the comic pages to cut"""
         self.exp, self.loc, self.lang, self.ldir = exp, loc, lang, ldir
         self.story, self.ill, self.sink = story, ill, figure_sink
         self.numbers, self.by_no = numbers, {n: i for i, n in numbers.items()}
+        self.required, self.grades_en, self.grades = required or [], grades_en or {}, {}       # see grade()
         self.margins, self.safe_en = margins or {}, safe_en        # safe_en: the pictures whose English words are about safety
         self.gloss, self.panel_src = gloss, panel_src or ill
         self.page = 0
@@ -217,6 +228,20 @@ class Builder:
         self.fcount = 0
         return self.cur
 
+    def grade(self, h, key):
+        """how much a line of an instruction page is about safety: 2 = a ban, a stop, a danger; 1 = another rule; 0. By its
+        words, and, whatever its words are: 2 when the episode's contract requires the line for the safety judge, and
+        never less in a translation than the same line has in English"""
+        words = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r'<span class="reader">.*?</span>', "", h)))
+        if self.role not in ("instructions", "result") or not words.strip() or re.match(r"\s*[A-D]\s*:", words):       # "A: ..." is an option of a guess
+            return 0
+        g = 2 if re.search(STRONG[self.lang], words, re.I) else 1 if re.search(CARE[self.lang], words, re.I) else 0
+        if self.required and any(self.page in p and re.search(rx, words) for p, rx in self.required):
+            g = 2
+        g = max(g, self.grades_en.get(key, 0))
+        self.grades[key] = g
+        return g
+
     def fig(self, el):
         svg = el.find(".//svg")
         src = svg.get("data-src") if svg is not None else None
@@ -322,9 +347,9 @@ class Builder:
             if el.find("figure") is not None:
                 return self.blocks(el)
             b = dict(t="text", id=self.start(), html=self.inline(el).strip())
-            words = re.sub(r"<[^>]+>", "", b["html"])
-            if self.role in ("instructions", "result") and not re.match(r"\s*[A-D]\s*:", words) and re.search(CARE[self.lang], words, re.I):
-                b["care"] = 2 if re.search(STRONG[self.lang], words, re.I) else 1            # not the options of a guess ("A: ...")
+            g = self.grade(b["html"], b["id"])
+            if g:
+                b["care"] = g
             for c in ("adv", "poe", "credit"):
                 if c in cls:
                     b["cls"] = c
@@ -342,6 +367,9 @@ class Builder:
                         p.tag = "span"
                     items.append(self.inline(li).strip())
                 b = dict(t="list", id=i, items=items)
+                g = [self.grade(x, f"{i}/{n}") for n, x in enumerate(items)]
+                if any(g):
+                    b["cares"] = g
                 if t == "ol":
                     b["ol"] = int(el.get("start") or 1)
                 return [b]

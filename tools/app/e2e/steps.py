@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Step by step loses nothing: for every booklet of every language (220), every step has a screen of its own, and that
 screen holds every word of the printed page that is not another step's own text (headings, safety lines, boxes, tables).
+The lines graded as safety (blocks.py) stand together at the top: the step's own, then bans and dangers, then other rules.
 
     .venv/bin/python tools/app/e2e/steps.py
 
@@ -19,7 +20,10 @@ JS = """(async () => {
   const text = b => { const o = []; for (const k of ['title','html','cap']) if (b[k]) o.push(b[k]);
     if (b.t === 'list') o.push(...b.items); if (b.t === 'table') o.push(...b.rows.flat().map(c => c.h));
     for (const x of b.blocks || []) o.push(...text(x)); for (const i of b.items || []) if (i && i.blocks) for (const x of i.blocks) o.push(...text(x)); return o; };
-  return m.screens(d).map(s => ({ key: s.key, page: s.page, step: !!s.step, also: s.step?.also || [],
+  const deep = b => Math.max(b.kind === 'grown-up' ? 2 : b.care || 0, ...(b.cares || []).filter(g => g > 1), ...(b.t === 'box' && b.kind !== 'grown-up' ? (b.blocks || []).map(deep).filter(g => g > 1) : []), 0);
+  const order = s => { const { care, more } = m.ordered(m.wordsOf(s.lead)), g = care.filter(b => b.t !== 'head').map(b => b.own ? 3 : b.care || 0);
+    return { late: [...(s.before || []), ...(s.after || [])].filter(b => b.t !== 'fig' && deep(b)).map(b => b.id).concat([...more, ...m.wordsOf(s.rest)].filter(b => b.t !== 'head' && deep(b)).map(b => b.id)), sorted: g.every((x, i) => !i || g[i - 1] >= x) }; };
+  return m.screens(d).map(s => ({ key: s.key, ...(s.step ? order(s) : {}), page: s.page, step: !!s.step, also: s.step?.also || [],
     words: s.step ? [...s.step.blocks, ...(s.before || []), ...(s.after || []), ...m.wordsOf(s.lead), ...m.wordsOf(s.rest)].flatMap(text) : s.blocks.flatMap(text) }));
 })()"""
 
@@ -72,6 +76,8 @@ def main():
                         if k not in by or not by[k]["step"]:
                             bad.append(f"{d}/{f[:-5]} step {k}: no screen of its own")
                             continue
+                        if by[k]["late"] or not by[k]["sorted"]:
+                            bad.append(f"{d}/{f[:-5]} step {k}: a line about safety is not among the rules at the top: {by[k]['late'][:4]}")
                         have = "|".join(flat(w) for w in by[k]["words"])
                         lost = [w for w in own + page if w not in have]
                         if lost:
