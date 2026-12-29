@@ -2,12 +2,14 @@
 import { h, t, ctx, link } from './core.js';
 import { panel } from './reader-blocks.js';
 import * as tts from './reader-voice.js';
+import { hydrate } from './notes.js';
 
 export function comicView(root, S, at) {
   const parts = ['comic1', 'comic2'].map(r => S.data.sections.filter(s => s.role === r).flatMap(s => s.blocks.filter(b => b.t === 'comic').flatMap(b => b.panels)));
   const n0 = +at || 1, part = parts[1].some(p => p.n === n0) ? 1 : 0, list = parts[part];
   const rail = h('div.film', { tabindex: 0, 'aria-label': t('reader.mode_comic') }), count = h('span.film-count', { 'aria-live': 'polite' });
   const slides = [];
+  let bound = null, turn = 0;
   const after = S.data.sections.find(s => part ? s.role === 'map' : s.page > sectionOf(S, list.at(-1).n).page - 1 && (s.role === 'instructions' || s.blocks.some(b => b.kind === 'predict')));
   const guess = !part && S.data.sections.find(s => s.role === 'comic1' && s.blocks.some(b => b.t === 'box'));
 
@@ -23,6 +25,9 @@ export function comicView(root, S, at) {
     slides.push({ ns: ['end'], el: h('div.slide.end', { lang: ctx.lang }, h('div.panel-end', null, h('h2', null, t(part ? 'reader.comic_end_2' : 'reader.comic_end_1')),
       next && h('a.btn', { href: link(S.ep, guess ? guess.blocks.find(b => b.t === 'box').id : next.id) }, t(guess ? 'reader.comic_to_guess' : part ? 'reader.comic_to_map' : 'reader.comic_to_do')))) });
     rail.replaceChildren(...slides.map(s => s.el));
+    bound?.destroy(); bound = null;
+    const me = ++turn;
+    hydrate(rail, { ep: S.ep, dir: S.dir }).then(b => { if (me === turn) bound = b; else b.destroy(); });      // the pencils on the panels
   }
   const cur = () => Math.max(0, Math.min(slides.length - 1, Math.round(rail.scrollLeft / (rail.clientWidth || 1))));
   const to = (i, how = 'smooth') => rail.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * rail.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : how });
@@ -43,7 +48,7 @@ export function comicView(root, S, at) {
   const goTo = n => { const i = slides.findIndex(s => s.ns.includes(+n) || s.ns.includes(n)); if (i >= 0) { to(i, 'auto'); mark(); } else if (parts.flat().some(p => p.n === +n)) { api.destroy(); root.replaceChildren(); Object.assign(api, comicView(root, S, n)); } };
   root.append(h('div.film-wrap', null, rail, h('div.film-bar', { lang: ctx.lang }, prev, count, next)));
   build();
-  const api = { goTo, destroy() { removeEventListener('keydown', keys); removeEventListener('resize', again); clearTimeout(tick); tts.follow(null); } };
+  const api = { goTo, destroy() { removeEventListener('keydown', keys); removeEventListener('resize', again); clearTimeout(tick); turn++; bound?.destroy(); tts.follow(null); } };
   goTo(n0); mark();
   return api;
 }

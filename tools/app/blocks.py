@@ -201,6 +201,11 @@ class Builder:
             b["cap"] = self.inline(cap)
         return b
 
+    @staticmethod
+    def blank(i, w, h, draw="open"):
+        """an empty frame that the booklet leaves for a drawing"""
+        return dict(t="fig", id=i, name="blank", blank=1, vb=[0, 0, w, h], draw=draw)
+
     def _pic(self, f, name):
         self.figs.add(self.sink(f))
         x, y, w, h = f.vb
@@ -286,6 +291,9 @@ class Builder:
                     h = self.inline(c).strip()
                     if c.tag == "td" and re.search(r"\d\s*:$", h):              # "try 1:" and room to write
                         h += f' <span data-nf="{self.field("cell")}" data-nk="cell"></span>'
+                    if not h and c.tag == "td" and "draw" in (tr.get("class") or "").split():      # a cell to draw in
+                        row.append(dict(h="", fig=self.blank(f"{i}.d{len(row)}", 30, 24, "offer")))
+                        continue
                     if not h and c.tag == "td":
                         h = f'<span data-nf="{self.field("cell")}" data-nk="cell"></span>'
                     cell = dict(h=h)
@@ -298,6 +306,12 @@ class Builder:
                 rows.append(row)
             return [dict(t="table", id=i, rows=rows)]
         # div / section
+        if "pb" in cls:                                   # three empty frames, each with its name
+            i, items = self.start(), []
+            for c in el:
+                tx = dict(t="text", id=self.start(), html=self.inline(c).strip())
+                items.append(dict(blocks=[tx, self.blank(self.start(), 58, 40)]))
+            return [dict(t="grid", id=i, kind="grid", items=items)]
         if "cer-lines" in cls:
             for x in el.iter("p"):
                 x.set("class", "ans")

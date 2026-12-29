@@ -1,6 +1,6 @@
 // W3: the library. Where to go on, the adventures by place with their covers and state, the activity cards,
 // the files for printing and the way to the map and the safety page.
-import { h, ctx, loadJSON, t, on, link, episode, bytes } from './core.js';
+import { h, ctx, t, on, link, episode, bytes } from './core.js';
 import { store } from './store.js';
 import { s, state, stateWord, suggest, lastPlace, seen } from './progress.js';
 import { offlineButton } from './offline.js';
@@ -19,18 +19,13 @@ export async function render(root) {
     drawCover(x.target);
   }), { rootMargin: '300px' });
 
-  async function drawCover(box) {
-    const { ep, dir } = box.dataset;
-    try {
-      const data = await loadJSON(`data/${dir}/${ep}.json`);
-      const find = list => { for (const b of list || []) { if (b.t === 'fig' && (b.name === 'cover' || b.name === 'hero')) return b; const x = find(b.blocks) || find((b.items || []).flatMap(i => i.blocks)); if (x) return x; } return null; };
-      const f = find(data.sections[0]?.blocks);
-      if (!f || !alive) return;
-      const art = s('svg', { viewBox: f.vb.join(' '), 'aria-hidden': 'true', focusable: 'false' },
-        s('image', { href: f.src, x: f.vb[0], y: f.vb[1], width: f.vb[2], height: f.vb[3] }));
-      if (f.text) { const g = s('g'); g.innerHTML = f.text; art.append(g); }
-      box.replaceChildren(art);
-    } catch (e) { console.error(e); }
+  function drawCover(box) {
+    const f = episode(box.dataset.ep)?.cover;
+    if (!f || !alive) return;
+    const art = s('svg', { viewBox: f.vb.join(' '), 'aria-hidden': 'true', focusable: 'false' },
+      s('image', { href: f.src, x: f.vb[0], y: f.vb[1], width: f.vb[2], height: f.vb[3] }));
+    if (f.text) { const g = s('g'); g.innerHTML = f.text; art.append(g); }
+    box.replaceChildren(art);
   }
 
   const fileLink = (label, f) => f && h('li', null, h('a.file', { href: f.u, rel: 'noopener' }, h('span', null, label), h('span.size', null, bytes(f.b))));

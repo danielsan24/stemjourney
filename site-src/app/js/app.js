@@ -20,7 +20,9 @@ async function route() {
   const me = ++turn, r = parse();
   if (r.redirect) { location.replace(r.redirect); return; }
   if (r.dir !== ctx.dir || !ctx.ed) { await useLanguage(r.dir); pref.set('dir', r.dir); emit('language:changed', { dir: r.dir }); shown = ''; }
-  const mod = await import(r.file), view = document.getElementById('view');
+  const view = document.getElementById('view');
+  let mod;
+  try { mod = await import(r.file); } catch (e) { console.error(e); if (me === turn) sorry(view, r); return; }
   if (me !== turn) return;
   const key = `${r.dir}/${r.name}/${r.params.ep || ''}`;
   if (key === shown && mod.update) { mod.update(r.params); emit('route:changed', r); return; }    // same view, another place in it
@@ -33,10 +35,16 @@ async function route() {
     if (me !== turn && done) done(); else cleanup = done || null;
   } catch (e) {
     console.error(e);
-    view.replaceChildren(h('div.panel', { role: 'alert' }, h('h1', null, t('app.error_title')), h('p', null, t('app.error_text')),
-      h('a.btn', { href: `#/${r.dir}/` }, t('app.home'))));
+    sorry(view, r);
   }
   emit('route:changed', r);
+}
+
+/** a page that is not kept on this device, or a broken connection: say so, and offer to try again */
+function sorry(view, r) {
+  shown = '';
+  view.replaceChildren(h('div.panel', { role: 'alert' }, h('h1', null, t('app.error_title')), h('p', null, t('app.error_text')),
+    h('p', null, h('button.btn', { type: 'button', onclick: () => location.reload() }, t('app.again')), ' ', h('a.btn.alt', { href: `#/${r.dir}/` }, t('app.home')))));
 }
 
 async function boot() {

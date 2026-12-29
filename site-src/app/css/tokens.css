@@ -1,6 +1,47 @@
-/* STUB (W4): the names are fixed by SPEC.md §5.4, the values may change */
-:root{--ink:#1f2328;--bg:#fbfaf6;--surface:#fff;--mist:#59636e;--line:#c9ced4;--sky:#2f6fb0;--leaf:#2e8b57;--sun:#e0a100;--coral:#d4553a;--plum:#7a4fa3;
---link:#1f5a96;--accent:#2f6fb0;--accent-ink:#fff;--gc-bg:#fff7e0;--gc-line:#b07d00;--box-bg:#f4f1ea;--paper:#fff;
---font:"Avenir Next",Avenir,Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;--r:14px;--gap:16px;--tap:48px;--rail:0px;--bar:0px;--measure:44rem}
-html{font:400 1.0625rem/1.5 var(--font);color:var(--ink);background:var(--bg)}
-body{margin:0}
+/* Design tokens of the app (W4). The names are fixed: every other file uses them, no colour is written twice.
+   Palette of the booklets (design/style): Ink, Sky, Leaf, Sun, Coral, Plum, Mist, Paper.
+   --sky --leaf --sun --coral --plum          lines, big shapes, badges (not small text on them)
+   --sky-text --leaf-text ...                 the same colour, readable as text on --bg, --surface and its own -soft
+   --sky-soft --leaf-soft ...                 a tint for the ground of a box, with --ink on it
+   --accent with --accent-ink on it           the one main button; --link = text you can tap
+   --paper                                    ground of every picture (drawings keep their colours in every theme); words on it: --paper-ink,
+                                              never --ink. The ground of running text is --bg or --surface */
+:root{
+  color-scheme:light;
+  --ink:#1f2328;--bg:#fbfaf6;--surface:#fff;--paper:#fff;--paper-ink:#1f2328;--mist:#59636e;--line:#c9ced4;
+  --link:#1f5a96;--accent:#2f6fb0;--accent-ink:#fff;--focus:#1f2328;
+  --sky:#2f6fb0;--leaf:#2e8b57;--sun:#e0a100;--coral:#d4553a;--plum:#7a4fa3;
+  --sky-soft:#e6eff8;--leaf-soft:#eef7f1;--sun-soft:#fdf3d6;--coral-soft:#fcebe6;--plum-soft:#f6f1fb;
+  --sky-text:#1f5a96;--leaf-text:#1f6b41;--sun-text:#7a5600;--coral-text:#a83a22;--plum-text:#6a4093;
+  --gc-bg:#fff7e0;--gc-line:#b07d00;--box-bg:#f4f1ea;
+  --nav-bg:#fff;--nav-on:#e6eff8;--shade:rgba(31,35,40,.5);--shadow:0 2px 10px rgba(31,35,40,.12);--lift:0 10px 32px rgba(31,35,40,.24);
+  --font:"Avenir Next",Avenir,Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --fs-s:1rem;--fs-l:1.15rem;--fs-h3:1.2rem;--fs-h2:1.45rem;--fs-h1:1.8rem;      /* nothing is smaller than 16 px */
+  --r:14px;--r-s:10px;--gap:16px;--gap-s:8px;--gap-l:28px;--page:16px;--tap:48px;--measure:44rem;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);
+  --rail:0px;--bar:calc(64px + var(--safe-b));          /* phone: a bar at the bottom */
+  --z-nav:20;--z-overlay:100;--z-toast:110;
+  --zoom:1;--base:106.25%}                              /* 17 px on the phone, 19 px on the tablet, times the text size of the settings */
+@media (min-width:700px) and (min-height:600px){:root{--base:118.75%;--page:28px;--gap:20px}}
+@media (min-width:900px) and (orientation:landscape){:root{--rail:calc(116px + var(--safe-l));--bar:0px}}
+@media (min-width:900px) and (orientation:landscape) and (max-height:599px){:root{--rail:calc(108px + var(--safe-l))}}
+
+/* warm evening: a lamp-lit page, no blue, less light */
+html[data-theme=sepia]{
+  --ink:#33281a;--bg:#efe3cb;--surface:#f7eeda;--paper:#faf3e3;--mist:#665742;--line:#cbb994;
+  --link:#6b4310;--accent:#7d4f14;--accent-ink:#fff;--focus:#33281a;
+  --sky-soft:#e4e2d3;--leaf-soft:#e3e6cb;--sun-soft:#f6e2ae;--coral-soft:#f3d7c3;--plum-soft:#e9dcd8;
+  --sky-text:#29527d;--leaf-text:#265c38;--sun-text:#6b4a00;--coral-text:#91301a;--plum-text:#5f3a83;
+  --gc-bg:#fbe9b8;--gc-line:#8f6400;--box-bg:#e9dcc0;--nav-bg:#f7eeda;--nav-on:#ecd9ad;--shade:rgba(51,40,26,.55)}
+/* night: for a dark room */
+html[data-theme=dark]{
+  color-scheme:dark;
+  --ink:#e9e6df;--bg:#14181d;--surface:#1e242b;--paper:#d9d4c8;--mist:#aeb6bf;--line:#404a55;
+  --link:#95c1ee;--accent:#8bbcf0;--accent-ink:#0f1720;--focus:#fff;
+  --sky:#6ea8df;--leaf:#5fb683;--sun:#e8b431;--coral:#ea8068;--plum:#b18fd6;
+  --sky-soft:#1d2d3e;--leaf-soft:#1b2f25;--sun-soft:#352c12;--coral-soft:#3a221c;--plum-soft:#2b2338;
+  --sky-text:#95c1ee;--leaf-text:#83d0a3;--sun-text:#f0c657;--coral-text:#f5a08c;--plum-text:#cdb2ea;
+  --gc-bg:#332a10;--gc-line:#e0a100;--box-bg:#262c33;--nav-bg:#1a2026;--nav-on:#2a3b4d;--shade:rgba(0,0,0,.65);
+  --shadow:0 2px 10px rgba(0,0,0,.4);--lift:0 10px 32px rgba(0,0,0,.6)}
+/* before the script has set the theme: no white flash in a dark room */
+@media (prefers-color-scheme:dark){html:not([data-theme]){--bg:#14181d;--ink:#e9e6df;--surface:#1e242b;--nav-bg:#1a2026}}

@@ -15,12 +15,12 @@ export function* walk(blocks) {
 
 export function figure(b, cls = 'fig') {
   const [x, y, w, hh] = b.vb;
-  const stage = h('div.fig-stage', { style: `aspect-ratio:${w}/${hh}` },
+  const stage = h('div.fig-stage', { style: `aspect-ratio:${w}/${hh}` }, b.blank ? null :
     h('img.fig-base', { src: b.src, alt: b.alt || '', lang: 'en', width: Math.round(w * 10), height: Math.round(hh * 10), loading: 'lazy', decoding: 'async', draggable: 'false' }));
   if (b.text) stage.append(frag(`<svg class="fig-text" viewBox="${b.vb.join(' ')}" xmlns="http://www.w3.org/2000/svg">${b.text}</svg>`));
   for (const k of b.ticks || []) stage.append(h('span', { 'data-nf': k.id, 'data-nk': 'tick',
     style: `left:${(k.x - x) / w * 100}%;top:${(k.y - y) / hh * 100}%;width:${k.w / w * 100}%;height:${k.h / hh * 100}%` }));
-  return h(`figure.${cls}`, { id: b.id, 'data-fid': b.id, 'data-name': b.name, 'data-ink': b.draw || 'offer', style: `--w:${w};--h:${hh};--mm:${b.mm || 6}` },
+  return h(`figure.${cls}`, { id: b.id, 'data-fid': b.id, 'data-name': b.name, 'data-ink': b.draw || 'offer', 'data-blank': !!b.blank, style: `--w:${w};--h:${hh};--mm:${b.mm || 6}` },
     h('div.fig-scroll', { tabindex: w > 90 ? 0 : null }, stage), b.cap && h('figcaption', { html: b.cap }));
 }
 
@@ -76,10 +76,11 @@ export function draw(b, S, inBox = false) {
     case 'fig': return figure(S.cover && b.name === 'cover' ? { ...b, mm: 99 } : b);      // the letters on a cover are part of the drawing
     case 'comic': return h('div.comic', { id: b.id }, b.panels.map(p => panel(p, S)));
     case 'lines': return h('div.write', { id: b.id, 'data-nf': b.nf, 'data-nk': 'lines', 'data-rows': b.rows });
-    case 'table': return h('div.table-scroll', { id: b.id, tabindex: 0 }, h('table', null, h('tbody', null, b.rows.map(r => h('tr', null, r.map(c => h(c.th ? 'th' : 'td', { html: c.h, colspan: c.colspan, rowspan: c.rowspan })))))));
+    case 'table': return h('div.table-scroll', { id: b.id, tabindex: 0 }, h('table', null, h('tbody', null, b.rows.map(r => h('tr', null, r.map(c => h(c.th ? 'th' : 'td', { html: c.h, colspan: c.colspan, rowspan: c.rowspan }, c.fig && figure(c.fig))))))));
     case 'group': return h('div.group', { id: b.id }, b.blocks.map(x => draw(x, S, inBox)));
     case 'box': return box(b, S);
-    case 'grid': return h(`div.grid.${b.kind}`, { id: b.id, style: `--n:${b.items.length};--cols:${b.cols || 1}` }, b.items.map(i => i.key
+    case 'grid': if (b.kind === 'matrix') return h('div.table-scroll', { id: b.id, tabindex: 0 }, h('div.grid.matrix', { style: `--cols:${b.cols}` }, b.items.map(i => h('div.cell', null, i.blocks.map(x => draw(x, S, inBox))))));
+      return h(`div.grid.${b.kind}`, { id: b.id, style: `--n:${b.items.length}` }, b.items.map(i => i.key
       ? stepCard(i, S)
       : h('div.cell', { 'data-only': i.blocks.length === 1 ? i.blocks[0].t : null }, i.blocks.map(x => draw(x, S, inBox)))));
   }

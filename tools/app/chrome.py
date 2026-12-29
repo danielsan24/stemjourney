@@ -38,8 +38,13 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         return super().translate_path(path)
 
 
+class Server(http.server.ThreadingHTTPServer):
+    request_queue_size = 256        # the default of 5 resets connections when a page asks for many files at once
+    daemon_threads = True
+
+
 def serve(folder=os.path.join(ROOT, "site"), port=0):
-    s = http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(Quiet, directory=folder))
+    s = Server(("127.0.0.1", port), functools.partial(Quiet, directory=folder))
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return s, f"http://127.0.0.1:{s.server_port}/stemjourney/app/"
 

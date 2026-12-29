@@ -151,5 +151,9 @@ body>.timer,#nav~.timer{position:sticky;top:0;z-index:30;margin:0 var(--gap)}
 @media print{.ep-head,.do-link,.step-tools,.panel-open,.do-bar,.timer,#nav{display:none!important}.sheet{break-inside:auto}}
 .book code,.do code{font-size:.95em;overflow-wrap:anywhere}
 .film .fig-scroll{overscroll-behavior-x:auto}
-.grid.matrix{grid-template-columns:repeat(var(--cols),minmax(60px,1fr));gap:8px;align-items:center;max-width:52rem}
-.grid.matrix .cell{text-align:center}.grid.matrix .cell>*{margin-inline:auto}.grid.matrix .fig-stage{width:100%}
+.grid.matrix{width:max-content;max-width:none;grid-template-columns:minmax(88px,auto) repeat(calc(var(--cols) - 1),max-content);gap:8px 12px;align-items:center;margin:0 auto 0 0}
+.grid.matrix .cell{text-align:center;min-width:64px}.grid.matrix .cell>*{margin-inline:auto;margin-bottom:0}.grid.matrix .fig-stage{width:max(150px,var(--least))}
+.grid.matrix .cell>p{white-space:nowrap}
+.matrix .cell .fig[data-name^=cap] .fig-stage{--least:64px;width:64px}
+.fig[data-blank] .fig-stage{border:2px solid var(--mist);border-radius:10px;box-sizing:border-box}
+td>.fig{margin:0;min-width:110px}

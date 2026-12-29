@@ -226,7 +226,8 @@ def build_episode(exp, d):
     steps = [it["key"] for s in secs for x in B.walk(s["blocks"]) if x.get("kind") == "steps" for it in x["items"] if it.get("step")]
     ep = dict(v=1, id=exp, dir=d, lang=lang["lang"], title=str(b.fm.get("title", "")), n=numbers.get(exp) or None,
               card=BF.is_card(exp) or None, steps=len(steps), sections=secs)
-    rep = dict(fields=[f[0] for f in b.fields], figs=sizes, words=len(" ".join(src_words).split()), steps=steps, links=b.links)
+    cov = next((x for x in B.walk(secs[0]["blocks"]) if x["t"] == "fig" and x["name"] in ("cover", "hero")), None)
+    rep = dict(cover={k: cov[k] for k in ("src", "vb", "text") if k in cov} if cov else None, fields=[f[0] for f in b.fields], figs=sizes, words=len(" ".join(src_words).split()), steps=steps, links=b.links)
     write(f"data/{d}/{exp}.json", dumps({k: v for k, v in ep.items() if v is not None}))
     return ep, rep
 
@@ -268,7 +269,7 @@ def index(dirs, reports):
             r = reports.get((e["id"], d))
             eps.append(dict(id=e["id"], n=CORE.index(e["id"]) + 1, arc=e["arc"], week=e["week"], title=f["title"], q=f["discovery"],
                             buy=f.get("buy"), bands=e["bands"], session=e["session"], hours=e["hours"], grams=e["grams"], parts=e["parts"],
-                            level=st[e["id"]]["difficulty"], ready=bool(r),
+                            level=st[e["id"]]["difficulty"], ready=bool(r), cover=(r or {}).get("cover"),
                             files=dict(booklet=asset(CFG["assets"]["booklet"].format(id=e["id"], locale=l["locale"])),
                                        print220=asset(CFG["assets"]["print220"].format(id=e["id"])),
                                        print180=asset(CFG["assets"]["print180"].format(id=e["id"])))))
@@ -281,7 +282,7 @@ def index(dirs, reports):
             a = x["id"].replace("+", "-plus-")
             ed["extras"].append(dict(id=x["id"], dir="en", title=x["title"], q=x["question"], topic=x["topic"], from_=x["branches_from"], bands=x["bands"],
                                      session=x["session"], hours=x["hours"], grams=x["grams"], parts=x["parts"], level=x["difficulty"],
-                                     ready=bool(reports.get((x["id"], "en"))),
+                                     ready=bool(reports.get((x["id"], "en"))), cover=(reports.get((x["id"], "en")) or {}).get("cover"),
                                      files=dict(booklet=asset(CFG["assets"]["card"].format(id=a)), print220=asset(CFG["assets"]["print220"].format(id=a)),
                                                 print180=asset(CFG["assets"]["print180"].format(id=a)))))
         out["editions"][d] = ed
@@ -525,7 +526,7 @@ def main():
     want = a.dirs or dirs
     jobs = [(e, [d for d in want if e in CORE or d == "en"]) for e in CORE + EXTRAS if not a.only or e in a.only]
     bad = []
-    with cf.ProcessPoolExecutor(a.jobs) as ex:
+    with cf.ProcessPoolExecutor(a.jobs, max_tasks_per_child=1) as ex:      # a new process for each episode: their drawing modules share names
         for f in cf.as_completed([ex.submit(_job, j) for j in jobs if j[1]]):
             for exp, d, rep, err in f.result():
                 if err:
