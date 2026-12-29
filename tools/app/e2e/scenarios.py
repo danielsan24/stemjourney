@@ -1,6 +1,7 @@
 """The scenarios. Each is a function (r: Result, device, site: Site, app: folder of the app, opt) and acts like a person: tap, swipe, type, look."""
 import glob, json, os, re, shutil, time
 from lib import DIRS, ROOT, OWNER, Human, Result, Site, blocks, data, guess, is_safety, plain, snapshot  # noqa: F401
+from blocks import SAFE as PICTURE_SAFE  # noqa: E402  (tools/app/blocks.py; lib put the folder on the path)
 
 LINK_OK = re.compile(r"^https://github\.com/danielsan24/stemjourney(/|$)")
 AUDIT_OWNER = {"small target": None, "contrast": None}
@@ -19,6 +20,7 @@ def known(app):
                 pl = set()
                 if os.path.exists(f):
                     ep = json.load(open(f, encoding="utf-8"))
+                    pl |= {"do-start", "comic-start"}
                     for s in ep["sections"]:
                         pl.add(s["id"])
                     for b, _, path in blocks(ep):
@@ -82,7 +84,7 @@ def want(ep):
 
 
 SEV = {"picture far too large": "critical", "page scrolls sideways": "critical", "sticks out to the right": "major", "text cut off": "major", "text over text": "major", "picture words leave the picture": "minor",
-       "picture words over each other": "minor", "picture words too small": "major", "text under 16 px": "major", "contrast": "major", "small target": "major"}
+       "picture words over each other": "minor", "a picture or table is cut at the side": "critical", "the bar with Next is not on the screen": "critical", "words run under the bar": "critical", "no sign that there is more below": "critical", "a place to write is dead": "critical", "the rules are not right under the words of the step": "critical", "the rules are not at the top beside the step": "critical", "the timer is below the first screen": "major", "picture words too small": "major", "text under 16 px": "major", "contrast": "major", "small target": "major"}
 
 
 def owner_of(el, default):
@@ -159,7 +161,16 @@ def crawl(r, device, site, app, opt):
             before = len(r.rows)
             pictures(r, c, js, route)
             words(r, c, js, route)
-            report(r, c, c.js("SJ.hscroll()") + c.js("SJ.text()"), route, "W1")
+            report(r, c, c.js("SJ.hscroll()") + c.js("SJ.text()") + c.js("SJ.covered()") + c.js("SJ.cut()"), route, "W1")
+            # the pictures whose English words are about safety: the same ones in every language
+            en = json.load(open(os.path.join(app, "data", "en", ep + ".json"), encoding="utf-8"))
+            ids = [b["id"] for b, *_ in blocks(en) if b["t"] == "fig" and (b.get("safe") or any(x.get("warn") for x in b.get("facts") or []))]
+            code = "en" if src.startswith("en") else src
+            bad = c.js(f"SJ.safe({json.dumps(ids)},{json.dumps(PICTURE_SAFE[code] )})")
+            for b in bad:
+                r.check(b["kind"], False, f"{b['el']}: {b['d']}", "W1", "critical", route)
+            if ids and not bad:
+                r.check("the safety words of every picture stand as text beside it", True, route=route)
             for l in c.js("SJ.links()"):
                 why = bad_link(app, l["href"])
                 if why:
@@ -444,14 +455,8 @@ def modes(r, device, site, app, opt):
                 seen, same = set(), 0
                 look = "(()=>{const o=[],w=innerWidth,hh=innerHeight;for(const p of document.querySelectorAll('.film .panel')){const q=p.querySelector('.fig-stage').getBoundingClientRect();if(q.left>-3&&q.right<w+3&&q.width>40){const t=[...p.querySelectorAll('svg.fig-text text')].map(e=>parseFloat(getComputedStyle(e).fontSize)*Math.hypot(e.getScreenCTM().b,e.getScreenCTM().d));const sd=p.querySelector('.gloss.said');if(sd&&getComputedStyle(sd).display!=='none')t.length=0;o.push([+p.dataset.n||+(p.id.match(/\\d+/)||[0])[0],Math.round(Math.min(99,...t)*10)/10,Math.round(q.top),Math.round(q.bottom),hh])}}return o})()"
                 first2 = set()
-                for part in (1, 2):
-                    if part == 2:      # the second half of the story has its own film
-                        c2 = [p["n"] for b, s, _ in blocks(js) if b["t"] == "comic" and s["role"] == "comic2" for p in b["panels"]]
-                        if not c2 or set(c2) <= seen:
-                            break
-                        c.goto(f"{route}/comic-{c2[0]}")
-                        time.sleep(0.5)
-                    for _ in range(30):
+                for part in (1,):      # one film holds the whole story
+                    for _ in range(45):
                         for n, px, top, bot, hh in c.js(look):
                             if n not in seen:
                                 seen.add(n)
@@ -510,23 +515,29 @@ def modes(r, device, site, app, opt):
                             r.check("SAFETY line of the page missing beside a step", False, f"step {key}: {miss[0][:90]}", "W1", "critical", f"{route}/do-{key}", r.shot(c, f"{d}-{ep}-do-{key}-lead"))
                 c.js("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,30))))")       # the words of a new picture are fitted in the next frame
                 bad = c.js("SJ.hscroll()") + [x for x in c.js("SJ.text()") if x["kind"] != "picture words over each other"]
+                bad += c.js("SJ.step()") + c.js("SJ.cut()") + c.js("SJ.covered()")
+                if len(keys) == 1:
+                    adult = [x for x in js["sections"] if x["role"] == "adult" or js.get("card") and x["role"] == "cover"]
+                    first = "".join(norm(p) for x in want(dict(sections=adult[:1])) for p in x[1])
+                    r.check("step by step opens with the pages for the grown-up", bool(adult) and key == adult[0]["id"] + "g" and all(norm(p) in txt for x in want(dict(sections=adult[:1])) for p in x[1]) and bool(first), f"opens at {key}", "W1", "critical", f"{route}/do-{key}")
+                grades = {b["id"]: b.get("care", 0) if b.get("kind") != "grown-up" else 2 for b, s2, _ in blocks(js) if s2["page"] == pages.get(key)}
+                shown = [i for i in c.js("[...document.querySelectorAll('.do-lead>[id]')].filter(e=>!/^H/.test(e.tagName)).map(e=>e.id)") if i in grades]
+                if shown and [grades[i] for i in shown] != sorted((grades[i] for i in shown), reverse=True):
+                    r.check("bans and dangers come first beside a step", False, f"{key}: {[(i, grades[i]) for i in shown][:5]}", "W1", "critical", f"{route}/do-{key}")
                 report(r, c, bad, f"{route}/do-{key}", "W1", limit=6)
                 if len(txt) < 25 and not c.js("document.querySelectorAll('.do-stage figure').length"):
                     r.check("a screen with nothing on it but a title", False, f"{key}: {txt}", "W1", "minor", f"{route}/do-{key}", r.shot(c, f"{d}-{ep}-do-{key}-empty"))
                 if key in pages and leads.get(pages[key]):
-                    # phone: the safety lines stand between the step and its Done and Next; tablet: beside the step from the top
-                    low += c.js("(()=>{const l=document.querySelector('.do-lead');if(!l)return true;const b=l.getBoundingClientRect(),st=document.querySelector('.do-step').getBoundingClientRect();"
-                                "const ctl=[...document.querySelectorAll('.step-tick,.do-bar .btn')].filter(SJ.vis).map(e=>e.getBoundingClientRect().top);"
-                                "return b.left>st.right-2?b.top>innerHeight*.6:b.top<st.bottom-2||ctl.some(t=>t<b.bottom-2)})()")
+                    low += not c.exists(".do-lead")
                     steps_n += 1
                 if key in pages and ticked is None:
                     ticked = key
                     if j == 0:
                         c.load_all_pictures()
                         r.shot(c, f"{d}-{ep}-do-{key}")
-                    why = c.press(".do-main .step-tick")
+                    why = c.press(".do-bar .step-tick")
                     time.sleep(0.3)
-                    r.check("tick a step", why is None and c.js("document.querySelector('.do-main .step-tick').getAttribute('aria-pressed')") == "true", why, "W1", "major", f"{route}/do-{key}")
+                    r.check("tick a step", why is None and c.js("document.querySelector('.do-bar .step-tick').getAttribute('aria-pressed')") == "true", why, "W1", "major", f"{route}/do-{key}")
                 if c.exists(".do-bar a.btn"):
                     break
                 why = c.press(".do-bar button.btn:not(.alt)", quick=True)
@@ -534,9 +545,9 @@ def modes(r, device, site, app, opt):
                     r.check("Next goes on", False, why, "W1", "critical", f"{route}/do-{key}", r.shot(c, f"{d}-{ep}-do-stuck"))
                     break
                 time.sleep(0.1)
-            r.check("the page's safety lines come before Done and Next, or stand beside the step", not low, f"{low} of {steps_n} steps", "W1", "critical", route)
+            r.check("the page's safety lines stand with every step", not low, f"{low} of {steps_n} steps", "W1", "critical", route)
             r.check("every step has a screen of its own", set(pages) <= set(keys), f"shown together on one page screen: {[k for k in pages if k not in keys]}", "W1", "major", route)
-            need = [x for s in js["sections"] if any(b.get("kind") == "steps" for b in s["blocks"]) or s["role"] in ("instructions", "result") for x in want(dict(sections=[s]))]
+            need = [x for s in js["sections"] if any(b.get("kind") == "steps" for b in s["blocks"]) or s["role"] in ("instructions", "result", "adult") for x in want(dict(sections=[s]))]
             for _id, pieces, safe in need:
                 miss = [p for p in pieces if norm(p) and norm(p) not in got]
                 if miss:
@@ -846,6 +857,10 @@ def notes(r, device, site, app, opt):
         c.goto(f"{route}/{page(f['tick'])}")
         tk = f"[data-nf='{f['tick']}'] button,[data-nf='{f['tick']}'] input"
         why = c.press(tk)
+        if c.exists("dialog.viewer[open]"):          # boxes too small for a finger open the large picture: tick there, close, and it is ticked on the page
+            why = c.press(f"dialog.viewer [data-nf='{f['tick']}'] button")
+            r.shot(c, "2-tick-large")
+            c.press(".viewer-bar button:last-child")
         r.check("tick a box of a picture", why is None and c.js(f"(e=>e.getAttribute('aria-checked')==='true'||e.checked)(document.querySelector(\"{tk}\"))"), why, sev="critical", route=route, shot=r.shot(c, "2-tick"), **W2)
         # lines: words, then by hand
         c.goto(f"{route}/{page(f['lines'])}")
@@ -1061,11 +1076,51 @@ def layout(r, device, site, app, opt):
         r.noproblems(c, "layout")
 
 
-ALL = {"layout": (layout, [None]), "notes": (notes, [None]), "firstrun": (firstrun, [None]), "map": (mapview, [None]), "offline": (offline, [None]),
+def places(r, device, site, app, opt):
+    """Back returns to the place left; a table is the same table in both ways of reading; yes or no can be ringed; a card is ticked by its picture; pictures open large"""
+    with Human(device, site) as c:
+        c.goto("#/en/OP-3")
+        c.js("scrollTo(0,document.querySelector('#p2 a[href*=step-]').getBoundingClientRect().top+scrollY-300)")
+        time.sleep(0.5)
+        y = c.js("scrollY")
+        why = c.press("#p2 a[href*=step-]")
+        time.sleep(0.8)
+        y1 = c.js("scrollY")
+        c.js("history.back()")
+        time.sleep(0.9)
+        r.check("Back after a link returns to the place left", why is None and abs(c.js("scrollY") - y) < 8 and abs(y1 - y) > 400, f"{why or ''} {y} -> {y1} -> {c.js('scrollY')}", "W1", "major", "#/en/OP-3/p2")
+        why = c.press("#p9 .nf-opt")
+        on = c.js("document.querySelector('#p9 .nf-opt').getAttribute('aria-checked')")
+        c.goto("#/de/OP-3/p9")
+        time.sleep(0.4)
+        r.check("yes or no can be ringed, in every language", why is None and on == "true" and c.js("document.querySelector('#p9 .nf-opt').getAttribute('aria-checked')") == "true", f"{why or ''} {on}", "W1", "major", "#/en/OP-3/p9")
+        n = c.js("document.querySelectorAll('#p10 [data-nk=check] button').length")
+        r.check("OP-3 page 10 has its three boxes", n >= 3, n, "W1", "critical", "#/de/OP-3/p10")
+        c.goto("#/en/DY-1/p9")
+        why = c.press("#p9 .table-box textarea")
+        c.type("17")
+        c.js("document.activeElement.blur()")
+        time.sleep(0.4)
+        c.goto("#/en/DY-1/do-21")
+        time.sleep(0.6)
+        v = c.js("document.querySelector('.do-stage .table-box textarea')?.value")
+        r.check("the table beside a step is the child's own table", why is None and v == "17", f"{why or ''} shows {v!r}", "W1", "critical", "#/en/DY-1/do-21", r.shot(c, "table-live"))
+        c.goto("#/en/DY-1/p6")
+        why = c.press("#p6 .choice .fig-stage")
+        r.check("a tap on a guess picture ticks its box", why is None and c.js("document.querySelector('#p6 .choice .nf-tick').getAttribute('aria-checked')") == "true", why, "W1", "minor", "#/en/DY-1/p6")
+        c.goto("#/en/DY-1/p2")
+        why = c.press("#p2 .fig .fig-stage")
+        r.check("a tap on a picture opens it on the whole screen", why is None and c.exists("dialog.viewer[open]"), why, "W1", "major", "#/en/DY-1/p2", r.shot(c, "viewer"))
+        px = c.js("(()=>{const t=document.querySelector('.viewer svg.fig-text text');return t?parseFloat(getComputedStyle(t).fontSize)*t.getScreenCTM().d:0})()")
+        r.check("its words are large there", px >= 16, f"{px:.1f} px", "W1", "major", "#/en/DY-1/p2")
+        r.noproblems(c, "places")
+
+
+ALL = {"places": (places, [None]), "layout": (layout, [None]), "notes": (notes, [None]), "firstrun": (firstrun, [None]), "map": (mapview, [None]), "offline": (offline, [None]),
        "modes": (modes, [(d, k) for d in ("en", "it") for k in range(6)]), "crawl": (crawl, DIRS), "read": (read, READ), "a11y": (a11y, [None])}
 DEVICES = {"read": ["tab", "phone", "phone-land"]}
 
 
 def wanted(name, device, opt):
-    """step and comic modes: English on both devices, Italian on the phone"""
-    return not (name == "modes" and device == "tab" and opt[0] == "it")
+    """step and comic modes: English on both devices, Italian on the phone and a third of it on the tablet"""
+    return not (name == "modes" and device == "tab" and opt[0] == "it" and opt[1] > 1)

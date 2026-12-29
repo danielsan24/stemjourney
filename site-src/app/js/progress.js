@@ -21,12 +21,15 @@ export function state(ep, p, s = seen()) {
 }
 export const stateWord = st => t('progress.' + st);
 
-/** the adventure to offer next: the one begun last and not finished, else the first not finished */
+/** the adventure to offer next: the one begun last and not finished, else the next after the last finished */
 export function suggest(all, s = seen()) {
   const eps = ctx.ed.episodes;
   const when = e => s[e.id]?.at || all.get(e.id)?.startedAt || 0;
   const open = eps.filter(e => state(e.id, all.get(e.id), s) === 'started').sort((a, b) => new Date(when(b)) - new Date(when(a)));
-  return open[0] || eps.find(e => !all.get(e.id)?.doneAt) || null;
+  if (open[0]) return open[0];
+  // else the one after the adventure finished last (the end card of that adventure names the same one), else the first not finished
+  const todo = e => !all.get(e.id)?.doneAt, last = eps.filter(e => !todo(e)).sort((a, b) => all.get(b.id).doneAt - all.get(a.id).doneAt)[0];
+  return (last && eps.slice(eps.indexOf(last) + 1).find(todo)) || eps.find(todo) || null;
 }
 
 /** where reading stopped, newest first: {ep, place} or null */

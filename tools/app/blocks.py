@@ -41,6 +41,40 @@ NBSP = "[ \u00a0\u202f]"
 TIME = re.compile(rf"(?<![\d.,–-])(\d{{1,2}}){NBSP}?(minuti|minuto|minutes?|minutos?|Minuten?|min|seconds?|secondi|secondo|secondes?|segundos?|Sekunden?|sec|Sek|s)\b(?!\w)")
 
 
+# words in a picture that are about safety: they are repeated as text with the picture, so that nobody has to scroll or tap
+# to meet them. A translated picture counts when the English one does ("aiguille" is also the pointer of a scale).
+SAFE = {
+    "en": r"grown-?ups?\b|\badults?\b|scissors|needle|\bfood\b|\bnever\b|don['’]t|\bdo not\b|careful|\bstop!|sharp pencil",
+    "it": r"\badult[oi]\b|\bgrand[ei]\b|forbici|\bago\b|\baghi\b|\bcibo\b|mangiare|\bmai\b|attenzione|appuntita|\bstop!",
+    "fr": r"\badultes?\b|\bgrands?\b|ciseaux|aiguille|manger|\bjamais\b|attention|taillé|pointu|\bstop",
+    "es": r"\badult[oa]s?\b|\bmayor(?:es)?\b|tijeras|aguja|\bcomida\b|\bcomer\b|\bnunca\b|cuidado|con punta|afilad|¡(?:para|alto|stop)",
+    "de": r"erwachsen|\berw\.|\bgroßen?\b|schere\b|nadel|\bessen\b|lebensmittel|\bnie(?:mals)?\b|vorsicht|spitzer\s+bleistift|\bstopp?!",
+}
+# lines of an instruction page that come first beside every step: rules, warnings, who does what
+CARE = {
+    "en": r"\bnever\b|don['’]t|\bdo not\b|\bstop\b|grown-?up|careful|\bonly\b|\bkeep\b|\bsnap|\bcracks?\b|\bfall|\bhot\b|\beyes\b|\bnobody\b|\bno one\b|\bwash|\bwipe|slippery|\bspill",
+    "it": r"\bmai\b|\bnon\b|fermat|\bstop\b|\bgrand[ei]\b|adult|attenzione|\bsolo\b|\btieni|spezza|\brompe|\bcrepa|\bcad(?:e|ere|ono)\b|\bocchi\b|nessuno|\blava|asciuga|scivol",
+    "fr": r"\bjamais\b|\bne\b|\bn['’]|arrêt|\bstop\b|adulte|\bgrands?\b|attention|seulement|\bgarde|casse|\bfend|fissur|\btomb|\byeux\b|personne|\blave|essuie|gliss",
+    "es": r"\bnunca\b|\bno\b|\bpara\b|detente|\bparad?\b|adult|mayor|cuidado|\bsolo\b|\bsujeta|\bmantén|rompe|agrieta|\bcaer|\bcae\b|\bojos\b|nadie|\blava|\bseca|resbal",
+    "de": r"\bnie\b|niemals|\bnicht\b|\bkein|\bstopp?\b|halt!|aufhören|erwachsen|\bgroße|vorsicht|\bnur\b|\bhalte|reißt|bricht|\briss|\bfäll|\baugen\b|niemand|\bwasch|\bwisch|rutsch",
+}
+STRONG = {   # a ban, a stop, a danger: before the other rules
+    "en": r"\bnever\b|don['’]t|\bdo not\b|\bstop if\b|\bstop\b[.!:]|\bcan (?:snap|fall|break|crack)|\bnobody\b|dizzy|slippery",
+    "it": r"\bmai\b|\bfermat[ei]\b|\bstop\b|nessuno|può (?:spezzarsi|cadere|rompersi)|gira la testa|vertigini|scivol",
+    "fr": r"\bjamais\b|\barrêt|\bstop\b|personne ne|peut (?:casser|tomber|céder|claquer)|vertige|la tête|gliss",
+    "es": r"\bnunca\b|\bdetente\b|\bpara(?:d)?(?: si|[.!:])|\bnadie\b|puede (?:romperse|caer|partirse)|mare|resbal",
+    "de": r"\bnie\b|niemals|\bstopp?\b|halt!|aufhören|niemand|kann (?:reißen|fallen|brechen)|schwindl|rutsch",
+}
+WARN = {"en": r"grown-?up|adult", "it": r"adult|grandi\s*:|\bgrande\s*:", "fr": r"adulte|\bgrands?\s*:", "es": r"adult|mayor", "de": r"erwachsen|\bgroße\s*:"}
+
+
+YES_NO = r"\b(?:yes|sì|oui|sí|ja) / (?:no|non|nein)(?: / (?:not sure|non so|pas sûr|no sé|unsicher))?(?!\w)"
+# drawings that a family puts things on or measures with: only the print has their true size
+TRUE_SIZE = {("OP-2", "activity"), ("DY-5", "bom")}
+# empty elements of a booklet that are drawings of its style sheet, not places to tick
+ORNAMENT = {"poe"}
+
+
 def norm(s):
     """the words of a text: blanks, tick boxes and spacing are layout, not words"""
     s = BLANK.sub(" ", s.replace("☐", " "))
@@ -48,15 +82,17 @@ def norm(s):
 
 
 class Builder:
-    def __init__(self, exp, loc, lang, ldir, story, ill, numbers, figure_sink, gloss=None, panel_src=None):
+    def __init__(self, exp, loc, lang, ldir, story, ill, numbers, figure_sink, gloss=None, panel_src=None, margins=None, safe_en=None):
         """numbers: {episode id: adventure number}; figure_sink(Figure) stores the picture and returns its name;
         gloss(panel number) -> the translated lines of a comic panel; panel_src: the folder with the comic pages to cut"""
         self.exp, self.loc, self.lang, self.ldir = exp, loc, lang, ldir
         self.story, self.ill, self.sink = story, ill, figure_sink
         self.numbers, self.by_no = numbers, {n: i for i, n in numbers.items()}
+        self.margins, self.safe_en = margins or {}, safe_en        # safe_en: the pictures whose English words are about safety
         self.gloss, self.panel_src = gloss, panel_src or ill
         self.page = 0
         self.count = 0
+        self.nolink = 0
         self.fields, self.figs, self.links, self.words = [], set(), [], []
 
     # ------------------------------------------------------------ source
@@ -93,8 +129,12 @@ class Builder:
         if not s:
             return ""
         out, pos = [], 0
-        for m in re.finditer(r"_{2,}|☐", s):
+        for m in re.finditer(r"_{2,}|☐|" + YES_NO, s):
             out.append(self._link(s[pos:m.start()]))
+            if m.group(0)[0] not in "_☐":            # "yes / no": the printed words, to circle one of them
+                out.append(f'<span data-nf="{self.field("choice")}" data-nk="choice">{html.escape(m.group(0))}</span>')
+                pos = m.end()
+                continue
             k = "check" if m.group(0) == "☐" else "blank"
             out.append(f'<span data-nf="{self.field(k)}" data-nk="{k}"></span>')
             pos = m.end()
@@ -102,6 +142,8 @@ class Builder:
         return "".join(out)
 
     def _link(self, s):
+        if self.nolink:
+            return html.escape(s, quote=False)
         w = WORDS[self.lang]
         rx = (rf"\b(?P<pw>{w['page']}){NBSP}?(?P<p>\d{{1,2}})(?!\d)|\b(?P<sw>{w['step']}){NBSP}(?P<s>\d{{1,2}})(?!\d)"
               rf"|\b(?P<cw>{w['circle']}){NBSP}(?P<c>\d{{1,2}})(?!\d)|\b(?P<aw>{w['adv']}){NBSP}(?P<a>\d{{1,2}})(?!\d)"
@@ -144,6 +186,10 @@ class Builder:
                 out.append(raw)
             elif t == "br":
                 out.append("<br>")
+            elif t == "i" and not (ch.text or len(ch)) and "ticks" in (el.getparent().get("class") or "") + (el.get("class") or ""):
+                out.append(f'<span data-nf="{self.field("check")}" data-nk="check"></span>')          # a box drawn by the style sheet
+            elif t in ("span", "i", "b", "em", "u") and not (ch.text or len(ch)) and not set(cls) & ({"wl", "tb"} | ORNAMENT) and not RULE.search(ch.get("style") or ""):
+                raise ValueError(f"{self.exp} {self.ldir} page {self.page}: an empty <{t} class={ch.get('class')!r}>: a box to tick, a line to write on, or an ornament? (tools/app/blocks.py)")
             elif t == "span" and (set(cls) & {"wl", "tb"} or RULE.search(ch.get("style") or "")) and not (ch.text or len(ch)):
                 k = "check" if "tb" in cls else "blank"
                 big = ' data-size="long"' if k == "blank" else ""
@@ -159,7 +205,9 @@ class Builder:
                     t = "span"
                 kc = [c for c in cls if c in KEEP_CLS]
                 a = f' class="{" ".join(kc)}"' if kc else ""
+                self.nolink += t == "code"               # "dist/print/OP-1/": a file name, not an adventure
                 out.append(f"<{t}{a}>{self.inline(ch)}</{t}>")
+                self.nolink -= t == "code"
             out.append(self._esc_text(ch.tail))
         return "".join(out)
 
@@ -187,12 +235,25 @@ class Builder:
                     b["lines"] = g
                 out.append(b)
             return dict(t="comic", id=i, panels=out)
-        f = svgfig.figure(os.path.join(self.ill, src))
+        f = svgfig.figure(os.path.join(self.ill, src), margin=self.margins.get(name, (0, 0)))
         b = dict(t="fig", id=i, name=name, **self._pic(f, name))
+        said = svgfig.phrases(f.every)
+        words = [w for w in dict.fromkeys(said) if re.search(r"[^\W\d_]{2}|\d ?[^\W\d_]", w)]
+        if words:
+            b["said"] = words
+        warn = [w for w in said if re.search(WARN[self.lang], w, re.I)]
+        if self.on_cover and (name == "facts" or warn):
+            b["facts"] = [dict(s=w, warn=1) for w in warn] + [dict(s=w) for w in said if w not in warn]      # the warning first
+        elif self.safe_en is None or name in self.safe_en:
+            safe = [w for w in dict.fromkeys(said) if re.search(SAFE[self.lang], w, re.I)]
+            if safe:
+                b["safe"] = safe
         b["alt"] = f.title
         if f.ticks and TICK_FILE.search(name):
             b["ticks"] = [dict(id=self.field("check"), x=x, y=y, w=w, h=h) for x, y, w, h in sorted(f.ticks, key=lambda t: (round(t[1]), t[0]))]
         b["draw"] = "open" if OPEN_FILE.search(name) else "offer"
+        if (self.exp, name) in TRUE_SIZE:
+            b["size"] = 1
         cls = [c for c in (el.get("class") or "").split() if c not in ("fig", "comic")]
         if cls:
             b["cls"] = " ".join(cls)
@@ -261,6 +322,9 @@ class Builder:
             if el.find("figure") is not None:
                 return self.blocks(el)
             b = dict(t="text", id=self.start(), html=self.inline(el).strip())
+            words = re.sub(r"<[^>]+>", "", b["html"])
+            if self.role in ("instructions", "result") and not re.match(r"\s*[A-D]\s*:", words) and re.search(CARE[self.lang], words, re.I):
+                b["care"] = 2 if re.search(STRONG[self.lang], words, re.I) else 1            # not the options of a guess ("A: ...")
             for c in ("adv", "poe", "credit"):
                 if c in cls:
                     b["cls"] = c
@@ -290,7 +354,9 @@ class Builder:
                 for c in tr:
                     if c.tag not in ("td", "th"):
                         continue
+                    self.nolink += c.tag == "th"         # a column head such as "wheel 4 (step 4)" names a level, not a build step
                     h = self.inline(c).strip()
+                    self.nolink -= c.tag == "th"
                     if c.tag == "td" and re.search(r"\d\s*:$", h):              # "try 1:" and room to write
                         h += f' <span data-nf="{self.field("cell")}" data-nk="cell"></span>'
                     if not h and c.tag == "td" and "draw" in (tr.get("class") or "").split():      # a cell to draw in
@@ -507,12 +573,19 @@ class Builder:
             self.page, self.count = n, 0
             self.role = role_of(n) or "other"
             self.role_comic = "comic" in cls.split()
+            self.on_cover = self.role == "cover"
+            # every box to tick of the printed page (a sign, or drawn by the style sheet) must become a field
+            boxes = sum((x or "").count("☐") for x in sec.itertext()) + len(sec.xpath(".//span[contains(concat(' ',@class,' '),' tb ')]")) + len(sec.xpath(".//*[contains(concat(' ',@class,' '),' ticks ')]//i[not(node())]"))
+            had = len(self.fields)
             self.style = " ".join(st.text or "" for st in sec.iter("style"))
             for st in sec.iter("style"):
                 st.text = ""
             src_words.append(norm(" ".join(sec.itertext())))
             bl = self.join(self.gather(self.blocks(sec)))
             self.timers(bl)
+            made = sum(1 for f in self.fields[had:] if f[1] == "check") - sum(len(b.get("ticks") or []) for b in walk(bl))
+            if made != boxes:
+                raise ValueError(f"{self.exp} {self.ldir} page {n}: the booklet has {boxes} boxes to tick, the app {made}")
             s = dict(id=f"p{n}", page=n, role=self.role, cls=cls, blocks=bl)
             h = next((b for b in walk(bl) if b["t"] == "head" or b.get("title")), None)
             if h:

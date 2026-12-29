@@ -5,6 +5,7 @@ Nothing is redrawn: paths lose only points that lie closer together than half a 
 """
 import copy
 import hashlib
+import json
 import math
 import os
 import re
@@ -87,6 +88,25 @@ def nested_tf(el):
         dx, dy = (w - vb[2] * s) * fx, (h - vb[3] * s) * fy
         sx = sy = s
     return (sx, 0, 0, sy, x + dx - vb[0] * sx, y + dy - vb[1] * sy)
+
+
+LETTERS = os.path.join(ROOT, "site-src", "app", "js", "letters.js")
+_letters = {}
+
+
+def letters():
+    """the width of every letter in the booklets' type (thousandths of its size, by weight), measured by build_app.py:
+    {"600": {"a": 547, ...}}. The reader uses the same table to keep words to their printed width on another device."""
+    if not _letters and os.path.exists(LETTERS):
+        t = open(LETTERS, encoding="utf-8").read()
+        _letters.update(json.loads(t[t.index("export default ") + 15:].rstrip().rstrip(";")))
+    return _letters
+
+
+def words_width(words, size, weight="400"):
+    w = {"normal": "400", "bold": "700"}.get(str(weight), str(weight))
+    t = letters().get(w) or letters().get("600") or {}
+    return sum(t.get(c, 560) for c in words) * size / 1000
 
 
 def scale_of(m):
@@ -350,6 +370,52 @@ def hidden_words(root):
     return stay
 
 
+def _boxes(t, m):
+    """[(left, right)] of the lines of a text that runs level, in the picture's units; else []"""
+    if abs(m[1]) > 1e-3 or m[0] <= 0 or next(t.iter(f"{{{SVG}}}textPath"), None) is not None:
+        return []
+    size, weight, anchor = fl(t.get("font-size"), 4.0), t.get("font-weight") or "400", t.get("text-anchor") or "start"
+    lines = [[fl(t.get("x")), words_width((t.text or "").strip("\n"), size, weight)]]
+    for sp in t.iter(f"{{{SVG}}}tspan"):
+        w = words_width("".join(sp.itertext()), fl(sp.get("font-size"), size), sp.get("font-weight") or weight)
+        if sp.get("x"):
+            lines.append([fl(sp.get("x")), w])
+        else:
+            lines[-1][1] += w
+    out = []
+    for x, w in lines:
+        if w:
+            x0 = x - {"middle": w / 2, "end": w}.get(anchor, 0)
+            out.append((m[0] * x0 + m[4], m[0] * (x0 + w) + m[4]))
+    return out
+
+
+def overshoot(fig):
+    """(left, right): how far the words of a picture reach over its sides, with a little air. In the booklet the frame of
+    a drawing is wider than the drawing and such words are whole; words above or below the edge are cut there as well"""
+    x0, x1, left, right = fig.vb[0], fig.vb[0] + fig.vb[2], 0.0, 0.0
+    for t in fig.every:
+        for a, b in t["boxes"]:
+            if b > x1 - .05 and a < x1:
+                right = max(right, b - x1 + .06 * (b - a) + .3)
+            if a < x0 - .05 and b > x0:
+                left = max(left, x0 - a + .06 * (b - a) + .3)
+    return left, right
+
+
+def phrases(texts):
+    """labels set in two or three lines become one phrase: same column, one line under the other"""
+    out, last = [], None
+    for t in texts:
+        if last and t["a"] == last["a"] and abs(t["x"] - last["x"]) < .7 and .5 * t["mm"] < t["y"] - last["y"] <= 1.45 * max(t["mm"], last["mm"]):
+            w = out[-1]
+            out[-1] = w[:-1] + t["s"] if w.endswith("-") and t["s"][:1].islower() else w + " " + t["s"]
+        else:
+            out.append(t["s"])
+        last = t
+    return out
+
+
 def _text_markup(el, m, inh, texts):
     """one <text> as compact markup under its full transform"""
     refs, home = [], el.getroottree()
@@ -374,9 +440,9 @@ def _text_markup(el, m, inh, texts):
             if e.get(k) and re.fullmatch(r"[\d.\-]+", e.get(k)):
                 e.set(k, num(float(e.get(k))))
     k = scale_of(m)
-    words = "".join(t.itertext())
+    words = (t.text or "") + "".join((" " if e.get("x") else "") + "".join(e.itertext()) + (e.tail or "") for e in t)      # a new line is a new word
     if words.strip():
-        texts.append(dict(s=re.sub(r"\s+", " ", words).strip(), mm=min(sizes) * k,
+        texts.append(dict(s=re.sub(r"\s+", " ", words).strip(), mm=min(sizes) * k, a=t.get("text-anchor") or "start", boxes=_boxes(t, m),
                           x=m[0] * fl(t.get("x")) + m[2] * fl(t.get("y")) + m[4],
                           y=m[1] * fl(t.get("x")) + m[3] * fl(t.get("y")) + m[5]))
     tf = tf_str(m)
@@ -395,6 +461,7 @@ class Figure:
     def __init__(self, root, vb, title):
         self.root, self.vb, self.title = root, vb, title
         self.overlay, self.texts, self.ticks = [], [], []
+        self.every = []                            # all words in the order of drawing
         self.stay, self.inside = set(), []         # words covered in part by the drawing: they stay in it
 
     @property
@@ -428,14 +495,19 @@ def _walk(el, m, inh, fig, q, top_scale=1.0):
         if t == "text" and fl(ch.get("font-size") or inh.get("font-size"), 4.0) * scale_of(mul(m, parse_tf(ch.get("transform")))) < 1.2:
             continue          # a word inside a miniature (a picture within a round portrait): part of the drawing
         if t == "text" and ch in fig.stay:
+            had = len(fig.texts)
             _text_markup(ch, m, inh, fig.texts)       # its words count, its picture stays where it is
-            fig.inside.append(fig.texts.pop() if fig.texts else None)
+            if len(fig.texts) > had:
+                fig.inside.append(fig.texts.pop())
+                fig.every.append(fig.inside[-1])
             for a, v in inh.items():
                 if a == "font-family" and not ch.get(a):
                     ch.set(a, v)
             continue
         if t == "text":
+            had = len(fig.texts)
             fig.overlay.append(_text_markup(ch, m, inh, fig.texts))
+            fig.every += fig.texts[had:]
             tail = ch.tail
             el.remove(ch)
             continue
@@ -667,7 +739,8 @@ def _finish(fig, root, used, vb):
     return fig
 
 
-def figure(path, width_px=1500):
+def figure(path, width_px=1500, margin=(0, 0)):
+    """margin: (left, right) in the picture's units, the same in every language (build_app.py margins.json)"""
     root, used = load(path)
     vb = [float(v) for v in NUM.findall(root.get("viewBox"))]
     title = root.findtext(f"{{{SVG}}}title") or root.get("aria-label") or ""
@@ -676,6 +749,8 @@ def figure(path, width_px=1500):
     inh = {a: root.get(a) for a in INHERIT if root.get(a)}
     fig.stay = hidden_words(root)
     _walk(root, ID, inh, fig, q)
+    if any(margin):
+        vb = [round(vb[0] - margin[0], 2), vb[1], round(vb[2] + margin[0] + margin[1], 2), vb[3]]
     return _finish(fig, root, used, vb)
 
 

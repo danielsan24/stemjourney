@@ -1,5 +1,6 @@
 // "Read to me": the device's own voice, only when it has one for the language that works without the network.
-import { h, t, ctx, pref } from './core.js';
+import { h, t, ctx } from './core.js';
+import { icon } from './shell.js';
 
 const synth = window.speechSynthesis;
 let source = null, on_ = false, btn = null;
@@ -29,7 +30,7 @@ export function toggle() {
     if (on_) return stop();
     setOn(true);
     if (source) speak(source());
-  } }, '🔊');
+  } }, icon('voice'));
   if (btn.hidden) synth.addEventListener('voiceschanged', () => { if (btn) btn.hidden = !voice(ctx.lang); }, { once: true });
   return btn;
 }

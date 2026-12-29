@@ -3,21 +3,28 @@ import { h, t, ctx, link } from './core.js';
 import { panel } from './reader-blocks.js';
 import * as tts from './reader-voice.js';
 import { hydrate } from './notes.js';
+import { store } from './store.js';
 
 export function comicView(root, S, at) {
   const parts = ['comic1', 'comic2'].map(r => S.data.sections.filter(s => s.role === r).flatMap(s => s.blocks.filter(b => b.t === 'comic').flatMap(b => b.panels)));
-  const n0 = +at || 1, part = parts[1].some(p => p.n === n0) ? 1 : 0, list = parts[part];
+  const list = parts.flat(), split = parts[0].length;            // one film: the first half, a card "what do you think?", the second half
+  const n0 = +at || S.progress.panel || list[0].n;
   const rail = h('div.film', { tabindex: 0, 'aria-label': t('reader.mode_comic') }), count = h('span.film-count', { 'aria-live': 'polite' });
   const slides = [];
   let bound = null, turn = 0;
-  const after = S.data.sections.find(s => part ? s.role === 'map' : s.page > sectionOf(S, list.at(-1).n).page - 1 && (s.role === 'instructions' || s.blocks.some(b => b.kind === 'predict')));
-  const guess = !part && S.data.sections.find(s => s.role === 'comic1' && s.blocks.some(b => b.t === 'box'));
+  const guess = S.data.sections.find(s => s.role === 'comic1' && s.blocks.some(b => b.t === 'box')), build1 = S.data.sections.find(s => s.role === 'instructions'), map = S.data.sections.find(s => s.role === 'map');
+  const card = (key, title, ...links) => ({ ns: [key], el: h('div.slide.end', { lang: ctx.lang }, h('div.panel-end', null, h('h2', null, t(title)), h('p', null, links.filter(Boolean)))) });
+  const middle = () => card('mid', 'reader.comic_end_1',
+    guess && h('a.btn', { href: link(S.ep, guess.blocks.find(b => b.t === 'box').id) }, t('reader.comic_to_guess')), ' ',
+    build1 && h('a.btn.alt', { href: link(S.ep, 'do-start') }, t('reader.comic_to_do')), ' ',
+    h('button.btn.alt', { type: 'button', onclick: () => to(cur() + 1) }, t('reader.story_end'), ' ›'));
 
   function build() {
     const wide = innerWidth >= 900 && innerHeight >= 560;
     slides.length = 0;
     for (let i = 0; i < list.length;) {
-      const a = list[i], b = list[i + 1], pair = wide && b && a.vb[2] < 120 && b.vb[2] < 120;
+      if (i === split && parts[1].length && split) slides.push(middle());
+      const a = list[i], b = i + 1 === split ? null : list[i + 1], pair = wide && b && a.vb[2] < 120 && b.vb[2] < 120;
       const shown = (pair ? [a, b] : [a]).map(p => panel(p, S, false)), own = shown.map(f => f.querySelector('.gloss.tr'));
       const beside = wide && a.vb[2] < 120 && own.some(Boolean);
       const el = h(`div.slide${pair ? '.two' : ''}${beside ? '.beside' : ''}`, null, shown,
@@ -25,9 +32,7 @@ export function comicView(root, S, at) {
       slides.push({ ns: pair ? [a.n, b.n] : [a.n], el });
       i += pair ? 2 : 1;
     }
-    const next = guess || after;
-    slides.push({ ns: ['end'], el: h('div.slide.end', { lang: ctx.lang }, h('div.panel-end', null, h('h2', null, t(part ? 'reader.comic_end_2' : 'reader.comic_end_1')),
-      next && h('a.btn', { href: link(S.ep, guess ? guess.blocks.find(b => b.t === 'box').id : next.id) }, t(guess ? 'reader.comic_to_guess' : part ? 'reader.comic_to_map' : 'reader.comic_to_do')))) });
+    slides.push(card('end', 'reader.comic_end_2', map && h('a.btn', { href: link(S.ep, map.id) }, t('reader.comic_to_map'))));
     rail.replaceChildren(...slides.map(s => s.el));
     slides.forEach(s => s.el.addEventListener('scroll', () => more(s.el), { passive: true }));
     bound?.destroy(); bound = null;
@@ -39,12 +44,13 @@ export function comicView(root, S, at) {
   /** a slide taller than the screen fades out at its lower edge until it is scrolled to the end */
   const more = el => el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 6);
   function mark() {
-    const s = slides[cur()], n = s.ns.at(-1);
+    const s = slides[cur()], n = s.ns.at(-1), panelNo = Number.isInteger(n);
     slides.forEach(x => more(x.el));
-    count.textContent = n === 'end' ? '' : t('reader.panel_of', { n: s.ns.join('–'), all: list.at(-1).n });
+    count.textContent = !panelNo ? '' : t('reader.panel_of', { n: s.ns.join('–'), all: list.at(-1).n });
     prev.disabled = cur() === 0; next.disabled = cur() === slides.length - 1;
-    if (n !== 'end' && location.hash !== link(S.ep, `comic-${s.ns[0]}`)) history.replaceState(null, '', link(S.ep, `comic-${s.ns[0]}`));
-    if (n !== 'end') tts.follow(() => list.filter(p => s.ns.includes(p.n)).flatMap(p => (p.lines || []).filter(l => l.k !== 'fx')).map(l => ({ text: (l.t && ctx.dir !== 'en-us' ? l.t : l.t || l.s), lang: S.data.lang })));
+    if (panelNo && location.hash !== link(S.ep, `comic-${s.ns[0]}`)) history.replaceState(history.state, '', link(S.ep, `comic-${s.ns[0]}`));
+    if (panelNo && S.progress.panel !== s.ns[0]) { S.progress.panel = s.ns[0]; store.patchProgress(S.ep, { panel: s.ns[0] }); }
+    if (panelNo) tts.follow(() => list.filter(p => s.ns.includes(p.n)).flatMap(p => (p.lines || []).filter(l => l.k !== 'fx')).map(l => ({ text: (l.t && ctx.dir !== 'en-us' ? l.t : l.t || l.s), lang: S.data.lang })));
   }
   const prev = h('button.film-btn', { type: 'button', 'aria-label': t('reader.prev'), onclick: () => to(cur() - 1) }, '‹');
   const next = h('button.film-btn', { type: 'button', 'aria-label': t('reader.next'), onclick: () => to(cur() + 1) }, '›');
@@ -53,11 +59,11 @@ export function comicView(root, S, at) {
   rail.addEventListener('scroll', () => { clearTimeout(tick); tick = setTimeout(mark, 90); }, { passive: true });
   const again = () => { if (innerWidth === size) return; size = innerWidth; const n = slides[cur()].ns[0]; build(); goTo(n); };
   addEventListener('keydown', keys); addEventListener('resize', again);
-  const goTo = n => { const i = slides.findIndex(s => s.ns.includes(+n) || s.ns.includes(n)); if (i >= 0) { to(i, 'auto'); mark(); } else if (parts.flat().some(p => p.n === +n)) { api.destroy(); root.replaceChildren(); Object.assign(api, comicView(root, S, n)); } };
+  const goTo = v => { const n = v === 'start' ? S.progress.panel || list[0].n : v, i = slides.findIndex(s => s.ns.includes(+n) || s.ns.includes(n)); to(Math.max(0, i), 'auto'); mark(); };
   root.append(h('div.film-wrap', null, rail, h('div.film-bar', { lang: ctx.lang }, prev, count, next)));
   build();
   const api = { goTo, destroy() { removeEventListener('keydown', keys); removeEventListener('resize', again); clearTimeout(tick); turn++; bound?.destroy(); tts.follow(null); } };
   goTo(n0); mark();
+  if (innerHeight < 500) rail.parentElement.scrollIntoView({ block: 'start' });      // a phone on its side: the film and its arrows fill the screen
   return api;
 }
-const sectionOf = (S, n) => S.data.sections.find(s => s.blocks.some(b => b.t === 'comic' && b.panels.some(p => p.n === n)));

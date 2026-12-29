@@ -3,7 +3,8 @@ import { ctx, useLanguage, pref, emit, t, h } from './core.js';
 
 const VIEWS = { '': './home.js', map: './map.js', notes: './notebook.js', settings: './settings.js', safety: './safety.js' };
 const EP = /^[A-Z]{2}[-+]\d$/;
-let cleanup = null, shown = '', turn = 0;
+let cleanup = null, shown = '', turn = 0, backTo = null;
+history.scrollRestoration = 'manual';
 
 function parse() {
   const p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
@@ -17,9 +18,11 @@ function parse() {
 }
 
 async function route() {
-  const me = ++turn, r = parse();
+  const me = ++turn, r = parse(), y = backTo;
+  backTo = null;
   if (r.redirect) { location.replace(r.redirect); return; }
   if (r.dir !== ctx.dir || !ctx.ed) { await useLanguage(r.dir); pref.set('dir', r.dir); emit('language:changed', { dir: r.dir }); shown = ''; }
+  r.params.y = y;
   const view = document.getElementById('view');
   let mod;
   try { mod = await import(r.file); } catch (e) { console.error(e); if (me === turn) sorry(view, r); return; }
@@ -33,6 +36,7 @@ async function route() {
   try {
     const done = await mod.render(view, r.params);
     if (me !== turn && done) done(); else cleanup = done || null;
+    if (me === turn && y != null && r.name !== 'episode') window.scrollTo(0, y);
   } catch (e) {
     console.error(e);
     sorry(view, r);
@@ -55,6 +59,12 @@ async function boot() {
   await store.ready;
   const shell = await import('./shell.js');
   await shell.init();
+  // Back brings the reader to the place that was left: every history entry carries how far its page was scrolled
+  let still;
+  const keep = () => { try { history.replaceState({ ...history.state, y: Math.round(scrollY) }, ''); } catch { /* too many in a row: the next one counts */ } };
+  addEventListener('scroll', () => { clearTimeout(still); still = setTimeout(keep, 120); }, { passive: true });
+  document.addEventListener('click', e => { if (e.target.closest?.('a[href^="#"]')) { clearTimeout(still); keep(); } }, true);
+  addEventListener('popstate', e => { clearTimeout(still); backTo = e.state?.y ?? null; });
   window.addEventListener('hashchange', route);
   await route();
   import('./pwa.js').then(m => m.init()).catch(e => console.error(e));

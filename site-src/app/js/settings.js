@@ -23,7 +23,7 @@ export async function render(root) {
 
   const left = h('div', null,
     panel('language', t('settings.language'),
-      choice('lang', t('settings.language_pick'), ctx.index.langs.map(l => [l.dir, l.name, null, l.lang]), ctx.dir, d => { location.hash = `#/${d}/settings`; })),
+      choice('lang', t('settings.language_pick'), ctx.index.langs.map(l => [l.dir, l.name, null, l.lang]), ctx.dir, d => { location.replace(`#/${d}/settings`); })),
     panel('look', t('settings.look'),
       choice('theme', t('settings.theme'), [['auto', t('settings.theme_auto'), swatch('linear-gradient(90deg,#fbfaf6 50%,#14181d 50%)')], ['light', t('settings.theme_light'), swatch('#fbfaf6')],
         ['sepia', t('settings.theme_sepia'), swatch('#efe3cb')], ['dark', t('settings.theme_dark'), swatch('#14181d')]], pref.get('theme', 'auto'), v => pref.set('theme', v)),

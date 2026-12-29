@@ -45,7 +45,7 @@ export async function hydrate(root, { ep }) {
   const env = { ep, add, stop, get: f => store.get(ep, f), set: (f, v, by) => store.set(ep, f, v, by) };
   root.querySelectorAll('[data-nf]').forEach(s => add(s.dataset.nf, field(s, env)));
   const seen = new IntersectionObserver(l => l.forEach(e => e.target.sjInk && e.target.sjInk.near(e.isIntersecting)), { rootMargin: '500px 200px' });
-  root.querySelectorAll('figure[data-ink]').forEach(f => { const x = drawable(f, env); add(f.dataset.fid, x); seen.observe(f); });
+  root.querySelectorAll('figure[data-ink]:not([data-ink=none])').forEach(f => { const x = drawable(f, env); add(f.dataset.fid, x); seen.observe(f); });
   const refresh = async () => { await store.loadEpisode(ep); parts.forEach(l => l.forEach(p => p.refresh())); };
   stop.push(() => seen.disconnect(), on('profile:changed', refresh),
     on('note:changed', e => { const { ep: x, fid, by } = e.detail; if (x === ep) (parts.get(fid) || []).forEach(p => p !== by && p.refresh()); }));
@@ -66,6 +66,7 @@ function field(s, env) {
   const fid = s.dataset.nf, kind = s.dataset.nk;
   s.classList.add('nf');
   if (kind === 'check' || kind === 'tick') return tick(s, fid, kind, env);
+  if (kind === 'choice') return choose(s, fid, env);
   const label = labelFor(s) || t('notes.write_here'), lines = kind === 'lines', rows = +s.dataset.rows || 1;
   const me = {}, i = h('textarea', { rows: lines ? Math.max(2, rows) : 1, 'aria-label': label, autocomplete: 'off', autocapitalize: kind === 'cell' ? 'off' : 'sentences', enterkeyhint: lines ? null : 'next', spellcheck: 'false', placeholder: ' ' });
   const pic = h('button.nf-hand', { type: 'button', hidden: true, 'aria-label': t('notes.hand_edit', { what: label }) });
@@ -116,6 +117,16 @@ function field(s, env) {
 function trim(v) {
   let a = v.w, b = 0; for (const s of v.strokes) for (let i = 0; i < s.p.length; i += 3) { a = Math.min(a, s.p[i]); b = Math.max(b, s.p[i]); }
   return b > a ? { ...v, w: Math.min(v.w, Math.max(b + 5, v.h)) } : v;
+}
+/** "yes / no": a tap draws a ring round the word, a second tap takes it away; the note is the word's place (1, 2, 3), so it
+    is the same in every language */
+function choose(s, fid, env) {
+  const me = {}, words = s.textContent.split(' / '), bs = words.map((w, i) => h('button.nf-opt', { type: 'button', role: 'radio', onclick: () => { env.set(fid, env.get(fid) === i + 1 ? null : i + 1, me); me.refresh(); } }, w));
+  s.setAttribute('role', 'radiogroup'); s.setAttribute('aria-label', labelFor(s) || words.join(' / '));
+  s.replaceChildren(...bs.flatMap((b, i) => i ? [' / ', b] : [b]));
+  me.refresh = () => bs.forEach((b, i) => b.setAttribute('aria-checked', String(env.get(fid) === i + 1)));
+  me.refresh();
+  return me;
 }
 function tick(s, fid, kind, env) {
   const me = {}, b = h('button.nf-tick', { type: 'button', role: 'checkbox', html: TICK });
@@ -206,15 +217,11 @@ function drawable(fig, env) {
   else {
     btn = h('button.ink-pen', { type: 'button', hidden: true, 'aria-label': t('notes.draw_on', { what: (base && base.alt || '').slice(0, 60) }), title: t('notes.draw'), onclick: e => { e.stopPropagation(); start(); } }, h('i', null, icon('pen')));
   }
-  /** the small pencil goes to a corner without words, or under the picture */
+  /** the small pencil stands outside the picture, under it on the right: it can hide neither words nor drawing */
   const corner = () => {
-    const r = stage.getBoundingClientRect(); if (!r.width || fig.closest('.upside')) { btn.hidden = !r.width; btn.dataset.at = 'under'; fig.querySelector('.fig-scroll').after(btn); return; }
-    const taken = [...stage.querySelectorAll('.fig-text text, [data-nk]'), ...fig.querySelectorAll('button')].filter(x => x !== btn).map(x => x.getBoundingClientRect()), z = 44;
-    const free = [['br', r.right - z, r.bottom - z], ['bl', r.left, r.bottom - z], ['tr', r.right - z, r.top], ['tl', r.left, r.top]]
-      .filter(([, x, y]) => !taken.some(b => b.right > x - 4 && b.left < x + z + 4 && b.bottom > y - 4 && b.top < y + z + 4));
-    const at = r.height < 110 || stage.scrollWidth > (stage.parentElement.clientWidth + 2) || !free.length ? 'under' : free[0][0];
-    btn.dataset.at = at; if (at === 'under') fig.querySelector('.fig-scroll').after(btn); else { stage.append(btn); btn.style.left = at[1] === 'r' ? 'auto' : '0'; btn.style.right = at[1] === 'r' ? '0' : 'auto'; }
-    btn.style.top = at === 'under' || at[0] === 'b' ? 'auto' : '0'; btn.style.bottom = at[0] === 'b' ? '0' : 'auto'; btn.hidden = false;
+    const foot = fig.querySelector('.fig-foot');
+    if (foot) { if (btn.parentElement !== foot) foot.append(btn); } else if (!btn.isConnected) fig.querySelector('.fig-scroll').after(btn);
+    btn.dataset.at = 'under'; btn.hidden = !stage.getBoundingClientRect().width;
   };
   const ro = open ? null : new ResizeObserver(() => { if (isNear) corner(); });
   fig.sjInk = { near(yes) {               // drawings use memory only while they are near the screen
@@ -257,6 +264,7 @@ export function answered(html, vals) {
   box.querySelectorAll('[data-nf]').forEach(s => {
     const f = s.dataset.nf, v = vals.get(f), hw = vals.get(f + HAND), kind = s.dataset.nk;
     if (kind === 'check' || kind === 'tick') { if (v) any = true; s.replaceWith(h(`span.ans-tick${v ? '.on' : ''}`, { role: 'img', 'aria-label': t(v ? 'notes.ticked' : 'notes.not_ticked'), html: v ? TICK : '' })); return; }
+    if (kind === 'choice') { if (v) any = true; const w = s.textContent.split(' / '); s.replaceChildren(...w.flatMap((x, i) => [i ? ' / ' : '', v === i + 1 ? h('b.ans', null, x) : x])); return; }
     if (v || hw) any = true;
     const out = h('b.ans', null, v || (hw ? '' : '\u2009…\u2009'));
     if (!v && !hw) out.className = 'ans none';
