@@ -150,7 +150,7 @@ class Chrome:
 
     def settle(self, timeout=10):
         time.sleep(0.2)
-        self.wait("[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width}).every(i=>i.complete)", timeout)
+        self.wait("[...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth&&r.width}).every(i=>i.complete)", timeout)
         time.sleep(0.1)
 
     def box(self, css):

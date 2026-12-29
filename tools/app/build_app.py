@@ -65,11 +65,74 @@ def write(rel, data):
 
 
 # ---------------------------------------------------------------- one edition's judged files
+def git_files(*paths):
+    r = subprocess.run(["git", "ls-files", "-z", "--", *paths], cwd=ROOT, capture_output=True, check=True)
+    return sorted(f for f in r.stdout.decode().split("\0") if f)
+
+
+def source_hash(exp, d):
+    """one hash over everything an edition's words and pictures come from (all of it committed files)"""
+    fs = git_files(f"content/{exp}", "design/style/assets.svg")
+    if d != "en":
+        l = LANGS[d]
+        fs += git_files(f"locales/{l['src']}/{exp}.yaml", f"locales/{l['src']}/shared.yaml", f"locales/{l['locale']}/{exp}.yaml",
+                        f"locales/bilingual/{exp}.yaml", f"locales/_catalog/{exp}.yaml")
+    h = hashlib.sha256()
+    for f in sorted(set(fs)):
+        h.update(f.encode() + b"\0" + hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).digest())
+    return h.hexdigest()[:16]
+
+
+INPUTS = os.path.join(ROOT, "scratch", "webapp", "inputs")       # <EP>/...: files laid over a working copy (see lay_inputs)
+
+
+def lay_inputs(exp, wr):
+    """MC-1 and MA-2 draw their comic from built files that git does not hold (part icons, meshes). Put them under
+    scratch/webapp/inputs/<EP>/ with their path from the repository root (made by make cad and make_figs.py)."""
+    src = os.path.join(INPUTS, exp)
+    if not os.path.isdir(src):
+        return
+    for dp, _, fn in os.walk(src):
+        rel = os.path.relpath(dp, src)
+        parts = [] if rel == "." else rel.split(os.sep)
+        cur = wr
+        for part in parts:                       # a linked folder on the way becomes a real one with links in it
+            cur = os.path.join(cur, part)
+            if os.path.islink(cur):
+                real = os.path.realpath(cur)
+                os.unlink(cur)
+                os.mkdir(cur)
+                for n in os.listdir(real):
+                    os.symlink(os.path.join(real, n), os.path.join(cur, n))
+            os.makedirs(cur, exist_ok=True)
+        for f in fn:
+            t = os.path.join(cur, f)
+            if os.path.lexists(t):
+                os.unlink(t)
+            shutil.copy2(os.path.join(dp, f), t)
+
+
 def edition_sources(exp, d):
-    """(story.md, its illustrations folder) of an edition; a localized one is assembled by tools/l10n.py in scratch/"""
-    c = os.path.join(ROOT, "content", exp)
+    """(story.md, its illustrations folder) of an edition. A localized one is assembled by tools/l10n.py in scratch/ and
+    kept in scratch/webapp/editions/ (some episodes draw their figures again from the CAD model: minutes, not seconds)"""
     if d == "en":
+        c = os.path.join(ROOT, "content", exp)
         return os.path.join(c, "story.md"), os.path.join(c, "illustrations")
+    keep = os.path.join(ROOT, "scratch", "webapp", "editions", d, exp)
+    key = os.path.join(keep, "key")
+    if not os.path.exists(key) or open(key).read() != source_hash(exp, d):
+        story, ill = assemble(exp, d)
+        shutil.rmtree(keep, ignore_errors=True)
+        os.makedirs(os.path.join(keep, "illustrations"))
+        shutil.copy2(story, os.path.join(keep, "story.md"))
+        for f in os.listdir(ill):
+            if f.endswith(".svg"):
+                shutil.copy2(os.path.join(ill, f), os.path.join(keep, "illustrations", f))
+        open(key, "w").write(source_hash(exp, d))
+    return os.path.join(keep, "story.md"), os.path.join(keep, "illustrations")
+
+
+def assemble(exp, d):
     import l10n
     loc = LANGS[d]["locale"]
     real = l10n.subprocess
@@ -88,6 +151,7 @@ def edition_sources(exp, d):
 
     def own_copy(tag, x):          # a working copy of its own: editions can be built at the same time
         work.append(keep[2](f"app-{tag}-{x}", x))
+        lay_inputs(x, work[-1])
         return work[-1]
     l10n.workroot = own_copy
     l10n.subprocess, l10n.clipped_labels, l10n.precheck = NoPdf, lambda *a, **k: (), lambda *a, **k: "RESULT: OK"
@@ -159,7 +223,7 @@ def build_episode(exp, d):
             g, w2 = flat(got), flat(w)
             k = next((i for i, (x, y) in enumerate(zip(g, w2)) if x != y), min(len(g), len(w2)))
             die(f"{exp} {d} page {s['page']}: the app's words differ from the booklet's at …{w2[max(0, k - 40):k + 40]!r} / {g[max(0, k - 40):k + 40]!r}")
-    steps = [it["step"] for s in secs for x in B.walk(s["blocks"]) if x.get("kind") == "steps" for it in x["items"] if it.get("step")]
+    steps = [it["key"] for s in secs for x in B.walk(s["blocks"]) if x.get("kind") == "steps" for it in x["items"] if it.get("step")]
     ep = dict(v=1, id=exp, dir=d, lang=lang["lang"], title=str(b.fm.get("title", "")), n=numbers.get(exp) or None,
               card=BF.is_card(exp) or None, steps=len(steps), sections=secs)
     rep = dict(fields=[f[0] for f in b.fields], figs=sizes, words=len(" ".join(src_words).split()), steps=steps, links=b.links)
@@ -248,9 +312,18 @@ def safety_data(d):
     write(f"data/{d}/safety.json", dumps(dict(v=1, html=markdown.markdown(open(src, encoding="utf-8").read(), extensions=["sane_lists"]))))
 
 
-def static():
-    """site-src/app/ -> site/app/: copied as they are; the strings merged per language; the service worker gets its list"""
-    keep = set()
+def static(check=False):
+    """site-src/app/ -> site/app/: copied as they are; the strings merged per language; the service worker gets its list.
+    check: write nothing, return the differences"""
+    keep, diffs = set(), []
+
+    def write(r, data):
+        if not check:
+            return globals()["write"](r, data)
+        p = os.path.join(OUT, r)
+        data = data.encode("utf-8") if isinstance(data, str) else data
+        if not os.path.exists(p) or open(p, "rb").read() != data:
+            diffs.append(f"site/app/{r} differs from site-src/app (run make app-static)")
     for dp, _, fn in os.walk(SRC):
         rel = os.path.relpath(dp, SRC)
         if rel.split(os.sep)[0] == "strings":
@@ -282,8 +355,11 @@ def static():
             continue
         for f in fn:
             r = f if rel == "." else f"{rel}/{f}"
-            if r not in keep:
-                os.remove(os.path.join(dp, f))
+            if r not in keep and r != "sw.js" and not f.endswith(".tmp"):
+                if check:
+                    diffs.append(f"site/app/{r} has no source in site-src/app")
+                else:
+                    os.remove(os.path.join(dp, f))
     core = sorted((keep - {"sw.js"}) | ({"data/index.json"} if os.path.exists(os.path.join(OUT, "data", "index.json")) else set()))
     if os.path.exists(os.path.join(SRC, "sw.js")):
         h = hashlib.sha256()
@@ -291,7 +367,134 @@ def static():
             h.update(r.encode() + open(os.path.join(OUT, r), "rb").read())
         sw = open(os.path.join(SRC, "sw.js"), encoding="utf-8").read()
         write("sw.js", sw.replace("/*@CORE@*/[]", json.dumps(["./"] + core)).replace("/*@VERSION@*/''", f"'{h.hexdigest()[:12]}'"))
-    return len(keep)
+    return diffs if check else len(keep)
+
+
+# ---------------------------------------------------------------- the check (CI: no Chrome, no CAD model, no network)
+def digest(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]
+
+
+def record(dirs, reports):
+    """data/built.json: from which sources each edition's data was made, and the hash of that data"""
+    out = {}
+    for (e, d) in sorted(reports):
+        out[f"{d}/{e}"] = [source_hash(e, d), digest(os.path.join(OUT, "data", d, f"{e}.json"))]
+    write("data/built.json", json.dumps(out, indent=0, sort_keys=True))
+
+
+def unit_words(exp, d):
+    """the judged words of a localized edition, from locales/ itself (independent of how the data was made):
+    [(id, words)] of every title and paragraph, and [(id, words)] of the comic lines"""
+    y = yaml.load(open(os.path.join(ROOT, "locales", LANGS[d]["src"], f"{exp}.yaml"), encoding="utf-8"), Loader=yaml.CSafeLoader)
+    para, lines = [], []
+    for u in y["units"]:
+        t = u.get("tgt")
+        if not t:
+            continue
+        if u["kind"] in ("para", "title"):
+            h = render_words(t)
+            if h:
+                para.append((u["id"], h))
+        elif u["kind"] in ("caption", "bubble"):
+            lines.append((u["id"], re.sub(r"\s+", "", t)))
+    return para, lines
+
+
+def render_words(md):
+    import markdown
+    from lxml import html as LH
+    h = markdown.markdown(md, extensions=["tables", "attr_list", "md_in_html", "sane_lists"])
+    if not h.strip():
+        return ""
+    el = LH.fragment_fromstring(h, create_parent="div")
+    for st in el.iter("style"):
+        st.text = ""
+    for m in el.iter("img"):
+        m.tail = m.tail or ""
+    return re.sub(r"\s", "", B.norm("".join(el.itertext())))
+
+
+def _check_en(exp):
+    """build the English data again in memory and compare it with the committed file"""
+    global write
+    made, keep = {}, write
+    write = lambda rel, data: made.__setitem__(rel, data)
+    try:
+        build_episode(exp, "en")
+    except SystemExit as e:
+        return [str(e)]
+    finally:
+        write = keep
+    bad = []
+    for rel, data in made.items():
+        p = os.path.join(OUT, rel)
+        if not os.path.exists(p) or open(p, encoding="utf-8").read() != data:
+            bad.append(f"{rel} differs from what the sources of {exp} give (run make app)")
+    return bad[:3]
+
+
+def _check_local(a):
+    exp, d = a
+    p = os.path.join(OUT, "data", d, f"{exp}.json")
+    if not os.path.exists(p):
+        return [f"data/{d}/{exp}.json is missing"]
+    data = json.load(open(p, encoding="utf-8"))
+    flat = re.sub(r"\s", "", "".join(B.words_of(s["blocks"]) for s in data["sections"]))
+    para, lines = unit_words(exp, d)
+    bad = [f"{exp} {d}: the judged unit {i} is not in the app, whole and unchanged: {w[:80]!r}" for i, w in para if w not in flat]
+    said = {re.sub(r"\s+", "", l.get("t") or l["s"]) for s in data["sections"] for b in B.walk(s["blocks"]) if b["t"] == "comic" for q in b["panels"] for l in q.get("lines") or []}
+    if d != "en-us":
+        bad += [f"{exp} {d}: the comic line {i} is not in the app: {w[:80]!r}" for i, w in lines if w not in said]
+    en = json.load(open(os.path.join(OUT, "data", "en", f"{exp}.json"), encoding="utf-8"))
+    ids = lambda x: [b["id"] for s in x["sections"] for b in B.walk(s["blocks"])]
+    fields = lambda x: re.findall(r'data-nf=\\"([^"\\]+)|"nf":"([^"]+)"|"id":"(p\d+\.\d+\.\d+)"', dumps(x))
+    if ids(en) != ids(data) or fields(en) != fields(data):
+        bad.append(f"{exp} {d}: blocks or places to write differ from the English edition: notes would not follow a language switch")
+    return bad
+
+
+def check():
+    bad = []
+    built = json.load(open(os.path.join(OUT, "data", "built.json"), encoding="utf-8"))
+    want = {f"{d}/{e}" for d in LANGS for e in CORE} | {f"en/{e}" for e in EXTRAS}
+    bad += [f"{k}: no data in site/app (run make app)" for k in sorted(want - set(built))]
+    for k in sorted(want & set(built)):
+        d, e = k.split("/")
+        if built[k][0] != source_hash(e, d):
+            bad.append(f"{k}: its sources changed after the app was built (run make app)")
+        if built[k][1] != digest(os.path.join(OUT, "data", d, f"{e}.json")):
+            bad.append(f"data/{k}.json was changed by hand or by an unfinished build (run make app)")
+    with cf.ProcessPoolExecutor() as ex:
+        for r in ex.map(_check_en, CORE + EXTRAS):
+            bad += r
+        for r in ex.map(_check_local, [(e, d) for d in LANGS if d != "en" for e in CORE]):
+            bad += r
+    named = set()
+    for d in LANGS:
+        f = json.load(open(os.path.join(OUT, "data", d, "files.json"), encoding="utf-8"))
+        named |= set(f["base"]["files"]) | {x for e in f["episodes"].values() for x in e["files"]}
+        for e, x in f["episodes"].items():
+            used = set(re.findall(r'"src":"(img/[^"]+)"', open(os.path.join(OUT, "data", d, f"{e}.json"), encoding="utf-8").read()))
+            if used != set(x["files"][1:]):
+                bad.append(f"data/{d}/files.json: the pictures of {e} are not the ones its data uses")
+    have = {"img/" + f for f in os.listdir(os.path.join(OUT, "img"))}
+    bad += [f"{f}: missing" for f in sorted(named) if not os.path.exists(os.path.join(OUT, f))][:5]
+    bad += [f"{f}: no edition uses it" for f in sorted(have - named)][:5]
+    for f in sorted(have):
+        if digest_name(os.path.join(OUT, f)) != os.path.basename(f)[:-4]:
+            bad.append(f"{f}: its name is not the hash of its content")
+    bad += static(check=True)
+    for b in bad:
+        print("FAIL", b)
+    size = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fn in os.walk(OUT) for f in fn)
+    print(f"build_app --check: {'FAILED, ' + str(len(bad)) + ' problems' if bad else 'site/app matches its sources'} "
+          f"({len(built)} booklets in {len(LANGS)} languages, {len(have)} pictures, {size / 1e6:.0f} MB)")
+    return 1 if bad else 0
+
+
+def digest_name(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()[:12]
 
 
 def files_lists(dirs, reports, maps):
@@ -313,6 +516,8 @@ def main():
     ap.add_argument("--dirs", nargs="*")
     ap.add_argument("--jobs", type=int, default=6)
     a = ap.parse_args()
+    if a.check:
+        sys.exit(check())
     if a.static:
         print(f"build_app: {static()} static files")
         return
@@ -344,6 +549,11 @@ def main():
         safety_data(d)
     index(dirs, reports)
     files_lists(dirs, reports, maps)
+    record(dirs, reports)
+    if not a.only and not a.dirs and not bad:          # a whole build: pictures that no edition uses any more go
+        used = {f"{n}.svg" for r in reports.values() for n in r["figs"]} | {f"{n}.svg" for m in maps.values() for n in m}
+        for f in set(os.listdir(os.path.join(OUT, "img"))) - used:
+            os.remove(os.path.join(OUT, "img", f))
     static()
     print(f"build_app: {len(reports)} booklets; " + ", ".join(f"{d} {sum(1 for k in reports if k[1] == d)}" for d in dirs))
     if bad:

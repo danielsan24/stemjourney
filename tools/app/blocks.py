@@ -26,7 +26,8 @@ TICK_FILE = re.compile(r"tick|find|card|choice|guess")
 OPEN_FILE = re.compile(r"^(activity|chart|mapmark|colour|color|draw|log|dot|graph|maze|scene|plot)|chart|draw|colour")
 BLANK = re.compile(r"_{2,}")
 STEP_NO = re.compile(r"^\s*(T?\d{1,2}[a-z]?)\s*[.):]?\s*$")
-STEP_LEAD = re.compile(r"^\s*(T?\d{1,2}[a-z]?)[.)]\s")
+STEP_LEAD = re.compile(r"^\s*(T?\d{1,2}[a-z]?)(?:[.)]|\s*·)\s")
+RULE = re.compile(r"border-bottom")
 
 # how each language writes "page 13", "step 10", "circle 19", "Adventure 19"
 WORDS = {
@@ -143,9 +144,9 @@ class Builder:
                 out.append(raw)
             elif t == "br":
                 out.append("<br>")
-            elif t == "span" and set(cls) & {"wl", "tb"} and not (ch.text or len(ch)):
+            elif t == "span" and (set(cls) & {"wl", "tb"} or RULE.search(ch.get("style") or "")) and not (ch.text or len(ch)):
                 k = "check" if "tb" in cls else "blank"
-                big = ' data-size="long"' if "wl" in cls else ""
+                big = ' data-size="long"' if k == "blank" else ""
                 out.append(f'<span data-nf="{self.field(k)}" data-nk="{k}"{big}></span>')
             else:
                 if t in ("strong", "b"):
@@ -295,6 +296,15 @@ class Builder:
                 rows.append(row)
             return [dict(t="table", id=i, rows=rows)]
         # div / section
+        if "cer-lines" in cls:
+            for x in el.iter("p"):
+                x.set("class", "ans")
+        if {"cer", "ruled"} & set(cls):
+            for x in el.iter("div"):
+                if x is not el and not len(x) and not (x.text or "").strip():
+                    x.set("class", "wline")
+        if RULE.search(el.get("style") or "") and not any(c.tag in BLOCKY for c in el) and not set(cls) & WRITE_CLS:
+            cls = ["wline"] + cls
         empty = not norm("".join(el.itertext())) and el.find(".//svg") is None
         if empty:
             n = len([c for c in cls if c in WRITE_CLS]) or sum(1 for x in el.iter("div") if x is not el and "border-bottom" in (x.get("style") or ""))
@@ -328,9 +338,13 @@ class Builder:
             i = self.start()
             items = []
             for c in cells:
-                bs = self.blocks(c) if not ({"box", "nine-twelve", "upside"} & set((c.get("class") or "").split())) else self.block(c)
+                own = {"box", "nine-twelve", "upside"} | WRITE_CLS
+                whole = own & set((c.get("class") or "").split()) or RULE.search(c.get("style") or "") or {"cer", "ruled"} & set(cls)
+                bs = self.block(c) if whole else self.blocks(c)
                 if bs:
                     items.append(dict(blocks=bs))
+            if {"cer", "ruled"} & set(cls):
+                return [dict(t="group", id=i, blocks=[b for it in items for b in it["blocks"]])]
             kind = ("choice" if set(cls) & {"choice-grid", "guess3", "gq"} else "tiles" if "tiles" in cls
                     else "bubbles" if "bubbles" in cls else "grid")
             g = dict(t="grid", id=i, kind=kind, items=items)
@@ -352,19 +366,53 @@ class Builder:
     def steps_of(self, g):
         found = 0
         for it in g["items"]:
+            flat = []
+            for b in it["blocks"]:
+                flat += self.as_steps(b) if b["t"] == "list" and len(it["blocks"]) == 1 else [b]
+            if len(flat) > 1 and it["blocks"][0]["t"] == "list":
+                it["blocks"] = flat
             for b in it["blocks"]:
                 n = self.lead_no(b)
-                if n:
+                if n and "step" not in it:
                     it["step"] = n
                     found += 1
-                    break
+                elif n:
+                    it.setdefault("also", []).append(n)
         if found:
             g["kind"] = "steps"
+            it = g["items"]
+            if len(it) == 2 and "step" not in it[0] and "step" in it[1] and all(b["t"] == "fig" for b in it[0]["blocks"]):
+                it[1]["blocks"] = it[0]["blocks"] + it[1]["blocks"]          # one step: its picture in the left cell
+                del it[0]
         return g
+
+    def join(self, blocks):
+        """step grids that follow each other are one row of steps; writing lines that follow each other are one field"""
+        out = []
+        for b in blocks:
+            for sub in [b] + [i for i in b.get("items") or [] if isinstance(i, dict)]:
+                if sub.get("blocks"):
+                    sub["blocks"] = self.join(sub["blocks"])
+            last = out[-1] if out else {}
+            if b.get("kind") == "steps" and last.get("kind") == "steps":
+                last["items"] += b["items"]
+            elif b["t"] == "lines" and last.get("t") == "lines":
+                last["rows"] = min(8, last["rows"] + b["rows"])
+                self.fields.remove([b["nf"], "lines"])
+            else:
+                out.append(b)
+        return out
+
+    def as_steps(self, b):
+        """a list whose every item starts with a step number: one text block for each"""
+        items = [dict(t="text", id=f"{b['id']}.{j + 1}i", html=h) for j, h in enumerate(b["items"])]
+        return items if len(items) > 1 and all(self.lead_no(x) for x in items) else [b]
 
     def gather(self, blocks):
         """steps that stand loose on a page (figure, then '**3.** text', or a list) become a steps grid as well"""
         out, k = [], 0
+        if self.role == "instructions":
+            blocks = [x for b in blocks for x in (self.as_steps(b) if b["t"] == "list" else [b])]
         while k < len(blocks):
             b = blocks[k]
             if b["t"] == "list" and b.get("ol") and len(b["items"]) >= 2 and self.role == "instructions":
@@ -425,14 +473,52 @@ class Builder:
             for st in sec.iter("style"):
                 st.text = ""
             src_words.append(norm(" ".join(sec.itertext())))
-            bl = self.gather(self.blocks(sec))
+            bl = self.join(self.gather(self.blocks(sec)))
             self.timers(bl)
             s = dict(id=f"p{n}", page=n, role=self.role, cls=cls, blocks=bl)
             h = next((b for b in walk(bl) if b["t"] == "head" or b.get("title")), None)
             if h:
                 s["title"] = re.sub(r"<[^>]+>", "", h.get("title") or h["html"])
             secs.append(s)
+        self.key_steps(secs)
         return secs, src_words
+
+    def key_steps(self, secs):
+        """every step gets a key that is its own in the episode ("5", and "5@7" when page 7 starts counting again);
+        a link to "step 5" goes to the 5 on the same page, else to the last one before, else to the first one after"""
+        at, used = {}, set()
+        for s in secs:
+            for b in walk(s["blocks"]):
+                if b.get("kind") != "steps":
+                    continue
+                for it in b["items"]:
+                    if not it.get("step"):
+                        continue
+                    k = it["step"]
+                    while k in used:
+                        k = f"{it['step']}@{s['page']}" if "@" not in k else k + "b"
+                    used.add(k)
+                    it["key"] = k
+                    for n in [it["step"]] + it.get("also", []):
+                        at.setdefault(n, []).append((s["page"], k))
+
+        def fix(m, page):
+            c = at.get(m.group(2))
+            if not c:
+                return m.group(3)
+            k = next((k for p, k in c if p == page), None) or next((k for p, k in reversed(c) if p < page), None) or c[0][1]
+            return f'<a href="{m.group(1)}step-{k}">{m.group(3)}</a>'
+        rx = re.compile(r'<a href="(#/[a-z-]+/[^/"]+/)step-(\d+)">([^<]*)</a>')
+        for s in secs:
+            for b in walk(s["blocks"]):
+                for f in ("html", "title", "cap"):
+                    if b.get(f):
+                        b[f] = rx.sub(lambda m: fix(m, s["page"]), b[f])
+                if b["t"] == "list":
+                    b["items"] = [rx.sub(lambda m: fix(m, s["page"]), x) for x in b["items"]]
+                for r in b.get("rows") or [] if b["t"] == "table" else []:
+                    for c in r:
+                        c["h"] = rx.sub(lambda m: fix(m, s["page"]), c["h"])
 
 
 def walk(blocks):

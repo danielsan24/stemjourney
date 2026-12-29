@@ -266,11 +266,14 @@ def _one_ring(d):
     return s + "z"
 
 
-def _group_runs(el):
+DEFAULTS = {"fill": "#000", "stroke": "none", "stroke-width": "1", "stroke-linejoin": "miter", "stroke-linecap": "butt", "fill-rule": "nonzero"}
+
+
+def _group_runs(el, inherited=frozenset()):
     """the attributes that a run of sibling paths shares move to one <g> round them (same drawing, fewer bytes)"""
     for ch in list(el):
         if tag(ch) in ("g", "svg", "a"):
-            _group_runs(ch)
+            _group_runs(ch, inherited | {a for a in RUN if ch.get(a)})
     kids, i = list(el), 0
     while i < len(kids):
         if tag(kids[i]) != "path":
@@ -283,16 +286,24 @@ def _group_runs(el):
         i = j
         if len(run) < 6:
             continue
+        for p in run:
+            f = p.get("fill")
+            if f and f == p.get("stroke") and re.fullmatch(r"#[0-9a-fA-F]{6}", f):     # the shades of a CAD face: steps
+                c = "#" + "".join(f"{min(255, round(int(f[n:n + 2], 16) / 3) * 3):02x}" for n in (1, 3, 5))   # of 3 in 255
+                p.set("fill", c)
+                p.set("stroke", c)
         g = etree.Element(f"{{{SVG}}}g")
         for a in RUN:
             vals = [p.get(a) for p in run]
-            if None in vals:
+            best = max(sorted({v for v in vals if v is not None}, key=str), key=vals.count, default=None)
+            if best is None or vals.count(best) < 4 or (vals.count(None) and a in inherited):
                 continue
-            best = max(sorted(set(vals)), key=vals.count)
             g.set(a, best)
             for p in run:
                 if p.get(a) == best:
                     del p.attrib[a]
+                elif p.get(a) is None:
+                    p.set(a, DEFAULTS[a])
         el.insert(el.index(run[0]), g)
         for p in run:
             g.append(p)
@@ -303,7 +314,7 @@ def _group_runs(el):
             key = (run[k].get("fill"), run[k].get("stroke"))
             while m < len(run) and (run[m].get("fill"), run[m].get("stroke")) == key:
                 m += 1
-            if m - k >= 3 and any(key):
+            if m - k >= 2 and all(key):
                 h = etree.Element(f"{{{SVG}}}g")
                 g.insert(g.index(run[k]), h)
                 for a, v in zip(("fill", "stroke"), key):
@@ -326,6 +337,34 @@ def _group_runs(el):
             k = m
 
 
+def _symbol(s):
+    """a cast or room symbol without its title and without the outlines that only the colouring pages show"""
+    s = re.sub(r"<title>.*?</title>", "", s, flags=re.S)
+    s = re.sub(r'<(\w+) visibility="hidden" data-lineart="show"[^>]*/>', "", s)
+    d = etree.fromstring(f'<x xmlns="{SVG}" xmlns:xlink="{XL}">{s}</x>')
+    _group_runs(d[0])
+    for g in d.iter(f"{{{SVG}}}g"):
+        _lines(g)
+    return re.sub(r'\sxmlns(:\w+)?="[^"]*"', "", etree.tostring(d[0], encoding="unicode"))
+
+
+def _lines(g):
+    """a run of <line> elements of one look becomes one path (tiles and boards of the room pictures)"""
+    kids, i = list(g), 0
+    while i < len(kids):
+        look = lambda e: tuple(sorted((k, v) for k, v in e.attrib.items() if k not in ("x1", "y1", "x2", "y2")))
+        j = i
+        while j < len(kids) and tag(kids[j]) == "line" and look(kids[j]) == look(kids[i]):
+            j += 1
+        if j - i >= 3 and not any(k == "opacity" or k == "transform" for k, _ in look(kids[i])):
+            p = etree.Element(f"{{{SVG}}}path", dict(look(kids[i])))
+            p.set("d", "".join(f"M{e.get('x1')} {e.get('y1')}L{e.get('x2')} {e.get('y2')}" for e in kids[i:j]))
+            g.insert(g.index(kids[i]), p)
+            for e in kids[i:j]:
+                g.remove(e)
+        i = max(j, i + 1)
+
+
 def _finish(fig, root, used, vb):
     _group_runs(root)
     symbols = [s for s in used]
@@ -340,7 +379,7 @@ def _finish(fig, root, used, vb):
             if s in seen or s not in syms:
                 continue
             seen.add(s)
-            parts.append(re.sub(r"<title>.*?</title>", "", syms[s], flags=re.S))
+            parts.append(_symbol(syms[s]))
             queue += re.findall(r'href="#([^"]+)"', syms[s])
         if parts:
             d = etree.fromstring(f'<defs xmlns="{SVG}" xmlns:xlink="{XL}">{"".join(parts)}</defs>')
