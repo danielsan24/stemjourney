@@ -1,0 +1,28 @@
+{
+ "id": "/stemjourney/app/",
+ "name": "StemJourney",
+ "short_name": "StemJourney",
+ "description": "Home science for children aged 6 to 12 and a grown-up: comics, builds, experiments, notes and a journey map. Works without internet.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#fbfaf6",
+ "theme_color": "#fbfaf6",
+ "categories": ["education", "kids", "books"],
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+  {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+  {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+ ],
+ "screenshots": [
+  {"src": "icons/shot-wide.webp", "sizes": "1280x800", "type": "image/webp", "form_factor": "wide", "label": "The journey map on a tablet"},
+  {"src": "icons/shot-narrow.webp", "sizes": "412x915", "type": "image/webp", "form_factor": "narrow", "label": "An adventure on a phone"}
+ ],
+ "shortcuts": [
+  {"name": "Journey map", "short_name": "Map", "url": "./#/map", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+  {"name": "My notes", "short_name": "Notes", "url": "./#/notes", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+ ]
+}

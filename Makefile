@@ -10,7 +10,7 @@ EP     ?=
 PDF     = dist/pdf-a4/$(EP).pdf
 
 .DEFAULT_GOAL := help
-.PHONY: help setup doctor need-ep need-exp render-ep check build build-locale judge-plan cad cad-check print-pack slice story figures new-episode gate gate-test unchanged codeowners skills skills-check site site-check qr qr-check assets linkcheck no-built-files ci
+.PHONY: help setup doctor need-ep need-exp render-ep check build build-locale judge-plan cad cad-check print-pack slice story figures new-episode gate gate-test unchanged codeowners skills skills-check site app app-check site-check qr qr-check assets linkcheck no-built-files ci
 
 help:
 	@echo "StemJourney commands (details: docs/commands.md)"; echo
@@ -33,6 +33,8 @@ help:
 	 'make unchanged [BASE=origin/main] [FULL=1]' 'proof that untouched booklets are unchanged (fast; FULL=1 builds the English ones)' \
 	 'make skills' 'build the skills and their links' \
 	 'make site' 'build the site' \
+	 'make app' 'build the tablet and phone app into site/app/ (macOS, Chrome)' \
+	 'make app-check' 'check site/app/ (part of make site-check)' \
 	 'make qr' 'make and check the QR codes' \
 	 'make assets [SAFETY_EN=<pdf>]' 'build the release assets (see docs/commands.md)' \
 	 'make ci [BASE=origin/main]' 'the local equivalent of CI, without the booklet renders' \
@@ -156,6 +158,14 @@ skills-check:
 site:
 	$(PY) tools/site/build_site.py
 
+# the tablet and phone app in site/app/ (docs/app.md)
+app:
+	$(PY) tools/app/build_app.py
+
+app-check:
+	$(PY) tools/app/build_app.py --check
+	$(PY) -I tools/app/check_app.py
+
 site-check:
 	@mkdir -p scratch
 	$(PY) tools/site/collect.py --out scratch/episodes.check.json >/dev/null
@@ -164,6 +174,7 @@ site-check:
 	$(PY) -I tools/release_assets.py --names
 	$(PY) -I tools/site/check_site.py
 	$(PY) tools/site/check_reflow.py
+	@$(MAKE) --no-print-directory app-check
 
 qr:
 	$(PY) tools/qr/make_qr.py && $(PY) -I tools/qr/check_qr.py

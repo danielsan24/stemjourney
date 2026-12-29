@@ -74,6 +74,8 @@ Building a whole locale takes some minutes per episode.
 | `make codeowners` | `tools/gate.py codeowners --check`: `.github/CODEOWNERS` lists exactly the paths of `.github/protected.yaml` |
 | `make skills` | `tools/build_skills.py` |
 | `make site` | `tools/site/build_site.py` |
+| `make app` | `tools/app/build_app.py`: the tablet and phone app into `site/app/` from the booklet sources and `site-src/app/` (macOS and Chrome, as for the booklets; [app.md](app.md)) |
+| `make app-check` | `tools/app/build_app.py --check`, then `tools/app/check_app.py` (files, links, strings in six languages, no outside address, sizes; no browser). Part of `make site-check`. |
 | `make qr` | `tools/qr/make_qr.py` and `tools/qr/check_qr.py` |
 | `make assets [SAFETY_EN=<pdf>] [ASSET_ARGS="..."]` | `tools/release_assets.py`. The English safety page has no PDF in `dist/`: render `SAFETY.md` the way `tools/safety_l10n.py publish` does and pass the file as `SAFETY_EN` (it becomes `safety-en.pdf`, `--extra safety-en.pdf=<path>`). Other options (`--dist`, `--out`, `--version`, `--allow-missing`, `--check`) go in `ASSET_ARGS`. |
 | `make gate-test` | `tools/test_gate.py`: the gate's own tests (about 15 s) |

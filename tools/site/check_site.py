@@ -3,7 +3,7 @@
 
     python tools/site/check_site.py
 
-Covers: no script, no external request, size budgets, images, language and headings, contrast of both colour
+Covers: no script (the app page app/index.html has exactly its own one), no external request, size budgets, images, language and headings, contrast of both colour
 schemes, QR display rules, internal links and anchors, download names against release/assets.json, strings parity,
 plain-words rule for the placeholder text, the issue forms the site links to, and that site/ equals what build_site.py generates.
 """
@@ -121,6 +121,36 @@ def ratio(a, b):
     return (la + 0.05) / (lb + 0.05)
 
 
+APP_PAGE = "app/index.html"
+APP_SCRIPT = '<script type="module" src="js/app.js"></script>'      # the one script of the site: the tablet and phone app
+
+
+def app_problems(txt):
+    """the app's page (tools/app/check_app.py checks the rest of site/app/): exactly its own script, nothing else"""
+    out = []
+    found = re.findall(r"<script\b[^>]*>.*?</script\s*>|<script\b[^>]*>", txt, re.I | re.S)
+    if found != [APP_SCRIPT]:
+        out.append(f"{APP_PAGE}: must load exactly {APP_SCRIPT}, found {found[:3]}")
+    if re.search(r"\son[a-z]+\s*=", txt, re.I):
+        out.append(f"{APP_PAGE}: an inline event handler")
+    return out
+
+
+def app_route(frag, dirs):
+    """True when a link app/#/<dir>/[<EP>] of a family page names a language and an adventure the app has"""
+    m = re.fullmatch(r"/([a-z-]+)/([A-Z]{2}[+-][0-9]+)?", frag)
+    if not m or m.group(1) not in dirs:
+        return False
+    if not m.group(2):
+        return True
+    try:
+        eds = json.load(open(os.path.join(SITE, "app", "data", "index.json"), encoding="utf-8"))["editions"]
+    except (OSError, ValueError, KeyError):
+        return False
+    # an activity card (English only) is addressed in the English app
+    return any(e["id"] == m.group(2) for e in eds[m.group(1)]["episodes"] + eds[m.group(1)]["extras"])
+
+
 def form_problems(name, txt):
     """problems of one issue form that make GitHub refuse it: an option or a label that YAML reads as something else
     than text (an unquoted Yes, No or a number)"""
@@ -155,9 +185,19 @@ def main():
         for f in fn:
             if f.endswith(".html"):
                 rp = os.path.relpath(os.path.join(dp, f), SITE).replace(os.sep, "/")
-                if not rp.startswith("q/"):
+                if not rp.startswith(("q/", "app/")):
                     pages.append(rp)
     pages.sort()
+    for dp, dn, fn in os.walk(os.path.join(SITE, "app")):
+        for f in fn:
+            rp = os.path.relpath(os.path.join(dp, f), SITE).replace(os.sep, "/")
+            if f.endswith((".html", ".htm", ".xhtml")) and rp != APP_PAGE:
+                fail(f"{rp}: the app has one page only, {APP_PAGE}")
+    if os.path.exists(os.path.join(SITE, APP_PAGE)):
+        for m in app_problems(open(os.path.join(SITE, APP_PAGE), encoding="utf-8").read()):
+            fail(m)
+    else:
+        fail(f"{APP_PAGE} is missing (tools/app/build_app.py)")
     if not os.path.exists(os.path.join(SITE, ".nojekyll")):
         fail(".nojekyll missing")
 
@@ -291,7 +331,10 @@ def main():
             if not os.path.exists(os.path.join(SITE, full)):
                 fail(f"{pg}: broken link {href} -> {full}")
                 continue
-            if frag and full.endswith(".html"):
+            if full == APP_PAGE and frag.startswith("/"):
+                if not app_route(frag, {l["dir"] for l in cfg["languages"]}):
+                    fail(f"{pg}: the app has no page #{frag}")
+            elif frag and full.endswith(".html"):
                 if frag not in parse(full).ids:
                     fail(f"{pg}: anchor #{frag} not in {full}")
 

@@ -7,7 +7,8 @@ the safety texts and the release manifest (release/assets.json).
 
 Rules kept here: every visible sentence comes from a strings file or from judged booklet text; every link is relative
 (the 404 page sets a base); every download name must be in release/assets.json; no script, no external request.
-Generated, never edited by hand: everything in site/ except site/qr/ and site/q/ (tools/qr/make_qr.py).
+Generated, never edited by hand: everything in site/ except site/qr/ and site/q/ (tools/qr/make_qr.py) and site/app/ (the
+tablet and phone app, tools/app/build_app.py).
 Needs: PyYAML and markdown (requirements.txt). Output is deterministic (no dates, sorted keys).
 """
 import argparse, html, json, os, posixpath, re, struct, sys
@@ -227,6 +228,11 @@ def btn(url, text, alt=False, extra=""):
 
 # ---------------------------------------------------------------- pages
 
+def app_url(path, d, ep=""):
+    """the tablet and phone app (site/app/, tools/app/build_app.py): its library, or one adventure"""
+    return f'{rel(path, "app/")}#/{d}/{ep}'
+
+
 def lines_in_all_languages(c, key):
     """(lang, text) for each language, an identical text of a later language shown once"""
     seen, out = set(), []
@@ -251,10 +257,13 @@ def chooser_page(c, path="index.html", base=None, not_found=False):
                         for l, _ in lines_in_all_languages(c, "notfound.title"))
     else:
         paras = "".join(f'<p class="lead" lang="{esc(l["lang"])}">{esc(t)}</p>' for l, t in lines_in_all_languages(c, "chooser.line"))
+    app = "" if not_found else ('<div class="panel"><ul class="jump">'
+                                + "".join(f'<li><a href="{esc(app_url(path, l["dir"]))}" lang="{esc(l["lang"])}" hreflang="{esc(l["lang"])}">{esc(t)}</a></li>'
+                                          for l, t in lines_in_all_languages(c, "app.title")) + "</ul></div>")
     tp = top_base(c, S) if base else top(c, S, path)
     body = (f'<body>{tp}<main id="main" class="wrap">'
             f'<h1>{esc(S("site.name"))}</h1>{paras}'
-            f'<ul class="chooser">{links}</ul></main>{foot(c, S, path if not base else "index.html")}</body></html>')
+            f'<ul class="chooser">{links}</ul>{app}</main>{foot(c, S, path if not base else "index.html")}</body></html>')
     if base:
         body = body.replace('href="../', 'href="')
     return h + "\n" + body + "\n"
@@ -331,6 +340,7 @@ def extras_page(c):
                        + (f'<dt>{esc(X("reuses"))}</dt><dd>{", ".join(link(i) for i in x["reuses"])}<br><span class="muted">{esc(X("reuses_note"))}</span></dd>' if x["reuses"] else "")
                        + f'<dt>{esc(X("goes_with"))}</dt><dd>{link(x["branches_from"])}</dd></dl>'
                        f'<p class="muted">{esc(S("bed.rule"))}</p><div class="btns">'
+                       + btn(app_url(path, d, x["id"]), S("app.episode"))
                        + btn(bk[0], X("button", size=size_text(bk[1], S, dec)))
                        + btn(p220[0], S("button.print220", size=size_text(p220[1], S, dec)), alt=True)
                        + btn(p180[0], S("button.print180", size=size_text(p180[1], S, dec)), alt=True) + "</div></div></article>")
@@ -357,7 +367,8 @@ def episode_card(c, S, lang, path, ep, n, opened=False):
     bk = c.asset("booklet", lang, id=ep["id"])
     p220 = c.asset("print220", lang, id=ep["id"])
     p180 = c.asset("print180", lang, id=ep["id"])
-    btns = [btn(bk[0], S("button.booklet", size=size_text(bk[1], S, dec)), extra=f' hreflang="{esc(lang["lang"])}"'),
+    btns = [btn(app_url(path, lang["dir"], ep["id"]), S("app.episode")),
+            btn(bk[0], S("button.booklet", size=size_text(bk[1], S, dec)), extra=f' hreflang="{esc(lang["lang"])}"'),
             btn(p220[0], S("button.print220", size=size_text(p220[1], S, dec)), alt=True),
             btn(p180[0], S("button.print180", size=size_text(p180[1], S, dec)), alt=True)]
     return (f'<details class="ep" id="{ep["id"]}"{" open" if opened else ""}><summary><span class="num" aria-hidden="true">{n}</span>'
@@ -409,6 +420,7 @@ def lang_page(c, lang):
                f'{btn(rel(path, d + "/safety/"), S("honest.safety_button"))}'
                f'<p><a href="{esc(c.issue_url)}">{esc(S("honest.built_link"))}</a></p>'
                + (f'<p><a href="{esc(c.report_form)}">{esc(S("honest.built_link_open"))}</a></p>' if c.report_form else "") + '</div>')
+    out.append(f'<div class="panel"><h2 id="app">{esc(S("app.title"))}</h2><p>{esc(S("app.text"))}</p>{btn(app_url(path, d), S("app.button"))}</div>')
     # steps
     mp = c.asset("map", lang)
     mp2 = c.asset("map2", lang)
@@ -534,7 +546,7 @@ def existing(out):
         if rel_dir == "." and False:
             pass
         top_ = rel_dir.split("/")[0]
-        if top_ == "q":
+        if top_ in ("q", "app"):          # q: tools/qr/make_qr.py; app: tools/app/build_app.py (tools/app/check_app.py checks it)
             dn[:] = []
             continue
         for f in fn:
