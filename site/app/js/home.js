@@ -1,6 +1,6 @@
 // W3: the library. Where to go on, the adventures by place with their covers and state, the activity cards,
 // the files for printing and the way to the map and the safety page.
-import { h, ctx, t, on, link, episode, bytes } from './core.js';
+import { h, ctx, t, on, link, episode, bytes, pref } from './core.js';
 import { store } from './store.js';
 import { s, state, stateWord, suggest, lastPlace, seen } from './progress.js';
 import { offlineButton } from './offline.js';
@@ -11,7 +11,35 @@ const plain = x => String(x || '').normalize('NFD').replace(/\p{M}/gu, '').toLow
 const session = e => (filters.age && e.session[filters.age]) || Math.min(...Object.values(e.session));
 const num = n => new Intl.NumberFormat(ctx.lang, { maximumFractionDigits: 1 }).format(n);
 
+/** first run: the six languages, each in its own name */
+function welcome(root) {
+  let inner = null, alive = true;
+  root.append(h('div.home.welcome', null,
+    h('img', { src: 'icons/icon.svg', alt: '', width: 96, height: 96 }),
+    h('h1', null, t('shell.welcome')), h('p', null, t('shell.welcome_pick')),
+    h('ul.lang-list', null, ctx.index.langs.map(l => h('li', null, h('a.lang-pick', { href: `#/${l.dir}/`, lang: l.lang, onclick: async ev => {
+      pref.set('welcome', false);
+      if (l.dir !== ctx.dir) return;                 // the address changes: the router draws the home page
+      ev.preventDefault();
+      root.replaceChildren();
+      const done = await render(root);
+      if (alive) inner = done; else done();
+    } }, l.name))))));
+  return () => { alive = false; inner?.(); };
+}
+
+/** one tap from home to another language */
+function languageButton() {
+  const name = ctx.index.langs.find(l => l.dir === ctx.dir)?.name;
+  return h('button.btn.alt.lang-button', { type: 'button', 'aria-label': `${t('settings.language')}: ${name}`, onclick: async () => {
+    const { dialog } = await import('./shell.js');
+    dialog({ title: t('settings.language'), actions: [{ label: t('shell.close'), value: null, kind: 'alt' }],
+      body: h('ul.lang-list', null, ctx.index.langs.map(l => h('li', null, h('a.lang-pick', { href: `#/${l.dir}/`, lang: l.lang, 'aria-current': l.dir === ctx.dir ? 'true' : null }, l.name)))) });
+  } }, h('span.globe', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18"/></svg>' }), h('span', null, name));
+}
+
 export async function render(root) {
+  if (pref.get('welcome')) return welcome(root);
   let alive = true;
   const covers = new IntersectionObserver((list, obs) => list.forEach(x => {
     if (!x.isIntersecting) return;
@@ -61,7 +89,6 @@ export async function render(root) {
   const go = h('section.go-on', { 'aria-label': t('home.go_on') });
   const tally = h('p.tally');
   const install = h('div.install-slot');
-  const first = h('section.first', { 'aria-labelledby': 'first-h' });
   const honest = h('p.honest', null, t('home.honest'), ' ', h('a', { href: link('safety') }, t('home.safety_first')));
   const quick = h('nav.quick', { 'aria-label': t('home.quick') },
     h('a.quick-link', { href: link('map') }, h('b', null, t('home.map')), h('span', null, t('home.map_sub'))),
@@ -99,9 +126,11 @@ export async function render(root) {
     h('ul.file-list', null, fileLink(t('home.file_map'), f.map), fileLink(t('home.file_map2'), f.map2), fileLink(t('home.file_safety'), f.safety), fileLink(t('home.file_gauge'), f.fitgauge)),
     h('p', null, h('a', { href: `../${ctx.dir}/` }, t('home.family_site'))));
 
+  // wide screen: the quick links come after the adventures (map and safety are in reach above), so that these show at once
+  const wide = matchMedia('(min-width:900px) and (orientation:landscape)').matches;
   root.append(h('div.home', null,
-    h('header.home-head', null, h('h1', null, t('home.title')), tally),
-    go, install, honest, quick, first, finder, none, places, cards, prints));
+    h('header.home-head', null, h('h1', null, t('home.title')), tally, languageButton()),
+    h('div.home-top', null, go, install), honest, !wide && quick, finder, none, places, cards, wide && quick, prints));
 
   // ---------------------------------------------------------------- what changes
   function apply() {
@@ -123,7 +152,6 @@ export async function render(root) {
       shown += any;
     }
     none.hidden = !!shown;
-    first.hidden = !first.childElementCount || Object.values(filters).some(Boolean);
   }
 
   let turn = 0;
@@ -143,10 +171,8 @@ export async function render(root) {
       h('h2', null, e.title), h('p', null, e.q),
       h('a.btn.big', { href: last ? link(last.ep, last.place) : link(e.id), 'data-go': e.id }, last ? t('home.go_on_button') : t('home.open'))
     ] : [h('h2', null, t('home.all_done'))]));
-    const fresh = !done && !last;
-    if (!fresh) first.replaceChildren();
-    else if (!first.childElementCount) first.replaceChildren(h('h2', { id: 'first-h' }, t('home.first')), h('p.theme', null, t('home.first_sub')),
-      h('ul.first-list', null, FIRST.map(id => episode(id)).filter(Boolean).map(x => h('li', null, h('a.quick-link', { href: link(x.id) }, h('b', null, x.title), h('span', null, x.q))))));
+    if (!done && !last) go.append(h('p.go-or', null, h('span', null, t('home.first')),
+      FIRST.filter(id => id !== e?.id).slice(0, 2).map(id => episode(id)).filter(Boolean).map(x => h('a.chip', { href: link(x.id) }, x.title))));
     apply();
   }
 

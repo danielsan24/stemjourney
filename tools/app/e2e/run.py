@@ -94,6 +94,8 @@ def main():
             for d in devs if a.device == "all" else [x for x in a.device.split(",")]:
                 jobs += [(n, d, o) for o in S.ALL[n][1] if (a.device != 'all' or S.wanted(n, d, o)) and (not a.only or o is None or a.only in (o if isinstance(o, tuple) else (o,)))]
         jobs.sort(key=lambda j: cost.get(j[0], 2))      # the long ones first
+        if a.scenario == a.device == "all" and not a.only and os.path.exists(RESULTS):
+            os.remove(RESULTS)      # a whole run starts a new list
         done = []
         with cf.ProcessPoolExecutor(a.jobs) as ex:
             for f in cf.as_completed([ex.submit(job, n, d, o, folder, tmp) for n, d, o in jobs]):

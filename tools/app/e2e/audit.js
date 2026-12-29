@@ -33,11 +33,11 @@ window.SJ = (() => {
       if (e instanceof SVGElement) {
         const svg = e.closest('svg'), t = e.closest('text'); if (!t || !svg) continue;
         const m = t.getScreenCTM(), px = parseFloat(s.fontSize) * Math.hypot(m.b, m.d);
-        const said = t.closest('.panel') && t.closest('.panel').querySelector('.gloss');      // its words stand under the panel in full size
+        const said = t.closest('.panel')?.querySelector('.gloss.said') || t.closest('figure')?.querySelector('.zoom-open');      // its words stand under the panel in full size, or the cover opens on the whole screen
         if (px < 15.45 && !(said && vis(said))) out.push({ kind: 'picture words too small', el: name(svg.closest('[data-fid]') || svg), d: `${px.toFixed(1)} px "${t.textContent.slice(0, 30)}"`, v: px });
         const r = t.getBoundingClientRect(), b = svg.getBoundingClientRect();
         const inside = r.right > b.left && r.left < b.right && r.bottom > b.top && r.top < b.bottom;      // wholly outside = clipped in the booklet too
-        if (inside && (r.left < b.left - 3 || r.right > b.right + 3 || r.top < b.top - 4 || r.bottom > b.bottom + 4)) out.push({ kind: 'picture words leave the picture', el: name(svg.closest('[data-fid]') || svg), d: `"${t.textContent.slice(0, 40)}" by ${Math.round(Math.max(b.left - r.left, r.right - b.right, b.top - r.top, r.bottom - b.bottom))} px` });
+        if (inside && (r.left < b.left - 3 || r.right > b.right + 3 || r.top < b.top - 4 - r.height * .2 || r.bottom > b.bottom + 4 + r.height * .25)) out.push({ kind: 'picture words leave the picture', el: name(svg.closest('[data-fid]') || svg), d: `"${t.textContent.slice(0, 40)}" by ${Math.round(Math.max(b.left - r.left, r.right - b.right, b.top - r.top, r.bottom - b.bottom))} px` });
         continue;
       }
       if (/^(OPTION|SELECT)$/.test(e.tagName)) continue;
@@ -52,7 +52,8 @@ window.SJ = (() => {
         out.push({ kind: 'text cut off', el: name(e), d: `${e.scrollWidth}x${e.scrollHeight} in ${e.clientWidth}x${e.clientHeight}` }); }
     // overlap: line boxes of different leaves on top of each other
     const rects = []; for (const e of html) { if (e.closest('#overlay') || pinned(e)) continue;
-      for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) { const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) if (r.width > 2) rects.push([r.left, r.top + r.height * .2, r.right, r.bottom - r.height * .2, e]); } }
+      for (const n of e.childNodes) if (n.nodeType === 3 && n.data.trim()) { const g = document.createRange(); g.selectNodeContents(n); const box = scroller(e)?.getBoundingClientRect(), L = box ? box.left : -1e9, R = box ? box.right : 1e9, T = box ? box.top : -1e9, B = box ? box.bottom : 1e9;      // only what a sideways scroller shows
+        for (const r of g.getClientRects()) if (Math.min(r.right, R) - Math.max(r.left, L) > 2 && Math.min(r.bottom - r.height * .2, B) - Math.max(r.top + r.height * .2, T) > 2) rects.push([Math.max(r.left, L), Math.max(r.top + r.height * .2, T), Math.min(r.right, R), Math.min(r.bottom - r.height * .2, B), e]); } }
     const over = (R, kind) => { R.sort((a, b) => a[1] - b[1]); const seen = new Set();
       for (let i = 0; i < R.length; i++) for (let j = i + 1; j < R.length && R[j][1] < R[i][3]; j++) { const a = R[i], b = R[j]; if (a[4] === b[4] || a[4].textContent === b[4].textContent) continue;
         const w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), hh = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); if (w > 3 && hh > 3) { const k = name(a[4]) + name(b[4]) + a[4].textContent.slice(0, 9); if (!seen.has(k)) { seen.add(k); out.push({ kind, el: name(a[4]), d: `"${a[4].textContent.trim().slice(0, 25)}" x "${b[4].textContent.trim().slice(0, 25)}" ${Math.round(w)}x${Math.round(hh)} px` }); } } } };

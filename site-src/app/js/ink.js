@@ -165,14 +165,14 @@ export class Ink {
     if (e.pointerType === 'touch') {
       this.touches.set(e.pointerId, [e.clientX, e.clientY]);
       if (penMode && performance.now() - penAt > 60000) { penMode = false; emit('ink:tool'); }    // the pen was put away
-      if (this.penDown || performance.now() - penAt < 700) return;
+      if (this.penDown || performance.now() - penAt < (tool.t === 'fill' ? 300 : 700)) return;    // a tap to fill is meant: wait less
       if (this.touches.size === 2) {       // two fingers: move and zoom
         if (this.s) (performance.now() - this.s.t0 < 350 || this.s.p.length < 24) ? this.abandon() : this.finish();
         this.tap = null; this.pinch = this.spread(); this.hold = [...this.touches.keys()];
       }
       if (this.pinch) { this.catch(e); return; }
-      if (!fingerDraws()) {
-        emit('ink:refused'); if (this.o.ownPan) { this.pan = [e.clientX, e.clientY]; this.catch(e); } return; }
+      if (!fingerDraws() && tool.t !== 'fill') {       // the paint bucket is a tap: a finger always may
+        emit('ink:refused', { ink: this }); if (this.o.ownPan) { this.pan = [e.clientX, e.clientY]; this.catch(e); } return; }
     } else if (e.button > 0 && !pen) return;
     if (this.s || this.tap) return;
     if (pen) this.penDown = true;
@@ -214,7 +214,10 @@ export class Ink {
       this.o.ongesture && this.o.ongesture({ dx: q.cx - o.cx, dy: q.cy - o.cy, scale: q.d / o.d, cx: q.cx, cy: q.cy }); this.pinch = q; return;
     }
     if (this.pan && e.pointerType === 'touch') { this.o.ongesture({ dx: e.clientX - this.pan[0], dy: e.clientY - this.pan[1], scale: 1, cx: e.clientX, cy: e.clientY }); this.pan = [e.clientX, e.clientY]; return; }
-    if (this.tap && e.pointerId === this.tap.id) { if (Math.hypot(e.clientX - this.tap.cx, e.clientY - this.tap.cy) > 14) this.tap.moved = true; return; }
+    if (this.tap && e.pointerId === this.tap.id) { if (Math.hypot(e.clientX - this.tap.cx, e.clientY - this.tap.cy) > 14) {
+      this.tap.moved = true;
+      if (this.o.ownPan && e.pointerType === 'touch' && !fingerDraws()) { this.pan = [e.clientX, e.clientY]; this.tap = null; }    // a finger that pans
+    } return; }
     if (!this.s || e.pointerId !== this.s.id) return;
     const l = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
     for (const x of l.length ? l : [e]) this.add(x);
@@ -281,8 +284,12 @@ export function toolbar(ink, o = {}) {
     if (await ask({ title: t('notes.clear_title'), text: t('notes.clear_text'), actions: [{ label: t('notes.keep_it'), value: false }, { label: t('notes.clear_yes'), value: true, kind: 'danger' }] })) ink.clear();
   });
   const finger = b('finger', 'notes.finger', 'finger', () => { if (fingerDraws()) penMode = true; else { penMode = false; pref.set('finger', true); } emit('ink:tool'); });
+  // a finger stroke was refused after the pen: say so, with the way out (inside the bar, so that the drawing view shows it too)
+  const hint = h('div.it-hint', { role: 'status', hidden: true }, h('span', null, t('notes.pen_hint')),
+    h('button.nt-btn.it-usefinger', { type: 'button', onclick: () => { penMode = false; pref.set('finger', true); emit('ink:tool'); } }, icon('finger'), t('notes.finger')));
+  let hintTimer = 0;
   const bar = h(`div.ink-bar${o.small ? '.small' : ''}`, { role: 'toolbar', 'aria-label': t('notes.tools') },
-    h('div.it-g.g-tools', null, tools, sizes), h('div.it-g.g-cols', null, cols),
+    hint, h('div.it-g.g-tools', null, tools, sizes), h('div.it-g.g-cols', null, cols),
     h('div.it-g.g-do', null, undo, redo, clear, finger, o.zoom && b('zoom', 'notes.zoom_out', 'minus', () => o.zoom(1 / 1.5)), o.zoom && b('zoom', 'notes.zoom_in', 'plus', () => o.zoom(1.5)),
       o.big && b('big', 'notes.bigger', 'big', o.big), o.done && h('button.nt-btn.it-done', { type: 'button', onclick: o.done }, icon('done'), t('notes.done'))));
   const draw = () => {
@@ -291,10 +298,15 @@ export function toolbar(ink, o = {}) {
     for (const x of cols) x.setAttribute('aria-pressed', x.dataset.colour === tool.c && tool.t !== 'erase');
     undo.disabled = !ink.past.length; redo.disabled = !ink.next.length; clear.disabled = ink.empty;
     finger.hidden = !penMode && pref.get('finger', true); finger.setAttribute('aria-pressed', fingerDraws());
+    if (fingerDraws() || tool.t === 'fill') hint.hidden = true;
   };
   const nudge = () => { finger.classList.remove('nudge'); void finger.offsetWidth; finger.classList.add('nudge'); };      // "press here to draw with a finger"
-  const subs = [on('ink:refused', nudge), on('ink:tool', draw), on('ink:changed', draw)];
-  bar.stop = () => subs.forEach(f => f());
+  const refused = e => {
+    if (e.detail?.ink !== ink) return;
+    nudge(); hint.hidden = false; clearTimeout(hintTimer); hintTimer = setTimeout(() => { hint.hidden = true; }, 8000);
+  };
+  const subs = [on('ink:refused', refused), on('ink:tool', draw), on('ink:changed', draw)];
+  bar.stop = () => { clearTimeout(hintTimer); subs.forEach(f => f()); };
   draw();
   return bar;
 }

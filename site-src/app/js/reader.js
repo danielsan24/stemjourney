@@ -130,7 +130,7 @@ function hints(el) {
 }
 function marks() {
   const steps = S?.progress.steps || {};
-  S?.root.querySelectorAll('.step[data-step]').forEach(a => {
+  S?.root.querySelectorAll('.step[data-step],.do-act[data-step]').forEach(a => {
     const on_ = !!steps[a.dataset.step];
     a.classList.toggle('done', on_);
     const b = a.querySelector('.step-tick'); if (b) b.setAttribute('aria-pressed', on_);

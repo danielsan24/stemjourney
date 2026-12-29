@@ -428,6 +428,8 @@ class Builder:
             for sub in [b] + [i for i in b.get("items") or [] if isinstance(i, dict)]:
                 if sub.get("blocks"):
                     sub["blocks"] = self.join(sub["blocks"])
+            if b.get("kind") == "grid" and all(i["blocks"] and all(x.get("kind") == "steps" for x in i["blocks"]) for i in b["items"]):
+                b["kind"], b["items"] = "steps", [st for i in b["items"] for x in i["blocks"] for st in x["items"]]
             last = out[-1] if out else {}
             if b.get("kind") == "steps" and last.get("kind") == "steps":
                 last["items"] += b["items"]

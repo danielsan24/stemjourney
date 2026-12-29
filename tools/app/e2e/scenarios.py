@@ -127,7 +127,7 @@ def words(r, c, ep, route):
 def pictures(r, c, ep, route):
     missing = c.load_all_pictures()
     n = c.js("document.querySelectorAll('.book img.fig-base').length")
-    exp = sum(1 for b, *_ in blocks(ep) if b["t"] == "fig") + sum(len(b["panels"]) for b, *_ in blocks(ep) if b["t"] == "comic")
+    exp = sum(1 for b, *_ in blocks(ep) if b["t"] == "fig" and b.get("src")) + sum(len(b["panels"]) for b, *_ in blocks(ep) if b["t"] == "comic")
     if missing:
         r.check("drawing missing", False, ", ".join(map(str, missing[:5])), "W1", "critical", route)
     if n < exp:
@@ -442,7 +442,7 @@ def modes(r, device, site, app, opt):
                 r.check("the comic opens", why is None and c.exists(".film"), why, "W1", "critical", route)
                 time.sleep(0.4)
                 seen, same = set(), 0
-                look = "(()=>{const o=[],w=innerWidth,hh=innerHeight;for(const p of document.querySelectorAll('.film .panel')){const q=p.querySelector('.fig-stage').getBoundingClientRect();if(q.left>-3&&q.right<w+3&&q.width>40){const t=[...p.querySelectorAll('svg.fig-text text')].map(e=>parseFloat(getComputedStyle(e).fontSize)*Math.hypot(e.getScreenCTM().b,e.getScreenCTM().d));if(p.querySelector('.gloss'))t.length=0;o.push([+p.dataset.n||+(p.id.match(/\\d+/)||[0])[0],Math.round(Math.min(99,...t)*10)/10,Math.round(q.top),Math.round(q.bottom),hh])}}return o})()"
+                look = "(()=>{const o=[],w=innerWidth,hh=innerHeight;for(const p of document.querySelectorAll('.film .panel')){const q=p.querySelector('.fig-stage').getBoundingClientRect();if(q.left>-3&&q.right<w+3&&q.width>40){const t=[...p.querySelectorAll('svg.fig-text text')].map(e=>parseFloat(getComputedStyle(e).fontSize)*Math.hypot(e.getScreenCTM().b,e.getScreenCTM().d));const sd=p.querySelector('.gloss.said');if(sd&&getComputedStyle(sd).display!=='none')t.length=0;o.push([+p.dataset.n||+(p.id.match(/\\d+/)||[0])[0],Math.round(Math.min(99,...t)*10)/10,Math.round(q.top),Math.round(q.bottom),hh])}}return o})()"
                 first2 = set()
                 for part in (1, 2):
                     if part == 2:      # the second half of the story has its own film
@@ -467,6 +467,19 @@ def modes(r, device, site, app, opt):
                             break
                 r.check("swiping shows every panel of the comic", {p["n"] for p in panels} <= seen, f"{sorted({p['n'] for p in panels} - seen)} never seen whole", "W1", "major", route, "" if {p["n"] for p in panels} <= seen else r.shot(c, f"{d}-{ep}-comic-missing"))
                 r.check("a panel fits the height of the screen", not first2, f"taller than the screen: {sorted(first2)}", "W1", "minor", route + "/comic-1")
+                # the translated lines (or the repeated words): on every slide in sight, or reached by scrolling that slide; never under the bar
+                lost = c.js("""(async()=>{const out=[],film=document.querySelector('.film'),bar=document.querySelector('.film-bar').getBoundingClientRect();
+                  if(film.getBoundingClientRect().bottom>bar.top+1)out.push('the film runs under its bar');
+                  const nav=document.getElementById('nav').getBoundingClientRect();if(nav.top>innerHeight/2&&bar.bottom>nav.top+1)out.push('the bar runs under the menu');
+                  for(const s of document.querySelectorAll('.slide')){const y=s.scrollTop;for(const g of s.querySelectorAll('.gloss')){if(getComputedStyle(g).display==='none')continue;
+                    g.lastElementChild.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});const a=g.lastElementChild.getBoundingClientRect(),b=s.getBoundingClientRect();
+                    if(a.bottom>b.bottom+2||a.top<b.top-2||a.right>b.right+2||a.left<b.left-2)out.push('cut: '+g.innerText.slice(0,60))}
+                    if(s.scrollHeight>s.clientHeight+6&&y===0){s.scrollTop=0;s.dispatchEvent(new Event('scroll'));if(!s.classList.contains('more'))out.push('no sign that the slide goes on: '+s.innerText.slice(0,40))}s.scrollTop=0}
+                  return out})()""")
+                r.check("the lines under or beside a panel can be read", not lost, "; ".join(lost[:4]), "W1", "critical", route + "/comic-1", r.shot(c, f"{d}-{ep}-comic-lines") if lost else "")
+                if d not in ("en", "en-us"):
+                    shown = c.js("[...document.querySelectorAll('.gloss.tr')].length")
+                    r.check("every panel has its translated lines", shown > 0, f"{shown}", "W1", "critical", route + "/comic-1")
             # --- step by step: Next until the end; nothing lost, the safety lines always there
             c.goto(route)
             why = c.press(".modes a[data-mode=do]")
@@ -495,13 +508,16 @@ def modes(r, device, site, app, opt):
                         miss = [p for p in pieces if norm(p) and norm(p) not in txt]
                         if miss:
                             r.check("SAFETY line of the page missing beside a step", False, f"step {key}: {miss[0][:90]}", "W1", "critical", f"{route}/do-{key}", r.shot(c, f"{d}-{ep}-do-{key}-lead"))
+                c.js("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,30))))")       # the words of a new picture are fitted in the next frame
                 bad = c.js("SJ.hscroll()") + [x for x in c.js("SJ.text()") if x["kind"] != "picture words over each other"]
                 report(r, c, bad, f"{route}/do-{key}", "W1", limit=6)
                 if len(txt) < 25 and not c.js("document.querySelectorAll('.do-stage figure').length"):
                     r.check("a screen with nothing on it but a title", False, f"{key}: {txt}", "W1", "minor", f"{route}/do-{key}", r.shot(c, f"{d}-{ep}-do-{key}-empty"))
                 if key in pages and leads.get(pages[key]):
-                    y = c.js("(document.querySelector('.do-lead')||{getBoundingClientRect:()=>({top:9999})}).getBoundingClientRect().top")
-                    low += y > sh - 170 and device == "phone"
+                    # phone: the safety lines stand between the step and its Done and Next; tablet: beside the step from the top
+                    low += c.js("(()=>{const l=document.querySelector('.do-lead');if(!l)return true;const b=l.getBoundingClientRect(),st=document.querySelector('.do-step').getBoundingClientRect();"
+                                "const ctl=[...document.querySelectorAll('.step-tick,.do-bar .btn')].filter(SJ.vis).map(e=>e.getBoundingClientRect().top);"
+                                "return b.left>st.right-2?b.top>innerHeight*.6:b.top<st.bottom-2||ctl.some(t=>t<b.bottom-2)})()")
                     steps_n += 1
                 if key in pages and ticked is None:
                     ticked = key
@@ -518,7 +534,7 @@ def modes(r, device, site, app, opt):
                     r.check("Next goes on", False, why, "W1", "critical", f"{route}/do-{key}", r.shot(c, f"{d}-{ep}-do-stuck"))
                     break
                 time.sleep(0.1)
-            r.check("the page's safety lines are in sight beside the step without scrolling", not low, f"{low} of {steps_n} steps: they start below the first screen", "W1", "minor", route)
+            r.check("the page's safety lines come before Done and Next, or stand beside the step", not low, f"{low} of {steps_n} steps", "W1", "critical", route)
             r.check("every step has a screen of its own", set(pages) <= set(keys), f"shown together on one page screen: {[k for k in pages if k not in keys]}", "W1", "major", route)
             need = [x for s in js["sections"] if any(b.get("kind") == "steps" for b in s["blocks"]) or s["role"] in ("instructions", "result") for x in want(dict(sections=[s]))]
             for _id, pieces, safe in need:

@@ -52,6 +52,9 @@ async function openChildren() {
 }
 
 export async function init() {
+  // the very first run, opened without a language in the address: the home page asks for one (a link with a language has chosen)
+  const asked = location.hash.split('/')[1];
+  if (pref.get('dir') == null && !ctx.index.langs.some(l => l.dir === asked)) pref.set('welcome', true);
   applyLook();
   night.addEventListener('change', applyLook);
   on('pref:changed', e => { if (['theme', 'zoom'].includes(e.detail.key)) applyLook(); });

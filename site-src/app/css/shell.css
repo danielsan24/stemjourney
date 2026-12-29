@@ -42,6 +42,7 @@ a.chip,button.chip{min-height:var(--tap);border:2px solid var(--line);background
 #nav .brand{display:none}
 #nav .item{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:52px;min-height:var(--tap);padding:4px 5px;color:var(--mist);text-decoration:none;font-weight:600;
   text-align:center;touch-action:manipulation}
+#nav .word{hyphens:none;overflow-wrap:normal}
 #nav .ico{display:grid;place-items:center;width:52px;height:30px;border-radius:99px;transition:background .15s}
 #nav .ico>svg{width:26px;height:26px}
 #nav .item[aria-current=page]{color:var(--link)}
@@ -54,7 +55,7 @@ a.chip,button.chip{min-height:var(--tap);border:2px solid var(--line);background
     border:0;border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none}
   #nav .brand{display:block;margin:0 auto 10px;border-radius:16px;line-height:0}
   #nav .brand img{display:block;width:64px;height:64px}
-  #nav .item{flex:0 0 auto;min-height:76px;border-radius:var(--r);hyphens:auto}
+  #nav .item{flex:0 0 auto;min-height:76px;border-radius:var(--r);padding-left:2px;padding-right:2px}
   #nav .item.who{margin-top:auto}
   #nav .ico{width:60px;height:36px}#nav .ico>svg{width:30px;height:30px}}
 @media (min-width:900px) and (orientation:landscape) and (max-height:599px){
@@ -72,10 +73,11 @@ a.chip,button.chip{min-height:var(--tap);border:2px solid var(--line);background
 @media (min-width:600px){.dlg-back{place-items:center}.dlg{border-radius:22px;padding:26px 28px 22px}}
 @keyframes dlg-in{from{opacity:0}}
 .toasts{position:fixed;z-index:var(--z-toast);left:calc(var(--rail) + 12px);right:12px;bottom:calc(var(--bar) + 12px);display:grid;justify-items:center;gap:8px;pointer-events:none}
-.toast{pointer-events:auto;display:flex;align-items:center;gap:6px;max-width:min(100%,36rem);background:var(--ink);color:var(--bg);border-radius:var(--r);padding:6px 6px 6px 18px;box-shadow:var(--lift);animation:dlg-in .2s}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:6px;max-width:min(100%,36rem);background:var(--ink);color:var(--bg);border-radius:var(--r);padding:6px 6px 6px 18px;box-shadow:var(--lift);animation:toast-in .2s}
+@keyframes toast-in{from{transform:translateY(12px)}}      /* no fade: the ground stays opaque */
 .toast p{margin:0;padding:8px 0;flex:1}
 .toast button{flex:none;min-width:var(--tap);min-height:var(--tap);border:0;border-radius:var(--r-s);padding:0 12px;background:transparent;color:inherit;font-weight:800;cursor:pointer}
-.toast button.do{background:var(--bg);color:var(--ink)}
+.toast button.do{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;background:var(--bg);color:var(--ink)}   /* .do is also the reader's step screen */
 .toast :focus-visible{outline-color:var(--bg);outline-offset:-4px}
 
 /* "keep offline" button */

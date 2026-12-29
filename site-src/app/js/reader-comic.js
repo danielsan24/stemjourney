@@ -18,21 +18,29 @@ export function comicView(root, S, at) {
     slides.length = 0;
     for (let i = 0; i < list.length;) {
       const a = list[i], b = list[i + 1], pair = wide && b && a.vb[2] < 120 && b.vb[2] < 120;
-      slides.push({ ns: pair ? [a.n, b.n] : [a.n], el: h(`div.slide${pair ? '.two' : ''}`, null, (pair ? [a, b] : [a]).map(p => panel(p, S, false))) });
+      const shown = (pair ? [a, b] : [a]).map(p => panel(p, S, false)), own = shown.map(f => f.querySelector('.gloss.tr'));
+      const beside = wide && a.vb[2] < 120 && own.some(Boolean);
+      const el = h(`div.slide${pair ? '.two' : ''}${beside ? '.beside' : ''}`, null, shown,
+        beside && h('div.lines-col', null, own.map((g, j) => g && h('section', null, h('b.line-n', { 'aria-hidden': 'true' }, [a, b][j].n), g))));
+      slides.push({ ns: pair ? [a.n, b.n] : [a.n], el });
       i += pair ? 2 : 1;
     }
     const next = guess || after;
     slides.push({ ns: ['end'], el: h('div.slide.end', { lang: ctx.lang }, h('div.panel-end', null, h('h2', null, t(part ? 'reader.comic_end_2' : 'reader.comic_end_1')),
       next && h('a.btn', { href: link(S.ep, guess ? guess.blocks.find(b => b.t === 'box').id : next.id) }, t(guess ? 'reader.comic_to_guess' : part ? 'reader.comic_to_map' : 'reader.comic_to_do')))) });
     rail.replaceChildren(...slides.map(s => s.el));
+    slides.forEach(s => s.el.addEventListener('scroll', () => more(s.el), { passive: true }));
     bound?.destroy(); bound = null;
     const me = ++turn;
     hydrate(rail, { ep: S.ep, dir: S.dir }).then(b => { if (me === turn) bound = b; else b.destroy(); });      // the pencils on the panels
   }
   const cur = () => Math.max(0, Math.min(slides.length - 1, Math.round(rail.scrollLeft / (rail.clientWidth || 1))));
   const to = (i, how = 'smooth') => rail.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * rail.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : how });
+  /** a slide taller than the screen fades out at its lower edge until it is scrolled to the end */
+  const more = el => el.classList.toggle('more', el.scrollHeight - el.clientHeight - el.scrollTop > 6);
   function mark() {
     const s = slides[cur()], n = s.ns.at(-1);
+    slides.forEach(x => more(x.el));
     count.textContent = n === 'end' ? '' : t('reader.panel_of', { n: s.ns.join('–'), all: list.at(-1).n });
     prev.disabled = cur() === 0; next.disabled = cur() === slides.length - 1;
     if (n !== 'end' && location.hash !== link(S.ep, `comic-${s.ns[0]}`)) history.replaceState(null, '', link(S.ep, `comic-${s.ns[0]}`));

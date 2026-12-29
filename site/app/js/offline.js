@@ -213,7 +213,9 @@ function show(b, state, v = {}) {
   const e = episode(b.dataset.ep);
   b.dataset.state = state; b.dataset.label = label; b.disabled = false; b.hidden = false;
   b.innerHTML = PICS[state];
-  b.append(h('span', null, label.trim()));
+  const at = v.size ? label.indexOf(v.size) : -1;       // the reader's narrow bar shows the picture and the size only
+  if (at < 0) b.append(h('span.words', null, label.trim()));
+  else b.append(h('span.words', null, label.slice(0, at)), h('span.mb', null, v.size), h('span.words', null, label.slice(at + v.size.length)));
   b.setAttribute('aria-label', state === 'saving' ? t('offline.saving_aria', { title: e?.title || '' }) : `${label.trim()}: ${e?.title || ''}`);
 }
 let frame = 0;

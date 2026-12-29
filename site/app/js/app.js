@@ -43,7 +43,8 @@ async function route() {
 /** a page that is not kept on this device, or a broken connection: say so, and offer to try again */
 function sorry(view, r) {
   shown = '';
-  view.replaceChildren(h('div.panel', { role: 'alert' }, h('h1', null, t('app.error_title')), h('p', null, t('app.error_text')),
+  const away = !navigator.onLine && r.name === 'episode';
+  view.replaceChildren(h('div.panel', { role: 'alert' }, h('h1', null, t(away ? 'app.away_title' : 'app.error_title')), h('p', null, t(away ? 'app.away_text' : 'app.error_text')),
     h('p', null, h('button.btn', { type: 'button', onclick: () => location.reload() }, t('app.again')), ' ', h('a.btn.alt', { href: `#/${r.dir}/` }, t('app.home')))));
 }
 
