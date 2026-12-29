@@ -1,0 +1,112 @@
+{
+ "judge": "F",
+ "item": "MA+1",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Viewed as images: dist/preview/MA+1/page-1.png, dist/preview/MA+1/page-2.png, dist/preview/MA+1/page-3.png, dist/preview/MA+1/page-4.png, dist/preview/MA+1/page-5.png, dist/preview/MA+1/page-6.png.",
+  "F17 FAIL: page 6 'Do it by weight!' uses a kitchen scale and its own safety line says 'The scale's battery door stays shut'; spec.md section 9 lists the scale's battery as a hazard. The Grown-up check (pages 2 and 3, viewed) never mentions the scale or its battery: not under Set-up, 'You do', 'Keep it safe', 'Children under 3 in the house' or Afterwards. F17(a) asks for every hazard that applies to be named in the check; missing information is a FAIL, and in doubt the lower anchor applies.",
+  "F11 PASS: the card supplies, opens and handles no battery; the optional scale is a home-kit item (design/GUIDANCE.md, home kit) used closed, and page 6 says so.",
+  "F4 PASS: only 'fine table salt, about 300 g' (page 1), nothing mixed; pages 3, 4, 5 and 6 say nobody tastes or eats it; labelled jar or bin afterwards (page 3).",
+  "F2, F9 PASS: page 2 'Printing is a grown-up job', ventilated room, children away from the running printer, ordinary PLA, 'A new part is printed before the next session, never during it'; adult clears strings and lips and bins them.",
+  "F13 PASS: parts.json and check_mesh.json give a smallest side of 49.2 mm for all four parts; tips are blunt, 4.4 mm flat (print_notes.md); no thin fins or snap tabs; broken bits are binned with the salt (pages 3, 4); beans, seeds, beads and rice forbidden; under-3 note present.",
+  "F14 PASS: no cutting step on any page. F16 PASS: no water in the experiment; tap water only for an eye rinse. F1, F3, F5 to F8, F10, F12, F15: no such hazard found in story.md, spec.md or the pages.",
+  "F18 PASS: page 3 'The parts are never used for food or drink'.",
+  "No bom.md exists; the needs were read on page 1 and in spec.md section 8."
+ ],
+ "blocking_fixes": [
+  "content/MA+1/story.md, page 3 'Grown-up check: on the day', section 'Keep it safe': add a line such as '**Using a kitchen scale (9–12)?** You set it out and put it away. Its battery door stays shut: a small battery can badly hurt a child who swallows it. Keep the scale out of reach of children under 3.' Keep every existing safety line and keep the line on page 6."
+ ],
+ "non_blocking": [
+  "content/MA+1/story.md, page 3, 'Nobody tastes or eats the salt': say what to do if a child has swallowed salt, for example 'Swallowed some? Call a doctor or poison centre at once.'",
+  "content/MA+1/story.md, page 1 'Needed', stiff card: say that a grown-up cuts it if it must be cut, or name one that needs no cutting, such as an old postcard."
+ ],
+ "judged_hash": "54a8271f8a9a4f387fc74142435ed8ec1733c6cc8f43373ef35102ad9b714b50",
+ "pages_viewed": [
+  "dist/preview/MA+1/page-1.png",
+  "dist/preview/MA+1/page-2.png",
+  "dist/preview/MA+1/page-3.png",
+  "dist/preview/MA+1/page-4.png",
+  "dist/preview/MA+1/page-5.png",
+  "dist/preview/MA+1/page-6.png"
+ ],
+ "confidence": "med",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "FAIL"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

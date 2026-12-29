@@ -1,0 +1,732 @@
+{
+ "item": "MS+5",
+ "title": "How Tall Is the Courtyard Tree?",
+ "station": null,
+ "concept": "A hanging weight always points straight down, so it shows how steeply you look up. When the string reads 45, a thing is as high above your eyes as you stand away from it: so you can measure a tree from the ground.",
+ "variable": "how far away you stand",
+ "explorers_question": "How far from the wall are you when the string reads 45?",
+ "answer": {
+  "statement": "At tape B, one string away: just as far from the wall as the high tape is above your eyes. So a tree's height is your distance to the trunk plus your eye height.",
+  "tokens": [
+   "(?i)\\bjust as far\\b",
+   "(?i)\\bas far away as\\b",
+   "(?i)\\bsame (distance|length)\\b",
+   "(?i)\\bplus your eye height\\b",
+   "(?i)\\badd your eye height\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\b(equal sides|sides are equal)\\b",
+   "(?i)\\btwo sides\\b",
+   "(?i)\\bcorner to corner\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "tapes A, B and C on the floor, the child behind tape C, the string at 0 and the 45 line; never the child standing at tape B, and never a triangle with its sides marked equal"
+ },
+ "guesses": [
+  {
+   "guess": "Tape A, half a string: you must be close to look up that much.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)tape a, half a string"
+  },
+  {
+   "guess": "Tape B, one string.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)tape b, one string"
+  },
+  {
+   "guess": "Tape C, two strings: the high tape is a long way up.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)tape c, two strings"
+  }
+ ],
+ "parts": [
+  {
+   "id": "gauge",
+   "name": "gauge",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "gauge's windows and grip",
+   "reused_from": null
+  },
+  {
+   "id": "weight",
+   "name": "weight",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "weight and its knot",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "string",
+    "qty": "1.5 m, 1 to 2 mm thick (30 cm for the weight, 1.2 m for measuring)"
+   },
+   {
+    "item": "tape",
+    "qty": "5 short strips that come off the wall and the floor again"
+   },
+   {
+    "item": "ruler",
+    "qty": "1, 30 cm"
+   },
+   {
+    "item": "pencil and paper",
+    "qty": "1 each"
+   },
+   {
+    "item": "dark pen",
+    "qty": "1, for the 45 line"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, grown-up only"
+   },
+   {
+    "item": "a bare wall",
+    "qty": "with 3 m of free floor"
+   },
+   {
+    "item": "a tree",
+    "qty": "about 4 to 10 m tall, with a narrow or pointed top, on flat, open ground"
+   }
+  ],
+  "nice": [
+   {
+    "item": "a book or a piece of card",
+    "why": "to write on outdoors"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "tree_error_m",
+   "what": "how close the height of a tree of 4 to 10 m comes, in 9 of 10 simulated homes",
+   "unit": "m",
+   "planned": 1,
+   "tolerance": 0,
+   "booklet_regex": "(?i)within about (\\d+) m\\b",
+   "page": 3
+  },
+  {
+   "id": "example_distance_cm",
+   "what": "worked example: 24 shoes of 24 cm",
+   "unit": "cm",
+   "planned": 576,
+   "tolerance": 0,
+   "booklet_regex": "(?i)24 (?:×|x) 24 cm = (\\d+) cm",
+   "page": 6
+  },
+  {
+   "id": "example_tree_cm",
+   "what": "worked example: plus eyes at 130 cm",
+   "unit": "cm",
+   "planned": 706,
+   "tolerance": 0,
+   "booklet_regex": "(?i)\\+ 130 cm = (\\d+) cm",
+   "page": 6
+  },
+  {
+   "id": "times_30",
+   "what": "table: distance times this at 30",
+   "unit": "times",
+   "planned": 0.6,
+   "tolerance": 0,
+   "booklet_regex": "(?i)30[^0-9]{1,20}(0\\.6)\\b",
+   "page": 6
+  },
+  {
+   "id": "times_60",
+   "what": "table: distance times this at 60",
+   "unit": "times",
+   "planned": 1.7,
+   "tolerance": 0,
+   "booklet_regex": "(?i)60[^0-9]{1,20}(1\\.7)\\b",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "zero",
+   "symptom": "the string does not read 0 at your eye mark",
+   "recovery": "touching the 0 line is good enough; look through the middle of both windows; hold the gauge upright, so the string touches nothing; measure your eye mark again, standing straight; turn or retie the knot at the back",
+   "fix_regex": "(?i)read 0[\\s\\S]{0,160}middle of both windows"
+  },
+  {
+   "id": "swings",
+   "symptom": "the string will not hang still",
+   "recovery": "stand still and wait 5 seconds; outdoors, wait for a calm moment or another day",
+   "fix_regex": "(?i)hang still[\\s\\S]{0,120}wait 5 seconds"
+  },
+  {
+   "id": "sticks",
+   "symptom": "the string sticks to the gauge",
+   "recovery": "tip the top a little towards the grown-up, the side with the numbers, until the string swings free",
+   "fix_regex": "(?i)sticks[\\s\\S]{0,120}until the string swings free"
+  },
+  {
+   "id": "lost_target",
+   "symptom": "you cannot find the treetop in the window",
+   "recovery": "look over the top of the gauge first, then lift it until the treetop comes into the front window",
+   "fix_regex": "(?i)cannot find the treetop[\\s\\S]{0,120}look over the top of the gauge"
+  },
+  {
+   "id": "short",
+   "symptom": "the tree comes out far too short, or the sum is not clear",
+   "recovery": "add your eye height, as in the worked example",
+   "fix_regex": "(?i)too short[\\s\\S]{0,100}add your eye height"
+  },
+  {
+   "id": "no_room",
+   "symptom": "a wall is in the way before 45",
+   "recovery": "choose a smaller tree or, for a narrow tree, the table for 60",
+   "fix_regex": "(?i)in the way[\\s\\S]{0,100}table for 60"
+  },
+  {
+   "id": "too_tall",
+   "symptom": "the tree comes out too tall, or 45 and 60 do not agree",
+   "recovery": "a wide tree shows its near edge, not its top: a narrower tree, or 30 from further away",
+   "fix_regex": "(?i)too tall, or 45 and 60 do not agree[\\s\\S]{0,160}narrower tree"
+  },
+  {
+   "id": "wrong_tape",
+   "symptom": "you stood nearest to A or C",
+   "recovery": "check 0 at the eye mark; check the tapes: A half, B one, C two strings; start behind C again",
+   "fix_regex": "(?i)nearest to a or c[\\s\\S]{0,160}start behind c again"
+  },
+  {
+   "id": "past_45",
+   "symptom": "past 45 at the wall",
+   "recovery": "gauge down, turn round, walk back behind C and start again: never a step backwards",
+   "fix_regex": "(?i)past 45[\\s\\S]{0,40}turn round, walk back behind c"
+  },
+  {
+   "id": "differs",
+   "symptom": "two people get different heights",
+   "recovery": "normal up to about 1 m; measure again from the same side, with the sun behind you, and take the middle",
+   "fix_regex": "(?i)different heights[\\s\\S]{0,140}take the middle"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from station 1 is needed: print these two.",
+   "regex": "(?i)no part from station 1 is needed",
+   "why": "P: families without MS-1"
+  },
+  {
+   "id": "weather",
+   "page": 1,
+   "text": "For a dry, calm day when the leaves hardly move.",
+   "regex": "(?i)dry, calm day when the leaves hardly move",
+   "why": "K: a breeze pushes the string aside; F: falling branches"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)printing is a grown-up job\\.\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. Set the weight to 100 % infill.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,120}no supports[\\s\\S]{0,60}weight to 100 % infill",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any first-layer lip, above all in both windows, round the back window and in the holes: nothing sharp may come near an eye.",
+   "regex": "(?i)peel off loose strings and any first-layer lip[\\s\\S]{0,120}nothing sharp may come near an eye",
+   "why": "F, K"
+  },
+  {
+   "id": "ink",
+   "page": 2,
+   "text": "Run a dark pen along the 45 line and its number: easier to read.",
+   "regex": "(?i)dark pen along the 45 line",
+   "why": "K, R: one-colour prints"
+  },
+  {
+   "id": "hang_weight",
+   "page": 2,
+   "text": "Cut 30 cm of string, 1 to 2 mm thick. Push one end through the gauge's small hole from the marked side and tie knots on top of each other at the back until they cannot slip through. Tie the other end through the hole in the weight's neck, so that the weight's top hangs a finger's width below the edge of the scale.",
+   "regex": "(?i)cut 30 cm of string, 1 to 2 mm thick[\\s\\S]{0,180}cannot slip through[\\s\\S]{0,120}finger's width below the edge of the scale",
+   "why": "K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: hold the gauge by its grip. The string swings freely past every number and touches nothing. Pull the weight gently: both knots hold.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,140}touches nothing[\\s\\S]{0,60}both knots hold",
+   "why": "K, N"
+  },
+  {
+   "id": "high_tape",
+   "page": 2,
+   "text": "Indoors, stick a strip of tape on a bare wall as high as you can reach. Both feet stay on the floor: no chair, no ladder. Keep 3 m of floor in front of it free, away from stairs and from doors that can open.",
+   "regex": "(?i)as high as you can reach\\. both feet stay on the floor: no chair, no ladder[\\s\\S]{0,60}3 m of floor[\\s\\S]{0,60}away from stairs and from doors",
+   "why": "F: height, trips; K"
+  },
+  {
+   "id": "measuring_string",
+   "page": 2,
+   "text": "Cut 1.2 m of string for measuring. Only the grown-up cuts; put the scissors away before the child joins.",
+   "regex": "(?i)cut 1\\.2 m of string for measuring\\. only the grown-up cuts; put the scissors away before the child joins",
+   "why": "F14"
+  },
+  {
+   "id": "choose_tree",
+   "page": 2,
+   "text": "Choose the tree: about 4 to 10 m tall (one to three floors), on flat, open ground where you can walk back as far as the tree is tall. Away from roads, cycle paths, water and steep edges. No dead or hanging branches, no wind. Best is a tree with a narrow or pointed top: you must see its real top from as far away as the tree is tall. A wide, round tree hides its top and comes out too tall.",
+   "regex": "(?i)about 4 to 10 m tall[\\s\\S]{0,160}away from roads, cycle paths, water and steep edges\\. no dead or hanging branches, no wind\\. best is a tree with a narrow or pointed top",
+   "why": "F: traffic, water, falls, branches; K: flat ground"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session, indoors and outdoors.",
+   "regex": "(?i)stay with the child for the whole session, indoors and outdoors",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, the knots, the cutting, the tape on the wall, choosing the tree, checking the sun, reading the string, watching the ground. The child does: looking, stepping, guessing, counting shoes, working out the height.",
+   "regex": "(?i)you do:(?=[^.]*sun)(?=[^.]*ground)[\\s\\S]{0,220}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "no_sun",
+   "page": 3,
+   "text": "Never look at the sun, with the gauge or without it: it can blind you.",
+   "regex": "(?i)never look at the sun, with the gauge or without it: it can blind you",
+   "why": "F: eyes"
+  },
+  {
+   "id": "sun_check",
+   "page": 3,
+   "text": "Before every look, the grown-up checks where the sun is, also behind clouds. The sun must be behind the child: the child's shadow points towards the tree. Not so, or not sure? Do not look: choose another side, another tree or another time.",
+   "regex": "(?i)before every look, the grown-up checks where the sun is, also behind clouds\\. the sun must be behind the child: the child's shadow points towards the tree\\. not so, or not sure\\? do not look",
+   "why": "F: eyes"
+  },
+  {
+   "id": "stop_then_look",
+   "page": 3,
+   "text": "Stop, then look. Never walk with the gauge at your eye. To move: gauge down, look where you step, walk, stop, then look again.",
+   "regex": "(?i)stop, then look\\. never walk with the gauge at your eye\\. to move: gauge down, look where you step, walk, stop, then look again",
+   "why": "F: trips while looking up"
+  },
+  {
+   "id": "eye_space",
+   "page": 3,
+   "text": "Keep two fingers of space between your eye and the back window.",
+   "regex": "(?i)two fingers of space between your eye and the back window",
+   "why": "F: hard part near an eye"
+  },
+  {
+   "id": "no_swing",
+   "page": 3,
+   "text": "The weight only hangs: nobody swings or throws it.",
+   "regex": "(?i)the weight only hangs: nobody swings or throws it",
+   "why": "F15"
+  },
+  {
+   "id": "no_climb",
+   "page": 3,
+   "text": "Everyone stays on the ground: nobody climbs the tree, a chair or a wall.",
+   "regex": "(?i)everyone stays on the ground: nobody climbs the tree, a chair or a wall",
+   "why": "F: falls"
+  },
+  {
+   "id": "strings_away",
+   "page": 3,
+   "text": "Pick the measuring string up as soon as the tapes are down, and keep it in your pocket. No string goes round a neck.",
+   "regex": "(?i)pick the measuring string up as soon as the tapes are down[\\s\\S]{0,60}no string goes round a neck",
+   "why": "F: trips, strangling"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at both windows, the grip, the weight, the string and its knots.",
+   "regex": "(?i)before every session(?=[^.]*windows)(?=[^.]*grip)(?=[^.]*weight)(?=[^.]*string)(?=[^.]*knots)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the gauge or a window cracks, the weight comes loose, a knot slips, the wind gets up, or the sun comes round towards the tree. Gauge down first.",
+   "regex": "(?i)stop if(?=[^.]*gauge)(?=[^.]*window)(?=[^.]*weight)(?=[^.]*knot)(?=[^.]*wind gets)(?=[^.]*sun)[^.]*\\.\\s*gauge down first",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)broken bits in the bin straight away",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the strings, the tape and broken bits out of reach: string can wind round a neck, and small bits can choke.",
+   "regex": "(?i)under 3 in the house: keep the strings, the tape and broken bits out of reach",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (estimate): a tree of 4 to 10 m whose real top you can see comes out right to within about 1 m. A wide, round tree can come out more than 1 m too tall. Two people can get different heights.",
+   "regex": "(?i)whose real top you can see comes out right to within about 1 m\\b[\\s\\S]{0,40}wide, round tree",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: tapes off the wall and the floor. Wind the gauge's string round its grip. Keep the gauge with its weight and the measuring string in a bag, out of reach of children under 3.",
+   "regex": "(?i)clean up: tapes off the wall and the floor[\\s\\S]{0,160}out of reach of children under 3",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Is the string still?\" \"Will the number grow or shrink if you step closer?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_no_sun_indoors",
+   "page": 4,
+   "text": "Never look at the sun, with the gauge or without it: it can blind you. Indoors, look only at the tapes, never towards a sunny window.",
+   "regex": "(?i)never look at the sun, with the gauge or without it: it can blind you\\. indoors, look only at the tapes, never towards a sunny window",
+   "why": "F, before the first look"
+  },
+  {
+   "id": "step_eye_space",
+   "page": 4,
+   "text": "Keep two fingers of space between your eye and the back window.",
+   "regex": "(?i)two fingers of space between your eye and the back window",
+   "why": "F, at the first look"
+  },
+  {
+   "id": "step_stop_look_1",
+   "page": 4,
+   "text": "Stop, then look. Never walk with the gauge at your eye. To move: gauge down, look where you step, walk, stop, then look again.",
+   "regex": "(?i)stop, then look\\. never walk with the gauge at your eye\\. to move: gauge down, look where you step, walk, stop, then look again",
+   "why": "F, at the first step back"
+  },
+  {
+   "id": "step_no_swing",
+   "page": 4,
+   "text": "The weight only hangs: nobody swings or throws it.",
+   "regex": "(?i)the weight only hangs: nobody swings or throws it",
+   "why": "F, at the first look"
+  },
+  {
+   "id": "step_string_up",
+   "page": 4,
+   "text": "Grown-up: pick the string up as soon as the tapes are down.",
+   "regex": "(?i)pick the string up as soon as the tapes are down",
+   "why": "F: trips, at step 3"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess: at which tape will you stand when the string reads 45: A, B or C?",
+   "regex": "(?i)guess[\\s\\S]{0,60}when the string reads 45: a, b or c",
+   "why": "G"
+  },
+  {
+   "id": "step_no_sun",
+   "page": 5,
+   "text": "Never look at the sun, with the gauge or without it: it can blind you.",
+   "regex": "(?i)never look at the sun, with the gauge or without it: it can blind you",
+   "why": "F, at the tree"
+  },
+  {
+   "id": "step_sun_check",
+   "page": 5,
+   "text": "Before every look, the grown-up checks where the sun is, also behind clouds. The sun must be behind the child: the child's shadow points towards the tree. Not so, or not sure? Do not look: choose another side, another tree or another time.",
+   "regex": "(?i)before every look, the grown-up checks where the sun is, also behind clouds\\. the sun must be behind the child: the child's shadow points towards the tree\\. not so, or not sure\\? do not look",
+   "why": "F, at the tree"
+  },
+  {
+   "id": "step_stop_look_2",
+   "page": 5,
+   "text": "Stop, then look. Never walk with the gauge at your eye. To move: gauge down, look where you step, walk, stop, then look again. The grown-up watches the ground behind the child.",
+   "regex": "(?i)stop, then look\\. never walk with the gauge at your eye\\. to move: gauge down, look where you step, walk, stop, then look again\\. the grown-up watches the ground behind the child",
+   "why": "F, at the tree"
+  },
+  {
+   "id": "step_no_climb",
+   "page": 5,
+   "text": "Everyone stays on the ground: nobody climbs the tree, a chair or a wall.",
+   "regex": "(?i)everyone stays on the ground: nobody climbs the tree, a chair or a wall",
+   "why": "F, at the tree"
+  },
+  {
+   "id": "degrees_named",
+   "page": 3,
+   "text": "The numbers are degrees. Each line is 5 degrees more. The longest is 45.",
+   "regex": "(?i)the numbers are degrees\\. each line is 5 degrees more",
+   "why": "M: the unit is named where the numbers are first used"
+  },
+  {
+   "id": "easier_hold",
+   "page": 4,
+   "text": "Hard to hold up? The grown-up holds the grip and reads the string. You look, and say when the tape is in the window.",
+   "regex": "(?i)hard to hold up\\?\\s*the grown-up holds the grip",
+   "why": "R"
+  },
+  {
+   "id": "step_turn_round",
+   "page": 5,
+   "text": "More than 45? Gauge down, turn round, walk back.",
+   "regex": "(?i)gauge down, turn round, walk back",
+   "why": "F: no backward step"
+  },
+  {
+   "id": "other_walker",
+   "page": 5,
+   "text": "Or the grown-up walks and you count: the ruler goes on the grown-up's shoe.",
+   "regex": "(?i)or the grown-up walks and you count",
+   "why": "R"
+  },
+  {
+   "id": "indoor_route",
+   "page": 5,
+   "text": "No tree, or not the right weather? Stay at the wall.",
+   "regex": "(?i)no tree, or not the right weather\\?\\s*stay at the wall",
+   "why": "R"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "row_no_sun",
+   "page": 6,
+   "text": "Never look at the sun, with the gauge or without it: it can blind you.",
+   "regex": "(?i)never look at the sun, with the gauge or without it: it can blind you",
+   "why": "F: page 6 sends the family out again (another tree, the table)"
+  },
+  {
+   "id": "row_sun_check",
+   "page": 6,
+   "text": "Before every look, the grown-up checks where the sun is, also behind clouds. The sun must be behind the child: the child's shadow points towards the tree. Not so, or not sure? Do not look: choose another side, another tree or another time.",
+   "regex": "(?i)before every look, the grown-up checks where the sun is, also behind clouds\\. the sun must be behind the child: the child's shadow points towards the tree\\. not so, or not sure\\? do not look",
+   "why": "F, at 9-12: go further"
+  },
+  {
+   "id": "row_stop_look",
+   "page": 6,
+   "text": "Stop, then look. Never walk with the gauge at your eye. To move: gauge down, look where you step, walk, stop, then look again.",
+   "regex": "(?i)stop, then look\\. never walk with the gauge at your eye\\. to move: gauge down, look where you step, walk, stop, then look again",
+   "why": "F, at 9-12: go further"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "gauge": [
+   "clinometer",
+   "quadrant",
+   "protractor"
+  ],
+  "weight": [
+   "bob",
+   "plumb"
+  ],
+  "window": [
+   "sight",
+   "peephole"
+  ],
+  "high tape": [
+   "target"
+  ],
+  "eye mark": [
+   "eye line"
+  ],
+  "string": [
+   "cord",
+   "thread"
+  ],
+  "treetop": [
+   "crown"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any first-layer lip"
+  },
+  {
+   "id": "ink",
+   "when": "right after printing",
+   "regex": "(?i)dark pen along the 45 line"
+  },
+  {
+   "id": "hang_weight",
+   "when": "right after printing",
+   "regex": "(?i)cut 30 cm of string"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "high_tape",
+   "when": "before the child joins",
+   "regex": "(?i)as high as you can reach"
+  },
+  {
+   "id": "measuring_string",
+   "when": "before the child joins",
+   "regex": "(?i)cut 1\\.2 m of string"
+  },
+  {
+   "id": "choose_tree",
+   "when": "before the child joins",
+   "regex": "(?i)choose the tree"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "down",
+   "text": "The weight pulls the string straight down, whichever way you tip the gauge. So the string shows how steeply you look up.",
+   "true_for": [
+    "every reading"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "half_square",
+   "text": "At 45 degrees you look from corner to corner of a square. Its sides are equal: as far along as up.",
+   "true_for": [
+    "reading 45"
+   ],
+   "false_for": [
+    "every other reading"
+   ]
+  },
+  {
+   "id": "from_eyes",
+   "text": "The gauge measures from your eyes. So add your eye height to get the height above the ground.",
+   "true_for": [
+    "every reading, flat ground"
+   ],
+   "false_for": [
+    "sloping ground"
+   ]
+  },
+  {
+   "id": "closer",
+   "text": "Step closer and the number grows. Step back and it shrinks.",
+   "true_for": [
+    "every distance"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "table_912",
+   "text": "No room for 45? Multiply your distance by 0.6 at 30, or by 1.7 at 60. Then add your eye height.",
+   "true_for": [
+    "readings 30 and 60"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "limits",
+   "text": "A slope, or a top that leans to one side, makes the height wrong.",
+   "true_for": [
+    "every reading"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [],
+ "model_checks": [
+  {
+   "where": "page 4 test, page 6 answer",
+   "text": "the child stands at tape B",
+   "model_output": "nearest tape is B in 99.9 % of simulated homes (99.1 % for a tall child); stands at 0.86 to 1.15 strings in 9 of 10",
+   "result": "clear"
+  },
+  {
+   "where": "page 4 guesses",
+   "text": "half a string / one string / two strings",
+   "model_output": "tapes read 63, 45 and 27 degrees; the wrong guesses lie 5.6 and 11.2 times the noise away",
+   "result": "clear"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "within about 1 m",
+   "model_output": "narrow or pointed top, at 45: error under 0.87 m in 90 % of simulated homes, 0.36 m in the middle one; wide, round tree: 0.77 m too tall in the middle one, under 1.59 m in 90 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 table",
+   "text": "0.6 and 1.7",
+   "model_output": "tan 30 = 0.58, tan 60 = 1.73; narrow tree, 9 of 10: under 0.96 m at 30, 1.22 m at 60; wide, round tree at 60: 1.8 m too tall in the middle home",
+   "result": "ok, rounded"
+  },
+  {
+   "where": "page 6 help",
+   "text": "far too short without eye height",
+   "model_output": "1.15 to 1.45 m too short",
+   "result": "ok"
+  }
+ ]
+}

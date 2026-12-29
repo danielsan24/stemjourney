@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "MS+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run: wheel, fork and pin all ok=True, assembly checks all passed; wheel.stl, fork.stl and pin.stl are watertight, one body each. Separately reloaded the .stl and .3mf of every part and both 180 mm plates: all watertight, in millimetres. (A5.1 met)",
+  "cad/check_mesh.json: no overhang islands; the only bridges are the two fork bore roofs, 3.1 mm. Largest part 159.1 x 159.1 x 14 mm, inside 170 mm. No supports, no raft.",
+  "cad/check_mesh.json summary and print_notes.md table: 71.7 g, 2.16 h, light tier, under the 72 g / 3.6 h target; spec section 8 still records a shrink pass (74.5 to 71.7 g). print_notes.md also reports a slicer estimate of 61.2 g / 1.84 h, labelled sliced, not printed (release/slicer.json is not a judge A input and was not opened).",
+  "cad/ms_plus_4.py: fits are named parameters: PIN_D 8.0, WHEEL_FREE 0.45, ARM_FREE 0.40 (both inside the free class 0.35 to 0.50), BULGE, SPLIT_W, SPLIT_L, PLAY_AX. assembly_checks() tests pin play and the bulge's hold at +/-0.15 mm: play 0.25 to 0.60 mm, overlap 0.425 to 0.575 mm, strain at most 1.33 %. No bought object enters a bore, so +0.15 mm does not apply.",
+  "Adjustable features (A5.2): split tail on the pin, bending leaf, card rolled to the spigot. The wheel's bore and its side play have none; print_notes.md 'Fits' says they work over the whole range and that the week 1 coupon is not needed. Accepted as minor because the +/-0.15 mm range is calculated, but it keeps this below 5.",
+  "Walls: arms 4.0, leaf 1.9, tread 2.0, ribs 2.4, over the bores 2.5 mm; disc 1.2 mm, with a written reason in print_notes.md (the ribs and edge carry the load, the disc closes the gaps).",
+  "print_notes.md 'Printer compatibility': the five stock PLA profile names match print/compatibility.md; it states openly that CORE One+ and K3 were not sliced and nothing was printed.",
+  "A1 mini: native fit, two plates in cad/out/bed_180mm/ (the current name of the a1mini folder, tools/a1mini.py plates_dir); wheel margin 10.4 mm per side. With the optional 5 mm brim the wheel needs 169.3 mm and still fits, on its own plate as the notes say.",
+  "No LW-PLA parts: A5.4 does not apply.",
+  "Viewed as images: experiments/MS+4/cad/out/preview/wheel.png, fork.png, pin.png. They show flat print faces, open fork arms and the split pin tail as described."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+4/cad/print_notes.md, 'Fits', rows 'wheel on the pin' and 'wheel between the pads': name an adjustable feature, or a remedy for a bore that prints tight or loose (for example a reprint with a changed WHEEL_FREE), instead of only 'works over the whole range'.",
+  "experiments/MS+4/cad/ms_plus_4.py, FLAT_GAP: tilt lets the rim wobble 3.6 mm as designed and 4.8 mm in the loosest print against a 3.5 mm gap, so it can rub lightly. This is documented; a slightly larger gap or longer hub would remove it.",
+  "experiments/MS+4/cad/print_notes.md, 'Mesh checks': 'pin tail 3.2 mm each half' holds only at mid-height; at the print flat each half is about 2.2 mm. State the smaller figure (also WALLS['pin'] in ms_plus_4.py)."
+ ],
+ "judged_hash": "f2c76b0d0d028d764b6683656e3e58d6d7f271fe2bfb8325316cac4b9c9d1017",
+ "confidence": "high"
+}

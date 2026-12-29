@@ -1,0 +1,23 @@
+{
+ "judge": "A",
+ "item": "AC+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "A5.1 met: experiments/AC+3/cad/ac_plus_3.py (build123d) plus .stl and .3mf of cup_thin, cup_thick and cup_thin_strong in cad/out/. make cad-check EP=AC+3: all three ok, watertight, one body, no overhang islands, no bridges. My own trimesh load of the STL and 3MF files confirms watertight, one body, extents 60 x 60 x 30 (thick 62.4 x 60 x 30).",
+  "cad/print_notes.md, parts table and Estimates: PLA, stock 0.20 mm profile, standing on the floor, no brim, no supports; 44.7 g / 1.39 h by the volume model (re-run, same figures), under the 72 g / 3.6 h target, so no shrink pass is needed. The notes also quote a slicer estimate of 42.4 g / 1.37 h from release/slicer.json; that file is not one of my inputs, so I did not check it and do not rely on it.",
+  "A5.2 met: cad/ac_plus_3.py names STRING_D, KNOT_K, TOL, SLOT_W 2.0, HOLE_D 8.0, DENT_R 3.5, DENT_DEEP 0.8; assembly_checks() asserts the fits at -0.15 / nominal / +0.15 mm (string in slot +0.35 / +0.50 / +0.65; smallest knot 1.15 / 1.00 / 0.85 mm wider than the slot; largest knot in the dent +0.10 / +0.25 / +0.40). print_notes.md 'Fits' gives an adjustable feature (one more knot, smaller knot), refers to the Week 1 coupon print/fit_coupon/ and says why it has no ladder for a knot; a grown-up test fit replaces it.",
+  "A5.3 met except for walls: envelope, overhang, bridge, grams and hours are inside the caps. The cup_thin floor is 0.8 mm (cad-check runs with --minwall cup_thin=0.8), under the 1.6 mm load-bearing and 1.2 mm other limits. print_notes.md 'Mesh checks' records the reason (the floor has to shake), the 2.0 mm middle and the modelled stress (8 MPa in use, 29 MPa at a 15 N tug). It is not A3.3, because an alternative is offered: cup_thin_strong, floor 1.2 mm, on its own variants plate, with the condition for using it and its cost in effect (78 % instead of 92 % of modelled homes).",
+  "A5.4 does not apply: no LW-PLA part.",
+  "Q3: print_notes.md 'Printer compatibility' names a stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; each one matches the profile table and beds in print/compatibility.md.",
+  "Q4, A1 mini: native fit. cad/out/bed_180mm/plate_1.3mf (three cups) and variants.3mf (two strong thin cups) stay inside 180 x 180 mm, no brim, detection corner free; the tightest part has 58.8 mm of margin. bed_180mm is the current name of the a1mini plate folder (tools/a1mini.py).",
+  "No image is listed among judge A's inputs, so none was viewed. No other verdict was opened. Nothing has been printed: knot sizes, PLA strength and the floor's behaviour are declared as assumptions in print_notes.md 'Needs a human'."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "cad/print_notes.md, 'Mesh checks', cup_thin_strong: the notes say only that it needs no wall override. parts.json marks it load_path true and its floor is 1.2 mm, under the 1.6 mm load-bearing limit of design/GUIDANCE.md 5.3. Add one sentence: 'Its 1.2 mm floor is also under the 1.6 mm load-bearing rule, on purpose, for the same reason; the middle that takes the knot is 2.4 mm.'",
+  "cad/print_notes.md, 'Fits': HOLE_D (+1.25) and the dent (+0.25, +0.10 at -0.15 mm) are outside the three fit classes; the reason is given for the hole only. Add the reason for the dent: a cord knot is soft, and a knot that sits a little high is still held by the slot."
+ ],
+ "judged_hash": "62f5fc227770678c721d391af0052cd3259f51fe4b82bb349f3e61c574a89e0e",
+ "confidence": "med"
+}

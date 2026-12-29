@@ -1,0 +1,672 @@
+{
+ "item": "MA+1",
+ "title": "How Many Pointy Cups Fill the Box?",
+ "station": null,
+ "concept": "A pointed cup holds one third of the straight-sided box that has the same mouth and the same height, whether the mouth is square or round.",
+ "variable": "the shape of the mouth (square pair or round pair); in both pairs the cup and the box have the same mouth and the same inside depth",
+ "explorers_question": "Same width, same height. How many pointy cups of salt fill the box?",
+ "answer": {
+  "statement": "Three. A pointy cup holds one third of the box with the same mouth and the same height, and the round pair gives the same number as the square pair.",
+  "tokens": [
+   "(?i)\\b(one|a) third\\b",
+   "(?i)\\b(three|3) (level |full |pointy )*(cups?|pyramids?|cones?) (of salt )?(fill|filled|make)\\b",
+   "(?i)\\bthree times as much\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bhalf as wide\\b",
+   "(?i)\\ba quarter of the room\\b",
+   "(?i)\\bnear the (top|rim|mouth)\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "empty parts; one cup being filled, scraped or poured; the box with the salt of the first cup only; empty boxes to tally in. Never the salt level after the second or third cup, never three cups beside one box. The Grown-up check gives the number to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "2 cups. The pointy cup looks like half a box.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)looks like half a box"
+  },
+  {
+   "guess": "3 cups. It looks a bit less than half.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)a bit less than half"
+  },
+  {
+   "guess": "4 cups. The box has four sides.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)the box has four sides"
+  }
+ ],
+ "parts": [
+  {
+   "id": "square_box",
+   "name": "square box",
+   "qty": 1,
+   "role": "box; stand for the cone",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "pyramid",
+   "name": "pyramid",
+   "qty": 1,
+   "role": "pointy cup",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "round_box",
+   "name": "round box",
+   "qty": 1,
+   "role": "box; stand for the pyramid",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "cone",
+   "name": "cone",
+   "qty": 1,
+   "role": "pointy cup",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "fine table salt",
+    "qty": "about 300 g, a mug full"
+   },
+   {
+    "item": "baking tray with a rim",
+    "qty": "1"
+   },
+   {
+    "item": "bowl",
+    "qty": "1"
+   },
+   {
+    "item": "dessert spoon",
+    "qty": "1"
+   },
+   {
+    "item": "stiff card with one straight side, about 10 cm long",
+    "qty": "1"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "kitchen scale that shows single grams",
+    "why": "9–12: go further"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "cups_square",
+   "what": "level pyramids of salt that fill the square box",
+   "unit": "cups",
+   "tolerance": 0,
+   "booklet_regex": "(?i)a count of (\\d) for both pairs",
+   "page": 2
+  },
+  {
+   "id": "cups_round",
+   "what": "level cones of salt that fill the round box",
+   "unit": "cups",
+   "tolerance": 0,
+   "booklet_regex": "(?i)a count of (\\d) for both pairs",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "The box is full too early, and a lot is left in the last cup.",
+   "recovery": "The cups had a hill on top. Push the hill off each cup with the card and count again.",
+   "fix_regex": "(?i)push the hill off each cup"
+  },
+  {
+   "symptom": "The box is still not full after the last cup you expected.",
+   "recovery": "Salt was spilled, the box was shaken, or the cups had a hollow on top. Tip it all back, pour low over the tray, do not shake, and count again. Fill each cup until there is a hill, then push it off.",
+   "fix_regex": "(?i)tip it all back[\\s\\S]{0,60}do not shake"
+  },
+  {
+   "symptom": "The cup tips over while you push the card.",
+   "recovery": "One hand holds the rim. Or a grown-up holds it while you push.",
+   "fix_regex": "(?i)a grown-up holds it while you push"
+  },
+  {
+   "symptom": "Salt runs over the side of the box.",
+   "recovery": "Pour half a cup, smooth it with the back of the spoon, then pour the rest.",
+   "fix_regex": "(?i)pour half a cup, smooth it"
+  },
+  {
+   "symptom": "The salt is lumpy or stays in the tip.",
+   "recovery": "It is damp. Crush the lumps with the spoon, or take dry salt from a new pack.",
+   "fix_regex": "(?i)dry salt from a new pack"
+  },
+  {
+   "symptom": "Salt trickles out of a part.",
+   "recovery": "It has a hole. Stop with that part; the grown-up prints it again before the next session.",
+   "fix_regex": "(?i)it has a hole[\\s\\S]{0,90}before the next session"
+  },
+  {
+   "symptom": "The kitchen scale switches off before the full box is weighed.",
+   "recovery": "Switch it on while it is empty, then weigh the full box. Afterwards, weigh the empty box and take that off the big number.",
+   "fix_regex": "(?i)weigh the empty box and take that off"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: fine table salt, about 300 g (a mug full); a baking tray with a rim; a bowl; a dessert spoon; a piece of stiff card with one straight side, about 10 cm long, such as an old postcard (if it must be cut, a grown-up cuts it); a pencil.",
+   "regex": "(?i)Needed:[\\s*]+fine[\\s*]+table[\\s*]+salt,[\\s*]+about[\\s*]+300[\\s*]+g[\\s*]+\\(a[\\s*]+mug[\\s*]+full\\);[\\s*]+a[\\s*]+baking[\\s*]+tray[\\s*]+with[\\s*]+a[\\s*]+rim;[\\s*]+a[\\s*]+bowl;[\\s*]+a[\\s*]+dessert[\\s*]+spoon;[\\s*]+a[\\s*]+piece[\\s*]+of[\\s*]+stiff[\\s*]+card[\\s*]+with[\\s*]+one[\\s*]+straight[\\s*]+side,[\\s*]+about[\\s*]+10[\\s*]+cm[\\s*]+long,[\\s*]+such[\\s*]+as[\\s*]+an[\\s*]+old[\\s*]+postcard[\\s*]+\\(if[\\s*]+it[\\s*]+must[\\s*]+be[\\s*]+cut,[\\s*]+a[\\s*]+grown-up[\\s*]+cuts[\\s*]+it\\);[\\s*]+a[\\s*]+pencil\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a kitchen scale that shows single grams (9–12).",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+kitchen[\\s*]+scale[\\s*]+that[\\s*]+shows[\\s*]+single[\\s*]+grams[\\s*]+\\(9–12\\)\\.",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download MA-plus-1-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (one plate).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+MA-plus-1-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(one[\\s*]+plate\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, your slicer's standard 0.20 mm profile, no supports, no brim. Leave the parts as they lie on the plate: boxes open side up, pointy cups tip up.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+parts[\\s*]+as[\\s*]+they[\\s*]+lie[\\s*]+on[\\s*]+the[\\s*]+plate:[\\s*]+boxes[\\s*]+open[\\s*]+side[\\s*]+up,[\\s*]+pointy[\\s*]+cups[\\s*]+tip[\\s*]+up\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: set the pyramid tip down in the round box and the cone tip down in the square box. Each sits still, with its rim level, and lifts out easily.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+set[\\s*]+the[\\s*]+pyramid[\\s*]+tip[\\s*]+down[\\s*]+in[\\s*]+the[\\s*]+round[\\s*]+box[\\s*]+and[\\s*]+the[\\s*]+cone[\\s*]+tip[\\s*]+down[\\s*]+in[\\s*]+the[\\s*]+square[\\s*]+box\\.[\\s*]+Each[\\s*]+sits[\\s*]+still,[\\s*]+with[\\s*]+its[\\s*]+rim[\\s*]+level,[\\s*]+and[\\s*]+lifts[\\s*]+out[\\s*]+easily\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "hole_check",
+   "page": 2,
+   "text": "Hold each part up to a window. See light through a hole? Print that part again.",
+   "regex": "(?i)Hold[\\s*]+each[\\s*]+part[\\s*]+up[\\s*]+to[\\s*]+a[\\s*]+window\\.[\\s*]+See[\\s*]+light[\\s*]+through[\\s*]+a[\\s*]+hole\\?[\\s*]+Print[\\s*]+that[\\s*]+part[\\s*]+again\\.",
+   "why": "K"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, try one cup yourself: fill it, scrape it flat and pour it. Lumpy salt? Crush the lumps with the spoon.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+one[\\s*]+cup[\\s*]+yourself:[\\s*]+fill[\\s*]+it,[\\s*]+scrape[\\s*]+it[\\s*]+flat[\\s*]+and[\\s*]+pour[\\s*]+it\\.[\\s*]+Lumpy[\\s*]+salt\\?[\\s*]+Crush[\\s*]+the[\\s*]+lumps[\\s*]+with[\\s*]+the[\\s*]+spoon\\.",
+   "why": "K"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: put the tray on a steady table. Put the bowl with the salt, the spoon, the card and the four parts on it.",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table\\.[\\s*]+Put[\\s*]+the[\\s*]+bowl[\\s*]+with[\\s*]+the[\\s*]+salt,[\\s*]+the[\\s*]+spoon,[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+the[\\s*]+four[\\s*]+parts[\\s*]+on[\\s*]+it\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, check, set out the salt, sweep and put the salt away. The child does: guesses, fills, scrapes, pours, counts and writes.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+set[\\s*]+out[\\s*]+the[\\s*]+salt,[\\s*]+sweep[\\s*]+and[\\s*]+put[\\s*]+the[\\s*]+salt[\\s*]+away\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+guesses,[\\s*]+fills,[\\s*]+scrapes,[\\s*]+pours,[\\s*]+counts[\\s*]+and[\\s*]+writes\\.",
+   "why": "F17"
+  },
+  {
+   "id": "small_hands",
+   "page": 3,
+   "text": "Easier for small hands: you hold the rim while the child fills and scrapes, or the child points and you pour.",
+   "regex": "(?i)Easier[\\s*]+for[\\s*]+small[\\s*]+hands:[\\s*]+you[\\s*]+hold[\\s*]+the[\\s*]+rim[\\s*]+while[\\s*]+the[\\s*]+child[\\s*]+fills[\\s*]+and[\\s*]+scrapes,[\\s*]+or[\\s*]+the[\\s*]+child[\\s*]+points[\\s*]+and[\\s*]+you[\\s*]+pour\\.",
+   "why": "R"
+  },
+  {
+   "id": "no_taste",
+   "page": 3,
+   "text": "Nobody tastes or eats the salt, before or after: a few spoonfuls can make a child very ill. The parts are never used for food or drink.",
+   "regex": "(?i)Nobody[\\s*]+tastes[\\s*]+or[\\s*]+eats[\\s*]+the[\\s*]+salt,[\\s*]+before[\\s*]+or[\\s*]+after:[\\s*]+a[\\s*]+few[\\s*]+spoonfuls[\\s*]+can[\\s*]+make[\\s*]+a[\\s*]+child[\\s*]+very[\\s*]+ill\\.[\\s*]+The[\\s*]+parts[\\s*]+are[\\s*]+never[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+or[\\s*]+drink\\.",
+   "why": "F18"
+  },
+  {
+   "id": "swallowed",
+   "page": 3,
+   "text": "Swallowed salt? Call a doctor or poison centre at once.",
+   "regex": "(?i)Swallowed[\\s*]+salt\\?[\\s*]+Call[\\s*]+a[\\s*]+doctor[\\s*]+or[\\s*]+poison[\\s*]+centre[\\s*]+at[\\s*]+once\\.",
+   "why": "F18"
+  },
+  {
+   "id": "scale_adult",
+   "page": 3,
+   "text": "Using a kitchen scale (9–12)? You set it out and put it away. Its battery door stays shut: a small battery can badly hurt a child who swallows it. Keep the scale out of reach of children under 3.",
+   "regex": "(?i)Using[\\s*]+a[\\s*]+kitchen[\\s*]+scale[\\s*]+\\(9–12\\)\\?[\\s*]+You[\\s*]+set[\\s*]+it[\\s*]+out[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+away\\.[\\s*]+Its[\\s*]+battery[\\s*]+door[\\s*]+stays[\\s*]+shut:[\\s*]+a[\\s*]+small[\\s*]+battery[\\s*]+can[\\s*]+badly[\\s*]+hurt[\\s*]+a[\\s*]+child[\\s*]+who[\\s*]+swallows[\\s*]+it\\.[\\s*]+Keep[\\s*]+the[\\s*]+scale[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "text": "Keep salty fingers away from eyes. Salt in an eye? Rinse it with clean, lukewarm tap water.",
+   "regex": "(?i)Keep[\\s*]+salty[\\s*]+fingers[\\s*]+away[\\s*]+from[\\s*]+eyes\\.[\\s*]+Salt[\\s*]+in[\\s*]+an[\\s*]+eye\\?[\\s*]+Rinse[\\s*]+it[\\s*]+with[\\s*]+clean,[\\s*]+lukewarm[\\s*]+tap[\\s*]+water\\.",
+   "why": "F"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "text": "Pour low and slowly, over the tray. Sweep up salt on the floor at once: it is slippery.",
+   "regex": "(?i)Pour[\\s*]+low[\\s*]+and[\\s*]+slowly,[\\s*]+over[\\s*]+the[\\s*]+tray\\.[\\s*]+Sweep[\\s*]+up[\\s*]+salt[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+at[\\s*]+once:[\\s*]+it[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "text": "Fill only with fine table salt. Never use beans, seeds, beads or rice: small things can choke, or get stuck in a nose or an ear.",
+   "regex": "(?i)Fill[\\s*]+only[\\s*]+with[\\s*]+fine[\\s*]+table[\\s*]+salt\\.[\\s*]+Never[\\s*]+use[\\s*]+beans,[\\s*]+seeds,[\\s*]+beads[\\s*]+or[\\s*]+rice:[\\s*]+small[\\s*]+things[\\s*]+can[\\s*]+choke,[\\s*]+or[\\s*]+get[\\s*]+stuck[\\s*]+in[\\s*]+a[\\s*]+nose[\\s*]+or[\\s*]+an[\\s*]+ear\\.",
+   "why": "F13"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "Every printed part is 49 mm or more on every side.",
+   "regex": "(?i)Every[\\s*]+printed[\\s*]+part[\\s*]+is[\\s*]+49[\\s*]+mm[\\s*]+or[\\s*]+more[\\s*]+on[\\s*]+every[\\s*]+side\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over both boxes, the pyramid and the cone for cracks and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+both[\\s*]+boxes,[\\s*]+the[\\s*]+pyramid[\\s*]+and[\\s*]+the[\\s*]+cone[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a box, the pyramid or the cone cracks or chips: take it away, and put salt with broken bits in it in the bin.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+box,[\\s*]+the[\\s*]+pyramid[\\s*]+or[\\s*]+the[\\s*]+cone[\\s*]+cracks[\\s*]+or[\\s*]+chips:[\\s*]+take[\\s*]+it[\\s*]+away,[\\s*]+and[\\s*]+put[\\s*]+salt[\\s*]+with[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the salt, the four parts and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+salt,[\\s*]+the[\\s*]+four[\\s*]+parts[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): a count of 3 for both pairs. After the last cup the salt is within about 5 mm of the rim, a little under or a little over.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+a[\\s*]+count[\\s*]+of[\\s*]+3[\\s*]+for[\\s*]+both[\\s*]+pairs\\.[\\s*]+After[\\s*]+the[\\s*]+last[\\s*]+cup[\\s*]+the[\\s*]+salt[\\s*]+is[\\s*]+within[\\s*]+about[\\s*]+5[\\s*]+mm[\\s*]+of[\\s*]+the[\\s*]+rim,[\\s*]+a[\\s*]+little[\\s*]+under[\\s*]+or[\\s*]+a[\\s*]+little[\\s*]+over\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "why_not_exact",
+   "page": 2,
+   "text": "It is rarely exact: salt packs a little looser or tighter each time, and some is spilled.",
+   "regex": "(?i)It[\\s*]+is[\\s*]+rarely[\\s*]+exact:[\\s*]+salt[\\s*]+packs[\\s*]+a[\\s*]+little[\\s*]+looser[\\s*]+or[\\s*]+tighter[\\s*]+each[\\s*]+time,[\\s*]+and[\\s*]+some[\\s*]+is[\\s*]+spilled\\.",
+   "why": "K, M"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: pour the salt into a jar with a lid and write on it: Experiment salt, not for eating. Or put it in the bin. Wipe the parts and the tray, sweep the floor, and wash hands.",
+   "regex": "(?i)Clean-up:[\\s*]+pour[\\s*]+the[\\s*]+salt[\\s*]+into[\\s*]+a[\\s*]+jar[\\s*]+with[\\s*]+a[\\s*]+lid[\\s*]+and[\\s*]+write[\\s*]+on[\\s*]+it:[\\s*]+Experiment[\\s*]+salt,[\\s*]+not[\\s*]+for[\\s*]+eating\\.[\\s*]+Or[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin\\.[\\s*]+Wipe[\\s*]+the[\\s*]+parts[\\s*]+and[\\s*]+the[\\s*]+tray,[\\s*]+sweep[\\s*]+the[\\s*]+floor,[\\s*]+and[\\s*]+wash[\\s*]+hands\\.",
+   "why": "F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the jar and the parts out of reach of children under 3.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+jar[\\s*]+and[\\s*]+the[\\s*]+parts[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Where in the cup is most of the salt?\" Let the child guess and find out first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"Where[\\s*]+in[\\s*]+the[\\s*]+cup[\\s*]+is[\\s*]+most[\\s*]+of[\\s*]+the[\\s*]+salt\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+and[\\s*]+find[\\s*]+out[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "no_taste_step",
+   "page": 4,
+   "text": "Nobody tastes or eats the salt: a few spoonfuls can make a child very ill.",
+   "regex": "(?i)Nobody[\\s*]+tastes[\\s*]+or[\\s*]+eats[\\s*]+the[\\s*]+salt:[\\s*]+a[\\s*]+few[\\s*]+spoonfuls[\\s*]+can[\\s*]+make[\\s*]+a[\\s*]+child[\\s*]+very[\\s*]+ill\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "eyes_step",
+   "page": 4,
+   "text": "Keep salty fingers away from eyes.",
+   "regex": "(?i)Keep[\\s*]+salty[\\s*]+fingers[\\s*]+away[\\s*]+from[\\s*]+eyes\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "small_parts_step",
+   "page": 4,
+   "text": "Fill only with fine table salt. Never use beans, seeds, beads or rice: small things can choke, or get stuck in a nose or an ear.",
+   "regex": "(?i)Fill[\\s*]+only[\\s*]+with[\\s*]+fine[\\s*]+table[\\s*]+salt\\.[\\s*]+Never[\\s*]+use[\\s*]+beans,[\\s*]+seeds,[\\s*]+beads[\\s*]+or[\\s*]+rice:[\\s*]+small[\\s*]+things[\\s*]+can[\\s*]+choke,[\\s*]+or[\\s*]+get[\\s*]+stuck[\\s*]+in[\\s*]+a[\\s*]+nose[\\s*]+or[\\s*]+an[\\s*]+ear\\.",
+   "why": "F: repeated at the filling step"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "hold_rim",
+   "page": 4,
+   "text": "One hand holds the rim all the time.",
+   "regex": "(?i)One[\\s*]+hand[\\s*]+holds[\\s*]+the[\\s*]+rim[\\s*]+all[\\s*]+the[\\s*]+time\\.",
+   "why": "K: 0.3 N sideways tips a full cup and its stand"
+  },
+  {
+   "id": "scrape_rule",
+   "page": 4,
+   "text": "Push the hill off with the card. No hill, no hollow.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+hill[\\s*]+off[\\s*]+with[\\s*]+the[\\s*]+card\\.[\\s*]+No[\\s*]+hill,[\\s*]+no[\\s*]+hollow\\.",
+   "why": "K"
+  },
+  {
+   "id": "spills_step",
+   "page": 5,
+   "text": "Pour low and slowly, over the tray. Sweep up salt on the floor at once: it is slippery.",
+   "regex": "(?i)Pour[\\s*]+low[\\s*]+and[\\s*]+slowly,[\\s*]+over[\\s*]+the[\\s*]+tray\\.[\\s*]+Sweep[\\s*]+up[\\s*]+salt[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+at[\\s*]+once:[\\s*]+it[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F: repeated at the pouring step"
+  },
+  {
+   "id": "smooth_rule",
+   "page": 5,
+   "text": "Smooth the salt with the back of the spoon. Do not shake the box.",
+   "regex": "(?i)Smooth[\\s*]+the[\\s*]+salt[\\s*]+with[\\s*]+the[\\s*]+back[\\s*]+of[\\s*]+the[\\s*]+spoon\\.[\\s*]+Do[\\s*]+not[\\s*]+shake[\\s*]+the[\\s*]+box\\.",
+   "why": "K"
+  },
+  {
+   "id": "full_rule",
+   "page": 5,
+   "text": "Is the gap to the rim thinner than your pencil? Then the box is full. Count the last cup, even if a little salt is left in it.",
+   "regex": "(?i)Is[\\s*]+the[\\s*]+gap[\\s*]+to[\\s*]+the[\\s*]+rim[\\s*]+thinner[\\s*]+than[\\s*]+your[\\s*]+pencil\\?[\\s*]+Then[\\s*]+the[\\s*]+box[\\s*]+is[\\s*]+full\\.[\\s*]+Count[\\s*]+the[\\s*]+last[\\s*]+cup,[\\s*]+even[\\s*]+if[\\s*]+a[\\s*]+little[\\s*]+salt[\\s*]+is[\\s*]+left[\\s*]+in[\\s*]+it\\.",
+   "why": "K"
+  },
+  {
+   "id": "clean_up_step",
+   "page": 5,
+   "text": "A grown-up puts the salt away and sweeps the floor. Wash your hands.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+salt[\\s*]+away[\\s*]+and[\\s*]+sweeps[\\s*]+the[\\s*]+floor\\.[\\s*]+Wash[\\s*]+your[\\s*]+hands\\.",
+   "why": "F: repeated at the last step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "scale_step",
+   "page": 6,
+   "text": "Nobody tastes or eats the salt. The scale's battery door stays shut.",
+   "regex": "(?i)Nobody[\\s*]+tastes[\\s*]+or[\\s*]+eats[\\s*]+the[\\s*]+salt\\.[\\s*]+The[\\s*]+scale's[\\s*]+battery[\\s*]+door[\\s*]+stays[\\s*]+shut\\.",
+   "why": "F: 9–12 step"
+  },
+  {
+   "id": "easier_pour_step",
+   "page": 5,
+   "text": "Tricky? Use two hands, or point: the grown-up pours.",
+   "regex": "(?i)Tricky\\?[\\s*]+Use[\\s*]+two[\\s*]+hands,[\\s*]+or[\\s*]+point:[\\s*]+the[\\s*]+grown-up[\\s*]+pours\\.",
+   "why": "R"
+  },
+  {
+   "id": "scale_off",
+   "page": 6,
+   "text": "The scale switched off before you weighed the full box? Switch it on while it is empty, then weigh the full box. Afterwards, weigh the empty box and take that off the big number.",
+   "regex": "(?i)The[\\s*]+scale[\\s*]+switched[\\s*]+off[\\s*]+before[\\s*]+you[\\s*]+weighed[\\s*]+the[\\s*]+full[\\s*]+box\\?[\\s*]+Switch[\\s*]+it[\\s*]+on[\\s*]+while[\\s*]+it[\\s*]+is[\\s*]+empty,[\\s*]+then[\\s*]+weigh[\\s*]+the[\\s*]+full[\\s*]+box\\.[\\s*]+Afterwards,[\\s*]+weigh[\\s*]+the[\\s*]+empty[\\s*]+box[\\s*]+and[\\s*]+take[\\s*]+that[\\s*]+off[\\s*]+the[\\s*]+big[\\s*]+number\\.",
+   "why": "K"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "pointy cup": [
+   "funnel",
+   "beaker",
+   "scoop"
+  ],
+  "box": [
+   "tub",
+   "tin"
+  ],
+  "rim": [
+   "lip of the cup",
+   "brink"
+  ],
+  "scrape": [
+   "shave"
+  ],
+  "salt": [
+   "powder",
+   "sand"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+set[\\s*]+the[\\s*]+pyramid[\\s*]+tip[\\s*]+down[\\s*]+in[\\s*]+the[\\s*]+round[\\s*]+box[\\s*]+and[\\s*]+the[\\s*]+cone[\\s*]+tip[\\s*]+down[\\s*]+in[\\s*]+the[\\s*]+square[\\s*]+box\\.[\\s*]+Each[\\s*]+sits[\\s*]+still,[\\s*]+with[\\s*]+its[\\s*]+rim[\\s*]+level,[\\s*]+and[\\s*]+lifts[\\s*]+out[\\s*]+easily\\."
+  },
+  {
+   "id": "hole_check",
+   "when": "right after printing",
+   "regex": "(?i)Hold[\\s*]+each[\\s*]+part[\\s*]+up[\\s*]+to[\\s*]+a[\\s*]+window\\.[\\s*]+See[\\s*]+light[\\s*]+through[\\s*]+a[\\s*]+hole\\?[\\s*]+Print[\\s*]+that[\\s*]+part[\\s*]+again\\."
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+one[\\s*]+cup[\\s*]+yourself:[\\s*]+fill[\\s*]+it,[\\s*]+scrape[\\s*]+it[\\s*]+flat[\\s*]+and[\\s*]+pour[\\s*]+it\\.[\\s*]+Lumpy[\\s*]+salt\\?[\\s*]+Crush[\\s*]+the[\\s*]+lumps[\\s*]+with[\\s*]+the[\\s*]+spoon\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+both[\\s*]+boxes,[\\s*]+the[\\s*]+pyramid[\\s*]+and[\\s*]+the[\\s*]+cone[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table\\.[\\s*]+Put[\\s*]+the[\\s*]+bowl[\\s*]+with[\\s*]+the[\\s*]+salt,[\\s*]+the[\\s*]+spoon,[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+the[\\s*]+four[\\s*]+parts[\\s*]+on[\\s*]+it\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session",
+   "regex": "(?i)Clean-up:[\\s*]+pour[\\s*]+the[\\s*]+salt[\\s*]+into[\\s*]+a[\\s*]+jar[\\s*]+with[\\s*]+a[\\s*]+lid[\\s*]+and[\\s*]+write[\\s*]+on[\\s*]+it:[\\s*]+Experiment[\\s*]+salt,[\\s*]+not[\\s*]+for[\\s*]+eating\\.[\\s*]+Or[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin\\.[\\s*]+Wipe[\\s*]+the[\\s*]+parts[\\s*]+and[\\s*]+the[\\s*]+tray,[\\s*]+sweep[\\s*]+the[\\s*]+floor,[\\s*]+and[\\s*]+wash[\\s*]+hands\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+jar[\\s*]+and[\\s*]+the[\\s*]+parts[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "halfway",
+   "text": "Halfway down, a pointy cup is only half as wide. So a thin slice of salt there is only a quarter as big as a slice at the top.",
+   "true_for": [
+    "pyramid",
+    "cone"
+   ],
+   "false_for": [
+    "square box",
+    "round box"
+   ]
+  },
+  {
+   "id": "top_half",
+   "text": "Most of the salt is near the top: the top half of the cup's height holds seven eighths of it.",
+   "true_for": [
+    "pyramid",
+    "cone"
+   ],
+   "false_for": [
+    "square box",
+    "round box"
+   ]
+  },
+  {
+   "id": "rule",
+   "text": "A pointy cup holds one third of the box with the same mouth and the same height.",
+   "true_for": [
+    "pyramid",
+    "cone"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "tent",
+   "text": "A tent shape gets narrower in one direction only, and two of them would fill the box. A pointy cup gets narrower in two directions.",
+   "true_for": [
+    "pyramid",
+    "cone"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, filling and scraping",
+   "part": "cup tip down in its stand",
+   "load_off_by": "child lifts the cup out by its rim",
+   "hands_away": "none: no spring, under 75 g in all",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "a count of 3 for both pairs",
+   "model_output": "cups_square = 3, cups_round = 3; both pairs count 3 in 99.6 % of 20000 simulated homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "within about 5 mm of the rim",
+   "model_output": "gap_after_3_cups_9_of_10_homes_mm = [-2.6, 3.5]; within 5 mm in 99.5 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 full rule",
+   "text": "a gap thinner than a pencil (about 7 mm) is full",
+   "model_output": "gap_after_1_2_3_cups_mm = [32.2, 16.5, 0.7]",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why",
+   "text": "halfway down half as wide, a slice a quarter as big; seven eighths in the top half",
+   "model_output": "width_halfway_down_mm = 25 of 50, area_halfway_down_share = 0.25, share_of_cup_in_top_half = 0.875",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "by weight: one pyramid of salt about 50 g (44 to 58 g), the full square box about 150 g (132 to 172 g); box divided by cup about 3 (2.9 to 3.3)",
+   "model_output": "salt_g_nominal = {'square_box': 150, 'pyramid': 50, 'round_box': 118, 'cone': 39}, salt_g_range = {'square_box': [132, 172], 'pyramid': [44, 58], 'round_box': [103, 135], 'cone': [34, 45]}, box_over_cup_by_weight_9_of_10_homes = [2.9, 3.3]",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "5 x 5 x 4.8 cm = 120 ml; the pyramid 40 ml; the round box about 94 ml; the cone about 31 ml",
+   "model_output": "fill_ml = {'square_box': 120.0, 'pyramid': 40.01, 'round_box': 94.25, 'cone': 31.43}",
+   "result": "ok"
+  },
+  {
+   "where": "page 1 needed",
+   "text": "300 g of salt is enough",
+   "model_output": "salt_needed_g_max = 172, salt_left_g_after_the_square_box_is_full_min = 128",
+   "result": "ok"
+  }
+ ]
+}

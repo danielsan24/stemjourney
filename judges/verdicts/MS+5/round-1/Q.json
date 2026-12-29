@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "MS+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed experiments/MS+5/cad/out/preview/gauge.png and weight.png, and dist/preview/MS+5/page-1.png to page-6.png; figures on pages 1-6 also viewed enlarged from the built PDF. The score rests on the page images.",
+  "Q5.1 count and shape: gauge.png and weight.png against page-1.png 'What you need': gauge x1 and weight x1 match parts.json and spec section 8. Quarter-circle scale, grip, two cut-outs, notch at 45, numbers 0 to 75, stub, two window blocks, and the weight's shoulder, neck and drop-shaped hole are all present, in the right proportions and not mirrored. No part is invented or missing.",
+  "Q3.1 callout near, not at, the feature: page-1.png parts picture, 'front window' and 'back window' end on the solid top face of the two blocks. The real openings (features.json: 'front window, middle' z 10.2, open along the line of sight) are on the end faces; gauge.png's left view shows them as diamond holes. In the parts picture only a dark sliver of each shows at the block's left side.",
+  "Same feature in use: page-1.png hero and page-2.png right-hand view look square onto the marked face, so the windows are plain rounded rectangles with no opening. page-4.png step 2 says 'Look at the eye mark through both windows', but there the gauge is a few millimetres wide and its close-up shows only the scale. The only clear opening is half a diamond, unlabelled, at the edge of the page-2.png 'plain back' inset. This is the rubric's pitfall of a camera angle that hides the feature a step depends on. The step can still be done from the text with the part in hand.",
+  "page-2.png 'Hang the weight': the string ends at the top of the weight's neck. The CAD ties it through the hole in the neck (features.json 'hole for the string', z 32; TIE_Z in ms_plus_5.py). The view hides that hole, and neither the text nor a label on page 1 or 2 names it.",
+  "Q5.3 order and pose: string at 0 (page-4.png step 2), about 23 behind C (step 5), at 45 (page-5.png step 7 and page-6.png answer) and at 30 (page-1.png hero) agree with the drawn line of sight and gauge_in_use(). The string crosses the scale towards the eye, the weight clears the edge, the left hand is on the grip, and the marked face is towards the grown-up (page-3.png plan view). Tapes A, B and C lie at half, one and two strings. The order is feasible.",
+  "Labels grip, gauge, string, weight, small hole, long 45 line, string now, string on 0 and 1 finger (17 mm in the CAD) point at the right real features. The knots sit on the plain back at the string's hole, with the correct mirrored back view.",
+  "Q5.5: the gauge and weight figures are drawn by make_figs.py from the CAD parts themselves, so a CAD change carries into the pictures."
+ ],
+ "blocking_fixes": [
+  "content/MS+5/illustrations/make_figs.py, parts() (page 1, 'What you need'): show the diamond openings. Turn the gauge view, or add a round close-up of one window block seen along the line of sight, so that a through-hole is clearly visible, and end the 'front window' and 'back window' leaders on the openings, not on the top faces of the blocks.",
+  "content/MS+5/illustrations/make_figs.py, step2() (step-2.svg, page 4, step 2): add a small second view from behind the back window, showing the eye mark seen through the back and front openings in line, so the picture shows what 'through both windows' means. Keep the 'string on 0' close-up.",
+  "content/MS+5/illustrations/make_figs.py, adult_hang() (page 2, 'Hang the weight'): show the string passing through the hole in the weight's neck and knotted (turn the weight a quarter turn or add a close-up), with a label 'hole in the neck'. In content/MS+5/story.md, page 2, step 1, change 'Tie the other end to the weight' to 'Tie the other end through the hole in the weight's neck'."
+ ],
+ "non_blocking": [
+  "Page 4, step 1 (step-1.svg): the grown-up's hand comes from the right, through the cut wall, and it and the child's head hide nearly all of the eye mark. Bring the hand in from the room side and leave the tape visible.",
+  "Page 4, step 3 (step-3.svg): the hands hide the eye mark and the high tape at the two ends of the string. Leave a corner of each tape visible.",
+  "Page 1, hero: the string covers the number 30. A reading of about 27 would leave it legible."
+ ],
+ "judged_hash": "5584c97ba5dcc22dc155194592a9d0720fc239dd6898b32a01b4edccb5629038",
+ "pages_viewed": [
+  "dist/preview/MS+5/page-1.png",
+  "dist/preview/MS+5/page-2.png",
+  "dist/preview/MS+5/page-3.png",
+  "dist/preview/MS+5/page-4.png",
+  "dist/preview/MS+5/page-5.png",
+  "dist/preview/MS+5/page-6.png"
+ ],
+ "confidence": "high"
+}

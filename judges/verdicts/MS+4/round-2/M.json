@@ -1,0 +1,20 @@
+{"judge": "M", "item": "MS+4", "round": 2, "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MS+4/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus enlarged crops of page 4 (guess pictures), page 5 (step 6) and page 6 (Why it works, pi figure) from dist/pdf-a4/MS+4.pdf. Read: story.md, premise.md, spec.md, expected.md, GUIDANCE.md.",
+  "M5.1/M5.3, page 6 Why it works: 'In one turn the wheel lays its whole edge on the floor. Without sliding, it moves on by the length of its edge.' This is the correct rolling-without-slipping mechanism, with its condition stated; the 9-12 line (edge a bit more than 3 times the width) extends it without contradicting it.",
+  "M5.2: no intention is given to the wheel, leaf or floor anywhere in the text.",
+  "M5.4/M5.5, numbers recomputed: edge 500 mm / width 159.15 mm = 3.14; 3 strips = 47.7 cm, so the bit more is 2.3 cm ('about 2 cm', page 6); 2 turns = 1 m; ten marks of 5 cm = 50 cm; 7 clicks and number 4 = 3.5 m + 20 cm = 3.7 m. All are right and carry units.",
+  "M5.4: results are stated as approximate ('about 50 cm', 'a bit more than 3', page 3 'What to expect (estimate)': click 2 to 5 cm early, counts agree or differ by 1) and match expected.md (48 to 52 cm; 2 to 5 cm; within 1 click in all simulated homes). They are model estimates, not bench-tested. Page 6 has 'If it doesn't work' rows for sliding, locking, an early click and a wrong strip count.",
+  "Help rows are physically right: pressing down raises the grip; the wheel locks when it is rolled backwards; a flatter handle moves the click earlier, away from a false click just after the start (expected.md, lean 55 against 80 degrees).",
+  "Arrows and pictures: seen from the numbers side the wheel rolls right and turns clockwise, and all curved arrows agree (pages 1, 4, 5, 6). Numbers 1 to 9 reach the floor in rising order. Page 5 step 6 shows the arrow just short of straight down at the click, then straight down at the tape.",
+  "Page 6 answer picture: 3 strips and a bit drawn to scale (about 3.14 wheel widths). Why-it-works picture: half a turn, arrow up, number 5 at the floor, laid-down part about 1.55 wheel widths (true value 1.57), the part not yet laid on the leading side: correct.",
+  "Not a 5 because of the small wording and picture points listed in non_blocking. Card rules applied: premise.md (old story version) was read and lowers nothing; no Try This Too link is required."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+4/story.md, page 6, 9-12: 'The exact number is about 3.14' contradicts itself (exact / about). Change to 'The number is always the same: about 3.14.'",
+  "content/MS+4/story.md, page 5, 'Hard to hear? Count each time the big arrow points down.' The arrow also points down at the start, so a child can count one too many. Change to 'Count each time the big arrow points down again. The start does not count.'",
+  "content/MS+4/illustrations/guess-c.svg, page 4: the dashed arrow for 'more than 3' ends about 2 wheel widths from the start line, as long as picture B. Let it run off the frame edge, or draw the wheel smaller so that the arrow is over 3 widths long."
+ ],
+ "judged_hash": "f2c76b0d0d028d764b6683656e3e58d6d7f271fe2bfb8325316cac4b9c9d1017",
+ "confidence": "high"}

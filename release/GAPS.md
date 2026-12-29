@@ -56,6 +56,21 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   one close-up shows its loop edge-on; MS+3, a family that has cut 40 cm
   from its 60 cm of string needs a new piece when the paper reaches into the pot (have 1 m ready), and it needs a syringe or
   another way to measure 40 ml; FL+3, the title is close to its source lesson's title.
+- **Card AC+3** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The effect is a model estimate; a first
+  build must show that at least 4 of 5 whispered words come through the straight string. Notes left open (none blocks;
+  `judges/verdicts/AC+3/round-2/`): page 3 can be read as giving "9 homes in 10" for the thick cup, and it omits the
+  small-room floor length (4 m for a 3 m string); page 5 step 5 does not say what to do if list 3 also fails, or if
+  nothing is heard; the word lists can run out (make ten, not eight); page 6 states the word results as certain and its
+  thick-cup section shows no ribs; no line for a child who cannot sit unaided or finds saying the words hard; the dent's
+  fit and the strong cup's 1.2 mm floor lack a stated reason in `experiments/AC+3/cad/print_notes.md`.
+- **Card MS+4** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The click and the rolling are model
+  estimates; a first build must show that the wheel clicks once a turn and rolls without skidding, and that one turn is
+  about 50 cm. Notes left open (none blocks; `judges/verdicts/MS+4/round-2/`): the arrow is hard to see if the handle is
+  held at the right of the body, and "count each time the arrow points down" can count the start; page 2 does not say
+  what to do if the printed wheel lifts at its edge; page 5 does not point to the help for sliding or locking on page 6;
+  page 6 says "exact" and "about" of the same number, and its writing blanks are small; the scissors come back for the
+  floor tape unless it is cut beforehand; the wheel can rub the fork lightly, and no remedy is named for a tight or loose
+  bore; small drawing and wording points in the other rows.
 - **The other 58 prepared Optional episodes:** their specs were written before any CAD existed. The triage
   (`experiments/OPTIONAL_TRIAGE.md`) says which to build, simplify, merge or hold. Eleven of the 13 that were known to reuse
   Core parts name wrong sizes, so check the real CAD first (`experiments/CARD_A_BRIEF.md`).

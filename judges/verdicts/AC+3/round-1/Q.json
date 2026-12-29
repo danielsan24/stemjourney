@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "AC+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/AC+3/cad/out/preview/cup_thin.png, experiments/AC+3/cad/out/preview/cup_thick.png, dist/preview/AC+3/page-1.png, dist/preview/AC+3/page-2.png, dist/preview/AC+3/page-3.png, dist/preview/AC+3/page-4.png, dist/preview/AC+3/page-5.png, dist/preview/AC+3/page-6.png; also crops of the built PDF for the hero, parts, steps 1-4, steps 6-8 and the page 6 figures.",
+  "Q5.1 count and shape: page-1.png parts box shows 2 thin cups, 1 thick cup and the knotted string; this matches spec.md section 5, cad/parts.json (qty 2 and 1) and the text list. Against cup_thin.png and cup_thick.png: same wide low cup (60 x 30 mm), slot end, dent and raised middle on the thin cup; the thick cup has its ribs (two in front, two at the sides, as the CAD gives from this side).",
+  "Q5.1 per step: page-4.png step 1 has the chip '2 x thin cup'; page-6.png '9-12: go further' has the chip '1 x thick cup'. No part is invented, none is left out.",
+  "Q5.2 labels: page-1.png close-up 'round hole', 'slot' and 'string', and page-2.png 'Test fit' '1 round hole', '2 slot', '3 middle', all end on the real keyhole seen in cup_thin.png (HOLE_D 8, HOLE_Y -10, SLOT_W 2). page-4.png step 2 'knot, inside the cup' ends on the knot at the dent. page-6.png 'thin floor' and 'thick floor' end on the 0.8 mm and 3 mm floors in the cut view.",
+  "Q5.3 orientation and order: page-4.png steps 1-2 show the knot going in from outside through the round hole at the top, then down the slot to the middle, as print_notes.md 'Assembly geometry' 1-2 and place_cup() require. Rims face the children and floors face each other on pages 1, 4, 5 and 6; the use pose is not confused with the print pose (standing on the floor). Steps 3, 4, 6, 7 and 8 show the string on the floor or straight as the text says, and the scoot arrows point the right way.",
+  "Q5.4: judged on the A4 page images; keyhole, knot and ribs can be read at that size. The cups in the scenes of steps 3-8 are tiny because they are at the children's scale; steps 1-2 show the detail large.",
+  "Q5.5: content/AC+3/illustrations/make_figs.py draws the cups in the step and close-up figures from the CAD solids in cad/ac_plus_3.py, so proportions follow the CAD. design/style/assets.svg holds no cup drawing that could disagree.",
+  "Why not 5: the page 6 thick-cup figure is a cut view in which the ribs, the thick cup's outside mark, cannot be seen, and no text on the card names them. The parts picture on page 1 does show them, so the 9-12 step can be done."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+3/illustrations/make_figs.py thick() (page 6, 9-12): add a small outside view of the thick cup with a rib labelled 'rib', or name the ribs in story.md ('the thick cup, with ribs outside'). All cups may be printed in one colour, and the cut view hides the ribs.",
+  "content/AC+3/illustrations/make_figs.py step2() (page 4): the string runs behind the label 'knot, inside the cup' and close under the round close-up; move the label off the string. Label the dent in the close-up, since the step text names it."
+ ],
+ "judged_hash": "ce5984c5300b94dcf5e073394ddce402a5818ffb4897742789466a1d4dc70f91",
+ "pages_viewed": [
+  "dist/preview/AC+3/page-1.png",
+  "dist/preview/AC+3/page-2.png",
+  "dist/preview/AC+3/page-3.png",
+  "dist/preview/AC+3/page-4.png",
+  "dist/preview/AC+3/page-5.png",
+  "dist/preview/AC+3/page-6.png"
+ ],
+ "confidence": "high"
+}

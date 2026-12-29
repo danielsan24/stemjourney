@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "MS+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/MS+4/cad/out/preview/wheel.png, experiments/MS+4/cad/out/preview/fork.png, experiments/MS+4/cad/out/preview/pin.png, dist/preview/MS+4/page-1.png, dist/preview/MS+4/page-2.png, dist/preview/MS+4/page-3.png, dist/preview/MS+4/page-4.png, dist/preview/MS+4/page-5.png, dist/preview/MS+4/page-6.png. Scored on the page PNGs; crops of the built PDF at 200 to 300 dpi were used only to check fine detail.",
+  "Q5.1 page-1.png, parts picture against wheel.png, fork.png, pin.png: wheel x1, fork x1, pin x1, the same as parts.json and spec.md section 8. Wheel: closed disc, five ribs, hub, ring ramp with one step, big arrow, numbers 1 to 9, curved arrow. Fork: two arms with end pads, leaf with nub beside the left arm, cut-corner stub. Pin: D-shaped head, split tail with bulge. Nothing is mirrored. Step 1 chips say 1 x wheel, 1 x fork and step 2 says 1 x pin (page-4.png).",
+  "Q5.2 page-1.png, page-2.png, page-3.png: stub, leaf, arrow, pin, numbers and split tail sit on real features (features.json names spigot, leaf, start arrow, split tail). In the handle drawing on page-2.png the leaf lies next to the upper arm with its nub towards the wheel gap, as in fork.png top view; the 10 cm overlap is drawn from the second sheet's start to the first sheet's end.",
+  "Q5.3 page-4.png step 1: the fork, leaf on the number side, slides over the upright wheel along the handle's direction, and the round picture shows the leaf bent to its own arm; this agrees with the CAD, where the 7 mm rim has to pass the nub. Step 2: the pin enters from the leaf arm, and the 'other side' picture shows the split tail and bulge behind the plain arm. The pin comes after the wheel, the only feasible order. Steps 3 and 4: the finished wheel is turned clockwise, then stands with the arrow on the tape.",
+  "page-5.png step 6: at the click the arrow is still before straight down, on the front side, then straight down on the new tape; this agrees with the CAD (35 mm early at a lean of 55 degrees). Steps 8 and 9 keep the leaf arm and the numbers on the walker's right.",
+  "page-6.png: three strips and a small rest between the tapes are in true proportion (159 mm each, rest 22.5 mm). At half a turn the arrow is up and numbers 6 to 9 are on the front half, the correct side for this wheel. The string lies on the edge and the 'across' line goes through the middle.",
+  "page-3.png, clean-up: finger and thumb press the two halves of the tail across the slit, the direction in which the tail closes.",
+  "Q5.5: design/style/assets.svg holds no part of this card; the figures are drawn from the CAD solids by content/MS+4/illustrations/make_figs.py, so a CAD change reaches them by redrawing.",
+  "4 and not 5: every 5 criterion is met, with small drawing polish left (non_blocking)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+4/illustrations/make_figs.py step_2 (page 4, step 2): the push arrow lies below the pin and its tip ends on the ramp ring, beside the arm; move it onto the pin's line so that it points at the hole.",
+  "make_figs.py step_2 (page 4, step 2): only one of the child's hands is drawn although spec.md section 5 has the child hold the edge with both; add the left hand if there is room beside the grown-up's hand.",
+  "make_figs.py adult_handle (page 2, upper drawing): the tape on the arms is seen edge-on and reads as a thick black line; give it the light blue used for the tape elsewhere.",
+  "make_figs.py pi (page 6): the right half of the 'across' line lies on a rib and looks thicker than the left half; turn the wheel a little or draw the line with a white edge."
+ ],
+ "judged_hash": "f2c76b0d0d028d764b6683656e3e58d6d7f271fe2bfb8325316cac4b9c9d1017",
+ "pages_viewed": [
+  "dist/preview/MS+4/page-1.png",
+  "dist/preview/MS+4/page-2.png",
+  "dist/preview/MS+4/page-3.png",
+  "dist/preview/MS+4/page-4.png",
+  "dist/preview/MS+4/page-5.png",
+  "dist/preview/MS+4/page-6.png"
+ ],
+ "confidence": "high"
+}

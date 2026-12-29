@@ -1,0 +1,38 @@
+{
+ "judge": "R",
+ "item": "MS+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/MS+5/page-1.png, dist/preview/MS+5/page-2.png, dist/preview/MS+5/page-3.png, dist/preview/MS+5/page-4.png, dist/preview/MS+5/page-5.png, dist/preview/MS+5/page-6.png; also greyscale copies of all six pages (scratch/judge-r-MS5/).",
+  "R5.1 met: check_pdf reports min_text_pt 11.0; PDF spans on pages 1-6 are 11.0-11.5 pt for body text (only the page number is 9 pt); figure labels are 3.9 mm (11 pt); page margins 14 mm in templates/booklet-a4.css.",
+  "R5.2 met: in greyscale every instruction survives. Tapes carry the letters A/B/C, the sun picture (page 3) has tick/cross plus words, the 45 line is longer and thicker and is named, the string and both '1 string' lengths are labelled, and page 6 'as far along / as up / + eye height' are written beside their lines.",
+  "R5.3 met: left-aligned ragged-right sans-serif, line spacing 1.4 (1.3 only in the three short guess captions, page 4), no italic or all-caps paragraphs, dark text on plain pale panels.",
+  "R5.4: band is 9-12 only, so the 6-8 anchor does not bite; the grown-up does the knots, cutting, tapes and string reading. But page 4 step 2 (story.md step 2) orders 'Hold the grip in your left hand' with no alternative, while spec.md section 5 says 'one or two hands, left or right'. Nothing is offered to a child who cannot hold the gauge up and still in the left hand. The rubric's band note asks for alternatives at 9-12 too.",
+  "R5.5 not met, R3.2 applies: steps 6-8 (page 5) need a 4-10 m tree on flat open ground with room to walk back as far as it is tall, on a dry, calm day with the sun on the right side. No garden or car is assumed, but the only fallbacks printed are another tree, side, time or day (pages 3, 5, 6). The wall part (page 4) works indoors and answers the page 1 question, yet no page says that it is enough by itself or gives an indoor version of the height measurement: a weak indoor alternative.",
+  "Step 8 (page 5) and the sum on page 6 can only be done by walking heel to toe; no other way to measure is given for a child who uses a wheelchair or walks unsteadily.",
+  "R5.6: the child and grown-up have different skin tones and share the work (pages 2-4), with no stereotyped or token use of disability. The same single child is drawn throughout, which is acceptable on a card without characters.",
+  "No purchase beyond ordinary household items; plain English without idioms.",
+  "Scoring: the lowest criterion reached is R3.2 (score 3). The missing indoor route is not polish: a family without a suitable tree would notice it."
+ ],
+ "blocking_fixes": [
+  "content/MS+5/story.md, page 5 (after step 8 or beside the 'You cannot find the treetop?' lines): add an indoor alternative for steps 6-8, e.g. '**No tree, or not the right weather?** Stay at the wall. Put the pencil where you stood at 45, count your shoes to the wall and add your eye height: that is how high the high tape is.' Also say on page 1, in 'What you need' at the tree or 'The day', that the wall part works alone indoors.",
+  "content/MS+5/story.md, page 4 step 2: replace 'Hold the grip in your left hand.' with wording that allows the choice in spec.md section 5, e.g. 'Hold the grip with one hand or both, whichever is steadier.', and keep the fingers clear of the string. Add an easier way for a child who cannot hold it up: the grown-up holds the grip while the child looks and says when the target is in the window.",
+  "content/MS+5/story.md, page 5 step 8: add an alternative to walking heel to toe, e.g. 'Or the grown-up walks and you count: then measure the grown-up's shoe.'"
+ ],
+ "non_blocking": [
+  "Page 4 step 1 and the zero help say 'Stand straight': add 'or sit, but stay at the same height all the time', so a seated child can take part (eye height is measured per child, so the method still works).",
+  "Page 4: the three guess captions have line spacing 1.3 (style block .guess3 p); 1.4 would match the rest of the page.",
+  "Page 6: the 'go further' safety paragraph is one dense block; split it into two paragraphs at 'Stop, then look.' as on page 5, without changing a word."
+ ],
+ "judged_hash": "5584c97ba5dcc22dc155194592a9d0720fc239dd6898b32a01b4edccb5629038",
+ "pages_viewed": [
+  "dist/preview/MS+5/page-1.png",
+  "dist/preview/MS+5/page-2.png",
+  "dist/preview/MS+5/page-3.png",
+  "dist/preview/MS+5/page-4.png",
+  "dist/preview/MS+5/page-5.png",
+  "dist/preview/MS+5/page-6.png"
+ ],
+ "confidence": "med"
+}

@@ -1,0 +1,23 @@
+{
+ "judge": "A",
+ "item": "MA+1",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "A5.1: make cad and make cad-check EP=MA+1 both run; parametric source cad/ma_plus_1.py; .stl and .3mf present for square_box, pyramid, round_box, cone. Own trimesh load of all 8 files: watertight, 1 body, boxes 52.6 x 52.6 x 49.2 mm, cups 61 x 61 x 49.2 mm.",
+  "cad-check: every part ok=True, no problems, no bridges, no overhang islands; cup slope 27.5 degrees (cad/assembly_checks.json). Boxes print floor down, cups mouth down, tip up: no supports, no brim.",
+  "A5.3: minimum measured wall 1.2 mm (box floor), 1.39 mm (cups); own sections give 1.30 mm box walls at z 20, 47 and 48.5 mm. No part is load-bearing (at most about 172 g of salt), so the 1.2 mm limit applies. Envelope 170 mm met.",
+  "Caps: volume model 62.7 g / 1.92 h (recomputed by cad-check); print_notes.md and spec section 7 record a slicer estimate of 59.6 g / 2.0 h. Both are under the 72 g / 3.6 h target, so no shrink pass is due.",
+  "A5.2: the only fits are two cups resting by their own slopes in the other pair's box; named parameters MOUTH, CUP_WALL, TIP, HEIGHT, LEDGE_CLEAR_MIN, TIP_CLEAR_MIN. The slope is self-adjusting: at +/-0.15 mm on both parts the cone rim stands 2.83 to 3.45 mm above the stand and its tip 1.63 to 2.25 mm above the floor; asserted in the source. No bought object goes in a bore. print_notes.md 'Fits' names the fit coupon and says why it is not needed.",
+  "Compatibility: print_notes.md names the exact stock PLA profile for A1, P2S, A1 mini, Prusa CORE One+ and Creality K3; all match print/compatibility.md, which records bed and profile source. The notes state that the Prusa and Creality profiles were not sliced for this card and that nothing has been printed.",
+  "A1 mini: native fit; one plate in cad/out/bed_180mm/ (the tool's current name for the a1mini folder), 4 objects, extents 178.2 x 119.6 x 49.2 mm, detection corner empty.",
+  "A5.4 does not apply: ordinary PLA only.",
+  "Images viewed: cad/out/preview/square_box.png, round_box.png, pyramid.png, cone.png and cad/out/bed_180mm/plate_1.svg (rasterised)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "print/a1mini.md, bought-object table, three MA+1 rows: still describe the old plan (yoghurt pot, 3 mm rim, tall-thin pyramid, cone 56 x 50). Replace with one row: no bought object; each cup rests in the other pair's box."
+ ],
+ "judged_hash": "54a8271f8a9a4f387fc74142435ed8ec1733c6cc8f43373ef35102ad9b714b50",
+ "confidence": "high"
+}

@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "MS+4",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Sources: experiments/MS+4/spec.md section 11 names the only source, CAND-474 (trundle wheel, commercial product page) with its URL, treats it as all rights reserved, read for understanding only, 'no geometry, text, picture or number copied'. research/url_ledger.csv line 795 has the same URL (status 200, read). Nothing is adapted, so no attribution line or NOTICE.md row is due (L1, L2, L3, L11). The source page itself was not re-opened by this judge.",
+  "Geometry: experiments/MS+4/cad/ms_plus_4.py header says 'Original design, Apache-2.0 (The StemJourney contributors). No outside geometry'; the pin follows the project's own MC-1 pin. cad/print_notes.md 'Licence' covers all three parts. The build123d source sits with the meshes in cad/out (wheel, fork, pin as .stl and .3mf) (L9).",
+  "Viewed cad/out/preview/wheel.png, fork.png and pin.png (in one combined sheet): plain functional parts with arrow and numbers only, no logo or brand mark.",
+  "Viewed all 6 pages of dist/pdf-a4/MS+4.pdf as images: generic parts, hands and two generic people; no outside character, brand, logo or instruction panel seen. Their pictures come from the project's CAD by content/MS+4/illustrations/make_figs.py; a search of the SVGs found no embedded image and no remote link apart from the SVG namespace (L7).",
+  "Trademarks: the only product name in the card is 'A1 mini', a compatibility mention in the Grown-up print box on page 2. Bambu Lab, Prusa and Creality appear only in cad/print_notes.md (compatibility), check_mesh.json and plates.json (URL). None in the title, figures or file names; no endorsement implied (L5, L6).",
+  "Search of experiments/MS+4 and content/MS+4 for 'quarantine' found nothing (L4).",
+  "design/STORY_BIBLE.md section 8: every row DISTINCT, with dated provenance in 8.1. The card has no named characters (L8).",
+  "LICENSE is Apache-2.0 and NOTICE.md exists; the repository run itself is not part of this verdict (L10).",
+  "Read outside the input list: the 'Cards' section of judges/JUDGES.md and the CAND-474 row of research/candidates.jsonl (id, name, URL, 'commercial product page'). No other verdict was read."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "research/url_ledger.csv: line 795 records the 2026-10-26 read of the CAND-474 page; spec.md section 11 cites a read on 2026-12-29 for the 'All rights reserved' footer. Add a ledger row for that later read."
+ ],
+ "judged_hash": "f2c76b0d0d028d764b6683656e3e58d6d7f271fe2bfb8325316cac4b9c9d1017",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

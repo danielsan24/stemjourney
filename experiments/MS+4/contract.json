@@ -1,0 +1,638 @@
+{
+ "item": "MS+4",
+ "title": "The Clicking Measuring Wheel",
+ "station": null,
+ "concept": "In one turn a wheel rolls its whole edge along the floor once, so it always moves on by the same length. Counting turns measures a distance.",
+ "variable": "how far the wheel rolls: first one turn, then a whole path; the wheel stays the same",
+ "explorers_question": "How far does the wheel roll in one whole turn?",
+ "answer": {
+  "statement": "One turn moves the wheel on by the length of its edge: a bit more than 3 wheel strips, about 50 cm. So 2 clicks are about 1 metre.",
+  "tokens": [
+   "(?i)\\ba bit more than (3|three)\\b",
+   "(?i)\\b50 ?cm\\b",
+   "(?i)\\bhalf a met(re|er)\\b",
+   "(?i)\\b2 clicks (are|make|=)"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\blength of its edge\\b",
+   "(?i)\\bwhole edge\\b",
+   "(?i)\\bcircumference\\b",
+   "(?i)\\bpi\\b|π"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the wheel on the start line, the wheel strip, a second tape on the floor drawn off to the side or cut by the picture's edge; never three strips in a row, never a length in cm between the two tapes"
+ },
+ "guesses": [
+  {
+   "guess": "1 strip: as far as the wheel is tall.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)\\b1 strip"
+  },
+  {
+   "guess": "2 strips: down one side and up the other.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)\\b2 strips"
+  },
+  {
+   "guess": "More than 3 strips: it looks like a long way.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)\\bmore than 3 strips"
+  }
+ ],
+ "parts": [
+  {
+   "id": "wheel",
+   "name": "wheel",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "wheel",
+   "reused_from": null
+  },
+  {
+   "id": "fork",
+   "name": "fork",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "fork's arms and leaf",
+   "reused_from": null
+  },
+  {
+   "id": "pin",
+   "name": "pin",
+   "qty": 1,
+   "role": "pin",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pin's tail",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "thin card",
+    "qty": "2 sheets of A4 (3 for a child taller than about 130 cm), as thick as a greeting card, 160 to 220 g/m²"
+   },
+   {
+    "item": "tape",
+    "qty": "1 roll"
+   },
+   {
+    "item": "paper",
+    "qty": "1 sheet, for the wheel strip and notes"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, grown-up only"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "clear floor",
+    "qty": "a flat, dry path at least 3 m long: hard floor, thin carpet or smooth paving"
+   }
+  ],
+  "nice": [
+   {
+    "item": "marker",
+    "why": "dark; the raised arrow and numbers print in the wheel's own colour and are easier to see when marked"
+   },
+   {
+    "item": "ruler",
+    "why": "9-12: measure across round things"
+   },
+   {
+    "item": "string",
+    "why": "1 m, cut by the grown-up beforehand; 9-12: goes round the wheel's edge and round things up to about 30 cm across"
+   },
+   {
+    "item": "round things",
+    "why": "9-12: a plate, a pot or a lid, at least 10 cm and up to about 30 cm across, unbreakable"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "one_click_cm",
+   "what": "distance rolled in one turn",
+   "unit": "cm",
+   "planned": 50,
+   "tolerance": 0,
+   "booklet_regex": "(?i)about (\\d+) cm in one turn",
+   "page": 6
+  },
+  {
+   "id": "wheel_height_cm",
+   "what": "length of the wheel strip",
+   "unit": "cm",
+   "planned": 16,
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)as the wheel is tall \\(about (\\d+) cm\\)",
+   "page": 2
+  },
+  {
+   "id": "mark_step_cm",
+   "what": "one number on the wheel, 9-12",
+   "unit": "cm",
+   "planned": 5,
+   "tolerance": 0,
+   "booklet_regex": "(?i)each number is (\\d+) cm",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "skids",
+   "symptom": "the wheel slides instead of turning",
+   "recovery": "press down a little and walk slowly; choose a rougher floor than polished tiles",
+   "fix_regex": "(?i)slides instead of turning[\\s\\S]{0,120}press down a little"
+  },
+  {
+   "id": "locked",
+   "symptom": "the wheel locks at once",
+   "recovery": "you are pushing it the wrong way: turn round, so the numbers are on your right",
+   "fix_regex": "(?i)locks[\\s\\S]{0,120}numbers are on your right"
+  },
+  {
+   "id": "no_click",
+   "symptom": "no click at all",
+   "recovery": "the wheel must turn; listen close by in a quiet room; the grown-up peels strings off the leaf and the ramp, the leaf must spring back; if it is cracked or stays bent, stop: a new fork before the next session",
+   "fix_regex": "(?i)no click at all[\\s\\S]{0,60}is the wheel turning[\\s\\S]{0,200}must spring back[\\s\\S]{0,60}new fork"
+  },
+  {
+   "id": "wheel_reversed",
+   "symptom": "the wheel will not go into the fork (it is the wrong way round, or the leaf is in the way)",
+   "recovery": "do not force it: the grown-up turns the numbers towards the leaf and presses the leaf to its arm",
+   "fix_regex": "(?i)the wheel or the pin won.t go in\\?\\**\\s*do not force it[\\s\\S]{0,40}numbers towards the leaf, presses the leaf to its arm"
+  },
+  {
+   "id": "strip_count",
+   "symptom": "not a bit more than 3 strips",
+   "recovery": "roll on after the click until the arrow points straight down; lay the strips end to end, with no gaps, and try again",
+   "fix_regex": "(?i)not a bit more than 3 strips[\\s\\S]{0,120}points straight down[\\s\\S]{0,60}no gaps"
+  },
+  {
+   "id": "click_at_start",
+   "symptom": "a click right after the start",
+   "recovery": "the handle was too steep or the arrow not quite down: hold the handle flatter and set the arrow again",
+   "fix_regex": "(?i)right after the start[\\s\\S]{0,160}set the arrow again"
+  },
+  {
+   "id": "two_counts",
+   "symptom": "two counts differ by more than 1",
+   "recovery": "start with the arrow down on the line, walk straight, nobody else counts aloud",
+   "fix_regex": "(?i)differ by more than 1[\\s\\S]{0,120}arrow down on the line"
+  },
+  {
+   "id": "pin_tight",
+   "symptom": "the pin will not go in, or will not come out",
+   "recovery": "do not force it: the grown-up peels off strings and lips; to take it out, pinch both halves of the tail",
+   "fix_regex": "(?i)the pin won.t go in[\\s\\S]{0,180}peels off strings and lips[\\s\\S]{0,60}pinch both halves"
+  },
+  {
+   "id": "handle_soft",
+   "symptom": "the handle bends or slips",
+   "recovery": "stop: the grown-up tapes the joint again all round, or rolls one more sheet over it",
+   "fix_regex": "(?i)handle bends or slips[\\s\\S]{0,140}joint again all round"
+  },
+  {
+   "id": "rubs",
+   "symptom": "the wheel rubs on the fork",
+   "recovery": "a little is normal: hold the handle straight up from the wheel, not tipped to one side",
+   "fix_regex": "(?i)rubs on the fork[\\s\\S]{0,140}not tipped to one side"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from station 1 is needed: print these three.",
+   "regex": "(?i)no part from station 1 is needed",
+   "why": "P: families without MS-1"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. Leave all three parts as they lie in the download.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,120}no supports",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any first-layer lip, above all round the wheel's edge and in the holes.",
+   "regex": "(?i)peel off loose strings and any first-layer lip",
+   "why": "K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: the pin slides through the wheel and turns easily. Put the wheel into the fork with the numbers towards the leaf (the thin springy strip) and push the pin through until its tail clicks. Lift the wheel and turn it the way of its curved arrow: it clicks once in every turn. No click? Peel strings off the leaf and the ramp; the leaf must spring back. If it is cracked or stays bent, print a new fork. To take the pin out, pinch its split tail and push.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,60}turns easily[\\s\\S]{0,200}until its tail clicks[\\s\\S]{0,140}once in every turn[\\s\\S]{0,220}pinch its split tail and push",
+   "why": "K, N: one test per fit"
+  },
+  {
+   "id": "make_handle",
+   "page": 2,
+   "text": "Make the handle the day before. Roll a sheet of thin A4 card the long way round the fork's stub, tight, up to the fork: a tube about 30 cm long. Tape it along its whole length and tape its end firmly to both arms of the fork, clear of the wheel and the leaf. Roll the second sheet round the first, 10 cm over it, and tape the joint all round. Child taller than about 130 cm? Add a third sheet the same way.",
+   "regex": "(?i)make the handle the day before[\\s\\S]{0,260}both arms of the fork[\\s\\S]{0,160}10 cm over it, and tape the joint all round",
+   "why": "K"
+  },
+  {
+   "id": "handle_end",
+   "page": 2,
+   "text": "Fold the top end of the tube in and tape it over: it must be soft and blunt. Pull and bend the handle gently: nothing slips.",
+   "regex": "(?i)tape it over: it must be soft and blunt[\\s\\S]{0,60}nothing slips",
+   "why": "F: blunt end; the untested joint is checked the day before"
+  },
+  {
+   "id": "make_strip",
+   "page": 2,
+   "text": "Cut the wheel strip: a strip of paper exactly as long as the wheel is tall (about 16 cm). Only the grown-up uses the scissors; put them away before the child joins.",
+   "regex": "(?i)exactly as long as the wheel is tall[\\s\\S]{0,60}only the grown-up uses the scissors; put them away before the child joins",
+   "why": "F14, K"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Choose the path: flat, dry and clear, at least 3 m long, indoors or in a closed courtyard. Never on or beside a road, near stairs, a kerb or water, and never on wet ground: it is slippery. No polished tiles: the wheel slides on them.",
+   "regex": "(?i)flat, dry and clear, at least 3 m long[\\s\\S]{0,60}never on or beside a road, near stairs, a kerb or water, and never on wet ground: it is slippery[\\s\\S]{0,20}no polished tiles",
+   "why": "F: falls, traffic"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)stay with the child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the handle, the scissors, the path, the pin, walking beside the child. The child does: holding the wheel's edge while you fit the fork and the pin, setting the arrow, guessing, rolling, counting, measuring.",
+   "regex": "(?i)you do:[\\s\\S]{0,160}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "walk",
+   "page": 3,
+   "text": "Walk, never run. Both hands hold the handle's top end, beside the body and never in front of the tummy or the face. Look where you are going: the grown-up watches the path.",
+   "regex": "(?i)walk, never run[\\s\\S]{0,100}never in front of the tummy or the face[\\s\\S]{0,100}grown-up watches the path",
+   "why": "F: trip, handle end when the wheel stops"
+  },
+  {
+   "id": "fingers",
+   "page": 3,
+   "text": "Pinch points: while the wheel turns, fingers stay off the wheel, the leaf and the fork.",
+   "regex": "(?i)pinch points: while the wheel turns, fingers stay off the wheel, the leaf and the fork",
+   "why": "F12"
+  },
+  {
+   "id": "not_a_toy",
+   "page": 3,
+   "text": "The wheel is for measuring floors: nobody swings it, throws it, leans on it or points the handle at anyone.",
+   "regex": "(?i)nobody swings it, throws it, leans on it or points the handle at anyone",
+   "why": "F"
+  },
+  {
+   "id": "forwards",
+   "page": 3,
+   "text": "It rolls forwards only. Never drag it backwards: lift it.",
+   "regex": "(?i)rolls forwards only\\.\\**\\s*never drag it backwards: lift it",
+   "why": "K, F: the leaf could crack"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the fork's arms and leaf, the wheel, the pin's tail and the taped handle.",
+   "regex": "(?i)before every session(?=[^.]*arms)(?=[^.]*leaf)(?=[^.]*wheel)(?=[^.]*pin)(?=[^.]*handle)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the wheel, an arm of the fork, the leaf or the pin cracks, the pin comes loose, the handle slips or bends, or the ground gets wet.",
+   "regex": "(?i)stop if(?=[^.]*wheel)(?=[^.]*arm)(?=[^.]*leaf)(?=[^.]*pin)(?=[^.]*handle)(?=[^.]*wet)",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)put broken bits in the bin straight away",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the pin, the tape and broken bits out of reach: small children can choke on them. Keep the string away from them too: it can go round a neck.",
+   "regex": "(?i)under 3 in the house: keep the pin, the tape and broken bits out of reach[\\s\\S]{0,60}keep the string away from them too",
+   "why": "F13"
+  },
+  {
+   "id": "smallest",
+   "page": 3,
+   "text": "Nothing smaller than 30 mm is used: no coins, beads or marbles as markers. Mark the floor with tape.",
+   "regex": "(?i)nothing smaller than 30 mm is used: no coins, beads or marbles",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (estimate): one click in every turn, about 2 to 5 cm before the arrow points down again. Two counts of the same path agree, or differ by 1.",
+   "regex": "(?i)about 2 to 5 cm before the arrow points down again[\\s\\S]{0,60}differ by 1",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: peel all tape off the floor: it can trip people. Pinch the pin's tail, take the wheel out and put the pin back in the fork, so it is not lost and the leaf rests. Keep the parts in a bag, out of reach of children under 3; recycle the card and paper.",
+   "regex": "(?i)clean up:[\\s\\S]{0,20}tape off the floor[\\s\\S]{0,160}leaf rests[\\s\\S]{0,80}out of reach",
+   "why": "F17, K: the leaf keeps its spring"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Where was the arrow when you started?\" \"What did the wheel do when it clicked?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_fingers",
+   "page": 4,
+   "text": "Pinch points: while the wheel turns, fingers stay off the wheel, the leaf and the fork.",
+   "regex": "(?i)pinch points: while the wheel turns, fingers stay off the wheel, the leaf and the fork",
+   "why": "F12, at step 3"
+  },
+  {
+   "id": "step_forwards",
+   "page": 4,
+   "text": "It rolls forwards only. Never drag it backwards: lift it.",
+   "regex": "(?i)rolls forwards only\\.\\**\\s*never drag it backwards: lift it",
+   "why": "K, F, before the first roll"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first: how many wheel strips long is one turn? Put tape on the floor where you think the turn ends.",
+   "regex": "(?i)guess[\\s\\S]{0,140}tape on the floor where you think",
+   "why": "G"
+  },
+  {
+   "id": "step_walk",
+   "page": 5,
+   "text": "Walk, never run. Both hands hold the handle's top end, beside the body and never in front of the tummy or the face. Look where you are going: the grown-up watches the path.",
+   "regex": "(?i)walk, never run[\\s\\S]{0,100}never in front of the tummy or the face[\\s\\S]{0,100}grown-up watches the path",
+   "why": "F, at the rolling steps"
+  },
+  {
+   "id": "step_roll_on",
+   "page": 5,
+   "text": "Roll slowly. Click! Roll on a little, until the arrow points straight down again. Stop.",
+   "regex": "(?i)click![\\s\\S]{0,40}until the arrow points straight down again",
+   "why": "K: the click comes a little early"
+  },
+  {
+   "id": "step_path",
+   "page": 5,
+   "text": "The path is flat, dry and clear, never on or beside a road, near stairs, a kerb or water.",
+   "regex": "(?i)flat, dry and clear, never on or beside a road, near stairs, a kerb or water",
+   "why": "F, at the long path"
+  },
+  {
+   "id": "step_tape",
+   "page": 5,
+   "text": "Finished? Peel all tape off the floor: it can trip people.",
+   "regex": "(?i)peel all tape off the floor: it can trip people",
+   "why": "F, after the last step"
+  },
+  {
+   "id": "step_one_hand",
+   "page": 4,
+   "text": "Only in step 3, one flat hand turns it by its front edge, away from the leaf and the fork.",
+   "regex": "(?i)one flat hand turns it by its front edge, away from the leaf and the fork",
+   "why": "F12"
+  },
+  {
+   "id": "count_without_sound",
+   "page": 5,
+   "text": "Hard to hear? Count each time the big arrow points down.",
+   "regex": "(?i)hard to hear\\?\\**\\s*count each time the big arrow points down",
+   "why": "R"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "leaf": [
+   "tongue",
+   "blade"
+  ],
+  "fork": [
+   "bracket"
+  ],
+  "wheel strip": [
+   "ribbon"
+  ],
+  "handle": [
+   "pole"
+  ],
+  "click": [
+   "tick"
+  ],
+  "edge": [
+   "rim"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any first-layer lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "handle",
+   "when": "the day before",
+   "regex": "(?i)make the handle the day before"
+  },
+  {
+   "id": "handle_pull",
+   "when": "the day before",
+   "regex": "(?i)nothing slips"
+  },
+  {
+   "id": "strip",
+   "when": "before the child joins",
+   "regex": "(?i)exactly as long as the wheel is tall"
+  },
+  {
+   "id": "path",
+   "when": "before the child joins",
+   "regex": "(?i)at least 3 m long"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:[\\s\\S]{0,20}tape off the floor"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why",
+   "text": "In one turn the wheel lays its whole edge on the floor once, like a tape. So, if it does not slide, it moves on by the length of its edge, every time.",
+   "true_for": [
+    "rolling without skidding"
+   ],
+   "false_for": [
+    "skidding"
+   ]
+  },
+  {
+   "id": "three",
+   "text": "The edge of every circle is a bit more than 3 times as long as the circle is wide.",
+   "true_for": [
+    "every circle"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "metre",
+   "text": "One turn is about 50 cm, so 2 clicks make about 1 metre.",
+   "true_for": [
+    "this wheel"
+   ],
+   "false_for": [
+    "a wheel of another size"
+   ]
+  },
+  {
+   "id": "pi_912",
+   "text": "Measure round a circle and divide by its width: you get about 3.14, whatever its size (a child's reading: between about 3 and 3.3). This number is called pi (π).",
+   "true_for": [
+    "every circle, within a child's reading error"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "path",
+   "text": "The wheel measures the way it rolled, bends and bumps too: walk straight.",
+   "true_for": [
+    "always"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "marks_912",
+   "text": "Each number is 5 cm: 7 clicks and the number 4 at the floor are 3.5 m + 20 cm = 3.7 m.",
+   "true_for": [
+    "this wheel, arrow down at the start"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4 steps 1 and 2",
+   "part": "leaf, bent while the wheel goes in",
+   "load_off_by": "grown-up holds the leaf back towards the arm with one finger and pushes the pin with the other hand",
+   "hands_away": "child holds the wheel by its edge, fingers out of the fork",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 6 answer",
+   "text": "a bit more than 3 strips, about 50 cm",
+   "model_output": "edge / height = 3.14; one turn [47.7, 50.1, 52.4] cm (5th, middle, 95th home); 3 whole strips and a bit in 94.2 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 guesses",
+   "text": "1 strip / 2 strips / more than 3",
+   "model_output": "the two wrong guesses are off by 30 and 16 times a child's reading noise",
+   "result": "clear"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "counts agree or differ by 1",
+   "model_output": "same count in 89.1 %, within 1 in 100.0 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "click about 2 to 5 cm early",
+   "model_output": "click_before_arrow_down = 5, 3.5 and 1.4 cm at a lean of 42, 55 and 70 degrees",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 help row 1",
+   "text": "press down a little",
+   "model_output": "rolls without skidding in 99.1 % of homes, in 100 % with 2 N more",
+   "result": "ok"
+  }
+ ]
+}

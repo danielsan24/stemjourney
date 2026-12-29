@@ -9,107 +9,130 @@ branches_from: MS-1
 row: R11
 bands: [6-8, 9-12]
 difficulty: 1
-session_minutes: {6-8: 35, 9-12: 45}
+session_minutes: {6-8: 30, 9-12: 45}
 print_hours: 1.8
-filament_grams: 51
-mass_model: corrected
+filament_grams: 61
 source_candidates: [CAND-474]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
 # MS+4 — The Clicking Measuring Wheel
 
-*Do this one when it is dry and mild enough to walk the courtyard or pavement; in any season it also works along a long corridor or hallway.*
+An activity card (`design/CARD_TEMPLATE.md`), 6 pages, English only. The words to print are in `contract.json`.
 
 ## 1. Concept
-A wheel moves forward exactly one trip round its edge (its circumference) every time it turns once, so counting the turns of a wheel of known size measures distance.
-- **6–8:** Our wheel goes forward 50 cm each time it turns once and clicks, so 2 clicks are 1 metre; counting clicks measures the courtyard better than counting our own different-sized steps.
-- **9–12:** The circumference is π × diameter (3.14 × 159.2 mm ≈ 500 mm), which the child checks with a string round the tread; distance = clicks × 0.5 m, plus the part-turn read from the marks on the wheel's side.
+In one turn a wheel lays its whole edge on the floor once, so it always moves on by the same length. Counting turns measures a distance.
 
-Science note (judge M): the wheel measures the path along the ground, including bumps and curves; it measures the straight distance only if pushed in a straight line on a flat surface. The 0.5 m holds if the wheel rolls without slipping; skidding makes it under-count. The tread ribs are cut into the rim, so the rolling diameter stays 159.2 mm.
+- **Question:** How far does the wheel roll in one whole turn? The child measures with **wheel strips**: paper strips as long as the wheel is tall (159 mm, "about 16 cm").
+- **One thing changes:** how far the wheel rolls, first one turn, then a whole path.
+- **Answer:** a bit more than 3 wheel strips, about 50 cm. So 2 clicks are about 1 metre.
+- **Honest wording:** the wheel measures the way it rolled, bends and bumps too. It counts right only when it rolls without skidding.
 
-## 2. Bands and what differs
+## 2. How it works, and the numbers
+The **wheel** is a closed disc with an edge 500 mm long (Ø 159.15 mm; 500 ÷ 159.15 = 3.14). On its number side a ring ramp rises 4.2 mm in most of a turn and ends in one straight step. The **fork** has a leaf, a thin springy strip of the same piece. Its nub rides up the ramp and drops at the step: the leaf slaps the wheel, once in every turn. The **pin** is the axle. The handle is rolled from card round the fork's spigot (the "stub" on the card).
+
+Model: `model.py`, results `expected.md`. All are **model estimates, not bench-tested**.
+
+| | middle | 5,000 simulated homes, all assumptions varied at once |
+|---|---|---|
+| one turn, start line to the arrow down again | 50 cm | 48 to 52 cm |
+| child counts 3 whole strips and a bit | | 94 % (closer to 3 than to 2: all) |
+| the click comes before the arrow points down | 3.5 cm | 2 to 5 cm |
+| wheel rolls without skidding at the click | | 99 % |
+| slap loud enough (0.3 to 2 mJ assumed) | 3.4 mJ | 100 % |
+| two counts of one path of 3 to 12 m | | the same in 89 %, within 1 click in all |
+
+- **Which clicker?** The prepared design, a loose strip flicked by a peg, both rolls and clicks in 34 % of homes (0.8 mm strip) or 78 % (1.2 mm), and that counts its silent swing as sound. The ramp and step with a 1.9 mm leaf: 99 %. Leaves of 1.5 and 2.4 mm: 78 % and 93 %.
+- **Why the click comes a little early:** the leaf sits on the fork, the arrow points at the floor, so the click depends on how the handle leans. Set for the usual lean of 55°, the wheel would give a false click right after the start in 53 % of homes. It is set for 80°: 0.2 %. So the child rolls on after the click until the arrow points down.
+- **Skidding:** the leaf brakes the wheel with 0.14 N at the floor. The homes that skid have a smooth floor and hands that hold the wheel up; with 2 N more push down all of them roll.
+- **What the grown-up tries the day before:** one click in every turn in the hand, and a gentle pull and bend of the card handle.
+- **The number π (9–12):** string round the edge and across, one reading: 3.08 to 3.21 for this wheel, 3.04 to 3.25 for a 10 cm lid (assumed errors of 4 mm along the string and 1.5 mm across; 9 of 10 readings). The card may say "between 3 and 3.3".
+
+## 3. Ages
 | | 6–8 | 9–12 |
 |---|---|---|
-| child's role | guesses a distance in their own steps, then pushes the wheel and counts clicks aloud with the adult; compares their steps with the wheel | measures circumference with string and ruler and checks π × d; measures three distances, reads part-turns from the side marks, compares with their pace length |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | put the arrow down on the start line; push slowly; count clicks; at the end, say "clicks ÷ 2 = metres" with the adult; count their own steps for the same path | the same, plus a string round the tread, a table (path · clicks · part-turn · metres · my steps · my pace in cm), and a curved-path test |
-| prediction form | pick a picture: "more steps than clicks / same / fewer"; guess the corridor in "big steps" | sentence + reason: "The lobby is about __ m, so the wheel will click __ times, because…" |
-| why-it-works | contrast picture: the wheel's edge unrolled flat as a 50 cm line, next to a click + ≤ 2 sentences | Claim–Evidence–Reasoning from the string check and the table |
+| does | guesses, rolls one turn, lays wheel strips, counts clicks along a path; clicks ÷ 2 = metres | the same, then string round the edge ÷ width for the wheel and two other round things; reads the part-turn (each number is 5 cm) |
+| guess | points at one of three pictures, puts tape on the floor | the same, with a reason |
+| session | about 30 min | about 45 min |
 
-## 3. Pedagogical devices used
-- **POE:** Prediction Moment (estimate the distance), Try It (measure), Why It Works. Introduced in MS-1.
-- **CER (9–12):** from the string check and the table. Introduced in MC-1.
-- **Productive failure:** the first run starts with the arrow pointing up instead of down at the line, so the count is off by half a turn; and a fast push on a smooth floor skids. Both are spotted by comparing two runs of the same path.
-- **Dialogic prompts:** "Where was the arrow when you started?", "Why do Teo's steps and Mira's steps give different numbers?", "What would a bigger wheel do?"
-- **Guided discovery:** pictured steps (Arc 1 level); the 9–12 circumference check is "find a way to measure round the wheel".
-- **Trail of discovery stamps:** MS-1.
+## 4. Reuse of MS-1 parts: none
+The card needs no part from station 1, only the idea: count equal units, start at zero. The pin's nominal size, 8.0 mm in a bore of 8.45 mm, is the MC-1 pin's (`experiments/MC-1/cad/mc_1.py`, lines 32 and 33). The MC-1 pin itself is 30 mm long (line 35) and does not fit here.
 
-## 4. Builds on
-- **Earlier episodes:** MS-1 (branch station): estimate first, then measure with identical units, and start from zero. Here the unit is one turn of the wheel (50 cm) instead of one block.
-- **Prerequisites for an optional entry:** MS-1 done. Needed from it: the guess-then-measure habit and "check the zero" (here: arrow down on the start line). No part from MS-1 is reused. Recap in the booklet: "We counted identical blocks to weigh. Today we count identical turns to measure." Difficulty 1: counting clicks is the only skill.
-- **Parts made here for later:** none required; the wheel can measure the launch distances in DY-1 if the family likes.
+## 5. Steps (pages 4 and 5; the same for both ages)
+Before the session the grown-up has made the handle on the fork, cut one wheel strip (three or four copies are quicker), chosen the path and done the test fit.
+1. Wheel into the fork, numbers towards the leaf. The grown-up holds the leaf back.
+2. Pin through both arms and the wheel until its tail clicks.
+3. Lift the wheel, turn it the way of the curved arrow: click. Go on until the arrow points down.
+4. Tape on the floor: the start line. Wheel on it, arrow down on the line, numbers on the child's right.
+5. Guess: how many wheel strips long is one turn? Tape where the arrow will point down again.
+6. Roll slowly. Click! Roll on a little until the arrow points down again. Stop. Tape there.
+7. Lay the wheel strip end to end from tape to tape and count.
+8. A long path: arrow down on the start line, count the clicks to the end.
+9. The same path again. The same number?
 
-## 5. Episode premise
-The residents want to know whether the courtyard is long enough for a 20-metre race on sports day, and everybody's steps give a different answer. The children print a clicking wheel that turns the same 50 cm every time. Full premise: `content/MS+4/premise.md`.
+**It comes apart again:** pinch the pin's tail, push the pin out, wheel out, pin back in the fork.
+**Hands:** at steps 1 and 2 the child holds the wheel by its edge with both hands; the grown-up has one finger on the leaf and the other hand on the pin.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** one click per turn; a 10 m corridor gives 20 clicks (± 1 if the start or end is careless). Two runs of the same straight path agree to within half a turn. Children's step counts for the same path differ from each other (Teo ≈ 40 cm steps, Mira ≈ 55 cm). 9–12: the string round the tread measures 498–502 mm; a curved path measures longer than the straight line between its ends.
-- **Designed expected failure (productive failure):** Teo starts with the arrow pointing up, and Mira's second run with the arrow down gives one click fewer at the same spot; Teo also races and the wheel skids on the smooth lobby tiles. Arrow down and a walking pace fix both.
-
-| symptom | cause | recovery |
+## 6. If it doesn't work
+| sign | cause | do |
 |---|---|---|
-| Two runs differ by one click | Start position not the same (arrow not down on the line) | Always start with the start arrow touching the line; read the part-turn at the end from the side marks |
-| Fewer clicks than expected | Wheel skids or lifts on smooth floor when pushed fast | Walk slowly; on very smooth floors wrap two rubber bands round the tread *only for grip tests*, then recheck circumference with the string (bands add about 6 mm per turn: record it) |
-| No click, or a weak click | Click tongue bent away from the peg | The tongue sits in a slot with three positions (adjustable feature): move it one notch closer |
-| Wheel rubs the fork | Fork arms squeezed by the hand | Hold the handle, not the fork; the hub spacer keeps a 1 mm gap |
-| Handle bends | Card tube too thin, or the overlap joint folds | Roll two layers of card, lengthen the overlap to 10 cm and tape it twice, or use a long cardboard tube; tape-shim it into the socket |
-| Wheel wobbles | Axle pin loose | Use the M or L pin variant (MC-1 style S/M/L pin diameters 7.85 / 8.0 / 8.15) |
+| wheel slides instead of turning | smooth floor, light hands, too fast | press down a little, walk slowly, no polished tiles |
+| wheel locks at once | pushed the wrong way round | turn round: numbers on the right |
+| wheel will not go into the fork | wheel the wrong way round (its hub is on the plain arm's side, where there is no room for it), or the leaf not held back | do not force it; numbers towards the leaf, press the leaf to its arm |
+| no click at all | wheel does not turn; strings on leaf or ramp; leaf cracked or stays bent; a noisy place | listen close by; peel off strings; the leaf must spring back; else a new fork before the next session |
+| not a bit more than 3 strips | stopped at the click; gaps between the strips | roll on until the arrow points straight down; lay the strips end to end, no gaps; the bit more is only about 2 cm |
+| click right after the start | handle very steep, or arrow not quite down | hold it flatter, set the arrow again |
+| two counts differ by more than 1 | start or path not the same | arrow down on the line, walk straight |
+| pin will not go in or out | strings or lips in the holes | do not force it; peel them off; pinch the tail |
+| handle bends or slips | loose joint | stop; tape the joint again, or one more sheet over it |
+| wheel rubs on the fork | tipped to one side | a little is normal; hold it upright |
 
 ## 7. Time
-- **Printing:** ≈ 1.8 h, 51 g on the corrected mass model (Q-009). The pre-Q-009 plan (66 g, 3.3 h) re-estimates to about 82.5 g, 4.0 h, over the 80 g cap. The wheel keeps its Ø 159.2 rolling diameter (500 mm circumference), click and side marks; the lattice spokes become four straight spokes, and the printed handle joiner is replaced by one long rolled card handle (two card sheets rolled with a 5 cm overlap and taped), which is home kit. The wheel (Ø 159.2) fits the 170 mm envelope; it prints flat. Per part (corrected model: shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - wheel (×1): rim ring 3.2 mm radial × 10 mm wide (ribs cut 0.8 mm into the tread leave 2.4 mm ≥ 1.6 mm), four spokes 68 × 6 × 5, hub Ø 24 × 14 with the 8.45 mm free-rotation bore, start arrow and 10 side marks on the rim face; volume ≈ 29 cm³, area ≈ 214 cm² → 25.3 g, 0.7 h
-  - fork (×1): two arms 100 × 14 × 4, crown 70 × 14 × 8, handle socket Ø 30 / 26.4 bore × 40 (2 mm wall), click-tongue slot boss; volume ≈ 27 cm³, area ≈ 189 cm² → 22.5 g, 0.6 h
-  - axle pin (×1, M; S and L printed only if needed): Ø 8 × 40 with a Ø 14 head → 1.9 g, 0.05 h
-  - click tongue (×1): 45 × 10 × 1.2 strip on a 12 × 10 × 3 foot → 1.1 g, 0.03 h
-  - plate overhead (2 plates: wheel alone; fork, pin and tongue) 0.3 h. Total 50.9 g, 1.72 h (rounded up to 1.8 h). Walls ≥ 1.6 mm on rim, spokes, hub, fork and socket (load-bearing); the tongue is the stated 1.2 mm flexing strip.
-  - Removed: handle joiner Ø 30 × 60 (≈ 11.6 g, 0.3 h on the corrected model).
-- **Family session:** 6–8: 35 min (≤ 45); 9–12: 45 min (≤ 60), including walking the paths.
-- **Adult prep:** 10 min: roll and tape the card handle (about 60–80 cm: roll two card sheets end to end with a 5 cm overlap into one tube that fits the Ø 26 socket, tape along the seam), choose a safe path (courtyard or corridor, no road, no stairs), mark a start line with tape.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+- **Printing:** 1 plate (2 on a 180 mm bed), about 1.8 h, about 61 g (slicer estimate: 61.2 g, 1.84 h; `release/slicer.json`; sliced, not printed).
+- **Grown-up before:** about 20 min, the day before. **Session:** 30 or 45 min. **Clearing up:** 5 min.
 
-## 8. Bill of materials
-**Printed parts**
+## 8. What you need
+| printed part | size (mm) | what it does |
+|---|---|---|
+| wheel ×1 | Ø 159 × 14 | 500 mm edge, arrow, numbers 1 to 9, ramp with one step |
+| fork ×1 | 31 × 148 × 14 | two arms, leaf, spigot for the card handle |
+| pin ×1 | 39 × 14 × 10 | axle; its split tail clicks in |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Wheel | Ø 159.2 rim (circumference 500 mm), ribbed tread cut into the rim, four straight spokes (re-plan, corrected model), raised start arrow, 10 side marks (every 50 mm of travel, labelled 0–9), click peg on the hub | Ø 159.2 × 14 | PLA (load-bearing) | — |
-| Fork | two arms and a handle socket (Ø 26, for a card tube) with the click-tongue slot (three positions) | 120 × 60 × 30 | PLA (load-bearing ≥ 1.6) | socket fits a rolled card tube; tape shim as the adjustable feature |
-| Axle pin | 8 mm snap pin through fork and hub, 40 mm | 40 × Ø 14 | PLA | S/M/L 7.85 / 8.0 / 8.15 (MC-1 pin convention; free-rotation bore 8.45) |
-| Click tongue | flexible PLA strip (0.8 mm) that the hub peg flicks once per turn; slides into the fork slot | 45 × 10 × 3 | PLA | three slot positions |
+**Needed, from home:** thin card, 2 sheets of A4 (3 for a child taller than about 130 cm), as thick as a greeting card, 160 to 220 g/m²; tape; 1 sheet of paper; scissors (grown-up only); a pencil; clear floor: a flat, dry path at least 3 m long.
+**Nice to have:** a marker; for 9–12 a ruler, 1 m of string (cut by the grown-up beforehand; the wheel's edge needs 50 cm, a 30 cm pot 94 cm) and 2 or 3 unbreakable round things at least 10 cm across.
+**Bought:** nothing.
 
-Episode total: **≈ 51 g, ≈ 1.8 h** (corrected-model plan, not yet confirmed by CAD). The former printed handle joiner is replaced by rolling both card sheets into one tube.
+Shrink pass: 74.5 g to 71.7 g (volume model) with a thinner edge, lower ribs, a narrower ramp ring and 4 mm arms. The slicer says 61.2 g.
+A1 mini: native fit.
 
-**Home kit:** card ×2 sheets (rolled into one long handle, 5 cm overlap) and tape; string 60 cm (9–12); ruler ×1 (9–12); pencil and paper; chalk is not needed: a strip of tape marks the start line.
+## 9. Safety
+In full in `contract.json`, `required_lines`.
+- **Designed out:** no spokes: the wheel is a closed disc, so no finger can go through it. The clicker is no loose thin part but one piece with the fork. All parts are over 30 mm (pin 38.8 mm). No knob, blade or spring under load when it is stored. The gap between wheel and fork is 4.4 mm.
+- **Pinch points:** wheel, leaf and fork while it turns: fingers off; both hands are at the top of the handle.
+- **Handle end:** the wheel can stop suddenly at a bump. The end is folded in, taped, soft and blunt, and is held beside the body, never in front of the tummy or the face. Walk, never run.
+- **Path:** flat, dry, clear; never on or beside a road, near stairs, a kerb or water; the grown-up chooses it, walks beside and watches it. Floor tape comes off afterwards: it can trip people.
+- **Backwards** the wheel locks; it is lifted, never dragged. The leaf would need about 25 N of push down to crack (model estimate); it is looked at before every session.
+- **Scissors:** grown-up only, before the session. **Small parts:** pin, tape and broken bits away from children under 3; the string too.
+- No magnets, batteries, heat, pressure, water, glass or launched parts.
 
-**Top-up:** none.
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** none of the listed hazards. Printing adult-only, ventilated; children away from the printer.
-- **Rule 18 (magnets):** none. **Rule 19 (batteries):** none. **Rule 20 (pressure):** none.
-- **Rule 21 (small parts, rotating parts):** all parts ≥ 30 mm except the click tongue (45 mm long, but thin): it is captive in the fork slot during use and handled by the adult when adjusted. The wheel turns slowly at walking pace and the fork arms guard both sides; keep fingers off the spokes. The handle is card, blunt at both ends.
-- **Outdoors:** the adult chooses the path: courtyard, park path or corridor, never a road, kerb edge or stairs; the child walks forward, watching ahead, not running. Weather: dry ground only (wet tiles are slippery).
-- **Water, launched parts, tools:** none (the adult cuts and rolls the card).
-- **Rule 22 (Grown-up check):** hazards: tripping while watching the wheel; fingers in spokes; small-part caution for under-3s (axle pin and tongue). Adult: picks the path, rolls the handle, walks beside the child, asks "where was the arrow when you started?". Child: estimates, pushes, counts, records. Clean-up: bring all four printed parts and the handle back indoors; store the pin in the wheel hub.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Matematica (misure): "misurare grandezze (lunghezze…) utilizzando sia unità arbitrarie sia unità e strumenti convenzionali"; (spazio e figure) circonferenza e diametro, π (9–12). Scienze: costruire semplici strumenti di misura.
-- **NGSS:** planning and carrying out investigations; using mathematics (multiplication, π); analysing data (two runs, steps vs wheel); constructing explanations; 2-MD-related practice of measuring with standard units; 3-5-ETS1-3.
+## 10. Science
+- One turn without skidding moves the axle by the length of the edge, π × the width.
+- The 0.2 mm layers and a few tenths of a millimetre of sinking change this by less than 1 %; a soft carpet (1.5 mm) by 2 %.
+- NGSS: planning and carrying out investigations; using mathematics; 2-MD. Indicazioni Nazionali: measuring with units and simple instruments; circle and π (9–12).
 
 ## 11. Licence provenance
-- CAND-474: plastic trundle wheel with counter, commercial product page, https://www.tts-group.co.uk/plastic-trundle-wheel-with-counter/1001640.html — commercial (©), not allowed; read for understanding only.
-- The trundle (surveyor's) wheel is a public, centuries-old instrument.
-- **Redesign from concept: no geometry, text or images copied.** A 0.5 m wheel replaces the source's 1 m wheel (envelope rule); wheel, click tongue and fork are original. No brand name in the title or child-facing text.
+CAND-474: plastic trundle wheel with counter, commercial product page, https://www.tts-group.co.uk/plastic-trundle-wheel-with-counter/1001640.html: read for understanding only. Licence: no open licence stated; the page's footer says "All rights reserved" (read 2026-12-29), so it is treated as all rights reserved. The measuring wheel is an old public instrument. Redesign from concept: no geometry, text, picture or number copied. No outside source was used for the CAD.
+
+## 12. Needs a human
+No part has been printed. Untested: how loud the click is, grip on polished tiles, how flat the thin disc prints, the leaf after hundreds of turns, and the card handle with its joints. The grown-up's test fit and the pull on the handle are the check in each home.
+
+## 13. Changes from the prepared spec
+- **Clicker:** peg and loose strip (0.8 or 1.2 mm, the spec said both) became a ramp with one step and a 1.9 mm leaf in one piece with the fork. Reason: the simulated homes above, and one thin loose part less. It rolls forwards only.
+- **Fork width settled:** the 70 mm crown could not work with a 40 mm pin. The fork is 30.7 mm wide, the pin 38.8 mm long.
+- **Socket became a spigot:** a rolled tube never matches a fixed hole; card rolled round a spigot always fits.
+- **Pin:** one size, free at ±0.15 mm; the S/M/L pins go.
+- **Four spokes became a closed disc:** no finger hazard. Ribs in the tread are gone: less noise beside the click.
+- **Clearer question:** "How long is the courtyard?" has another answer in every home. "How far in one turn?" has one, and it shows why the wheel measures.
+- **Dropped:** the wrong start as a planned failure (now a help row), step-length table, curved path, rubber bands on the tread, the story sections.
+- **Print:** 51 g and 1.8 h planned, now 61 g and 1.8 h (slicer).

@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MS+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad EP=MS+5 and make cad-check EP=MS+5 run cleanly: gauge 124 x 159 x 18.86 mm and weight 32 x 32 x 38 mm both ok=True, watertight, one body, no overhang island, no bridge, wall p05 2.4 / 3.98 mm (experiments/MS+5/cad/check_mesh.json). A5.1, A5.3 met.",
+  "Own mesh reading of cad/out/gauge and weight (.stl and .3mf): both formats watertight with equal volume (45.58 and 21.44 cm3); steepest downward face 45.8 degrees, only 3.7 mm2 including the 0.5 mm chamfer of the string's hole, so no support is needed. The very small minimum wall readings (0.31 mm) lie at debossed digits and at feather edges where a round hole meets a cylinder, not in structural walls.",
+  "Images viewed: cad/out/preview/gauge.png and cad/out/preview/weight.png. Gauge lies flat, marks up, windows stand on a corner; weight stands neck up on a 29 mm flat face, drop-shaped tie hole. Orientation agrees with print_notes.md.",
+  "Source ms_plus_5.py: fits are named parameters (STRING_D, HOLE_CLEAR 0.6, TIE_CLEAR 2.0, MACHINE_VAR 0.15). Hole 2.6 mm for string up to 2 mm = free 0.45 + 0.15 bore compensation; 2.45 / 2.75 mm at -/+0.15, asserted in assembly_checks(). Adjustable by stacking knots; the notes state that no coupon size is needed. No printed part mates with another. A5.2 met.",
+  "Caps: volume model 46.5 g / 1.45 h; with the weight solid 37.5 + 26.6 = 64.1 g; print_notes.md quotes a slicer estimate of 61.9 g / 2.21 h. All are under 72 g / 3.6 h: light tier, no shrink pass line needed.",
+  "A1 mini: spec section 8 'A1 mini: native fit'; plate in cad/out/bed_180mm/plate_1.3mf (tools/a1mini.py names this folder for new episodes) holds both current meshes in 162 x 159 mm, detection corner free; tightest margin 10.5 mm per side.",
+  "Profiles in print_notes.md 'Printer compatibility' match print/compatibility.md for all four reference printers and the A1 mini. The notes state plainly that nothing was printed and that CORE One+ and K3 were not sliced. release/slicer.json is not an input of this judge, so the slicing claim itself was not verified.",
+  "No LW-PLA part: A5.4 does not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+5/cad/print_notes.md, first table: the total row says 46.5 g while the rows above add up to 64.1 g, because the weight is listed solid and the total uses 20 % infill. Put the solid figures in the total row (64.1 g model, or 61.9 g / 2.21 h slicer).",
+  "experiments/MS+5/cad/print_notes.md, Slicer settings: plate_1.3mf carries geometry only, so say: 'The plate file does not store the infill: select the weight in the slicer and set 100 % infill for that part only.'",
+  "experiments/MS+5/cad/print_notes.md, Fits table: say that 2.6 mm = 2.0 string + 0.45 free fit + 0.15 bore compensation.",
+  "print/a1mini.md, rows for MS+5: they still list the dropped straw clips, string-lock notch and quadrant; replace them with the string's hole (2.6 mm) and the hole in the weight's neck (4.0 mm)."
+ ],
+ "judged_hash": "5584c97ba5dcc22dc155194592a9d0720fc239dd6898b32a01b4edccb5629038",
+ "confidence": "high"
+}

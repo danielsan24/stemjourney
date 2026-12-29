@@ -1,0 +1,77 @@
+{
+ "judge": "L",
+ "item": "MA+1",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MA+1/page-1.png to page-6.png (the rendered booklet) and experiments/MA+1/cad/out/preview/ square_box, pyramid, round_box, cone .png (in one contact sheet). The figures in content/MA+1/illustrations were viewed as placed on those pages. No logo, brand, outside character or photo.",
+  "spec.md section 10: CAND-321 'Tetra volume / tetra measures' with URL, 'Licence not stated: treated as not allowed, cited by URL only', redesign from concept. candidates.jsonl also says licence not stated; url_ledger.csv line 448 records the fetch. The source page itself was not opened by this judge: it is not a listed input.",
+  "cad/ma_plus_1.py builds the boxes and cups from circles, rectangles, extrude, loft and chamfer; no imported mesh or outside file. Docstring and print_notes.md 'Licence': original design, Apache-2.0.",
+  "illustrations/make_figs.py draws from the project's own CAD and simple solids; no embedded or linked image in the SVG files, no raster image in the PDF.",
+  "story.md page 2, Print box: 'The A1 mini has a 180 mm bed' is the booklet's only product mention, a factual one in a permitted place.",
+  "PDF embeds subsets of Avenir Next, Arial and Menlo; NOTICE.md discloses this repository-wide open point. Not specific to this card."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+1/spec.md section 7 and cad/print_notes.md 'Printer compatibility': printer names are bare; print_notes.md points to print/compatibility.md. Adding the same pointer in spec.md section 7 would make the sourcing explicit."
+ ],
+ "judged_hash": "54a8271f8a9a4f387fc74142435ed8ec1733c6cc8f43373ef35102ad9b714b50",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No outside material is adapted, so no inbound licence is relied on."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapting file, so no attribution line or NOTICE.md row is required for this card; its concept source is cited in spec.md section 10."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "The only source, CAND-321 (licence not stated), is treated as not allowed and cited by URL only; nothing found copied, traced or used as geometry."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No reference to quarantine in the episode's text files. Repository-run part not applicable."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Printer names only in spec.md section 7, CAD print notes/check files and the page 2 Print box; none in title, steps, figures or file names."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "All product mentions are factual compatibility statements; the concept source has its URL."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation; text, layout and figures are the project's own."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "Card has no characters in the booklet; premise.md names only the project's cast, all rows DISTINCT in STORY_BIBLE.md section 8."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "Four parts from primitives in ma_plus_1.py; licence note in the CAD docstring and print_notes.md; parametric source is a judged file."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "LICENSE is Apache-2.0; NOTICE.md exists. Full repository run not done here."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "CAND-321 resolves in research/candidates.jsonl and url_ledger.csv line 448 (200, read)."
+  }
+ ]
+}
