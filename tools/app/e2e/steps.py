@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Step by step loses nothing: for every booklet of every language (220), every step has a screen of its own, and that
 screen holds every word of the printed page that is not another step's own text (headings, safety lines, boxes, tables).
-The lines graded as safety (blocks.py) stand together at the top: the step's own, then bans and dangers, then other rules.
+The lines graded as safety (blocks.py) stand together at the top: the step's own, then bans and dangers, then other rules;
+nothing else stands among them (a grown-up box with the answers upside down is no rule).
 
     .venv/bin/python tools/app/e2e/steps.py
 
@@ -20,9 +21,12 @@ JS = """(async () => {
   const text = b => { const o = []; for (const k of ['title','html','cap']) if (b[k]) o.push(b[k]);
     if (b.t === 'list') o.push(...b.items); if (b.t === 'table') o.push(...b.rows.flat().map(c => c.h));
     for (const x of b.blocks || []) o.push(...text(x)); for (const i of b.items || []) if (i && i.blocks) for (const x of i.blocks) o.push(...text(x)); return o; };
-  const deep = b => Math.max(b.kind === 'grown-up' ? 2 : b.care || 0, ...(b.cares || []).filter(g => g > 1), ...(b.t === 'box' && b.kind !== 'grown-up' ? (b.blocks || []).map(deep).filter(g => g > 1) : []), 0);
+  const answers = b => b.kind === 'upside' || (b.blocks || []).some(answers), adult = b => b.kind === 'grown-up' && !answers(b);
+  const deep = b => b.kind === 'upside' ? 0 : Math.max(adult(b) ? 2 : b.care || 0, ...(b.cares || []).filter(g => g > 1), ...(b.t === 'box' && !adult(b) ? (b.blocks || []).map(deep).filter(g => g > 1) : []), 0);
+  const raw = {}, note = bs => (bs || []).forEach(b => { raw[b.id] = Math.max(deep(b), ...(b.cares || [])); note(b.blocks); (b.items || []).forEach(i => i && i.blocks && note(i.blocks)); });
+  d.sections.forEach(s => note(s.blocks));       // the grades in the data, not those that the page gives itself
   const order = s => { const { care, more } = m.ordered(m.wordsOf(s.lead)), g = care.filter(b => b.t !== 'head').map(b => b.own ? 3 : b.care || 0);
-    return { late: [...(s.before || []), ...(s.after || [])].filter(b => b.t !== 'fig' && deep(b)).map(b => b.id).concat([...more, ...m.wordsOf(s.rest)].filter(b => b.t !== 'head' && deep(b)).map(b => b.id)), sorted: g.every((x, i) => !i || g[i - 1] >= x) }; };
+    return { loose: care.filter(b => b.t !== 'head' && (answers(b) || !(raw[b.id] ?? raw[b.id.slice(0, -1)]))).map(b => b.id), late: [...(s.before || []), ...(s.after || [])].filter(b => b.t !== 'fig' && deep(b)).map(b => b.id).concat([...more, ...m.wordsOf(s.rest)].filter(b => b.t !== 'head' && deep(b)).map(b => b.id)), sorted: g.every((x, i) => !i || g[i - 1] >= x) }; };
   return m.screens(d).map(s => ({ key: s.key, ...(s.step ? order(s) : {}), page: s.page, step: !!s.step, also: s.step?.also || [],
     words: s.step ? [...s.step.blocks, ...(s.before || []), ...(s.after || []), ...m.wordsOf(s.lead), ...m.wordsOf(s.rest)].flatMap(text) : s.blocks.flatMap(text) }));
 })()"""
@@ -78,6 +82,8 @@ def main():
                             continue
                         if by[k]["late"] or not by[k]["sorted"]:
                             bad.append(f"{d}/{f[:-5]} step {k}: a line about safety is not among the rules at the top: {by[k]['late'][:4]}")
+                        if by[k]["loose"]:
+                            bad.append(f"{d}/{f[:-5]} step {k}: among the rules at the top stands a block that is no safety line: {by[k]['loose'][:4]}")
                         have = "|".join(flat(w) for w in by[k]["words"])
                         lost = [w for w in own + page if w not in have]
                         if lost:

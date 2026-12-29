@@ -83,8 +83,9 @@ export const wordsOf = bs => bs.flatMap(b => (b.t === 'fig' && b.cap) || ['head'
 
 /** a block in parts: its lines about safety (care 1 or 2; generator: blocks.py grade) apart from its other words. A ban
     inside a list or a box ("If it doesn't work") comes out of it, whole, so that it can stand first beside the step. */
+const answers = b => b.kind === 'upside' || (b.blocks || []).some(answers);      // a box with the answers upside down is no rule: it stays under "Page N"
 function parts(b) {
-  if (b.kind === 'grown-up') return { care: [{ ...b, care: 2 }], other: [] };
+  if (b.kind === 'grown-up' && !answers(b)) return { care: [{ ...b, care: 2 }], other: [] };
   if (b.t === 'list' && b.cares?.some(g => g > 1)) {
     const take = f => ({ ...b, cares: undefined, items: b.items.filter((x, n) => f(b.cares[n])) }), left = take(g => g < 2);
     return { care: [{ ...take(g => g > 1), id: `${b.id}c`, ol: undefined, care: 2 }], other: left.items.length ? [left] : [] };

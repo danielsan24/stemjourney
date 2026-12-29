@@ -65,15 +65,15 @@ CARE = {
 }
 STRONG = {   # a ban, a stop, a danger: before the other rules
     "en": r"\bnever\b|don['’]t|\bdo not\b|\bstop if\b|\bstop\b[.!:;]|\bcan (?:snap|fall|break|crack)|\bnobody\b|\bno one\b|dizzy|slippery|out of reach|\bunder 3\b|\bno sharp|\bno pins|choking|\bnot near\b"
-          r"|\bhands? (?:off|out|back|away)|\bno hands?\b|\bfirst stop\b|eyes? away|\bcracks?\b[^.]{0,40}\?",
+          r"|\bhands? (?:off|out|back|away)|\bno hands?\b|\bfirst stop\b|eyes? away|\bcracks?\b[^.]{0,40}\?|\bfaces? away|away from (?:the |your )?faces?\b|\bno\b[^.]{0,40}, ever\b",
     "it": r"\bmai\b|\bferm[ai]\b|\bfermat[ei]\b|\bstop\b|nessun|può (?:spezzarsi|cadere|rompersi)|gira la testa|vertigini|scivol|portata|sotto i 3|giù le mani|smett|soffoc|\bnon (?:toccare|aprire|premere|stringere|forzare|avvicinar)"
-          r"|mani (?:lontan|fuori|indietro)|si (?:crepa|rompe|spezza)[^.]{0,40}\?",
+          r"|mani (?:lontan|fuori|indietro)|si (?:crepa|rompe|spezza)[^.]{0,40}\?|\bfacc(?:ia|e) lontan|lontan\w* da(?:lla|lle|l)? ?(?:tua )?facc(?:ia|e)\b",
     "fr": r"\bjamais\b|\barrêt|\bstop\b|\bpersonne (?:ne|n['’]|devant|derrière|sur|dans|sous)|peut (?:casser|tomber|céder|claquer)|vertige|la tête|gliss|portée|moins de 3|recule|étouff|\bne (?:touche|force|presse|serre|ouvre|regarde|bouge|mets|lance)[^.]{0,30}\bpas\b"
-          r"|mains? (?:loin|hors|en arrière)|(?:fend|casse|fissure)[^.]{0,40}\?",
+          r"|mains? (?:loin|hors|en arrière)|(?:fend|casse|fissure)[^.]{0,40}\?|\bvisages? loin|loin (?:du|des|de ton|de votre) visages?\b",
     "es": r"\bnunca\b|\bdetente\b|\bpara(?:d)?(?: si|[.!:;])|\balto\b|\bnadie\b|puede (?:romperse|caer|partirse)|mare|resbal|alcance|menores de 3|deja de|atragant|asfix|\bno (?:toques|aprietes|abras|fuerces|mires|muevas|pongas|lances|metas)"
-          r"|manos (?:fuera|lejos|atrás)|se (?:agrieta|rompe|parte)[^.]{0,40}\?",
+          r"|manos (?:fuera|lejos|atrás)|se (?:agrieta|rompe|parte)[^.]{0,40}\?|\bcaras? lejos|lejos de (?:la|las|tu) caras?\b",
     "de": r"\bnie\b|niemals|\bstopp?\b|halt!|aufhören|\bhör\w*\b.{0,30}\bauf\b|niemand|kann (?:reißen|fallen|brechen)|schwindl|rutsch|reichweite|unter 3|erstick|\bhände (?:weg|fern|raus|zurück)|\bnicht nahe\b|\b(?:fass|drück|öffne|zwing|schau|beweg|berühr)\w*\b[^.]{0,40}\bnicht\b"
-          r"|(?:reißt|bricht|riss)[^.]{0,40}\?",
+          r"|(?:reißt|bricht|riss)[^.]{0,40}\?|\bgesicht(?:er)? weg|gesicht(?:ern)? weg\b",
 }
 WARN = {"en": r"grown-?up|adult", "it": r"adult|grandi\s*:|\bgrande\s*:", "fr": r"adulte|\bgrands?\s*:", "es": r"adult|mayor", "de": r"erwachsen|\bgroße\s*:"}
 
@@ -262,7 +262,16 @@ class Builder:
             return dict(t="comic", id=i, panels=out)
         f = svgfig.figure(os.path.join(self.ill, src), margin=self.margins.get(name, (0, 0)))
         b = dict(t="fig", id=i, name=name, **self._pic(f, name))
-        said = svgfig.phrases(f.every)
+        said = svgfig.phrases([t for t in f.every if not t["turned"]])
+        cols = []                                   # as one reads them with the page turned: column by column, line by line
+        for q in sorted((q for q in f.every if q["turned"]), key=lambda q: -q["x"]):
+            if cols and cols[-1][-1]["x"] - q["x"] < 15:
+                cols[-1].append(q)
+            else:
+                cols.append([q])
+        turned = " ".join(q["s"] for c in cols for q in sorted(c, key=lambda q: -q["y"]))
+        if re.search(r"[^\W\d_]{2}|=", turned):     # printed upside down (the answers of an activity): never repeated the right way up
+            b["turned"] = turned
         words = [w for w in dict.fromkeys(said) if re.search(r"[^\W\d_]{2}|\d ?[^\W\d_]", w)]
         if words:
             b["said"] = words

@@ -442,7 +442,7 @@ def _text_markup(el, m, inh, texts):
     k = scale_of(m)
     words = (t.text or "") + "".join((" " if e.get("x") else "") + "".join(e.itertext()) + (e.tail or "") for e in t)      # a new line is a new word
     if words.strip():
-        texts.append(dict(s=re.sub(r"\s+", " ", words).strip(), mm=min(sizes) * k, a=t.get("text-anchor") or "start", boxes=_boxes(t, m),
+        texts.append(dict(s=re.sub(r"\s+", " ", words).strip(), mm=min(sizes) * k, a=t.get("text-anchor") or "start", boxes=_boxes(t, m), turned=m[0] < 0 and m[3] < 0,
                           x=m[0] * fl(t.get("x")) + m[2] * fl(t.get("y")) + m[4],
                           y=m[1] * fl(t.get("x")) + m[3] * fl(t.get("y")) + m[5]))
     tf = tf_str(m)

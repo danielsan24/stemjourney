@@ -520,7 +520,7 @@ def modes(r, device, site, app, opt):
                     adult = [x for x in js["sections"] if x["role"] == "adult" or js.get("card") and x["role"] == "cover"]
                     first = "".join(norm(p) for x in want(dict(sections=adult[:1])) for p in x[1])
                     r.check("step by step opens with the pages for the grown-up", bool(adult) and key == adult[0]["id"] + "g" and all(norm(p) in txt for x in want(dict(sections=adult[:1])) for p in x[1]) and bool(first), f"opens at {key}", "W1", "critical", f"{route}/do-{key}")
-                grades = {b["id"]: b.get("care", 0) if b.get("kind") != "grown-up" else 2 for b, s2, _ in blocks(js) if s2["page"] == pages.get(key)}
+                grades = {b["id"]: 2 if b.get("kind") == "grown-up" and not any(x.get("kind") == "upside" for x in b["blocks"]) else b.get("care", 0) for b, s2, _ in blocks(js) if s2["page"] == pages.get(key)}
                 shown = [i for i in c.js("[...document.querySelectorAll('.do-lead>[id]')].filter(e=>!/^H/.test(e.tagName)&&!e.dataset.own).map(e=>e.id)") if i in grades]
                 if shown and [grades[i] for i in shown] != sorted((grades[i] for i in shown), reverse=True):
                     r.check("bans and dangers come first beside a step", False, f"{key}: {[(i, grades[i]) for i in shown][:5]}", "W1", "critical", f"{route}/do-{key}")

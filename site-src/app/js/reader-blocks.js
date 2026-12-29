@@ -37,6 +37,7 @@ export function figure(b, cls = 'fig', { zoom = true } = {}) {
     b.facts && h('ul.fig-facts', null, b.facts.map(q => h(q.warn ? 'li.warn' : 'li', null, q.s))),
     b.safe && h('p.fig-safe', null, b.safe.map((q, i) => [i ? ' · ' : '', h('span', null, q)])),
     cls === 'fig' && b.said?.some(q => !care.has(q)) && !b.facts && h('p.fig-said', null, b.said.filter(q => !care.has(q)).join(' · ')),
+    b.turned && h('p.fig-said.turned', null, b.turned),        // answers printed upside down stay upside down
     h('div.fig-foot', null, zoom && !b.blank && h('button.zoom-open', { type: 'button', lang: ctx.lang, 'aria-label': t('notes.bigger'), title: t('notes.bigger'), onclick: () => viewer(b) }, icon('large'))));
   if (b.blank) return f;
   sizes.observe(stage);
