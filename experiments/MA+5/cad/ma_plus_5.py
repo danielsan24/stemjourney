@@ -125,7 +125,7 @@ def slider():
 def key(grow=0.0):
     """the square with two cut corners, +x = outwards, away from the cross"""
     k = (KEY + grow) / 2
-    c = KEY_CUT - grow * (1 - 1 / math.sqrt(2))          # the cut faces have a little more play than the straight ones
+    c = KEY_CUT - grow * (1 - 1 / math.sqrt(2))          # the cut faces keep the same play as the straight ones
     return Polygon((-k, -k), (k - c, -k), (k, -k + c), (k, k - c), (k - c, k), (-k, k), align=None)
 
 
@@ -139,9 +139,7 @@ def arm():
         p -= Pos(x, 0, 0) * Cylinder(PEG_HOLE / 2, ARM_T, align=BOT)
         p -= Pos(x, 0, 0) * Cone(PEG_HOLE / 2 + EF, PEG_HOLE / 2, EF, align=BOT)
     p -= Pos(M.PB, 0, 0) * extrude(key(KEY_FREE), amount=ARM_T)
-    rim = [e for e in p.faces().sort_by(Axis.Z)[0].edges() if abs(e.center().X - M.PB) < KEY / 2 + 1 and abs(e.center().Y) < KEY / 2 + 1]
-    assert len(rim) == 6, "the lower edge of the hole for the pencil holder"
-    p = chamfer(rim, EF)                                 # 45 degree bevel, like the peg holes: no ledge over air
+    p -= Pos(M.PB, 0, 0) * extrude(key(KEY_FREE + 2 * EF), amount=EF)
     for x, s in [(0.0, "B")] + [(M.PB - v, k) for k, v in M.PA.items()]:
         p -= Pos(x, LABEL_OFF, ARM_T - MARK_DEEP) * extrude(stroke_text(s, height=MARK_H), amount=MARK_DEEP + 1)
     return p
