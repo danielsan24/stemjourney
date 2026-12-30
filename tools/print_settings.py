@@ -69,6 +69,11 @@ def off_plates(ep):
     return list((load().get(ep) or {}).get("off_plates") or [])
 
 
+def variant_set(ep):
+    """what to do with the fit_variants files when they are one whole set to print, or None (a choice of tighter and looser versions)"""
+    return (load().get(ep) or {}).get("variant_set")
+
+
 def numbers(texts):
     """the numbers of a text, without part names such as M8 or cap_1, decimal comma or point alike"""
     t = re.sub(r"\bM8\b|\w*_\w*", " ", " ".join(texts))

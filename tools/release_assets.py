@@ -348,7 +348,10 @@ def readme_text(lang, kind, names, bed=None, ep=None):
         out += [f("print.step", n=i + 1, file=n) for i, n in enumerate(singles or plates)]
         out.append("")
         fv = [n for n in names if n.endswith("fit_variants.3mf")]
-        if fv:
+        whole = print_settings().variant_set(ep) if ep else None
+        if fv and whole:
+            out += [" and ".join(sorted(n for n in names if "/fit_variants" in n)) + ": " + whole, ""]
+        elif fv:
             out += [f("print.fitvariants", file=fv[0]), ""]
         if not singles and any(n.startswith("single_parts/") for n in names):
             out += [f("print.single", folder="single_parts"), ""]

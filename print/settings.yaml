@@ -7,6 +7,8 @@
 # every episode whose booklet or print notes ask for more than the stock profile (2 wall loops, 5 top and 3 bottom shell
 # layers, 15 % infill, 0.2 mm, no brim). `optional_brim` lists episodes whose notes lay out a brim but do not ask for it.
 optional_brim: [MS-1]   # print_notes.md: only if the top of the pan's bail wobbles on your machine
+# `variant_set`: the fit_variants files are one whole set, not a choice of sizes; this sentence (English) stands in place of
+# "delete the ones you do not need" in HOW_TO_PRINT.md and in the read-me.
 # `slicer`: the same settings for tools/slice_check.py, as groups; a group without `parts` is the whole episode. Print pauses are
 # not in it: they do not change grams, and a person does them.
 episodes:
@@ -185,6 +187,7 @@ episodes:
     de: ['Ganze Platte: 3 Wandlinien, 100 % Füllung, 10 obere und untere Schichten, Naht hinten. Die Boote müssen wasserdicht sein.']
   PL+2:
     source: print notes
+    variant_set: 'The two thick towers replace both plain ones. Print both, with 100 % infill, only if a wall of a plain tower has gaps or breaks.'
     slicer: [{infill: 100}]
     en: ['Whole plate: 100 % infill. The weight of the roof makes the tower swing slowly enough to follow.']
     it: ['Tutto il piatto: riempimento 100 %. È il peso del tetto che fa dondolare la torre abbastanza piano da seguirla con gli occhi.']
