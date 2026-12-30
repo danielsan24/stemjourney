@@ -57,7 +57,7 @@ The card is pushed slowly at first, then faster and faster, for 12 seconds. Clea
 |---|---|---|---|
 | **chosen: printed towers, paper cross** | 99 % | 51 to 151 (middle 91) | 1 to 15 (middle 9) |
 | the same, the roof printed at the stock 15 % infill (about 40 % of the weight) | 77 % | 18 to 84 (middle 32) | 1 to 14 (middle 8) |
-| the same, the optional thick towers (1.2 mm walls, deeper roof) | 90 % | 24 to 142 (middle 62) | 2 to 16 (middle 9) |
+| the same, the optional thick towers (1.2 mm walls, deeper roof) | 90 % | 24 to 142 (middle 61) | 2 to 16 (middle 9) |
 | the same, strips taped very loosely (3 to 6 mm) | 79 % | 52 to 149 (middle 91) | 19 to 34 (middle 27) |
 | the same tower with walls cut from a cereal box; 32 % of them fold under the roof at once | 63 % | 9 to 127 (middle 54) | 2 to 15 (middle 9) |
 | prepared design: 3-floor straw tower, 6 coins in the roof (rhythm 8 to 40 per second, too fast for a hand) | 44 % | 0 to 14 (middle 2) |  |

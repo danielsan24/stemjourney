@@ -1,0 +1,67 @@
+{
+ "judge": "L",
+ "item": "PL+2",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1/L2/L11: experiments/PL+2/spec.md section 11 and front matter declare redesign-from-concept from CAND-101; research/candidates.jsonl records CAND-101 as 'title only, no source page' with no URL. No adapted element was found in the episode files, so no NOTICE.md row or attribution line is owed; NOTICE.md has none for PL+2, consistently.",
+  "L3/L11: experiments/PL+2/model.py lists every input as a CAD size or an 'assumed, not measured' value; no outside dataset, code or table is used. The public engineering ideas (shake table, cross bracing) are stated in the project's own words.",
+  "L4: a search of experiments/PL+2 and content/PL+2 finds no reference to quarantine. The repository-run part of L4 and L10 was not the subject of this run; LICENSE is Apache-2.0 and NOTICE.md exists.",
+  "L5/L6: the booklet's only product name is 'A1 mini', in the Print section of the Grown-up check (dist/pdf-a4/PL+2.pdf page 2), a factual bed-size example. Other printer and slicer names are only in cad/print_notes.md 'Printer compatibility' and settings lines, in the bed/mesh data (with the vendor's tech-specs URL) and in the print pack's HOW_TO_PRINT.md. None in the title, child text, pictures or file names; no endorsement implied.",
+  "L7: viewed as images dist/preview/PL+2/page-1.png to page-6.png: the project's own card layout, plain towers, books, hands, one generic child's head; no character, logo, mascot, quotation or borrowed panel. content/PL+2/story.md has no quotation from a source.",
+  "L7/L3 pictures: content/PL+2/illustrations/make_figs.py draws every figure from the project's CAD and primitives; no SVG holds an <image>, embedded data image or @font-face, and the PDF holds no raster image. System font subsets (Avenir Next, Menlo, Arial) are the families disclosed in NOTICE.md 'Open point: fonts'.",
+  "L8: the card shows no cast. design/STORY_BIBLE.md section 8 still has every row DISTINCT with reasons, and 8.1 dated provenance; content/PL+2/premise.md uses only that cast.",
+  "L9: viewed as images experiments/PL+2/cad/out/preview/tower.png and tower_thick.png: simple base, two walls and roof. Both parts are built from primitives in the parametric source cad/pl_plus_2.py (header: original design, Apache-2.0, no outside geometry or number), with sizes in model.py; the licence note is in cad/print_notes.md 'Licence'. The source is published, not STL-only.",
+  "Independence: no other verdict, log or earlier round was opened. experiments/PL+2/status.json, an episode file, carries a status 'passed'; it was not used."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "d7342904ece38294f76a8943fd58c2e613dfb3b7d0317156a01f33498e352808",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

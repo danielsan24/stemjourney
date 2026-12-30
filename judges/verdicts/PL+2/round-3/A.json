@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "PL+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad-check EP=PL+2 (run by me): tower and tower_thick both ok, one body, watertight, 76 x 170 x 26 mm, overhang area 0, no bridges; 67.9 g / 2.05 h, tier light, nothing missing in the spec. No shrink pass is needed (under 72 g / 3.6 h).",
+  "cad/out/tower.stl/.3mf and tower_thick.stl/.3mf (loaded by me): volumes 27.38 and 34.90 cm3 match the solids that I rebuilt from cad/pl_plus_2.py, so the meshes are current. I did not re-run make cad, because the exports were present and current.",
+  "cad/out/preview/tower.png and tower_thick.png, viewed: one-piece frame lying on its front, thin walls flat on the bed, plank rising vertically; support-free in the declared orientation.",
+  "cad/out/bed_180mm/ (today's name of the a1mini folder): plate_1, plate_2, variants, variants_2, one 76 x 170 mm part each, inside 180 x 180 mm; spec section 8 and print_notes.md say 'A1 mini: native fit'.",
+  "cad/print_notes.md, Settings: 0.20 mm, 2 wall loops, 100 % infill with the reason (roof mass) and the effect of forgetting it; volume model and slicer estimate (67.3 g, 2.01 h) are kept apart, and it says plainly that nothing was printed.",
+  "cad/print_notes.md, Printer compatibility: exact stock PLA profile for all five printers, matching print/compatibility.md. It records clean slices for A1, P2S and A1 mini, and says that CORE One+ and K3 are by bed size and profile only. I did not repeat the slicing.",
+  "cad/print_notes.md, Mesh checks: walls that carry load are 0.8 mm (tower) and 1.2 mm (tower_thick), under the 1.6 mm rule. Both deviations have a written functional reason (the walls are the springs) and strain figures (0.7 % and 1.1 % at 60 mm sway), and tower_thick is a real alternative with its own meshes and plates. So A3.3 (no alternative offered) is not reached, but A5.3 is not met to the letter: 4, not 5.",
+  "cad/print_notes.md, Fits: no printed fit and no bought object in a bore, so fit classes, +0.15 mm and the coupon do not apply. The sizes that matter are named parameters in model.py (T_WALL, STROKE, GAP_TOWERS); 0.74 to 0.88 mm walls are in the simulated homes, 0.65 and 0.95 mm are also modelled, and the card's travel is adjustable (pencil spacer). No LW-PLA: A5.4 does not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "cad/out/bed_180mm/ and dist/print/PL+2/ plates: every layout starts at x 0, y 0, while print_notes.md 'Settings' says the stock profile adds a thin automatic brim. Centre the single tower on each 180 mm plate (x 52, y 5 mm) so that brim has room, or say in print_notes.md 'Printer compatibility' to centre the part or turn the brim off.",
+  "dist/print/PL+2/HOW_TO_PRINT.md, last rows: 'It holds the tighter or looser versions ...; delete the ones you do not need before printing' is wrong here. print_notes.md says to print the whole thick pair. Replace it with 'It holds two thick towers: print both, at 100 % infill' (generated text: change it in tools/print_pack.py or its data).",
+  "cad/print_notes.md, Printer compatibility: slice the plates once with a CORE One+ and a K3 profile and add the two rows; the 0.8 mm walls depend most on the profile's line width."
+ ],
+ "judged_hash": "c868079bda6fb0e540fce819e0deaf18d17d3d3d4e2960f3512b536ec10c1d9f",
+ "confidence": "high"
+}

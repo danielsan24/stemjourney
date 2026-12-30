@@ -38,6 +38,7 @@ PLANK_T = 2.4              # the flat plank of the base; its front edge stands u
 FRONT_T = 2.4              # thickness of that front edge
 CORNER = 3.0               # rounded roof corners
 EDGE = 0.4                 # first-layer bevel of base and roof
+ROOT = 1.0                 # a wall, with its fillets, runs this far into the roof at full depth: the roof's bevel does not cut across the wall's end
 MARK_H, MARK_DEEP = 9.0, 0.6
 HEIGHT = M.BASE_H + M.L_WALL + M.ROOF[1]
 # ---------------- from home, for the pictures and the checks ----------------
@@ -74,6 +75,7 @@ def tower(t=M.T_WALL, w=M.W_WALL, roof_d=M.ROOF[2], mark=None, sway=0.0):
     for s in (-1, 1):
         x = s * (M.W / 2 - INSET - t / 2)
         p += Pos(x, 0, 0) * Box(t + 2 * FILLET, M.BASE_H, w, align=LOW)
+        p += Pos(x + sway, y1 - drop, 0) * Box(t + 2 * FILLET, ROOT, w, align=LOW)
         c = _wall_path(sway, y0 - 0.01, y1 + 0.01 - drop)
         p += Pos(x, 0, 0) * extrude(Polygon(*[(a + t / 2, b) for a, b in c], *[(a - t / 2, b) for a, b in reversed(c)], align=None), amount=w)
         for sx in (-1, 1):
@@ -134,12 +136,24 @@ def assembly_checks(P):
             b = sec.bounding_box().size
             assert abs(b.X - M.T_WALL) < 1e-3 and abs(b.Z - M.W_WALL) < 1e-3, (y, b)
     out["wall_mm"] = [M.T_WALL, M.W_WALL]
+    # 1b the first-layer bevel leaves no notch at a wall's ends: near the bed the tower is one piece, and wall and fillets meet base and roof in full width
+    for n, t in (("tower", M.T_WALL), ("tower_thick", M.THICK["t"])):
+        for z in (0.02, 0.1, 0.2, 0.39):
+            assert len((P[n] & Pos(0, 0, z) * Box(200, 400, 0.01)).solids()) == 1, (n, z)
+            for s in (-1, 1):
+                x = s * (M.W / 2 - INSET - t / 2)
+                for y in (M.BASE_H - 0.1, M.BASE_H + M.L_WALL + 0.1):
+                    full = (t + 2 * FILLET) * 0.02 * 0.01
+                    assert abs(_vol(P[n] & Pos(x, y, z) * Box(t + 2 * FILLET, 0.02, 0.01)) - full) < 0.01 * full, (n, z, s, y)
+        out[f"{n}_section_at_0.1mm_pieces"] = len((P[n] & Pos(0, 0, 0.1) * Box(200, 400, 0.01)).solids())
     # 2 weights: the roof of the model, the whole tower
     roof = tw & Pos(0, M.BASE_H + M.L_WALL + 0.02, -1) * Box(200, 100, 100, align=LOW)
     out["roof_g_solid"] = round(_vol(roof) * PLA / 1000, 1)
     assert abs(out["roof_g_solid"] - M.INPUTS["roof_g"]["value"]) < 0.6
     out["tower_g_solid"] = round(tw.volume * PLA / 1000, 1)
     out["tower_thick_g_solid"] = round(P["tower_thick"].volume * PLA / 1000, 1)
+    out["tower_thick_pair_g_solid"] = round(2 * P["tower_thick"].volume * PLA / 1000, 1)
+    assert out["tower_thick_pair_g_solid"] <= 88          # the fallback pair keeps the 90 g cap, with room for a slicer's figure
     # 3 it stands before it is taped: how far the weight lies inside the front edge
     c = tw.center()
     out["weight_behind_front_edge_mm"], out["weight_height_mm"] = round(c.Z, 1), round(c.Y, 1)
@@ -178,6 +192,8 @@ def assembly_checks(P):
     out["wall_stretch_at_60mm_pct"] = round(M.strain(p, 60), 2)
     sec = 2 * M.T_WALL * M.W_WALL ** 2 / 6
     out["push_from_the_front_that_bends_it_for_good_N"] = round(50 * sec / M.L_WALL, 1)
+    out["the_same_for_the_thick_tower_N"] = round(50 * 2 * M.THICK["t"] * M.THICK["w"] ** 2 / 6 / M.L_WALL, 1)
+    out["thick_wall_stretch_at_60mm_pct"] = round(M.strain({**p, "t": M.THICK["t"]}, 60), 2)
     out["roof_moves_back_then_mm"] = round(50 * M.L_WALL ** 2 / (3 * 3000 * M.W_WALL / 2), 0)
     assert out["wall_stretch_at_60mm_pct"] < 1.0
     # 9 it does not topple with its card: card and towers, sideways
@@ -203,7 +219,7 @@ def main():
     loose = M.homes(slack=(3.0, 6.0))
     pc = lambda a: round(100 * float(np.mean(a)))
     cm = lambda a: [round(x / 10, 1) for x in M.q(a)]
-    orc = {"homes_clear_pct": pc(h["clear"]), "homes_alike_pct": pc(h["alike"]), "homes_thick_clear_pct": pc(thick["clear"]),
+    orc = {"homes_clear_pct": pc(h["clear"]), "homes_alike_pct": pc(h["alike"]), "homes_thick_clear_pct": pc(thick["clear"]), "thick_beat_per_s": [round(x, 1) for x in M.q(thick["f0"])],
            "homes_light_roof_clear_pct": pc(light["clear"]), "homes_loose_strips_clear_pct": pc(loose["clear"]),
            "homes_own_beat_pct": pc(o["ok"]), "homes_roofs_touch_pct": pc(h["crash"]),
            "plain_sway_cm": cm(h["plain"]), "cross_sway_cm": cm(h["cross"]), "beat_per_s": [round(x, 1) for x in M.q(h["f0"])],
@@ -234,7 +250,7 @@ def main():
     pj = lambda i, name, qty, wall, role, marks: {"id": i, "name": name, "qty": qty, "bbox_mm": bbox[i], "min_wall_mm": wall, "role": role,
                                                   "load_path": True, "small": False, "marks": marks, "print_face": "front face on the bed: the tower lies on its front"}
     pp = [pj("tower", "tower", 2, M.T_WALL, "base, two thin springy walls and a heavy roof in one piece; both are the same", []),
-          dict(pj("tower_thick", "thick tower", 0, M.THICK["t"], "optional reprint, always as a pair, only if a wall of the tower comes out with gaps or breaks", ["T in the back of the roof"]), variant=True)]
+          dict(pj("tower_thick", "thick tower", 0, M.THICK["t"], "optional reprint, always as a pair, only if a wall of the tower comes out with gaps or breaks", ["T in the back of the roof"]), variant=True, print_qty=2)]
     rows = {p["id"]: [p["name"], str(p["qty"]), "lying on its front"] for p in pp}
     for n, d in (("oracle", orc), ("parts", pp), ("notes_rows", rows), ("assembly_checks", chk)):
         with open(os.path.join(HERE, n + ".json"), "w", encoding="utf-8") as fh:

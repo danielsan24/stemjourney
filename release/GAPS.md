@@ -55,8 +55,6 @@ None of these is a safety finding; each was left open as non-blocking by the jud
     of the simulated homes (`experiments/DY+4/expected.md`).
   - **Weak effect: EM+5 Charge You Can Carry.** On a damp day the first go works in about 32 % of the simulated homes
     (`experiments/EM+5/expected.md`). Choose a dry day.
-  - **PL+2 The Shake Table Towers:** the gate accepts its verdicts, but judge A left three rows marked blocking, all in
-    `experiments/PL+2/cad/print_notes.md` (see its entry below).
   - **OP+1 The Turn-Dark Window** needs one bought item, a sheet of polarising film (about 4 euro, an unconfirmed estimate,
     `experiments/OP+1/topups.csv`). It is not in `release/topup_ledger.csv` or the total of `release/YEAR_BOM.md` yet.
   - The title of AC+2 is now "Two Sizes of Whistle". The Italian, French, Spanish and German map files still hold the old
@@ -130,19 +128,16 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   circles are small; two phrases on page 4 are idiomatic; no other base is named for a home without a wide flat plate;
    `experiments/CH+5/cad/print_notes.md` does not explain the 0.38 mm wall sample in the mesh check;
   small drawing and preview points in the other rows.
-- **Card PL+2** (2026-12-30) passed its seven AI judges in round 1, with rows, and was sliced. The swaying is a model
-  estimate; a first build must show that both plain towers sway alike and that the one with the paper cross sways
-  clearly less. Open blocking rows of judge A (no fixer or closing check on file):
-  `experiments/PL+2/cad/print_notes.md` does not give the cost of the thick-tower pair at 100 % infill (about 95 g and
-  2.8 h by mesh volume, above the 90 g cap), does not record the 1.2 mm walls of `tower_thick` as a second deviation
-  from the 1.6 mm wall rule, and its per-part table is at 20 % infill, so the rows do not add up to the total. Notes
-  left open (none blocks; `judges/verdicts/PL+2/round-1/`): the print pack's read-me does not say to print the thick
-  tower twice; no slice result is recorded for the P2S and A1 mini in `release/slicer.json`; the stop lists on pages 4
-  to 6 omit a bent wall and loose base tape; the finger push on page 6 lacks the 30 cm face distance and does not say
-  what one tap is; no recovery is given for a roof that swings too wide, and "open hand" can be read as the palm; page
-  2 does not say to take the towers off after the trial or that more tape is needed, and "nothing smaller than 30 mm"
-  is loose; no easier way for the taping in step 2 or the sliding; small writing lines on page 6; small wording and
-  drawing points in the other rows; `experiments/PL+2/spec.md` gives no URL for CAND-101.
+- **Card PL+2** (2026-12-30) passed its seven AI judges in round 3, with no blocking row, after its pictures were redrawn.
+  The swaying is a model estimate; a first build must show that both plain towers sway alike and that the one with the
+  paper cross sways clearly less. Notes left open (none blocks; `judges/verdicts/PL+2/round-3/`): the 180 mm plates start
+  at the bed corner, leaving no room for the brim; `HOW_TO_PRINT.md` says to delete unneeded versions although both thick
+  towers are needed; CORE One+ and K3 were not sliced; a leftover `experiments/PL+2/cad/zz_old.py` should be deleted;
+  page 3 does not list the paper strips under what the grown-up cuts and gives no route for a home with one grown-up;
+  page 4 does not say that untaped towers tip easily, offers no easier way to place them, and its help misses the
+  pencil-wide gap; pages 2 and 4 name a light roof or a loose base as certain causes; step 8 does not say to ignore the
+  card's own movement; page 6 does not repeat the hands-on-books line in "go further"; small drawing points on page 5;
+  the thick tower has no picture.
 - **Card MC+3** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The turning and the holding are model
   estimates; a first build must show that one fingertip turns the disc, one tooth a turn, that twisting the wheel does
   not turn the screw, and that the wheel clicks on and holds. Notes left open (none blocks;

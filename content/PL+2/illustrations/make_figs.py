@@ -187,7 +187,7 @@ def hero():
     pic.pointer(fr, 92, 56, "base", (-TX + 30, TY, 6))
     pic.pointer(fr, 22, 80, "card", (-128, 30, 0))
     pic.pointer(fr, 13, 58, "book", (-CW / 2 - 66, I["by"] + 20, BH - CZ))
-    pic.pointer(fr, 164, 80, "table", (192, 55, -CZ))
+    pic.pointer(fr, 164, 87, "table", (192, 55, -CZ))
     return pic
 
 
@@ -248,8 +248,8 @@ def adult_place():
     for x in (-TX, TX):
         sc.put("tower0", at=(x, 0, 0))
     pic = C.Picture("adult-place", "The table from above. The card with the two towers lies in the middle, a closed book on each side. From the books and the card to every table edge it is at least 20 cm.",
-                    size=(82, 47), page=3, kind="inset", state=ALL, shows_answer=False, hides="nothing: both towers are plain")
-    fr = pic.scene(sc, (90, 0), region=(-560, -205, 560, 465), box=(1, 1, 80, 45))
+                    size=(82, 43), page=3, kind="inset", state=ALL, shows_answer=False, hides="nothing: both towers are plain")
+    fr = pic.scene(sc, (90, 0), region=(-560, -205, 560, 465), box=(1, 1, 80, 41))
     sy = 340
     a, b = fr.w((-550, sy - 130, 30)), fr.w((-CW / 2 - I["s"] / 2 - BW, sy - 130, 30))
     for (p, q) in ((a, b), (fr.w((CW / 2 + I["s"] / 2 + BW, sy - 130, 30)), fr.w((550, sy - 130, 30)))):
@@ -260,7 +260,8 @@ def adult_place():
         pic.add(f'<g transform="translate({p[0]:.2f},{t[0]:.2f}) rotate(90)">{span(0, t[1] - t[0], 0, h=1.8, w=0.6)}</g>', C.boxed(p[0] + X, (t[0] + t[1]) / 2, "20 cm"))
     vert(-60, -190, 0, 10)
     vert(-150, I["by"] + BD, 450, 13)
-    pic.pointer(fr, 40.5, fr.w((0, 175, 0))[1], "card", (0, 60, 0))
+    a = fr.w((8, 52, 0))
+    pic.add(C.boxed(a[0], a[1], "card"))
     pic.pointer(fr, 59.5, 5.4, "book", (CW / 2 + 80, I["by"] + 160, BH))
     return pic
 
@@ -268,11 +269,12 @@ def adult_place():
 def adult_hands():
     sc, t = rig()
     pic = C.Picture("adult-hands", "Who holds what. The grown-up's hands lie flat on top of the two books. The child's hands hold only the near edge of the card. The two gaps between card and books stay free.",
-                    size=(82, 57), page=3, kind="inset", state=ALL, shows_answer=False, hides="nothing: both towers are plain and stand still")
-    fr = pic.scene(sc, VIEW, crop=((0, 0, 81), 232), lw=0.3)
-    child_hands(pic, fr, 0.8); grown_hands(pic, fr, 0.8)
-    pic.pointer(fr, 13.4, 36, "your hands", (-CW / 2 - 33, I["by"] + 52, BH - CZ))
-    pic.add(C.leader(66, 51, 54.5, 46.5), C.boxed(66, 51, "child's hands"))
+                    size=(82, 49), page=3, kind="inset", state=ALL, shows_answer=False, hides="nothing: both towers are plain and stand still")
+    fr = pic.scene(sc, VIEW, crop=((0, 0, 84), 262), lw=0.3)
+    child_hands(pic, fr, 0.7); grown_hands(pic, fr, 0.7)
+    pic.pointer(fr, 13.4, 33, "your hands", (-CW / 2 - 33, I["by"] + 52, BH - CZ))
+    a = fr.w((62, 0, 0))
+    pic.add(C.leader(67, 44.5, a[0] + 0.5, a[1] + 1.5), C.boxed(67, 44.5, "child's hands"))
     return pic
 
 
@@ -286,10 +288,13 @@ def head(x, y, r):
 
 def adult_face():
     """from the side: 30 cm between face and towers, to the picture's own scale"""
-    sc, t = rig(books=False, table=False)
-    pic = C.Picture("adult-face", "The card with the towers, seen from the side. A child's face stays at least 30 cm away from the towers.", size=(82, 38), page=3, kind="inset", state=ALL, shows_answer=False,
+    sc = rig(books=False, table=False, tape=False, towers=False)[0]
+    sc.put("tower0", at=(TX, 0, 0))              # one tower: from the side the second one stands exactly behind it
+    for k in (-1, 1):
+        sc.put(f"tape{k}", at=(TX, 0, 0))
+    pic = C.Picture("adult-face", "The card with the towers, seen from the side. A child's face stays at least 30 cm away from the towers.", size=(82, 33), page=3, kind="inset", state=ALL, shows_answer=False,
                     hides="nothing: both towers are plain and stand still")
-    fr = pic.scene(sc, (6, 90), region=(-292, -34, 215, 182), box=(1, 1, 80, 36), lw=0.3)
+    fr = pic.scene(sc, (0, 90), region=(-292, -34, 215, 182), box=(1, 1, 80, 31), lw=0.3)
     y = fr.w((TX, TY, 120))[1]
     x1 = fr.w((TX, TY, 120))[0]
     x0 = x1 - 300 * fr.s
@@ -336,9 +341,9 @@ def step3():
     sc.put("pencil", at=(-CW / 2 - r, I["by"] - 28, -CZ + r), tilt=[("x", -90)])
     pic = C.Picture("step-3", "Step 3: a closed book lies flat on each side of the card. A pencil lies in the left gap, between the book and the card. Arrows push both books towards the card. The close-up shows the pencil: it lies along the edge of the card.",
                     size=S3, page=4, kind="build", step=3, state=ALL, new=[("cover", 2), ("pencil", 1)], no_new_parts_reason="two books and a pencil from home; no printed part", shows_answer=False, hides="nothing: the towers stand still")
-    fr = pic.scene(sc, VIEW, crop=((16, 0, 143), 212), lw=0.3)
-    zc = (13.4, 34.8)
-    z = pic.zoom(fr, (-CW / 2, I["by"] - 4, 0), 32, zc, 12)
+    fr = pic.scene(sc, VIEW, crop=((8, 0, 143), 238), lw=0.3)
+    zc = (11.8, 36.2)
+    z = pic.zoom(fr, (-CW / 2, I["by"] - 4, 0), 32, zc, 10.6)
     for k, y, d in ((-1, 90, 40), (1, 30, 46)):
         w = fr.w((k * (CW / 2 + d), I["by"] + y, BH - CZ))
         v = fr.w((k * (CW / 2 + 2), I["by"] + y, BH - CZ))
@@ -352,11 +357,11 @@ def step4():
     for x in (-TX, TX):
         sc.put(tower(-s), at=(x, 0, 0), ghost=True)
     pic = C.Picture("step-4", "Step 4: the first shake. The child's hands hold the near edge and slide the card left and right between the books. The grown-up's hands lie flat on the books. Both plain towers swing left and right.",
-                    size=(88.5, 58), page=4, kind="try", step=4, state=[tower(s)], shows_answer=False, hides="both towers are plain and swing alike")
+                    size=(76, 50), page=4, kind="try", step=4, state=[tower(s)], shows_answer=False, hides="both towers are plain and swing alike")
     fr = pic.scene(sc, VIEW, crop=LOOK2, lw=0.3)
     child_hands(pic, fr, 0.85); grown_hands(pic, fr, 0.85)
     a = fr.w((0, 0, -CZ))
-    pic.add(span(a[0] - 7, a[0] + 7, a[1] + 4.2, h=3.2, w=1.4))
+    pic.add(span(a[0] - 6, a[0] + 6, a[1] + 5.6, h=3.2, w=1.4))
     return pic
 
 
@@ -378,9 +383,9 @@ def step56(n):
     x2, y2 = fr.w((TX + 10, TY + 18, H - 3))
     behind(pic, fr, sc, x2, y2)
     if n == 1:
-        pic.arrow(fr, fr.w((TX - 52, TY, 18)), fr.w((TX - 4, TY, 138)), "strip 1 (from low on the left to high on the right)", w=1.4, hs=4)
+        pic.arrow(fr, fr.w((TX - 38, TY, 14)), fr.w((TX + 2, TY, 134)), "strip 1 (from low on the left to high on the right)", w=1.4, hs=4)
     else:
-        pic.arrow(fr, fr.w((TX + 52, TY, 18)), fr.w((TX + 4, TY, 138)), "strip 2 (from low on the right to high on the left)", w=1.4, hs=4)
+        pic.arrow(fr, fr.w((TX + 38, TY, 14)), fr.w((TX - 2, TY, 134)), "strip 2 (from low on the right to high on the left)", w=1.4, hs=4)
     return pic
 
 
@@ -419,7 +424,7 @@ def step7():
     fr = pic.scene(sc, VIEW, crop=((0, 0, 110), 276), lw=0.3)
     child_hands(pic, fr, 0.85); grown_hands(pic, fr, 0.85)
     a = fr.w((0, 0, -CZ))
-    pic.add(span(a[0] - 7, a[0] + 7, a[1] + 4.2, h=3.2, w=1.4))
+    pic.add(span(a[0] - 6, a[0] + 6, a[1] + 5.6, h=3.2, w=1.4))
     for x in (-TX, TX):
         p = fr.w((x, TY + 4, ZR + 2))
         pic.add(C.badge(p[0], p[1], "?", r=3.6, size=5.6, colour=C.INK))
@@ -462,11 +467,12 @@ def answer():
     sc.put(tower(AMP), at=(-TX, 0, 0)); sc.put(tower(-AMP), at=(-TX, 0, 0), ghost=True)
     sc.put("tower0", at=(TX, 0, 0))
     strips(sc, TX, 2)
-    pic = C.Picture("answer", "The second shake. The plain tower swings far to the left and to the right, about 9 cm in all. The tower with the paper cross moves about 1 cm in all.", size=(84, 41), page=6, kind="science", state=["tower0"], shows_answer=True)
-    fr = pic.scene(sc, (0, 0), region=(-172, -14, 172, 220), box=(1, 5, 82, 35))
+    pic = C.Picture("answer", "The second shake, an estimate. The plain tower swings far to the left and to the right, about 9 cm in all. The tower with the paper cross moves about 1 cm in all.", size=(76, 41), page=6, kind="science", state=["tower0"], shows_answer=True)
+    fr = pic.scene(sc, (0, 0), region=(-172, -14, 172, 220), box=(22, 5, 53, 35))
     for x, a, s in ((-TX, AMP, "about 9 cm"), (TX, I["cross"] / 2, "about 1 cm")):
         c, y = swing(pic, fr, x, a, dz=10, h=2.6, w=1.0)
         pic.add(C.text(c, y - 2.6, s))
+    pic.add(C.text(1.6, y - 2.6, "estimate:", anchor="start"))
     return pic
 
 
@@ -479,8 +485,8 @@ def science():
     strips(sc, 98, 2)
     next(i for i in sc.items if i.name == "strip1").colour = "#f2a593"
     pic = C.Picture("science", "Two towers from the front. Left: a plain tower leans to the right. The line from its low left corner to its high right corner gets longer, the other line gets shorter. "
-                    "Right: a tower with the paper cross is pushed to the right. The strip on the longer line pulls tight and holds the roof.", size=(84, 45), page=6, kind="science", state=["tower0"], shows_answer=True)
-    fr = pic.scene(sc, (0, 0), region=(-150, -34, 170, 184), box=(1, 1, 82, 43))
+                    "Right: a tower with the paper cross starts to lean to the right. The strip on the longer line pulls tight and holds the roof.", size=(76, 42), page=6, kind="science", state=["tower0"], shows_answer=True)
+    fr = pic.scene(sc, (0, 0), region=(-150, -34, 170, 184), box=(1, 1, 74, 40))
     e = I["w"] / 2 - 7
     z0, z1 = I["bh"] / 2, ZR
     a, b = fr.w((-76 - e, TY, z0)), fr.w((-76 + e + lean, TY, z1 - 5))
@@ -493,20 +499,22 @@ def science():
     m2 = (c[0] * 0.8 + d[0] * 0.2, c[1] * 0.8 + d[1] * 0.2)
     pic.add(C.boxed(m2[0] + 3, m2[1], "shorter"))
     p = fr.w((98 - 38, TY, ZR))
-    pic.arrow(fr, (p[0] - 7, p[1]), p, "roof (a push to the right)", w=1.4, hs=3.4)
+    pic.arrow(fr, (p[0] - 7, p[1]), p, "roof (it leans to the right)", w=1.4, hs=3.4)
+    pic.add(C.text(p[0] - 4.2, p[1] + 5.6, "lean"))
     p = fr.w((-76 - 38, TY, ZR))
-    pic.arrow(fr, (p[0] - 7, p[1]), p, "roof of the plain tower (a push to the right)", w=1.4, hs=3.4)
+    pic.arrow(fr, (p[0] - 7, p[1]), p, "roof of the plain tower (it leans to the right)", w=1.4, hs=3.4)
+    pic.add(C.text(p[0] - 4.2, p[1] + 5.6, "lean"))
     y = fr.w((0, TY, -22))[1]
     pic.add(C.text(fr.w((-76, 0, 0))[0], y, "plain: it leans"), C.text(fr.w((98, 0, 0))[0], y, "cross: it holds"))
-    pic.pointer(fr, 76, 23, "tight", (98 + 9, TY - 0.5, z0 + (z1 - z0) * (0.5 + 9 / (2 * e))))
+    pic.pointer(fr, 69, 21.5, "tight", (98 + 9, TY - 0.5, z0 + (z1 - z0) * (0.5 + 9 / (2 * e))))
     return pic
 
 
 def further():
-    sc, pic = flick("further", "One finger pushes the roof of the plain tower 2 cm to the right. A dashed tower shows where it stood. The base is taped to the card.", (50, 42), 6, "try", "nothing: only the start of the next test")
+    sc, pic = flick("further", "One finger pushes the roof of the plain tower 2 cm to the right. A dashed tower shows where it stood. The base is taped to the card.", (42, 37), 6, "try", "nothing: only the start of the next test")
     for k in (-1, 1):
         sc.put(f"tape{k}")
-    fr = pic.scene(sc, (14, 12), box=(11, 7, 36, 33))
+    fr = pic.scene(sc, (14, 12), box=(9, 6, 31, 30))
     x, y = fr.w((20 - 38, TY + 8, ZR))
     pic.add(C.hand(x - 0.6, y, 0.62, 172, "point"))
     a, b = fr.w((38, TY, H)), fr.w((58, TY, H))

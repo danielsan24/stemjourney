@@ -10,8 +10,8 @@ row: R09
 bands: [6-8, 9-12]
 difficulty: 2
 session_minutes: {6-8: 30, 9-12: 40}
-print_hours: 2.1
-filament_grams: 69
+print_hours: 2.0
+filament_grams: 67
 source_candidates: [CAND-101]
 licence_provenance: redesign-from-concept
 status: prepared
@@ -45,7 +45,7 @@ Model: `model.py`, results `expected.md`. All are **model estimates, not bench-t
 | the prepared straw tower | 44 % | 0 to 14 mm | |
 
 - Both plain towers look alike in the first shake in 100 % of homes.
-- A plain tower's own beat: 1.6 to 2.6 swings a second, middle 2.1.
+- A plain tower's own beat: 1.6 to 2.6 swings a second, middle 2.1; a thick tower's: 2.3 to 3.3, middle 2.8.
 - 9–12: at half its beat a plain tower sways about 2 cm, at its own beat about 10 cm, at 1.7 times the beat about 3 cm (middle home). Its own beat gives the most in 98 % of homes.
 - What the grown-up tries the day before: the flick test on each tower and the whole card once.
 
@@ -54,7 +54,7 @@ Model: `model.py`, results `expected.md`. All are **model estimates, not bench-t
 |---|---|---|
 | does | tapes, slides the card, guesses, tapes the cross, slides again | the same, cuts the paper strips (round-tip child scissors, grown-up watching), then the "go further" |
 | guess | points at one of three pictures | the same, with a reason |
-| go further | | Find a tower's own beat: push the plain roof 2 cm aside with one finger, let go, tap along. Shake the card at that beat, then half as fast, then nearly twice as fast. When does the plain roof swing most? |
+| go further | | Find a tower's own beat: push the plain roof 2 cm aside with one finger, let go, tap once each time the roof comes back to the finger's side. Shake the card there and back once for each tap, then half as fast, then nearly twice as fast. When does the plain roof swing most? |
 | session | about 30 min | about 40 min |
 
 ## 4. Reuse of other parts: none
@@ -81,18 +81,19 @@ The card needs no part of another station.
 | the tape comes off the tower | wipe the plastic dry; 5 cm of tape, its end round the side |
 | the card jams or slides over a book | thicker book with a hard cover; set the gap again with the pencil |
 | a gap gets wider | stop, set it again with the pencil; press down a little more |
-| the towers only shiver, very fast | roof too light: next time, 100 % infill |
-| a wall has gaps or breaks | stop, bin the bits; before the next session, print the thick tower twice |
+| the towers swing much faster than twice a second | roof too light: next time, 100 % infill |
+| a roof swings too wide, or the roofs touch | stop, let them rest, then slide the card more slowly |
+| a wall has gaps or breaks | stop, bin the bits; before the next session, print two thick towers |
 
 ## 7. Time
-- **Printing:** 1 plate, about 2.1 h, about 69 g (slicer estimate: 68.5 g, 2.08 h at 100 % infill; `release/slicer.json`; sliced, not made yet). Two plates on a 180 mm bed.
+- **Printing:** 1 plate, about 2 h, about 67 g (slicer estimate: 67.3 g, 2.01 h at 100 % infill; `release/slicer.json`; sliced, not made yet). Two plates on a 180 mm bed.
 - **Grown-up before:** about 20 min, with the trial the day before. **Session:** 30 or 40 min. **Clearing up:** 5 min.
 
 ## 8. What you need
 | printed part | size (mm) | what it does |
 |---|---|---|
 | tower ×2 | 76 wide, 170 tall, 26 deep | base, two thin springy walls and a heavy roof in one piece; both are the same |
-| thick tower (optional, then ×2) | the same outside | only if a wall comes out with gaps or breaks |
+| thick tower (optional, then ×2) | the same outside; walls 1.2 by 3.6, roof 22.4 deep | only if a wall comes out with gaps or breaks; the pair is about 85 g and 2.5 h (slicer estimate) |
 
 **Needed, from home:** a flat piece of corrugated card from a box, 30 cm by 21 cm; 1 sheet of plain paper (two strips, 17 cm by 15 mm); sticky tape, 15 to 19 mm wide; a pencil; a ruler; 2 heavy books with hard covers, at least 2 cm thick; scissors; a firm, level table.
 **Nice to have:** a smartphone to film in slow motion; markers to draw windows on the roofs.
@@ -115,7 +116,7 @@ In full in `contract.json`, `required_lines`.
 - NGSS: 4-ESS3-2 (reducing the impact of natural Earth processes), 3-5-ETS1-3 (fair tests on a model). Indicazioni Nazionali: Scienze (Earth, forces), Tecnologia (build and compare structures), Matematica (triangles and quadrilaterals).
 
 ## 11. Licence provenance
-CAND-101: a commercial kit-family title only; nothing beyond the title was read, no open licence, nothing adapted. Shake tables and cross bracing are public engineering ideas. Redesign from concept: no geometry, text or picture copied; no outside source or number was used for the CAD.
+CAND-101 (`research/candidates.jsonl`; that entry has no source page, so there is no URL to give): a commercial kit-family title only; nothing beyond the title was read, no open licence, nothing adapted. Shake tables and cross bracing are public engineering ideas. Redesign from concept: no geometry, text or picture copied; no outside source or number was used for the CAD.
 
 ## 12. Needs a human
 No part has been made yet. To try on a bench: the real beat and damping, how wide a child makes the roofs swing, how straight a child of 6 tapes the strips, whether tape holds on a textured print, how long the thin walls last. The grown-up's trial the day before is the check in each home.
@@ -126,4 +127,4 @@ No part has been made yet. To try on a bench: the real beat and damping, how wid
 - **Two towers at once** on the same card, not one tower twice: nobody can shake twice in just the same way.
 - **Cross of paper strips,** not card: even paper is enough, and it shows that a strip only pulls.
 - **The search for the "worst speed"** with a timer and table became the 9–12 "go further", with tapping along. The ruler scale, the heavy-roof failure and the story sections went out.
-- **Print:** 66 g and 2.2 h planned, now 69 g and 2.1 h (slicer).
+- **Print:** 66 g and 2.2 h planned, now 67 g and 2 h (slicer).

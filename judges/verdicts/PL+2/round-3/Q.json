@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "PL+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed experiments/PL+2/cad/out/preview/tower.png and tower_thick.png, all six pages dist/preview/PL+2/page-1.png to page-6.png, and enlarged crops of the figures cut from dist/pdf-a4/PL+2.pdf (scored at page scale).",
+  "Q5.1: tower.png shows one piece: wide rounded roof block, two thin walls, base with a tall front edge and a thin plank behind. page-1.png parts figure shows two identical towers with the same silhouette, proportions, fillets and plank; label 'tower x2' matches parts.json qty 2 and spec section 8. '17 cm' matches the 170 mm CAD height. Page-4.png step 1 chip '2 x tower' shows both.",
+  "Q5.2: page-1.png hero labels roof, thin wall, base, card, book and table each end on the right object; page-4.png step 2 'tape' points at the tape on the base's plank end; page-6.png 'tight' points at the low-left to high-right strip, which is the diagonal that lengthens when the roof is pushed right.",
+  "Q5.3: page-4.png steps 1 to 4 are possible: flat fronts towards the reader (print front face, not the lying print pose), 11 cm and 9 cm as in the CAD scene (TOWER_Y 110, gap 90), tape behind the walls on the free plank ends, pencil in one gap only, books behind the near edge, then both towers bend sideways alike. page-5.png step 5 adds one strip low left to high right with 2 tapes, step 6 the opposite strip with 2 tapes; the hand is behind the roof as the text says. Handedness stays the same through steps 5, 6, 7.",
+  "page-2.png and page-6.png flick figures: roof moved 2 cm with walls bent as the double-clamped CAD walls bend, base held or taped. page-3.png top view, side view (roof overhanging backwards, plank behind the walls) and hands figure agree with the mesh. page-6.png 'about 9 cm' is to scale against the 7.6 cm roof.",
+  "Q5.5: the figures are projected from the CAD solids by content/PL+2/illustrations/make_figs.py, so a CAD change carries into the pictures; assets.svg holds no drawing of this part.",
+  "4 and not 5: small polish items only, listed in non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+2/illustrations/step-5.svg and step-6.svg (page 5): the black arrow lies over the new strip and covers its lower end; move it beside the strip.",
+  "step-5.svg, step-6.svg, step-7.svg (page 5): tape on the front of roof and base is drawn grey-blue, darker than the '2 x tape' chip and the tape on the card; use the chip's light blue.",
+  "step-8.svg (page 5): the hands are small against the ruler's centimetre marks (about 5 cm tall); enlarge the hands or space the marks closer.",
+  "story.md page 2, 'A wall has gaps or breaks?': the optional thick tower has no picture; a small inset of its roof back with the T would help to tell it from the plain tower (tower_thick.png)."
+ ],
+ "judged_hash": "c868079bda6fb0e540fce819e0deaf18d17d3d3d4e2960f3512b536ec10c1d9f",
+ "pages_viewed": [
+  "dist/preview/PL+2/page-1.png",
+  "dist/preview/PL+2/page-2.png",
+  "dist/preview/PL+2/page-3.png",
+  "dist/preview/PL+2/page-4.png",
+  "dist/preview/PL+2/page-5.png",
+  "dist/preview/PL+2/page-6.png"
+ ],
+ "confidence": "high"
+}

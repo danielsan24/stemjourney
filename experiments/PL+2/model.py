@@ -22,7 +22,7 @@ BASE_H = 12.0     # height of the base's front edge: the paper strips are taped 
 STROKE = 7.5      # how far the card slides between the books: one pencil, used as a spacer
 STRIP_W = 15.0    # paper strip
 GAP_TOWERS = 90.0  # clear space between the two towers on the card
-THICK = {"t": 1.2, "w": 4.0, "roof_d": 25.0}     # the optional thick tower: no wall under 1.2 mm, a deeper and so heavier roof
+THICK = {"t": 1.2, "w": 3.6, "roof_d": 22.4}     # the optional thick tower: walls of 1.2 mm, less deep to keep the swing slow; a deeper and so heavier roof; a pair stays under 90 g
 
 META = {
     "exp": "PL+2", "title": "The Shake Table Towers",

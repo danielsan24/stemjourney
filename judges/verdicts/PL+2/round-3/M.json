@@ -1,0 +1,23 @@
+{
+ "judge": "M",
+ "item": "PL+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/PL+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png. The first read of page-3.png found an empty file; on the second read it was complete, and the hash was unchanged.",
+  "page-6 Why it works (M5.1, M5.3): mechanism is correct for this apparatus: card moves, roof lags by inertia, thin walls bend, one diagonal lengthens, paper hardly stretches, so that strip goes tight and holds the roof. The 9-12 lines (a strip only pulls, so two are needed) extend the 6-8 lines without contradicting them.",
+  "page-6 science picture (M1.2 check): tower leans right, the low-left to high-right diagonal is marked 'longer' and the other 'shorter'; the same diagonal is marked 'tight' on the crossed tower. Correct. Walls are drawn S-bent with a level roof, right for walls fixed at both ends.",
+  "Own hand check of the rhythm from experiments/PL+2/expected.md inputs (two walls 0.8 x 5.5 x 142 mm, E 3000 MPa, roof 24.1 g): about 2.5 swings/s, about 2.0 with the roof's weight acting on the leaning walls. Agrees with 'about twice a second' and '6 swings ... about 3 seconds' (page-2). A lighter roof does swing faster, as stated.",
+  "Magnitudes (M5.4): plain 5 to 15 cm and cross 2 cm or less are labelled estimates on pages 3 and 6 and match the model ranges in expected.md (51 to 151 mm, 1 to 15 mm). These are model values, not a bench test. Help boxes on pages 4 and 6 cover other outcomes.",
+  "page-6 9-12 'beat': one tap per return to the finger's side is one full period, one card trip there and back per tap is driving at resonance, and 'each push adds to the last one' is correct; 'should swing furthest' is suitably hedged.",
+  "No intention is given to matter anywhere in the explanation (M5.2). Units are cm, mm, g and % throughout; bank-card thickness (about 0.8 mm) and A4 size comparisons are right (M5.5). 'Engineers use tests like this one' (page-3) is true."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+2/story.md, page 4 box 'If the first shake doesn't work', 'They do not swing alike? One base is loose.': a loose base is the likely cause, not the only one (wall thickness can differ between prints). Change to 'One base may be loose.'",
+  "content/PL+2/story.md, page 2 'It swings much faster than twice a second? The roof is too light' and page 4 'Roof too light': walls printed too thick also speed up the swing. Change to 'The roof is probably too light' and 'Roof probably too light'.",
+  "content/PL+2/story.md, page 5 step 8: the estimates are sway measured relative to the moving card (expected.md), but the child sees the roof against the room, which adds roughly the card's own travel of under about 1 cm. Add to step 8: 'The card moves a little too: do not count that.' The A/B/C result is not affected."
+ ],
+ "judged_hash": "c868079bda6fb0e540fce819e0deaf18d17d3d3d4e2960f3512b536ec10c1d9f",
+ "confidence": "high"
+}

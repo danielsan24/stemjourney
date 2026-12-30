@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "PL+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Built here: make cad and make cad-check for PL+2, both clean. tower and tower_thick (.stl and .3mf, re-loaded with trimesh): watertight, one body, 76 x 170 x 26 mm (envelope 170), overhang area 0, no bridges, no supports, no brim (cad/out/check_mesh.json).",
+  "Caps: 67.9 g / 2.05 h at the stated 100 % infill (volume 27.377 cm3 x 1.24 = 33.9 g each, recomputed), light tier; no shrink pass needed. Optional thick pair 86.5 g / 2.57 h by the notes, under 90 g / 5 h (cad/print_notes.md 'Settings and estimates').",
+  "Walls: tower springs measure 0.80 x 5.5 mm and tower_thick springs 1.20 x 3.6 mm on the mesh at mid-height, both under the 1.6 mm load-bearing rule. print_notes.md 'Mesh checks' names both deviations with a credible reason (stiffness goes with thickness cubed; the wall is the spring of the experiment) and ships a rebuilt alternative, tower_thick, with its own meshes and plates. So A3.3 (cap exceeded, no alternative) is not reached; A5.3 is met only through recorded deviations.",
+  "Fits: none. One-piece tower, no bought object in a bore; the sizes that matter are named parameters in model.py (T_WALL, W_WALL, L_WALL, ROOF, THICK) read by cad/pl_plus_2.py. The way of the card is set by a pencil, an adjustable feature. The fit coupon is addressed: not needed.",
+  "Printers: print/compatibility.md has bed and stock PLA profile for all four targets and the A1 mini; print_notes.md repeats the profile names. The notes record clean slices on A1, P2S and A1 mini profiles and say plainly that CORE One+ and K3 were not sliced and that nothing was printed. I did not re-run the slicer.",
+  "A1 mini: native fit, tightest margin 5 mm per side; four single-tower plates in cad/out/bed_180mm/ (plate_1, plate_2, variants, variants_2) each opened: 0..76 x 0..170 x 0..26 mm. LW-PLA: not used.",
+  "Mesh finding (rays along y through the wall centre): in the first 0.4 mm of height the 0.4 mm first-layer bevel of the roof runs across the wall's upper end, so wall and roof are not joined there: gap 154.01 to 154.35 mm at z = 0.05, 154.20 at z = 0.2, closed at z = 0.39. Same on tower_thick. It is a small crack-shaped notch at the clamped end where the wall bends most, against the source's own FILLET comment 'no sharp notch where it bends most'. The remaining 5.1 mm of the 5.5 mm wall depth is joined and filleted, so the part still prints and works.",
+  "The rubric's judge A inputs contain no images; none was needed or viewed."
+ ],
+ "blocking_fixes": [
+  "experiments/PL+2/cad/pl_plus_2.py, tower(): remove the notch between wall and roof in the first 0.4 mm. Leave the roof's lower front edge unbevelled where the walls meet it, or carry each wall (with its fillet width, t + 2 x FILLET) about 1 mm into the roof at full depth from z = 0, as is already done at the base; then add an assembly check that the section at z = 0.1 mm is one piece, for tower and tower_thick."
+ ],
+ "non_blocking": [
+  "experiments/PL+2/model.py INPUTS 't' and print_notes.md 'Fits' table: the simulated wall range is 0.74 to 0.88 mm, narrower than the project's +/-0.15 mm machine variation; state the result at 0.65 and 0.95 mm.",
+  "print_notes.md 'Printer compatibility': add slicer totals for CORE One+ and K3 when those profiles are available."
+ ],
+ "judged_hash": "d7342904ece38294f76a8943fd58c2e613dfb3b7d0317156a01f33498e352808",
+ "confidence": "med"
+}

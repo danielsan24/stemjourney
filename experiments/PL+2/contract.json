@@ -168,7 +168,7 @@
   {
    "id": "same_small",
    "symptom": "both towers hardly swing in the first shake",
-   "recovery": "go on a little longer and change speed slowly: about two times there and back each second works best",
+   "recovery": "go on a little longer and change speed slowly: about two times there and back each second works best; thick towers nearly three times",
    "fix_regex": "(?i)hardly swing[\\s\\S]{0,200}two times there and back each second"
   },
   {
@@ -203,14 +203,20 @@
   },
   {
    "id": "too_fast",
-   "symptom": "the towers only shiver, very fast",
+   "symptom": "the towers swing much faster than twice a second",
    "recovery": "the roof is too light: next time, print both towers with 100 % infill",
-   "fix_regex": "(?i)only shiver[\\s\\S]{0,160}100 % infill"
+   "fix_regex": "(?i)much faster than twice a second[\\s\\S]{0,160}100 % infill"
+  },
+  {
+   "id": "too_wide",
+   "symptom": "a roof swings too wide, or the roofs touch",
+   "recovery": "stop, let them rest, then slide the card more slowly",
+   "fix_regex": "(?i)swings too wide[\\s\\S]{0,120}more slowly"
   },
   {
    "id": "wall_breaks",
    "symptom": "a wall has gaps or breaks",
-   "recovery": "stop and bin the broken bits; before the next session, print the thick tower twice",
+   "recovery": "stop and bin the broken bits; before the next session, print two thick towers",
    "fix_regex": "(?i)wall has gaps or breaks[\\s\\S]{0,200}thick tower"
   }
  ],
@@ -281,8 +287,8 @@
   {
    "id": "thick_tower",
    "page": 2,
-   "text": "A wall has gaps or breaks? Print the thick tower instead (fit_variants, same folder). Print it twice: always use two of the same kind.",
-   "regex": "(?i)A[\\s*]+wall[\\s*]+has[\\s*]+gaps[\\s*]+or[\\s*]+breaks\\?[\\s*]+Print[\\s*]+the[\\s*]+thick[\\s*]+tower[\\s*]+instead[\\s*]+\\(fit_variants,[\\s*]+same[\\s*]+folder\\)\\.[\\s*]+Print[\\s*]+it[\\s*]+twice:[\\s*]+always[\\s*]+use[\\s*]+two[\\s*]+of[\\s*]+the[\\s*]+same[\\s*]+kind\\.",
+   "text": "A wall has gaps or breaks? Print two thick towers instead, also with 100 % infill (all fit_variants files, same folder). Always use two of the same kind.",
+   "regex": "(?i)A[\\s*]+wall[\\s*]+has[\\s*]+gaps[\\s*]+or[\\s*]+breaks\\?[\\s*]+Print[\\s*]+two[\\s*]+thick[\\s*]+towers[\\s*]+instead,[\\s*]+also[\\s*]+with[\\s*]+100[\\s*]+%[\\s*]+infill[\\s*]+\\(all[\\s*]+fit_variants[\\s*]+files,[\\s*]+same[\\s*]+folder\\)\\.[\\s*]+Always[\\s*]+use[\\s*]+two[\\s*]+of[\\s*]+the[\\s*]+same[\\s*]+kind\\.",
    "why": "A: the way out of the 0.8 mm walls"
   },
   {
@@ -295,8 +301,8 @@
   {
    "id": "trial",
    "page": 2,
-   "text": "Try the whole card once yourself, with the cross on one tower. The two towers must then sway clearly differently. Keep that to yourself. Then peel the strips off: the child tapes them on.",
-   "regex": "(?i)Try[\\s*]+the[\\s*]+whole[\\s*]+card[\\s*]+once[\\s*]+yourself,[\\s*]+with[\\s*]+the[\\s*]+cross[\\s*]+on[\\s*]+one[\\s*]+tower\\.[\\s*]+The[\\s*]+two[\\s*]+towers[\\s*]+must[\\s*]+then[\\s*]+sway[\\s*]+clearly[\\s*]+differently\\.[\\s*]+Keep[\\s*]+that[\\s*]+to[\\s*]+yourself\\.[\\s*]+Then[\\s*]+peel[\\s*]+the[\\s*]+strips[\\s*]+off:[\\s*]+the[\\s*]+child[\\s*]+tapes[\\s*]+them[\\s*]+on\\.",
+   "text": "Try the whole card once yourself, with the cross on one tower. The two towers must then sway clearly differently. Keep that to yourself. Then peel the strips off and take the towers off the card too: the child tapes them on.",
+   "regex": "(?i)Try[\\s*]+the[\\s*]+whole[\\s*]+card[\\s*]+once[\\s*]+yourself,[\\s*]+with[\\s*]+the[\\s*]+cross[\\s*]+on[\\s*]+one[\\s*]+tower\\.[\\s*]+The[\\s*]+two[\\s*]+towers[\\s*]+must[\\s*]+then[\\s*]+sway[\\s*]+clearly[\\s*]+differently\\.[\\s*]+Keep[\\s*]+that[\\s*]+to[\\s*]+yourself\\.[\\s*]+Then[\\s*]+peel[\\s*]+the[\\s*]+strips[\\s*]+off[\\s*]+and[\\s*]+take[\\s*]+the[\\s*]+towers[\\s*]+off[\\s*]+the[\\s*]+card[\\s*]+too:[\\s*]+the[\\s*]+child[\\s*]+tapes[\\s*]+them[\\s*]+on\\.",
    "why": "K: untested design"
   },
   {
@@ -358,8 +364,8 @@
   {
    "id": "size",
    "page": 3,
-   "text": "Each tower is 17 cm tall. Nothing you use is smaller than 30 mm: tear tape in pieces at least 5 cm long.",
-   "regex": "(?i)Each[\\s*]+tower[\\s*]+is[\\s*]+17[\\s*]+cm[\\s*]+tall\\.[\\s*]+Nothing[\\s*]+you[\\s*]+use[\\s*]+is[\\s*]+smaller[\\s*]+than[\\s*]+30[\\s*]+mm:[\\s*]+tear[\\s*]+tape[\\s*]+in[\\s*]+pieces[\\s*]+at[\\s*]+least[\\s*]+5[\\s*]+cm[\\s*]+long\\.",
+   "text": "Each tower is 17 cm tall. Every piece is at least 5 cm long: tear tape in pieces at least 5 cm long.",
+   "regex": "(?i)Each[\\s*]+tower[\\s*]+is[\\s*]+17[\\s*]+cm[\\s*]+tall\\.[\\s*]+Every[\\s*]+piece[\\s*]+is[\\s*]+at[\\s*]+least[\\s*]+5[\\s*]+cm[\\s*]+long:[\\s*]+tear[\\s*]+tape[\\s*]+in[\\s*]+pieces[\\s*]+at[\\s*]+least[\\s*]+5[\\s*]+cm[\\s*]+long\\.",
    "why": "F13"
   },
   {
@@ -372,9 +378,16 @@
   {
    "id": "stop_condition",
    "page": 3,
-   "text": "Stop if a tower cracks, a wall stays bent, the tape on a base comes loose, a book slides, or a roof swings wider than your open hand.",
-   "regex": "(?i)stop if(?=[^.]*tower cracks)(?=[^.]*wall)(?=[^.]*tape)(?=[^.]*book)(?=[^.]*roof swings wider)",
+   "text": "Stop if a tower cracks, a wall stays bent, the tape on a base comes loose, a book slides, or a roof swings wider than your open hand, spread from thumb to little finger.",
+   "regex": "(?i)stop if(?=[^.]*tower cracks)(?=[^.]*wall)(?=[^.]*tape)(?=[^.]*book)(?=[^.]*roof swings wider than your open hand, spread from thumb to little finger)",
    "why": "F17"
+  },
+  {
+   "id": "slide_help",
+   "page": 3,
+   "text": "A second grown-up slides the card with the child, or slides it while the child counts and watches. Your hands stay on the books.",
+   "why": "R, F15",
+   "regex": "(?i)A[\\s*]+second[\\s*]+grown-up[\\s*]+slides[\\s*]+the[\\s*]+card[\\s*]+with[\\s*]+the[\\s*]+child,[\\s*]+or[\\s*]+slides[\\s*]+it[\\s*]+while[\\s*]+the[\\s*]+child[\\s*]+counts[\\s*]+and[\\s*]+watches\\.[\\s*]+Your[\\s*]+hands[\\s*]+stay[\\s*]+on[\\s*]+the[\\s*]+books\\."
   },
   {
    "id": "bin_broken",
@@ -512,16 +525,23 @@
   {
    "id": "step_stop",
    "page": 4,
-   "text": "Stop if a wall cracks, a book slides, or a roof swings wider than the grown-up's open hand.",
-   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+wall[\\s*]+cracks,[\\s*]+a[\\s*]+book[\\s*]+slides,[\\s*]+or[\\s*]+a[\\s*]+roof[\\s*]+swings[\\s*]+wider[\\s*]+than[\\s*]+the[\\s*]+grown-up['’]s[\\s*]+open[\\s*]+hand\\.",
+   "text": "Stop if a wall cracks or stays bent, the tape on a base comes loose, a book slides, or a roof swings wider than the grown-up's open hand, spread from thumb to little finger.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+wall[\\s*]+cracks[\\s*]+or[\\s*]+stays[\\s*]+bent,[\\s*]+the[\\s*]+tape[\\s*]+on[\\s*]+a[\\s*]+base[\\s*]+comes[\\s*]+loose,[\\s*]+a[\\s*]+book[\\s*]+slides,[\\s*]+or[\\s*]+a[\\s*]+roof[\\s*]+swings[\\s*]+wider[\\s*]+than[\\s*]+the[\\s*]+grown-up['’]s[\\s*]+open[\\s*]+hand,[\\s*]+spread[\\s*]+from[\\s*]+thumb[\\s*]+to[\\s*]+little[\\s*]+finger\\.",
    "why": "F, step 4"
   },
   {
    "id": "step_stop_again",
    "page": 5,
-   "text": "Stop if a wall cracks, a book slides, or a roof swings wider than the grown-up's open hand.",
-   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+wall[\\s*]+cracks,[\\s*]+a[\\s*]+book[\\s*]+slides,[\\s*]+or[\\s*]+a[\\s*]+roof[\\s*]+swings[\\s*]+wider[\\s*]+than[\\s*]+the[\\s*]+grown-up['’]s[\\s*]+open[\\s*]+hand\\.",
+   "text": "Stop if a wall cracks or stays bent, the tape on a base comes loose, a book slides, or a roof swings wider than the grown-up's open hand, spread from thumb to little finger.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+wall[\\s*]+cracks[\\s*]+or[\\s*]+stays[\\s*]+bent,[\\s*]+the[\\s*]+tape[\\s*]+on[\\s*]+a[\\s*]+base[\\s*]+comes[\\s*]+loose,[\\s*]+a[\\s*]+book[\\s*]+slides,[\\s*]+or[\\s*]+a[\\s*]+roof[\\s*]+swings[\\s*]+wider[\\s*]+than[\\s*]+the[\\s*]+grown-up['’]s[\\s*]+open[\\s*]+hand,[\\s*]+spread[\\s*]+from[\\s*]+thumb[\\s*]+to[\\s*]+little[\\s*]+finger\\.",
    "why": "F, step 7"
+  },
+  {
+   "id": "again_stop",
+   "page": 6,
+   "text": "Stop if a wall cracks or stays bent, the tape on a base comes loose, a book slides, or a roof swings wider than the grown-up's open hand, spread from thumb to little finger.",
+   "why": "F, going on: page 6",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+wall[\\s*]+cracks[\\s*]+or[\\s*]+stays[\\s*]+bent,[\\s*]+the[\\s*]+tape[\\s*]+on[\\s*]+a[\\s*]+base[\\s*]+comes[\\s*]+loose,[\\s*]+a[\\s*]+book[\\s*]+slides,[\\s*]+or[\\s*]+a[\\s*]+roof[\\s*]+swings[\\s*]+wider[\\s*]+than[\\s*]+the[\\s*]+grown-up['’]s[\\s*]+open[\\s*]+hand,[\\s*]+spread[\\s*]+from[\\s*]+thumb[\\s*]+to[\\s*]+little[\\s*]+finger\\."
   },
   {
    "id": "if_it_doesnt_work",
@@ -538,6 +558,13 @@
    "why": "F, 9-12 step"
   },
   {
+   "id": "further_faces",
+   "page": 6,
+   "text": "Faces stay at least 30 cm away. Push the roof",
+   "why": "F, 9-12 step: beside the finger push",
+   "regex": "(?i)Faces[\\s*]+stay[\\s*]+at[\\s*]+least[\\s*]+30[\\s*]+cm[\\s*]+away\\.[\\s*]+Push[\\s*]+the[\\s*]+roof"
+  },
+  {
    "id": "further_fingers",
    "page": 6,
    "text": "Hold only the near edge of the card. No fingers between the card and a book. Faces stay at least 30 cm away. Grown-up: lay your hands flat on top of the books.",
@@ -550,6 +577,34 @@
    "text": "Finished? Lay the towers flat in a bag or box, out of reach of children under 3. Put used tape and broken bits in the bin.",
    "regex": "(?i)Finished\\?[\\s*]+Lay[\\s*]+the[\\s*]+towers[\\s*]+flat[\\s*]+in[\\s*]+a[\\s*]+bag[\\s*]+or[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+Put[\\s*]+used[\\s*]+tape[\\s*]+and[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
    "why": "F13"
+  },
+  {
+   "id": "further_hands",
+   "page": 6,
+   "text": "Grown-up: hands flat on top of the books. Keep saying the beat aloud.",
+   "regex": "(?i)Grown-up:[\\s*]+hands[\\s*]+flat[\\s*]+on[\\s*]+top[\\s*]+of[\\s*]+the[\\s*]+books\\.[\\s*]+Keep[\\s*]+saying[\\s*]+the[\\s*]+beat[\\s*]+aloud\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "step_slide_help",
+   "page": 4,
+   "text": "Too hard? A second grown-up slides.",
+   "regex": "(?i)Too[\\s*]+hard\\?[\\s*]+A[\\s*]+second[\\s*]+grown-up[\\s*]+slides\\.",
+   "why": "R"
+  },
+  {
+   "id": "step_slide_help_again",
+   "page": 5,
+   "text": "Too hard? A second grown-up slides.",
+   "regex": "(?i)Too[\\s*]+hard\\?[\\s*]+A[\\s*]+second[\\s*]+grown-up[\\s*]+slides\\.",
+   "why": "R"
+  },
+  {
+   "id": "thick_beat",
+   "page": 4,
+   "text": "Thick towers: nearly three times.",
+   "regex": "(?i)Thick[\\s*]+towers:[\\s*]+nearly[\\s*]+three[\\s*]+times\\.",
+   "why": "K, M"
   }
  ],
  "choice_sets": [
@@ -615,7 +670,7 @@
   {
    "id": "trial",
    "when": "the day before",
-   "regex": "(?i)Try[\\s*]+the[\\s*]+whole[\\s*]+card[\\s*]+once[\\s*]+yourself,[\\s*]+with[\\s*]+the[\\s*]+cross[\\s*]+on[\\s*]+one[\\s*]+tower\\.[\\s*]+The[\\s*]+two[\\s*]+towers[\\s*]+must[\\s*]+then[\\s*]+sway[\\s*]+clearly[\\s*]+differently\\.[\\s*]+Keep[\\s*]+that[\\s*]+to[\\s*]+yourself\\.[\\s*]+Then[\\s*]+peel[\\s*]+the[\\s*]+strips[\\s*]+off:[\\s*]+the[\\s*]+child[\\s*]+tapes[\\s*]+them[\\s*]+on\\."
+   "regex": "(?i)Try[\\s*]+the[\\s*]+whole[\\s*]+card[\\s*]+once[\\s*]+yourself,[\\s*]+with[\\s*]+the[\\s*]+cross[\\s*]+on[\\s*]+one[\\s*]+tower\\.[\\s*]+The[\\s*]+two[\\s*]+towers[\\s*]+must[\\s*]+then[\\s*]+sway[\\s*]+clearly[\\s*]+differently\\.[\\s*]+Keep[\\s*]+that[\\s*]+to[\\s*]+yourself\\.[\\s*]+Then[\\s*]+peel[\\s*]+the[\\s*]+strips[\\s*]+off[\\s*]+and[\\s*]+take[\\s*]+the[\\s*]+towers[\\s*]+off[\\s*]+the[\\s*]+card[\\s*]+too:[\\s*]+the[\\s*]+child[\\s*]+tapes[\\s*]+them[\\s*]+on\\."
   },
   {
    "id": "place",
@@ -745,6 +800,12 @@
    "where": "page 4 help",
    "text": "the roof is too light",
    "model_output": "roof at the stock 15 % infill: clear in 77 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 test",
+   "text": "the thick towers swing about three times a second",
+   "model_output": "own beat 2.3 to 3.3 swings a second, middle 2.8; difference clear in 90 % of homes",
    "result": "ok"
   }
  ]
