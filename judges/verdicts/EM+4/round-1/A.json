@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "EM+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check EP=EM+4 (run by this judge): lid x1 ok, watertight, one body, 119.93 x 119.96 x 3.2 mm, no overhang area, longest bridge 1.8 mm; 26.9 g / 0.9 h, tier light, nothing missing in the spec (no shrink pass needed). A5.1 and A5.3 numeric caps met.",
+  "cad/out/lid.stl, lid.3mf and bed_180mm/plate_1.3mf opened: all watertight, one body, same volume 27776 mm3; the 3MF files are in millimetres.",
+  "Sections of lid.stl at ten heights: slot, groove, marks and base arcs are as in the source. Thinnest designed floor 1.4 mm (over an arc, under LOOK); the lid carries no load, so the 1.2 mm limit applies. The checker's lower local wall figures (p01 0.93, min 0.09 mm) were not traced one by one; p05 is 1.4 mm and the checker reports no problem.",
+  "cad/em_plus_4.py: every fit dimension is a named parameter (SLOT_X, SLOT_Y, GROOVE_W, GROOVE_D, LID_D, WIRE_D, CLIP_W, HOOK_W, POT_D) and assembly_checks() asserts them at 0.15 mm variation: 3.65 / 3.85 mm spare in the slot, 1.85 mm in the groove, lid 5 to 20 mm over the pot edge.",
+  "cad/print_notes.md 'Fits': the joints are clearance-only, looser than the free class on purpose because clips and bottles vary; each has an adjustment (bend the clip, tape, press the foil down), and the coupon is named and stated as not needed. A5.2 met.",
+  "Tightest relation: thinnest wire 0.8 mm in the 0.6 mm groove stands only 0.05 mm proud at -0.15 mm; pressing the foil down beside the wire is the documented adjustment.",
+  "print/compatibility.md: bed and exact stock PLA profile recorded for A1, P2S, CORE One+, K3 and A1 mini; print_notes.md names the same five profiles. It says the A1, P2S and A1 mini plates were sliced and openly says the Prusa and Creality profiles were not. The slicer result file is not an input of this judge and was not opened, so the slicing claim is the notes' own.",
+  "A1 mini: native fit, about 30 mm margin per side, no brim; cad/out/bed_180mm/plates.json has one plate and the detection corner is free.",
+  "No LW-PLA part: A5.4 does not apply. Real clips and bottles were not measured and nothing was printed; spec.md sections 8 and 11 and print_notes.md say so.",
+  "Image viewed: cad/out/preview/lid.png (raised square, slot, open groove, LOOK and arrow on top; flat base down).",
+  "Why not 5: print/compatibility.md still lists the interfaces of a superseded EM+4 design (see non_blocking). It does not affect printing or use of the lid."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "print/compatibility.md lines 456-459 (four EM+4 rows: housing window, 1.2 mm rod bore with split collar, 40 mm disc collar, scale-card slot): replace with the real interfaces: clip in slot 5 x 12 mm, clip in groove 12 x 0.6 mm, lid 120 mm on a pot 80 to 110 mm across.",
+  "cad/print_notes.md 'Printer compatibility': slice the lid plate with the Prusa CORE One+ and Creality K3 profiles too and record the result, or keep the present statement that they were not sliced.",
+  "cad/em_plus_4.py GROOVE_D: 0.4 mm instead of 0.6 mm would leave the thinnest wire 0.25 mm proud at -0.15 mm instead of 0.05 mm (two 0.20 mm layers)."
+ ],
+ "judged_hash": "42428fd1da0be36356d0eb816b1c0103bea39ddf76f2b28e00d7a53d5fa90112",
+ "confidence": "high"
+}

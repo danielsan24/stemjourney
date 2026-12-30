@@ -1,0 +1,32 @@
+{
+ "judge": "R",
+ "item": "DY+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "R5.1 met: tools/check_pdf.py reports min_text_pt 11.0 on dist/pdf-a4/DY+1.pdf; a font dump of all 6 pages shows only the page number at 9 pt, figure labels at about 11 pt or more, step text 11.5 pt. templates/booklet-a4.css sets margins of 14 mm (16 mm at the foot). The tiny numbers on the drawn launcher foot are repeated in large insets (page-4.png step 6, page-5.png steps 11 and 12).",
+  "R5.2 met: greyscale copies of all six pages made and viewed. On page-6.png the three paths differ by solid, dashed and dotted lines and each has a label; holes and markers carry numbers; parts have name labels; arrows have white outlines. No instruction names a colour.",
+  "R5.3 met: left-aligned ragged-right sans-serif text, line height 1.4 in templates/booklet-card.css, no italic or all-caps paragraph, no text over busy pictures, dark ink on pale boxes. Weak spot: the Needed list on page-1.png is one unbroken paragraph of 12 lines.",
+  "R5.4 met: page-4.png top line, 'Fiddly rolling, folding or taping? A grown-up holds the paper. You press.' covers steps 2 to 4; the step 6 box and step 11 on page-5.png let the grown-up hold the foot; scissors are grown-up only. Page-3.png 'Easier' also covers a child who cannot lie down, blow hard, or hold and push. The kneeling option stands again on page 5, the blowing option does not.",
+  "R5.5 met: page-1.png and page-2.png ask for a flat lane 10 x 3 m, with a paved area in a park or a school or sports hall as places; no garden or car is assumed. The indoor alternative is a large hall. Materials are straws, paper and tape; experiments/DY+1/spec.md section 8 declares no new top-up.",
+  "R5.6: a card has no cast. The people shown (page-1.png, page-2.png hand, page-3.png plan, page-5.png) have varied skin tones, no gendered role and no family assumption; 'grown-up' is used throughout.",
+  "Plain English: short literal sentences, no idioms or story back-references.",
+  "All images viewed: page-1.png to page-6.png in dist/preview/DY+1/, in colour and in greyscale."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+1/story.md, page 1 'What you need': split the Needed paragraph into a bulleted list (straws; paper; tape; pencil; scissors and ruler, grown-up only; the lane), same words and type size.",
+  "content/DY+1/story.md, page 5, line after 'Can't lie down? Kneel, face behind the holes.': add 'Can't blow hard? Someone else blows all nine puffs, through their own straw.' so the option on page 3 also stands at the step.",
+  "content/DY+1/story.md, page 3 'Easier': add an option for a child who cannot get down to the floor, for example 'Can't get down to the floor? Someone else blows and sets the markers; you ask \"Lane clear?\" and say which marker stays.'"
+ ],
+ "judged_hash": "b59310d8fcf86f560f94812a5b9494cdd033d47a424bbc5206d10b397d68f0d0",
+ "pages_viewed": [
+  "dist/preview/DY+1/page-1.png",
+  "dist/preview/DY+1/page-2.png",
+  "dist/preview/DY+1/page-3.png",
+  "dist/preview/DY+1/page-4.png",
+  "dist/preview/DY+1/page-5.png",
+  "dist/preview/DY+1/page-6.png"
+ ],
+ "confidence": "high"
+}

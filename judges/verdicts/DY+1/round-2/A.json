@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "DY+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run by me: launcher 75.0 x 90.0 x 131.05 mm and former 30.0 x 30.0 x 122.0 mm, both ok=True, watertight, one body, no overhang islands, no bridges; .stl and .3mf exist for both and agree in volume (own trimesh check: 49.385 and 13.256 cm3).",
+  "Own overhang measurement on out/launcher.stl: only 0.36 mm2 is over 46 degrees from vertical (at z = 100.1 mm); the area at 45-46 degrees is at the 45-degree limit. Former: nothing over 45 degrees. No supports needed by geometry.",
+  "Own cross-sections of the three hole bodies perpendicular to the bore: hole 30 has the teardrop roof, holes 60 and 80 are round, all bores open; wall round the bore 1.6 mm by source (RHO_A 6.7, RHO_B 8.7, HOLE_D 7.4), check_mesh p05 1.62 mm; webs and cross wall 2.4 mm, foot 3.0 mm. Low readings (0.09 mm min, 0.55 mm p01) are local edges and mouths, stated in cad/print_notes.md 'Mesh checks'.",
+  "Caps: volume model 54.1 g / 1.67 h, light tier; spec.md section 7 and cad/print_notes.md 'Estimates' record a slicer estimate of 53.2 g / 2.67 h (I did not re-slice). Both are under 72 g / 3.6 h, so no shrink pass is needed.",
+  "Fits are named parameters read from dy_1.py by cad/dy_plus_1.py (HOLE_D 7.4, STRAW_MIN 5, STRAW_MAX 7, FORMER_D 7.5, HOLE_L 30). Largest straw 0.40 mm clear, 0.25 at -0.15 and 0.55 at +0.15; paper tube 0.5 mm over the largest straw. Adjustment: tape round a thin straw, swap a fat one, roll the tube looser. The Week 1 coupon's straw ladder is referenced in cad/print_notes.md 'Fits'.",
+  "Printer check: cad/print_notes.md names the same stock PLA profiles as print/compatibility.md for the A1, P2S, CORE One+, K3 and A1 mini. It says honestly which three were sliced and that nothing was printed.",
+  "A1 mini: native fit; out/bed_180mm/plates.json holds one plate with both parts (tools/a1mini.py plates_dir uses bed_180mm for new episodes). The plate 3MF volumes match the freshly exported meshes; extent 111 x 90 x 131 mm. The optional 5 mm former brim still fits.",
+  "No LW-PLA part, so A5.4 does not apply. Images viewed: cad/out/preview/launcher.png, cad/out/preview/former.png and my own section drawing of launcher.stl.",
+  "dy_1.py of DY-1 was read because dy_plus_1.py builds from it. The tools/gate.py hash was the same before and after judging."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+1/cad/dy_plus_1.py launcher(): the webs of holes 60 and 80 end in a small spur above the front face (web() in dy_1.py goes 1.5 mm past the ridge; launcher.stl section at 30.7 mm along the axis still cuts it). Trim the webs with the front-face plane.",
+  "experiments/DY+1/cad/dy_plus_1.py launcher(): at the back mouth of hole 60 the entry cone leaves a lip thinner than 1.6 mm (section 0.5 mm behind the axis point). Use a smaller cone there, or name this lip in cad/print_notes.md 'Mesh checks', which says 1.6 mm round every bore.",
+  "experiments/DY+1/cad/print_notes.md 'Fits': the coupon hole is 7.5 mm and the launcher bore 7.4 mm, so a straw that only just enters the coupon hole can still be too fat. Say the straw must slide loosely through the 7.5 mm hole (at most 7 mm wide).",
+  "experiments/DY+1/cad/print_notes.md 'Fits': the 5 mm straw's 2.4 mm clearance is outside the free-fit class; state in the class column that tape is needed, not optional, for a 5 mm straw."
+ ],
+ "judged_hash": "b59310d8fcf86f560f94812a5b9494cdd033d47a424bbc5206d10b397d68f0d0",
+ "confidence": "high"
+}

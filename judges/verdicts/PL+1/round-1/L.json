@@ -1,0 +1,74 @@
+{
+ "judge": "L",
+ "item": "PL+1",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "experiments/PL+1/cad/pl_plus_1.py, STARS and the comment above it: right ascension and declination of seven stars (P6257, P6258) taken from Wikidata, CC0-1.0, with item URLs; plough() turns them into the positions of the seven star holes. This is outside data used as geometry. The licence is on the allowed list and is named exactly, so L1 passes. Dubhe and Mizar (Q13084, Q66477109) compared with the live Wikidata data: the values match.",
+  "NOTICE.md, 'Material adapted from outside sources': two rows only (BOSL2, Bambu Lab A1 mini data). A search for 'wikidata' and 'Q13084' in NOTICE.md and research/url_ledger.csv finds nothing. Both existing rows cover numbers only, so number-only sources do get a row here; design/GUIDANCE.md section 8 also asks for one. CC0 does not require credit; the failure is of the project's own L2 and L11 conditions.",
+  "experiments/PL+1/spec.md section 10 and cad/print_notes.md 'Licence': redesign from concept CAND-046, title only, no geometry, text or images copied; research/candidates.jsonl CAND-046 is a title-only record with no URL. The card does not carry that product title.",
+  "Viewed as images: dist/preview/PL+1/page-1.png to page-6.png, experiments/PL+1/cad/out/preview/star_box.png and cap.png. Plain project-style figures of the project's own parts; no logo, mascot, foreign character or reproduced panel. Page 2 print box names only 'A1 mini', a factual compatibility mention.",
+  "Search of content/PL+1 and experiments/PL+1 for brand names, 'quarantine', embedded images and base64: company names only in spec.md, print_notes.md and the bed-source fields of check_mesh.json and plates.json; no quarantine reference, no embedded raster image. No brand in a file name.",
+  "The figures come from content/PL+1/illustrations/make_figs.py, drawn from the CAD. The parametric build123d source pl_plus_1.py is published and states original design, Apache-2.0; print_notes.md records the licence.",
+  "design/STORY_BIBLE.md section 8: every row DISTINCT with reasons, dated provenance in 8.1; the card itself shows no characters. LICENSE is Apache-2.0 and NOTICE.md exists. L4 and L10 were checked only as far as they apply to an episode, not as a repository run."
+ ],
+ "blocking_fixes": [
+  "NOTICE.md, table 'Material adapted from outside sources': add a row: files `experiments/PL+1/cad/pl_plus_1.py` (STARS) and the star-box meshes and PL+1 figures derived from it | source Wikidata, items Q13084, Q13096, Q13099, Q850779, Q13091, Q66477109, Q13093, properties P6257 and P6258 | author Wikidata contributors | CC0-1.0 | the item URLs and the read date 2026-12-29 | taken: right ascension and declination of the seven stars of the Plough only, projected to a flat plane, turned and scaled to 40 mm; no code, text or image copied.",
+  "research/url_ledger.csv: add one row for each of the seven Wikidata item pages named in spec.md section 10, with the real fetch time and HTTP status; if that record no longer exists, fetch the pages again and log the new fetch.",
+  "experiments/PL+1/cad/pl_plus_1.py, source comment above STARS: name the author ('Wikidata contributors') and what was adapted ('positions projected to a flat plane, turned and scaled to place the seven star holes')."
+ ],
+ "non_blocking": [
+  "experiments/PL+1/cad/pl_plus_1.py docstring: 'no outside geometry' reads as if nothing came from outside; add 'star positions from Wikidata, CC0-1.0, see STARS'.",
+  "experiments/PL+1/cad/pl_plus_1.py and print_notes.md 'Licence': write each of the seven item addresses as a full URL, not one URL followed by bare ids."
+ ],
+ "judged_hash": "61723ffcfc23e0d8861cc10d1cff64664b05d366f7e324dc195776e1b5b65e79",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "FAIL",
+   "note": "Wikidata data adapted into the hole geometry has no NOTICE.md row; the attribution line in pl_plus_1.py names no author and does not say what was adapted."
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "FAIL",
+   "note": "Blocked, provenance missing: neither research/url_ledger.csv nor NOTICE.md has any entry for Wikidata or the seven item pages, although spec.md section 10 says they were read 2026-12-29."
+  }
+ ]
+}

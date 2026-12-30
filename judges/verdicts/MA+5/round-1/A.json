@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "MA+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run by me: all four files (five parts) ok; own trimesh check of every STL and 3MF: watertight, one body, same size in both formats. The assembly checks in cad/ma_plus_5.py all pass.",
+  "A5.1: parametric source cad/ma_plus_5.py plus ../model.py, .stl and .3mf for all parts; cad/print_notes.md gives orientation, layer, infill, grams and hours per part.",
+  "A5.3: longest part 147 mm (arm); no overhang above 45 degrees; the only bridge the checker reports is 14.4 mm at z 0.4 mm, under the arm's holder hole (limit 20). Declared least walls: 1.6 mm webs, 3.6 mm between arm holes, 2.25 mm round the bore. cad-check: 41.8 g, 1.32 h, light tier, so no shrink pass is due.",
+  "A5.2: fits are named parameters (GROOVE_FREE, PEG_FREE, KEY_FREE 0.40; PENCIL_FREE 0.50 = 0.35 + 0.15 for a bought object). The three printed fits keep 0.25 mm play at -0.15 mm. Pencil play has a paper sleeve as shim. The other three have running-in or a reprint with contour compensation instead of a slot, shim or wedge.",
+  "A5.2, pencil: BORE is 8.7 mm. For the stated upper limit of 8.5 mm the play is 0.20 mm nominal and 0.05 mm when the bore prints 0.15 mm tight; ordinary thinner pencils have ample play.",
+  "Question 3: print_notes.md 'Printer compatibility' names a stock PLA profile for each of the five printers, matching print/compatibility.md. It says honestly that nothing was printed and that the CORE One+ and K3 were not sliced. The slicer figures (39.5 g, 1.71 h) are quoted from the notes; release/slicer.json is not one of my inputs and was not opened.",
+  "Question 4: native fit; one 180 mm plate in cad/out/bed_180mm/ (the current folder name in tools/a1mini.py) with all five bodies, extent 172.6 x 148 x 44 mm, detection corner free; spec section 8 says 'A1 mini: native fit'.",
+  "A5.4: no LW-PLA part, not applicable.",
+  "Viewed as images: cad/out/preview/cross.png, slider.png, arm.png, holder.png, and cad/out/bed_180mm/plate_1.svg rendered to PNG."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+5/cad/print_notes.md, Fits, row 'pencil in its holder': say that at a bore of 8.55 mm an 8.5 mm pencil has only 0.05 mm play, and give the remedy for a tight bore (use a thinner pencil, or reprint the holder with X-Y hole compensation +0.1 mm). The paper sleeve only cures a loose fit.",
+  "experiments/MA+5/cad/print_notes.md, Mesh checks: 'with no bridge' does not match check_mesh.json (arm: 14.4 mm span at z 0.4 mm). Write 'one 14.4 mm bridge, a 0.4 mm wide ledge under the arm's holder hole', or make that relief in arm() a true 45 degree bevel like the peg holes.",
+  "experiments/MA+5/cad/print_notes.md, Fits: for the slider, peg and arm-on-holder rows, state that there is no slot, shim or wedge because the fit stays free over the whole +/-0.15 mm range, and give the remedy for a tight peg hole and holder hole separately; 'the same' points to groove strokes.",
+  "experiments/MA+5/cad/print_notes.md, orientation: the holder's inner foot strip touches the bed over only about 1.2 mm of width (1.6 mm less the 0.4 mm bevel) under a 44 mm tall part; add 'if it comes loose, print it with a brim'."
+ ],
+ "judged_hash": "9d51a4e8cfae7a83a8d4d77fa80094f1aee7f412ac6ad2b2e3bc2325a427bab9",
+ "confidence": "high"
+}

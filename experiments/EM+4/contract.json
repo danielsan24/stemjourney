@@ -1,0 +1,857 @@
+{
+ "item": "EM+4",
+ "title": "Leaves That Push Apart",
+ "station": null,
+ "concept": "A rubbed bottle moves the charge inside foil without touching it: both foil leaves get too much of the same charge and push each other apart.",
+ "variable": "whether the bottle has been rubbed; the bottle, the foil, the leaves, the way it comes down and where it stops stay the same",
+ "explorers_question": "Can a plastic bottle move foil leaves without touching them? Not rubbed, or rubbed?",
+ "answer": {
+  "statement": "Yes, when it is rubbed. The bottle that nobody rubbed leaves the leaves hanging. The rubbed bottle pushes them apart while it is still above the foil and touches nothing.",
+  "tokens": [
+   "(?i)\\byes,? when it is rubbed\\b",
+   "(?i)\\brubbed bottle\\b[^.?]{0,40}\\bpush(es)? (them|the leaves) apart\\b",
+   "(?i)\\bonly the rubbed bottle\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\btwo kinds of charge\\b",
+   "(?i)\\bsame kind\\b[^.?]{0,30}\\bpush\\b",
+   "(?i)\\binduct(ion|ed)\\b",
+   "(?i)\\btoo much −"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "cutting, holes, the clip in the lid, foil, leaves hanging straight, the lid on the pot; rubbing; for both tests the lying bottle above the foil with one arrow down, leaves that hang straight and a ? beside them. Never leaves that stand apart, never plus or minus signs. The title gives away that leaves can push apart, never which bottle does it. The Grown-up check gives the result to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "No. A bottle has to touch the foil to move the leaves.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)has to touch the foil"
+  },
+  {
+   "guess": "Only after rubbing. Rubbing changes the bottle.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)rubbing changes the bottle"
+  },
+  {
+   "guess": "Yes, both times. Coming near is enough.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)coming near is enough"
+  }
+ ],
+ "parts": [
+  {
+   "id": "lid",
+   "name": "lid",
+   "qty": 1,
+   "role": "closes the pot, keeps the charge in the foil, holds the paper-clip hook",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "plastic drinks bottles",
+    "qty": "2, empty, 1.5 or 2 litres, 8 to 11 cm across; one smooth and clear, cut by the grown-up; one stays whole"
+   },
+   {
+    "item": "aluminium foil",
+    "qty": "10 × 20 cm, twice (one for the trial)"
+   },
+   {
+    "item": "paper clip",
+    "qty": "1, bare metal without a plastic coat, about 3 cm long; only the grown-up handles it"
+   },
+   {
+    "item": "clear tape",
+    "qty": "1 roll"
+   },
+   {
+    "item": "paper towel",
+    "qty": "3 sheets, dry"
+   },
+   {
+    "item": "round-tip scissors",
+    "qty": "1 pair, for a child of 9 to 12; for 6 to 8 the grown-up cuts the foil"
+   },
+   {
+    "item": "sharp kitchen scissors",
+    "qty": "1 pair, only for the grown-up, to cut the bottle"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "felt pen",
+    "qty": "1"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "yoghurt pot",
+    "why": "or a food tub: clear, straight, 8 to 11 cm across, at least 13 cm deep; it takes the place of the cut bottle, so nothing has to be cut"
+   },
+   {
+    "item": "woollen sock or scarf",
+    "why": "often leaves more charge on the bottle than paper towel"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "first_go_of_20_homes",
+   "what": "homes of 20 where the result is clear on the first go",
+   "unit": "homes",
+   "tolerance": 0,
+   "booklet_regex": "(?i)first go in about (\\d+) of 20 homes",
+   "page": 2
+  },
+  {
+   "id": "damp_day_of_20_homes",
+   "what": "the same on a damp day",
+   "unit": "homes",
+   "tolerance": 0,
+   "booklet_regex": "(?i)damp day it is only about (\\d+) of 20",
+   "page": 2
+  },
+  {
+   "id": "tips_open_cm_middle",
+   "what": "gap between the tips, rubbed bottle one finger above the foil, middle home",
+   "unit": "cm",
+   "tolerance": 0,
+   "booklet_regex": "(?i)about (\\d+) cm between the tips",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "The leaves never move.",
+   "recovery": "The bottle may have too little charge. Rub 60 strokes, or rub with a woollen sock, and try again. Still nothing? Check that the foil touches the wire: press it down again. If it does, the air may be too damp: wait for a drier day.",
+   "fix_regex": "(?i)The[\\s*]+bottle[\\s*]+may[\\s*]+have[\\s*]+too[\\s*]+little[\\s*]+charge\\.[\\s*]+Rub[\\s*]+60[\\s*]+strokes,[\\s*]+or[\\s*]+rub[\\s*]+with[\\s*]+a[\\s*]+woollen[\\s*]+sock,[\\s*]+and[\\s*]+try[\\s*]+again\\.[\\s*]+Still[\\s*]+nothing\\?[\\s*]+Check[\\s*]+that[\\s*]+the[\\s*]+foil[\\s*]+touches[\\s*]+the[\\s*]+wire:[\\s*]+press[\\s*]+it[\\s*]+down[\\s*]+again\\.[\\s*]+If[\\s*]+it[\\s*]+does,[\\s*]+the[\\s*]+air[\\s*]+may[\\s*]+be[\\s*]+too[\\s*]+damp:[\\s*]+wait[\\s*]+for[\\s*]+a[\\s*]+drier[\\s*]+day\\."
+  },
+  {
+   "symptom": "One leaf moves, or they stick together.",
+   "recovery": "The grown-up takes the taped lid off and holds it. Stroke both flat and hang them again, or ask a grown-up. Blow gently from an arm's length: both must swing.",
+   "fix_regex": "(?i)The[\\s*]+grown-up[\\s*]+takes[\\s*]+the[\\s*]+taped[\\s*]+lid[\\s*]+off[\\s*]+and[\\s*]+holds[\\s*]+it\\.[\\s*]+Stroke[\\s*]+both[\\s*]+flat[\\s*]+and[\\s*]+hang[\\s*]+them[\\s*]+again,[\\s*]+or[\\s*]+ask[\\s*]+a[\\s*]+grown-up\\.[\\s*]+Blow[\\s*]+gently[\\s*]+from[\\s*]+an[\\s*]+arm's[\\s*]+length:[\\s*]+both[\\s*]+must[\\s*]+swing\\."
+  },
+  {
+   "symptom": "A leaf sticks to the pot.",
+   "recovery": "The pot may have charge too, or the leaf hangs too close to it. A grown-up sets the lid in the middle. Still sticking? The grown-up takes the lid off, wipes the pot with a damp paper towel and lets it dry in the air for at least 2 hours. Then go on.",
+   "fix_regex": "(?i)The[\\s*]+pot[\\s*]+may[\\s*]+have[\\s*]+charge[\\s*]+too,[\\s*]+or[\\s*]+the[\\s*]+leaf[\\s*]+hangs[\\s*]+too[\\s*]+close[\\s*]+to[\\s*]+it\\.[\\s*]+A[\\s*]+grown-up[\\s*]+sets[\\s*]+the[\\s*]+lid[\\s*]+in[\\s*]+the[\\s*]+middle\\.[\\s*]+Still[\\s*]+sticking\\?[\\s*]+The[\\s*]+grown-up[\\s*]+takes[\\s*]+the[\\s*]+lid[\\s*]+off,[\\s*]+wipes[\\s*]+the[\\s*]+pot[\\s*]+with[\\s*]+a[\\s*]+damp[\\s*]+paper[\\s*]+towel[\\s*]+and[\\s*]+lets[\\s*]+it[\\s*]+dry[\\s*]+in[\\s*]+the[\\s*]+air[\\s*]+for[\\s*]+at[\\s*]+least[\\s*]+2[\\s*]+hours\\.[\\s*]+Then[\\s*]+go[\\s*]+on\\."
+  },
+  {
+   "symptom": "The leaves move before you rub.",
+   "recovery": "The bottle still has old charge. A grown-up rinses it on the outside, wipes up drips on the floor at once and lets it dry in the air for at least 2 hours. Then go on. Hold it only by the neck.",
+   "fix_regex": "(?i)The[\\s*]+bottle[\\s*]+still[\\s*]+has[\\s*]+old[\\s*]+charge\\.[\\s*]+A[\\s*]+grown-up[\\s*]+rinses[\\s*]+it[\\s*]+on[\\s*]+the[\\s*]+outside,[\\s*]+wipes[\\s*]+up[\\s*]+drips[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+at[\\s*]+once[\\s*]+and[\\s*]+lets[\\s*]+it[\\s*]+dry[\\s*]+in[\\s*]+the[\\s*]+air[\\s*]+for[\\s*]+at[\\s*]+least[\\s*]+2[\\s*]+hours\\.[\\s*]+Then[\\s*]+go[\\s*]+on\\.[\\s*]+Hold[\\s*]+it[\\s*]+only[\\s*]+by[\\s*]+the[\\s*]+neck\\."
+  },
+  {
+   "symptom": "The leaves stay apart when the bottle is gone.",
+   "recovery": "The foil has kept some charge. Touch the foil once with a finger, or ask a grown-up to do it. The leaves fall. Next time stop a little higher.",
+   "fix_regex": "(?i)The[\\s*]+foil[\\s*]+has[\\s*]+kept[\\s*]+some[\\s*]+charge\\.[\\s*]+Touch[\\s*]+the[\\s*]+foil[\\s*]+once[\\s*]+with[\\s*]+a[\\s*]+finger,[\\s*]+or[\\s*]+ask[\\s*]+a[\\s*]+grown-up[\\s*]+to[\\s*]+do[\\s*]+it\\.[\\s*]+The[\\s*]+leaves[\\s*]+fall\\.[\\s*]+Next[\\s*]+time[\\s*]+stop[\\s*]+a[\\s*]+little[\\s*]+higher\\."
+  },
+  {
+   "symptom": "The lid, the pot or the bottle cracks, the paper clip comes loose, or the edge of the pot comes out from under the tape.",
+   "recovery": "Stop. The grown-up bins the broken bits, tapes the edge, or prints a new part before the next session.",
+   "fix_regex": "(?i)Stop\\.[\\s*]+The[\\s*]+grown-up[\\s*]+bins[\\s*]+the[\\s*]+broken[\\s*]+bits,[\\s*]+tapes[\\s*]+the[\\s*]+edge,[\\s*]+or[\\s*]+prints[\\s*]+a[\\s*]+new[\\s*]+part[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session\\."
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: two empty plastic drinks bottles, 1.5 or 2 litres, 8 to 11 cm across, one of them smooth and clear · aluminium foil, 10 × 20 cm, twice · 1 bare metal paper clip, about 3 cm long · clear tape and dry paper towel · round-tip scissors · sharp kitchen scissors for the grown-up · a ruler, a felt pen and a pencil",
+   "regex": "(?i)Needed:[\\s*\\-•·]+two[\\s*]+empty[\\s*]+plastic[\\s*]+drinks[\\s*]+bottles,[\\s*]+1\\.5[\\s*]+or[\\s*]+2[\\s*]+litres,[\\s*]+8[\\s*]+to[\\s*]+11[\\s*]+cm[\\s*]+across,[\\s*]+one[\\s*]+of[\\s*]+them[\\s*]+smooth[\\s*]+and[\\s*]+clear[\\s*\\-•·]+aluminium[\\s*]+foil,[\\s*]+10[\\s*]+×[\\s*]+20[\\s*]+cm,[\\s*]+twice[\\s*\\-•·]+1[\\s*]+bare[\\s*]+metal[\\s*]+paper[\\s*]+clip,[\\s*]+about[\\s*]+3[\\s*]+cm[\\s*]+long[\\s*\\-•·]+clear[\\s*]+tape[\\s*]+and[\\s*]+dry[\\s*]+paper[\\s*]+towel[\\s*\\-•·]+round-tip[\\s*]+scissors[\\s*\\-•·]+sharp[\\s*]+kitchen[\\s*]+scissors[\\s*]+for[\\s*]+the[\\s*]+grown-up[\\s*\\-•·]+a[\\s*]+ruler,[\\s*]+a[\\s*]+felt[\\s*]+pen[\\s*]+and[\\s*]+a[\\s*]+pencil",
+   "why": "A, K, F"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a clear, straight plastic yoghurt pot or food tub, 8 to 11 cm across and at least 13 cm deep, instead of the cut bottle: then the grown-up has nothing to cut; a woollen sock or scarf, which often leaves more charge than paper towel does.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+clear,[\\s*]+straight[\\s*]+plastic[\\s*]+yoghurt[\\s*]+pot[\\s*]+or[\\s*]+food[\\s*]+tub,[\\s*]+8[\\s*]+to[\\s*]+11[\\s*]+cm[\\s*]+across[\\s*]+and[\\s*]+at[\\s*]+least[\\s*]+13[\\s*]+cm[\\s*]+deep,[\\s*]+instead[\\s*]+of[\\s*]+the[\\s*]+cut[\\s*]+bottle:[\\s*]+then[\\s*]+the[\\s*]+grown-up[\\s*]+has[\\s*]+nothing[\\s*]+to[\\s*]+cut;[\\s*]+a[\\s*]+woollen[\\s*]+sock[\\s*]+or[\\s*]+scarf,[\\s*]+which[\\s*]+often[\\s*]+leaves[\\s*]+more[\\s*]+charge[\\s*]+than[\\s*]+paper[\\s*]+towel[\\s*]+does\\.",
+   "why": "K, F14"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download EM-plus-4-print, folder bed_220mm or, for a 180 mm bed (A1 mini), bed_180mm. Each holds one plate with one part, the lid.",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+EM-plus-4-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed[\\s*]+\\(A1[\\s*]+mini\\),[\\s*]+bed_180mm\\.[\\s*]+Each[\\s*]+holds[\\s*]+one[\\s*]+plate[\\s*]+with[\\s*]+one[\\s*]+part,[\\s*]+the[\\s*]+lid\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, your slicer's standard 0.20 mm profile, no supports, no brim. Leave the lid as it lies: flat, with the raised square up.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+lid[\\s*]+as[\\s*]+it[\\s*]+lies:[\\s*]+flat,[\\s*]+with[\\s*]+the[\\s*]+raised[\\s*]+square[\\s*]+up\\.",
+   "why": "A"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the print: pull off strings and any sharp first-layer lip by hand, also in the slot. Put the bits in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+in[\\s*]+the[\\s*]+slot\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: the lid lies flat on the table. The paper clip drops through the slot, lies in the groove and stands a little higher than the groove.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+the[\\s*]+lid[\\s*]+lies[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+table\\.[\\s*]+The[\\s*]+paper[\\s*]+clip[\\s*]+drops[\\s*]+through[\\s*]+the[\\s*]+slot,[\\s*]+lies[\\s*]+in[\\s*]+the[\\s*]+groove[\\s*]+and[\\s*]+stands[\\s*]+a[\\s*]+little[\\s*]+higher[\\s*]+than[\\s*]+the[\\s*]+groove\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "cut_pot",
+   "page": 2,
+   "text": "You cut the bottle, never the child. Take the smooth, clear bottle. Draw a line round it 15 cm above the table. Start the cut with the point of sharp kitchen scissors and cut along the line. The lower part is the pot. Fold tape over the whole cut edge, all the way round. Cut plastic can be sharp: put the top part in the recycling straight away. Put the sharp scissors away, out of the child's reach.",
+   "regex": "(?i)You[\\s*]+cut[\\s*]+the[\\s*]+bottle,[\\s*]+never[\\s*]+the[\\s*]+child\\.[\\s*]+Take[\\s*]+the[\\s*]+smooth,[\\s*]+clear[\\s*]+bottle\\.[\\s*]+Draw[\\s*]+a[\\s*]+line[\\s*]+round[\\s*]+it[\\s*]+15[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+table\\.[\\s*]+Start[\\s*]+the[\\s*]+cut[\\s*]+with[\\s*]+the[\\s*]+point[\\s*]+of[\\s*]+sharp[\\s*]+kitchen[\\s*]+scissors[\\s*]+and[\\s*]+cut[\\s*]+along[\\s*]+the[\\s*]+line\\.[\\s*]+The[\\s*]+lower[\\s*]+part[\\s*]+is[\\s*]+the[\\s*]+pot\\.[\\s*]+Fold[\\s*]+tape[\\s*]+over[\\s*]+the[\\s*]+whole[\\s*]+cut[\\s*]+edge,[\\s*]+all[\\s*]+the[\\s*]+way[\\s*]+round\\.[\\s*]+Cut[\\s*]+plastic[\\s*]+can[\\s*]+be[\\s*]+sharp:[\\s*]+put[\\s*]+the[\\s*]+top[\\s*]+part[\\s*]+in[\\s*]+the[\\s*]+recycling[\\s*]+straight[\\s*]+away\\.[\\s*]+Put[\\s*]+the[\\s*]+sharp[\\s*]+scissors[\\s*]+away,[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+child's[\\s*]+reach\\.",
+   "why": "F14, K"
+  },
+  {
+   "id": "second_bottle",
+   "page": 2,
+   "text": "The second bottle stays whole. Take off its label and its cap. A cap is small enough to choke on: put both caps in the bin straight away.",
+   "regex": "(?i)The[\\s*]+second[\\s*]+bottle[\\s*]+stays[\\s*]+whole\\.[\\s*]+Take[\\s*]+off[\\s*]+its[\\s*]+label[\\s*]+and[\\s*]+its[\\s*]+cap\\.[\\s*]+A[\\s*]+cap[\\s*]+is[\\s*]+small[\\s*]+enough[\\s*]+to[\\s*]+choke[\\s*]+on:[\\s*]+put[\\s*]+both[\\s*]+caps[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13, K"
+  },
+  {
+   "id": "rinse",
+   "page": 2,
+   "text": "Rinse the second bottle on the outside with plain water and wipe the pot with a damp paper towel: that takes old charge away. Pour out any water that got inside the bottle. Let both dry in the air, at least 2 hours. Do not rub them dry. Wipe up drips on the floor at once.",
+   "regex": "(?i)Rinse[\\s*]+the[\\s*]+second[\\s*]+bottle[\\s*]+on[\\s*]+the[\\s*]+outside[\\s*]+with[\\s*]+plain[\\s*]+water[\\s*]+and[\\s*]+wipe[\\s*]+the[\\s*]+pot[\\s*]+with[\\s*]+a[\\s*]+damp[\\s*]+paper[\\s*]+towel:[\\s*]+that[\\s*]+takes[\\s*]+old[\\s*]+charge[\\s*]+away\\.[\\s*]+Pour[\\s*]+out[\\s*]+any[\\s*]+water[\\s*]+that[\\s*]+got[\\s*]+inside[\\s*]+the[\\s*]+bottle\\.[\\s*]+Let[\\s*]+both[\\s*]+dry[\\s*]+in[\\s*]+the[\\s*]+air,[\\s*]+at[\\s*]+least[\\s*]+2[\\s*]+hours\\.[\\s*]+Do[\\s*]+not[\\s*]+rub[\\s*]+them[\\s*]+dry\\.[\\s*]+Wipe[\\s*]+up[\\s*]+drips[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+at[\\s*]+once\\.",
+   "why": "K, F16"
+  },
+  {
+   "id": "make_hook",
+   "page": 2,
+   "text": "You make the hook; a paper clip is small and has wire ends, so the child does not handle it. Bend the inner loop of the paper clip out until it stands straight up from the outer loop, like an L. Bend its short end out a little, so that a leaf can slip on.",
+   "regex": "(?i)You[\\s*]+make[\\s*]+the[\\s*]+hook;[\\s*]+a[\\s*]+paper[\\s*]+clip[\\s*]+is[\\s*]+small[\\s*]+and[\\s*]+has[\\s*]+wire[\\s*]+ends,[\\s*]+so[\\s*]+the[\\s*]+child[\\s*]+does[\\s*]+not[\\s*]+handle[\\s*]+it\\.[\\s*]+Bend[\\s*]+the[\\s*]+inner[\\s*]+loop[\\s*]+of[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+out[\\s*]+until[\\s*]+it[\\s*]+stands[\\s*]+straight[\\s*]+up[\\s*]+from[\\s*]+the[\\s*]+outer[\\s*]+loop,[\\s*]+like[\\s*]+an[\\s*]+L\\.[\\s*]+Bend[\\s*]+its[\\s*]+short[\\s*]+end[\\s*]+out[\\s*]+a[\\s*]+little,[\\s*]+so[\\s*]+that[\\s*]+a[\\s*]+leaf[\\s*]+can[\\s*]+slip[\\s*]+on\\.",
+   "why": "F13, F14, K"
+  },
+  {
+   "id": "set_hook",
+   "page": 2,
+   "text": "Push the inner loop down through the slot from above. The outer loop lies flat in the groove.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+inner[\\s*]+loop[\\s*]+down[\\s*]+through[\\s*]+the[\\s*]+slot[\\s*]+from[\\s*]+above\\.[\\s*]+The[\\s*]+outer[\\s*]+loop[\\s*]+lies[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+groove\\.",
+   "why": "K"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, build it and do both tests once yourself, exactly as in the steps. Do the leaves move with the rubbed bottle? Then the day is dry enough. If not, use the help rows on the last page, or wait for a drier day. Afterwards take off the foil and the leaves, rinse the bottle again and let it dry in the air.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+build[\\s*]+it[\\s*]+and[\\s*]+do[\\s*]+both[\\s*]+tests[\\s*]+once[\\s*]+yourself,[\\s*]+exactly[\\s*]+as[\\s*]+in[\\s*]+the[\\s*]+steps\\.[\\s*]+Do[\\s*]+the[\\s*]+leaves[\\s*]+move[\\s*]+with[\\s*]+the[\\s*]+rubbed[\\s*]+bottle\\?[\\s*]+Then[\\s*]+the[\\s*]+day[\\s*]+is[\\s*]+dry[\\s*]+enough\\.[\\s*]+If[\\s*]+not,[\\s*]+use[\\s*]+the[\\s*]+help[\\s*]+rows[\\s*]+on[\\s*]+the[\\s*]+last[\\s*]+page,[\\s*]+or[\\s*]+wait[\\s*]+for[\\s*]+a[\\s*]+drier[\\s*]+day\\.[\\s*]+Afterwards[\\s*]+take[\\s*]+off[\\s*]+the[\\s*]+foil[\\s*]+and[\\s*]+the[\\s*]+leaves,[\\s*]+rinse[\\s*]+the[\\s*]+bottle[\\s*]+again[\\s*]+and[\\s*]+let[\\s*]+it[\\s*]+dry[\\s*]+in[\\s*]+the[\\s*]+air\\.",
+   "why": "K"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "F"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): with the bottle not rubbed, the leaves hang still. With the rubbed bottle they push apart, about 3 cm between the tips when it is one finger above the foil. In half of the homes they start to move when it is still 5 to 18 cm above the foil.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+with[\\s*]+the[\\s*]+bottle[\\s*]+not[\\s*]+rubbed,[\\s*]+the[\\s*]+leaves[\\s*]+hang[\\s*]+still\\.[\\s*]+With[\\s*]+the[\\s*]+rubbed[\\s*]+bottle[\\s*]+they[\\s*]+push[\\s*]+apart,[\\s*]+about[\\s*]+3[\\s*]+cm[\\s*]+between[\\s*]+the[\\s*]+tips[\\s*]+when[\\s*]+it[\\s*]+is[\\s*]+one[\\s*]+finger[\\s*]+above[\\s*]+the[\\s*]+foil\\.[\\s*]+In[\\s*]+half[\\s*]+of[\\s*]+the[\\s*]+homes[\\s*]+they[\\s*]+start[\\s*]+to[\\s*]+move[\\s*]+when[\\s*]+it[\\s*]+is[\\s*]+still[\\s*]+5[\\s*]+to[\\s*]+18[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+foil\\.",
+   "why": "K, M"
+  },
+  {
+   "id": "first_go",
+   "page": 2,
+   "text": "In our computer model this is clear on the first go in about 18 of 20 homes, and in nearly all after the help rows. On a damp day it is only about 8 of 20: choose a dry day.",
+   "regex": "(?i)In[\\s*]+our[\\s*]+computer[\\s*]+model[\\s*]+this[\\s*]+is[\\s*]+clear[\\s*]+on[\\s*]+the[\\s*]+first[\\s*]+go[\\s*]+in[\\s*]+about[\\s*]+18[\\s*]+of[\\s*]+20[\\s*]+homes,[\\s*]+and[\\s*]+in[\\s*]+nearly[\\s*]+all[\\s*]+after[\\s*]+the[\\s*]+help[\\s*]+rows\\.[\\s*]+On[\\s*]+a[\\s*]+damp[\\s*]+day[\\s*]+it[\\s*]+is[\\s*]+only[\\s*]+about[\\s*]+8[\\s*]+of[\\s*]+20:[\\s*]+choose[\\s*]+a[\\s*]+dry[\\s*]+day\\.",
+   "why": "K"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: a dry table without a cloth. Tape the foot of the pot to the table with two strips of tape. Close windows and turn fans off.",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+dry[\\s*]+table[\\s*]+without[\\s*]+a[\\s*]+cloth\\.[\\s*]+Tape[\\s*]+the[\\s*]+foot[\\s*]+of[\\s*]+the[\\s*]+pot[\\s*]+to[\\s*]+the[\\s*]+table[\\s*]+with[\\s*]+two[\\s*]+strips[\\s*]+of[\\s*]+tape\\.[\\s*]+Close[\\s*]+windows[\\s*]+and[\\s*]+turn[\\s*]+fans[\\s*]+off\\.",
+   "why": "K"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, cut the bottle, bend the paper clip and put it in the lid, cut the foil for ages 6–8, check the parts and choose a dry day. The child does: cuts the foil (9–12 only), makes the holes, hangs the leaves, guesses, rubs, tests and writes.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+cut[\\s*]+the[\\s*]+bottle,[\\s*]+bend[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+lid,[\\s*]+cut[\\s*]+the[\\s*]+foil[\\s*]+for[\\s*]+ages[\\s*]+6–8,[\\s*]+check[\\s*]+the[\\s*]+parts[\\s*]+and[\\s*]+choose[\\s*]+a[\\s*]+dry[\\s*]+day\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+cuts[\\s*]+the[\\s*]+foil[\\s*]+\\(9–12[\\s*]+only\\),[\\s*]+makes[\\s*]+the[\\s*]+holes,[\\s*]+hangs[\\s*]+the[\\s*]+leaves,[\\s*]+guesses,[\\s*]+rubs,[\\s*]+tests[\\s*]+and[\\s*]+writes\\.",
+   "why": "F17"
+  },
+  {
+   "id": "hang_help_adult",
+   "page": 3,
+   "text": "Hanging the leaves is the fiddliest step: if it is hard for the child, you hang them, with the lid at table height and the hook pointing down, and the child blows from an arm's length to check that both swing.",
+   "regex": "(?i)Hanging[\\s*]+the[\\s*]+leaves[\\s*]+is[\\s*]+the[\\s*]+fiddliest[\\s*]+step:[\\s*]+if[\\s*]+it[\\s*]+is[\\s*]+hard[\\s*]+for[\\s*]+the[\\s*]+child,[\\s*]+you[\\s*]+hang[\\s*]+them,[\\s*]+with[\\s*]+the[\\s*]+lid[\\s*]+at[\\s*]+table[\\s*]+height[\\s*]+and[\\s*]+the[\\s*]+hook[\\s*]+pointing[\\s*]+down,[\\s*]+and[\\s*]+the[\\s*]+child[\\s*]+blows[\\s*]+from[\\s*]+an[\\s*]+arm's[\\s*]+length[\\s*]+to[\\s*]+check[\\s*]+that[\\s*]+both[\\s*]+swing\\.",
+   "why": "R"
+  },
+  {
+   "id": "tick",
+   "page": 3,
+   "text": "The foil can give a tiny tick, weaker than the spark from a door handle. Say so before the first test. Nobody has to touch the foil: you can do it for a child who does not like it. Never hold the rubbed bottle to anyone's face, ears or eyes.",
+   "regex": "(?i)The[\\s*]+foil[\\s*]+can[\\s*]+give[\\s*]+a[\\s*]+tiny[\\s*]+tick,[\\s*]+weaker[\\s*]+than[\\s*]+the[\\s*]+spark[\\s*]+from[\\s*]+a[\\s*]+door[\\s*]+handle\\.[\\s*]+Say[\\s*]+so[\\s*]+before[\\s*]+the[\\s*]+first[\\s*]+test\\.[\\s*]+Nobody[\\s*]+has[\\s*]+to[\\s*]+touch[\\s*]+the[\\s*]+foil:[\\s*]+you[\\s*]+can[\\s*]+do[\\s*]+it[\\s*]+for[\\s*]+a[\\s*]+child[\\s*]+who[\\s*]+does[\\s*]+not[\\s*]+like[\\s*]+it\\.[\\s*]+Never[\\s*]+hold[\\s*]+the[\\s*]+rubbed[\\s*]+bottle[\\s*]+to[\\s*]+anyone's[\\s*]+face,[\\s*]+ears[\\s*]+or[\\s*]+eyes\\.",
+   "why": "F2"
+  },
+  {
+   "id": "implant",
+   "page": 3,
+   "text": "Anyone with a pacemaker, a hearing implant, an insulin pump or another electronic medical device does not rub, touch or lift anything here: they watch from at least an arm's length away.",
+   "regex": "(?i)Anyone[\\s*]+with[\\s*]+a[\\s*]+pacemaker,[\\s*]+a[\\s*]+hearing[\\s*]+implant,[\\s*]+an[\\s*]+insulin[\\s*]+pump[\\s*]+or[\\s*]+another[\\s*]+electronic[\\s*]+medical[\\s*]+device[\\s*]+does[\\s*]+not[\\s*]+rub,[\\s*]+touch[\\s*]+or[\\s*]+lift[\\s*]+anything[\\s*]+here:[\\s*]+they[\\s*]+watch[\\s*]+from[\\s*]+at[\\s*]+least[\\s*]+an[\\s*]+arm's[\\s*]+length[\\s*]+away\\.",
+   "why": "F2"
+  },
+  {
+   "id": "no_flames",
+   "page": 3,
+   "text": "A tick is a spark. Keep well away from gas hobs, flames, petrol, solvents, spray cans and wet hand gel.",
+   "regex": "(?i)A[\\s*]+tick[\\s*]+is[\\s*]+a[\\s*]+spark\\.[\\s*]+Keep[\\s*]+well[\\s*]+away[\\s*]+from[\\s*]+gas[\\s*]+hobs,[\\s*]+flames,[\\s*]+petrol,[\\s*]+solvents,[\\s*]+spray[\\s*]+cans[\\s*]+and[\\s*]+wet[\\s*]+hand[\\s*]+gel\\.",
+   "why": "F1"
+  },
+  {
+   "id": "only_rubbing",
+   "page": 3,
+   "text": "The only electricity here comes from rubbing. Never use a battery, a plug or a socket, and never collect the charge in a jar or a can.",
+   "regex": "(?i)The[\\s*]+only[\\s*]+electricity[\\s*]+here[\\s*]+comes[\\s*]+from[\\s*]+rubbing\\.[\\s*]+Never[\\s*]+use[\\s*]+a[\\s*]+battery,[\\s*]+a[\\s*]+plug[\\s*]+or[\\s*]+a[\\s*]+socket,[\\s*]+and[\\s*]+never[\\s*]+collect[\\s*]+the[\\s*]+charge[\\s*]+in[\\s*]+a[\\s*]+jar[\\s*]+or[\\s*]+a[\\s*]+can\\.",
+   "why": "F2, F3"
+  },
+  {
+   "id": "electronics",
+   "page": 3,
+   "text": "Keep phones, tablets, computers and hearing aids off the table: a tick can harm them.",
+   "regex": "(?i)Keep[\\s*]+phones,[\\s*]+tablets,[\\s*]+computers[\\s*]+and[\\s*]+hearing[\\s*]+aids[\\s*]+off[\\s*]+the[\\s*]+table:[\\s*]+a[\\s*]+tick[\\s*]+can[\\s*]+harm[\\s*]+them\\.",
+   "why": "F"
+  },
+  {
+   "id": "scissors",
+   "page": 3,
+   "text": "Ages 6–8: you cut the foil. Ages 9–12: the child may cut it with round-tip scissors, only the foil, with you beside them.",
+   "regex": "(?i)Ages[\\s*]+6–8:[\\s*]+you[\\s*]+cut[\\s*]+the[\\s*]+foil\\.[\\s*]+Ages[\\s*]+9–12:[\\s*]+the[\\s*]+child[\\s*]+may[\\s*]+cut[\\s*]+it[\\s*]+with[\\s*]+round-tip[\\s*]+scissors,[\\s*]+only[\\s*]+the[\\s*]+foil,[\\s*]+with[\\s*]+you[\\s*]+beside[\\s*]+them\\.",
+   "why": "F14"
+  },
+  {
+   "id": "pencil",
+   "page": 3,
+   "text": "The child makes the holes with a pencil point, with you beside them: the leaf lies on a folded paper towel on the table, never in the hand.",
+   "regex": "(?i)The[\\s*]+child[\\s*]+makes[\\s*]+the[\\s*]+holes[\\s*]+with[\\s*]+a[\\s*]+pencil[\\s*]+point,[\\s*]+with[\\s*]+you[\\s*]+beside[\\s*]+them:[\\s*]+the[\\s*]+leaf[\\s*]+lies[\\s*]+on[\\s*]+a[\\s*]+folded[\\s*]+paper[\\s*]+towel[\\s*]+on[\\s*]+the[\\s*]+table,[\\s*]+never[\\s*]+in[\\s*]+the[\\s*]+hand\\.",
+   "why": "F14"
+  },
+  {
+   "id": "hook_eyes",
+   "page": 3,
+   "text": "The wire hook points down. Keep the lid at table height, never near a face, until it is taped on the pot.",
+   "regex": "(?i)The[\\s*]+wire[\\s*]+hook[\\s*]+points[\\s*]+down\\.[\\s*]+Keep[\\s*]+the[\\s*]+lid[\\s*]+at[\\s*]+table[\\s*]+height,[\\s*]+never[\\s*]+near[\\s*]+a[\\s*]+face,[\\s*]+until[\\s*]+it[\\s*]+is[\\s*]+taped[\\s*]+on[\\s*]+the[\\s*]+pot\\.",
+   "why": "F14"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "The lid is 120 mm across. The paper clip is the only small thing: it stays under the foil and the tape. Use no other clips, coins, beads or balls: they can choke.",
+   "regex": "(?i)The[\\s*]+lid[\\s*]+is[\\s*]+120[\\s*]+mm[\\s*]+across\\.[\\s*]+The[\\s*]+paper[\\s*]+clip[\\s*]+is[\\s*]+the[\\s*]+only[\\s*]+small[\\s*]+thing:[\\s*]+it[\\s*]+stays[\\s*]+under[\\s*]+the[\\s*]+foil[\\s*]+and[\\s*]+the[\\s*]+tape\\.[\\s*]+Use[\\s*]+no[\\s*]+other[\\s*]+clips,[\\s*]+coins,[\\s*]+beads[\\s*]+or[\\s*]+balls:[\\s*]+they[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the lid for cracks and see that the foil is taped down over the paper clip. Run your eye round the pot: the whole cut edge must be under tape.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+lid[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+see[\\s*]+that[\\s*]+the[\\s*]+foil[\\s*]+is[\\s*]+taped[\\s*]+down[\\s*]+over[\\s*]+the[\\s*]+paper[\\s*]+clip\\.[\\s*]+Run[\\s*]+your[\\s*]+eye[\\s*]+round[\\s*]+the[\\s*]+pot:[\\s*]+the[\\s*]+whole[\\s*]+cut[\\s*]+edge[\\s*]+must[\\s*]+be[\\s*]+under[\\s*]+tape\\.",
+   "why": "F12, F13"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit and scraps of foil in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+and[\\s*]+scraps[\\s*]+of[\\s*]+foil[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the lid cracks, if the pot or the bottle splits, if the paper clip comes loose or if the cut edge comes out from under the tape. Take the piece away and put broken bits in the bin.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+lid[\\s*]+cracks,[\\s*]+if[\\s*]+the[\\s*]+pot[\\s*]+or[\\s*]+the[\\s*]+bottle[\\s*]+splits,[\\s*]+if[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+comes[\\s*]+loose[\\s*]+or[\\s*]+if[\\s*]+the[\\s*]+cut[\\s*]+edge[\\s*]+comes[\\s*]+out[\\s*]+from[\\s*]+under[\\s*]+the[\\s*]+tape\\.[\\s*]+Take[\\s*]+the[\\s*]+piece[\\s*]+away[\\s*]+and[\\s*]+put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the lid, the paper clip, the foil, the tape, the pot, the bottle and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+lid,[\\s*]+the[\\s*]+paper[\\s*]+clip,[\\s*]+the[\\s*]+foil,[\\s*]+the[\\s*]+tape,[\\s*]+the[\\s*]+pot,[\\s*]+the[\\s*]+bottle[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: touch the foil on the lid once to empty it. You take the paper clip out and put it away, out of reach of children under 3. Put the leaves, the foil and the tape in the bin and the bottle in the recycling. Wipe the table and wash hands.",
+   "regex": "(?i)Clean-up:[\\s*]+touch[\\s*]+the[\\s*]+foil[\\s*]+on[\\s*]+the[\\s*]+lid[\\s*]+once[\\s*]+to[\\s*]+empty[\\s*]+it\\.[\\s*]+You[\\s*]+take[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+out[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+away,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+Put[\\s*]+the[\\s*]+leaves,[\\s*]+the[\\s*]+foil[\\s*]+and[\\s*]+the[\\s*]+tape[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+and[\\s*]+the[\\s*]+bottle[\\s*]+in[\\s*]+the[\\s*]+recycling\\.[\\s*]+Wipe[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+wash[\\s*]+hands\\.",
+   "why": "F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the lid and pot dry, in a box, out of reach of children under 3. Both can be reused.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+lid[\\s*]+and[\\s*]+pot[\\s*]+dry,[\\s*]+in[\\s*]+a[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+Both[\\s*]+can[\\s*]+be[\\s*]+reused\\.",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What is different about the bottle now?\" Let the child guess first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+is[\\s*]+different[\\s*]+about[\\s*]+the[\\s*]+bottle[\\s*]+now\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "watcher",
+   "page": 3,
+   "text": "Someone only watches? From an arm's length they look into the pot from the LOOK side and call out what the leaves do.",
+   "regex": "(?i)Someone[\\s*]+only[\\s*]+watches\\?[\\s*]+From[\\s*]+an[\\s*]+arm's[\\s*]+length[\\s*]+they[\\s*]+look[\\s*]+into[\\s*]+the[\\s*]+pot[\\s*]+from[\\s*]+the[\\s*]+LOOK[\\s*]+side[\\s*]+and[\\s*]+call[\\s*]+out[\\s*]+what[\\s*]+the[\\s*]+leaves[\\s*]+do\\.",
+   "why": "R"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "implant_step",
+   "page": 4,
+   "text": "Anyone with a pacemaker, a hearing implant, an insulin pump or another electronic medical device does not rub, touch or lift anything here: they watch from at least an arm's length away.",
+   "regex": "(?i)Anyone[\\s*]+with[\\s*]+a[\\s*]+pacemaker,[\\s*]+a[\\s*]+hearing[\\s*]+implant,[\\s*]+an[\\s*]+insulin[\\s*]+pump[\\s*]+or[\\s*]+another[\\s*]+electronic[\\s*]+medical[\\s*]+device[\\s*]+does[\\s*]+not[\\s*]+rub,[\\s*]+touch[\\s*]+or[\\s*]+lift[\\s*]+anything[\\s*]+here:[\\s*]+they[\\s*]+watch[\\s*]+from[\\s*]+at[\\s*]+least[\\s*]+an[\\s*]+arm's[\\s*]+length[\\s*]+away\\.",
+   "why": "F2"
+  },
+  {
+   "id": "no_flames_step",
+   "page": 4,
+   "text": "A tick is a spark. Keep well away from gas hobs, flames, petrol, solvents, spray cans and wet hand gel.",
+   "regex": "(?i)A[\\s*]+tick[\\s*]+is[\\s*]+a[\\s*]+spark\\.[\\s*]+Keep[\\s*]+well[\\s*]+away[\\s*]+from[\\s*]+gas[\\s*]+hobs,[\\s*]+flames,[\\s*]+petrol,[\\s*]+solvents,[\\s*]+spray[\\s*]+cans[\\s*]+and[\\s*]+wet[\\s*]+hand[\\s*]+gel\\.",
+   "why": "F1"
+  },
+  {
+   "id": "scissors_step",
+   "page": 4,
+   "text": "Ages 6 to 8: the grown-up cuts. Ages 9 to 12: you cut with round-tip scissors, with a grown-up beside you.",
+   "regex": "(?i)Ages[\\s*]+6[\\s*]+to[\\s*]+8:[\\s*]+the[\\s*]+grown-up[\\s*]+cuts\\.[\\s*]+Ages[\\s*]+9[\\s*]+to[\\s*]+12:[\\s*]+you[\\s*]+cut[\\s*]+with[\\s*]+round-tip[\\s*]+scissors,[\\s*]+with[\\s*]+a[\\s*]+grown-up[\\s*]+beside[\\s*]+you\\.",
+   "why": "F14"
+  },
+  {
+   "id": "cut_foil",
+   "page": 4,
+   "text": "Cut a foil square of 7 × 7 cm and two strips. Each strip is ½ cm wide and 7½ cm long. The strips are the leaves.",
+   "regex": "(?i)Cut[\\s*]+a[\\s*]+foil[\\s*]+square[\\s*]+of[\\s*]+7[\\s*]+×[\\s*]+7[\\s*]+cm[\\s*]+and[\\s*]+two[\\s*]+strips\\.[\\s*]+Each[\\s*]+strip[\\s*]+is[\\s*]+½[\\s*]+cm[\\s*]+wide[\\s*]+and[\\s*]+7½[\\s*]+cm[\\s*]+long\\.[\\s*]+The[\\s*]+strips[\\s*]+are[\\s*]+the[\\s*]+leaves\\.",
+   "why": "K"
+  },
+  {
+   "id": "pencil_step",
+   "page": 4,
+   "text": "Make a small hole in each leaf with the tip of a pencil: about 2 mm, ½ cm from one end. Lay the leaf on a folded paper towel on the table. Keep your other fingers away from the point. A grown-up is beside you.",
+   "regex": "(?i)Make[\\s*]+a[\\s*]+small[\\s*]+hole[\\s*]+in[\\s*]+each[\\s*]+leaf[\\s*]+with[\\s*]+the[\\s*]+tip[\\s*]+of[\\s*]+a[\\s*]+pencil:[\\s*]+about[\\s*]+2[\\s*]+mm,[\\s*]+½[\\s*]+cm[\\s*]+from[\\s*]+one[\\s*]+end\\.[\\s*]+Lay[\\s*]+the[\\s*]+leaf[\\s*]+on[\\s*]+a[\\s*]+folded[\\s*]+paper[\\s*]+towel[\\s*]+on[\\s*]+the[\\s*]+table\\.[\\s*]+Keep[\\s*]+your[\\s*]+other[\\s*]+fingers[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+point\\.[\\s*]+A[\\s*]+grown-up[\\s*]+is[\\s*]+beside[\\s*]+you\\.",
+   "why": "F14, K"
+  },
+  {
+   "id": "smooth_leaves",
+   "page": 4,
+   "text": "Stroke the leaves flat with a finger.",
+   "regex": "(?i)Stroke[\\s*]+the[\\s*]+leaves[\\s*]+flat[\\s*]+with[\\s*]+a[\\s*]+finger\\.",
+   "why": "K"
+  },
+  {
+   "id": "clip_adult_step",
+   "page": 4,
+   "text": "The grown-up puts the paper clip in the lid. You do not touch it: it is small and has wire ends.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+in[\\s*]+the[\\s*]+lid\\.[\\s*]+You[\\s*]+do[\\s*]+not[\\s*]+touch[\\s*]+it:[\\s*]+it[\\s*]+is[\\s*]+small[\\s*]+and[\\s*]+has[\\s*]+wire[\\s*]+ends\\.",
+   "why": "F13"
+  },
+  {
+   "id": "foil_on",
+   "page": 4,
+   "text": "Lay the foil square on the raised square, over the wire. Press it down. The foil must touch the wire. Tape its left and right sides.",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+foil[\\s*]+square[\\s*]+on[\\s*]+the[\\s*]+raised[\\s*]+square,[\\s*]+over[\\s*]+the[\\s*]+wire\\.[\\s*]+Press[\\s*]+it[\\s*]+down\\.[\\s*]+The[\\s*]+foil[\\s*]+must[\\s*]+touch[\\s*]+the[\\s*]+wire\\.[\\s*]+Tape[\\s*]+its[\\s*]+left[\\s*]+and[\\s*]+right[\\s*]+sides\\.",
+   "why": "K"
+  },
+  {
+   "id": "hook_step",
+   "page": 4,
+   "text": "The wire hook points down. Keep the lid at table height, never near a face.",
+   "regex": "(?i)The[\\s*]+wire[\\s*]+hook[\\s*]+points[\\s*]+down\\.[\\s*]+Keep[\\s*]+the[\\s*]+lid[\\s*]+at[\\s*]+table[\\s*]+height,[\\s*]+never[\\s*]+near[\\s*]+a[\\s*]+face\\.",
+   "why": "F14"
+  },
+  {
+   "id": "hang_leaves",
+   "page": 4,
+   "text": "The grown-up holds the lid a little above the table, so that the leaves hang free. Slip both leaves on the hook. Blow gently from an arm's length: both must swing.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+lid[\\s*]+a[\\s*]+little[\\s*]+above[\\s*]+the[\\s*]+table,[\\s*]+so[\\s*]+that[\\s*]+the[\\s*]+leaves[\\s*]+hang[\\s*]+free\\.[\\s*]+Slip[\\s*]+both[\\s*]+leaves[\\s*]+on[\\s*]+the[\\s*]+hook\\.[\\s*]+Blow[\\s*]+gently[\\s*]+from[\\s*]+an[\\s*]+arm's[\\s*]+length:[\\s*]+both[\\s*]+must[\\s*]+swing\\.",
+   "why": "K"
+  },
+  {
+   "id": "edge_step",
+   "page": 4,
+   "text": "Is the whole cut edge of the pot under tape? If not, stop and give the pot to the grown-up.",
+   "regex": "(?i)Is[\\s*]+the[\\s*]+whole[\\s*]+cut[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+pot[\\s*]+under[\\s*]+tape\\?[\\s*]+If[\\s*]+not,[\\s*]+stop[\\s*]+and[\\s*]+give[\\s*]+the[\\s*]+pot[\\s*]+to[\\s*]+the[\\s*]+grown-up\\.",
+   "why": "F14"
+  },
+  {
+   "id": "leaf_tears",
+   "page": 4,
+   "text": "A leaf tears? Ages 6 to 8: the grown-up cuts a new one. Ages 9 to 12: cut a new one, with a grown-up beside you.",
+   "regex": "(?i)A[\\s*]+leaf[\\s*]+tears\\?[\\s*]+Ages[\\s*]+6[\\s*]+to[\\s*]+8:[\\s*]+the[\\s*]+grown-up[\\s*]+cuts[\\s*]+a[\\s*]+new[\\s*]+one\\.[\\s*]+Ages[\\s*]+9[\\s*]+to[\\s*]+12:[\\s*]+cut[\\s*]+a[\\s*]+new[\\s*]+one,[\\s*]+with[\\s*]+a[\\s*]+grown-up[\\s*]+beside[\\s*]+you\\.",
+   "why": "F14"
+  },
+  {
+   "id": "lid_on",
+   "page": 4,
+   "text": "Put the lid on the pot, in the middle. Tape it on the left, on the right and at the back. Sit where you can read the word LOOK. Wait until the leaves hang still.",
+   "regex": "(?i)Put[\\s*]+the[\\s*]+lid[\\s*]+on[\\s*]+the[\\s*]+pot,[\\s*]+in[\\s*]+the[\\s*]+middle\\.[\\s*]+Tape[\\s*]+it[\\s*]+on[\\s*]+the[\\s*]+left,[\\s*]+on[\\s*]+the[\\s*]+right[\\s*]+and[\\s*]+at[\\s*]+the[\\s*]+back\\.[\\s*]+Sit[\\s*]+where[\\s*]+you[\\s*]+can[\\s*]+read[\\s*]+the[\\s*]+word[\\s*]+LOOK\\.[\\s*]+Wait[\\s*]+until[\\s*]+the[\\s*]+leaves[\\s*]+hang[\\s*]+still\\.",
+   "why": "K"
+  },
+  {
+   "id": "empty_first",
+   "page": 4,
+   "text": "Still apart? Touch the foil once with a finger, or ask a grown-up to do it.",
+   "regex": "(?i)Still[\\s*]+apart\\?[\\s*]+Touch[\\s*]+the[\\s*]+foil[\\s*]+once[\\s*]+with[\\s*]+a[\\s*]+finger,[\\s*]+or[\\s*]+ask[\\s*]+a[\\s*]+grown-up[\\s*]+to[\\s*]+do[\\s*]+it\\.",
+   "why": "K"
+  },
+  {
+   "id": "help_offer",
+   "page": 4,
+   "text": "Cutting, making holes, hanging the leaves or taping is tricky? Show the grown-up where. The grown-up does it.",
+   "regex": "(?i)Cutting,[\\s*]+making[\\s*]+holes,[\\s*]+hanging[\\s*]+the[\\s*]+leaves[\\s*]+or[\\s*]+taping[\\s*]+is[\\s*]+tricky\\?[\\s*]+Show[\\s*]+the[\\s*]+grown-up[\\s*]+where\\.[\\s*]+The[\\s*]+grown-up[\\s*]+does[\\s*]+it\\.",
+   "why": "R"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "neck_only",
+   "page": 5,
+   "text": "Hold the bottle only by its neck.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+bottle[\\s*]+only[\\s*]+by[\\s*]+its[\\s*]+neck\\.",
+   "why": "K"
+  },
+  {
+   "id": "come_down",
+   "page": 5,
+   "text": "Hold it lying down above the foil, as high as your head. Keep it at arm's length, away from your face. Bring it down slowly. Stop when the leaves move, or one finger above the foil. Do not touch the foil. Leaves only swinging? Wait until they hang still.",
+   "regex": "(?i)Hold[\\s*]+it[\\s*]+lying[\\s*]+down[\\s*]+above[\\s*]+the[\\s*]+foil,[\\s*]+as[\\s*]+high[\\s*]+as[\\s*]+your[\\s*]+head\\.[\\s*]+Keep[\\s*]+it[\\s*]+at[\\s*]+arm's[\\s*]+length,[\\s*]+away[\\s*]+from[\\s*]+your[\\s*]+face\\.[\\s*]+Bring[\\s*]+it[\\s*]+down[\\s*]+slowly\\.[\\s*]+Stop[\\s*]+when[\\s*]+the[\\s*]+leaves[\\s*]+move,[\\s*]+or[\\s*]+one[\\s*]+finger[\\s*]+above[\\s*]+the[\\s*]+foil\\.[\\s*]+Do[\\s*]+not[\\s*]+touch[\\s*]+the[\\s*]+foil\\.[\\s*]+Leaves[\\s*]+only[\\s*]+swinging\\?[\\s*]+Wait[\\s*]+until[\\s*]+they[\\s*]+hang[\\s*]+still\\.",
+   "why": "K"
+  },
+  {
+   "id": "test_plain",
+   "page": 5,
+   "text": "Do this three times.",
+   "regex": "(?i)Do[\\s*]+this[\\s*]+three[\\s*]+times\\.",
+   "why": "K"
+  },
+  {
+   "id": "rub_away",
+   "page": 5,
+   "text": "Go two big steps away from the pot. Rub the bottle hard all round with dry paper towel, 30 strokes.",
+   "regex": "(?i)Go[\\s*]+two[\\s*]+big[\\s*]+steps[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+pot\\.[\\s*]+Rub[\\s*]+the[\\s*]+bottle[\\s*]+hard[\\s*]+all[\\s*]+round[\\s*]+with[\\s*]+dry[\\s*]+paper[\\s*]+towel,[\\s*]+30[\\s*]+strokes\\.",
+   "why": "K"
+  },
+  {
+   "id": "rub_turns",
+   "page": 5,
+   "text": "Tired? The grown-up does some strokes.",
+   "regex": "(?i)Tired\\?[\\s*]+The[\\s*]+grown-up[\\s*]+does[\\s*]+some[\\s*]+strokes\\.",
+   "why": "R"
+  },
+  {
+   "id": "test_rubbed",
+   "page": 5,
+   "text": "Now do the same test three times with the rubbed bottle. Keep it at arm's length, away from your face. Do not rub between tries. Lift the bottle high after each try. Leaves still apart? Touch the foil once, or ask a grown-up.",
+   "regex": "(?i)Now[\\s*]+do[\\s*]+the[\\s*]+same[\\s*]+test[\\s*]+three[\\s*]+times[\\s*]+with[\\s*]+the[\\s*]+rubbed[\\s*]+bottle\\.[\\s*]+Keep[\\s*]+it[\\s*]+at[\\s*]+arm's[\\s*]+length,[\\s*]+away[\\s*]+from[\\s*]+your[\\s*]+face\\.[\\s*]+Do[\\s*]+not[\\s*]+rub[\\s*]+between[\\s*]+tries\\.[\\s*]+Lift[\\s*]+the[\\s*]+bottle[\\s*]+high[\\s*]+after[\\s*]+each[\\s*]+try\\.[\\s*]+Leaves[\\s*]+still[\\s*]+apart\\?[\\s*]+Touch[\\s*]+the[\\s*]+foil[\\s*]+once,[\\s*]+or[\\s*]+ask[\\s*]+a[\\s*]+grown-up\\.",
+   "why": "K"
+  },
+  {
+   "id": "tick_step",
+   "page": 5,
+   "text": "You may hear or feel a tiny tick at the foil. It is weaker than the spark from a door handle. You do not have to touch the foil: a grown-up can do it. Never hold the rubbed bottle to anyone's face, ears or eyes.",
+   "regex": "(?i)You[\\s*]+may[\\s*]+hear[\\s*]+or[\\s*]+feel[\\s*]+a[\\s*]+tiny[\\s*]+tick[\\s*]+at[\\s*]+the[\\s*]+foil\\.[\\s*]+It[\\s*]+is[\\s*]+weaker[\\s*]+than[\\s*]+the[\\s*]+spark[\\s*]+from[\\s*]+a[\\s*]+door[\\s*]+handle\\.[\\s*]+You[\\s*]+do[\\s*]+not[\\s*]+have[\\s*]+to[\\s*]+touch[\\s*]+the[\\s*]+foil:[\\s*]+a[\\s*]+grown-up[\\s*]+can[\\s*]+do[\\s*]+it\\.[\\s*]+Never[\\s*]+hold[\\s*]+the[\\s*]+rubbed[\\s*]+bottle[\\s*]+to[\\s*]+anyone's[\\s*]+face,[\\s*]+ears[\\s*]+or[\\s*]+eyes\\.",
+   "why": "F2"
+  },
+  {
+   "id": "two_people",
+   "page": 5,
+   "text": "Two of you? One brings the bottle down, the other watches the leaves and says stop.",
+   "regex": "(?i)Two[\\s*]+of[\\s*]+you\\?[\\s*]+One[\\s*]+brings[\\s*]+the[\\s*]+bottle[\\s*]+down,[\\s*]+the[\\s*]+other[\\s*]+watches[\\s*]+the[\\s*]+leaves[\\s*]+and[\\s*]+says[\\s*]+stop\\.",
+   "why": "R"
+  },
+  {
+   "id": "hold_help",
+   "page": 5,
+   "text": "Hard to hold? The grown-up brings it down. You watch the leaves and say stop.",
+   "regex": "(?i)Hard[\\s*]+to[\\s*]+hold\\?[\\s*]+The[\\s*]+grown-up[\\s*]+brings[\\s*]+it[\\s*]+down\\.[\\s*]+You[\\s*]+watch[\\s*]+the[\\s*]+leaves[\\s*]+and[\\s*]+say[\\s*]+stop\\.",
+   "why": "R"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "minus_moves",
+   "page": 6,
+   "text": "In foil, − can move. The − on the bottle pushes − down the wire into both leaves.",
+   "regex": "(?i)In[\\s*]+foil,[\\s*]+−[\\s*]+can[\\s*]+move\\.[\\s*]+The[\\s*]+−[\\s*]+on[\\s*]+the[\\s*]+bottle[\\s*]+pushes[\\s*]+−[\\s*]+down[\\s*]+the[\\s*]+wire[\\s*]+into[\\s*]+both[\\s*]+leaves\\.",
+   "why": "M"
+  },
+  {
+   "id": "same_push",
+   "page": 6,
+   "text": "Both leaves now have too much −. Charges of the same kind push each other apart.",
+   "regex": "(?i)Both[\\s*]+leaves[\\s*]+now[\\s*]+have[\\s*]+too[\\s*]+much[\\s*]+−\\.[\\s*]+Charges[\\s*]+of[\\s*]+the[\\s*]+same[\\s*]+kind[\\s*]+push[\\s*]+each[\\s*]+other[\\s*]+apart\\.",
+   "why": "M"
+  },
+  {
+   "id": "minus_back",
+   "page": 6,
+   "text": "Take the bottle away, and the − spreads back. The leaves hang down again.",
+   "regex": "(?i)Take[\\s*]+the[\\s*]+bottle[\\s*]+away,[\\s*]+and[\\s*]+the[\\s*]+−[\\s*]+spreads[\\s*]+back\\.[\\s*]+The[\\s*]+leaves[\\s*]+hang[\\s*]+down[\\s*]+again\\.",
+   "why": "M"
+  },
+  {
+   "id": "further",
+   "page": 6,
+   "text": "Hold the rubbed bottle one finger above the foil. Touch the foil with one finger, take the finger away, then take the bottle away. What do the leaves do now?",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+rubbed[\\s*]+bottle[\\s*]+one[\\s*]+finger[\\s*]+above[\\s*]+the[\\s*]+foil\\.[\\s*]+Touch[\\s*]+the[\\s*]+foil[\\s*]+with[\\s*]+one[\\s*]+finger,[\\s*]+take[\\s*]+the[\\s*]+finger[\\s*]+away,[\\s*]+then[\\s*]+take[\\s*]+the[\\s*]+bottle[\\s*]+away\\.[\\s*]+What[\\s*]+do[\\s*]+the[\\s*]+leaves[\\s*]+do[\\s*]+now\\?",
+   "why": "G"
+  },
+  {
+   "id": "further_retry",
+   "page": 6,
+   "text": "Do they fall? Rub the bottle again, and take the finger away before the bottle.",
+   "regex": "(?i)Do[\\s*]+they[\\s*]+fall\\?[\\s*]+Rub[\\s*]+the[\\s*]+bottle[\\s*]+again,[\\s*]+and[\\s*]+take[\\s*]+the[\\s*]+finger[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+bottle\\.",
+   "why": "M"
+  },
+  {
+   "id": "tick_further",
+   "page": 6,
+   "text": "You may feel a tiny tick when you touch the foil. A grown-up can touch it for you. Never hold the rubbed bottle to anyone's face, ears or eyes.",
+   "regex": "(?i)You[\\s*]+may[\\s*]+feel[\\s*]+a[\\s*]+tiny[\\s*]+tick[\\s*]+when[\\s*]+you[\\s*]+touch[\\s*]+the[\\s*]+foil\\.[\\s*]+A[\\s*]+grown-up[\\s*]+can[\\s*]+touch[\\s*]+it[\\s*]+for[\\s*]+you\\.[\\s*]+Never[\\s*]+hold[\\s*]+the[\\s*]+rubbed[\\s*]+bottle[\\s*]+to[\\s*]+anyone's[\\s*]+face,[\\s*]+ears[\\s*]+or[\\s*]+eyes\\.",
+   "why": "F2"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "charge": [
+   "static electricity",
+   "voltage"
+  ],
+  "leaves": [
+   "flaps",
+   "foil strips"
+  ],
+  "pot": [
+   "jar",
+   "beaker"
+  ],
+  "lid": [
+   "cover"
+  ],
+  "hook": [
+   "rod"
+  ],
+  "bottle": [
+   "flask"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+in[\\s*]+the[\\s*]+slot\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+the[\\s*]+lid[\\s*]+lies[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+table\\.[\\s*]+The[\\s*]+paper[\\s*]+clip[\\s*]+drops[\\s*]+through[\\s*]+the[\\s*]+slot,[\\s*]+lies[\\s*]+in[\\s*]+the[\\s*]+groove[\\s*]+and[\\s*]+stands[\\s*]+a[\\s*]+little[\\s*]+higher[\\s*]+than[\\s*]+the[\\s*]+groove\\."
+  },
+  {
+   "id": "cut_pot",
+   "when": "the days before",
+   "regex": "(?i)You[\\s*]+cut[\\s*]+the[\\s*]+bottle,[\\s*]+never[\\s*]+the[\\s*]+child\\.[\\s*]+Take[\\s*]+the[\\s*]+smooth,[\\s*]+clear[\\s*]+bottle\\.[\\s*]+Draw[\\s*]+a[\\s*]+line[\\s*]+round[\\s*]+it[\\s*]+15[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+table\\.[\\s*]+Start[\\s*]+the[\\s*]+cut[\\s*]+with[\\s*]+the[\\s*]+point[\\s*]+of[\\s*]+sharp[\\s*]+kitchen[\\s*]+scissors[\\s*]+and[\\s*]+cut[\\s*]+along[\\s*]+the[\\s*]+line\\.[\\s*]+The[\\s*]+lower[\\s*]+part[\\s*]+is[\\s*]+the[\\s*]+pot\\.[\\s*]+Fold[\\s*]+tape[\\s*]+over[\\s*]+the[\\s*]+whole[\\s*]+cut[\\s*]+edge,[\\s*]+all[\\s*]+the[\\s*]+way[\\s*]+round\\.[\\s*]+Cut[\\s*]+plastic[\\s*]+can[\\s*]+be[\\s*]+sharp:[\\s*]+put[\\s*]+the[\\s*]+top[\\s*]+part[\\s*]+in[\\s*]+the[\\s*]+recycling[\\s*]+straight[\\s*]+away\\.[\\s*]+Put[\\s*]+the[\\s*]+sharp[\\s*]+scissors[\\s*]+away,[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+child's[\\s*]+reach\\."
+  },
+  {
+   "id": "second_bottle",
+   "when": "the days before",
+   "regex": "(?i)The[\\s*]+second[\\s*]+bottle[\\s*]+stays[\\s*]+whole\\.[\\s*]+Take[\\s*]+off[\\s*]+its[\\s*]+label[\\s*]+and[\\s*]+its[\\s*]+cap\\.[\\s*]+A[\\s*]+cap[\\s*]+is[\\s*]+small[\\s*]+enough[\\s*]+to[\\s*]+choke[\\s*]+on:[\\s*]+put[\\s*]+both[\\s*]+caps[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "rinse",
+   "when": "the days before, at least 2 hours",
+   "regex": "(?i)Rinse[\\s*]+the[\\s*]+second[\\s*]+bottle[\\s*]+on[\\s*]+the[\\s*]+outside[\\s*]+with[\\s*]+plain[\\s*]+water[\\s*]+and[\\s*]+wipe[\\s*]+the[\\s*]+pot[\\s*]+with[\\s*]+a[\\s*]+damp[\\s*]+paper[\\s*]+towel:[\\s*]+that[\\s*]+takes[\\s*]+old[\\s*]+charge[\\s*]+away\\.[\\s*]+Pour[\\s*]+out[\\s*]+any[\\s*]+water[\\s*]+that[\\s*]+got[\\s*]+inside[\\s*]+the[\\s*]+bottle\\.[\\s*]+Let[\\s*]+both[\\s*]+dry[\\s*]+in[\\s*]+the[\\s*]+air,[\\s*]+at[\\s*]+least[\\s*]+2[\\s*]+hours\\.[\\s*]+Do[\\s*]+not[\\s*]+rub[\\s*]+them[\\s*]+dry\\.[\\s*]+Wipe[\\s*]+up[\\s*]+drips[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+at[\\s*]+once\\."
+  },
+  {
+   "id": "make_hook",
+   "when": "the day before",
+   "regex": "(?i)You[\\s*]+make[\\s*]+the[\\s*]+hook;[\\s*]+a[\\s*]+paper[\\s*]+clip[\\s*]+is[\\s*]+small[\\s*]+and[\\s*]+has[\\s*]+wire[\\s*]+ends,[\\s*]+so[\\s*]+the[\\s*]+child[\\s*]+does[\\s*]+not[\\s*]+handle[\\s*]+it\\.[\\s*]+Bend[\\s*]+the[\\s*]+inner[\\s*]+loop[\\s*]+of[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+out[\\s*]+until[\\s*]+it[\\s*]+stands[\\s*]+straight[\\s*]+up[\\s*]+from[\\s*]+the[\\s*]+outer[\\s*]+loop,[\\s*]+like[\\s*]+an[\\s*]+L\\.[\\s*]+Bend[\\s*]+its[\\s*]+short[\\s*]+end[\\s*]+out[\\s*]+a[\\s*]+little,[\\s*]+so[\\s*]+that[\\s*]+a[\\s*]+leaf[\\s*]+can[\\s*]+slip[\\s*]+on\\."
+  },
+  {
+   "id": "set_hook",
+   "when": "the day before",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+inner[\\s*]+loop[\\s*]+down[\\s*]+through[\\s*]+the[\\s*]+slot[\\s*]+from[\\s*]+above\\.[\\s*]+The[\\s*]+outer[\\s*]+loop[\\s*]+lies[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+groove\\."
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+build[\\s*]+it[\\s*]+and[\\s*]+do[\\s*]+both[\\s*]+tests[\\s*]+once[\\s*]+yourself,[\\s*]+exactly[\\s*]+as[\\s*]+in[\\s*]+the[\\s*]+steps\\.[\\s*]+Do[\\s*]+the[\\s*]+leaves[\\s*]+move[\\s*]+with[\\s*]+the[\\s*]+rubbed[\\s*]+bottle\\?[\\s*]+Then[\\s*]+the[\\s*]+day[\\s*]+is[\\s*]+dry[\\s*]+enough\\.[\\s*]+If[\\s*]+not,[\\s*]+use[\\s*]+the[\\s*]+help[\\s*]+rows[\\s*]+on[\\s*]+the[\\s*]+last[\\s*]+page,[\\s*]+or[\\s*]+wait[\\s*]+for[\\s*]+a[\\s*]+drier[\\s*]+day\\.[\\s*]+Afterwards[\\s*]+take[\\s*]+off[\\s*]+the[\\s*]+foil[\\s*]+and[\\s*]+the[\\s*]+leaves,[\\s*]+rinse[\\s*]+the[\\s*]+bottle[\\s*]+again[\\s*]+and[\\s*]+let[\\s*]+it[\\s*]+dry[\\s*]+in[\\s*]+the[\\s*]+air\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+lid[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+see[\\s*]+that[\\s*]+the[\\s*]+foil[\\s*]+is[\\s*]+taped[\\s*]+down[\\s*]+over[\\s*]+the[\\s*]+paper[\\s*]+clip\\.[\\s*]+Run[\\s*]+your[\\s*]+eye[\\s*]+round[\\s*]+the[\\s*]+pot:[\\s*]+the[\\s*]+whole[\\s*]+cut[\\s*]+edge[\\s*]+must[\\s*]+be[\\s*]+under[\\s*]+tape\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+dry[\\s*]+table[\\s*]+without[\\s*]+a[\\s*]+cloth\\.[\\s*]+Tape[\\s*]+the[\\s*]+foot[\\s*]+of[\\s*]+the[\\s*]+pot[\\s*]+to[\\s*]+the[\\s*]+table[\\s*]+with[\\s*]+two[\\s*]+strips[\\s*]+of[\\s*]+tape\\.[\\s*]+Close[\\s*]+windows[\\s*]+and[\\s*]+turn[\\s*]+fans[\\s*]+off\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "after the session",
+   "regex": "(?i)Clean-up:[\\s*]+touch[\\s*]+the[\\s*]+foil[\\s*]+on[\\s*]+the[\\s*]+lid[\\s*]+once[\\s*]+to[\\s*]+empty[\\s*]+it\\.[\\s*]+You[\\s*]+take[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+out[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+away,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+Put[\\s*]+the[\\s*]+leaves,[\\s*]+the[\\s*]+foil[\\s*]+and[\\s*]+the[\\s*]+tape[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+and[\\s*]+the[\\s*]+bottle[\\s*]+in[\\s*]+the[\\s*]+recycling\\.[\\s*]+Wipe[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+wash[\\s*]+hands\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+lid[\\s*]+and[\\s*]+pot[\\s*]+dry,[\\s*]+in[\\s*]+a[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+Both[\\s*]+can[\\s*]+be[\\s*]+reused\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "rub",
+   "text": "Rubbing with paper leaves extra − on the plastic bottle. Charge cannot flow through plastic, so it stays there.",
+   "true_for": [
+    "bottle rubbed"
+   ],
+   "false_for": [
+    "bottle not rubbed"
+   ]
+  },
+  {
+   "id": "inside",
+   "text": "Everything holds two kinds of charge, + and −, usually in equal amounts. In foil, a metal, − can move and + stays. The − on the bottle pushes − down the wire into both leaves.",
+   "true_for": [
+    "bottle rubbed"
+   ],
+   "false_for": [
+    "bottle not rubbed"
+   ]
+  },
+  {
+   "id": "apart",
+   "text": "Both leaves now have too much −. Charges of the same kind push each other apart.",
+   "true_for": [
+    "bottle rubbed"
+   ],
+   "false_for": [
+    "bottle not rubbed"
+   ]
+  },
+  {
+   "id": "back",
+   "text": "Take the bottle away, and the − spreads back. The leaves hang down again. The bottle gave the foil nothing.",
+   "true_for": [
+    "bottle rubbed"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "lid",
+   "text": "The lid is plastic: the charge cannot run off through it into the pot and the table.",
+   "true_for": [
+    "bottle rubbed",
+    "bottle not rubbed"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "finger",
+   "text": "The finger is a bridge: − flows from the foil into you. Take the finger away, then the bottle: the foil now has too much +, so the leaves open and stay open. Touch the foil again and they fall.",
+   "true_for": [
+    "bottle rubbed"
+   ],
+   "false_for": [
+    "bottle not rubbed"
+   ]
+  }
+ ],
+ "load_steps": [],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "not rubbed: hang still; rubbed: about 3 cm between the tips at one finger; half of the homes first move at 5 to 18 cm",
+   "model_output": "leaves_bottle_not_rubbed = hang still; leaves_bottle_rubbed = push apart; tips_open_mm_5_50_95 = [0, 29, 42]; first_movement_cm_middle_half = [5, 18]",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 first go",
+   "text": "about 18 of 20 homes, nearly all after the help rows, damp day about 8 of 20",
+   "model_output": "homes_first_go_pct = 88; homes_after_help_rows_pct = 99; homes_first_go_damp_day_pct = 39",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 rinse",
+   "text": "rinse the bottle and let it dry in the air",
+   "model_output": "homes_first_go_bottle_not_rinsed_pct = 54",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 tick",
+   "text": "a tiny tick, weaker than the spark from a door handle",
+   "model_output": "tick_mJ_middle_and_most = [0.04, 0.16]; door_handle_spark_mJ_person_100pF_5kV = 1.25",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 the leaves hang down again",
+   "text": "stop when the leaves move",
+   "model_output": "foil_kV_where_the_bottle_stops_50_95 = [1.5, 2.4], under the 4 to 9 kV at which foil edges leak",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 go further",
+   "text": "after the finger trick the leaves open and stay open",
+   "model_output": "leaves_after_finger_trick = push apart; homes_finger_trick_pct = 86",
+   "result": "ok"
+  }
+ ]
+}

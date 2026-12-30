@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "DY+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed experiments/DY+1/cad/out/preview/launcher.png and former.png, and dist/preview/DY+1/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png; the figures of pages 1, 2, 4 and 5 also as enlarged crops of the PDF to check details. The score is set on the page images.",
+  "Count and shape (Q5.1): spec.md section 8, parts.json and page-1.png all say launcher x1, former x1. Page-1.png parts box against launcher.png: same foot, three posts with rhombus hole bodies at three slopes, two cross walls, numbers 30, 60, 80 behind the holes. Against former.png: thin rod on a wide round knob, same proportions. Page-4.png names '1 x former' at step 2 and '1 x launcher' at step 5.",
+  "Not mirrored: seen from behind the holes run 30, 60, 80 from left to right on page-1.png, page-2.png and in steps 5, 6, 7, 11 and 12 (page-4.png, page-5.png), as in launcher.png and features.json (hole 30 at y +30, hole 80 at y -30).",
+  "Page-4.png steps 2 to 4 against former.png: the strip lies along the rod from the knob and leaves a short rod end free (100 mm strip, 110 mm rod); tube off the former before the fins go on; the nose is folded twice, then taped at the end opposite the fins. Possible in this order.",
+  "Page-4.png steps 5 to 7: the foot's front edge is on the launch line, the arrow inset shows the cut arrow that exists on the mesh, the straw is in the 30 hole from behind with its bend just behind the hole, the rocket goes on from the front with fins towards the launcher. Matches features.json and print_notes.md, assembly geometry.",
+  "Page-5.png steps 8 to 12: child behind the launcher, mouth on the short end, hand on the foot; marker at the rocket's nose; the straw sits in hole 60 in step 11 and hole 80 in step 12, with the matching number ringed and enlarged. The three guess pictures on page-4.png show the rocket in the right holes.",
+  "Labels (Q5.2): on page-1.png 'numbers 30, 60, 80', 'knob', 'former', 'launcher', 'launch line' and 'your own straw' end on their referents; on page-2.png 'long end', 'short end', 'bend' and 'thin straw: tape' do too. The '3 holes' lines of the page-1.png inset end on the three bore mouths.",
+  "Page-2.png and page-3.png plans: launcher behind the launch line, child behind it, lane in front. Page-6.png: markers 30, 60, 80 and the launcher stand in the order of the text.",
+  "Two small points keep this from a 5: the page-1.png inset looks from the front, so its holes run 80, 60, 30, the reverse of the main picture beside it, with nothing saying so; and step 11 on page-5.png puts taking the rocket off, moving the straw, reloading and three puffs in one panel that shows only the loaded state (Q5.3). Steps 6 and 7 already showed the same actions, so nobody is misled in use.",
+  "design/style/assets.svg has no launcher or former drawing; make_figs.py draws both straight from the CAD of dy_plus_1.py, which meets the purpose of Q5.5."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+1/illustrations/make_figs.py parts() (parts.svg, page 1): the '3 holes' inset is seen from the front, order 80, 60, 30; add 'from the front' or the hole numbers, or use a view from behind so that the order matches the main picture.",
+  "content/DY+1/illustrations/step-11.svg (page 5): add a small cue for 'rocket off, straw out' before the straw goes into hole 60, for example a small faded straw at hole 30 with an arrow backwards."
+ ],
+ "judged_hash": "b59310d8fcf86f560f94812a5b9494cdd033d47a424bbc5206d10b397d68f0d0",
+ "pages_viewed": [
+  "dist/preview/DY+1/page-1.png",
+  "dist/preview/DY+1/page-2.png",
+  "dist/preview/DY+1/page-3.png",
+  "dist/preview/DY+1/page-4.png",
+  "dist/preview/DY+1/page-5.png",
+  "dist/preview/DY+1/page-6.png"
+ ],
+ "confidence": "high"
+}

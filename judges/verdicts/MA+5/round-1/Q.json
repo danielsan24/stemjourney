@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "MA+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/MA+5/cad/out/preview/cross.png, slider.png, arm.png, holder.png; dist/preview/MA+5/page-1.png to page-6.png; plus enlarged crops of the same PDF to check details. The score is set on what is seen at page size.",
+  "Q5.1 met. page-1.png parts box: cross x1, slider x2, arm x1, pencil holder x1, equal to spec.md section 8 and parts.json. Cross matches cross.png (two grooves, four thin corners, letters A/A and B/B, end notches); slider matches slider.png (bevelled block, central peg); arm matches arm.png (hole B, holes 1-2-3, hole with two cut corners at the outer end); holder matches holder.png (off-centre foot, tunnel, square with two cut corners, tube). page-3.png bag picture counts 1, 2, 1, 1.",
+  "Q5.3 met. page-4.png steps 1-6 and page-5.png steps 7-9: sliders drop in from above before the arm; holder stands before the arm; arm goes over the tube and onto the pegs; pencil last. Step 7 has pencil out, arm off, slider A moved outwards with its end past the open groove, as print_notes.md says (7.5 mm). Peg A is in hole 1 in steps 5-6 and in hole 3 in steps 8-9. make_figs.py poses the CAD parts, so proportions do not drift (Q5.5).",
+  "page-6.png: with the pencil at the top slider A is in the middle, with the pencil at the side slider B is in the middle; both callouts touch the visible end of the right slider, and the two arrows run from peg to pencil as in the CAD.",
+  "page-4.png step 4 against holder.png: the two 'slanted corners' leaders end on the two real cut faces, and the arrow points away from the cross.",
+  "Q5.2 not met, Q3.1 reached: page-4.png step 2, close-up 'fold in notch', against cross.png. The close-up looks across the A groove, so the near wall hides the V-notch: only a small dark kink is left at the groove end. The leader ends on the dashed fold out on the paper (world x = 67 mm), about 7 mm beyond the cross end (x = 60 mm), not at the notch (x = 57 to 60 mm). The notch is the only feature that centres the cross on the folds, and this close-up exists only to show it. The step can still be done: the text says 'Cross on the folds!' and the notches at the B ends are visible, though small."
+ ],
+ "blocking_fixes": [
+  "content/MA+5/illustrations/make_figs.py, step2() (step-2.svg, page 4 step 2): make the close-up show the V-notch openly with the fold running into it, for example by centring it on the near B end (0, -56, 4), where the camera looks into the groove, or by giving close_up() a steeper view along groove A. End the 'fold in notch' leader inside the notch (about 58.5 mm from the middle, on the fold) instead of at (67, 0, 0). Move the small ring to the same end, then regenerate and rebuild."
+ ],
+ "non_blocking": [
+  "content/MA+5/illustrations/make_figs.py, step4() (page 4 step 4): the close-up is seen from the outer side while its ring sits on a holder seen from the front, so the cut corners seem to face the reader. A small arrow 'away from the cross' inside the close-up would link the two views.",
+  "content/MA+5/illustrations/make_figs.py, step10() (page 5 step 10): the text says 'Measure both ovals' but the sheet shows only the first; the source says this hides the answer. A caption such as 'first oval shown' would make that clear."
+ ],
+ "judged_hash": "9d51a4e8cfae7a83a8d4d77fa80094f1aee7f412ac6ad2b2e3bc2325a427bab9",
+ "pages_viewed": [
+  "dist/preview/MA+5/page-1.png",
+  "dist/preview/MA+5/page-2.png",
+  "dist/preview/MA+5/page-3.png",
+  "dist/preview/MA+5/page-4.png",
+  "dist/preview/MA+5/page-5.png",
+  "dist/preview/MA+5/page-6.png"
+ ],
+ "confidence": "med"
+}

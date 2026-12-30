@@ -7,110 +7,125 @@ week: null
 arc: 4
 branches_from: DY-1
 row: R06
-bands: [9-12]
+bands: [6-8, 9-12]
 difficulty: 2
-session_minutes: {6-8: null, 9-12: 55}
-print_hours: 1.9
-filament_grams: 56
-mass_model: corrected
+session_minutes: {6-8: 35, 9-12: 45}
+print_hours: 2.67
+filament_grams: 53.2
 source_candidates: [CAND-107]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# DY+1 — Two Paths to the Target
+# DY+1: Two Paths to the Target (activity card)
 
-## 1. Concept
-With the same launch push, a ball can land in the same box by two different paths, a low fast one and a high slow one, because launch angles that add up to about 90° give about the same range.
-- **6–8:** not a 6–8 episode (angle pairs and measured ranges). A younger sibling can be the "box keeper": standing behind the launcher, they say "in!" or "out!" and draw the high and low paths. The one true sentence for them: "You can hit the box with a low throw or a high throw."
-- **9–12:** for the same launch speed, range rises with angle up to about 45° and then falls; 30° and 60° (or 20° and 70°) land close together, the high one taking longer in the air. Air slows a light paper ball, so the high path usually falls a little short of its low partner, and the best angle is a little under 45°. Pulling the sled back further (more stretch) gives more speed and a longer range at every angle.
+An activity card (`design/CARD_TEMPLATE.md`), 6 pages (`pages.json`), English only. The words to print are in `contract.json`.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 1. What the card does
+A paper rocket sits on the child's own bendy straw. A printed launcher holds the straw at 30, 60 or 80 degrees. One short, hard puff sends it off. Three puffs with hole 30 set the target: the middle marker. Then the child finds out which higher hole lands nearer to it.
+
+- **Question:** Hole 30 sets the target. Which higher hole lands nearer to it: 60 or 80?
+- **Idea:** with the same puff a rocket can reach the same place by two paths, a low, fast one and a high, slow one.
+- **One thing changes:** the hole. Same rocket, same person, same puff, same launch line.
+- **Answer:** hole 60. Its rocket flies about twice as high, yet comes down near the target. Hole 80 flies highest and lands far short.
+- **The surprise:** many children say 80 ("higher goes farther") or "both the same".
+
+## 2. Steps (pages 4 and 5)
+The day before, grown-up: print, clean, test fit, cut paper, one puff with hole 60 as a check. On the day: lane and launch line.
+1. Name tape round the short end of your straw. Roll a paper strip round the former, tape the join, slide the tube off.
+2. Pinch two tape fins on the back end, one on each side.
+3. Fold the front end over twice and tape it closed: soft and blunt. A grown-up checks it.
+4. The launcher's front edge on the launch line, arrow down the lane.
+5. Bend the straw like an L. One hand on the foot: push the long end into hole 30 from behind, up to the bend.
+6. Slide the rocket onto the long end, fins towards the launcher. **Guess:** 60, 80 or both the same?
+7. Lie behind the launcher. "Lane clear?" "Clear!" One puff. Mouth off, then a marker at the nose. Three times. Leave the middle marker: the target.
+8. Straw into hole 60: three puffs, leave the middle marker.
+9. Straw into hole 80: the same. Which marker is nearer to the target? Which rocket flew higher?
+
+Page 6 has no launch: the three middle markers still stand. 9–12 count heel-to-toe steps to each, find the two holes with nearly the same number, and add them: 30 + 60 = 90.
+
+**It comes apart again:** rocket off, straw out backwards. **Hands:** one on the foot, one on the straw. Nothing is under load; the puff ends when the child stops blowing.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`)
+All are **model estimates, not bench-tested**; the push of a puff and its unevenness are assumed, as in `experiments/DY-1/model.py`.
+
+| | hole 30 | hole 60 | hole 80 |
+|---|---|---|---|
+| middle marker from the launch line, m (1 of 10 homes below / middle home / 1 of 10 above) | 1.44 / 2.49 / 3.84 | 1.22 / 2.19 / 3.42 | 0.39 / 0.78 / 1.39 |
+| highest point, m | 0.32 / 0.48 / 0.70 | 0.68 / 1.12 / 1.70 | 0.82 / 1.38 / 2.15 |
+| from the target, m | – | 0.08 / 0.42 / 1.08 | 0.89 / 1.64 / 2.73 |
+| one middle puff: forward speed, time in the air | 4.1 m/s, 0.54 s | 2.3 m/s, 0.86 s | 0.8 m/s, 0.97 s |
+
+**Proof over 4000 simulated homes.** Push, rocket mass, drag, slide, wind, tiredness over the session, crooked straws and holes, uneven puffs (25 %) and marker errors are all drawn at once; the middle marker of three counts.
+
+| arrangement | works |
+|---|---|
+| **this card:** target from hole 30, then 60 against 80 | 98.6 % (by more than 0.5 m in 90.4 %) |
+| the same, one puff for each hole | 92.2 % |
+| the same, very uneven puffs (40 %) | 91.6 % |
+| the same, wind up to 1.5 m/s along the lane | 98.7 % |
+| the triage's holes 30, 45 and 60: "30 and 60 land together, 45 elsewhere" | 36 % |
+| the triage's holes, target from 30, then 60 against 45 | 48.1 % |
+
+- Hole 60 lands within 1 m of the target in 87.6 % of homes, and short of it in 72.9 %. So the card says "near the same place", never "exactly".
+- Why it falls short: the straw starts above the ground, which helps the low path; lifting the rocket up the straw and air cost the high path a little. Without all of these 30 and 60 land at the same place (model: 2.00 m each).
+- Farthest landing at the most powerful corner: 8.9 m, so the lane is 10 m. Highest: 4.3 m at that corner.
+- **What the grown-up tries once, the day before:** one puff with hole 60 must fly at least 1 m. That catches a rocket that leaks.
+
+## 4. If it doesn't work
+Rows in `contract.json` (`failure_rows`): on page 4 the rocket will not slide on; on page 5 it drops by the launcher, the straw slips, still short with a snug tube: a fatter straw, the rocket tumbles or is crumpled, a marker blows away; on page 6, for next time, markers far apart, hole 80 as near as hole 60.
+
+## 5. Time
+Print 2.67 h (slicer estimate), one plate. The day before: test fit 5 min, paper 5 min, one-puff check 5 min. Set-up 5 min, session 35 min (6–8) or 45 min (9–12), clean-up 3 min.
+
+## 6. Reuse, checked against the CAD
+| what | where | used here |
 |---|---|---|
-| child's role | not in band; sibling role: box keeper behind the launcher, says "in/out", draws paths | sets angle and stretch; measures range at 7 angles; finds angle pairs; then aims to hit a box placed by someone else, choosing a low and a high solution |
-| reading | read-aloud by the adult (sibling role only) | reads alone |
-| steps the child does | (sibling) call and draw | 7 angles × 3 shots at stretch notch 2 → range chart → two-path target challenge |
-| prediction form | (sibling) pick a picture: low path, high path, or both can land in the box | sentence + reason: "To land at 1.5 m I could use __° or __° because…" |
-| why-it-works | (sibling) contrast picture: two arcs, one low and one high, both landing in the box | Claim–Evidence–Reasoning from their range chart |
+| launcher holes are 5, 45 and 80, so the station 19 launcher cannot do this card | `experiments/DY-1/cad/dy_1.py:52` (`ANGLES`) | a new launcher with 30, 60, 80, built by the same source |
+| bore 7.4 mm, 30 mm long, back end 40 mm behind the line and 100 mm up | `dy_1.py` `HOLE_D`, `HOLE_L`, `HOLE_BACK_X`, `HOLE_BACK_Z` | read from there, never copied; compared with `model.py` at every export |
+| former, rod 7.5 × 110 mm | `dy_1.py` `FORMER_D`, `FORMER_FREE` | same rod; the station 19 former works here too |
 
-## 3. Pedagogical devices used
-- **POE:** predict the partner angle → test → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** with their range chart.
-- **Productive failure:** Pia aims the launcher straight at the box (the angle that "points at it"); the ball lands short every time, because it falls as it flies. Recovery: use the range chart, not the pointing angle (introduced MS-1).
-- **Dialogic prompts:** "Why does the ball land short when you point right at the box?", "Which path stays in the air longer?", "What do 30 and 60 have in common?"
-- **Guided-discovery fading:** launcher assembly pictured; the target challenge is open.
-- **Best Wrong Guesses:** Mira (introduced Arc 3).
+A family without station 19 prints both parts of this card and needs nothing else.
 
-## 4. Builds on
-- **Earlier episodes:** DY-1 (launch angle changes distance; fair test with three tries and the middle value; clearing a launch lane and calling "clear"). MS-1 (measure and compare).
-- **Prerequisites for an optional entry:** DY-1 done. Skills: setting an angle notch; launch-lane rules; "three tries, middle value". Recapped in one box.
+## 7. Printing
+One plate on both bed sizes. OrcaSlicer, Bambu Lab A1 profile, stock settings: **53.2 g, 2.67 h**; the plates slice without a warning for the A1, P2S and A1 mini profiles. A1 mini: native fit. PLA, 0.20 mm layers, no supports, no brim.
 
-## 5. Episode premise
-Teo's ball keeps landing in the wrong washing basket in the courtyard game. After the straw-rocket range chart, Mira wonders whether there is more than one angle for every distance. The children build an angle-notched sled launcher and hunt for angle pairs. Side-quest off Straw Rocket Range. Full premise: `content/DY+1/premise.md`.
+## 8. What you need
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| launcher | 1 | 75 × 90 × 131 | holds the straw at 30, 60 or 80 degrees |
+| former | 1 | Ø 30 knob, 122 high, rod Ø 7.5 | the rocket is rolled round it |
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** at stretch notch 2, ranges of about 0.5–2.5 m; the longest at 40–45°; 30° and 60° land within about 20–30 cm of each other (the 60° shot slightly shorter because of air drag); 15° and 75° both short. The family's own numbers are what count.
-- **Designed expected failure (productive failure):** aiming the launcher directly at the box (a low angle "pointing at it") lands short.
-- **Failure modes:**
+**Needed, from home:** bendy drinking straws, best 6 to 7 mm (5 mm also fits, with tape round it), long end 13 cm or more (30 mm in the hole and 100 mm in front), plastic or PLA (one for each child who blows, one for the grown-up's check, one spare); 7 sheets of printer paper (3 strips of 100 × 60 mm, 9 half sheets for markers); about 4 m of tape, 12 to 25 mm wide (added up: launch line 1 m, rockets, marker edges, name tapes and one 5 mm straw made snug, 2.9 m; the rest for a second straw or child); pencil; scissors and ruler (grown-up only); a free lane, 10 m × 3 m, on hard, level ground (paving or a hall floor, not grass). **Nice to have:** coloured pencils, a yoghurt pot. **Top-up:** none new; the pack of bendy straws is booked with station 19 (`release/topup_ledger.csv`).
 
-| symptom | cause | recovery |
-|---|---|---|
-| shots at the same setting land far apart | ball shape changes; sled released unevenly | make 3 balls the same way: one half sheet each, squeezed until it just fills the sled cup, one tape strip round it; always release by pressing the trigger tab, never by letting go of the sled |
-| sled jams half-way | band rubbing on the channel; channel dirty | re-seat the band under the post heads; wipe the channel |
-| ball rolls off before launch | angle steep, ball not seated | seat the ball in the sled cup; the cup is 28 mm deep |
-| range keeps shrinking | band tiring after many shots | swap in a fresh rubber band; repeat the last angle as a check |
-| launcher tips at 75° | base light | stand a full 500 ml water bottle in the base locators |
+## 9. Safety
+In full in `contract.json`, `required_lines`; the launch rules follow the passed DY-1 booklet.
 
-## 7. Time
-- **Printing:** ≈ 1.9 h, 56 g on the corrected mass model (Q-009). The pre-Q-009 plan (74 g, 3.5 h) re-estimates to about 92.5 g, 4.27 h. Re-planned (shrink pass, §8): windowed base and channel, band posts with integral heads instead of loose caps, ball press and box clips replaced by home-kit steps. Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - base with angle quadrant (×1): 120 × 70 × 2 foot with two 45 × 50 windows, three bottle locators; quadrant R 60 as a 12 mm arc band with two spokes, 2 mm web, notches every 15° plus 5° half-notches; two gussets; pivot boss; volume ≈ 14.6 cm³ (all shell) → 18.1 g, 0.51 h
-  - launch channel (×1): 140 mm U-channel, 1.6 mm floor with the trigger slot, 15 mm side walls with four 35 × 8 windows, two Ø 10 band posts with integral Ø 22 heads (45° chamfer underneath), pivot lugs, pull-back notches 1–3; volume ≈ 18.5 cm³ → 22.9 g, 0.64 h
-  - sled with ball cup (×1): 45 × 26 × 2 slider, Ø 42 cup 28 mm deep with 1.2 mm wall, band hook → 11.1 g, 0.31 h
-  - trigger tab (×1): 60 × 12 × 3 lever, latch, pivot → 3.3 g, 0.09 h
-  - plate overhead (2 plates) 0.3 h. Total 55.4 g, 1.85 h (rounded to 56 g, 1.9 h); walls ≥ 1.6 mm on the base, channel and posts.
-- **Family session:** 9–12: 55 min (build 15, range chart 25, target challenge 15).
-- **Adult prep:** 10 min: clear a 3 m indoor lane or courtyard lane; tape a start line; check the band and the post heads; tape one flap of the target box upright as its back wall.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+| hazard | rule |
+|---|---|
+| a flying rocket | paper and tape only, about 1.3 g, nose folded twice and taped blunt; never a point, pin, clay or coins; empty lane, "Lane clear?" "Clear!", everyone behind the line, nobody in the lane until the mouth is off the straw |
+| eyes | face behind the holes (assumed posture, `cad/oracle.json`: eyes 109, 92 and 78 mm behind the rocket's tail at holes 30, 60 and 80, so about 78 mm or more; mouth 58 mm or more); never look down a straw; steep shots can fall back close: watch, turn the face away |
+| breath and hygiene | own straw with a name tape, never shared; blow out, never suck in; dizzy: stop; nothing printed in a mouth |
+| height | a rocket on a roof or in a tree stays there |
+| scissors | grown-up only, the day before |
+| small parts, broken bits | both parts, straw and rocket are longer than 30 mm; under 3: everything out of reach |
 
-## 8. Bill of materials
-**Printed parts**
+Page 6 asks for no launch, so the launch rules stand on pages 3 and 5. No band, spring, water, magnet, battery, heat or stored pressure.
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| base with angle quadrant | windowed foot with three locators for a standing 500 ml water bottle as ballast, and a vertical quadrant with notches every 15° (15–75°) plus 5° half-notches | 120 × 70 × 70 | PLA | — |
-| launch channel | windowed U-channel 140 mm long that pivots on the quadrant; two band posts with integral Ø 22 heads so the band cannot jump off (no loose caps); pull-back notches 1, 2, 3 | 140 × 32 × 30 | PLA | angle peg: location fit + tape shim (adjustable) |
-| sled with ball cup | slides in the channel; a Ø 42 cup, 28 mm deep, holds a paper ball and is the size gauge for making balls; hooks onto the band | 45 × 42 × 30 | PLA | — |
-| trigger tab | latch that holds the sled at a notch; pressed down to release, so hands stay behind the launcher | 60 × 20 × 15 | PLA | — |
-
-All parts print without supports; the quadrant is a vertical web; the channel prints open side up. Walls ≥ 1.6 mm on the base, channel and posts.
-
-Episode total: **≈ 56 g, ≈ 1.9 h** (corrected-model plan, not yet confirmed by CAD).
-
-- **Shrink pass:** 92.5 g, 4.27 h → 56 g, 1.9 h. Tried and kept: the base becomes a windowed foot (the 500 ml bottle standing on it gives the weight, so the base needs no bulk), the quadrant an arc band with two spokes, the channel 160 → 140 mm with windowed walls, band posts with integral heads instead of two snap-on caps (fewer parts and nothing loose), the ball press replaced by the sled cup as a size gauge (same half sheet, same squeeze, same tape strip), the four box clips replaced by a taped-up flap. Tried and rejected: a shorter channel (less pull-back, ranges too short to separate the angle pairs) and dropping the trigger (the release must keep hands behind the launcher). Under the design target.
-
-**Home kit:** 2 rubber bands (one spare); paper (half sheets for balls); a cardboard box (target, one flap taped upright as the back wall); tape; a 500 ml bottle of water (ballast); string (3 m, marked every 25 cm) or a ruler; pencil; paper for the chart.
-
-**Top-up:** none.
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Launched parts (rule 21, F15):** the only projectile is a 38 mm squeezed paper ball (≈ 2 g), soft and blunt; never a marble, coin or hard ball. The launch lane is cleared for 3 m; the launcher points away from people, pets and windows; nobody stands in front or fetches a ball until the launcher calls "clear". The box keeper stands behind the launcher. Eye protection: not required for a 2 g paper ball at this energy, but nobody ever looks down the channel while the band is stretched.
-- **Rubber band:** the band sits under the two post heads (part of the channel), so it cannot fly off; the adult checks the band for nicks before the session and replaces it if worn.
-- **Small parts (rule 21, F13):** all printed parts ≥ 30 mm; there are no loose caps (the post heads are part of the channel). Younger children in the house: rubber bands are put away after the session.
-- **Tools (F14):** none for the child; the adult cuts the box flaps if needed.
-- **Magnets, heat, chemicals, water (only a closed ballast bottle), pressure, batteries:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** clears the lane; checks the band and post heads; calls "clear"; asks "why short?"
-- **What the child does:** builds, sets angle and stretch, launches with the trigger, measures, charts, plans the target challenge.
-- **Clean-up:** release the band from the sled when finished (stored un-stretched); collect balls.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — forces and motion, trajectories; mathematics — angles, measurement, data charts.
-- **NGSS (K–6 practices):** planning and carrying out investigations; analysing and interpreting data; using mathematics; designing solutions (target challenge, 3–5-ETS1-2). Content pointer: 3-PS2-1, 3-PS2-2 (patterns of motion to predict future motion).
+## 10. Science and curriculum
+Forward speed falls and time in the air grows as the hole gets steeper; at 30 and 60 degrees the two nearly balance. Sentences and truth table: `contract.json`, `science_statements`. NGSS: 3-PS2-2, 3-5-ETS1-3. Indicazioni Nazionali: forces and motion; angles, measuring.
 
 ## 11. Licence provenance
-- Source candidate CAND-107 (seed): "STEM kit family: Projectile Cannon", from the seed catalogue (`research/seeds.jsonl`, SEED-107; kit-family title only, no URL or per-activity content). Licence: commercial kit, not allowed; nothing was read beyond the title.
-- **Redesign from concept: no geometry, text or images copied.** The headed-post sled launcher, angle quadrant and trigger are original designs; complementary launch angles are standard public physics.
+CAND-107: "STEM kit family: Projectile Cannon" (`research/seeds.jsonl`, SEED-107; title only, no URL). Commercial kit, not an allowed licence; nothing was read beyond the title. **Redesign from concept: no geometry, text or images copied.** The parts come from this project's own DY-1 design.
+
+## 12. Needs a human
+Nothing has been printed and nothing has flown. Open: how even a child's puffs are; how real paper rockets fly from the steep holes; how bendy straws sit at 80 degrees (`cad/print_notes.md`).
+
+## 13. Changes from the prepared spec
+- **Band launcher, sled, trigger and paper balls are gone** (triage). No stored force: the push is the child's breath.
+- **Holes 30, 60 and 80, not 30, 45 and 60** (triage). Hole 45 lands too close to 30 and 60 to be told apart: that card works in about a third of homes. Hole 80 lands far short, so the odd one out is plain.
+- **Hole 30 sets the target.** The child compares two markers with a third; no box, no chart, no ruler.
+- **Seven angles and 21 shots → three holes and nine puffs.** For ages 6 to 8 too.
+- **New launcher, not a block for the old one:** one part, complete for families without station 19.
+- **Against the station 19 parts:** the former's knob is 30 mm wide instead of a 20 mm knob with a brim, so the plate needs no special setting; the entry chamfers were redrawn, because the slicer found floating bits in the mouth of hole 80.
+- **Story sections out.** Print: 56 g and 1.9 h planned, now 53.2 g and 2.67 h (slicer).

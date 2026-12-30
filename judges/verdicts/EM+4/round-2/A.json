@@ -1,0 +1,23 @@
+{
+ "judge": "A",
+ "item": "EM+4",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "A5.1: cad/em_plus_4.py is an editable build123d source; `make cad` and `make cad-check` ran here. cad/out/lid.stl and lid.3mf exist; I loaded both: watertight, 1 body, 119.93 x 119.96 x 3.2 mm, flat side at z = 0. cad-check: ok=True, no problems, overhang area 0.",
+  "A5.1: cad/print_notes.md records PLA, 0.20 mm, stock 15 % infill, orientation, no supports or brim, 26.9 g / 0.9 h by the volume model and 25.6 g / 0.8 h by OrcaSlicer; release/slicer.json holds the same 25.6 g / 0.8 h (A1 profile).",
+  "A5.2: loose fits only, all named parameters (SLOT_X/Y, GROOVE_W, GROOVE_D, WIRE_D, CLIP_W, HOOK_W, LID_D, POT_D), each with an adjustment (bend the clip, tape, press the foil). assembly_checks.json at the 0.15 mm variation: 3.85/3.65 mm to spare in the slot, 1.85 mm in the groove, wire 0.25 to 0.95 mm proud. print_notes 'Fits' refers to the fit coupon and says why it is not needed; no S/M/L is right for such clearances.",
+  "A5.3: envelope 120 mm of 170; longest bridge 1.8 mm; thinnest designed floor 1.4 mm (over the arcs, under LOOK), no load path, so the 1.2 mm limit applies; 26.9 g and 0.9 h are far below the design target, so no shrink pass is due. Raised square, groove, arcs and marks are whole multiples of 0.20 mm layers.",
+  "Question 3: print_notes 'Printer compatibility' names the stock PLA profile for A1, P2S, A1 mini, CORE One+ and K3; all match print/compatibility.md, which has a bed size for each. It says openly that the Prusa and Creality profiles were not sliced and nothing was printed.",
+  "Question 4: native A1 mini fit, 30 mm free on each side; layout cad/out/bed_180mm/plate_1.3mf, plate_1.svg and plates.json exist (the folder has this name in place of a1mini). The plate's mesh volume equals lid.stl.",
+  "A5.4 does not apply: no LW-PLA part.",
+  "Image viewed: cad/out/preview/lid.png (flat round lid, raised square with groove and slot, word LOOK and arrow cut in)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "cad/print_notes.md 'Printer compatibility': the slicing on the P2S and A1 mini profiles is stated, but release/slicer.json keeps only the A1 result, and cad/out/bed_180mm/plates.json still says \"sliced\": false; record the per-printer result.",
+  "cad/print_notes.md: the lid has not been printed; confirm on a real print that the 120 mm disc lies flat and the 5 mm word LOOK (0.7 mm strokes) can be read."
+ ],
+ "judged_hash": "c38df3a70e5a7bb7575354341d84a368e5d1c72628a531f2f6eb0986ce5e7f3c",
+ "confidence": "high"
+}

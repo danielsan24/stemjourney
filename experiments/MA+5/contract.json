@@ -1,0 +1,750 @@
+{
+ "item": "MA+5",
+ "title": "The Oval-Drawing Machine",
+ "station": null,
+ "concept": "Two sliders run in two crossed grooves and carry an arm with a pencil. The pencil draws an oval. Half its height is the distance from the pencil to slider A, half its width the distance from the pencil to slider B.",
+ "variable": "the hole of the arm that slider A is in: hole 1 or hole 3",
+ "explorers_question": "Slider A moves nearer to the pencil. How will the oval change?",
+ "answer": {
+  "statement": "Only the height changes: from about 18 cm to about 14 cm. Both ovals are about 24 cm wide.",
+  "tokens": [
+   "(?i)\\bonly the height\\b",
+   "(?i)\\bwidth (stays|stayed|is|was) the same\\b",
+   "(?i)\\bsame width\\b",
+   "(?i)\\bjust as wide\\b",
+   "(?i)\\babout 14 cm\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bexactly in the middle of the cross\\b",
+   "(?i)\\bhalf (the|its|as) (height|width|high|wide)\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "pages 1 to 5 may show the machine in every state, the first oval, and the second one only as its first few centimetres or behind a '?'. Never both whole ovals together, and never the height of the second one, before page 6"
+ },
+ "guesses": [
+  {
+   "guess": "It gets smaller all round.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)smaller all round"
+  },
+  {
+   "guess": "It gets narrower, but stays as high.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)narrower, but stays as high"
+  },
+  {
+   "guess": "It gets lower, but stays as wide.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)lower, but stays as wide"
+  }
+ ],
+ "parts": [
+  {
+   "id": "cross",
+   "name": "cross",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "cross, above all its thin corners",
+   "reused_from": null
+  },
+  {
+   "id": "slider",
+   "name": "slider",
+   "qty": 2,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pegs of the two sliders",
+   "reused_from": null
+  },
+  {
+   "id": "arm",
+   "name": "arm",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "arm",
+   "reused_from": null
+  },
+  {
+   "id": "holder",
+   "name": "pencil holder",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pencil holder",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "paper",
+    "qty": "2 sheets, A4 or Letter"
+   },
+   {
+    "item": "pencil",
+    "qty": "1, ordinary, 10 to 18 cm long, sharpened"
+   },
+   {
+    "item": "tape",
+    "qty": "1 roll of sticky tape"
+   },
+   {
+    "item": "ruler",
+    "qty": "1, 30 cm"
+   },
+   {
+    "item": "table",
+    "qty": "firm and flat, 60 x 60 cm free"
+   }
+  ],
+  "nice": [
+   {
+    "item": "coloured pencil",
+    "why": "a second colour for the second oval; as thick as an ordinary pencil"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "width_cm",
+   "what": "width of the first oval along the fold",
+   "unit": "cm",
+   "planned": 24,
+   "tolerance": 0,
+   "booklet_regex": "(?i)first oval[^.]{0,40}about (\\d+) cm wide",
+   "page": 3
+  },
+  {
+   "id": "height_1_cm",
+   "what": "height of the first oval along the fold",
+   "unit": "cm",
+   "planned": 18,
+   "tolerance": 0,
+   "booklet_regex": "(?i)first oval[^.]{0,60}about (\\d+) cm high",
+   "page": 3
+  },
+  {
+   "id": "height_3_cm",
+   "what": "height of the second oval along the fold",
+   "unit": "cm",
+   "planned": 14,
+   "tolerance": 0,
+   "booklet_regex": "(?i)second oval[^.]{0,60}about (\\d+) cm high",
+   "page": 6
+  },
+  {
+   "id": "slider_a_moves_cm",
+   "what": "how much nearer to the pencil slider A goes, hole 1 to hole 3",
+   "unit": "cm",
+   "planned": 2,
+   "tolerance": 0,
+   "booklet_regex": "(?i)(\\d+) cm nearer to the pencil",
+   "page": 5
+  },
+  {
+   "id": "height_2_cm",
+   "what": "9-12: height of the oval with slider A in hole 2",
+   "unit": "cm",
+   "planned": 16,
+   "tolerance": 0,
+   "booklet_regex": "(?i)hole 2[\\s\\S]{0,200}about (\\d+) cm high",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "holder_way",
+   "symptom": "the arm will not go down over the pencil holder",
+   "recovery": "turn the holder until its slanted corners point away from the cross",
+   "fix_regex": "(?i)will not go down over the pencil holder[\\s\\S]{0,160}slanted corners point away from the cross"
+  },
+  {
+   "id": "pegs",
+   "symptom": "the arm will not drop onto the pegs",
+   "recovery": "do not press: lift the arm off, move the slider a little, lower the arm again",
+   "fix_regex": "(?i)drop onto the pegs[\\s\\S]{0,40}do not press[\\s\\S]{0,40}lift the arm off, move the slider a little, and lower the arm again"
+  },
+  {
+   "id": "jam",
+   "symptom": "the arm sticks",
+   "recovery": "do not force it: pencil out, arm off; pick strings out of the grooves; push a slider along each groove with one finger, then try again without the pencil",
+   "fix_regex": "(?i)arm sticks[\\s\\S]{0,60}do not force it[\\s\\S]{0,160}strings out of the grooves[\\s\\S]{0,20}run each slider along its groove"
+  },
+  {
+   "id": "off_paper",
+   "symptom": "the pencil runs off the paper",
+   "recovery": "the long side of the paper must lie left to right, and so must the groove marked A; the end hole B sits on the slider in groove B",
+   "fix_regex": "(?i)runs off the paper[\\s\\S]{0,80}long side and groove A lie left to right[\\s\\S]{0,20}hole B is on slider B"
+  },
+  {
+   "id": "cross_moves",
+   "symptom": "the cross moves, or the end of the line misses its start by more than half a centimetre",
+   "recovery": "lay the cross back on the folds, press the four strips of tape down again and draw the oval once more, or start on the second sheet",
+   "fix_regex": "(?i)cross moves[\\s\\S]{0,200}back on the folds[\\s\\S]{0,120}tape"
+  },
+  {
+   "id": "faint",
+   "symptom": "the line is faint or has gaps",
+   "recovery": "the pencil must slide freely in its holder; press it down a little as you go",
+   "fix_regex": "(?i)faint or has gaps[\\s\\S]{0,160}slide freely"
+  },
+  {
+   "id": "wobbly",
+   "symptom": "the line wobbles: the pencil is thin and rattles",
+   "recovery": "tear off a strip of paper, 4 cm wide, and roll it round the pencil just above its sharpened part until it only just slides through the holder; tape the strip",
+   "fix_regex": "(?i)line wobbles[\\s\\S]{0,200}strip of paper, 4 cm wide"
+  },
+  {
+   "id": "tips",
+   "symptom": "the pencil holder tips",
+   "recovery": "hold the pencil upright and lower down, with your fingertips on the holder's tube",
+   "fix_regex": "(?i)holder tips[\\s\\S]{0,160}fingertips on the holder"
+  },
+  {
+   "id": "thick",
+   "symptom": "the pencil will not go into the holder",
+   "recovery": "it is too thick: take an ordinary pencil",
+   "fix_regex": "(?i)will not go into the holder[\\s\\S]{0,120}ordinary pencil"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print these five.",
+   "regex": "(?i)no part from another station is needed",
+   "why": "P"
+  },
+  {
+   "id": "pencil_size",
+   "page": 1,
+   "text": "Pencil: an ordinary one, 10 to 18 cm long. A thick one does not fit.",
+   "regex": "(?i)10 to 18 cm long\\. a thick one does not fit",
+   "why": "K"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. One plate: 1 cross, 2 sliders, 1 arm, 1 pencil holder.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,120}no supports[\\s\\S]{0,60}1 cross, 2 sliders, 1 arm, 1 pencil holder",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any sharp first-layer lip, above all in the grooves and holes.",
+   "regex": "(?i)peel off loose strings and any sharp first-layer lip[\\s\\S]{0,40}grooves and holes",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: each slider runs along both grooves and across the middle with one fingertip. The arm drops over the pegs and over the pencil holder by its own weight. Your pencil slides down through the holder by itself.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,120}one fingertip[\\s\\S]{0,120}by its own weight[\\s\\S]{0,80}slides down through the holder",
+   "why": "K, N"
+  },
+  {
+   "id": "too_tight",
+   "page": 2,
+   "text": "Too tight? Push the slider to and fro 20 times. Still tight: print the slider again with the slicer's X-Y contour compensation at -0.1 mm. A hole is too tight? Print that part again with the X-Y hole compensation at +0.1 mm.",
+   "regex": "(?i)to and fro 20 times[\\s\\S]{0,60}print the slider again[\\s\\S]{0,120}contour compensation at .0\\.1 mm[\\s\\S]{0,120}hole compensation at \\+0\\.1 mm",
+   "why": "A, K"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, build it once and push the arm round once without a pencil. It must run all the way round without sticking. Then take it apart: the child builds it.",
+   "regex": "(?i)the day before, build it once and push the arm round once without a pencil[\\s\\S]{0,80}without sticking",
+   "why": "K, N: bench check in each home"
+  },
+  {
+   "id": "sharpen",
+   "page": 2,
+   "text": "Sharpen the pencil yourself before the session, and put the sharpener away.",
+   "regex": "(?i)sharpen the pencil yourself before the session, and put the sharpener away",
+   "why": "F14"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Use a firm, flat table with 60 by 60 cm free. The sheet lies at least 10 cm from the table edge. Clear away cups and glasses.",
+   "regex": "(?i)60 by 60 cm free[\\s\\S]{0,60}at least 10 cm from the table edge[\\s\\S]{0,40}clear away cups and glasses",
+   "why": "F, K"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)stay with the child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, sharpening the pencil, pressing the tape down on the cross, and lowering the arm if that is tricky. The child does: folding, laying the cross, putting in the sliders, drawing, guessing, measuring.",
+   "regex": "(?i)you do:[\\s\\S]{0,240}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "text": "The pencil stands upright. Nobody bends their face over it. Keep its point down, and take the pencil out before anyone touches the arm or the sliders.",
+   "regex": "(?i)nobody bends their face over it\\.[\\s\\S]{0,20}point down, and take the pencil out before anyone touches the arm or the sliders",
+   "why": "F: eyes, point"
+  },
+  {
+   "id": "pinch",
+   "page": 3,
+   "text": "Fingers can be pinched between the arm, the sliders and the cross. Hold only the pencil and the tube of its holder. Push slowly; keep the other hand and long hair away from the arm.",
+   "regex": "(?i)pinched between the arm, the sliders and the cross\\.[\\s\\S]{0,20}hold only the pencil and the tube of its holder\\.[\\s\\S]{0,20}push slowly; keep the other hand and long hair away",
+   "why": "F15"
+  },
+  {
+   "id": "no_force",
+   "page": 3,
+   "text": "Nobody leans on the arm or forces it: a peg can snap.",
+   "regex": "(?i)nobody leans on the arm or forces it: a peg can snap",
+   "why": "F: overload"
+  },
+  {
+   "id": "size",
+   "page": 3,
+   "text": "Every printed part is at least 3 cm long. Nothing smaller than 3 cm is used: no coins, beads or marbles on the machine.",
+   "regex": "(?i)every printed part is at least 3 cm long\\. nothing smaller than 3 cm is used: no coins, beads or marbles",
+   "why": "F13"
+  },
+  {
+   "id": "mouth",
+   "page": 3,
+   "text": "No part goes in the mouth.",
+   "regex": "(?i)no part goes in the mouth",
+   "why": "F18"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the pegs of both sliders, the arm, the pencil holder, and the cross with its thin corners.",
+   "regex": "(?i)before every session(?=[^.]*pegs)(?=[^.]*sliders)(?=[^.]*arm)(?=[^.]*pencil holder)(?=[^.]*cross)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a peg, a slider, the arm, the pencil holder or the cross cracks, or the pencil snaps. Take the pencil out first.",
+   "regex": "(?i)stop if(?=[^.]*peg)(?=[^.]*slider)(?=[^.]*arm)(?=[^.]*pencil holder)(?=[^.]*cross)(?=[^.]*pencil snaps)[^.]*\\.\\s*take the pencil out first",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)broken bits in the bin straight away",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the sliders, the other parts and any broken bits, such as a snapped peg, out of reach: small children can choke on them.",
+   "regex": "(?i)under 3 in the house: keep the sliders[\\s\\S]{0,80}snapped peg, out of reach",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (estimate): the first oval is about 24 cm wide and about 18 cm high. The start and the end of a line can miss each other by a few millimetres. That is normal.",
+   "regex": "(?i)first oval is about 24 cm wide and about 18 cm high[\\s\\S]{0,120}few millimetres",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: pencil out first. Peel the tape off slowly. Count 1 cross, 2 sliders, 1 arm and 1 pencil holder into a bag, out of reach of children under 3. Used paper goes into the paper bin.",
+   "regex": "(?i)clean up:[\\s\\S]{0,20}pencil out first[\\s\\S]{0,80}count 1 cross, 2 sliders, 1 arm and 1 pencil holder into a bag, out of reach",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Where is slider A when the pencil is at the top?\" \"And slider B?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_place",
+   "page": 4,
+   "text": "The sheet lies at least 10 cm from the table edge, long side towards you.",
+   "regex": "(?i)at least 10 cm from the table edge",
+   "why": "F, K, step 1"
+  },
+  {
+   "id": "step_letters",
+   "page": 4,
+   "text": "The letters A are on the left and on the right.",
+   "regex": "(?i)letters A[^.]{0,20}on the left and on the right",
+   "why": "K, step 2"
+  },
+  {
+   "id": "step_strips",
+   "page": 4,
+   "text": "Four strips of tape, 4 cm long, from the thin corners of the cross onto the paper. No tape in the grooves.",
+   "regex": "(?i)4 cm long[\\s\\S]{0,80}no tape in the grooves",
+   "why": "K, step 2"
+  },
+  {
+   "id": "step_corners",
+   "page": 4,
+   "text": "The slanted corners of the pencil holder point away from the cross.",
+   "regex": "(?i)slanted corners[^.]{0,40}point away from the cross",
+   "why": "K, step 4"
+  },
+  {
+   "id": "step_easier_arm",
+   "page": 4,
+   "text": "Tricky? You show where it goes; the grown-up lowers the arm. Hard to keep the pencil upright? Take turns with the grown-up.",
+   "regex": "(?i)tricky\\?[^.]{0,60}the grown-up lowers the arm\\.[\\s\\S]{0,10}hard to keep the pencil upright\\?[\\s\\S]{0,10}take turns with the grown-up",
+   "why": "R"
+  },
+  {
+   "id": "step_pinch",
+   "page": 4,
+   "text": "Hold only the pencil and the tube of its holder: fingers can be pinched between the arm, the sliders and the cross. Push slowly; keep the other hand and long hair away from the arm.",
+   "regex": "(?i)hold only the pencil and the tube of its holder: fingers can be pinched between the arm, the sliders and the cross\\.[\\s\\S]{0,20}push slowly; keep the other hand and long hair away",
+   "why": "F, first drawing step"
+  },
+  {
+   "id": "step_eyes",
+   "page": 4,
+   "text": "The pencil stands upright: do not bend your face over it. Point down.",
+   "regex": "(?i)do not bend your face over it\\.[\\s\\S]{0,20}point down",
+   "why": "F, first drawing step"
+  },
+  {
+   "id": "step_change_hands",
+   "page": 4,
+   "text": "Stop when you like, change hands, go on from the same place.",
+   "regex": "(?i)change hands, go on from the same place",
+   "why": "R, K"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: how will the oval change?",
+   "regex": "(?i)guess[\\s\\S]{0,120}how will the oval change",
+   "why": "G"
+  },
+  {
+   "id": "step_pencil_out",
+   "page": 5,
+   "text": "Take the pencil out first. Then lift the arm straight up.",
+   "regex": "(?i)take the pencil out first\\.[\\s\\S]{0,20}then lift the arm straight up",
+   "why": "F, K, moving slider A"
+  },
+  {
+   "id": "step_only_a",
+   "page": 5,
+   "text": "Only slider A moves: 2 cm nearer to the pencil, into hole 3. Slider B stays in hole B.",
+   "regex": "(?i)only slider A moves[\\s\\S]{0,60}2 cm nearer to the pencil[\\s\\S]{0,40}hole 3",
+   "why": "K: one change"
+  },
+  {
+   "id": "step_pinch_2",
+   "page": 5,
+   "text": "Hold only the pencil and the tube of its holder: fingers can be pinched between the arm, the sliders and the cross. Do not bend your face over the pencil.",
+   "regex": "(?i)hold only the pencil and the tube of its holder: fingers can be pinched between the arm, the sliders and the cross\\.[\\s\\S]{0,20}do not bend your face over the pencil",
+   "why": "F, second drawing step"
+  },
+  {
+   "id": "step_measure",
+   "page": 5,
+   "text": "Measure along the folds: from the middle of the line on one side to the middle of the line on the other.",
+   "regex": "(?i)along the folds[\\s\\S]{0,40}middle of the line on one side to the middle of the line on the other",
+   "why": "K, M"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "further_safe",
+   "page": 6,
+   "text": "9-12: hold only the pencil and the tube of its holder: fingers can be pinched between the arm, the sliders and the cross. Do not bend your face over the pencil. Push slowly; keep the other hand and long hair away from the arm.",
+   "regex": "(?i)hold only the pencil and the tube of its holder: fingers can be pinched between the arm, the sliders and the cross\\.[\\s\\S]{0,20}do not bend your face over the pencil\\.[\\s\\S]{0,20}push slowly; keep the other hand and long hair away",
+   "why": "F, go further"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? Pencil out first. Count 1 cross, 2 sliders, 1 arm and 1 pencil holder into the bag, out of reach of children under 3.",
+   "regex": "(?i)pencil out first\\.[\\s\\S]{0,40}count 1 cross, 2 sliders, 1 arm and 1 pencil holder into the bag, out of reach",
+   "why": "F13"
+  },
+  {
+   "id": "step_slider_a_place",
+   "page": 4,
+   "text": "The other goes into groove A, its peg about 3 cm further right.",
+   "regex": "(?i)groove A, its peg about 3 cm further right",
+   "why": "K, step 3"
+  },
+  {
+   "id": "pegs_page_4",
+   "page": 4,
+   "text": "It will not drop onto the pegs? Do not press. Lift the arm off, move the slider a little, and lower the arm again.",
+   "regex": "(?i)do not press\\. lift the arm off, move the slider a little, and lower the arm again",
+   "why": "K, F: no finger under the arm"
+  },
+  {
+   "id": "pegs_page_5",
+   "page": 5,
+   "text": "The arm will not drop onto the pegs? Do not press. Lift it off, move slider A a little, lower it again.",
+   "regex": "(?i)do not press\\. lift it off, move slider A a little, lower it again",
+   "why": "K, step 8"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "oval": [
+   "loop"
+  ],
+  "cross": [
+   "plate",
+   "base",
+   "frame"
+  ],
+  "slider": [
+   "runner",
+   "shuttle"
+  ],
+  "arm": [
+   "bar",
+   "beam",
+   "rod"
+  ],
+  "pencil holder": [
+   "collar",
+   "tube holder"
+  ],
+  "groove": [
+   "slot",
+   "track",
+   "channel"
+  ],
+  "peg": [
+   "pin",
+   "knob"
+  ],
+  "fold": [
+   "crease"
+  ],
+  "height": [
+   "length up"
+  ],
+  "width": [
+   "breadth"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any sharp first-layer lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)the day before, build it once and push the arm round once without a pencil"
+  },
+  {
+   "id": "sharpen",
+   "when": "before the child joins",
+   "regex": "(?i)sharpen the pencil yourself before the session"
+  },
+  {
+   "id": "place",
+   "when": "before the child joins",
+   "regex": "(?i)60 by 60 cm free"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:[\\s\\S]{0,20}pencil out first"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "top",
+   "text": "When the pencil is at the top, the arm points straight up and slider A is exactly in the middle of the cross. So half the height is the distance from slider A's peg to the pencil.",
+   "true_for": [
+    "hole 1: 9 cm",
+    "hole 2: 8 cm",
+    "hole 3: 7 cm"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "side",
+   "text": "When the pencil is at the far left or right, slider B is exactly in the middle of the cross. So half the width is the distance from slider B's peg to the pencil: about 12 cm.",
+   "true_for": [
+    "every hole for slider A"
+   ],
+   "false_for": [
+    "a pencil moved along the arm"
+   ]
+  },
+  {
+   "id": "why",
+   "text": "You moved slider A, not slider B. So only the height changed. Slider A went 2 cm nearer to the pencil: the oval lost 2 cm at the top and 2 cm at the bottom.",
+   "true_for": [
+    "hole 1 to hole 3"
+   ],
+   "false_for": [
+    "hole 1 to hole 2: 1 cm and 1 cm"
+   ]
+  },
+  {
+   "id": "name",
+   "text": "This kind of oval is called an ellipse. An egg is not one: it has a pointed end and a blunt end.",
+   "true_for": [
+    "every hole"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "circle",
+   "text": "The nearer slider A's peg is to slider B's, the rounder the oval. A circle would need both pegs in the same place.",
+   "true_for": [
+    "the pencil stays where it is on the arm"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, lowering the arm",
+   "part": "arm (about 9 g)",
+   "load_off_by": "child or grown-up lowers it with one hand at each end",
+   "hands_away": "no finger under the arm when it drops onto the pegs",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "pages 4 and 5, drawing",
+   "part": "arm turning over the cross",
+   "load_off_by": "nothing to hold up",
+   "hands_away": "the other hand stays off the arm, the sliders and the cross",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 5, slider A into hole 3",
+   "part": "arm, pencil already out",
+   "load_off_by": "child lifts the arm straight up over the holder's tube and lays it aside, moves slider A, lowers the arm again",
+   "hands_away": "no finger under the arm when it drops onto the pegs",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 6 answer",
+   "text": "only the height changes, from about 18 to about 14 cm; both about 24 cm wide",
+   "model_output": "ovals 244 x 180 and 244 x 140 mm; seen in 99 % of 2000 simulated homes; the two widths read -6 to 6 mm apart, the two heights 35 to 46 mm",
+   "result": "clear, 14 times the reading noise"
+  },
+  {
+   "where": "page 6 why",
+   "text": "at the top slider A, at the far side slider B is exactly in the middle of the cross",
+   "model_output": "asserted on the posed solids in cad/ma_plus_5.py, assembly_checks()",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "hole 2: predict twice the 8 cm on the arm, about 16 cm high",
+   "model_output": "160 mm; read within 8 mm of it in 100 % of simulated homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "the ends of a line miss each other by a few millimetres",
+   "model_output": "the point strays up to 1.8 mm to one side in the middle home, under 3.1 mm in 19 of 20",
+   "result": "ok"
+  },
+  {
+   "where": "pages 4 and 5, drawing",
+   "text": "the arm runs all the way round",
+   "model_output": "no locking in any simulated home; push 1.1 N, under 2.1 N in 19 of 20 homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 4",
+   "text": "the machine stays on the sheet",
+   "model_output": "the holder's foot reaches 136 mm sideways and 104 mm up and down from the middle; half an A4 sheet is 148.5 x 105, half a Letter sheet 139.7 x 108",
+   "result": "ok"
+  }
+ ]
+}

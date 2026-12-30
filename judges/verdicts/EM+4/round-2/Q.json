@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "EM+4",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "Viewed: experiments/EM+4/cad/out/preview/lid.png and dist/preview/EM+4/page-1.png to page-6.png, plus enlarged crops of the figures on pages 1, 2, 4, 5 and 6. The score is set on how the figures read in the page images.",
+  "Q5.1 met: one printed part, lid x1, in parts.json, spec.md section 8, the What-you-need box (page-1.png) and step 3 (page-4.png, '1 x lid'). lid.png against page-1.png: same round plate, raised square, slot in the middle with its long side across the groove, groove open towards LOOK, arrow outside LOOK pointing to the middle. Not mirrored.",
+  "Q5.2 met for the lid: raised square, slot, groove (page-1.png, page-2.png) and LOOK (page-4.png, step 5) all point at features that are on the mesh.",
+  "Q3.1, page-2.png, 'Make the hook', upper right picture: the short end is drawn crossing in front of the long wire of the inner loop, and its tip lies under the dot of the 'short end' label. At page size the hook reads as a closed, twisted loop. The gap where a leaf slips on, which is the purpose of this bend, cannot be seen, nor can the direction of the bend. In the CAD pose (em_plus_4.py posed(), features.json hook_open_end) and in the step 4 close-up (page-4.png) the hook is open and the end is free. The small lower picture on page 2 shows a free end, but unlabelled and with wires crossing. The adult can still do it from the text and the step 4 close-up, so this is level 3 and not lower.",
+  "Q5.3 met, page-4.png: foil and two leaves cut; hole; foil over the clip in the groove, tape left and right; leaf slipped over the free end of the downward hook; lid on the pot, tape left, right and back, eye on the LOOK side. The order is possible with the geometry: the clip goes in from above before the foil covers it, and the leaves go on before the lid closes the pot.",
+  "page-5.png steps 6 to 8: whole bottle lying, held by the neck, one-finger gap in the close-up, rubbing away from the pot, down and up three times. The lid, foil, tape and leaves match step 5.",
+  "page-6.png: the leaves open to left and right as in the CAD frame, about 3 cm between the tips as in oracle.json. The science diagram keeps the number of charges (4 minus signs move from foil to leaves).",
+  "Q5.5 met: make_figs.py draws the lid from the CAD source, so a CAD change changes the figures."
+ ],
+ "blocking_fixes": [
+  "content/EM+4/illustrations/make_figs.py, adult_clip() (adult-clip.svg, page 2, 'Make the hook'), upper right picture: turn the view of the bent clip so that the short end does not cross the long wire. Show its tip free and bent outwards, with a visible gap between it and the long wire (as in the step 4 close-up), and put the 'short end' label dot on the wire just below the tip so that the tip is not covered."
+ ],
+ "non_blocking": [
+  "make_figs.py, step_7() description text: it says 'an arrow goes round the bottle', but the picture (page 5) only has a to-and-fro arrow along the wall. Make the text match, or add the round arrow for 'all round'.",
+  "step-3.svg (page 4), left picture: the down arrow ends at the front left edge of the raised square; ending it nearer the middle of the square would show the target better.",
+  "step-4.svg (page 4): the grown-up's hand lies on top of the lid edge; a thumb under the edge would show that it holds the lid."
+ ],
+ "judged_hash": "c38df3a70e5a7bb7575354341d84a368e5d1c72628a531f2f6eb0986ce5e7f3c",
+ "pages_viewed": [
+  "dist/preview/EM+4/page-1.png",
+  "dist/preview/EM+4/page-2.png",
+  "dist/preview/EM+4/page-3.png",
+  "dist/preview/EM+4/page-4.png",
+  "dist/preview/EM+4/page-5.png",
+  "dist/preview/EM+4/page-6.png"
+ ],
+ "confidence": "med"
+}

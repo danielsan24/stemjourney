@@ -1,0 +1,24 @@
+{
+ "judge": "M",
+ "item": "PL+1",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/PL+1/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus enlargements of the hero (page 1) and of the answer and science pictures (page 6) made from dist/pdf-a4/PL+1.pdf.",
+  "M5.1/M5.3, page 6 Why it works: straight-line light, an extended source blurring every hole's image, and overlap of close images is the correct mechanism. The 6-8 text ('A wide torch makes wide stars... The cap leaves a tiny light. Now each star is small') stays true under the 9-12 text ('Every spot of the torch shines through every hole, to its own place on the ceiling').",
+  "M5.2: no intention is attributed to light, torch or stars on any page.",
+  "M5.1, page 6 science picture: rays are straight from the torch edges through the hole edges; the wide source gives overlapping patches, the tiny one two separate patches. No wrong arrow.",
+  "M5.4, hand check with expected.md geometry (hole about 1.4 mm as printed, about 66 mm from light to plate, ceiling 1.65 m above): full blur-to-blur width about 13.5 cm for a 4 mm torch and about 7 cm for the 1.6 mm cap hole, so visible widths of about 12 and 5 cm are consistent; ring images are about 6.8 cm apart, so they merge without the cap and separate with it. Page 6 marks the numbers as estimates; page 3 says 'model estimate, nobody has built it yet'.",
+  "'A star's middle is just a bit less bright' (page 6) is right for the bare torch: from the middle of a star only a torch patch about as wide as the star hole is visible, so a 1.6 mm cap hole removes little there (model 0.55 to 0.42 lx).",
+  "M3.2 not met: pages 2, 4, 5 and 6 give a cause and a way out for a very small torch, a room not dark enough, missing stars and a smudge that stays.",
+  "Page 6, 9-12 test: 'the further away the paper is, the wider the star' is correct (model about 4.5 mm at 10 cm, 10 mm at 30 cm); no false proportionality is claimed.",
+  "Star shape: pages 4 and 6 show the Plough as seen in the sky; the plate on page 1, seen from above, is its mirror image, which is what the projection needs. 'From far south on Earth you cannot see it' (page 5) is true."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+1/story.md, page 6, sentence under the answer picture: the sizes hold only on the ceiling, but pages 2, 4 and 5 send some families to white paper 30 cm above the box, where stars are far smaller. Change 'A star is about 12 cm wide without the cap, about 5 cm wide with the cap (estimates).' to 'On the ceiling, a star is about 12 cm wide without the cap, about 5 cm wide with the cap (estimates). On the white paper it is much smaller.'",
+  "content/PL+1/story.md, page 6, 'A star's middle is just a bit less bright.': not established for the small-torch way out, where a paper scrap dims the first look and is removed for the second. Add: 'If you taped a paper scrap over the torch for the first look, do not compare how bright the stars are.'"
+ ],
+ "judged_hash": "e4a764062415a3581305c90cbd49d98e5b28d566683b65d961facad8762eb7cc",
+ "confidence": "high"
+}

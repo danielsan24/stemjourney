@@ -9,106 +9,115 @@ branches_from: PL-1
 row: R09
 bands: [6-8, 9-12]
 difficulty: 2
-session_minutes: {6-8: 40, 9-12: 50}
-print_hours: 2.1
-filament_grams: 63
-mass_model: corrected
+session_minutes: {6-8: 25, 9-12: 40}
+print_hours: 1.7
+filament_grams: 48.2
 source_candidates: [CAND-046]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# PL+1 — Stars on the Ceiling
+# PL+1: Stars on the Ceiling (activity card)
 
-## 1. Concept
-Light from a small source travels in straight lines through tiny holes, so a dome pricked with star patterns throws those patterns onto the ceiling, and the smaller the light source, the sharper the stars.
-- **6–8:** the torch shines through little holes in the dome, and each hole makes a star on the ceiling; a tiny light hole over the torch makes the stars sharp.
-- **9–12:** every star on the ceiling is a straight beam from the light through one hole. Because the light source has a size, each beam spreads into a blurred spot; making the source smaller (a pinhole cap over the torch) or putting the holes farther from it sharpens the stars. Bigger holes let through more light (brighter stars) but blur more. The dome's holes are placed at the real directions of bright stars, so constellation shapes appear.
+## 1. What the card does
+A dark box with 14 small holes stands on a table. A phone lies under it, torch up, and the holes throw stars on the ceiling: the seven stars of the Plough, about 1 m long, and beside them a ring of seven holes close together. With the bare torch the ring is one smudge. Then a cap with one tiny hole goes over the torch, and the child looks again.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+- **Question:** A cap covers almost the whole torch. What will happen to the stars on the ceiling?
+- **Idea:** light goes in straight lines, so every hole throws a dot as wide as the lamp makes it. A small light makes small stars and a sharper picture.
+- **One thing to change:** the size of the light. The box, its holes and the ceiling stay the same.
+- **The surprise:** less light, but a better picture. The stars do not go out; the smudge comes apart into seven dots.
+- **9–12, go further:** cap on, hold white paper 10 cm and then 30 cm above the box and measure one big star. The further away, the wider: the light goes on spreading.
+- **Bands:** 6–8 look, count and guess; 9–12 also measure.
+
+## 2. Steps
+1. Stand the star box on a sheet of paper, star plate up.
+2. Grown-up: torch on (pointing at the table), hand over it, turn the phone over, slide it in under the short wall that worked in the test fit, its wide side toward the other short wall, until the torch is under the middle of the box.
+3. Lamp off, wait one minute, look up. Are all seven big stars bright? How many dots can you count in the ring?
+4. Lamp on. Grown-up: phone out, torch off, tape the cap over the torch.
+5. Guess first.
+6. Grown-up: torch on, phone back under the box, lamp off. Look up again.
+7. Lamp on, phone out, torch off.
+
+**Who holds what:** only the grown-up handles the lit phone and the lamp switch. The child's hands are off the box while the phone slides. It comes apart by sliding the phone out.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`; model estimates)
+| | 9 of 10 simulated homes | middle |
 |---|---|---|
-| child's role | snaps the pentagon panels together into the dome (numbered tabs), sets it over the phone torch, finds three constellations on the ceiling with a picture card; compares "with cap" and "without cap" | same build; measures one star's blur width on a sheet of paper held at 1 m and at 2 m, with and without the pinhole cap; checks a constellation against the star card; explains why the Plough looks "backwards" if viewed from outside |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | build + 3 constellations + cap on/off | build + blur measurements (4) + constellation check |
-| prediction form | pick a picture: sharp stars with or without the cap | sentence + reason: "With the cap the star will be __ mm wide because…" |
-| why-it-works | contrast picture: big light (fat fuzzy beams) vs tiny light (thin sharp beams) + ≤ 2 sentences | Claim–Evidence–Reasoning with their blur measurements |
+| a star on the ceiling without the cap | 7.6 to 18.3 cm wide | about 12 cm |
+| a star on the ceiling with the cap | 4.2 to 6.5 cm wide | about 5 cm |
+| the Plough on the ceiling | about 90 to 130 cm long | |
+| light in the middle of a star, cap against no cap | | about three quarters |
+| 9–12: a star on paper 10 cm above the box, cap on | 3 to 6 mm | 4.5 mm |
+| 9–12: the same at 30 cm | 8 to 13 mm | 10 mm |
 
-## 3. Pedagogical devices used
-- **POE:** predict sharpness with/without cap → look → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the blur table.
-- **Productive failure:** with the bare phone torch the "stars" on the ceiling are big fuzzy blobs and Teo says "it's broken". Adding the pinhole cap (smaller source) is the fix (introduced MS-1).
-- **Dialogic prompts:** "Where does each star's light travel?", "Why would a smaller light make sharper stars?"
-- **Guided-discovery fading:** dome assembly pictured; the 9–12 blur test is planned by the child.
+**2000 simulated homes for each arrangement** (torch width and light, camera bump, cap and phone askew, narrow holes, ceiling height, light left in the room, all varied at once):
 
-## 4. Builds on
-- **Earlier episodes:** PL-1 (the Rooftop arc: watching and recording the world above); OP-1 (light travels in straight lines through a small hole, the upside-down window).
-- **Prerequisites for an optional entry:** PL-1 done; OP-1 is earlier in the Core and supplies the straight-line-light idea (recapped in one box).
+| arrangement | no cap: one smudge | cap: seven dots | the change is seen |
+|---|---|---|---|
+| **this card** | **91 %** | **100 %** | **91 %** |
+| ring holes 3.6 mm apart instead of 2.6 | 66 % | 100 % | 66 % |
+| ring holes 2.3 mm apart (too little plastic between them) | 98 % | 100 % | 98 % |
+| cap hole 1.0 mm, as in the prepared design | 91 % | 90 % | 80 % |
+| cap hole 3 mm | 91 % | 0 % | 0 % |
+| star holes 1.0 mm | 84 % | 91 % | 82 % |
+| the optional thick star box (1.2 mm of plastic at every hole, ring holes 2.8 mm apart) | 86 % | 100 % | 86 % |
+| a room that is only half dark | 36 % | 30 % | 26 % |
+| the same room, stars caught on white paper 30 cm above the box | 78 % | 100 % | 78 % |
+| a phone with a very small torch, 2 to 2.6 mm | 7 % | 100 % | 7 % |
+| that phone with a scrap of thin white paper on the torch for the first look, stars on paper 30 cm above the box | 100 % | 99 % | 99 % |
 
-## 5. Episode premise
-A cloudy week hides the stars from the rooftop, and Teo is disappointed. Ines shows a sheet with dots in star shapes. The children print a dome full of star holes and bring the night sky indoors, onto the ceiling. Side-quest off Draw the Shake (the Rooftop). Full premise: `content/PL+1/premise.md`.
+So two things decide: **a really dark room** ("with the lamp off, you cannot read this page") and a torch that is not very small. The grown-up tries both looks once the evening before; the card gives a way out for both. Where the ring is no smudge at first, the stars still get smaller: 1.5 to 3.3 times narrower. The size of phone torches was not measured, and the effect is modelled, not bench-tested; every assumption is listed in `expected.md`.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** in a dark room, the bare torch throws soft, fuzzy blobs; with the 1 mm pinhole cap the stars are smaller and sharper but dimmer; at 2 m the spots are larger than at 1 m. The bright star holes (1.2–1.6 mm) are brighter than faint ones (0.6–0.8 mm). Constellations near the dome's top (the northern sky round the Pole Star) are clearest.
-- **Designed expected failure (productive failure):** bare torch → fuzzy blobs.
-- **Failure modes:**
+## 4. If it doesn't work
+The rows are in `contract.json` (`failure_rows`): only a glow, some stars missing, no stars with the cap, dots already without the cap, still a smudge with the cap, phone does not fit, box wobbles.
 
-| symptom | cause | recovery |
-|---|---|---|
-| no stars, only a glow | room not dark; light leaks at panel joints | close curtains; press every tab home; tape any gaps from inside |
-| some holes closed | stringing or first-layer squish | the adult opens holes with a straightened paper clip before the session |
-| stars very dim with the cap | cap hole too small | use the 1.5 mm cap; bring the dome closer to the ceiling (on a shelf) |
-| dome falls apart | loose snap tabs | use the S/M/L tab variants; a tape strip inside each seam (adjustable) |
-| phone gets warm | torch on for a long time | switch off between looks; sessions of a few minutes |
+## 5. Time
+Print 1.7 h (slicer estimate). Grown-up: 10 minutes for clearing, counting holes and the test fit, 10 minutes the evening before. Session 6–8, 25 min: set up 5, first look 5, cap and guess 5, second look 5, clean-up 5. 9–12, 40 min: 15 more for the paper test. Estimates.
 
-## 7. Time
-- **Printing:** ≈ 2.1 h, 63 g on the corrected mass model (Q-009), 2 plates. Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - star panels (×11): pentagons with 40 mm edges, 1.2 mm thick, 5 snap tabs; volume ≈ 3.6 cm³, area ≈ 64 cm² each (solid at this thickness) → 4.5 g each, 49.0 g, 1.37 h
-  - base ring stand (×1): Ø 80 × 20, 1.2 mm wall, phone wedge; volume ≈ 7.1 cm³ → 8.9 g, 0.25 h
-  - pinhole caps (×2): Ø 35 × 5, 1.2 mm wall; ≈ 1.8 cm³ each → 4.4 g, 0.12 h
-  - plate overhead 2 × 0.15 h. Total 62.3 g, 2.04 h (rounded to 63 g, 2.1 h).
-- **Family session:** 6–8: 40 min; 9–12: 50 min (a dark room is needed: evening, curtains drawn).
-- **Adult prep:** 10 min: clear any closed holes with a straightened paper clip; check the room can be made dark.
-- **Mass at risk (corrected model, shrink pass 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 6. Reuse
+No Core part is reused. Checked against the CAD: `experiments/PL-1/cad/pl_1.py` (base, arch, bob, lid) has no use here, and the camera of `experiments/OP-1/cad/op_1.py` has a paper screen and no place for a phone.
+
+## 7. Printing
+One plate on a 220 mm bed and one on a 180 mm bed. OrcaSlicer, Bambu Lab A1, stock profile: **48.2 g, 1.7 h**; the plates load and slice cleanly for the A1, P2S and A1 mini (printers and profiles: `print/compatibility.md`). A1 mini: native fit. Black or another very dark PLA, 0.20 mm layers, no supports, no brim, nothing to change in the slicer.
 
 ## 8. Bill of materials
-**Printed parts**
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| star box | 1 | 113.6 × 113.6 × 78 | stands over the phone's torch; light comes out of its 14 holes |
+| cap | 1 | 44 × 44 × 2 | covers the torch except for one hole of 1.6 mm |
+| thick star box | 0 | 113.6 × 113.6 × 78 | optional reprint, only if a thin spot round a hole is torn or has gaps; the furthest star then shows in 83 % of simulated homes, not 88 %, and the change in 86 %, not 91 % |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| star panels (×11) | regular pentagons, 40 mm edges (≈ 65 mm across), 1.2 mm thick, with star holes 0.6–1.6 mm (sized by brightness) at real star directions; numbered snap tabs on each edge; constellation outlines embossed on the outside | 65 × 62 × 1.2 | PLA (dark/opaque) | snap tabs S/M/L on one test panel (adjustable) |
-| base ring stand | open bottom ring that replaces the 12th panel; sits on the phone and holds the dome's open bottom centred over the torch | Ø 80 × 20 | PLA | phone wedge 65–85 mm (adjustable) |
-| pinhole caps (×2) | small caps that sit over the torch LED: 1.0 mm and 1.5 mm holes, to shrink the light source | Ø 35 × 5 | PLA (dark) | — |
+**Needed:** a phone with a torch, at most 1.3 cm thick with its case (camera bump not counted); sticky tape, 2 strips of about 5 cm; 2 sheets of plain white paper; a paper clip (grown-up only); a pencil (the grown-up marks the phone's place on the paper; 9–12 mark a star); for 9–12 a ruler. The room must get really dark and have a pale ceiling. **Nice to have:** cushions; a lamp on the table; a few books, for 9–12. **Top-up:** none.
 
-All parts print flat without supports. Dome ≈ 112 mm across. Star positions are computed at CAD time (as directions from the torch at the base opening, so the projected pattern is true) from a public-domain bright-star catalogue (to be cited with URL in `print_notes.md`); hole size is scaled by star brightness. Walls 1.2 mm (not load-bearing; panels are light-blocking skins).
+## 9. Safety
+| hazard | rule |
+|---|---|
+| bright light | designed out first: the bare torch shines only inside the box, and the grown-up switches it on and off while it points at the table. Then: never look into the torch, the box or its holes; look only at the ceiling (for 9–12, the paper is between the eyes and the box) |
+| warm torch | 5 minutes at most, then off for 5 minutes; stop if the phone or the cap feels hot |
+| dark room | floor cleared first, chairs too; the grown-up within reach of the lamp switch; everyone else sits still; a child who does not like it: lamp on |
+| height | never climb on a chair or a table to reach the stars |
+| mains | phone unplugged from its charger |
+| paper clip | grown-up only; put away before the child comes, and again at once if it was used in the session, any bits in the bin |
+| small things | box 113.6 mm, cap 44 mm; the child handles nothing smaller than 3 cm; the grown-up keeps the tape and the paper clip |
+| broken bits | walls, feet, star plate and cap are checked before every session; bin; stop if one cracks or the box wobbles |
+| under 3 | box, cap, tape, paper clip and broken bits out of reach |
 
-Episode total: **≈ 63 g, ≈ 2.1 h** (corrected-model plan, not yet confirmed by CAD).
+No water, magnets, chemicals, pressure, noise, launched or turning parts, no laser, no loose battery. All lines, word for word: `contract.json` `required_lines`.
 
-- **Shrink pass:** 87.5 g, 4.39 h → 63 g, 2.1 h (corrected model). Tried and kept: panel edges 45 → 40 mm (dome ≈ 112 mm), which also pays for raising the panels from 1.0 to the 1.2 mm wall floor; base ring Ø 90 × 25 → Ø 80 × 20 with 1.2 mm walls; pinhole caps 8 → 5 mm tall; 2 plates. Tried and rejected: card for the five lower panels (6 printed panels, ≈ 51 g), because the low stars would be lost; one pinhole slider instead of two caps (≈ 2 g saved, but the cap is the story's fix). Under the 72 g / 3.6 h target; blur, brightness and constellation observations unchanged (the slightly smaller dome blurs a little more without the cap, which the cap fixes).
+**Six pages** (`pages.json`): the words of the Grown-up check alone measure 408.0 mm on one page of 267 mm; on two pages 203.6 and 226.8 mm.
 
-**Home kit:** a smartphone with torch; a dark room; tape; a sheet of paper and ruler (9–12 blur test); 1 paper clip (adult only, to clear holes).
+## 10. Licence provenance
+CAND-046, "Pinhole Planetarium" (seed catalogue SEED-046, title only; a commercial kit, nothing read beyond the title). **Redesign from concept: no geometry, text or images copied.** Positions of the seven stars: Wikidata contributors, CC0-1.0, https://www.wikidata.org/wiki/Q13084 (Dubhe), https://www.wikidata.org/wiki/Q13096 (Merak), https://www.wikidata.org/wiki/Q13099 (Phecda), https://www.wikidata.org/wiki/Q850779 (Megrez), https://www.wikidata.org/wiki/Q13091 (Alioth), https://www.wikidata.org/wiki/Q66477109 (Mizar), https://www.wikidata.org/wiki/Q13093 (Alkaid), read 2026-12-29.
 
-**Top-up:** none (the source's special lamp and optical star material are replaced by the phone torch and printed pinholes).
+## 11. Not yet known
+Nobody has made this design yet. A bench run must confirm that the small holes come out open, how wide and how bright phone torches are, and that both looks work in an ordinary dark room (`cad/print_notes.md`, "Needs a human").
 
-## 9. Safety notes (feeds the Grown-up check)
-- **Light (rule 19, F5):** phone torch only; no lasers; nobody looks straight into the torch or down through the dome.
-- **Dark room:** clear the floor before the lights go out; the adult stays in the room; a light switch within reach.
-- **Small parts (rule 21, F13):** star panels are 62–65 mm; pinhole caps are 35 mm. Younger children in the house: the dome is fragile but has no small loose parts.
-- **Tools (F14):** the adult clears holes with a straightened paper clip; children never poke holes.
-- **Batteries (F11):** only the phone's own sealed battery; no added lights or cells.
-- **Magnets, heat, chemicals, water, pressure, launched or rotating parts:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** clears holes; makes the room dark safely; asks "where does each star's light travel?"
-- **What the child does:** builds the dome, sets the torch, finds constellations, measures blur, explains.
-- **Clean-up:** store the dome on a shelf; caps in a pot.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — the sky and its patterns, light travelling in straight lines; mathematics — solid shapes (the dodecahedron), measurement.
-- **NGSS (K–6 practices):** developing and using models; planning and carrying out investigations. Content pointer: 1-ESS1-1 (patterns of stars in the sky), 5-ESS1-2 (seasonal appearance of stars), 4-PS4-2 (light travels and enters the eye).
-
-## 11. Licence provenance
-- Source candidate CAND-046 (seed): "Pinhole Planetarium" kit, from the seed catalogue (`research/seeds.jsonl`, SEED-046; title only, no URL or per-activity content). Licence: commercial kit, not allowed; nothing was read beyond the title.
-- **Redesign from concept: no geometry, text or images copied.** The snap-panel dodecahedron, base ring and pinhole caps are original designs. Star positions will come from a public-domain catalogue, cited at CAD time.
+## 12. Changes from the prepared spec
+- **One flat star plate, not a dome of 11 panels** (triage). Out: snap tabs, light leaks at the seams, the base ring.
+- **The box stands on the table, not on the phone.** A phone's torch sits near a corner beside a camera bump: a ring on top of it would lean and tip. Two feet and two short walls let the phone slide under.
+- **One cap, not two.** The triage names two caps; the bare torch is already the big light, and a second cap would add a step without a new idea.
+- **A ring of seven close holes.** "Sharper" is hard to judge; counting dots in a ring is easy.
+- **All holes 1.6 mm,** the cap's too: 1.0 mm let the change show in only 80 % of simulated homes and prints less surely. Sizes by star brightness are out.
+- **One star picture, the Plough,** from real star positions; the star card and the other constellations are out.
+- **9–12 measures on paper** at 10 and 30 cm instead of 1 and 2 m, within reach of a ruler and without climbing.
+- **Out:** story sections. Grams and hours are now the slicer's: 63 g, 2.1 h → 48.2 g, 1.7 h.

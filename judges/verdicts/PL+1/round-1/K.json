@@ -1,0 +1,31 @@
+{
+ "judge": "K",
+ "item": "PL+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/pdf-a4/PL+1.pdf pages 1-6 (rasterised, plus close-ups of the step 2 and step 4 pictures) and cad/out/preview/cap.png and star_box.png. PDF newer than story.md. CAD outputs were already present and were not rebuilt by me; the hash was the same before and after judging.",
+  "K5.1 met: p.6 and expected.md. Ring dip 0 % without the cap, 89 % with it (12.6 times the assumed eye step, 'clear'); change seen in 91 % of simulated homes. It is a model with assumed torch size and light, and the card says so (p.3 'What to expect'). Success is child-visible: count the dots in the ring, p.4 step 3, p.5 step 6, picture on p.6.",
+  "K5.2 mostly met: rows with a visible symptom and a recovery for only a glow, no stars with the cap, still a smudge with the cap, dots already without the cap, missing stars, phone does not fit, wobble (p.4-6). The dark-room test is concrete ('you cannot read this page', p.2) and the evening-before trial finds a small torch.",
+  "K5.2 NOT met, phone direction. The box is open on two sides only; cad/pl_plus_1.py has long walls down to the table on the other two, inner face 42 mm from the middle. A phone whose torch is near one long edge has 50-60 mm of body on the other side of the torch. That body must lie toward the second open side, so only ONE of the two short walls works for a given phone. assembly_checks() poses only the working hand (x from -side to w-side, body toward +y). I laid the mirrored rectangle in the same plan: phones 71 x torch 15 mm, 75 x 15, 77 x 20 and 72 x 30 mm from the edge each pass square under one wall and hit a long wall under the other.",
+  "Same point, consequence: with the wrong wall the torch stops 5 mm (72 wide, 25 from the edge) to 28 mm (80 wide, 10 from the edge) short of the middle, inside the CAD's own declared range (TORCH_SIDE 10-40, PHONE_W 64-80). From the model, at 18-28 mm off the middle some star is too faint with the cap in about half of the simulated homes. (The ring change itself still shows in about 84 %.)",
+  "Same point, booklet: print_notes.md 'Geometry' 3 knows that 'the phone may be turned', but the card never says so. P.2 'Test fit' and p.4 step 1 offer only 'take the phone out of its case', which does not help; p.6 'Some stars are missing' says 'slides the phone a little', which is impossible against the wall, and then sends the grown-up to the paper clip. The p.4 step 2c picture shows the phone entering by the +y wall, the one that is blocked for a phone whose torch is near the left edge of its back.",
+  "P.6 '9-12: go further' starts after step 7 has taken the phone out and switched the torch off. It says only 'Leave the cap on': no 5-minute pause, torch on, phone back under the box or lamp off. The band must infer the set-up.",
+  "K5.3 met as an estimate: 25 and 40 min (spec section 5) are within 45 and 60 min; preparation 10 + 10 min and clean-up 5 min are stated on p.2-3.",
+  "Anchor: K3.1 applies. A novice can get the effect, but it is sensitive to an unstated alignment choice, and the recovery needs knowledge that the card does not give."
+ ],
+ "blocking_fixes": [
+  "content/PL+1/story.md, page 2 'Test fit' (and contract.json failure_rows): after 'until the torch is under the middle of the box', add: 'The phone stops at a long wall before the torch is in the middle? Slide it in under the other short wall.' Keep 'Too tight? Take the phone out of its case.' for height only, and tell the grown-up to remember which wall works.",
+  "content/PL+1/story.md, page 4 step 2: change 'slide it under the two short walls' to say that the phone goes in under one short wall, the one that worked in the test fit, with its wide side toward the other short wall. Page 4, row 'The phone does not fit under the box?': add 'It stops at a long wall? Use the other short wall.'",
+  "content/PL+1/story.md, page 6 'Some stars are missing or dark?': before the paper clip, add 'The phone cannot slide further? Torch off, phone out: slide it in under the other short wall.'",
+  "content/PL+1/illustrations/adult-fit.svg or step-2.svg (through make_figs.py): show from above a phone with its torch near one long edge, going in under the short wall that works, its wide side under the other short wall.",
+  "content/PL+1/story.md, page 6 '9-12: go further': state the set-up before 'Leave the cap on': the torch has been off for 5 minutes; the grown-up switches it on pointing at the table, covers it, turns the phone over, slides it under the box; then lamp off. Repeat 'The torch stays on for 5 minutes at most.'"
+ ],
+ "non_blocking": [
+  "story.md page 2 'Tape the cap on': the cap reaches 22 mm from its hole, so it overhangs the phone when the torch is 10-20 mm from an edge. Say that this is fine and that the tape goes on the sides that lie on the phone, or folds round its edge.",
+  "cad/pl_plus_1.py assembly_checks(): also pose the mirrored phone, and record which short wall it needs.",
+  "story.md page 3 'The dark': the grown-up must slide the phone and also stay within reach of the lamp switch. Suggest a lamp that stands on or beside the table."
+ ],
+ "judged_hash": "61723ffcfc23e0d8861cc10d1cff64664b05d366f7e324dc195776e1b5b65e79",
+ "confidence": "high"
+}

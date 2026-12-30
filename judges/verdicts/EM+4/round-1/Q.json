@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "EM+4",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: experiments/EM+4/cad/out/preview/lid.png (the only part render) and dist/preview/EM+4/page-1.png, dist/preview/EM+4/page-2.png, dist/preview/EM+4/page-3.png, dist/preview/EM+4/page-4.png, dist/preview/EM+4/page-5.png, dist/preview/EM+4/page-6.png; every figure was also viewed as an enlarged crop of dist/pdf-a4/EM+4.pdf. The verdict rests on what the A4 pages show.",
+  "Q5.1 met: spec.md section 8 and parts.json list one printed part, lid x1. page-1.png, What you need: 'lid x1' and the text 'lid x1'; page-4.png step 3: '1 x lid'. The page-1 drawing matches lid.png: round plate, raised square, slot in the middle, shallow groove open to the edge of the square on the LOOK side, word LOOK and arrow. Not mirrored.",
+  "Q5.2 met: page-1.png labels raised square, slot and groove end on those features; page-4.png step 5 labels end on the three lid tapes (left, right, back) and on the word LOOK; page-2.png labels inner loop, short end, outer loop and tape end on the right places.",
+  "Q3.1 / Q5.3, page-4.png step 4 (step-4.svg): the open end of the wire hook is hidden. In em_plus_4.py posed() and features.json hook_open_end the short end stops 6 mm below the lid, and that gap is where the leaf slips on. Both the main view and the close-up look down at 6 degrees, so the front rim of the lid covers the gap: the short end seems to run up into the lid and the hook looks like a closed loop with both ends fixed. The curved arrow ends at the lid edge, on the place where the wire disappears. The page-1.png close-up (view 4 degrees) does show the free end with a gap, so the two pictures of the same hook disagree.",
+  "This is the rubric's pitfall of a camera angle that hides the feature a step depends on, on a step for ages 6-8 where the picture must carry the step. The step can still be done with the text 'Slip both leaves on the hook' and the grown-up holding the lid, so the lower anchor 3 applies, not 1.",
+  "Order is feasible: clip in the lid, foil over the wire, foil taped, leaves hung from below, lid on the pot and taped (page-4.png steps 3 to 5). Slot, groove and hook sizes in assembly_checks.json allow it. The foil square is the size of the raised square, 7 cm.",
+  "page-5.png steps 6 to 8 and guesses A to C, and page-6.png answer: same lid, foil, tapes, pot and straight or open leaves as built; leaves open to left and right of the LOOK side, as in the CAD. The page-6 science picture is a clear schematic.",
+  "Q5.5 met: make_figs.py draws the lid from the CAD source em_plus_4.py, so a CAD change changes the pictures."
+ ],
+ "blocking_fixes": [
+  "content/EM+4/illustrations/make_figs.py step_4() (step-4.svg, page 4, step 4): draw the close-up, and preferably the main view, from level with or slightly below the lid (for example elevation 0 to -8 degrees instead of 6), so that the free tip of the short end and the gap of about 6 mm under the lid are plainly visible; end the curved arrow at that free tip, below the lid edge. Rebuild and check on page-4.png that the hook reads as open."
+ ],
+ "non_blocking": [
+  "page 4, step 3, left panel (step-3.svg): at print size the paper clip is almost a black blob, because the outline swallows the grey wire; a thinner outline or thicker wire would show it as the same grey clip as on page 2.",
+  "page 2, Make the hook: no picture shows the clip going into the lid (inner loop down through the slot, outer loop in the groove towards LOOK). The text and the step 3 panel cover it; a small picture would help the grown-up.",
+  "page 4, step 1 (step-1.svg): the pointer line of '1/2 cm wide' runs through the fraction; move the text right by about 2 mm."
+ ],
+ "judged_hash": "42428fd1da0be36356d0eb816b1c0103bea39ddf76f2b28e00d7a53d5fa90112",
+ "pages_viewed": [
+  "dist/preview/EM+4/page-1.png",
+  "dist/preview/EM+4/page-2.png",
+  "dist/preview/EM+4/page-3.png",
+  "dist/preview/EM+4/page-4.png",
+  "dist/preview/EM+4/page-5.png",
+  "dist/preview/EM+4/page-6.png"
+ ],
+ "confidence": "high"
+}

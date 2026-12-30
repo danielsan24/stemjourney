@@ -1,0 +1,25 @@
+{
+ "judge": "M",
+ "item": "PL+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/PL+1/page-1.png to page-6.png, and enlarged crops of the page 6 answer picture and the page 6 'Why it works' picture. Read story.md, premise.md, spec.md, expected.md, GUIDANCE.md; also opened experiments/PL+1/model.py to check the estimate.",
+  "M5.1/M5.3, page 6 Why it works: straight-line light plus size of the source is the correct mechanism for this apparatus. The 6-8 lines ('A wide torch makes wide stars', 'The cap leaves only a tiny light. Now each star is small') stay true when the 9-12 text elaborates ('Every spot of the torch shines through every hole, to its own place on the ceiling').",
+  "Page 6 ray picture: rays cross correctly from the edges of the source through the hole edges; the wide source gives overlapping patches, the tiny source two separate patches. No wrong arrow.",
+  "M5.2: no intention given to light or parts; explanation is mechanistic.",
+  "M5.4/M5.5: recomputed independently (source disc convolved with a 1.4 mm hole, source 67 mm below the plate, ceiling 1.65 m above): 4 mm torch gives about 9.5 cm at half brightness and 12 cm at 10 %; with the cap about 3.5 cm and 6 cm. This agrees with the card's 'about 12 cm' and 'about 5 cm (estimate)'. Ring pitch 2.6 mm lands about 6.7 cm apart, so 12 cm dots merge and 5 cm dots separate. 'Only a little dimmer' is right for the middle of a star (three quarters, spec section 3), because the hole, not the torch, limits the light there.",
+  "Page 6 go further: star wider at 30 cm than at 10 cm (model 10 mm against 4.5 mm), and 'the light goes on spreading behind each hole' is the right reason.",
+  "M3.2 not reached: page 3 labels the result a model estimate that nobody has built; pages 2, 4, 5 and 6 cover a dark-room failure, a very small torch, a misplaced cap and an askew cap.",
+  "Pages 2, 4 and 6: the Plough is drawn mirrored on the plate seen from above and the right way round on the ceiling seen from below, bowl right and handle left, as in the sky.",
+  "Page 6 'The stars get smaller and sharper': the pattern as a whole is sharper (the ring resolves), but the soft edge of one star does not get narrower. My calculation gives a 10-90 % edge of about 2.5 cm without the cap and 2.7 cm with it, since the star hole sets it. The answer picture correctly shows soft small dots. Usual sense of 'sharper picture', so polish, not a false mechanism."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+1/story.md, page 6 (result), first bold sentence: change 'The stars get smaller and sharper.' to 'The stars get smaller, and the whole picture gets sharper.' The edge of a single star stays as soft as before.",
+  "content/PL+1/story.md, page 6 (result): change 'They are only a little dimmer.' to 'The middle of each star is only a little dimmer (estimate).' Each star as a whole receives much less light; only its middle stays nearly as bright.",
+  "content/PL+1/story.md, page 5, step 7: change 'Find it in the northern sky!' to 'Find it in the northern sky! (From far south on Earth you cannot see it.)'"
+ ],
+ "judged_hash": "61723ffcfc23e0d8861cc10d1cff64664b05d366f7e324dc195776e1b5b65e79",
+ "confidence": "high"
+}

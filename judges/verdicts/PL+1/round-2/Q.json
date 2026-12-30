@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "PL+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Part previews viewed: experiments/PL+1/cad/out/preview/star_box.png, cap.png, star_box_thick.png. Page images viewed: dist/preview/PL+1/page-1.png to page-6.png; the printed-part figures were also viewed as enlarged crops of dist/pdf-a4/PL+1.pdf to check details, the judgement is on the A4 pages.",
+  "Q5.1: page-1.png 'What you need' shows star box x1 and cap x1, as in spec section 8 and the CAD. Against star_box.png: square box, star plate with 7 single holes and 7 close holes, two walls to the table, two walls cut short, two tapering feet on adjacent corners. Against cap.png: thin 44 mm disc with a central funnel hole, drawn at the scale of the box. Chips '1 x star box' (page-4.png step 1) and '1 x cap' (page-5.png step 4) are right. The thick star box (star_box_thick.png) is an optional reprint, count 0 in the spec, named in text on page 2.",
+  "Handedness: long walls and feet lie at -x and -y in pl_plus_1.py; page-1, page-3, page-4 (steps 1, 2c), page-5 (steps 6, 7) and the cut view on page-2 all show them at the right corners, not mirrored. The box stands star plate up in every step although star_box.png shows it in print orientation (plate on the bed).",
+  "Holes: the ring and the Plough lie on the plate as in star_box.png. Page-4.png step 3 and page-6.png 'without/with the cap' show the pattern from below (handle left, bowl right, ring under it), which is the correct view of a ceiling; 7 stars and a ring of 1+6 dots counted.",
+  "Q5.3: page-4.png step 2c and page-5.png steps 6 and 7: the phone goes under the short wall at +y, its wide side toward the other short wall, clear of both feet, as the text says; the CAD gap is 20 mm. The holding hand is on a long wall. Page-2.png fit figure: the same phone is stopped by the long wall on the left and fits when turned on the right; both are possible in the CAD geometry.",
+  "Cap: page-2.png section shows flat side down, funnel up, straight 0.8 mm bore below a 45-degree funnel, as in cap() of the CAD; page-5.png step 4 close-up has the hole-to-funnel ratio of the CAD (1.6 to 4.0 mm). Two tape strips hold the rim.",
+  "Q5.2: the callouts star plate, ring, 2 short walls, foot, long wall, short wall, middle, torch, funnel up, tape and pale window all end on the right feature. The 'tiny hole' dot on page-1.png touches the edge of the funnel and partly covers it.",
+  "Page-6.png further figure: paper at 10 cm and 30 cm above the star plate, drawn in the right proportion to the box. Q5.5: make_figs.py draws the box and the cap from the CAD solids.",
+  "Score 4, not 5: two small picture details remain (non_blocking). Neither changes a printed part or stops a step; step 2 is a grown-up step."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+1/illustrations/make_figs.py step2(), page 4 step 2 a and b: in a the torch end of the phone is the near end, in b it is the far end, but the curved arrow in b runs across the phone's width (a roll, which would leave the torch end near). Draw a with the torch end at the far end, or draw the arrow in b along the phone's length.",
+  "content/PL+1/illustrations/make_figs.py parts(), page 1 'tiny hole': the pointer dot sits 3.6 mm from the cap's centre and covers part of the 4 mm funnel. End the leader at the funnel's edge without a dot, or ring the hole as is done for 'ring'."
+ ],
+ "judged_hash": "81883f17c1c2afa509a52e39e5740ee031f2066bc9e081c332046e3ce58b22eb",
+ "pages_viewed": [
+  "dist/preview/PL+1/page-1.png",
+  "dist/preview/PL+1/page-2.png",
+  "dist/preview/PL+1/page-3.png",
+  "dist/preview/PL+1/page-4.png",
+  "dist/preview/PL+1/page-5.png",
+  "dist/preview/PL+1/page-6.png"
+ ],
+ "confidence": "high"
+}

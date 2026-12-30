@@ -1,0 +1,110 @@
+{
+ "judge": "F",
+ "item": "MA+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed all six page images: dist/preview/MA+5/page-1.png, dist/preview/MA+5/page-2.png, dist/preview/MA+5/page-3.png, dist/preview/MA+5/page-4.png, dist/preview/MA+5/page-5.png, dist/preview/MA+5/page-6.png. experiments/MA+5/bom.md does not exist; the BOM was read from spec.md section 8 and page 1.",
+  "F1-F8, F10-F12, F16: the page 1 list and spec.md section 8 name only five PLA parts, paper, pencil, sticky tape, ruler and a table. No flame, mains, heat, chemicals, laser, mirror, culture, balloon, magnet, battery, pressure or water in any step on pages 4-6; ma_plus_5.py has no magnet cavity.",
+  "F2, F9: page 2 (before the day) 'Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.' Clearing strings and first-layer lip is in the grown-up's part. Plain PLA, no LW-PLA. Page 3: a new part is printed before the next session, never during it.",
+  "F13: parts.json and check_mesh.json give longest sizes cross 120, slider 31, arm 147, holder 44 mm: none under 30 mm. The breakage fragment (a snapped peg, about 8 mm) is named on page 3, with the under-3s choking line, inspection before every session, 'Nobody leans on the arm or forces it', a Stop line and broken bits in the bin straight away. assembly_checks in ma_plus_5.py computes 50 N peg bending (4.7 MPa, model estimate, not bench-tested).",
+  "F14: page 2 'Sharpen the pencil yourself before the session, and put the sharpener away.' No cutting or drilling step; the paper sleeve is torn (pages 2 and 6). Pencil point down and out first: pages 3, 5 and 6.",
+  "F15: nothing is launched or motor-driven; the arm is pushed by hand. Pinch, face and hair rules are on page 3, and again in the boxes for step 6 (page 4), step 9 (page 5) and the go-further run (page 6); 'No finger under the arm' is in steps 5 and 8. The page 3 pictures show the grip, the no-finger zone and the eye position correctly.",
+  "F17: pages 2-3 have the hazards (eyes and point, pinch, snapped peg, small parts), You do / The child does, supervision for the whole session, children under 3, Stop if, clean-up with a part count and disposal.",
+  "F18: page 3 'No part goes in the mouth'; no food use. F19: sizes, materials, steps and controls could all be checked in the inputs."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+5/story.md, page 4 step 2: say who tears the 4 cm tape strips (for example 'the grown-up tears the strips'), so that nobody fetches scissors.",
+  "content/MA+5/story.md, page 2 'Just before the session': say that the coloured pencil, if used, is sharpened by the grown-up too.",
+  "content/MA+5/story.md, page 6 'go further': repeat 'Pencil out first' before slider A is changed to hole 2 (it is in step 7 on page 5)."
+ ],
+ "judged_hash": "35402971bfce80b0b3544d7e7fea13a7f01f3875ced85cf7b3b28d098b9ee0b2",
+ "pages_viewed": [
+  "dist/preview/MA+5/page-1.png",
+  "dist/preview/MA+5/page-2.png",
+  "dist/preview/MA+5/page-3.png",
+  "dist/preview/MA+5/page-4.png",
+  "dist/preview/MA+5/page-5.png",
+  "dist/preview/MA+5/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

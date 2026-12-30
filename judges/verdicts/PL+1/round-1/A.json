@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "PL+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "A5.1 met. Ran make cad and make cad-check EP=PL+1: star_box and cap both ok=True, no overhang area, no bridges, no problems. Own check of out/*.stl and *.3mf: watertight, 1 body each, STL and 3MF identical in bounds and volume; no face steeper than 45 deg; steepest downward face is the foot edge, 42 deg from upright. Source is parametric (cad/pl_plus_1.py); print_notes.md gives orientation, 0.20 mm layer, stock infill, 48.2 g / 1.7 h (stated slicer estimate) and 52.9 g / 1.63 h (volume model).",
+  "Images viewed: cad/out/preview/star_box.png (upside down, star plate on the bed, feet widening upward, 7 stars and a ring of 7 open holes) and cad/out/preview/cap.png (flat disc, one hole with funnel). Both agree with print_notes.md.",
+  "Caps: 113.6 x 113.6 x 78 mm, inside the 170 mm envelope; under the 72 g / 3.6 h design target, so no shrink pass is needed.",
+  "A5.3 not met, wall cap 1.2 mm (GUIDANCE 5.3 allows less only for flight skins): the star plate is 0.8 mm thick in eight relief spots (mesh sections: holes 1.6 mm wide up to z=0.8, then reliefs 5 and 11 mm wide). cad-check passes only with the override --minwall star_box=0.8. print_notes.md 'Mesh checks' gives a written reason (1.2 mm: furthest star seen in 75 % of simulated homes instead of 88 %).",
+  "A3.3 reached (lowest criterion): the cap is exceeded with a written reason and no alternative is offered. The 1.2 mm plate is only compared, not shipped or buildable: with SKIN = 1.2 star_box() fails ('cone with two identic radii'), run in memory with no file changed.",
+  "The deviation record is incomplete: print_notes.md says 'One deviation', but the cap also has SKIN = 0.8 mm at its hole (cad/parts.json min_wall_mm 0.8), and the 1.0 mm webs between ring holes are listed without being called a deviation. cad/parts.json gives star_box min_wall_mm 1.2, while cad/check_mesh.json measures 0.8.",
+  "A5.2 met: GAP, PHONE_T, BUMP, CAP_T, HOLE_D and CAP_HOLE_D are named parameters. Phone gap is 20 mm, 1.0 mm free over the thickest posed phone, bump and cap, and 0.85 mm free at -0.15 mm; adjustable by taking off the phone case; closed holes are opened with a paper clip, documented as an adjustment. No printed-to-printed fit; the coupon is named and said not to be needed.",
+  "Q3: print/compatibility.md has a verified bed and a stock PLA profile for the four target printers and the A1 mini; print_notes.md names the same profiles and says which were sliced (A1, P2S, A1 mini) and which were not (Prusa, Creality), and that nothing has been printed yet. A5.4 does not apply: no LW-PLA.",
+  "Q4: native fit on 180 x 180 x 180 mm, no brim, 1 plate with both parts (cad/out/bed_180mm/plate_1.3mf, the current name of the a1mini folder according to tools/a1mini.py), within 163.6 x 113.6 mm; the detection corner is free."
+ ],
+ "blocking_fixes": [
+  "experiments/PL+1/cad/pl_plus_1.py, star_box() + cad/print_notes.md 'Mesh checks': offer an alternative that keeps the 1.2 mm wall rule. Make star_box() build with SKIN = 1.2 (skip the relief cone when zi equals zs), export it as an optional qty-0 variant (for example star_box_thick, .stl and .3mf), and say in print_notes.md when to print it (thin spots tear or come out with gaps) and what it costs (furthest star seen in 75 % instead of 88 % of simulated homes). Or remove the deviation by making every spot at least 1.2 mm thick.",
+  "experiments/PL+1/cad/print_notes.md 'Mesh checks', 'One deviation from the 1.2 mm rule': list every place under 1.2 mm, each with its reason: star plate spots 0.8 mm, the cap's lip at its hole 0.8 mm (SKIN), the webs between ring holes 1.0 mm (RING_PITCH minus HOLE_D)."
+ ],
+ "non_blocking": [
+  "experiments/PL+1/cad/pl_plus_1.py, pj('star_box', ..., WALL, ...): write SKIN, so that parts.json min_wall_mm says 0.8 as measured, not 1.2.",
+  "experiments/PL+1/cad/print_notes.md 'Printer compatibility': slice the plate for the Prusa CORE One+ and Creality K3 profiles too, if the slicer has them."
+ ],
+ "judged_hash": "61723ffcfc23e0d8861cc10d1cff64664b05d366f7e324dc195776e1b5b65e79",
+ "confidence": "med"
+}

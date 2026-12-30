@@ -1,0 +1,38 @@
+{
+ "judge": "Q",
+ "item": "MA+3",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed all four CAD renders: experiments/MA+3/cad/out/preview/base_triangle.png, experiments/MA+3/cad/out/preview/frame_triangle.png, experiments/MA+3/cad/out/preview/base_square.png, experiments/MA+3/cad/out/preview/frame_square.png. Viewed all six pages: dist/preview/MA+3/page-1.png, dist/preview/MA+3/page-2.png, dist/preview/MA+3/page-3.png, dist/preview/MA+3/page-4.png, dist/preview/MA+3/page-5.png, dist/preview/MA+3/page-6.png; also viewed enlarged crops of pages 1, 2, 4, 5 and 6 from dist/pdf-a4/MA+3.pdf. Findings below are visible on the page PNGs.",
+  "Q5.1 parts and counts met: page-1.png parts box shows triangle base, square base, triangle frame, square frame, each x1, as in spec.md section 8 and parts.json. Against the four renders: tapered pins with foot cones, triangle base ears at the front corners, square base ears at mid-side, holes and window shapes all match. The step part chips on page-4.png (step 1) and page-5.png (step 5) give the right parts, 1 x each.",
+  "Q5.2 labels met: page-1.png 'pin' and 'ear' and the four part names, page-3.png 'foot', page-2.png 'tape' and 'cling film', page-6.png 'one fork', 'two forks', 'bridge' all end on the real feature.",
+  "Q5.3 order met: frame straight down over the pins, stops near the top with the tips above it (page-2.png test fit, page-4.png step 1, page-5.png step 5), then dip, lift, look. This agrees with print_notes.md 'Assembly geometry' and frame_z() in ma_plus_3.py.",
+  "Q3.1, page-5.png step 6 (step-6.svg): the text says 'Hold the two ears', but the right hand's thumb lies on top of the front right corner of the square FRAME, covering its pin tip, with the fingers beside the front right pin. The right ear is not visible at all. The frame is only wedged on and has to be carried by the base; a 6-8 child copying the picture grips the frame.",
+  "Q3.1, page-4.png step 2 (step-2.svg): the right thumb tip touches the front right PIN instead of lying on the ear, which is under water beside it. The left hand is on its ear.",
+  "Q3.1, page-4.png step 1 and page-5.png step 5, right-hand pictures (step-1.svg, step-5.svg): fingertips lie on the front pin tips. At the front left the pin tip peeps out from under the finger; at the front right it is fully covered. The safety box on both pages says 'flat fingers beside the pins', and the tips stand 3 mm above the frame (TIP_OVER). For ages 6-8 the picture carries the step, so this mismatch is blocking.",
+  "Why 3 and not 1: no part is invented or missing in a step, no order is impossible, and the text beside each picture is right, so an adult reading it can still do the step.",
+  "Q5.5: make_figs.py draws the parts from the CAD solids (tools/cadfig.py), not from assets.svg, so a CAD change carries through to the pictures. Q5.4: judged on the A4 page PNGs."
+ ],
+ "blocking_fixes": [
+  "content/MA+3/illustrations/make_figs.py dip() / step-6.svg, page 5 step 6: move the right hand so that the thumb lies on the right EAR of the square base and the fingers are under it, touching neither frame nor pin; the ear must be visible (another view, tilt or hand position if the frame hides it).",
+  "content/MA+3/illustrations/make_figs.py dip() / step-2.svg, page 4 step 2: move the right hand outwards so that the thumb lies on the right ear and no longer touches the front right pin.",
+  "content/MA+3/illustrations/make_figs.py press() / step-1.svg, page 4 step 1, right picture: move both hands' fingertips onto the frame bars clear of the holes, so that all three pin tips are seen standing free above the frame.",
+  "content/MA+3/illustrations/make_figs.py press() / step-5.svg, page 5 step 5, right picture: the same: fingertips on the bars beside the pins, with both front pin tips free and visible."
+ ],
+ "non_blocking": [
+  "step-7.svg (page 5) and hero.svg (page 1): the right thumb tip ends at the frame's edge and most of the right ear is hidden; shift the hand outwards so that it clearly holds the ear.",
+  "science.svg and answer.svg (page 6): the frame and clear top are left out without a word on the page; add a short label such as 'drawn without the frame', as the films need the clear top to stand.",
+  "adult-film.svg (page 2): the bottom arrow points at the corner by a hole, not at the middle of the bottom bar; move the 'cling film' label and centre the arrow on the bar."
+ ],
+ "judged_hash": "9620aef3ca4ae95153d838fadb3e59cc72e40db048b3d84a7ea370cc49e55f70",
+ "pages_viewed": [
+  "dist/preview/MA+3/page-1.png",
+  "dist/preview/MA+3/page-2.png",
+  "dist/preview/MA+3/page-3.png",
+  "dist/preview/MA+3/page-4.png",
+  "dist/preview/MA+3/page-5.png",
+  "dist/preview/MA+3/page-6.png"
+ ],
+ "confidence": "high"
+}

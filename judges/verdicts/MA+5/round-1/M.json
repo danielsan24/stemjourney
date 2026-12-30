@@ -1,0 +1,25 @@
+{
+ "judge": "M",
+ "item": "MA+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MA+5/page-1.png, dist/preview/MA+5/page-2.png, dist/preview/MA+5/page-3.png, dist/preview/MA+5/page-4.png, dist/preview/MA+5/page-5.png, dist/preview/MA+5/page-6.png. They were already built and newer than story.md, so I did not rebuild them.",
+  "M5.1 met. story.md page 6 'Why it works' states the true trammel geometry: with the pencil at the top slider A is at the centre, so half the height = peg A to pencil; at the side slider B is at the centre, so half the width = peg B to pencil. Checked by hand: B in the vertical groove, A in the horizontal one give x = PB cos t, y = PA sin t, an ellipse.",
+  "M5.1, pictures: page-6.png science-top shows slider A at the centre under the hole nearest the pencil (hole 3, second oval) and the half-height arrow from peg A to the pencil; science-side shows slider B at the centre and the half-width arrow from peg B to the pencil. Both correct.",
+  "M5.1, pictures: page-1.png hero and page-5.png step 9 put the sliders on the correct sides of the centre for the pencil's position. page-5.png step 7 moves slider A outwards by about 2 cm, right for a start at the right-hand end (122 - 90 = 32 mm to 122 - 70 = 52 mm).",
+  "M5.2 met: no intention is given to any part; the explanation is geometric. M5.3: the card is 9-12 only, there is no separate 6-8 explanation.",
+  "M5.4 met on the model, not on a bench: spec.md section 2 and expected.md give 244 x 180 mm and 244 x 140 mm; page-6.png says about 24, 18 and 14 cm, page-2.png says 'What to expect (estimate)'. The model's change of 40 mm is 14 times the assumed reading error. No printed part has been measured (spec.md section 12).",
+  "M5.5 met: lengths in cm/mm; 2 cm less at the top and at the bottom = 4 cm less in height (18 to 14); hole 2 at 8 cm gives 16 cm. 'Ellipse' is the exact name. The circle answer (both pegs in the same place) is the correct limiting case.",
+  "page-5.png guesses: A, B and C are drawn as described, and C matches the predicted result.",
+  "content/MA+5/premise.md describes the older 120 x 60 mm design; the card does not use it, so it did not affect the score."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+5/story.md page 6 'What did you see?': 'Only the height changed' has no reading tolerance, but expected.md has the two measured widths differing by up to 6 mm. After 'Both are about 24 cm wide.' add: 'Your two widths can differ by a few millimetres: that is measuring, not the machine.'",
+  "content/MA+5/story.md page 6 'Why it works', first line: name the unchanged part too: 'Slider B stayed in its hole, so the width stayed the same.'",
+  "content/MA+5/story.md page 2 'Too tight?': X-Y contour compensation shrinks outer outlines, so it helps a tight slider but may not widen the pencil's bore. Write 'print the slider again' instead of 'print that part again', or name the hole compensation for a tight hole."
+ ],
+ "judged_hash": "9d51a4e8cfae7a83a8d4d77fa80094f1aee7f412ac6ad2b2e3bc2325a427bab9",
+ "confidence": "high"
+}

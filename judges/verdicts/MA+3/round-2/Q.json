@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "MA+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed all four part renders (base_triangle.png, frame_triangle.png, base_square.png, frame_square.png in experiments/MA+3/cad/out/preview/) and page-1.png to page-6.png in dist/preview/MA+3/. Also viewed enlarged crops of the PDF figures on pages 1, 2, 4, 5 and 6 to check pointer ends.",
+  "Q5.1 page-1.png, parts picture, against the four renders: triangle base (three tapered pins, ears at the front corners), square base (four pins, ears in the middle of the sides), triangle frame (three holes, triangular window), square frame (four holes, square window). Silhouettes, proportions and pin foot cones match. x1 each agrees with parts.json qty 1, spec section 8 and the text. No missing or invented part.",
+  "Q5.1 use: page-4.png step 1 names and shows 1 x triangle base and 1 x triangle frame; page-5.png step 5 names and shows 1 x square base and 1 x square frame. Parts also differ by shape and name, not only by colour.",
+  "Q5.2 page-1.png: 'pin' ends on a pin, 'ear' on an ear, the four part names on their parts. page-2.png: 'cling film' ends on the film outside the frame, 'tape' on a tape strip. page-3.png: 'foot' ends on the cone where the pin joins the base (PIN_FOOT in ma_plus_3.py). page-6.png: 'one fork', 'two forks' and 'bridge' end on the right points.",
+  "Q5.3 page-2.png test fit, page-4.png step 1, page-5.png step 5: the frame goes straight down and ends near the top of the pins with the tips standing out, as the wedge fit in the CAD gives (18 mm film height, tips 3 mm above the frame). Tape side is up, holes and window are clear of tape. Fingers press the side bars, not the pins.",
+  "Q5.3 page-4.png steps 2 to 4 and page-5.png steps 6 to 8: hands hold the real ears, the board goes in one ear first, is lifted level, then is looked at from above on the towel. The order is possible with these parts and each main panel shows one action. The 'then flat' close-ups are geometrically level but are seen from a turned viewpoint, so the base runs downhill to the right on the page.",
+  "page-5.png guesses A to C and page-6.png answer and science: the bases match the top views in base_square.png and base_triangle.png; the omitted frames are declared ('drawn without the frames', 'without the frame'). Film walls end below the pin tips.",
+  "Q5.4: judged on the page images first; every feature a step needs is readable there. Q5.5: make_figs.py poses the CAD solids themselves, so a CAD change changes the pictures; design/style/assets.svg has no entry for these parts and none is needed. print_notes.md: print and use orientation are the same way up."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+3/illustrations/make_figs.py, dip() (step-2.svg page 4, step-6.svg page 5): draw the 'then flat' close-up with view (40, 0) or VIEW (40, 2) instead of DIP (40, 13), so that the front edge of the flat board is level on the page and contrasts clearly with the slanted board.",
+  "content/MA+3/illustrations/make_figs.py, step8() (step-8.svg page 5): the gap between two sets of four dots is smaller than the gap inside a set. Widen the step between sets (16.4) or reduce k, so that the three squares read as three groups.",
+  "content/MA+3/illustrations/make_figs.py, press() (step-5.svg page 5): the fingers press near the middle of the side bars; move them nearer to a pin, still clear of the hole, to match 'beside the pins'."
+ ],
+ "judged_hash": "18acf6837e32138c09eaa049fa4ac08b4e436470b8eaa956c9c3d4c6a179a949",
+ "pages_viewed": [
+  "dist/preview/MA+3/page-1.png",
+  "dist/preview/MA+3/page-2.png",
+  "dist/preview/MA+3/page-3.png",
+  "dist/preview/MA+3/page-4.png",
+  "dist/preview/MA+3/page-5.png",
+  "dist/preview/MA+3/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,35 @@
+{
+ "judge": "K",
+ "item": "MA+3",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Inputs: spec.md, expected.md, model figures as quoted there, cad/ma_plus_3.py, parts.json, assembly_checks.json, print_notes.md, start of features.json and check_mesh.json, design/GUIDANCE.md, dist/pdf-a4/MA+3.pdf (text of all pages). The PDF and part previews already present were used, not rebuilt: both are newer than their sources. Viewed as images: all 6 pages of the PDF (rasterised from the PDF); cad/out/preview/base_triangle.png, base_square.png, frame_triangle.png, frame_square.png. No other verdict was read.",
+  "K5.1 met: the geometry forces the shape once films form; expected.md gives two forks with a bridge of at least 10 mm in 100 % of simulated homes (95 % with a loose clear top), bridge 17.6 to 25.1 mm. Page 6 draws success for both boards (one fork; two forks and a bridge); page 3 gives the adult a ten-second trial-dip criterion. These are model estimates; nothing is bench-tested.",
+  "The measured comparison on page 6 (about 16 cm against 18 cm) is rated clear in expected.md: 15.7 mm, 5.0 times the noise. The marginal comparison with the X (1.7 times) is not asked for.",
+  "The fit has adjustment: 4-degree tapered wedge; at -0.15/+0.15 mm the films are 15.9 to 20.1 mm high and the pin tips stay above the frame (assembly_checks.json). Water depth has margin: 25.5 mm needed, at least 40 mm asked.",
+  "Recovery is good for many failures: page 4 covers no film, a pin without film, closed ring, hard to see, frame lifts off; page 6 covers bent roads, different dips, stuck frame. Page 3 honestly says about six dips in ten work first time.",
+  "K5.2 not met, K3.1 reached (sensitive to material substitution): page 1 says only 'about 50 cm of tape'. This tape alone holds the clear top through repeated dips in lukewarm soapy water. Paper or masking tape, a normal household choice, can let go when soaked. Print_notes 'Needs a human' itself leaves open whether the film stays taped after ten dips. The symptom 'the cling film comes loose' (pages 3, 4, 5) leads only to 'Stop', with no repair.",
+  "K5.2 / K3.1 (hidden preparation): page 2 folds an 11 x 11 cm film over every side and tapes it, with no trimming, and shows only the square frame. From the CAD the frame bars are 11 mm wide. On the triangle frame the film's corners reach about 56 mm past the slanted sides, while the window's inner radius is only about 12 mm: untrimmed flaps cover the window with loose second layers that hold puddles and spoil the view.",
+  "K5.2 / K3.1: the likeliest nuisance has no recovery. Films are said to last from a few seconds to a minute (page 3), and steps 4 and 8 ask the child to draw while looking. Page 4 covers only 'No film, or it pops at once', not a film that pops before the drawing is finished.",
+  "The remedy uses more soap than is listed: page 1 lists 200 ml, all of it goes into the first mix (page 2), then pages 3 and 4 each call for 50 ml more.",
+  "Page 2 requires at least 4 cm depth but gives no remedy when a larger bowl leaves it shallower; the rule for more mix (100 ml of soap to each litre) is only in spec.md section 8.",
+  "K5.3 met: sessions of 30 and 40 min are within the 45 and 60 min caps; about 20 min of adult preparation and 10 min of clean-up are stated separately on pages 2 and 3.",
+  "Bands: 6-8 steps are picture-led with adult fallbacks for pressing and lifting (steps 3 and 5); the 9-12 measurement on page 6 is explained piece by piece."
+ ],
+ "blocking_fixes": [
+  "content/MA+3/story.md, What you need (page 1) and Grown-up check 'Make the clear tops' (page 2): name the tape as waterproof plastic sticky tape, not paper or masking tape, and say to press it on dry.",
+  "content/MA+3/story.md, 'If it doesn't work' (page 6): add the repair after the stop: 'The cling film came loose? The grown-up takes the frame off, dries it and tapes on a new piece of cling film.' Keep the existing stop lines unchanged.",
+  "content/MA+3/story.md, Grown-up check 'Make the clear tops' (page 2): add 'Trim the film so that the folded edges lie only on the frame, not across the window', and show or name the triangle frame, whose film has the largest spare corners.",
+  "content/MA+3/story.md, steps 4 and 8 (pages 4 and 5) and 'If a dip goes wrong' (page 4): tell the child to look first, then draw; add 'The film pops before you finish drawing? Dip again and draw the rest.'",
+  "content/MA+3/story.md, What you need (page 1): list the extra dish soap for the remedies, for example '200 ml of dish soap, and 100 ml spare'; align spec.md section 8.",
+  "content/MA+3/story.md, Grown-up check 'Mix the soapy water' (page 2): after 'at least 4 cm deep' add 'Not deep enough? Add more of the same mix: 100 ml of dish soap to each litre of water', as in spec.md section 8."
+ ],
+ "non_blocking": [
+  "Page 3 'Try it once yourself': point to steps 1 to 3 on page 4, so the adult uses the slanted entry and flat lift, and say to take the frame off again before the child starts at step 1.",
+  "Pages 4 and 5, steps 4 and 8: add 'Dry your hands' before drawing; wet soapy hands spoil the paper.",
+  "Page 5: add a short pointer to 'If a dip goes wrong' on page 4."
+ ],
+ "judged_hash": "9620aef3ca4ae95153d838fadb3e59cc72e40db048b3d84a7ea370cc49e55f70",
+ "confidence": "med"
+}

@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "DY+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/DY+1/cad/out/preview/launcher.png and former.png; dist/preview/DY+1/page-1.png to page-6.png; plus enlargements of the figures on pages 1, 2, 4 and 5 rendered from dist/pdf-a4/DY+1.pdf.",
+  "Parts and counts (Q5.1): spec.md section 8, cad/parts.json and page-1.png agree: launcher x1, former x1. The step boxes on page-4.png say 1 x former (step 2) and 1 x launcher (step 5). No part is missing or invented.",
+  "Shape: the launcher on page-1.png has the same silhouette as launcher.png (rectangular foot, three webs with cross walls, three tilted rhombus hole bodies, 30/60/80 left to right from behind, numbers behind the holes). The former matches former.png (thin chamfered rod on a wide low knob). Figures are generated from the CAD by make_figs.py.",
+  "Q3.1, page-1.png, parts figure: the '3 holes' callout dot sits on the solid flat side face of the 30 degree hole body, not on a hole. The real hole mouths are the slivers at the lower ends and the oval on top of the 80 body. The callout is near the feature, not at it.",
+  "Q3.1, page-4.png, step 5: the caption says 'Its arrow points down the lane', but the arrow cut in the foot (features.json 'arrow', x -16, y -15) is hidden behind the 80 degree web; only a small white fragment shows. The large black arrow is an overlay in the lane, not the part's arrow. The orientation cue the step names cannot be found in the step picture. The arrow is visible only in the hero on page-1.png, unlabelled.",
+  "Order and orientation (Q5.3): pages 4 and 5 are feasible. The straw goes in from behind up to the bend (steps 6, 11, 12), then the rocket goes on the long end with fins towards the launcher (step 7). The straw is drawn in the correct hole each time, and the ringed number matches it. Front edge on the launch line agrees with the CAD frame. No mirrored part.",
+  "page-2.png: short end, bend, long end and the snug tape in front of the bend point at the right places. page-3.png and page-6.png show the launcher only as a small symbol, consistent with its place behind the line."
+ ],
+ "blocking_fixes": [
+  "content/DY+1/illustrations/make_figs.py parts() (parts.svg, page 1): move the '3 holes' pointer from the side face of the 30 degree hole body onto a visible bore opening, for example the oval front mouth of hole 80, or turn the view or add a round close-up so that hole mouths are clearly visible and the pointer ends on one.",
+  "content/DY+1/illustrations/make_figs.py step5() (step-5.svg, page 4): show the launcher's own cut arrow, which the caption names. Use a view in which the web does not hide it, or add a round close-up of the arrow on the foot (as step 6 does for the number 30), with a ring or label 'arrow' and the same direction as the lane arrow."
+ ],
+ "non_blocking": [
+  "parts.svg, page 1: the partly hidden foot arrow shows as an unexplained white fragment beside the 80 web; show it whole or leave it out.",
+  "step-6.svg, page 4: the push arrow covers the name tape and most of the short end; move it slightly so the L shape is clear.",
+  "step-8.svg, page 5: the 'Lane clear?' bubble tail ends above the straw, nearer the launcher than the child's lips; end it at the mouth."
+ ],
+ "judged_hash": "1630fadeca82e3503fced6250d46f646dcb9f1315db1691c82bff5a5bf79be35",
+ "pages_viewed": [
+  "dist/preview/DY+1/page-1.png",
+  "dist/preview/DY+1/page-2.png",
+  "dist/preview/DY+1/page-3.png",
+  "dist/preview/DY+1/page-4.png",
+  "dist/preview/DY+1/page-5.png",
+  "dist/preview/DY+1/page-6.png"
+ ],
+ "confidence": "high"
+}

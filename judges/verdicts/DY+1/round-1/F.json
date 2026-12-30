@@ -1,0 +1,113 @@
+{
+ "judge": "F",
+ "item": "DY+1",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "F1-F8, F11: What you need (page-1.png; story.md page 1) lists straws, paper, tape, pencil, scissors, ruler and an outdoor lane only: no flame, heat, chemical, light source, mirror, growth, balloon, magnet or battery. The printer's use is a grown-up job done the day before (page-2.png).",
+  "F9: page-2.png 'Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.' Plain PLA; strings and first-layer lip removed by the adult with fingers, never a blade; bits binned straight away.",
+  "F12: spec.md section 9 and cad/dy_plus_1.py: the push is one open-ended puff through the child's own straw; nothing is stored, and the printed launcher only holds the straw and carries no air.",
+  "F13: cad/parts.json and cad/check_mesh.json: launcher 75 x 90 x 131.1 mm, former 30 x 30 x 122 mm, one body each, webs 2.4 mm, bore walls 1.6 mm; no loose or snap parts. page-3.png: inspection before every session, stop if a part cracks, broken bits binned, nothing under 30 mm in or on the rocket, under-3 note ('Small bits can choke').",
+  "F14: page-1.png scissors and ruler 'grown-up only'; page-2.png paper is cut by the adult the day before, 'The scissors stay with you, never with the child'. No step on page-4.png or page-5.png tells the child to cut.",
+  "F15: paper-and-tape rocket, about 1.3 g, about 4 to 5 m/s (spec.md section 3, model estimate), nose folded twice and taped blunt, checked by the adult before the first puff (page-4.png). Empty lane 10 x 3 m against a modelled farthest landing of 8.9 m; 'Lane clear?'/'Clear!' before every puff; others behind the line and to one side; nobody in the lane until the mouth is off the straw; never look down the straw; watch steep shots and turn the face away; never climb for a rocket (page-3.png, repeated on page-5.png at the launch steps). With this soft, light rocket and the face behind the holes, no eyewear is judged necessary. It is not a glider, so the 12 mm nose radius does not apply.",
+  "F16: no water is used in the experiment.",
+  "F17: Grown-up check on page-2.png and page-3.png is complete: hazards (printing, scissors, flying rocket, breath, shared straws, climbing, small parts), 'You do', 'The child does', 'Children under 3 in the house', clean-up and disposal of rockets, markers, tape and straws.",
+  "F18: page-3.png 'Nothing printed goes in a mouth'; one straw per child, never shared, name tape on the mouth end; the opposite end goes through the printed hole (page-4.png step 6). Nothing is tasted.",
+  "F19: all items could be checked from the inputs. experiments/DY+1/bom.md does not exist; the BOM was read on page 1 and in spec.md section 8. page-6.png: no launch, 'Nobody launches now'. Flight numbers are model estimates, not bench-tested, and are labelled so.",
+  "Images viewed: page-1.png to page-6.png, all six."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+1/spec.md section 9, row 'eyes': it says the face is at least 90 mm behind the rocket's tail, but cad/oracle.json face_positions_mm gives eyes 78 mm (hole 80) and mouth 58 mm. Correct the number to 'eyes about 78 mm or more (assumed posture)'. The printed rule does not depend on it.",
+  "content/DY+1/story.md page 3, 'You do': change 'cut the paper' to 'cut the paper and the tape', so it is plain that the adult also cuts tape during steps 1 to 4.",
+  "content/DY+1/story.md page 4, step 3: add 'Lay the former down flat' after the tube comes off, so its upright 110 mm rod does not stand near a child who lies down."
+ ],
+ "judged_hash": "1630fadeca82e3503fced6250d46f646dcb9f1315db1691c82bff5a5bf79be35",
+ "pages_viewed": [
+  "dist/preview/DY+1/page-1.png",
+  "dist/preview/DY+1/page-2.png",
+  "dist/preview/DY+1/page-3.png",
+  "dist/preview/DY+1/page-4.png",
+  "dist/preview/DY+1/page-5.png",
+  "dist/preview/DY+1/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "judge": "K",
+ "item": "EM+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/EM+4/cad/out/preview/lid.png and all 6 pages of dist/pdf-a4/EM+4.pdf, rendered to PNG at 120 dpi.",
+  "K5.1: success is visible and stated. PDF p.5 steps 6 and 8 give the same test (bottle lying, head height, arm's length, slowly down, stop at movement or one finger above) and a 2 x 3 record table; p.6 'Not rubbed: they hang still. Rubbed: they push apart' with a contrast picture; p.2 gives about 3 cm between the tips and a first movement at 5 to 18 cm for the grown-up.",
+  "K5.1: expected.md gives a nominal opening of 37 mm at one finger (spread 8 to 43 mm) against 3 mm of eye noise; clear on the first go in 88 % of simulated homes, 99 % after the help rows. These are model estimates, not bench-tested; the charge on the bottle is assumed. p.2 labels them a model estimate.",
+  "Condition that would make it fail: humid air (60 to 75 %), 39 % first go and 62 % after help. The card says so (p.1 'Choose a dry day', p.2 'about 8 of 20') and has a full trial the day before that detects it, with a wait-for-a-drier-day route.",
+  "K5.2 fit: em_plus_4.py and assembly_checks: the slot takes loops up to 8 mm and wire up to 1.2 mm with over 3.6 mm to spare; the 0.4 mm groove leaves every wire 0.25 to 0.95 mm proud at +/-0.15 mm; the 120 mm lid overlaps pots of 80 to 110 mm by 5 to 20 mm. Clip is bendable, foil and lid are taped. p.1 states the bottle range (8 to 11 cm), a bare metal clip of about 3 cm and a tub at least 13 cm deep as the alternative.",
+  "K5.2 sloppy build: leaves 4 to 8 mm wide are within the model's range and 1 cm wide leaves still give 84 % first go; a torn leaf has a recovery on p.4.",
+  "K5.2 recovery: p.6 has child-visible symptoms with actions for no movement (more strokes, wool, foil-to-wire contact, drier day), one leaf or stuck leaves, leaf on the pot, movement before rubbing, leaves staying apart, and damage. p.4 step 5 also resets leaves that start apart.",
+  "Skills: the fiddly step, hanging the leaves, is named on p.3 and handed to the grown-up if needed, with a check (blow, both swing). Cutting is by the grown-up for ages 6-8. The hook is one bend, drawn on p.2.",
+  "K5.3: 35 min (6-8) and 45 min (9-12) are inside the 45 and 60 min caps, with 5 min set-up and 5 min clean-up named; about 20 min of making, 2 h of drying and a 10 min trial are declared on p.1 as work before the day.",
+  "Score 4, not 5: only small wording points remain (non_blocking); none needs troubleshooting knowledge that the card does not supply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+4/story.md, step 8 table (PDF p.5): the key '✓ leaves move' could also be ticked for leaves that swing together after a knock; change to '✓ leaves push apart' and let step 6 say 'Leaves only swinging? Wait until they hang still.'",
+  "content/EM+4/story.md, step 2 (PDF p.4): the strip is only 5 mm wide, so say how big the hole is: 'Push only the tip of the pencil through: a small hole, about 2 mm.'",
+  "content/EM+4/story.md, step 4 (PDF p.4): 'at table height' can be read as on the table, where 7 cm leaves would crumple; add 'hold it a little above the table, so that the leaves hang free' without changing the safety line.",
+  "content/EM+4/story.md, step 8 (PDF p.5): add the reset where it is needed: 'Leaves still apart with the bottle high? Touch the foil once, or ask a grown-up.' It is now only in step 5 and on p.6.",
+  "content/EM+4/story.md, What you need (PDF p.1): say whether the 10 x 20 cm of foil includes the second piece for the trial."
+ ],
+ "judged_hash": "c38df3a70e5a7bb7575354341d84a368e5d1c72628a531f2f6eb0986ce5e7f3c",
+ "confidence": "med"
+}

@@ -1,0 +1,87 @@
+{
+ "fit_straw_hole": {
+  "bore": 7.4,
+  "straw": [
+   5.0,
+   7.0
+  ],
+  "clearance_mm": [
+   0.4,
+   2.4
+  ],
+  "at_-0.15": 0.25,
+  "at_+0.15": 2.55
+ },
+ "straw_tilt_in_hole_deg": {
+  "max_play_by_straw_mm": {
+   "5.0": 4.6,
+   "6.0": 2.7,
+   "7.0": 0.8
+  },
+  "with_one_tape_layer_on_5mm": 3.7,
+  "note": "worst play of a bare straw in the 30 mm bore (tip-to-tip in the hole); model tilt noise sd 2 deg"
+ },
+ "holes_on_solid": "bore axis points outside, wall points inside, straw 7 mm along the bore, short arm and rocket (fins 12 mm) clear: all three holes",
+ "launch_geometry": {
+  "hole_30": {
+   "back_end_xz_mm": [
+    -40.0,
+    100.0
+   ],
+   "front_end_xz_mm": [
+    -14.0,
+    115.0
+   ],
+   "straw_tip_xz_mm": [
+    72.6,
+    165.0
+   ]
+  },
+  "hole_60": {
+   "back_end_xz_mm": [
+    -40.0,
+    100.0
+   ],
+   "front_end_xz_mm": [
+    -25.0,
+    126.0
+   ],
+   "straw_tip_xz_mm": [
+    25.0,
+    212.6
+   ]
+  },
+  "hole_80": {
+   "back_end_xz_mm": [
+    -40.0,
+    100.0
+   ],
+   "front_end_xz_mm": [
+    -34.8,
+    129.5
+   ],
+   "straw_tip_xz_mm": [
+    -17.4,
+    228.0
+   ]
+  }
+ },
+ "tipping_N": {
+  "forward_push_at_100mm": 0.15,
+  "sideways_push_at_100mm": 0.19,
+  "mass_g": 46.6,
+  "com_mm": [
+   -31.9,
+   2.6,
+   38.1
+  ],
+  "note": "model estimate, not bench-tested: the bare launcher tips under a fraction of a newton, so one hand holds the foot whenever a straw goes in or a child blows (contract load_steps)"
+ },
+ "volume_cm3": 49.38,
+ "number_order_from_behind": [
+  "30",
+  "60",
+  "80"
+ ],
+ "source": "experiments/DY-1/cad/dy_1.py with ANGLES = 30, 60, 80"
+}

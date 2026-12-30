@@ -1,0 +1,23 @@
+{
+ "judge": "A",
+ "item": "MA+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=MA+3, run by me: all 4 parts ok=True, watertight, 1 body, overhang area 0, no bridges, min wall 2.4 mm (bases) and 3.0 mm (frames); largest part 100 x 72 x 26.4 mm, inside the 170 mm envelope.",
+  "cad/out/*.stl and *.3mf exist for all 4 parts; I loaded the 3MF files: millimetres, one watertight body each, same sizes as the STL.",
+  "Caps: volume model 38.2 g / 1.21 h, light tier; print_notes.md also quotes a slicer estimate of 35.5 g / 1.42 h. Both far under 72 g / 3.6 h, so no shrink pass is needed (spec.md section 8, print_notes.md 'Estimates'). I did not re-run the slicer.",
+  "Fit: one fit, frame on pins, a tapered wedge with named parameters HOLE_D 5.2, PIN_D 6.0, TAPER 0.14 (ma_plus_3.py). At 0.15 mm on both parts in opposite directions the film height is 15.86 to 20.14 mm and the tips stay 0.86 to 5.14 mm above the frame (assembly_checks.json). The taper is the adjustment. No bought object enters a bore, so the +0.15 mm bore rule does not apply; the week 1 coupon is referenced with the reason it is not needed (print_notes.md 'Fits').",
+  "Printers: print_notes.md names a stock PLA profile for the 4 reference printers and the A1 mini; each matches a row with bed size and profile in print/compatibility.md. The notes say honestly that nothing was printed and that the CORE One+ and K3 were not sliced.",
+  "A1 mini: native fit, 1 plate. cad/out/bed_180mm/plate_1.3mf holds the 4 parts in their print orientation within 170 x 170 mm, no overlap, detection corner empty (part positions read from the file). bed_180mm is the folder tools/a1mini.py uses for new episodes.",
+  "No LW-PLA: A5.4 and A3.2 do not apply.",
+  "Images viewed: cad/out/preview/base_triangle.png, frame_triangle.png, base_square.png, frame_square.png: flat plates with short foot cones at the pins, open windows and holes, nothing that needs support."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+3/cad/print_notes.md, parts table, rows 'triangle frame' and 'square frame' (and NAMES in experiments/MA+3/cad/ma_plus_3.py): 'flat, any side down' does not agree with the hole chamfer, which the source calls the 'bed-face chamfer of the hole' (HOLE_LEAD 0.4 mm, on z = 0 only). Printed the other way up, the hole's first layer has no relief against squash; used chamfer up, the frame stops 0.4 mm higher (my calculation: tip margin 0.46 mm instead of 0.86 mm in the tight case). It still wedges. Write 'flat, as exported (chamfered side of the holes down)', or chamfer both ends of the holes in frame().",
+  "experiments/MA+3/cad/print_notes.md, 'Estimates': say that the volume model assumes 20 % infill (check_mesh.json 'estimator'), while the table's infill column says stock 15 %."
+ ],
+ "judged_hash": "9620aef3ca4ae95153d838fadb3e59cc72e40db048b3d84a7ea370cc49e55f70",
+ "confidence": "high"
+}

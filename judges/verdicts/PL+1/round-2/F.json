@@ -1,0 +1,127 @@
+{
+ "judge": "F",
+ "item": "PL+1",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/PL+1/page-1.png, dist/preview/PL+1/page-2.png, dist/preview/PL+1/page-3.png, dist/preview/PL+1/page-4.png, dist/preview/PL+1/page-5.png, dist/preview/PL+1/page-6.png",
+  "Page 3 'The light' and the boxes on pages 4 and 5: never look into the torch, box or holes; only the grown-up handles the lit phone, switched on pointing at the table, covered by a hand and slid under. Page 4 picture a-c shows the same sequence.",
+  "Page 6, 9-12 test: its own grown-up box repeats the dark-room, 5-minute and eye rules; the paper stays between the eyes and the box.",
+  "cad/assembly_checks.json: the box tips at 22.6 degrees or about 0.12 N at the top edge (model). Addressed on pages 3-5: steady table, adult holds a long wall, child's hands off the box while the phone slides, stop if it wobbles.",
+  "cad/print_notes.md: 0.8 mm skin round the light holes carries no load; torn spots lead to the thick star box (page 2). Print notes state that warmth under the cap and box stability are not bench-tested; the card limits torch time and gives stop rules.",
+  "experiments/PL+1/bom.md does not exist; the BOM was read in spec section 8 and page 1."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+1/story.md page 2 'The evening before': the adult's trial run comes before the eye rule on page 3; repeat 'Never look into the torch, into the box or into its holes.' there.",
+  "content/PL+1/story.md page 6 'Some stars missing or dark?': after the paper clip is used during the session, add 'Put the paper clip away again and any bits in the bin.'",
+  "content/PL+1/story.md pages 5-6 recovery lines: 'Lamp on, torch off, phone out' has a different order from step 7 ('Lamp on, phone out, torch off'); use the step 7 order with 'cover the torch with your hand as it comes out'."
+ ],
+ "judged_hash": "81883f17c1c2afa509a52e39e5740ee031f2066bc9e081c332046e3ce58b22eb",
+ "pages_viewed": [
+  "dist/preview/PL+1/page-1.png",
+  "dist/preview/PL+1/page-2.png",
+  "dist/preview/PL+1/page-3.png",
+  "dist/preview/PL+1/page-4.png",
+  "dist/preview/PL+1/page-5.png",
+  "dist/preview/PL+1/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS",
+   "note": "no flame in any step"
+  },
+  {
+   "item": "F2",
+   "result": "PASS",
+   "note": "p.2: printing is a grown-up job, a new part is printed before the next session, never during it; p.3: phone unplugged from its charger. The room lamp is ordinary lighting switched by the adult"
+  },
+  {
+   "item": "F3",
+   "result": "PASS",
+   "note": "no heat step; phone torch warmth limited to 5 min on, 5 min off, stop if hot (p.3)"
+  },
+  {
+   "item": "F4",
+   "result": "PASS",
+   "note": "no chemicals"
+  },
+  {
+   "item": "F5",
+   "result": "PASS",
+   "note": "no laser; light is the phone torch"
+  },
+  {
+   "item": "F6",
+   "result": "PASS",
+   "note": "no mirror"
+  },
+  {
+   "item": "F7",
+   "result": "PASS",
+   "note": "no culturing"
+  },
+  {
+   "item": "F8",
+   "result": "PASS",
+   "note": "no balloons"
+  },
+  {
+   "item": "F9",
+   "result": "PASS",
+   "note": "p.2 Print: grown-up job, ventilated room, children away from the running printer, plain PLA; clearing under 'Right after printing'"
+  },
+  {
+   "item": "F10",
+   "result": "PASS",
+   "note": "no magnets"
+  },
+  {
+   "item": "F11",
+   "result": "PASS",
+   "note": "no loose batteries or cells"
+  },
+  {
+   "item": "F12",
+   "result": "PASS",
+   "note": "nothing sealed or pressurised"
+  },
+  {
+   "item": "F13",
+   "result": "PASS",
+   "note": "parts.json/check_mesh.json: star box 113.6 x 113.6 x 78 mm, cap 44 x 44 x 2 mm; tape and paper clip kept by the adult; parts checked for cracks before every session, bits binned; under-3 line (p.3)"
+  },
+  {
+   "item": "F14",
+   "result": "PASS",
+   "note": "paper clip is the only pointed tool, adult only (p.1, 2, 3, 6); no cutting step"
+  },
+  {
+   "item": "F15",
+   "result": "PASS",
+   "note": "no rotating or launched parts"
+  },
+  {
+   "item": "F16",
+   "result": "PASS",
+   "note": "no water used"
+  },
+  {
+   "item": "F17",
+   "result": "PASS",
+   "note": "pp.2-3: hazards (light, warm torch, dark, climbing, cracks, small bits), You do / The child does, Children under 3, Clean up"
+  },
+  {
+   "item": "F18",
+   "result": "PASS",
+   "note": "no printed part used for food; nothing tasted"
+  },
+  {
+   "item": "F19",
+   "result": "PASS",
+   "note": "dimensions, materials, roles and steps suffice to check every item; unbuilt status is disclosed on p.3"
+  }
+ ]
+}

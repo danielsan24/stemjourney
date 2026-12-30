@@ -228,6 +228,55 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   "Tricky for your fingers?" line comes last among the help rows; small wording and drawing points on pages 4 to 6; the
   print notes do not state the assumed string squeeze or label the episode total as the volume model; the AC+1 rows of
   `print/a1mini.md` still describe the dropped design with 25 bars.
+- **Card MA+5** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The ovals are a model estimate; a
+  first build must show that a child gets the arm all the way round with the pencil upright and the holder flat, twice
+  without the tape giving way, and that the second oval reads clearly lower at about the same width. Notes left open
+  (none blocks; `judges/verdicts/MA+5/round-2/`): slider, peg and holder fits can only be adjusted by reprinting; the
+  pencil bore leaves 0.05 mm for an 8.5 mm pencil on a tight printer; the print notes do not mention the holder's 1.2 mm
+  first-layer strip, and page 2 gives no brim cure if the holder comes loose; page 2 does not say the grown-up sharpens
+  the coloured pencil, and nobody is named to tear the tape strips; help for a sticking arm, a moving cross or a faint
+  line is only on page 6, and "draw again" does not say where; page 6 does not say to set up the second sheet or take
+  the pencil out before the go-further run, and "That is measuring, not the machine" is too absolute; page 5 does not
+  repeat the help for tired hands or offer help with the ruler; small drawing points on pages 3, 4 and 5.
+- **Card DY+1** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The flight paths are a model estimate; a
+  first build must show that a child's puffs are even enough for hole 60 to land clearly nearer the hole 30 target than
+  hole 80 does, that real paper rockets come down soft from the steep holes, and that bendy straws sit well in all three
+  holes. Notes left open (none blocks; `judges/verdicts/DY+1/round-2/`): a new rocket in the middle of a run should
+  restart at hole 30; step 7 does not say to slide the rocket down to its nose; the brim cure for a wobbling former is
+  only in the print notes; the webs of holes 60 and 80 end in a small spur, and the back mouth of hole 60 has a lip under
+  1.6 mm; the print notes should say the straw must slide loosely through the coupon hole and that a 5 mm straw needs
+  tape; the 3 m hall ceiling is below the 4.3 m highest modelled point; page 3 has no option for a child who cannot get
+  down to the floor, and page 5 does not repeat the one for a child who cannot blow hard; small wording, layout and
+  drawing points on pages 1, 5 and 6.
+- **Card PL+1** (2026-12-30) passed its seven AI judges in round 3 and was sliced. The effect is a model estimate; a
+  first build must show that all 14 holes and the cap's hole come out open, and that in a dark room the ring of holes
+  is one smudge with the bare torch and seven dots with the cap. Notes left open (none blocks;
+  `judges/verdicts/PL+1/round-3/`): the torch time limit on page 3 is not repeated before the evening trial on page 2;
+  page 2 does not say what to do if the cap's hole is ragged, if the bare phone still touches, or if the two looks do
+  not differ; no line to hold the box while the phone is nudged in the dark; the star sizes on page 6 hold on the
+  ceiling only, and its brightness line not for the paper-scrap way out; white paper is not offered to a child who
+  cannot look up; one paragraph on page 5 is long; small drawing points on pages 5 and 6; the star holes have no
+  first-layer chamfer and the cap's 0.8 mm lip has only a reprint as remedy; the spec does not say that no URL is
+  recorded for CAND-046, and the docstring of `make_figs.py` does not name the source of the star positions; the PL+1
+  rows of `print/a1mini.md` still describe the dropped design; the Prusa and Creality profiles were not sliced.
+- **Card MA+3** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The soap films are a model estimate; a
+  first build must show that films reach every pin and stay when the board is lifted flat, long enough to draw them, and
+  that four pins give two forks joined by a bridge. Notes left open (none blocks; `judges/verdicts/MA+3/round-2/`): page 5
+  repeats only one of page 4's failed-dip cures, and step 6 has no "Tricky?" line of its own; page 3's trial can pass a
+  dip that misses a pin; page 2 names no cure for a frame that sits crooked in the test fit; the preparation and
+  clean-up times are not beside the session time; the "Guess first" and "9–12" parts lack easier ways; page 4 does not
+  name who scoops off the foam; page 6 does not name what the film's road is shorter than; the quoted 24 N to break a pin
+  assumes a solid pin (about 18 N with walls only), and the print notes' 26 mm water depth is about 27 mm with cling
+  film; small drawing points on pages 4 and 5.
+- **Card EM+4** (2026-12-30) passed its seven AI judges in round 3 and was sliced. The leaves' movement is a model
+  estimate; a first build must show that the two foil leaves visibly push apart under the rubbed bottle on a dry day and
+  hang still under the other, that one bend of a paper clip gives a hook that touches the foil and hangs straight, and
+  that the lid lies flat with LOOK readable. Notes left open (none blocks; `judges/verdicts/EM+4/round-3/`): the two
+  help rows that need 2 hours of drying do not say that the session ends there; page 3 does not say when to check the
+  foil (after step 3); page 6's go-further "Why?" skips the leaves falling at the touch, as does section 1 of the spec;
+  the "Hard to hold?" help stands under step 7, though it belongs to step 6; the print notes name a 220 mm plate that is
+  not in `cad/out/`, do not mark the clip and pot sizes as assumed, and the Prusa and Creality profiles were not sliced;
+  small drawing points on pages 4 and 5.
 
 ## 3. Languages
 

@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "EM+4",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/EM+4/cad/out/preview/lid.png (the only part preview) and dist/preview/EM+4/page-1.png to page-6.png; figures on pages 1, 2, 4, 5 and 6 also viewed as enlarged crops of the same PDF, only to check pointer ends. Judged at page scale.",
+  "Q5.1 count: spec section 8 and parts.json have one printed part, lid x1. page-1.png BOM picture says 'lid x1', the text 'lid x1'; page-4.png step 3 says '1 x lid'. No picture shows a printed part that does not exist.",
+  "Q5.1 shape: page-1.png BOM lid against lid.png: round 120 mm disc, 70 mm raised square with rounded corners, slot in the middle with its long side across the groove, groove from the slot to the edge of the square on the LOOK side, LOOK and arrow outside the square with the arrow pointing inwards. All match the render, not mirrored.",
+  "Q5.2: page-1.png 'raised square', 'slot', 'groove' and page-2.png 'slot', 'groove', 'inner loop', 'short end', 'outer loop' end on those features. page-4.png step 5: three 'tape' labels end on the three lid-to-pot strips (left, back, right), not on the foil tape; 'LOOK' ends at the word.",
+  "Q5.3 hook: page-2.png shows the inner loop above the slot, wide side along the slot, outer loop towards LOOK over the groove. This agrees with posed() and print_notes.md geometry 1 (slot 5 x 12 mm, groove 12 mm, inner loop 3.5 to 8 mm wide).",
+  "Q5.3 order: page-4.png steps 1 to 5: cut, holes, foil over the clip and taped left and right, leaves on the hook with the lid held in the air, lid on the pot. Feasible: the leaves go on before the pot closes the space, and the free short end of the hook has a gap under the lid in the step 4 close-up.",
+  "Proportions: lid over pot, leaf length (tips a little over half way down the 15 cm pot) and the bottle 90 mm across agree with POT_H, LEAF_L, HANG and POT_D in em_plus_4.py. page-4.png step 1: square 7 x 7 cm, two strips 1/2 x 7 1/2 cm; step 2: hole 1/2 cm from the end, as LEAF_TOP.",
+  "page-3.png: two tape strips at the pot foot, as the text says. page-5.png steps 6 to 8: bottle lying, held by the neck, above the foil; the close-up shows one finger between foil and bottle. page-6.png: leaves straight for not rubbed, apart to left and right for rubbed, the direction given in print_notes.md geometry 5.",
+  "Q5.5: design/style/assets.svg has no drawing of this lid; make_figs.py draws the lid in every figure straight from em_plus_4.py, so a CAD change changes the picture. The purpose of the criterion is met.",
+  "4 and not 5 because of the small polish items under non_blocking; none changes what a child or grown-up does."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+4/illustrations/make_figs.py step_5 (page 4, step 5): the end dot of the 'LOOK' label covers part of the K of the cut-in word; move the dot just beside the word.",
+  "make_figs.py mini() (page 5, guesses A to C): at print size the two leaves merge into one black line; a thinner outline would show two leaves.",
+  "make_figs.py test() (page 5, steps 6 and 8): the ? badge touches the leaves and hides part of them, and in step 8 the eye's line ends at the badge; move the badge a little to the right.",
+  "make_figs.py step_3 (page 4, step 3, right): the pointing hand hides the word LOOK, so left and right of the lid are read only from the left picture."
+ ],
+ "judged_hash": "47fc3b942a38f4a4cc30b9e07d0b7c3a44135aaabd74c78d241423009efc3859",
+ "pages_viewed": [
+  "dist/preview/EM+4/page-1.png",
+  "dist/preview/EM+4/page-2.png",
+  "dist/preview/EM+4/page-3.png",
+  "dist/preview/EM+4/page-4.png",
+  "dist/preview/EM+4/page-5.png",
+  "dist/preview/EM+4/page-6.png"
+ ],
+ "confidence": "high"
+}
