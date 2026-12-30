@@ -96,7 +96,7 @@
   "needed": [
    {
     "item": "paper",
-    "qty": "2 sheets, A4 or Letter"
+    "qty": "3 sheets, A4 or Letter (one is for the grown-up's trial)"
    },
    {
     "item": "pencil",
@@ -185,7 +185,7 @@
   {
    "id": "jam",
    "symptom": "the arm sticks",
-   "recovery": "do not force it: pencil out, arm off; pick strings out of the grooves; push a slider along each groove with one finger, then try again without the pencil",
+   "recovery": "do not force it: pencil out, arm off; the grown-up picks strings out of the grooves; push a slider along each groove with one finger, then try again without the pencil",
    "fix_regex": "(?i)arm sticks[\\s\\S]{0,60}do not force it[\\s\\S]{0,160}strings out of the grooves[\\s\\S]{0,20}run each slider along its groove"
   },
   {
@@ -197,7 +197,7 @@
   {
    "id": "cross_moves",
    "symptom": "the cross moves, or the end of the line misses its start by more than half a centimetre",
-   "recovery": "lay the cross back on the folds, press the four strips of tape down again and draw the oval once more, or start on the second sheet",
+   "recovery": "lay the cross back on the folds, press the four strips of tape down again and draw the oval once more and mark the good line",
    "fix_regex": "(?i)cross moves[\\s\\S]{0,200}back on the folds[\\s\\S]{0,120}tape"
   },
   {
@@ -320,7 +320,7 @@
   {
    "id": "who_does",
    "page": 3,
-   "text": "You do: the printing, sharpening the pencil, pressing the tape down on the cross, and lowering the arm if that is tricky. The child does: folding, laying the cross, putting in the sliders, drawing, guessing, measuring.",
+   "text": "You do: the printing, sharpening the pencil, tearing off the tape strips, pressing the tape down on the cross, and lowering the arm if that is tricky. The child does: folding, laying the cross, putting in the sliders, drawing, guessing, measuring.",
    "regex": "(?i)you do:[\\s\\S]{0,240}the child does:",
    "why": "F17"
   },
@@ -362,7 +362,7 @@
   {
    "id": "inspect",
    "page": 3,
-   "text": "Before every session, look at the pegs of both sliders, the arm, the pencil holder, and the cross with its thin corners.",
+   "text": "Before every session, look for cracks in the pegs of both sliders, the arm, the pencil holder, and the cross with its thin corners. Do not use a cracked part.",
    "regex": "(?i)before every session(?=[^.]*pegs)(?=[^.]*sliders)(?=[^.]*arm)(?=[^.]*pencil holder)(?=[^.]*cross)",
    "why": "F13"
   },
@@ -547,6 +547,13 @@
    "text": "The arm will not drop onto the pegs? Do not press. Lift it off, move slider A a little, lower it again.",
    "regex": "(?i)do not press\\. lift it off, move slider A a little, lower it again",
    "why": "K, step 8"
+  },
+  {
+   "id": "width_play",
+   "page": 6,
+   "text": "Your two widths can differ by a few millimetres. That comes from measuring and from a little play in the machine.",
+   "regex": "(?i)differ by a few millimetres\\.\\s*that comes from measuring and from a little play in the machine",
+   "why": "M"
   }
  ],
  "choice_sets": [

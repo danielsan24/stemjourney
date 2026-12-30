@@ -1,0 +1,34 @@
+{
+ "judge": "R",
+ "item": "LO+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "R5.1 met. Font sizes measured in dist/pdf-a4/LO+5.pdf: body 11.5 pt, help lists and fact boxes 11 pt, figure labels 11.0 pt or more; only the page number is 9 pt. Text margins are 14 mm or more at the sides and top.",
+  "R5.2 met. Greyscale copies of pages 1-6 viewed: every part has a name label (pages 1, 2, 4, 5), sticks are identified by the letters A and B, results by the figures 0 and 1, pinch points by 1 and 2 (page 3), direction by arrows. The colour swatches in the step labels (pages 4, 5) become near-identical greys, but the part name and count beside them carry the meaning. The green 1 on page 6 is also a different figure.",
+  "R5.3 met. Left-aligned ragged-right Avenir Next, line-height 1.4 in templates/booklet-card.css (15.0-16.5 pt measured for 11-11.5 pt text), no italic or all-caps paragraphs, no text over busy pictures, dark text on pale boxes (pages 1-6 viewed).",
+  "R5.4 met. Band 9-12 only. Parts are 43 mm or longer and drop in without clicking. Page 4 offers help: 'Hard to hold and push at once? The grown-up holds the tray, you push. Small hands? Use both.' The two-stick push has the grown-up holding the tray (page 4 step 6, page 5 step 9). The grown-up does the cleaning and test fit (page 2).",
+  "R5.5 met. Pages 1 and 3: a pencil, one sheet of paper and 40 x 40 cm of table, nothing to buy; no garden, car or outdoor space. One print colour is enough (page 2).",
+  "R5.6, as far as it applies to a card without characters: the hands on page 4 show two skin tones, the adult is always 'grown-up', no family form is assumed and no disability is made a problem.",
+  "Plain English: 'home' is explained by the picture and wording on page 2 and used in step 3 on page 4; no idioms or back-references needed to do the activity.",
+  "All six page images viewed: page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/LO+5/story.md, page 4: the line 'Hard to hold and push at once? ... Small hands? Use both.' stands under the table, after steps 4-6 where it is needed. Move it directly above the picture row of steps 4-6 (after the safety box, which stays unchanged).",
+  "content/LO+5/story.md, same line on page 4: no easier way is given for the repeated tipping in step 5. Add: 'Hard to tip? The grown-up tips the tray.'",
+  "content/LO+5/story.md, page 2 'One colour is fine.': in a one-colour print the cut 0 and 1 have little contrast for a child with low vision. Add: 'Colour them if your child finds small figures hard to see.'",
+  "content/LO+5/illustrations/make_figs.py, step-3, step-8 and answer figures: the tray, U-piece, bar and slide print as nearly the same grey. A lighter tray fill would separate them better; outlines and labels already keep them readable.",
+  "content/LO+5/story.md, page 6 'Why it works': 'noughts and ones' uses a second word for the figure 0. Write 'turns 0s and 1s into a new 0 or 1' for non-native readers."
+ ],
+ "judged_hash": "4dd1012f85771d3b3a132a539181de80022afe788c665791d2e14b6d68258372",
+ "pages_viewed": [
+  "dist/preview/LO+5/page-1.png",
+  "dist/preview/LO+5/page-2.png",
+  "dist/preview/LO+5/page-3.png",
+  "dist/preview/LO+5/page-4.png",
+  "dist/preview/LO+5/page-5.png",
+  "dist/preview/LO+5/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "MA+5",
+ "round": 4,
+ "score": 4,
+ "evidence": [
+  "Q5.1: viewed experiments/MA+5/cad/out/preview/cross.png, slider.png, arm.png and holder.png against dist/preview/MA+5/page-1.png (parts box). Cross x1 (two grooves, letters A/B, four end notches, four thin corner webs), slider x2 (bevelled block, centred peg), arm x1 (hole B, holes 1-2-3, hole with two cut corners at the outer end), pencil holder x1 (foot with gable window, square with two cut corners, round tube) match in silhouette, proportions and count; counts agree with spec.md section 8 and cad/parts.json.",
+  "dist/preview/MA+5/page-1.png hero: slider A in hole 1, slider B in hole B, each in its own groove; holder under the arm end; every callout lands on its part. The pose is the one machine() in ma_plus_5.py gives for hole 1.",
+  "dist/preview/MA+5/page-2.png: test-fit figure lowers the arm over both pegs and the tube, compared with arm.png and holder.png; trial figure has no pencil, as the text says. Paper sleeve sits just above the sharpened part.",
+  "dist/preview/MA+5/page-3.png: hand on pencil and tube, red cross over arm and sliders; the bag shows 1 cross, 2 sliders, 1 arm, 1 holder.",
+  "dist/preview/MA+5/page-4.png steps 1-6: feasible order (cross, sliders dropped in from above, holder, arm, pencil). Step 2 close-up shows the notch of cross.png with the fold in it. Step 3 has slider B across the middle and slider A to the right in groove A (32 mm in the CAD). Step 4 close-up shows the two cut corners of holder.png on the outward side, with matching arrows. Step 5 close-up has pegs in B and 1, holes 2 and 3 free.",
+  "dist/preview/MA+5/page-5.png steps 7-10: slider A moves outwards with a ghost at its old place and its end past the open groove, as the CAD gives for hole 3; slider B stays. Step 8 close-up has pegs in B and 3, holes 1 and 2 free. Step 9 starts the second line with the hole-3 pose. Step 10 removes the machine before measuring.",
+  "dist/preview/MA+5/page-6.png: with the pencil at the top hole 3 / slider A is on the centre of the cross; with the pencil at the side hole B / slider B is. This matches assembly_checks (ovals 244 x 180 and 244 x 140 mm).",
+  "Q5.4: judged on the page PNGs; crops of the PDF for pages 1, 4, 5 and 6 were used only to confirm details. Q5.5: make_figs.py places the CAD parts in their use poses and no part of this card is drawn by hand from assets.svg, so a CAD change carries into the figures.",
+  "Score 4, not 5: on page 6 the slider callout dots cover the very small visible ends of the sliders (see non_blocking)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+5/illustrations/make_figs.py, science('top') and science('side') (dist/preview/MA+5/page-6.png, Why it works): the dots of 'slider A' and 'slider B' sit on the few mm of slider that stick out beside the arm and hide them, so they seem to point at the arm's edge. End each leader on the slider's peg in the middle of the cross, (0, 0) at peg height, as the hero does."
+ ],
+ "judged_hash": "1e0c1f305eeb60f24d825b7a64eec5ee2f6c85985ff0020f6d45bdaa1bba8e04",
+ "pages_viewed": [
+  "dist/preview/MA+5/page-1.png",
+  "dist/preview/MA+5/page-2.png",
+  "dist/preview/MA+5/page-3.png",
+  "dist/preview/MA+5/page-4.png",
+  "dist/preview/MA+5/page-5.png",
+  "dist/preview/MA+5/page-6.png"
+ ],
+ "confidence": "high"
+}

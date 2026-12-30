@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MA+5",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check run: cross, slider, arm, holder all ok, 41.8 g / 1.32 h, 1 plate, light tier (0 points), inside the 72 g / 3.6 h target, so no shrink pass is due (spec.md section 8 has the A1 mini line).",
+  "Own trimesh check of cad/out/*.stl and *.3mf: all 8 files watertight, one body, STL and 3MF have equal size and volume; largest part 147 x 22 x 4 mm; no face steeper than 45 degrees except one ledge under the arm's holder hole (24 mm2, z 0.4, span 14.4 mm, under the 20 mm cap and declared in print_notes.md 'Mesh checks').",
+  "Images viewed: cad/out/preview/cross.png, slider.png, arm.png, holder.png. Shapes and flat print faces match the declared orientations; the window under the holder is a steep gable.",
+  "cad/ma_plus_5.py: fits are named parameters (GROOVE_FREE 0.40, PEG_FREE 0.40, KEY_FREE 0.40, PENCIL_FREE 0.50 on PENCIL_NOM 8.2, BORE 8.7) and assembly_checks() asserts them at +/-0.15 mm: play 0.25 / 0.40 / 0.55 mm on the three printed fits, all in the free class.",
+  "print_notes.md 'Fits': the pencil has a real shim (paper sleeve). The three printed fits have no slot, shim or wedge (A5.2); the notes say why and give a documented tight-fit remedy (run in, peel the lip, reprint with a stated contour or hole compensation). The Week 1 coupon is referenced, with the statement that it does not measure pencils.",
+  "Walls in print_notes.md: 1.6 mm webs, 2.0 mm groove floor, 3.6 / 4.2 mm lands in the arm, 2.25 mm round the bore; caps of A5.3 met. The only thinner places found in the mesh are the 0.8 mm deep strips beside the engraved letters, not structural.",
+  "print/compatibility.md records bed and stock PLA profile for all four target printers and the A1 mini; print_notes.md 'Printer compatibility' uses the same names and states what was sliced (A1, P2S, A1 mini), what was not (CORE One+, K3), and that nothing was printed.",
+  "A1 mini: native fit; plate_1.3mf holds all 5 bodies within 172.6 x 148 x 44 mm, in cad/out/bed_180mm/, the folder tools/a1mini.py uses for new episodes. PLA only, so A5.4 (LW-PLA) does not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+5/cad/print_notes.md 'Fits' and ma_plus_5.py: groove, peg and holder-hole fits have no physical adjustable feature (GUIDANCE 5.3 asks for one per fit). They stay free over +/-0.15 mm, so a family will not notice; a small shim or slot, or a spare looser slider, would reach the 5 anchor.",
+  "experiments/MA+5/cad/ma_plus_5.py arm(): the 0.4 mm relief under the pencil-holder hole is a square step (a 0.4 mm ledge printed over air at z 0.4). Make it a 45 degree bevel like the peg holes, so no lip needs peeling.",
+  "experiments/MA+5/cad/print_notes.md 'Pencil holder': its inner foot strip touches the bed over only about 1.2 mm of width. A brim is offered as a remedy; add that on the 180 mm plate the holder lies at the front edge (y = 0) and must be moved inwards before a brim is switched on.",
+  "experiments/MA+5/cad/print_notes.md 'Fits', pencil row: an 8.5 mm pencil has 0.20 mm play at nominal and 0.05 mm at -0.15 mm (8.2 mm is the design nominal). The tight-case advice is there; giving 8.2 mm as the nominal size in the table would make the class clear."
+ ],
+ "judged_hash": "5f5d14a8159787042c18d2437cebf5c80416c3af972605ee4a41422556f49758",
+ "confidence": "high"
+}

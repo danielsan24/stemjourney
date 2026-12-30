@@ -67,13 +67,13 @@ def end_cap(y1, r):
     return Pos(M.X_MID, y1 - 24, M.Z_AX) * Rot(-90, 0, 0) * c
 
 
-def arm_tape(side):
-    """a strip of tape from the arm's outer face over the shoulder onto the card tube"""
+def arm_tape(side, thick=0.7):
+    """a strip of tape from the arm's outer face over the shoulder onto the card tube; thick: drawn thickness (thicker where it is seen edge-on)"""
     from build123d import Pos, extrude
     s = -1 if side == "leaf" else 1
     xa = M.X0 if side == "leaf" else M.X1
     xt = M.X_MID + s * (N["r1"] + 0.2)
-    t = 0.7 * s
+    t = thick * s
     y = N["y0"]
     p = [(xa, 58), (xa, y + 1), (xt, y + 7), (xt, y + 42), (xt + t, y + 42), (xt + t, y + 7.4), (xa + t, y + 1.4), (xa + t, 58)]
     return Pos(0, 0, 1.5) * extrude(M.poly(*p), amount=11)
@@ -103,6 +103,8 @@ TL, TR = lambda: arm_tape("leaf"), lambda: arm_tape("plain")
 for n, f, c in (("card1", T1, CARD), ("card2", T2, "#e9dcc0"), ("joint", JB, CLEAR), ("cap", CAP, CLEAR), ("tapeL", TL, CLEAR), ("tapeR", TR, CLEAR)):
     P.add(n, (lambda f=f: M._world(M.LEAN) * f()), c, id=None)
     P.add(n + "_f", f, c, id=None)
+for n, side, th in (("tapeL_f", "leaf", 2.8), ("tapeR_f", "plain", 2.8), ("tapeL_s", "leaf", 6), ("tapeR_s", "plain", 6)):             # seen edge-on on page 2: thick enough to show its colour
+    P.add(n, (lambda side=side, th=th: arm_tape(side, th)), CLEAR, id=None)
 P.add("sheet1", lambda: tube(Y0, Y1, RT + 0.4, 1.4), CARD, id=None)
 P.add("floor", lambda: C.block(4000, 700, 6), FLOOR, id=None)
 P.add("linetape", lambda: C.block(20, 190, 0.5), FTAPE, id=None)
@@ -272,6 +274,7 @@ def flat_rig(pic, m, x, rolled=0.0, lw=0.3, marks=True):
 
 
 KID_EYE = 1130.0                          # a child of about 1.22 m
+HAND1, HAND2 = 75, 135                    # the two hands, mm below the handle's top end
 HX, HZ = -CA * YE, R + SA * YE            # the hand end of the handle, for a wheel at x = 0
 
 
@@ -281,13 +284,14 @@ def on_handle(back):
 
 
 def walker(pic, m, x, rolled=0.0, lw=0.3, grown=True, look=-8):
-    """the child walks with the wheel (its axle at world x), handle end beside the hip; the grown-up walks behind it, on the far side"""
+    """the child walks with the wheel (its axle at world x) on the left side, the far side here: the numbers face the child. The handle end is beside
+    the body, hidden by it; both hands hold it just in front. The grown-up walks behind, on the far side"""
     if grown:
         pic.add(person(m, x + HX - 330, 1560, look=-10, near="down", cols=BIG, lw=lw, stride=330))
-    a, b = on_handle(35), on_handle(105)
-    px = x + HX + 75
-    pic.add(person(m, px, KID_EYE, look=look, far=(x + b[0], b[1]), lw=lw))
+    a, b = on_handle(HAND1), on_handle(HAND2)
+    px = x + HX + 22
     fr = flat_rig(pic, m, x, rolled, lw=lw)
+    pic.add(person(m, px, KID_EYE, look=look, far=(x + b[0], b[1]), lw=lw))
     f = m(x + b[0], b[1])                                      # the fingers of the far hand round the handle
     pic.add(limb([(f[0] - 9 * m.k, f[1] - 13 * m.k), (f[0] + 9 * m.k, f[1] + 13 * m.k)], 30 * m.k, C.SKIN_CHILD, lw))
     pic.add(person(m, px, KID_EYE, near=(x + a[0], a[1]), lw=lw, part="arm"))
@@ -355,7 +359,7 @@ def number_side(i, off):
 
 @fig
 def adult_fit():
-    pic = C.Picture("adult-fit", "The wheel goes into the fork. The numbers look towards the leaf. The pin waits beside the hole.", size=(77, 56), page=2, kind="inset",
+    pic = C.Picture("adult-fit", "The wheel goes into the fork. The numbers look towards the leaf. The pin waits beside the hole.", size=(77, 46), page=2, kind="inset",
                     state=ALL, shows_answer=False, hides="nothing: no roll yet")
     sc = C.Scene(P)
     d = 64
@@ -365,17 +369,20 @@ def adult_fit():
     sc.put("fork", at=o)
     sc.put("pin", at=(o[0], -62, o[2]))
     sc.put("slit", at=(o[0], -62, o[2]))
-    fr = pic.scene(sc, (24, 40), box=(13, 2, 52, 52))
+    fr = pic.scene(sc, (24, 40), box=(15, 1.2, 46, 43))
     pic.pointer(fr, 2, 6, "stub", add(fw(N["xm"], Y0 + 28, N["h"])), anchor="start")
-    pic.pointer(fr, 2, 27, "pin", add((0, -62 + N["x0"] - N["headt"] - N["xm"], R)), anchor="start")
+    pic.pointer(fr, 2, 23, "pin", add((0, -62 + N["x0"] - N["headt"] - N["xm"], R)), anchor="start")
     pic.pointer(fr, 75, 8, "leaf", add(fw(N["xleaf"] - 1.5, 58, N["h"])), anchor="end")
-    pic.pointer(fr, 2, 49, "numbers", number_side(9, 9), anchor="start")
+    x, y = fr.w(number_side(2, 0))                              # a ring round the number 2, so that the line ends at a number
+    w = C.tw("numbers", C.LAB) + 2.4
+    pic.add(C.leader(75 - w / 2, 39, x + 1.6, y + 0.6, dot=False), f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.7" fill="none" stroke="{INK}" stroke-width="0.4"/>')
+    pic.pointer(None, 75, 39, "numbers", (75 - w / 2, 39), anchor="end")
     pic.save(man)
 
 
 @fig
 def adult_handle():
-    W_, H_ = 77, 64
+    W_, H_ = 77, 57
     pic = C.Picture("adult-handle", "Above: the first tube of card sits on the stub, taped to both arms of the fork. Below: the second tube goes 10 cm over the first, with tape round the joint. The top end is folded in and taped.",
                     size=(W_, H_), page=2, kind="inset", state=["fork"], shows_answer=False, hides="nothing: no roll yet")
     v = (90, 90)
@@ -384,36 +391,36 @@ def adult_handle():
     for n in ("card1_f", "tapeL_f", "tapeR_f"):
         sc.put(n)
     up = -N["xm"]                                               # in this view the picture's up is -x of the fork frame
-    a = pic.scene(sc, v, box=(0.3, 6.5, W_ - 0.6, 26), region=(-14, up - 30, 163, up + 30))
-    pic.under[-1] = C._clipped(pic.under[-1], f'<rect x="0.5" y="0" width="{W_ - 1}" height="33"/>')
+    a = pic.scene(sc, v, box=(0.3, 5.2, W_ - 0.6, 24), region=(-14, up - 30, 163, up + 30))
+    pic.under[-1] = C._clipped(pic.under[-1], f'<rect x="0.5" y="0" width="{W_ - 1}" height="30.5"/>')
     s2 = C.Scene(P)
     s2.put("fork_flat")
     for n in HANDLE:
-        s2.put(n + "_f")
-    b = pic.scene(s2, v, box=(3, 45, 71, 10))
-    pic.add(path([(0.5, 34), (W_ - 0.5, 34)], w=0.35, close=False))
-    pic.pointer(a, 25, 5.4, "tape on both arms", (N["x0"] - 0.7, 75, 7))
+        s2.put(n + ("_s" if n.startswith("tape") else "_f"))
+    b = pic.scene(s2, v, box=(3, 39.6, 71, 10))
+    pic.add(path([(0.5, 31), (W_ - 0.5, 31)], w=0.35, close=False))
+    pic.pointer(a, 25, 4.8, "tape on both arms", (N["x0"] - 1.6, 75, 12.5))
     c = a.w((N["x1"] + 0.7, 75, 7))
-    pic.pointer(None, 56, 29.6, "card, rolled tight", a.w((N["xm"] + 6, 142, 20)))
+    pic.pointer(None, 56, 26.8, "card, rolled tight", a.w((N["xm"] + 6, 142, 20)))
     y = b.w((N["xm"], Y2, 20))[1] - 4.6
     l, q = b.w((N["xm"], Y2, 20))[0], b.w((N["xm"], Y1, 20))[0]
     pic.add(path([(l, y - 1.4), (l, y + 2)], w=0.35, close=False), path([(q, y - 1.4), (q, y + 2)], w=0.35, close=False),
             C.arrow((l + q) / 2, y, l, y, w=0.5, hs=2), C.arrow((l + q) / 2, y, q, y, w=0.5, hs=2), C.label((l + q) / 2, y - 2.4, "10 cm over"))
-    pic.pointer(None, 34, 59, "tape all round", b.w((N["xm"] + 6, Y2, 20)))
-    pic.pointer(None, 64, 59, "soft end", b.w((N["xm"] + 5, YE - 9, 20)))
+    pic.pointer(None, 34, 52.6, "tape all round", b.w((N["xm"] + 6, Y2, 20)))
+    pic.pointer(None, 64, 52.6, "soft end", b.w((N["xm"] + 5, YE - 9, 20)))
     pic.save(man)
     return pic, a, b
 
 
 @fig
 def adult_hold():
-    pic = C.Picture("adult-hold", "The child walks with the wheel. Both hands are at the top of the handle, beside the body. The grown-up walks beside the child and watches the path.", size=(77, 60), page=3, kind="inset",
+    pic = C.Picture("adult-hold", "The child walks with the wheel. Both hands are at the top of the handle. The wheel is on the child's left side, its numbers towards the child. The grown-up walks beside the child and watches the path.", size=(77, 54), page=3, kind="inset",
                     state=ALL, omitted=["pin"], shows_answer=False, hides="no distance: no tape on the floor")
-    m = Map(0.0312, 47, 57)
+    m = Map(0.0282, 47, 51.4)
     pic.add(rect(0, m(0, 0)[1], 77, 10, FLOOR), path([(0, m(0, 0)[1]), (77, m(0, 0)[1])], w=0.35, close=False))
     walker(pic, m, 160, 60, lw=0.28)
-    h = m(160 + on_handle(35)[0], on_handle(35)[1])
-    pic.pointer(None, 75, 27, "both hands", (h[0] + 1.0, h[1]), anchor="end")
+    h = m(160 + on_handle(HAND1)[0], on_handle(HAND1)[1])
+    pic.pointer(None, 75, 24, "both hands", (h[0] + 1.0, h[1]), anchor="end")
     pic.save(man)
 
 
@@ -590,7 +597,7 @@ def guess_c():
 
 
 # ---------------------------------------------------------------- page 5
-S5 = (84, 45)
+S5 = (84, 40)
 @fig
 def step_6():
     W_, H_ = S5
@@ -603,50 +610,50 @@ def step_6():
         rig(sc, rolled)
         w = W_ / 2
         P2 = C.Proj(sc, VIEW)
-        cx, cy = P2.p((X + 4, 0, 82))
-        hw = 104
+        cx, cy = P2.p((X + 4, 0, 74))
+        hw = 109
         reg = (cx - hw, cy - hw * H_ / w, cx + hw, cy + hw * H_ / w)
         fr = C.Frame(P2, reg, (k * w, 0, w, H_))
         pic.parts = P
         pic.under.append(fr.draw(crop=True))
         pic.frames.append(fr)
         if k == 0:
-            a, b = fr.w((X - 10, YC - 62, 0)), fr.w((X + 78, YC - 62, 0))
+            a, b = fr.w((X - 10, YC - 46, 0)), fr.w((X + 78, YC - 46, 0))
             pic.arrow(fr, a, b, "the way it rolls")
             pic.add(C.word(27, 7.4, "Click!"))
         else:
             pic.add(C.boxed(k * w + 29, 6, "Stop!"))
-            pic.pointer(fr, k * w + 30, 40.5, "tape", (X + 3, -62, 0.5))
+            pic.pointer(fr, k * w + 30, 37, "tape", (X + 3, -62, 0.5))
     pic.add(f'<path d="M{W_ / 2},0V{H_}" stroke="{INK}" stroke-width="0.45"/>')
     pic.save(man)
 
 
 @fig
 def step_7():
-    pic = C.Picture("step-7", "Step 7: the wheel strip lay beside the start line; its first place is dashed. Now it lies one strip further. One finger marks the place where the two meet.", size=S5, page=5, kind="try", step=7,
+    pic = C.Picture("step-7", "Step 7: the wheel strip lay with its end on the middle of the start line; its first place is dashed. Now it lies one strip further. One finger marks the place where the two meet.", size=S5, page=5, kind="try", step=7,
                     state=[], shows_answer=False, no_new_parts_reason="paper and tape only", hides="the second tape is outside the picture; only two places of the strip")
     sc = C.Scene(P)
     ground(sc, [0])
     y = YC - 30
-    sc.put("strip", at=(10 + D / 2, y, 0), ghost=True)
-    s = sc.put("strip", at=(10 + 1.5 * D, y, 0))
+    sc.put("strip", at=(D / 2, y, 0), ghost=True)
+    s = sc.put("strip", at=(1.5 * D, y, 0))
     fr = pic.scene(sc, (48, 0), crop=((163, y, 0), 205))
-    x, yy = fr.w((10 + D, y - 14, 0))
+    x, yy = fr.w((D, y - 14, 0))
     pic.add(C.hand(x, yy + 0.6, 1.1, -68, "point"))
-    x, yy = fr.w((10 + 1.86 * D, y, 0))
+    x, yy = fr.w((1.86 * D, y, 0))
     pic.add(C.hand(x, yy, 1.1, 40, "pinch"))
-    a, b = fr.w((10 + D * 0.5, y + 14, 0)), fr.w((10 + D * 1.42, y + 14, 0))
+    a, b = fr.w((D * 0.5, y + 14, 0)), fr.w((D * 1.42, y + 14, 0))
     pic.arrow(fr, (a[0], a[1] - 2.6), (b[0], b[1] - 2.0), "strip, its next place", bend=5.0)
-    pic.pointer(fr, 14, 39.5, "start line", (0, YC - 85, 0.5))
-    pic.pointer(fr, 68, 39.5, "wheel strip", s.pt((D * 0.18, -5, 0.6)))
+    pic.pointer(fr, 14, 36, "start line", (0, YC - 85, 0.5))
+    pic.pointer(fr, 68, 36, "wheel strip", s.pt((D * 0.18, -5, 0.6)))
     pic.save(man)
 
 
 @fig
 def step_8():
-    pic = C.Picture("step-8", "Step 8: the child walks along a path with the wheel, both hands at the top of the handle, and counts the clicks aloud. The grown-up walks beside. The start line is behind them, a second tape marks the end of the path in front.", size=S5, page=5, kind="try", step=8,
+    pic = C.Picture("step-8", "Step 8: the child walks along a path with the wheel, the wheel on the left side, both hands at the top of the handle, and counts the clicks aloud. The grown-up walks beside. The start line is behind them, a second tape marks the end of the path in front.", size=S5, page=5, kind="try", step=8,
                     state=ALL, omitted=["pin"], shows_answer=False, no_new_parts_reason="the finished wheel rolls along a path", hides="the distance: no length and no total of the clicks is shown")
-    m = Map(0.0228, 46, 41.6)
+    m = Map(0.021, 46, 37.4)
     pic.add(rect(0, m(0, 0)[1], 84, 10, FLOOR), path([(0, m(0, 0)[1]), (84, m(0, 0)[1])], w=0.35, close=False))
     X = 380                                                     # four clicks after the start line: 3 turns and the way to the click
     gone = 3 * EDGE + EDGE * (N["click"] + 2) / 360
@@ -655,8 +662,8 @@ def step_8():
     for p, q in ((a, b), (c, d)):
         pic.add(rect(p[0], p[1] - 0.2, q[0] - p[0], 1.4, FTAPE, 0.3))
     walker(pic, m, X, 360 * gone / EDGE % 360, lw=0.26)
-    pic.pointer(None, 2, 31.5, "start", ((a[0] + b[0]) / 2, a[1] + 0.4), anchor="start")
-    pic.pointer(None, 82, 31.5, "end", ((c[0] + d[0]) / 2, c[1] + 0.4), anchor="end")
+    pic.pointer(None, 2, 28.5, "start", ((a[0] + b[0]) / 2, a[1] + 0.4), anchor="start")
+    pic.pointer(None, 82, 28.5, "end", ((c[0] + d[0]) / 2, c[1] + 0.4), anchor="end")
     x, y = m(X, 150)
     pic.add(C.word(x + 10, y - 11, "Click!"))
     h = m(HX + X + 90, KID_EYE - 60)
@@ -678,17 +685,17 @@ def step_9():
     b = fr.w((0, YF, 0))
     x = a[0] - 12
     pic.arrow(fr, (x, b[1] - 13), (x, b[1] - 1), "start line")
-    X, Y = 48, 7
+    X, Y = 48, 5
     pic.add(rect(X, Y, 33, 29, C.PAPER, 0.45), C.text(X + 16.5, Y + 6.2, "Clicks"), path([(X + 2, Y + 8.6), (X + 31, Y + 8.6)], w=0.3, close=False),
             C.text(X + 3, Y + 16, "1st time", anchor="start"), C.text(X + 3, Y + 25, "2nd time", anchor="start"),
-            path([(X + 20.5, Y + 16.6), (X + 30, Y + 16.6)], w=0.4, close=False), path([(X + 20.5, Y + 25.6), (X + 30, Y + 25.6)], w=0.4, close=False))
+            path([(X + 22, Y + 16.6), (X + 31, Y + 16.6)], w=0.4, close=False), path([(X + 22, Y + 25.6), (X + 31, Y + 25.6)], w=0.4, close=False))
     pic.save(man)
 
 
 # ---------------------------------------------------------------- page 6
 @fig
 def answer():
-    pic = C.Picture("answer", "The wheel at the start line, pale, and after one whole turn. Between the two tapes lie three wheel strips and a bit. One turn is about 50 cm.", size=(174, 48), page=6, kind="science",
+    pic = C.Picture("answer", "The wheel at the start line, pale, and after one whole turn. Between the two tapes lie three wheel strips and a bit. One turn is about 50 cm.", size=(174, 43.5), page=6, kind="science",
                     state=ALL, shows_answer=True, hides="nothing: this is the answer")
     sc = C.Scene(P)
     ground(sc, [0, EDGE])
@@ -698,16 +705,16 @@ def answer():
     sc.put("wheel", at=(0, 0, 0), ghost=True)
     rig(sc, 360)
     k = 388.0
-    fr = pic.scene(sc, (24, 0), crop=((EDGE / 2, 0, 46), k))
+    fr = pic.scene(sc, (24, 0), crop=((EDGE / 2, 0, 41), k))
     for i in range(3):
         pic.add(C.badge(*fr.w(((i + 0.5) * D, y, 0)), str(i + 1), r=2.9, size=4.2))
     a = fr.w((3 * D, y - 14, 0))
     b = fr.w((EDGE, y - 14, 0))
     e = fr.w((EDGE, y + 14, 0))
     pic.add(rect(a[0], e[1], b[0] - a[0], a[1] - e[1], C.CORAL, 0.4))
-    pic.pointer(None, 122, 31.3, "and a bit", ((a[0] + b[0]) / 2, (a[1] + e[1]) / 2))
+    pic.pointer(None, 122, 24.8, "and a bit", ((a[0] + b[0]) / 2, (a[1] + e[1]) / 2))
     p, q = fr.w((0, 0, 0)), fr.w((EDGE, 0, 0))
-    pic.add(C.dim(p[0], 44.7, q[0], 44.7, "one turn: about 50 cm"))
+    pic.add(C.dim(p[0], 40.4, q[0], 40.4, "one turn: about 50 cm"))
     m = fr.w((EDGE / 2 - 25, 0, 2 * R))
     pic.arrow(fr, (m[0] - 20, m[1] + 8), (m[0] + 18, m[1] + 8), "the way it rolls")
     pic.save(man)
@@ -715,7 +722,7 @@ def answer():
 
 @fig
 def science():
-    pic = C.Picture("science", "The wheel has turned halfway. A red band shows its edge: half of it lies flat on the floor behind the wheel, the other half is still on the wheel, at the front.", size=(84, 31), page=6, kind="science",
+    pic = C.Picture("science", "The wheel has turned halfway. A red band shows its edge: half of it lies flat on the floor behind the wheel, the other half is still on the wheel, at the front.", size=(84, 28), page=6, kind="science",
                     state=ALL, shows_answer=True, hides="nothing: after the answer")
     sc = C.Scene(P)
     ground(sc)
@@ -735,14 +742,14 @@ def science():
 
 @fig
 def pi():
-    pic = C.Picture("pi", "A string lies once round the edge of the wheel: round. A line with two heads goes across its middle: across.", size=(56, 40), page=6, kind="science", state=["wheel"], shows_answer=True, hides="nothing: after the answer")
+    pic = C.Picture("pi", "A string lies once round the edge of the wheel: round. A line with two heads goes across its middle: across.", size=(56, 33.5), page=6, kind="science", state=["wheel"], shows_answer=True, hides="nothing: after the answer")
     sc = C.Scene(P)
     w = sc.put("wheel_flat")
     sc.put("string")
-    fr = pic.scene(sc, (90, 0), box=(2, 2, 36, 36))
+    fr = pic.scene(sc, (90, 0), box=(2, 1.25, 31, 31))
     a, b = fr.w((-R, 0, 14)), fr.w((R, 0, 14))
     pic.add(C.dim(a[0], a[1], b[0], b[1], "across"))
-    pic.pointer(fr, 47, 8, "round", (R * 0.80 + 0.9, R * 0.62 + 0.4, 5))
+    pic.pointer(fr, 45, 6, "round", (R * 0.80 + 0.9, R * 0.62 + 0.4, 5))
     pic.save(man)
 
 

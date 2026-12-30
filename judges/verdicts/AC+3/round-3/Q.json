@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "AC+3",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/AC+3/cad/out/preview/cup_thin.png, experiments/AC+3/cad/out/preview/cup_thick.png, experiments/AC+3/cad/out/preview/cup_thin_strong.png and dist/preview/AC+3/page-1.png to dist/preview/AC+3/page-6.png; pages 1, 4, 5 and 6 also as enlarged crops of dist/pdf-a4/AC+3.pdf to check pointer tips. Scored at page size.",
+  "Count: dist/preview/AC+3/page-1.png shows 2 thin cups, 1 thick cup and a string with 2 knots; text says thin cup x2, thick cup x1; parts.json, print_notes.md and spec section 5 agree (cup_thin 2, cup_thick 1, cup_thin_strong 0). Step 1 carries '2 x thin cup' (dist/preview/AC+3/page-4.png), the 9-12 part '1 x thick cup' (dist/preview/AC+3/page-6.png).",
+  "Shape: the cups on dist/preview/AC+3/page-1.png match cup_thin.png and cup_thick.png: wide low cup, rounded rim, dent ring, slot, and ribs only on the thick cup. The strong thin cup is a spare with the same outside as the thin cup; dist/preview/AC+3/page-2.png names it in text.",
+  "Keyhole: dist/preview/AC+3/page-1.png close-up, dist/preview/AC+3/page-2.png fit picture and dist/preview/AC+3/page-4.png steps 1-2 show the round hole off centre with the slot ending at the middle, as in the top view of cup_thin.png; the hole is at the top in use, as in place_cup() and the caption of step 3.",
+  "Order: dist/preview/AC+3/page-4.png step 1 (knot from outside into the 8 mm round hole), step 2 (down the slot; cutaway shows the knot inside the cup in the dent, string leaving outside) is possible with the CAD sizes: slot 2 mm, knot 3 to 6.75 mm, dent radius 3.5 mm. No earlier step blocks a later one.",
+  "Use: dist/preview/AC+3/page-4.png steps 3-4, dist/preview/AC+3/page-5.png steps 5-8 and dist/preview/AC+3/page-6.png show rims to mouth and ear, floors facing each other, string from the middle of each floor, hands on the wall. The right cup is correctly turned, not a wrong part. Straight and floor-lying strings match steps 4, 6, 7 and 8; the 4 m string has a break mark.",
+  "Labels: round hole, slot, string (dist/preview/AC+3/page-1.png), round hole, slot, middle (dist/preview/AC+3/page-2.png), round hole, knot, dent (dist/preview/AC+3/page-4.png), thin floor, thick floor (dist/preview/AC+3/page-6.png) all touch the named feature, and each exists in ac_plus_3.py / features.json.",
+  "Q5.5: make_figs.py draws the cups from the CAD solids through tools/cadfig.py, so a CAD change reaches the pictures; assets.svg holds no drawing of these parts.",
+  "Not 5: two small picture points on page 6 and one on page 1 (non_blocking). None changes a step or misstates an assembly."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+3/illustrations/make_figs.py thick() -> thick.svg, page 6: the cutaway of the thick cup shows no rib, while the text beside it says 'the one with ribs' and the alt text says 'ribs outside'. Add a small outside view of the thick cup with its ribs, or turn the cut so that a rib shows.",
+  "content/AC+3/illustrations/make_figs.py thick() and science(), page 6: the string is drawn about as wide as the knot, so it is hard to see why the knot cannot slip through the slot. Draw the string thinner (about 0.6 instead of 1.0).",
+  "content/AC+3/illustrations/make_figs.py parts(), page 1: the front wall hides the round hole, only the end of the slot shows. Raise the view angle (48 to about 60 degrees) so that the whole keyhole shows; the close-up above already shows it."
+ ],
+ "judged_hash": "53ccb19a7577e4ab4825150864078f91f3e69ac6df32601cdc6ff3b6cdd37fba",
+ "pages_viewed": [
+  "dist/preview/AC+3/page-1.png",
+  "dist/preview/AC+3/page-2.png",
+  "dist/preview/AC+3/page-3.png",
+  "dist/preview/AC+3/page-4.png",
+  "dist/preview/AC+3/page-5.png",
+  "dist/preview/AC+3/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "PL+5",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/PL+5/cad/out/preview/rotor.png, experiments/PL+5/cad/out/preview/handle.png and dist/preview/PL+5/page-1.png, dist/preview/PL+5/page-2.png, dist/preview/PL+5/page-3.png, dist/preview/PL+5/page-4.png, dist/preview/PL+5/page-5.png, dist/preview/PL+5/page-6.png; also enlarged crops of the figures on pages 1, 2, 4, 5 and 6 to check pointer ends. The score rests on the pages at print size.",
+  "Q5.1 count: spec section 8 and cad/parts.json have rotor x1 and handle x1. page-1.png 'What you need' says rotor x1, handle x1 and pictures both; page-4.png chips show 1 x rotor (step 1) and 1 x handle (step 2). No printed part is missing and none is invented; the paper strip and tape are home items named in the list.",
+  "Q5.1 shape: rotor.png against page-1.png (hero, parts picture), page-3.png, page-4.png step 1 and page-5.png step 6: same four pyramid cups on their corners with cut corners and blunt backs, flat cross below, tapered closed hub, all cups facing the same way round; not mirrored. handle.png against page-1.png, page-2.png and page-3.png: same foot, grip, cone with wide disc, thin neck and small round tip.",
+  "Q5.2 page-1.png: '4 cups', 'pointed back', 'open side', 'hub', 'tip', 'wide disc' and 'grip' all end on that feature. page-2.png 'round tip' ends on the nib, where the pencil touches. page-3.png 'wide disc' ends on the disc and 'hand here' points at the grip under it. page-6.png 'pointed back' ends at the blunt back of the right-hand cup.",
+  "Q5.3 page-4.png step 1: strip folded over the roof edge at the mouth of one cup, tape on both sides in the close-up; about 2 x 6 cm in the generator, as in the text. Step 2: rotor lowered straight on to the tip, hub closed at the top; 'look inside' shows the wide blind hole with the nib at the seat, as SEAT_Z, HOLE_R0 and NIB in cad/pl_plus_5.py. The order works, the rotor lifts off again for carrying.",
+  "Q5.3 page-5.png steps 3 to 7: rotor above the disc with a visible gap, hand under the disc, handle upright, the strip on one cup in every close-up. Step 3 wind on the face, step 4 turned round with wind on the back, step 5 sheltered side of the wall, step 6 wait then 10 s, step 7 back in the open: pictures and text agree.",
+  "page-6.png: turn arrows go counter-clockwise from above (right side away, left side towards the viewer), so the pointed backs lead, as the CAD features back_1 to back_4 and cad/oracle.json 'goes_first' say. The cut view from above matches the top view in rotor.png: right cup open to the wind, left cup back to the wind.",
+  "Q5.5: design/style/assets.svg holds no drawing of these parts; content/PL+5/illustrations/make_figs.py draws rotor and handle directly from cad/pl_plus_5.py and features.json, so proportions follow the CAD. Accepted as meeting the purpose of the criterion.",
+  "Print orientation (cad/print_notes.md: cross down, foot down) is the same as in use, so there is no orientation conflict.",
+  "4, not 5: only the small polish items in non_blocking remain; none changes what the child does."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+5/illustrations/make_figs.py step_5 (page 5): seen from this side the arm is short and reads as held forward rather than 'out to the side'; turn the view a little towards the one of steps 3 and 7.",
+  "content/PL+5/illustrations/make_figs.py step_4 (page 5): the close-up's leader line runs across the child's body and arm; route it above the head or put the close-up on the rotor's side.",
+  "content/PL+5/illustrations/make_figs.py step_7 (page 5): the grown-up is drawn between the wind arrows and the child and can look like a wind shield; move the grown-up or the arrows so the wind clearly reaches the rotor."
+ ],
+ "judged_hash": "91e1854ba950963fdccbd9a340bdd82662ae03aa678692717aeee1d07b8d94cf",
+ "pages_viewed": [
+  "dist/preview/PL+5/page-1.png",
+  "dist/preview/PL+5/page-2.png",
+  "dist/preview/PL+5/page-3.png",
+  "dist/preview/PL+5/page-4.png",
+  "dist/preview/PL+5/page-5.png",
+  "dist/preview/PL+5/page-6.png"
+ ],
+ "confidence": "high"
+}

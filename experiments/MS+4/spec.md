@@ -64,10 +64,10 @@ Before the session the grown-up has made the handle on the fork, cut one wheel s
 1. Wheel into the fork, numbers towards the leaf. The grown-up holds the leaf back.
 2. Pin through both arms and the wheel until its tail clicks.
 3. Lift the wheel, turn it the way of the curved arrow: click. Go on until the arrow points down.
-4. Tape on the floor: the start line. Wheel on it, arrow down on the line, numbers on the child's right.
+4. Tape on the floor: the start line. Wheel on it, on the child's left side: arrow down on the line, numbers towards the child.
 5. Guess: how many wheel strips long is one turn? Tape where the arrow will point down again.
-6. Roll slowly. Click! Roll on a little until the arrow points down again. Stop. Tape there.
-7. Lay the wheel strip end to end from tape to tape and count.
+6. Hold the handle on the left side, so the arrow can be seen. Roll slowly. Click! Roll on a little until the arrow points down again. Stop. Tape there.
+7. Lay the wheel strip end to end from the middle of the start line to the middle of the new tape and count.
 8. A long path: arrow down on the start line, count the clicks to the end.
 9. The same path again. The same number?
 
@@ -77,8 +77,10 @@ Before the session the grown-up has made the handle on the fork, cut one wheel s
 ## 6. If it doesn't work
 | sign | cause | do |
 |---|---|---|
-| wheel slides instead of turning | smooth floor, light hands, too fast | press down a little, walk slowly, no polished tiles |
-| wheel locks at once | pushed the wrong way round | turn round: numbers on the right |
+| wheel slides instead of turning | smooth floor, light hands, too fast | press down a little, never lean on it, walk slowly, no polished tiles |
+| wheel locks at once | pushed the wrong way round | turn the wheel round: wheel on the left side, numbers towards the child |
+| the arrow cannot be seen | wheel held on the right side, numbers away from the child | hold it on the left side, or the grown-up says stop |
+| wheel's edge lifts from the plate, or a bent wheel | plate not clean, wide thin disc | stop, wash and dry the plate, print the wheel again, alone; then a brim, peeled off cleanly |
 | wheel will not go into the fork | wheel the wrong way round (its hub is on the plain arm's side, where there is no room for it), or the leaf not held back | do not force it; numbers towards the leaf, press the leaf to its arm |
 | no click at all | wheel does not turn; strings on leaf or ramp; leaf cracked or stays bent; a noisy place | listen close by; peel off strings; the leaf must spring back; else a new fork before the next session |
 | not a bit more than 3 strips | stopped at the click; gaps between the strips | roll on until the arrow points straight down; lay the strips end to end, no gaps; the bit more is only about 2 cm |

@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "EM+5",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Files: make cad EP=EM+5 rebuilt pad_frame and plate from cad/em_plus_5.py as .stl and .3mf. My own trimesh read of both STL, both 3MF and the two 180 mm plate 3MF: each watertight, 1 body, 110 x 100 x 5 mm and 80 x 80 x 120 mm.",
+  "make cad-check EP=EM+5: both parts ok=True, no problems, no overhang islands, no bridges; thinnest wall 2.4 mm (pad_frame) and 3.0 mm (plate); envelope under 170 mm. Steepest underside 45 deg (edge chamfers), knob cone 42 deg (LEAN 0.90).",
+  "Caps: 43.1 g / 1.36 h by the volume model, 38.7 g / 2.42 h recorded as the slicer estimate in cad/print_notes.md 'Estimates' and spec.md section 7. Light tier, under the 72 g / 3.6 h target, so no shrink pass is needed.",
+  "Fits (print_notes.md 'Fits', em_plus_5.py): no press, clip, bore or bought object in a bore. The one clearance, wrapped plate between the tapes, uses named parameters (PLATE_D, FRAME_W, TAPE_ON_SHEET, FOIL_ROOM), is 1.0 mm nominal and 0.85 mm at the 0.15 mm variation, and is adjustable by covering less with tape. The fit coupon is named and stated as not needed, which is right here.",
+  "Printers: print/compatibility.md records a bed and a stock PLA profile for all five printers; print_notes.md names each profile, says A1, P2S and A1 mini were sliced, and says plainly that Prusa and Creality were not.",
+  "A1 mini: native fit; out/bed_180mm/ (the A1 mini plates) holds plate_1.3mf and plate_2.3mf, smallest side margin 35 mm. With the optional 5 mm brim the plate is about 90 mm across and still fits.",
+  "Plate print risk: 120 mm tall on a 14 mm stem, but with an 80 mm disc on the bed (4819 mm2 contact). print_notes.md gives a brim fallback and lists the first print under 'Needs a human'.",
+  "Images viewed: cad/out/preview/plate.png and cad/out/preview/pad_frame.png; both match the declared print orientations.",
+  "No LW-PLA parts, so A5.4 does not apply. 4 and not 5 because nothing has been printed, two of the five profiles were not sliced, and the notes have the small mismatches listed below."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/EM+5/cad/print_notes.md, parts table: est. h is 0.50 and 0.71, while check_mesh.json gives 0.60 and 0.81 per part; add a line on what the per-part figures leave out, or use the same figures.",
+  "experiments/EM+5/cad/print_notes.md, parts table: infill is given as stock (15 %), while the volume model behind the grams and hours uses 20 %; say so under 'Estimates'.",
+  "experiments/EM+5/cad/print_notes.md, 'Printer compatibility': slice the 220 mm plate with the Prusa CORE One+ and Creality K3 profiles and record the result.",
+  "experiments/EM+5/cad/print_notes.md, 'Needs a human': record one real print of the plate, with whether it held to the bed without a brim."
+ ],
+ "judged_hash": "89e4af624ba886391a4d3a0636a380a9b53d5df288f4d1ddeb9ef38ea9095190",
+ "confidence": "high"
+}

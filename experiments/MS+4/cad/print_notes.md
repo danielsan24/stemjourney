@@ -12,7 +12,7 @@ The parametric source is `ms_plus_4.py` (build123d). Meshes are in `out/` (`.stl
 ## Estimates
 - **Slicer estimate** (`release/slicer.json`, stock profile, not printed): 61.2 g, 1.84 h. The card prints these: about 61 g, about 1.8 h.
 - Grams and hours in the table are a **model estimate** (`tools/check_mesh.py`: 0.85 mm solid skin, 20 % infill, 8 mm³/s, plus 0.15 h for the plate): 71.7 g, 2.16 h. The 20 % is on purpose more than the stock 15 %. Caps: 72 g and 3.6 h target, 90 g and 5 h hard. Light tier.
-- **Slicer settings:** the stock 0.20 mm PLA profile. No brim, no supports, nothing to change, so no entry in `print/settings.yaml`.
+- **Slicer settings:** the stock 0.20 mm PLA profile. No supports, no brim at first (a brim only if the wheel's edge lifts: see "After printing"), nothing to change, so no entry in `print/settings.yaml`.
 
 ## Mesh checks (`check_mesh.json`)
 - All parts are watertight, one body, no overhang over 45° and no bridge over 20 mm.
@@ -21,16 +21,18 @@ The parametric source is `ms_plus_4.py` (build123d). Meshes are in `out/` (`.stl
 - Smallest part: pin, 38.8 × 14 × 9.6 mm: over 30 mm.
 
 ## Fits (rule 25)
-Checked at ±0.15 mm. All fits are free and work over that range, so there is no S/M/L variant and the week 1 coupon is not needed.
+Checked at ±0.15 mm. The fits work over that range, so there is no S/M/L variant and the week 1 coupon is not needed.
 
 | fit | class | parameters | nominal | at −0.15 / +0.15 | adjustable feature |
 |---|---|---|---|---|---|
 | wheel on the pin | free / rotating | `PIN_D`, `WHEEL_FREE` | 8.45 for 8.0 | 8.30 / 8.60 | works over the whole range |
 | pin in the fork | free | `PIN_D`, `ARM_FREE` | 8.40 for 8.0 | 8.25 / 8.55 | the split tail gives |
 | pin's bulge behind the arm | snap | `BULGE`, `SPLIT_W`, `SPLIT_L` | 0.50 mm behind the arm on each side | 0.58 / 0.43 | split tail; strain 0.98 to 1.33 %, along the layers |
-| wheel between the pads | free | `HUB_H`, `PLAY_AX` | 15.0 for 14.0 | 14.85 / 15.15 | works over the whole range |
+| wheel between the pads | axial play, outside the fit classes | `HUB_H`, `PLAY_AX` | 15.0 for 14.0 | 14.85 / 15.15 | works over the whole range |
 | leaf on the ramp | spring | `PRE`, `LIFT`, `LEAF_T` | bent 1.0 to 5.2 mm | the bend takes it up | none needed |
 | card tube on the spigot | rolled to size | `SPIG_W`, `H`, `SPIG_L` | card rolled tight round 20 × 14 mm | any size | the roll and its tape |
+
+**A printer outside ±0.15 mm?** Change `WHEEL_FREE` in `ms_plus_4.py` (wheel bore = `PIN_D` + `WHEEL_FREE`): larger if the wheel sticks on the pin, smaller if it wobbles. `ARM_FREE` does the same for the holes in the fork.
 
 **It comes apart by hand:** pinch the two halves of the pin's tail and push.
 
@@ -38,7 +40,7 @@ Checked at ±0.15 mm. All fits are free and work over that range, so there is no
 World frame: x forward, y away from the reader, z up, 0 = floor, seen from the walker's right. `wheel_in_use(rolled)`, `fork_in_use(lean, rolled)`, `pin_in_use(lean)` and `handle_in_use(lean, sheets)` give the posed parts; `rolled` is in degrees since the arrow pointed down. Pictures use a lean of 55°.
 1. **Wheel into the fork:** numbers towards the arm with the leaf. The wheel's edge lifts the nub on its 45° flank (5.6 mm, about 1.6 N; strain 0.43 %). A finger that holds the leaf back makes it easy.
 2. **Pin:** through the leaf arm, the wheel and the plain arm, until its tail clicks. In the pictures the head is on the leaf arm. The other way round works too.
-3. **In use** the leaf arm and the numbers are on the **walker's right**. Seen from there the wheel turns clockwise and rolls to the right.
+3. **In use** the leaf arm and the numbers are on the wheel's **right side**. The walker holds the wheel on the left side of the body, so the numbers face the walker. Seen from there the wheel turns clockwise and rolls to the right.
 4. **The click:** the ramp rises 4.2 mm in 0.2 mm layers, then drops at one straight step. The step is set for a lean of 80°. At a lean of 42, 55 and 70° the click comes 53, 35 and 14 mm before the arrow points down again.
 5. **Backwards** the step stops against the nub and the wheel locks. The leaf would crack only if someone pushed down with about 25 N while dragging it backwards on a floor with good grip (model estimate).
 6. **Handle:** two A4 sheets, 10 cm overlap, make 494 mm; three make 691 mm. The hand end is at 50 to 61 cm or 63 to 79 cm at a lean of 45 to 65°.

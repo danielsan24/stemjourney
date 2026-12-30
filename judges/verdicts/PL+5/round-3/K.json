@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "PL+5",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/pdf-a4/PL+5.pdf pages 1-6 (each rendered as an image, plus enlargements of p2 'open spot / behind the wall' and p5 steps 3-7); experiments/PL+5/cad/out/preview/rotor.png and handle.png. The existing build was judged; it was not rebuilt.",
+  "K5.1 met. The effect to see is discrete (which side of the cups goes first) and p5 steps 3-4 ask for it directly; success is stated on p6 ('The pointed backs always go first', 'More turns in the open!'), and p2 gives the adult the expected range (2 to 15 turns open, 0 to 3 behind the wall, labelled a model estimate). expected.md rates both effects 'clear' (ratios 10.3 and 8.2); 97 % of simulated homes see the way round, 95 % see open beat wall by 3 turns or more. These are estimates with assumed drag and friction, not a bench test.",
+  "Conditions are declared: a day when leaves and small twigs keep moving (p1, p2 with a three-tree picture). This matters most: the model falls to 46 % in a light breeze, and p2 says the rotor then often stands still. A no-wind quick walk, outdoors or in a corridor, is given on p3 and p6 (93 % of simulated homes turn).",
+  "K5.2 met. No press, clip or glue fit: the rotor hangs by its weight on the nib and the handle may lean 10.6 degrees at the worst tolerance (assembly_checks.json, print_notes.md 'Fits'). The adjustments are holding it more upright, pencil lead and clearing strings. The p2 test fit has a pass criterion (turns on for 5 s or more) and a recovery ending in a reprint before the session. No bought part has a critical size.",
+  "Failure modes with a visible symptom and a recovery: rubs or ticks, marked cup lost, strip loose, crack or fall, rotor lifted off (p4); too fast to count, stands still behind the wall (p5); does not turn, counts differ, both places the same (p6). All ten failure_rows of contract.json are in the booklet.",
+  "No unstated skill: one turn is defined (p5), waiting 20 before counting 10 s is stated and drawn (p5 step 6), and help is offered for taping, hanging, holding and a tired arm (p3, p4, p5). For 6-8 one count per place; for 9-12 three counts and the middle one.",
+  "K5.3 met. 30 min (6-8) and 45 min (9-12) are within the caps; spec section 5 itemises them including clean-up; adult preparation is 5 + 5 min, and p1 says the way there is extra time.",
+  "Why not 5: on p5 step 7 the grown-up is drawn between the wind arrows and the child, so on the page he appears upwind; in step 3 the arm also appears to point downwind. make_figs.py places them correctly (arm across the wind, adult on the far side), and the text 'Feel the wind on your face. Hold the handle out to the side' is right, but no line says that a person upwind blocks the wind. My rerun of model.py with an assumed 0.6-0.8 of the open wind at the rotor: way round seen in 73 % of homes instead of 97 %. Kept at 4 because the written step gives the right position and the 'wind on your face' cue shows most blocking.",
+  "Independence: no other verdict was read. While listing the experiment folder I also opened experiments/PL+5/status.json, which is not a K input and says 'passed'; it was not used. contract.json and make_figs.py were also read, beyond the K input list, to check the failure rows and the picture geometry."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+5/story.md p5 step 7 (and p6 'It does not turn in the open?'): add 'Nobody stands between the wind and the rotor.'",
+  "content/PL+5/illustrations/make_figs.py step_7: move the grown-up so that he is not drawn between the wind arrows and the child; step_3: make the arm read as across the wind.",
+  "content/PL+5/story.md p5 step 4: begin with 'Let the rotor stop first.' A rotor still turning from step 3 carries on the same way, which weakens the check that the way round does not depend on the wind's direction.",
+  "content/PL+5/story.md p5: point to the help on p6 ('It does not turn? A grown-up looks at page 6'), because that recovery stands on the page that shows the answer."
+ ],
+ "judged_hash": "91e1854ba950963fdccbd9a340bdd82662ae03aa678692717aeee1d07b8d94cf",
+ "confidence": "med"
+}

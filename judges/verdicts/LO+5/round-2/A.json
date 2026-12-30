@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "LO+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run by this judge: all five meshes ok, watertight, one body, no overhang or bridge reported; own trimesh check of cad/out/*.stl and *.3mf agrees (equal volumes, 0 mm2 of faces over 45 deg above the bed).",
+  "cad/check_mesh.json: largest part is the tray, 82 x 152 x 9.4 mm (envelope 170); 51.1 g and 1.58 h by the volume model, light tier, one plate, so no shrink pass is needed. release/slicer.json records 46.7 g, 1.6 h, as print_notes.md and spec section 7 state.",
+  "Walls: floor 2.4 mm, 1.6 mm under the cut figures, tray walls 3 mm, stick shoulder ends 1.6 mm, bar and U-piece 6 mm (lo_plus_5.py FLOOR, MARK_DEEP, WALL, SHOULDER_EDGE). The tray's min_mm 0.1 in check_mesh.json is taken as a ray artefact at bevels; no thin wall was found in the source.",
+  "Fits are named parameters in the free class: STICK_FREE, SLIDE_FREE and PEG_FREE 0.40, U_FREE 0.50; play at -0.15 mm is 0.25 / 0.25 / 0.25 / 0.35 mm (cad/assembly_checks.json, print_notes.md Fits). No bought object enters a bore, so the +0.15 mm rule does not apply.",
+  "A5.2 is not met to the letter: print_notes.md Fits offers reprinting with X-Y contour compensation -0.1 mm plus a stroke test instead of a slot, shim or wedge, and does not mention the fit-gauge coupon. Scored 4, not 3: every fit stays free over the whole variation range, none depends on hand-finishing, and the coupon's ladders measure bought objects, of which there are none here.",
+  "print_notes.md Printer compatibility: exact stock profiles for A1, P2S, CORE One+, K3 and A1 mini match print/compatibility.md. It states slicing on A1, P2S and A1 mini only, not on CORE One+ or K3, and that nothing was printed. This judge did not re-run the slicer.",
+  "A1 mini: native fit, tightest margin 14 mm (tray). cad/out/bed_180mm/plate_1.3mf holds all six objects at z = 0 inside 0-175.5 x 0-152 mm, with the detection corner free. The folder is named bed_180mm, not a1mini; plates.json names the A1 mini.",
+  "No LW-PLA part, so A5.4 does not apply.",
+  "Images viewed: cad/out/preview/tray.png, stick.png, bar.png."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/LO+5/cad/print_notes.md, Fits: add one line on the Week 1 fit-gauge coupon (print/fit_coupon), e.g. that it is not needed here because no bought object goes into a bore.",
+  "experiments/LO+5/cad/print_notes.md, Fits: add the clearance of the slide's tongue between the lips (THROAT_FREE 0.60 mm), the only moving clearance missing from the table.",
+  "experiments/LO+5/cad/print_notes.md, Printer compatibility: name the 180 mm plate file, out/bed_180mm/plate_1.3mf."
+ ],
+ "judged_hash": "4dd1012f85771d3b3a132a539181de80022afe788c665791d2e14b6d68258372",
+ "confidence": "high"
+}

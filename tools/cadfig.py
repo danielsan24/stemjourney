@@ -93,7 +93,7 @@ LIGHT = np.array([-0.35, 0.62, 0.70]) / np.linalg.norm([-0.35, 0.62, 0.70])     
 LEVELS = 8                                # flat shades per colour
 SMOOTH_DEG = 25.0                         # faces that meet at less than this get no line between them
 EPS = 0.03                                # mm of depth: closer than this counts as touching
-VERSION = 7                               # part of the cache key: raise it when the mesh or face code changes
+VERSION = 8                               # part of the cache key: raise it when the mesh or face code changes
 
 
 # ================================================================ parts: solids -> planar faces, cached
@@ -170,6 +170,10 @@ def _planes_faces(V, F, marks):
         if not len(ps):
             return
         g = ps[0] if len(ps) == 1 else _polys(shapely.buffer(shapely.union_all(shapely.buffer(ps, 0.002, join_style="mitre")), -0.002, join_style="mitre"))
+        if shapely.area(ps).sum() - g.area > 0.01:             # GEOS can return nothing when it shrinks a sound polygon
+            r = _polys(shapely.union_all(ps, grid_size=1e-4))
+            if r.area - g.area > 0.01 + 0.004 * r.length:      # more than rounding is gone: take the plain union
+                g = r
         if g.is_empty:
             return
         c = tri[idx].reshape(-1, 3).mean(0)

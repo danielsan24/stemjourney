@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "AC+1",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Q5.1: experiments/AC+1/cad/out/preview/bar.png, experiments/AC+1/cad/out/preview/handle.png and experiments/AC+1/cad/out/preview/rack.png against dist/preview/AC+1/page-1.png (What you need): the bar has the same thin beam, two square wide ends, two keyhole towers and one dot end; the handle has the raised middle block, two keyholes and the middle hole between and below them; the rack has the same open frame with a middle tie and seven fin pairs per rail. Counted on the page: 12 bars, 2 handles, 2 racks, as in spec.md section 5, parts.json and the text 'bar x12, handle x2, rack x2'.",
+  "dist/preview/AC+1/page-1.png hero: 12 bars between two handles; the ringed bar with the coloured dot is the sixth from the top; two strings through the keyholes, knot over the top handle, the roll's string from the middle hole of the bottom handle. All dots on the right, as hang() in ac_plus_1.py places them.",
+  "dist/preview/AC+1/page-2.png: the close-ups show the hole with the slit under it as on experiments/AC+1/cad/out/preview/bar.png; the string jams above the slit's end (jam height 5.4 mm, slit end 3.2 mm). dist/preview/AC+1/page-3.png: short string through the middle hole and round the bottom handle, knot, 10 cm, roll; side view of ladder and helper agrees with the 312 mm ladder.",
+  "dist/preview/AC+1/page-4.png step 1: racks end to end, wide slots at the outer ends, flat edge down, towers up, dots right and facing the reader; bar 1 and bar 6 labels are on the first and sixth bar from the near handle; 'wide slot' points at the first, wider fin pair of experiments/AC+1/cad/out/preview/rack.png.",
+  "dist/preview/AC+1/page-4.png steps 2 to 4: string away through the right holes and back through the left, pulled down into the slits from the far handle, then tied. The order is feasible: closed holes are threaded first, slits second, knots last. The step 4 close-ups show the loop behind the bottom handle, the roll's string through the middle hole, and the knot in front of the top handle.",
+  "dist/preview/AC+1/page-5.png steps 5 to 8: lifted by the near handle the dotted faces look up, dots on the right, knot on top. Seen from above, the handle's block is on the side away from the child and the right hand comes towards the child, matching the wave picture. Step 7: one finger in front and one behind at each end of the bottom handle.",
+  "dist/preview/AC+1/page-6.png: bar 6's dot is near the child for 'same side' and away for 'other side', which agrees with the turn of the bars; the science close-up shows two real bars with two strings.",
+  "Q5.5: the figures are projected from the CAD solids by content/AC+1/illustrations/make_figs.py; design/style/assets.svg holds no AC+1 part. Page PNGs were judged at page scale; enlarged crops of the PDF only confirmed small details."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+1/illustrations/step-4.svg (page 4, step 4): the 'bottom handle' box covers the left end of the near (top) handle, so that label touches the wrong handle. Move the 'bottom handle / from behind' boxes up or left so that the near handle's end is free. The leader lines and the caption already tell the two apart.",
+  "content/AC+1/illustrations/step-1.svg (page 4, step 1 close-up): the right arrow, meant for the bar and its narrow slot, is drawn over the blue handle. Start it on the bar, or add a 'narrow slot' label.",
+  "content/AC+1/illustrations/step-6.svg (page 5, step 6, 'from above'): the knot over the top handle is missing, although it shows in steps 5 and 8. Draw it."
+ ],
+ "judged_hash": "b3e38d03d891a966f42c9adce72d1fdbc93d44c03f10205859d9a872e83dabcb",
+ "pages_viewed": [
+  "dist/preview/AC+1/page-1.png",
+  "dist/preview/AC+1/page-2.png",
+  "dist/preview/AC+1/page-3.png",
+  "dist/preview/AC+1/page-4.png",
+  "dist/preview/AC+1/page-5.png",
+  "dist/preview/AC+1/page-6.png"
+ ],
+ "confidence": "high"
+}

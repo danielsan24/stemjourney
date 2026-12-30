@@ -1,0 +1,71 @@
+{
+ "judge": "L",
+ "item": "EM+5",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+5/page-1.png to page-6.png, experiments/EM+5/cad/out/preview/plate.png and pad_frame.png. Built with make build EP=EM+5; hash the same before and after judging.",
+  "L1/L2: no adapted element found. spec.md section 10, print_notes.md 'Licence' and the em_plus_5.py docstring all declare redesign from concept (CAND-325), nothing copied; model.py says its calculation is its own with no outside numbers and marks its values 'assumed, not measured'. So no attribution line or NOTICE.md row is due.",
+  "L3: both sources (Exploratorium via howtosmile.org/node/1749, all rights reserved; Education.com, licence not stated) are cited by URL only. The recorded source design is a foam plate with a pie pan and a film-can jar; this card uses a bottle sheet on a printed grid, a one-piece foil-wrapped plate and a hanging paper strip, and forbids collecting charge in a jar. The source pages were not re-fetched in this round.",
+  "L4: a search of experiments/EM+5 and content/EM+5 for 'quarantine' finds nothing.",
+  "L5: printer names occur only in spec.md section 7, cad/print_notes.md, check_mesh.json, the print-plate files and the page 2 'Print' block of the card ('The A1 mini has a 180 mm bed'). None in the title, steps, illustrations or file names; no endorsement implied.",
+  "L6: spec.md section 10 gives a URL for each cited programme; the check_mesh.json printer fact has its tech-specs URL. Everything bought is named generically (plastic drinks bottle, foil, tape); the bottle on page 2 has no label or logo.",
+  "L7: no quotation, sheet, panel, character or slogan of another publisher on pages 1-6 or in premise.md; a search for the comparison-set and supplementary names finds none.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table, every row DISTINCT with a reason, and section 8.1 has the dated provenance. The card itself shows no character; premise.md uses only the project's own cast.",
+  "L9: both parts (pad frame, plate) are primitives built from named parameters in cad/em_plus_5.py (build123d), licence stated in the file and in print_notes.md; the editable source sits beside the generated meshes. No outside mesh is imported.",
+  "L10 is a repository-run item: LICENSE is Apache-2.0 and NOTICE.md exists, as far as this episode needs. The font question for the PDFs is disclosed there as open, for the whole project.",
+  "L11: CAND-325 resolves in research/candidates.jsonl, and both URLs are in research/url_ledger.csv (lines 456 and 548, status 200, read). The figures come from make_figs.py with the project's tools/cadfig.py; no embedded image, font or remote link in any SVG."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/EM+5/spec.md section 10: the card's title 'Charge You Can Carry' is close to the source activity's title 'Charge and Carry'. It is a different, descriptive phrase, so L7 passes; one sentence recording that the title was chosen independently, or a more distant title, would remove the question."
+ ],
+ "judged_hash": "89e4af624ba886391a4d3a0636a380a9b53d5df288f4d1ddeb9ef38ea9095190",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

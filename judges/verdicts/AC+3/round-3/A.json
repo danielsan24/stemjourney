@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "AC+3",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check run: cup_thin, cup_thick, cup_thin_strong all ok=True, watertight, 1 body, no overhang islands, no bridges, .stl and .3mf present; re-loaded all meshes and both plate files with trimesh: watertight, z=0 on the bed, 3 bodies on plate_1.3mf and 2 in variants.3mf. Parametric source cad/ac_plus_3.py. cad/print_notes.md records orientation, layer, profile, grams and hours.",
+  "A5.2: cad/ac_plus_3.py: STRING_D, KNOT_K, TOL, SLOT_W 2.0, HOLE_D 8.0, DENT_R 3.5, DENT_DEEP 0.8 are named; assembly_checks() asserts them. String 1.5 mm in the slot +0.35/+0.50/+0.65 at -0.15/0/+0.15 mm; smallest knot 0.85 mm or more wider than the slot; dent +0.10 mm on the largest knot at -0.15. Adjustable feature: one more knot, or a smaller one; grown-up test fit in spec.md section 6. print_notes.md 'Fits' names the Week 1 coupon and says why it has no ladder for a knot.",
+  "A5.3: 44.7 g and 1.39 h (model), light tier, no shrink pass needed; largest part 62.4 mm; walls 1.6 mm. One cap is not met: the cup_thin floor is 0.8 mm (cad_check --minwall cup_thin=0.8; p05 0.8), under 1.2/1.6 mm. print_notes.md 'Wall deviation (rule 23)' gives the reason (the floor must shake) and stress estimates (8 MPa in use, 29 MPa at a firm tug), and an alternative ships: cup_thin_strong, floor 1.2 mm, p05 1.2 with no override. So A3.3 ('no alternative is offered') is not reached, but 'all numeric caps are met' is not strictly true either: 4, not 5.",
+  "Section cuts of the STLs at z 0.6 to 10 mm agree with the source: thick middle to 2.0 mm on the thin cup and 2.4 mm on the strong one, dent open above 1.2 and 1.6 mm, slot and hole through.",
+  "Question 3: print_notes.md 'Printer compatibility' names a stock PLA profile for each of the 5 printers; each has a bed size and the same profile in print/compatibility.md. No LW-PLA, so A5.4 and A3.2 do not apply.",
+  "Question 4: spec.md section 5 'A1 mini: native fit'; footprints 62.4 x 60 mm or less. Plates are in cad/out/bed_180mm/ (plates.json: edge margin 0, version native, detection corner free); the rubric's folder name is cad/out/a1mini/. Accepted as the same thing.",
+  "Viewed as images: cad/out/preview/cup_thin.png, cup_thick.png, cup_thin_strong.png (keyhole in the floor, open top, six ribs on the thick cup).",
+  "Not checked: release/slicer.json is outside judge A's inputs, so the slicer figures quoted in print_notes.md (42.4 g, 1.37 h, three printers) are the notes' statement. Nothing was printed; print_notes.md says so."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "cad/print_notes.md 'Wall deviation (rule 23)': the 0.8 mm floor of cup_thin stays a recorded exception to the wall cap; a bench tug test (already under 'Needs a human') would support it.",
+  "print/a1mini.md, bought-object table, AC+3 rows: still the prepared design (7 mm round end, 2.5 mm slot, pinch clip); change to 8 mm round hole, 2.0 mm slot, and delete the pinch clip row.",
+  "cad/print_notes.md 'Fits', first row: at +0.15 mm the string clearance is 0.65 mm, and the adjustable feature 'thinner string' is not needed for a loose slot; write 'one more knot on top' there too."
+ ],
+ "judged_hash": "53ccb19a7577e4ab4825150864078f91f3e69ac6df32601cdc6ff3b6cdd37fba",
+ "confidence": "high"
+}

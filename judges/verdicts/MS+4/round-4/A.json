@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MS+4",
+ "round": 4,
+ "score": 4,
+ "evidence": [
+  "A5.1 met: make cad EP=MS+4 rebuilt wheel, fork and pin from cad/ms_plus_4.py (all assembly checks passed); .stl and .3mf exist for each. make cad-check: all ok=True, no problems. My own trimesh read of all six files: watertight, one body, STL and 3MF volumes equal.",
+  "Overhang and bridges: the only downward faces of any size are the two bore roofs of the fork, 3.1 mm bridges at z 11.5 (check_mesh.json); wheel and pin have none that matter. No supports needed in the declared orientations.",
+  "A5.3 met: largest part 159.1 mm (envelope 170); 71.7 g and 2.16 h by the volume model, light tier, under the 72 g / 3.6 h target; spec.md section 8 still records a shrink pass. Walls: edge 2.0, ribs 2.4, arms 4.0, leaf 1.9 mm; the 1.2 mm disc is an infill skin between load-carrying ribs, reasoned in print_notes.md 'Mesh checks'.",
+  "Fits: PIN_D 8.0 with WHEEL_FREE 0.45 and ARM_FREE 0.40, both in the free class (+0.35 to +0.50), named parameters, clear by at least 0.25 mm at -0.15 mm. Snap bulge holds 0.43 to 0.58 mm over +/-0.15 mm, tail strain at most 1.33 %. No bought object goes in a bore; the card handle is rolled to size on the spigot.",
+  "A5.2 met except polish: split tail and rolled card are the adjustable features, WHEEL_FREE/ARM_FREE are given as the change for a printer outside the range, and the week 1 coupon is named with the reason it is not needed (print_notes.md 'Fits'). The wheel-on-pin fit has only the parameter, no physical adjustment.",
+  "Profiles: all four target printers and the A1 mini have a bed and a stock PLA profile in print/compatibility.md, repeated in print_notes.md. The notes state slicing on the A1, P2S and A1 mini only, say plainly that CORE One+ and K3 were not sliced, and that nothing has been printed. I did not re-run the slicer.",
+  "A1 mini: native fit; cad/out/bed_180mm/ has plate_1 (wheel + pin, 179.06 x 159.11 mm) and plate_2 (fork, 30.7 x 148 mm), both inside 180 x 180. With the optional brim the wheel needs 169.3 mm on a plate of its own, as the notes say.",
+  "A5.4 does not apply: no LW-PLA part.",
+  "Images viewed: experiments/MS+4/cad/out/preview/wheel.png, fork.png, pin.png. They agree with the described parts and orientations."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+4/cad/ms_plus_4.py, FLAT_GAP: the rim stands 3.5 mm from the plain arm, but the combined tilt of wheel and pin is 3.6 mm as designed and 4.8 mm in the loosest print (assembly_checks.json), and the leaf pushes at radius 23 mm, outside the 11 mm hub, so it tends to tip the wheel that way. A gap of about 5 mm would remove the light rub that print_notes.md and the card now explain. If kept, soften 'held upright it does not touch' in print_notes.md, 'Assembly geometry' item 7.",
+  "experiments/MS+4/cad/print_notes.md, 'Printer compatibility': slice the plate for the CORE One+ and the K3 as well, where a profile is available, so that all target printers have the same evidence.",
+  "experiments/MS+4/cad/print_notes.md, 'Fits', row 'wheel on the pin': name the WHEEL_FREE change in the 'adjustable feature' column instead of only 'works over the whole range'."
+ ],
+ "judged_hash": "39d4a3287c713fad86ca60c67f1a7d05f74e4deea0925bf686454310fff0f844",
+ "confidence": "high"
+}

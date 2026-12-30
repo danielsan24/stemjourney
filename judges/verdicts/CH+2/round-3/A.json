@@ -1,0 +1,19 @@
+{"judge": "A", "item": "CH+2", "round": 3, "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=CH+2 run by this judge: all five parts ok=True with no problems listed; overhang islands 0; total 58.5 g / 1.79 h (volume model), within the 72 g / 3.6 h design target and the 90 g / 5 h hard cap, so no shrink pass is needed.",
+  "Own trimesh check of cad/out: base, lid, sieve_1, sieve_3 and sieve_6 exist as .stl and .3mf, each watertight, one body, z = 0 on the bed, STL and 3MF volumes equal. Largest part 69.0 x 69.0 mm, tallest 24.2 mm (envelope 170 mm).",
+  "Images opened: cad/out/preview/base.png, lid.png, sieve_1.png, sieve_3.png, sieve_6.png. Open side up, flat faces on the bed; the sieve holes show open right through; raised numbers 1, 3, 6 on the sides.",
+  "ch_plus_2.py: foot cone 40.5 deg from vertical; upper sieve bars bridge at most 6 mm; bar layers 2.0 / 1.6 / 1.4 mm high are whole 0.20 mm layers; side walls 1.2 mm, base and lid floors 1.6 mm (check_mesh wall p05 1.18-1.2 mm).",
+  "Fits: one interface, NEST_CLEAR = 0.50 mm on the diameter (free class), a named parameter; 0.20 mm tight and 0.80 mm loose with both parts 0.15 mm off, asserted in assembly_checks(). The cone resting on the rim takes up the play. No bought object goes in a bore, so the +0.15 mm rule and S/M/L variants do not apply; print_notes.md 'Fits' names the fit coupon and says why it is not needed.",
+  "The print_notes.md remedy for a binding foot was tested in memory: with NEST_CLEAR = 0.60 the parts build as one solid each and assembly_checks() pass (0.30 tight, 0.90 loose, cone 41.4 deg).",
+  "A1 mini: native fit; cad/out/bed_180mm (the current name of the a1mini folder, tools/a1mini.py) holds plate_1.3mf (lid and three sieves, 142.7 x 143.4 mm, 4 bodies) and plate_2.3mf (base), both watertight, detection corner free. No brim asked for.",
+  "print_notes.md 'Printer compatibility' names a stock PLA profile for every printer, matching print/compatibility.md. It reports OrcaSlicer results for A1, P2S and A1 mini (54.1 g, 1.81 h on the A1) and says plainly that the Prusa and Creality profiles were not sliced and nothing was printed. This judge did not open release/slicer.json or run a slicer.",
+  "No LW-PLA parts: A5.4 does not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/CH+2/cad/print_notes.md 'Printer compatibility': slice the plate with the Prusa CORE One+ and Creality K3 profiles and record that the 1.0 mm strips of sieve 1 stay open; it is the finest feature and is checked on the Bambu profiles only.",
+  "experiments/CH+2/cad/print_notes.md 'After printing' item 3: for a closed patch in sieve 1 the only remedy is 'print it again'. Add what to change first, e.g. a small first-layer (elephant foot) compensation or a slightly higher nozzle, since the same settings can close the same holes."
+ ],
+ "judged_hash": "fe0e0b6f5ba333b62aed30daa12ce4846c643cd051ef6d8d5e3c556f7136a404",
+ "confidence": "high"}

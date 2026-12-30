@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "MS+4",
+ "round": 3,
+ "score": 3,
+ "evidence": [
+  "Viewed experiments/MS+4/cad/out/preview/wheel.png, experiments/MS+4/cad/out/preview/fork.png and experiments/MS+4/cad/out/preview/pin.png, and every page image dist/preview/MS+4/page-1.png to page-6.png; the figures were also viewed enlarged from the PDF to check small details, but judged at page scale.",
+  "Parts and counts (dist/preview/MS+4/page-1.png, What you need, against the three part previews): wheel x1, fork x1, pin x1, as in spec.md section 8 and parts.json. The wheel has the closed disc, five ribs, hub, ring ramp with one step, arrow, numbers 1 to 9 and curved arrow; the fork has two arms, pads, leaf with nub and stub; the pin has the D-shaped head, split tail and bulge. Nothing is missing or invented.",
+  "Labels (dist/preview/MS+4/page-1.png, dist/preview/MS+4/page-2.png, dist/preview/MS+4/page-3.png): stub, leaf, arrow, fork, pin and split tail point at the real features. On page 3 the finger and thumb press on the two halves across the slit, which is how the tail closes.",
+  "Steps 1 and 2 (dist/preview/MS+4/page-4.png, against experiments/MS+4/cad/out/preview/fork.png and experiments/MS+4/cad/out/preview/pin.png): the fork comes down over the wheel with the leaf arm on the number side and the leaf pressed to its own arm; then the pin goes in through the leaf arm, head outside, and its tail shows behind the plain arm. This order and orientation are possible with the CAD geometry.",
+  "Steps 3, 4, 6, 8 and 9 (dist/preview/MS+4/page-4.png, dist/preview/MS+4/page-5.png): clockwise turn seen from the number side, numbers on the walker's right, click drawn with the arrow about 25 degrees short of down. This matches LEAN0 = 80 and LEAN = 55 in ms_plus_4.py.",
+  "Mismatch in step 7 (dist/preview/MS+4/page-5.png, against step 4 on dist/preview/MS+4/page-4.png and the answer picture on dist/preview/MS+4/page-6.png): the first, dashed strip starts at the right-hand edge of the start tape. In step 4 the arrow stands on the middle of the tape, and on page 6 (and in guesses A and B on page 4) the strips start at the middle of the tape. make_figs.py confirms it: the tape is 20 mm wide and centred on 0, step_7 puts the strip at 10 + D/2, answer() and guess() at D/2.",
+  "Why it matters: one turn is 500 mm and three strips are 477.5 mm, so the 'bit' is only 22.5 mm. Starting at the tape's edge takes away 10 mm; measured between the two facing tape edges only about 2.5 mm is left. The caption ('at the start line') does not say which part of the tape to use, so it does not correct the picture. For ages 6-8 the picture carries the step.",
+  "Score: Q5.2 and Q5.3 are met. Q5.1 is not fully met, because the state drawn in step 7 is not the one the real wheel and page 6 show. This is a judgement call: the strip is paper, not a printed part, but the shift is nearly half of the result to be seen, so it is more than polish. The nearest anchor is Q3.1 (near the right place but not at it; the step can still be done), and the rule 'when unsure, the lower anchor applies' was used.",
+  "Q5.5: design/style/assets.svg holds no drawing of these parts; the figures are generated straight from the CAD by make_figs.py, which meets the purpose of the criterion."
+ ],
+ "blocking_fixes": [
+  "content/MS+4/illustrations/make_figs.py, step_7() (page 5, step 7): start the first, dashed strip at the middle of the start tape, as on page 6: ghost strip at x = D/2 (not 10 + D/2), second strip at x = 1.5*D (not 10 + 1.5*D), and move the pointing finger, the pinching hand and the curved arrow by the same -10 mm; keep the end of the strip visible on top of the tape. Regenerate step-7.svg. In content/MS+4/story.md, step 7, change 'Lay the wheel strip at the start line.' to 'Lay the wheel strip from the middle of the start line.' and 'Go on to the new tape.' to 'Go on to the middle of the new tape.'"
+ ],
+ "non_blocking": [
+  "Page 2, handle figure, upper picture: the arm tape is seen edge-on and reads as a thick black line, while tape is light blue in the lower picture and on page 1. Draw it light blue with an outline.",
+  "Page 2, test-fit figure: the 'numbers' pointer ends on the plain disc beside number 9; end it at the number itself."
+ ],
+ "judged_hash": "60936102e7b7920a7a33a98048a70bb267bbea6905475b09c0522f5b6c9a0d3a",
+ "pages_viewed": [
+  "dist/preview/MS+4/page-1.png",
+  "dist/preview/MS+4/page-2.png",
+  "dist/preview/MS+4/page-3.png",
+  "dist/preview/MS+4/page-4.png",
+  "dist/preview/MS+4/page-5.png",
+  "dist/preview/MS+4/page-6.png"
+ ],
+ "confidence": "med"
+}

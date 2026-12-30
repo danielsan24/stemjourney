@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "MA+5",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Part previews viewed: experiments/MA+5/cad/out/preview/cross.png, slider.png, arm.png, holder.png.",
+  "All six pages viewed at dist/preview/MA+5/page-1.png to page-6.png, then crops of the figures on every page rendered from dist/pdf-a4/MA+5.pdf at 230 dpi to check labels.",
+  "Q5.1: page-1.png 'What you need' shows cross x1, slider x2, arm x1, pencil holder x1, equal to spec.md section 8 and parts.json. cross.png: two crossed grooves, four thin corner webs, V-notches, letters A/A and B/B all drawn. slider.png: long block with cut corners and central bevelled peg, drawn twice. arm.png: hole B, holes 1-2-3, hole with two cut corners at the outer end, all drawn in the right order. holder.png: tube, square with two cut corners, off-centre foot, gable window, all drawn. The bag picture on page-3.png has the same count.",
+  "Q5.1 steps: page-4.png step 2 tags 1 x cross, step 3 2 x slider, step 4 1 x pencil holder, step 5 1 x arm, step 6 1 x pencil; each picture contains exactly those parts plus the earlier ones.",
+  "Q5.2: page-4.png step 2 close-up 'fold in notch' points at the V-notch in the groove floor (cross.png); step 4 'slanted corners' has two leaders on the two cut faces of the key (holder.png), arrow away from the cross, matching the CAD's +x outward side; step 5 'hole 1' and page-5.png step 8 'hole 3' point at the peg in that hole. page-1.png hero leaders for slider A and slider B end on the correct pegs.",
+  "Q5.3: order is feasible: sliders drop in from above, holder stands on the fold, arm drops over the tube and onto the pegs, pencil last. page-5.png step 7 has pencil out and arm off before slider A moves outwards about 2 cm; its block sticks slightly out of the open groove end, as in the CAD (peg at 52 mm, half block 15.5 mm, groove end 60 mm). In step 8 the peg is in hole 3 and slider B stays in hole B.",
+  "Poses while turning: page-1.png hero, page-2.png trial and page-5.png step 9 show slider B displaced to the side opposite the pencil, as the CAD's machine() gives. page-6.png: slider A in the middle with the pencil at the top, slider B in the middle with the pencil at the side, both with hole 3 in use.",
+  "page-2.png test-fit picture: the three arrows go from hole B, hole 1 and the holder hole to the two pegs and the tube. page-3.png: hand on pencil and tube, cross over the arm between the pegs.",
+  "Q5.5: the pictures are projected from the CAD solids (make_figs.py calls cross(), slider(), arm(), holder()), so a CAD change changes them.",
+  "Not a 5 because of one scale slip that a reader would not notice in use: page-5.png step 10, the ruler is drawn shorter than the 30 cm ruler of the parts list."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+5/illustrations/make_figs.py step10() (page 5, step 10): the ruler scale is drawn 25.5 cm long (about 27 cm with its ends) beside an A4 sheet drawn to scale, while page 1 asks for a 30 cm ruler. Draw it 30 cm long at the picture's scale (it then runs past the right edge of the sheet), or show it broken off at the right."
+ ],
+ "judged_hash": "5f5d14a8159787042c18d2437cebf5c80416c3af972605ee4a41422556f49758",
+ "pages_viewed": [
+  "dist/preview/MA+5/page-1.png",
+  "dist/preview/MA+5/page-2.png",
+  "dist/preview/MA+5/page-3.png",
+  "dist/preview/MA+5/page-4.png",
+  "dist/preview/MA+5/page-5.png",
+  "dist/preview/MA+5/page-6.png"
+ ],
+ "confidence": "high"
+}

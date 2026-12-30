@@ -1,0 +1,68 @@
+{
+ "judge": "L",
+ "item": "AC+1",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/AC+1/page-1.png to page-6.png (rendered from dist/pdf-a4/AC+1.pdf) and experiments/AC+1/cad/out/preview/bar.png, handle.png, rack.png (tiled in one sheet).",
+  "L1/L2: nothing is adapted. spec.md section 10 and cad/print_notes.md 'Licence' declare redesign from concept, no outside geometry, text, image or number. So no attribution line or NOTICE.md row is due.",
+  "L3/L11: the one source, CAND-245 (3B Scientific wave machine page), is marked not an allowed licence and cited by URL only in spec.md section 10; the same URL is in research/url_ledger.csv line 264 (read, 200). Based on the declarations and the original CAD; the source page itself was not reopened.",
+  "L4: a search of the text files of experiments/AC+1 and content/AC+1 finds no reference to quarantine/. The three repository-run conditions of L4 were not judged.",
+  "L5: printer makers' names occur only in cad/print_notes.md (compatibility, slicer estimate), mesh and plate check files and the built HOW_TO_PRINT.md; the booklet has only 'A1 mini' in the Print section of the Grown-up check, page 2. No brand in the title, child text, pictures or file names; the drawn roll of tape and scale carry no logo.",
+  "L6: 3B Scientific is a factual citation with URL in spec.md section 10; the A1 mini data in check_mesh.json and plates.json carry their source URL and NOTICE.md has a row for it.",
+  "L7: pages 1 to 6 are own text and pictures; make_figs.py draws them from the project CAD and model.py with tools/cadfig.py; no <image> or data: element in the SVG files, 0 raster images in the PDF. No outside quotation, character or catch-phrase.",
+  "L8: the card has no characters; design/STORY_BIBLE.md section 8 has the table, every row DISTINCT, with dated provenance in 8.1.",
+  "L9: all three parts come from primitives in experiments/AC+1/cad/ac_plus_1.py (build123d, named parameters), the editable source; print_notes.md records Apache-2.0 for them; .3mf and .stl are built from it.",
+  "L10: repository-run item; as far as the inputs show, LICENSE is Apache License 2.0 and NOTICE.md exists and lists third-party items with their licence scope."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "b3e38d03d891a966f42c9adce72d1fdbc93d44c03f10205859d9a872e83dabcb",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

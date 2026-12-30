@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "CH+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/CH+2/cad/out/preview/base.png, lid.png, sieve_1.png, sieve_3.png, sieve_6.png; dist/preview/CH+2/page-1.png to page-6.png (rendered from dist/pdf-a4/CH+2.pdf).",
+  "K5.1 met: the result is seen by eye, not measured. Page 5 has one box per level for each tower and asks how many levels hold just one thing; page 6 shows both opened towers level by level, and page 2 tells the adult 2 levels against 4 and that a few strays are normal. expected.md rates the difference 'clear' (50 points, 6.2 times the assumed eye error). This is a model estimate; nothing was printed or bench-tested.",
+  "K5.2, home materials: beans are counted and must be wider than a pencil, the cap is a drink bottle cap and not a milk bottle cap (page 1), and the adult tries each food on its own sieve the day before (page 2). expected.md: both towers right in 97.3 % of simulated homes, 88.0 % with a big cap, 100.0 % (rounded) after 50 more slides.",
+  "K5.2, own check of the weakest assumption: model.py treats a chia seed as a flat rectangle. I re-ran 1500 simulated homes with an oval seed, which passes a square hole corner to corner more easily: both towers right in 87.9 % instead of 97.1 %, with at least 91 % of the chia still on sieve 1 in 95 % of homes. The effect stays visible.",
+  "K5.2, fit: NEST_CLEAR 0.50 mm on the diameter, 0.20 to 0.80 mm at +/-0.15 mm per part, and the cone rests on the rim, so there is no force or precise fit (print_notes.md 'Fits', assembly_checks in ch_plus_2.py). Page 2 has a test fit and a window check of sieve 1.",
+  "Recovery: pages 5 and 6 cover still mixed or salt left on sieve 1 (same order, quarter turn, 50 more), beans or lentils too low, damp salt, crooked part, crack, no salt on the lid, stiff syringe, water that stays, torn towel; step 6 covers bits stuck in holes. The quarter turn suits the crossed bars, whose upper layer runs front to back when the number faces the child.",
+  "Skill: 50 slides left and right, a hand's width each, one hand on the lid and one on the base, take turns when tired (page 4, steps 4 and 8). No precise technique or rehearsal is needed. For 6-8 the adult handles the mix and opens the tower; the 9-12 water test is written out on page 6.",
+  "K5.3 met: 30 min (6-8) and 45 min (9-12) including 3 min set-up and 3 min clean-up, plus 5 + 5 min the days before (spec.md section 5, pages 1 to 3), under the 45 and 60 min caps of design/GUIDANCE.md.",
+  "What would make it fail: chia seeds small enough, or holes wide enough, for many seeds to pass sieve 1; few and slow slides (5 slides: 1.8 % in the model); small white beans (59.4 %)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+2/story.md, page 5 'If something goes wrong', row 'Beans or lentils one level too low?': name chia seeds too (chia in the base with the salt), e.g. 'Beans, lentils or chia seeds one level too low?'.",
+  "content/CH+2/story.md, page 2 'Try it the day before': 'buy bigger ones' is hard to follow for chia, which is sold in about one size. Add what to do if many chia seeds pass sieve 1, e.g. go on without them, tower B then fills 3 levels.",
+  "content/CH+2/story.md, page 2 'Test the parts': the test fit says what is right but not what to do if a foot binds. Give the slicer setting already in print_notes.md 'Fits' (small negative outer-contour compensation); a plain reprint would bind again.",
+  "experiments/CH+2/model.py fits(): treat the chia seed as an oval as well, so that the quoted 97.3 % is not optimistic for sieve 1."
+ ],
+ "judged_hash": "fe0e0b6f5ba333b62aed30daa12ce4846c643cd051ef6d8d5e3c556f7136a404",
+ "confidence": "med"
+}

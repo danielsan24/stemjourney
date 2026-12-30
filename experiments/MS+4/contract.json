@@ -160,14 +160,14 @@
   {
    "id": "skids",
    "symptom": "the wheel slides instead of turning",
-   "recovery": "press down a little and walk slowly; choose a rougher floor than polished tiles",
+   "recovery": "press down a little, never lean on it, and walk slowly; choose a rougher floor than polished tiles",
    "fix_regex": "(?i)slides instead of turning[\\s\\S]{0,120}press down a little"
   },
   {
    "id": "locked",
    "symptom": "the wheel locks at once",
-   "recovery": "you are pushing it the wrong way: turn round, so the numbers are on your right",
-   "fix_regex": "(?i)locks[\\s\\S]{0,120}numbers are on your right"
+   "recovery": "you are pushing it the wrong way: lift it and turn it round: wheel on your left side, numbers towards you",
+   "fix_regex": "(?i)locks[\\s\\S]{0,120}wheel on your left, numbers towards you"
   },
   {
    "id": "no_click",
@@ -216,6 +216,12 @@
    "symptom": "the wheel rubs on the fork",
    "recovery": "a little is normal: hold the handle straight up from the wheel, not tipped to one side",
    "fix_regex": "(?i)rubs on the fork[\\s\\S]{0,140}not tipped to one side"
+  },
+  {
+   "id": "arrow_hidden",
+   "symptom": "you can't see the arrow",
+   "recovery": "hold the wheel on your left side, or the grown-up says stop",
+   "fix_regex": "(?i)can.t see the arrow[\\s\\S]{0,40}on your left side, or the grown-up says stop"
   }
  ],
  "required_lines": [
@@ -250,7 +256,7 @@
   {
    "id": "settings",
    "page": 2,
-   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. Leave all three parts as they lie in the download.",
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim at first. Leave all three parts as they lie in the download.",
    "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,120}no supports",
    "why": "A, K"
   },
@@ -285,7 +291,7 @@
   {
    "id": "make_strip",
    "page": 2,
-   "text": "Cut the wheel strip: a strip of paper exactly as long as the wheel is tall (about 16 cm). Only the grown-up uses the scissors; put them away before the child joins.",
+   "text": "Cut the wheel strip: a strip of paper exactly as long as the wheel is tall (about 16 cm). Only the grown-up uses the scissors; put them away before the child joins. For the exact length, lay the wheel flat on the paper and mark both sides at its widest. For the exact length, lay the wheel flat on the paper and mark both sides at its widest.",
    "regex": "(?i)exactly as long as the wheel is tall[\\s\\S]{0,60}only the grown-up uses the scissors; put them away before the child joins",
    "why": "F14, K"
   },
@@ -460,8 +466,8 @@
   {
    "id": "count_without_sound",
    "page": 5,
-   "text": "Hard to hear? Count each time the big arrow points down.",
-   "regex": "(?i)hard to hear\\?\\**\\s*count each time the big arrow points down",
+   "text": "Hard to hear? Count each time the big arrow comes round to point down; the start does not count.",
+   "regex": "(?i)hard to hear\\?\\**\\s*count each time the big arrow comes round to point down; the start does not count",
    "why": "R"
   },
   {
@@ -470,6 +476,41 @@
    "text": "If it doesn't work",
    "regex": "(?i)if it doesn.t work",
    "why": "K"
+  },
+  {
+   "id": "wheel_lifts",
+   "page": 2,
+   "text": "Does the wheel's edge lift from the plate, or is the wheel bent? Stop. Wash and dry the plate, and print the wheel again, alone. It still lifts? Switch on a brim, and peel it off cleanly.",
+   "regex": "(?i)edge lift from the plate, or is the wheel bent[\\s\\S]{0,160}switch on a brim, and peel it off cleanly",
+   "why": "K r3"
+  },
+  {
+   "id": "holding_side_adult",
+   "page": 3,
+   "text": "The child holds the handle on the left side, so the arrow and the numbers face the child.",
+   "regex": "(?i)holds the handle on the left side, so the arrow and the numbers face the child",
+   "why": "K r3"
+  },
+  {
+   "id": "holding_side_step",
+   "page": 5,
+   "text": "Hold the handle on your left side. Then you can see the arrow.",
+   "regex": "(?i)hold the handle on your left side\\. then you can see the arrow",
+   "why": "K r3"
+  },
+  {
+   "id": "arrow_hidden",
+   "page": 5,
+   "text": "You can't see the arrow? Hold the wheel on your left side, or the grown-up says stop.",
+   "regex": "(?i)can.t see the arrow[\\s\\S]{0,40}or the grown-up says stop",
+   "why": "K r3"
+  },
+  {
+   "id": "strip_from_middle",
+   "page": 5,
+   "text": "Lay the wheel strip from the middle of the start line. ... Go on to the middle of the new tape.",
+   "regex": "(?i)from the middle of the start line[\\s\\S]{0,120}middle of the new tape",
+   "why": "Q r3"
   }
  ],
  "choice_sets": [

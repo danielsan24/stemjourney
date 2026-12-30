@@ -97,7 +97,7 @@ The prepared spec took the pencil sizes of MA-1. Checked against `experiments/MA
 | arm ×1 | 147 × 22 × 4 | holes B, 1, 2, 3 and one for the pencil holder |
 | pencil holder ×1 (file `holder`) | 20 × 31 × 44 | stands on the paper and keeps the pencil upright |
 
-**Needed, from home:** 2 sheets of paper, A4 or Letter; 1 ordinary pencil, 10 to 18 cm long, sharpened (7.0 to 8.5 mm across: a thick one does not fit); sticky tape; a ruler of 30 cm; a firm, flat table with 60 x 60 cm free.
+**Needed, from home:** 3 sheets of paper, A4 or Letter (one is for the grown-up's trial); 1 ordinary pencil, 10 to 18 cm long, sharpened (7.0 to 8.5 mm across: a thick one does not fit); sticky tape; a ruler of 30 cm; a firm, flat table with 60 x 60 cm free.
 **Nice to have:** a coloured pencil as thick as an ordinary one, for the second oval.
 **Bought:** nothing.
 

@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "CH+4",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: all page PNGs dist/preview/CH+4/page-1.png to page-6.png, and all part renders experiments/CH+4/cad/out/preview/hydrogen.png, experiments/CH+4/cad/out/preview/oxygen_water.png, experiments/CH+4/cad/out/preview/oxygen_double.png, experiments/CH+4/cad/out/preview/carbon_four.png, experiments/CH+4/cad/out/preview/carbon_double.png, experiments/CH+4/cad/out/preview/peg.png, experiments/CH+4/cad/out/preview/link.png; also enlarged crops of the figures from dist/pdf-a4/CH+4.pdf. Judged at page scale, the crops only to check details.",
+  "Q5.1 counts: page-1.png parts box shows hydrogen ball x4, water oxygen x1, slot oxygen x2, slot carbon x1, four-hole carbon x1, peg x4, link x2 = 15 pieces, drawn in those numbers; equal to parts.json and spec section 8. Step chips on page-4.png and page-5.png agree: 2 H + 2 pegs, 1 water oxygen, 2 slot oxygen + 2 links, 1 slot carbon, 4 H + 4 pegs + 1 four-hole carbon (the water pieces are freed in step 8).",
+  "Q5.1 shape: page-1.png against hydrogen.png and oxygen_water.png (square hole on its corner, engraved letter), oxygen_double.png and carbon_double.png (flat slot), carbon_four.png (square holes, C on the sides), peg.png (narrow slit at both ends, bumps at the tips), link.png (H shape, two bars, web in the middle). Silhouettes and proportions match; make_figs.py projects the CAD solids. Pegs and links differ by shape, not only by colour.",
+  "Q5.2: page-2.png 'last bit of slit' points at the slit end just above the ball; the peg seated 11 of 12 mm of its slit agrees with DEEP and SLIT_L. page-3.png 'two halves' and 'bars' leaders end on the two peg halves and the two link bars (peg.png, link.png). page-4.png step 4 'corner on O' ends on the letter; page-5.png step 5 'link in its slot' shows the flat link in the flat slot of oxygen_double.png.",
+  "Q5.3: page-4.png steps 1-3: hydrogen stands on its small flat, hole up; the peg goes straight down; the oxygen comes down hole first. Laid down, the flat end of H lies away from the O and the H reads along the peg, as in the CAD pose; the 'sideways' panel is the same ball rolled about the peg. Steps 4 and 7 on page-4.png and page-5.png show the paper from above and the link edge-on, as the upright slot demands.",
+  "Q5.3: page-5.png step 9: carbon upside down with its foot flat on top, two hydrogens on, the third hole over a peg, the fourth hole to the front, one hydrogen waiting: a possible state with tetrahedral holes. Step 10 shows all four hydrogens. Step 8 frees two hydrogens and two pegs before step 9 needs four.",
+  "page-6.png: water 104.5 degrees with the second H about 1 cm outside the paper (11.8 mm in the CAD), carbon dioxide in line, methane on three hydrogens with a fourth on top; agrees with assembly_checks.json. Clouds and hands hide only the answer before page 6; no non-existent part is drawn. The guess and science drawings are schematic and do not stand for printed parts.",
+  "Not a 5: small polish only, see non_blocking. The hidden second hole is not a Q3.1 fault: the view is a true one, the text of steps 2 and 6 names the other hole or slot, the child holds the ball, and showing both holes on page 1 would give the answer away."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+4/illustrations/make_figs.py step4() (page 4, step 4): the 'edge over H' leader ends on the paper's edge left of the H ball; end it where the edge crosses the letter H (x = -47 instead of -66).",
+  "content/CH+4/story.md page 1, note beside the parts picture: only one hole of the water oxygen and one slot of the slot carbon can be seen; add 'You see only one hole or slot of the water oxygen and the slot carbon; each has a second one.' (it does not give the angle away).",
+  "content/CH+4/illustrations/make_figs.py step8() (page 5, step 8): the square hole of the pulled-off hydrogen is edge-on and cannot be seen; turn the ball a few degrees so that the mouth of the hole shows opposite the peg."
+ ],
+ "judged_hash": "34096215dc0f69525f4347c1e2a0315309135714055c2a59a34b1ad5e572f64f",
+ "pages_viewed": [
+  "dist/preview/CH+4/page-1.png",
+  "dist/preview/CH+4/page-2.png",
+  "dist/preview/CH+4/page-3.png",
+  "dist/preview/CH+4/page-4.png",
+  "dist/preview/CH+4/page-5.png",
+  "dist/preview/CH+4/page-6.png"
+ ],
+ "confidence": "high"
+}

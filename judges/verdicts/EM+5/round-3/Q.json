@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "EM+5",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/EM+5/cad/out/preview/pad_frame.png, experiments/EM+5/cad/out/preview/plate.png, and dist/preview/EM+5/page-1.png, dist/preview/EM+5/page-2.png, dist/preview/EM+5/page-3.png, dist/preview/EM+5/page-4.png, dist/preview/EM+5/page-5.png, dist/preview/EM+5/page-6.png. Also viewed enlarged crops of the figures on pages 2, 4, 5 and 6; scored at page scale.",
+  "Q5.1 count and shape: page-1.png parts box shows pad frame x1 and plate x1, as in spec.md section 8 and parts.json. The frame matches pad_frame.png (4 x 4 open cells, 3 + 3 ribs, round corners, slightly oblong). The plate matches plate.png (thin disc, cone at the stem foot, long stem, cone under a round knob), same proportions. No invented or missing printed part.",
+  "Q5.2 callouts: page-1.png knob, stem, plate and pad frame leaders end on those features; page-2.png 'felt pen line' ends on the line, 'tape' on the tape in the close-up; page-4.png step 2 'underside' ends on the flat foil face; page-5.png step 6 'only the knob' ends on the knob; page-5.png step 7 'two fingers' measures the gap from strip to rim.",
+  "Page-2.png: the frame lies with its 10 cm short side along the bottle axis, matching the 100 mm side. The tape figure shows both short sides taped and a long-side tape coming down; the section shows tape over the sheet, down the 5 mm side and under the rim, as the CAD allows (1.5 mm left to fold under).",
+  "Q5.3 order: page-4.png steps 1 and 2 (plate disc down on foil, foil folded to the stem cone, then turned knob down) are possible with a one-piece plate. The wrapped disc (80 mm) fits between the tapes on the 110 x 100 mm pad in page-5.png step 9. Steps 3 to 5, 7, 8 and 9 each show their action and state; step 9 splits touch, finger away and lift.",
+  "Orientation and scale of plate and pad stay the same in page-1.png hero, page-5.png guesses and steps 6 to 9, and page-6.png; no mirrored part. Page-6.png science strip is a clear cross-section: plastic disc and stem inside foil, on the charged sheet.",
+  "Q5.5: the figures are drawn by content/EM+5/illustrations/make_figs.py directly from the CAD solids in em_plus_5.py, so a CAD change changes the figures; the parts are not in design/style/assets.svg.",
+  "Not a 5 because of the two small polish items in non_blocking; neither misleads about a part or an order."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+5/illustrations/answer.svg (page 6): the label 'touched, then lifted' covers the front rim of the plate, and 'just lifted' touches the lower end of the strip. Move both labels to clear space, or make the panels a little taller.",
+  "content/EM+5/illustrations/step-6.svg (page 5): the text names three actions (touch the foil in the air, put the plate on the pad, lift) but the picture shows only the lift; the touch in the air is first drawn in step 8. Add a small inset of the touch in the air, or 'see picture 8' in the step 6 text."
+ ],
+ "judged_hash": "89e4af624ba886391a4d3a0636a380a9b53d5df288f4d1ddeb9ef38ea9095190",
+ "pages_viewed": [
+  "dist/preview/EM+5/page-1.png",
+  "dist/preview/EM+5/page-2.png",
+  "dist/preview/EM+5/page-3.png",
+  "dist/preview/EM+5/page-4.png",
+  "dist/preview/EM+5/page-5.png",
+  "dist/preview/EM+5/page-6.png"
+ ],
+ "confidence": "high"
+}

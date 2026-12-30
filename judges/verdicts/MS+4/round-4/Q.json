@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "MS+4",
+ "round": 4,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MS+4/cad/out/preview/wheel.png, experiments/MS+4/cad/out/preview/fork.png, experiments/MS+4/cad/out/preview/pin.png, dist/preview/MS+4/page-1.png to page-6.png, plus enlarged crops of the page 2, 3, 4 and 5 figures made from dist/pdf-a4/MS+4.pdf. No other verdict was read.",
+  "Q5.1 parts and counts: page-1.png 'What you need' shows wheel x1, fork x1, pin x1, as spec.md section 8 and parts.json. Against experiments/MS+4/cad/out/preview/wheel.png: closed disc, five ribs, hub, ring ramp with one step, arrow, numbers 1 to 9, curved arrow. Against experiments/MS+4/cad/out/preview/fork.png: two arms, pads with holes, leaf with nub nearer one arm, bevelled spigot. Against experiments/MS+4/cad/out/preview/pin.png: D-shaped head, split tail, bulge. Proportions agree. The chips '1 x wheel', '1 x fork' (step 1) and '1 x pin' (step 2) on page-4.png are right.",
+  "Q5.2 labels: page-1.png stub, leaf, arrow; page-2.png adult-fit stub, leaf, pin, numbers (ring round the 2); page-2.png adult-handle tape on both arms, 10 cm over, tape all round, soft end; page-3.png split tail; page-4.png leaf and start line: each leader ends on the real feature.",
+  "Q5.3 orientation and order: page-4.png step 1 has the number side towards the leaf arm, the leaf pressed to its own arm, and the fork coming over the rim before the pin; this is the only order the hub, pads and nub allow. Step 2: the pin goes in from the leaf arm, and the inset shows the split tail behind the plain arm, as in pin_in_fork(). No part is mirrored.",
+  "page-5.png step 6: at the click the arrow is still short of straight down, on the forward side, which is right for a wheel rolling to the right with LEAN0 80 and lean 55 degrees; then it points down over the tape. page-6.png: three strips and a bit between the tape middles (3 x 159 mm and 23 mm of 500 mm), and half of the edge laid down after half a turn.",
+  "page-3.png clean-up: finger and thumb press on the two halves of the tail, across the slit, which is the direction that closes it.",
+  "Q5.5: make_figs.py draws the wheel, fork and pin from the CAD solids and the CAD poses, so the pictures follow a CAD change; the card uses no hand-drawn part symbol.",
+  "Not a 5: small polish remains in steps 2 and 3 (non_blocking); each step can still be done from its picture."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+4/illustrations/make_figs.py step_3 (page 4, step 3): 'Click!' stands beside a wheel whose arrow already points straight down, while the click comes about 2 to 5 cm of rolling earlier. Put the word at the start of the turning arrow, or add a small pale arrow at the click position.",
+  "content/MS+4/illustrations/make_figs.py step_2 (page 4, step 2): only one of the child's two holding hands is drawn, although the text says 'Keep holding the wheel'. Show the second hand at the rear edge if it fits beside the grown-up's hand."
+ ],
+ "judged_hash": "39d4a3287c713fad86ca60c67f1a7d05f74e4deea0925bf686454310fff0f844",
+ "pages_viewed": [
+  "dist/preview/MS+4/page-1.png",
+  "dist/preview/MS+4/page-2.png",
+  "dist/preview/MS+4/page-3.png",
+  "dist/preview/MS+4/page-4.png",
+  "dist/preview/MS+4/page-5.png",
+  "dist/preview/MS+4/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "CH+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/CH+2/cad/out/preview/base.png, experiments/CH+2/cad/out/preview/sieve_6.png, experiments/CH+2/cad/out/preview/sieve_3.png, experiments/CH+2/cad/out/preview/sieve_1.png, experiments/CH+2/cad/out/preview/lid.png and dist/preview/CH+2/page-1.png to dist/preview/CH+2/page-6.png; the figures on pages 1 to 6 were also viewed cropped at 230 dpi from dist/pdf-a4/CH+2.pdf.",
+  "Count: dist/preview/CH+2/page-1.png lists and draws base, sieve 6, sieve 3, sieve 1 and lid, x1 each, the same as spec.md section 8 and parts.json (qty 1 each). Step 2 on dist/preview/CH+2/page-4.png has the chips '1 x base' and '3 x sieve', step 3 '1 x lid'. No part is invented or missing.",
+  "Shape: dist/preview/CH+2/page-1.png 'What you need' against the five renders: plain open base, sieves with the narrower foot, inside cone, two crossed layers of bars and the raised number on the front, lid with its ring standing inside a wider flange. All match, with the same proportions; the three floors differ as in sieve_6.png, sieve_3.png and sieve_1.png.",
+  "dist/preview/CH+2/page-4.png step 1: the round close-up of sieve 1 shows square holes slightly narrower than the bars, as in sieve_1.png (1.0 mm hole, 1.2 mm bar). The black 'one hole, real size' squares measure about 6, 3 and 1 mm on the A4 page, as in HOLES in ch_plus_2.py.",
+  "Order: tower A (base, 6, 3, 1) and tower B (base, 1, 3, 6) are the same in the hero, guesses, steps 2 to 5 and 7 to 9, and the record boxes (dist/preview/CH+2/page-1.png, dist/preview/CH+2/page-4.png, dist/preview/CH+2/page-5.png). assembly_checks.json poses both towers without overlap, and all three sieves are the same outside, so either order can be built.",
+  "Orientation: the lid is smooth side up with the ring down on the tower (dist/preview/CH+2/page-2.png, dist/preview/CH+2/page-4.png step 3) and ring up as a dish on dist/preview/CH+2/page-3.png, dist/preview/CH+2/page-5.png and dist/preview/CH+2/page-6.png, as in lid.png. Print-bed orientation is not confused with assembly.",
+  "dist/preview/CH+2/page-2.png: the cut-open close-up shows the foot of sieve 3 inside the rim of sieve 6 with the cone resting on it; 'foot sits inside' points at the foot (NEST_DEEP, CONE_H in ch_plus_2.py). Sieve 1 against the window shows open holes and hides none of its features.",
+  "dist/preview/CH+2/page-5.png: step 5 lifts sieve 1 straight up while the other hand holds the part below; step 6 turns the open side of sieve 1 to the bowl; step 7 lowers sieve 6 on sieve 3; step 9 mirrors step 5 with tower B. All are possible with these parts.",
+  "dist/preview/CH+2/page-6.png: the opened levels carry the right numbers in the right order for A and B; the cut sieve 6 has hatched bars narrower than the gaps, and the bean spans one gap; the paper towel lies in sieve 1 on the base; five drops (four on the lid, one falling) match the text.",
+  "Minor, dist/preview/CH+2/page-4.png step 4 and dist/preview/CH+2/page-5.png step 8: the lower hand lies on the base, but its thumb and top finger reach over the lowest sieve. The text says 'one hand on the base' and the hold still reads correctly.",
+  "Card rules applied (JUDGES.md 'Cards'). design/style/assets.svg has no CH+2 symbols; make_figs.py draws the parts directly from the build123d functions in ch_plus_2.py, so the aim of Q5.5 (a CAD change changes the picture) is met."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+2/illustrations/make_figs.py, grip() (step-4.svg page 4, step-8.svg page 5): move the lower hand down a few millimetres, or make it smaller, so that thumb and fingers lie on the red base only.",
+  "content/CH+2/illustrations/make_figs.py, parts() (parts.svg, page 1): sieve 1 looks ribbed, not holed, at this angle; add a small top-view close-up like the one in step 1.",
+  "content/CH+2/illustrations/make_figs.py, step7() (step-7.svg, page 5): the text also puts in the mix and the lid, the picture shows only the stacking; a small inset of mix and lid would complete it."
+ ],
+ "judged_hash": "fe0e0b6f5ba333b62aed30daa12ce4846c643cd051ef6d8d5e3c556f7136a404",
+ "pages_viewed": [
+  "dist/preview/CH+2/page-1.png",
+  "dist/preview/CH+2/page-2.png",
+  "dist/preview/CH+2/page-3.png",
+  "dist/preview/CH+2/page-4.png",
+  "dist/preview/CH+2/page-5.png",
+  "dist/preview/CH+2/page-6.png"
+ ],
+ "confidence": "high"
+}

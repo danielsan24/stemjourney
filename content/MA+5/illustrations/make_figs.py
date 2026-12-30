@@ -115,6 +115,23 @@ def view(pic, sc, w=1.0, v=VIEW, **k):
     return fr
 
 
+def white_rim(pic, fr, item, w=0.75, under=None):
+    """a white rim round the visible part of one item, so that it stands clear of a dark part in greyscale.
+    under: the item is an old place, now partly under that other item: it is made paler and dashed, and gets no rim across the other one"""
+    import shapely
+    def seen(it):
+        k = next(i for i, q in enumerate(fr.P.scene.items) if q is it)
+        return shapely.unary_union([shapely.buffer(f["v"], 0.03) for f in fr._see() if f["item"] == k])
+    g = seen(item)
+    if under is not None:
+        g = shapely.difference(g, shapely.buffer(seen(under), 0.6 / fr.s))
+        g = shapely.MultiPolygon([q for q in getattr(g, "geoms", [g]) if q.area * fr.s ** 2 > 0.6])
+        pic.over.append(f'<path d="{fr.d(g)}" fill="{C.PAPER}" fill-opacity="0.6" stroke="{C.INK}" stroke-width="0.4" stroke-dasharray="1.2 0.8" fill-rule="evenodd"/>')
+        return
+    ring = shapely.difference(shapely.buffer(g, (w + 0.2) / fr.s), shapely.buffer(g, 0.2 / fr.s))
+    pic.over.append(f'<path d="{fr.d(ring)}" fill="{C.PAPER}" fill-rule="evenodd"/>')
+
+
 def close_up(pic, fr, at, half, centre, r, **k):
     z = pic.zoom(fr, at, half, centre, r, **k)
     pic.over.append(C._clipped(drawn(z, 1.4), f'<circle cx="{centre[0]}" cy="{centre[1]}" r="{r - 0.35}"/>'))
@@ -202,7 +219,7 @@ def adult_fit():
     o = machine(sc, "1", 0, arm=False)
     sc.items = [i for i in sc.items if i.name != "strip"]
     sc.put("arm", at=(0, 0, 84))
-    pic = C.Picture("adult-fit", "The test fit: the arm goes straight down over the pegs of both sliders and over the pencil holder.", size=(82, 50), page=2, kind="inset", state=ALL,
+    pic = C.Picture("adult-fit", "The test fit: the arm goes straight down over the pegs of both sliders and over the pencil holder.", size=(82, 45), page=2, kind="inset", state=ALL,
                     shows_answer=False, hides="nothing: no paper, no oval")
     fr = pic.scene(sc, (32, 14), room=(1, 1, 1, 1))
     for x, z, n in ((0, 18, "slider.peg B"), (32, 18, "slider.peg A"), (122, 44, "holder.tube")):
@@ -254,11 +271,11 @@ def adult_eyes():
     sc = C.Scene(P)
     ground(sc)
     o = machine(sc, "1", 0, pen="1")
-    pic = C.Picture("adult-eyes", "The pencil stands upright. An eye beside it, well away, has a tick. An eye right above it has a cross.", size=(82, 54), page=3, kind="inset", state=ALL,
+    pic = C.Picture("adult-eyes", "The pencil stands upright. An eye beside it, well away, has a tick. An eye right above it has a cross.", size=(82, 46), page=3, kind="inset", state=ALL,
                     shows_answer=False, hides="empty paper")
-    fr = view(pic, sc, v=(16, 10), crop=((52, 0, 88), 132))
+    fr = view(pic, sc, v=(16, 10), crop=((52, 0, 86), 154))
     x, y = fr.w((*o["p"], 150))
-    pic.add(C.eye(x, y, 1.5), C.cross(x + 11, y, 7), C.eye(20, 24, 1.5), C.tick(31, 23.5, 7))
+    pic.add(C.eye(x, y, 1.5), C.cross(x + 11, y, 7), C.eye(20, 21, 1.5), C.tick(31, 20.5, 7))
     return pic
 
 
@@ -389,17 +406,20 @@ def step7():
     sc = C.Scene(P)
     ground(sc, [("1", 0, 360, GRAPHITE)])
     o = machine(sc, "3", arm=False)
-    sc.put("slider", at=(PB - PA["1"], 0, N["floor"]), ghost=True)
+    old = sc.put("slider", at=(PB - PA["1"], 0, N["floor"]), ghost=True)
     arm = sc.put("arm", at=(-30, 82, 0.1), rz=0)
     pencil(sc, (28, -76, 3.8), "1", tilt=[("y", 90), ("z", 8)])
-    pic = C.Picture("step-7", "The arm is off and lies behind the machine. The pencil is out. Slider A has moved about 2 cm outwards in its groove; its old place is dashed. Slider B stays in the middle.", size=S,
+    pic = C.Picture("step-7", "The arm is off and lies behind the machine. The pencil is out. Slider A has moved about 2 cm outwards in its groove; its old place is dashed. A white rim sets slider A off from the groove. Slider B stays in the middle.", size=S,
                     page=5, kind="try", step=7, state=ALL, new=[], no_new_parts_reason="slider A moves", shows_answer=False, hides="the first oval only")
     fr = view(pic, sc, crop=((36, 11, 0), 156))
+    white_rim(pic, fr, old, under=o["a"])
+    white_rim(pic, fr, o["a"])
     a = o["a"].pt((0, 0, 16))
     pic.arrow(fr, (a[0] - 20, 0, 27), (a[0], 0, 27), "slider A (about 2 cm outwards)", w=1.2, hs=3.4)
     x, y = fr.w((a[0], 0, 27))
     pic.add(C.boxed(x + 15.5, y - 5, "about 2 cm"))
     pic.pointer(fr, 16.5, 37.6, "slider B stays", o["b"].pt((-11, 0, 8)))
+    pic.pointer(fr, 55, 31.6, "slider A", o["a"].pt((10, 0, 8)))
     return pic
 
 
@@ -446,14 +466,14 @@ def flat_sheet(pic, ovals, x0, y0, s, folds=True):
 
 
 def step10():
-    pic = C.Picture("step-10", "Only the first oval is shown, from above, the machine gone. A ruler lies along the left-to-right fold: its 0 is on the middle of the line. An arrow along the other fold shows the height.", size=S,
+    pic = C.Picture("step-10", "Only the first oval is shown, from above, the machine gone. A 30 cm ruler lies along the left-to-right fold: its 0 is on the middle of the line, its other end runs past the sheet. An arrow along the other fold shows the height.", size=S,
                     page=5, kind="try", step=10, state=[], omitted=[], new=[], no_new_parts_reason="only the paper and a ruler", shows_answer=False, hides="the second oval and every number")
-    s = 0.188
-    f = flat_sheet(pic, [("1", GRAPHITE)], 29, 1.4, s)
+    s = 0.172                                  # a 30 cm ruler, to scale with the A4 sheet, runs past the sheet's right edge
+    f = flat_sheet(pic, [("1", GRAPHITE)], 28.6, 3.2, s)
     a, b = f(0, PA["1"]), f(0, -PA["1"])
     pic.add(span(*a, *b))
     x, y = f(-PB, 0)
-    pic.add(C.ruler(x, y, 25.5, s, 6.2, numbers=False))
+    pic.add(C.ruler(x, y, 30, s, 6.2, numbers=False))
     pic.add(C.label(a[0] + 2.4, a[1] + 11, "height?", anchor="start"), C.label(f(-55, 0)[0], y - 1.8, "width?"))
     pic.add(C.text(14.4, 6.6, "only the first"), C.text(14.4, 11.4, "oval is shown"))
     # close-up: 0 of the ruler on the middle of the line
@@ -472,9 +492,9 @@ def step10():
 # ---------------------------------------------------------------- page 6
 def answer():
     pic = C.Picture("answer", "Both ovals on the sheet, from above. They touch at the left and at the right: both are about 24 cm wide. The first is about 18 cm high, the second about 14 cm.",
-                    size=(80, 45), page=6, kind="science", state=[], shows_answer=True)
+                    size=(64, 45), page=6, kind="science", state=[], shows_answer=True)
     s = 0.2
-    f = flat_sheet(pic, [("1", GRAPHITE), ("3", PURPLE)], 10.3, 1.5, s)
+    f = flat_sheet(pic, [("1", GRAPHITE), ("3", PURPLE)], 2.3, 1.5, s)
     for hole, x, col, anchor in (("1", -24, GRAPHITE, "end"), ("3", -8, PURPLE, "start")):
         q = math.sqrt(1 - (x / PB) ** 2) * PA[hole] - 1.6
         a, b = f(x, q), f(x, -q)
@@ -493,17 +513,17 @@ def science(which):
     o = machine(sc, "3", t, pen="2")
     sc.items = [i for i in sc.items if i.name != "strip"]
     pic = C.Picture("science-" + which, ("Pencil at the top: slider A is exactly in the middle of the cross. " if top else "Pencil at the far right: slider B is exactly in the middle of the cross. ")
-                    + "An arrow runs from the middle to the pencil: half the " + ("height." if top else "width."), size=(83, 30), page=6, kind="science", state=ALL, shows_answer=True)
-    fr = view(pic, sc, v=(90, 0), crop=((0, 2, 0), 242))
+                    + "An arrow runs from the middle to the pencil: half the " + ("height." if top else "width."), size=(83, 28), page=6, kind="science", state=ALL, shows_answer=True)
+    fr = view(pic, sc, v=(90, 0), crop=((0, 2, 0), 259))
     c, p = fr.w((0, 0, 30)), fr.w((*o["p"], 30))
     dx, dy = (4.2, 0) if top else (0, 4.2)
     pic.add(span(c[0] + dx, c[1] + dy, p[0] + dx, p[1] + dy))
     if top:
         pic.add(C.label(c[0] + 6.4, 7.4, "half the", anchor="start"), C.label(c[0] + 6.4, 12, "height", anchor="start"))
-        pic.pointer(fr, 12, 25.5, "slider A", (-13, 0, N["floor"] + N["blk"]))
+        pic.pointer(fr, 12, 23.5, "slider A", (-13, 0, N["floor"] + N["blk"]))
     else:
         pic.add(C.label(c[0] + 14, c[1] + 9.4, "half the width"))
-        pic.pointer(fr, 12, 25.5, "slider B", (0, -13, N["floor"] + N["blk"]))
+        pic.pointer(fr, 12, 23.5, "slider B", (0, -13, N["floor"] + N["blk"]))
     return pic
 
 

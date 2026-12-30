@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "MS+4",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Built with make cad: experiments/MS+4/cad/out/ holds .stl and .3mf for wheel, fork and pin. make cad-check: all three ok=True, watertight, one body, problems []; bridges in the fork 3.1 mm; no overhang islands. A separate trimesh read of all six meshes agrees (watertight, 1 body, only down faces are the 11.5 mm bore roofs and the ramp's 0.2 mm facets).",
+  "Caps: 71.7 g / 2.16 h (volume model), light tier, under 72 g / 3.6 h; spec.md section 8 records the shrink pass 74.5 to 71.7 g. Largest part 159.1 mm, under the 170 mm envelope. print_notes.md also quotes a slicer estimate of 61.2 g / 1.84 h from release/slicer.json; that file is not an input of judge A, so the figure was not confirmed here.",
+  "Walls: wheel edge 2.0, ribs 2.4, arms 4.0, leaf 1.9, over the bores 2.5 mm; disc 1.2 mm. parts.json marks the wheel load_path true; print_notes.md 'Mesh checks' gives a credible reason (load runs hub, ribs, edge; the disc only closes the gaps).",
+  "Fits in ms_plus_4.py are named parameters (PIN_D, WHEEL_FREE 0.45, ARM_FREE 0.40, BULGE, SPLIT_W, SPLIT_L, PLAY_AX, PRE), checked at +/-0.15 mm by assembly_checks(): pin play 0.25 to 0.60 mm, bulge overlap 0.425 to 0.575 mm, tail strain at most 1.33 %. Split tail, sprung leaf and card rolled to size are the adjustable features; no bought object goes in a bore. The week 1 coupon is named and its non-use explained.",
+  "print_notes.md 'Assembly geometry' item 7: with both plays added the rim wobbles 3.6 mm nominal and 4.8 mm loosest against a 3.5 mm gap, so a tipped wheel can rub lightly. It is disclosed and the leaf keeps its travel in every case.",
+  "Printers: print_notes.md names the stock PLA profile for all five printers, each with a bed and profile source in print/compatibility.md; it says plainly which were sliced (A1, P2S, A1 mini), which not (CORE One+, K3), and that nothing was printed. No LW-PLA, so A5.4 does not apply.",
+  "A1 mini: native fit, cad/out/bed_180mm/ has 2 plates (wheel + pin, fork) with .3mf and plates.json; margin 10.4 mm per side. The fallback 5 mm brim gives 169.3 mm and is sent to a plate of its own.",
+  "Images viewed: experiments/MS+4/cad/out/preview/wheel.png, fork.png, pin.png: flat faces on the bed, orientation as in the notes."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+4/cad/ms_plus_4.py, FLAT_GAP and LEAF_OVER_RIM: 3.5 mm is less than the combined wobble (3.6 nominal, 4.8 loosest); a longer hub or tighter play would remove the light rub.",
+  "experiments/MS+4/cad/print_notes.md, 'Fits', row 'wheel between the pads': the 1.0 mm axial play is labelled class 'free', but that class is +0.35/+0.50 mm; call it 'axial play, outside the fit classes'.",
+  "experiments/MS+4/cad/print_notes.md, 'Fits': the wheel bore has no adjustable feature of its own ('works over the whole range'); one line saying which parameter to change (WHEEL_FREE) for a printer outside +/-0.15 mm would help."
+ ],
+ "judged_hash": "60936102e7b7920a7a33a98048a70bb267bbea6905475b09c0522f5b6c9a0d3a",
+ "confidence": "high"
+}

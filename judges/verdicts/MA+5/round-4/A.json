@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MA+5",
+ "round": 4,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check run on the current files: cross x1, slider x2, arm x1, holder x1 all ok=True. Independent trimesh reading of cad/out/*.stl and *.3mf: every file watertight, one body, same size and volume in both formats, 0 mm2 of overhang beyond 45 degrees above the bed. No bridges in cad/check_mesh.json. print_notes.md table gives filament, orientation, layer, infill, grams and hours per part.",
+  "Images viewed: cad/out/preview/cross.png, slider.png, arm.png, holder.png. Shapes agree with the declared orientations (grooves up, peg up, letters up, holder on its foot with a gable window).",
+  "A5.3 caps: largest part 147 x 22 x 4 mm (envelope 170); 41.8 g and 1.32 h by the volume model, 39.5 g and 1.71 h quoted as a slicer estimate in print_notes.md 'Estimates'; tier light, no shrink pass needed (spec section 7 and front matter say 40 g, 1.7 h).",
+  "Walls: cross webs 1.6 mm, floor 2.0 mm; arm lands 3.6 and 4.2 mm; holder 2.25 mm round the bore and 1.6 mm at the inner foot. The checker's cross wall p05 1.28 mm was checked by an opposed-face ray test: 1st percentile 1.60 mm; readings below 1.6 mm sit only at the cut letters, not in a structural wall.",
+  "A5.2 fits: all named parameters (ma_plus_5.py GROOVE_W, PEG_HOLE, KEY_FREE; model.py GROOVE_FREE, PEG_FREE, PENCIL_FREE, BORE). Three printed fits have 0.40 mm play, in the free class, 0.25 to 0.55 mm at +/-0.15 mm, asserted in assembly_checks(). Pencil bore 8.7 = 8.2 + 0.35 + 0.15. print_notes.md 'Fits' gives tape shims, a paper sleeve and a compensation reprint for each; the Week 1 coupon is mentioned, with the honest note that it does not measure pencils.",
+  "At the top of the stated pencil range (8.5 mm) play is 0.20 mm nominal and 0.05 mm at -0.15 mm: positive, and documented with a remedy (thinner pencil or reprint), but thin.",
+  "Printers: print_notes.md names the stock PLA profile for all four target printers and the A1 mini, matching print/compatibility.md, where beds and profiles are verified. It states slicing on A1, P2S and A1 mini only, and that the CORE One+ and K3 were not sliced; nothing is claimed as printed. The slicer record itself is outside my inputs and was not opened.",
+  "A1 mini: native fit declared in spec section 8; out/bed_180mm/plate_1.3mf read: 5 bodies, 172.6 x 148 x 44 mm, inside 180 mm, detection corner free; tightest part the arm, 16.5 mm per side.",
+  "A5.4 does not apply: no LW-PLA part."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+5/cad/print_notes.md 'Fits', pencil row, with experiments/MA+5/model.py PENCIL_NOM/BORE: an 8.5 mm pencil has only 0.05 mm of play when the bore prints 0.15 mm tight. Either set the stated upper limit to 8.4 mm or enlarge the bore by 0.1 to 0.15 mm.",
+  "experiments/MA+5/cad/ma_plus_5.py FOOT_IN / holder(): the inner strip of the holder's foot touches the bed over only about 1.2 mm of width under a 44 mm tall part. The notes offer a brim if it comes loose; a smaller bed-edge bevel on that strip would give more grip without it.",
+  "experiments/MA+5/cad/print_notes.md 'Printer compatibility': slice the plate for the CORE One+ and K3 profiles too, so that all four target printers have the same level of check."
+ ],
+ "judged_hash": "1e0c1f305eeb60f24d825b7a64eec5ee2f6c85985ff0020f6d45bdaa1bba8e04",
+ "confidence": "high"
+}
