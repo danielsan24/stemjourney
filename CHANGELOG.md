@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased — the tablet and phone app
+## 0.4.0 — 2026-12-30 — 35 more activity cards, the tablet and phone app
+
+Draft: prepared, not released yet.
+
+- **35 more extras**, so 39 activity cards in all. Machines: MC+1, MC+3, MC+5. Shapes and chance: MA+1, MA+2, MA+3, MA+4. Measuring: MS+2, MS+5. Water and fluids: FL+2. Light: OP+1, OP+4, OP+5. Sound: AC+1, AC+2, AC+3. Motion and energy: DY+1, DY+4, DY+5, DY+6. Magnets and static electricity: EM+1, EM+2, EM+4, EM+5. Kitchen chemistry: CH+1, CH+2, CH+4, CH+5. Living things: BI+2, BI+3. Earth and sky: PL+1, PL+2, PL+5. Logic and codes: LO+4, LO+5. Each passed its seven AI judges and was sliced.
+- The site links every card from its adventure ("More like this") and in the app. The extras page is now a list of closed cards with a picture, ages, minutes and level, sorted by topic and then from easy to hard; it says what to buy where a card needs it (OP+1).
+- Release files: 438, with a PDF and two print zips for each card. The bundle `stemjourney-extras-en.zip` holds all 39 cards. The files of the 36 Core episodes and of the first four cards are byte for byte those of 0.3.0.
+- **Not offered:** MA+5 and MS+4 are held, DY+2 is not built (`release/GAPS.md`).
+- AC+2 is now called "Two Sizes of Whistle". DY+1 is for both age bands, DY+5 is difficulty 1.
+- `tools/cadfig.py` no longer drops a thin or many-cornered face from a drawing.
+- `release/INDEX.md` lists the held cards and links each built card; `release/YEAR_BOM.md` names a bought item that is not booked yet.
+- Not verified: nobody has printed or tried a card. The effects are model estimates; the weakest are DY+4 with weak fanning and EM+5 on a damp day (`release/GAPS.md`).
+
+### The tablet and phone app
 
 - **An app for tablets and phones**, at `app/` on the family site: the booklets reflowed for the screen (comics panel by panel, steps to tick), notes and drawings on the device, the journey map to colour, the six languages, and it can be installed from Chrome and used offline. The site links to it from the first page, every language page and every adventure ([docs/app.md](docs/app.md)).
 - The words are taken from the booklets and checked against them; the booklets themselves are unchanged. The words of the app's own buttons in Italian, French, Spanish, German and US English are machine-made: no native speaker has read them.

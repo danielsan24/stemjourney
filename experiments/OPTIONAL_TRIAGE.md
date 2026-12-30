@@ -140,7 +140,7 @@ Not on the list, but they reuse parts too:
 
 ## Built
 
-Date: 2026-12-30. These 37 cards were built and passed their judges, with their final titles. The sections above keep the triage as it was made, apart from the title of AC+2 and the lines on the fit coupon and the EM+1 ruler stand, corrected on this date; each card's own `spec.md` holds the final design. Nobody has printed or tried any of them yet.
+Date: 2026-12-30. These 37 cards were built, with their final titles. 35 are passed and offered. MA+5 and MS+4 are held (`held_note` in their `status.json`). The sections above keep the triage as it was made, apart from the title of AC+2 and the lines on the fit coupon and the EM+1 ruler stand, corrected on this date; each card's own `spec.md` holds the final design. Nobody has printed or tried any of them yet.
 
 | id | final title |
 |---|---|
