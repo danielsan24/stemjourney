@@ -9,108 +9,123 @@ branches_from: LO-1
 row: R12
 bands: [9-12]
 difficulty: 2
-session_minutes: {6-8: null, 9-12: 50}
-print_hours: 2.0
-filament_grams: 66
-mass_model: corrected
+session_minutes: {9-12: 35}
+print_hours: 1.6
+filament_grams: 47
 source_candidates: [CAND-404]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# LO+5 — Push-Stick Logic Gates
+# LO+5: Push-Stick Logic Gates (activity card)
 
-## 1. Concept
-A logic gate turns yes/no inputs into a yes/no output by a fixed rule, and simple levers and bars can do it: a pivot makes NOT (pushing in makes the output go down), a crossbar makes OR (either input lifts the output), and the children design AND.
-- **6–8:** not a 6–8 episode (truth tables and designing a gate). A younger sibling can push the input sticks while the older child calls "up!" or "down!" for the output. The one true sentence for them: "The box follows a rule: push here, and that one moves."
-- **9–12:** a stick pushed up means 1, down means 0. In the NOT box, a see-saw pivot turns an input 1 into an output 0, and an input 0 into an output 1 (a rubber band holds the see-saw's input arm down, so with no push the output arm is up). In the OR box, a crossbar fixed square to the output stick rests on both input sticks, so either input (or both) lifts the output all the way up. A truth table lists every input combination with its output. AND needs the output to rise only when both inputs are up: one solution is a crossbar that must be lifted at both ends before it reaches the output. Computers are built from millions of electronic gates following these same rules.
+An activity card (`design/CARD_TEMPLATE.md`), English only. The words to print are in `contract.json`.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 1. What the card does
+A tray lies flat on the table. Two push sticks, A and B, push a middle piece, and the middle piece pushes a slide with a small window. Out is 0, pushed in is 1. The window shows the answer of the machine: 0 or 1. The child tries all four pushes with the U-piece and writes them in a table. Then the bar takes the U-piece's place, the child guesses and tries again.
+
+- **Question:** The bar replaces the U-piece. When will the window show 1 now?
+- **One thing changes:** the middle piece.
+- **Answer:** only when both sticks are pushed in. With the U-piece one stick was enough.
+- **Idea:** the shape of a part can hold a rule. The U-piece cannot turn, so its middle goes the full 28 mm with one stick or two: OR. The bar can turn, so with one stick its middle goes half as far, about 14 mm. That is less than the gap of 18 mm in front of the window slide: AND.
+- **Honest wording:** this is a model of a logic gate, not a computer. "OR" here means A or B, or both. In a phone, tiny electric switches do the job, not sticks.
+
+| push | U-piece | bar |
 |---|---|---|
-| child's role | not in band; sibling role: pushes input sticks, says "up!"/"down!" | builds NOT and OR boxes; fills their truth tables by testing every input combination; designs and builds an AND box from the spare parts kit; stands the NOT box on the OR box to chain NOT after OR (NOR) and predicts its table |
-| reading | read-aloud by the adult (sibling role only) | reads alone |
-| steps the child does | (sibling) push and call | NOT table (2 rows) → OR table (4 rows) → AND design challenge → NOR chain |
-| prediction form | (sibling) pick a picture: output up or down | a predicted truth table before each test |
-| why-it-works | (sibling) picture: see-saw going the other way | Claim–Evidence–Reasoning comparing predicted and tested tables |
+| nothing | 0 | 0 |
+| A | 1 | 0 |
+| B | 1 | 0 |
+| A and B | 1 | 1 |
 
-## 3. Pedagogical devices used
-- **POE:** predict each truth table → test → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** with their truth tables.
-- **Productive failure:** Pia's first AND design is the OR box with an extra weight "so it's harder to lift"; one input still lifts it (or neither does). The design challenge's iteration is the fix: the crossbar must reach the output only when level (introduced MS-1).
-- **Dialogic prompts:** "What is the rule in words?", "Which rows of the table did your design get wrong?", "What would NOT after OR do?"
-- **Guided-discovery fading:** NOT and OR pictured; AND is an open design.
+## 2. The numbers
+Model: `model.py`, results `expected.md`. All are **model estimates, not bench-tested**.
 
-## 4. Builds on
-- **Earlier episodes:** LO-1 (rules applied to a code; a key set before use; reading a table); MS-1 (balance beam on a pivot, the see-saw idea).
-- **Prerequisites for an optional entry:** LO-1 and MS-1 done. The pivot and balance from MS-1 are recapped in one box.
-
-## 5. Episode premise
-The building's new door entry panel lets you in if you have a key OR a code, and the alarm sounds only if the door is open AND the light is off. The children print push-stick boxes that follow such rules. Side-quest off The Secret Wheel. Full premise: `content/LO+5/premise.md`.
-
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** NOT: in 0 → out 1; in 1 → out 0. OR: out 0 only when both inputs are 0. A working AND: out 1 only when both inputs are 1. NOT after OR: out 1 only when both inputs are 0 (NOR).
-- **Designed expected failure (productive failure):** the "heavier OR" is not an AND.
-- **Failure modes:**
-
-| symptom | cause | recovery |
+| | way of the middle | way of the window slide |
 |---|---|---|
-| output sticks half-way | stick tight in its guide | take one tape turn off the stick; the adult checks it runs free in its clip |
-| NOT output doesn't drop | pivot stiff | free the see-saw on its pin; the output stick's own weight pulls it down when free |
-| NOT output stays down with the input down | return band off or slack | hook the rubber band from the see-saw's input arm to the band peg on the bottom bar; double it if needed |
-| an AND design lifts the output with one input | the output stick rests too close above the loose crossbar | raise its rest with a seat block, so the gap is half a push (5 mm) |
-| sticks fall out of the box | stop collars missing | every stick has a moulded stop collar so it is captive; the adult checks |
-| chained boxes don't line up | NOT box not seated | sit both NOT-box feet in their notches on the OR box's top bar; its input stick then rests on the OR output stick |
+| U-piece, one stick or both | 28 mm | 10 mm: 1 |
+| bar, one stick | 14 mm | 0 mm: 0, with 2.5 mm of the gap left |
+| bar, both sticks | 28 mm | 10 mm: 1 |
+
+**4000 simulated homes** (print errors, friction, how far and how fast a child pushes, a bent bar, how steeply the tray is tipped, a child's reading, all varied at once). "Right" = the window shows the right figure in all eight tries and nothing sticks:
+
+| arrangement | right in |
+|---|---|
+| **chosen: push 28 mm, gap 18 mm, A and B pushed together** | about 98 % |
+| the same, for "both" one stick after the other | about 98 % |
+| gap 14 mm, exactly half a push | about 95 % |
+| sizes of the prepared spec: push 10 mm, gap 5 mm | about 47 % |
+
+Weak spots: a flicked stick throws the bar on (11 mm at half a metre a second), and a tray that was not tipped home still shows the last answer. Both have a line in the step and a help row.
+
+## 3. Ages
+9 to 12, as in the selection record, about 35 min. A younger sibling can push the sticks and call out the figure.
+**Go further:** (a) Two rules from daily life: "The bell rings if someone presses the front button or the back button." "The box opens with the key and the code." Which middle piece does each one need? Write the table first, then try it. (b) On paper: swap every 0 and 1 in the window column of the bar's table. Say the new rule in words (1, unless A and B are both in).
+
+## 4. Reuse of other parts: none
+The prepared spec reuses no Core part, and neither does the card.
+
+## 5. Steps (page 3)
+1. **Tray** flat, A and B towards you. **Window slide** into its channel, tip towards you: the window shows 0.
+2. **Push sticks** into grooves A and B, heads towards you.
+3. **U-piece** in, arms pointing away from you.
+4. **Try four pushes:** nothing, A, B, both together. One hand holds the tray, the other pushes slowly until the stick's head touches the tray. Read the window, write 0 or 1.
+5. **Bring everything home** after every push: near edge on the table, lift the far edge about 11 cm until everything has slid towards you, lay it flat.
+6. **Guess:** the bar replaces the U-piece. When will the window show 1 now?
+7. **U-piece out, bar in,** peg down into the long slot.
+8. **The same four pushes,** bringing everything home after each. Fill in the second table.
+
+**It comes apart again:** everything lifts straight up; nothing clicks.
+
+## 6. If it doesn't work
+| sign | cause | do |
+|---|---|---|
+| the window already shows 1 before you push | tray not tipped | tip again, a little steeper, until everything has slid home |
+| the window stands between 0 and 1 | stick not right in | push until its head touches the tray |
+| the bar or the slide shoots forward | pushed too fast | tip home, push slowly: count to two |
+| the bar slips sideways | peg not in the slot | peg down, in the long slot |
+| the U-piece does not go in | wrong way round | arms away from you |
+| a piece sticks | a string of plastic | do not force it: lift it out, pick the strings off |
+| the whole tray slides away | nobody holds it | hold it with the other hand |
 
 ## 7. Time
-- **Printing:** ≈ 2.0 h, 66 g on the corrected mass model (Q-009); the pre-Q-009 plan (62 g, 2.9 h) re-estimates to 77.5 g, 3.54 h. Re-planned in the shrink pass (§8). Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - gate frames (×2): windowed 80 × 70 × 1.6 back plate with pivot pin and band peg, two 80 × 12 × 4 guide bars with four 10 mm clip guides each, legs and notched feet; volume ≈ 13.7 cm³ → 2 × 17.0 g = 34.0 g, 0.95 h
-  - push sticks (×5): Ø 8 × 65 with a moulded finger cap and stop collar → 5 × 3.8 g = 19.2 g, 0.54 h
-  - NOT see-saw (×1) 2.0 g; OR crossbar with fork ends and stick socket (×1) 2.7 g; AND kit: loose crossbar 2.0 g, notched bar 2.0 g, two seat blocks 3.3 g; together 0.35 h
-  - one plate 0.15 h. Total 65.2 g, 1.98 h (rounded to 66 g, 2.0 h); walls ≥ 1.6 mm on the frames.
-- **Family session:** 9–12: 50 min.
-- **Adult prep:** 10 min: snap the sticks into their clip guides (their caps and collars then keep them captive), the see-saw onto its pin and the band from its input arm to the band peg; sort the challenge kit.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm it when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+- **Printing:** 1 plate, about 1.6 h, about 47 g (slicer estimate: 46.7 g, 1.6 h; `release/slicer.json`; sliced, not printed).
+- **Grown-up before:** about 10 min, with eight tries the day before. **Session:** 35 min. **Clearing up:** 5 min.
 
-## 8. Bill of materials
-**Printed parts**
+## 8. What you need
+| printed part | size (mm) | what it does |
+|---|---|---|
+| tray ×1 | 82 × 152 × 9.4 | two grooves marked A and B, a yard with a long slot, a channel with the figures 0 and 1 |
+| push stick ×2 (file `stick`) | 16 × 69 × 12 | the inputs; both are the same |
+| window slide ×1 (file `slide`) | 22 × 43 × 4 | its window stands over 0 or over 1 |
+| U-piece ×1 (file `u_piece`) | 76 × 38 × 8 | middle piece that stays straight |
+| bar ×1 | 72 × 6 × 10 | middle piece that can turn; peg underneath |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| gate frames (×2, identical) | open frame: windowed back plate with a pivot pin and a band peg, a bottom and a top guide bar with snap-in clip guides at −30, −10, +10, +30 mm, legs 30 mm high so fingers reach the input caps, feet notched to sit on another frame's top bar; "IN"/"OUT" labels and "1"/"0" marks (stroke 10 mm) | 80 × 100 × 40 | PLA (load-bearing ≥ 1.6) | clip guides +0.4 |
-| push sticks (×5) | Ø 8 × 65 sticks with a moulded finger cap and stop collar, snapped sideways into the clip guides (captive) | 65 × 14 × 14 | PLA | tape turn on the stick (adjustable) |
-| NOT see-saw | on the pin at +10: input arm over the input stick at −10, output arm under the output stick at +30 (arms 20 mm, so a 10 mm push tilts it 30°); band hook on the input arm | 50 × 8 × 4 | PLA | — |
-| OR crossbar | snaps square onto the output stick at −10; fork ends straddle the input sticks at −30 and +10, so it cannot tilt or turn: either input lifts it, and the output, the full 10 mm | 50 × 8 × 10 | PLA | — |
-| AND challenge kit | a loose crossbar (rests on both inputs; its middle rises 5 mm for one input, 10 mm for both), a notched bar, two seat blocks | 30–50 mm pieces | PLA | seat blocks set the gap (adjustable) |
+**Needed, from home:** a pencil; 1 sheet of paper for your own tables ("go further"; the two result tables are on the card); a flat, level table with 40 x 40 cm free.
+**Nice to have:** a marker, to colour the cut figures 0 and 1.
+**Bought:** nothing.
 
-Chaining: the NOT box's input clip is at −10, the same place as the OR output, so the NOT box stands on the OR box and the OR output stick pushes the NOT input stick. No bridge piece.
+A1 mini: native fit.
 
-All parts print flat without supports. Every part ≥ 30 mm. Walls ≥ 1.6 mm on the frames.
+## 9. Safety
+In full in `contract.json`, `required_lines`.
+- **Designed out:** nothing stands up or is lifted off the table, so nothing tips over; no rubber band, magnet, water, heat, spinning or launched part. No loose part is under 30 mm; the smallest is 43 mm long.
+- **Pinch:** between a stick's head and the tray, and between the pieces inside. The push is light (under 1 N) and the child makes it. Push from behind, slowly, fingers out of the tray.
+- **Broken parts:** the bar's peg is 6 mm across: a snapped one is a small part and goes into the bin at once. Nobody forces a stick or leans on the tray.
+- **Small children:** all parts and broken bits out of reach of children under 3.
 
-Episode total: **≈ 66 g, ≈ 2.0 h** (corrected-model plan, not yet confirmed by CAD).
-
-- **Shrink pass:** 77.5 g, 3.54 h → 66 g, 2.0 h (target met). Tried and kept: closed 80 × 80 × 40 boxes → open frames with a windowed back plate; 12 × 12 × 100 sticks → Ø 8 × 65; six sticks → five (the NOT box stands on the OR box, so the OR output pushes the NOT input and the chain bridge goes); the AND kit trimmed to four pieces. Design fixes from the fresh look: a loose OR crossbar lifts its middle only half-way for one input, so the output would read half-up; the OR crossbar is now fixed to the output stick and held level by the input sticks. The NOT output had nothing to lift it when the input was down; a rubber band now holds the see-saw's input arm down. Not cut further: two frames are needed for the NOR chain, and the frames carry the guides at 1.6 mm.
-
-**Home kit:** pencil and paper (truth tables); tape; rubber bands ×2 (the NOT return band, and a spare for a design).
-
-**Top-up:** none (the source's wooden boxes and string are replaced by printed boxes and bars).
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Small parts (rule 21, F13):** every part is ≥ 30 mm; sticks are captive in their clip guides by their caps and stop collars; the challenge kit pieces are counted back into the box. Younger children in the house: keep the kit box closed.
-- **Pinch points:** pivots are small and slow; fingers push only on the stick caps.
-- **Magnets, heat, chemicals, water, pressure, batteries, tools, launched or rotating parts:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** snaps the sticks in and hooks the band; asks "what is the rule in words?"
-- **What the child does:** builds, predicts tables, tests every row, designs AND, chains gates, explains.
-- **Clean-up:** count the challenge kit back.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** mathematics — logic connectives ("and", "or", "not"), tables; technology — how machines make decisions; computational thinking.
-- **NGSS (K–6 practices):** using computational thinking; designing solutions (3–5-ETS1-2, -3); constructing explanations. Content pointer: 4-PS4-3.
+## 10. Curriculum
+- NGSS practices: using mathematics and computational thinking; developing and using models. Indicazioni Nazionali: Matematica (the connectives "and", "or", "not"; tables), Tecnologia (how a simple machine follows a rule).
 
 ## 11. Licence provenance
-- Source candidate CAND-404: demofox blog, "Mechanical Computer Quest" posts (https://blog.demofox.org/2012/11/), licence page not read; not stated in the post, so treated as not allowed.
-- **Redesign from concept: no geometry, text or images copied.** Mechanical NOT/OR/AND gates are a public idea; the frames, captive sticks, see-saw, crossbars and challenge kit are original designs.
+CAND-404: demofox blog, "Mechanical Computer Quest" posts (https://blog.demofox.org/2012/11/), licence not stated, so treated as not allowed. Mechanical OR and AND are a public idea. Redesign from concept: no geometry, text or picture copied; no outside number was used for the CAD.
+
+## 12. Needs a human
+No part has been printed. Still to try on a bench: everything sliding home at 45 degrees, the bar stopping short of the slide with one stick, a fast push, thumb and finger on both sticks, the figures without a marker. The grown-up's eight tries the day before are the check in each home.
+
+## 13. Changes from the prepared spec
+- **One flat tray instead of two standing frames.** The sticks stay where they are pushed, so one hand is free to hold the tray and later to write. Nothing can tip over. Tipping the tray brings everything home, instead of a rubber band.
+- **Gone, as the triage says:** the NOT see-saw, its rubber band, the second frame and the chaining. NOT is now a thinking question.
+- **OR and AND differ in one part only,** the U-piece or the bar. Before, the crossbar was fixed to the output stick and the AND kit had four loose pieces.
+- **AND is a guess and a test, not an open design.** The loose pieces gave a push of 10 mm with a gap of 5 mm: right in under half of the simulated homes. The push is now 28 mm and the gap 18 mm.
+- **The output is a figure in a window,** 0 or 1, not a stick that stands higher or lower.
+- **Print:** 66 g and 2.0 h planned, now 47 g and 1.6 h (slicer). The story sections went out.

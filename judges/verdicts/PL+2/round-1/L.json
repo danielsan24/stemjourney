@@ -1,0 +1,78 @@
+{
+ "judge": "L",
+ "item": "PL+2",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "experiments/PL+2/spec.md section 11 and front matter: licence_provenance redesign-from-concept; CAND-101 is a commercial kit-family title only, nothing beyond the title read, nothing adapted. No contrary sign was found in the files read; this rests on the project's declaration, the kit itself was not compared.",
+  "experiments/PL+2/cad/pl_plus_2.py: header states original design, Apache-2.0, no outside geometry or number; the tower is built from build123d primitives, with no mesh import used as geometry; sizes come from ../model.py. tower and tower_thick have .stl and .3mf in cad/out. Licence section in cad/print_notes.md agrees.",
+  "experiments/PL+2/model.py and expected.md: material values are labelled assumed, not measured; no outside source is claimed.",
+  "content/PL+2/illustrations: a search found no <image>, embedded raster data or @font-face; make_figs.py draws the pictures from the CAD with tools/cadfig.py. dist/pdf-a4/PL+2.pdf holds no raster image on any page.",
+  "Pages 1-6 viewed as images: no logo, character, mascot, quotation or outside panel. The only product name is 'A1 mini' in the print box on page 2, a factual bed-size mention.",
+  "Search of experiments/PL+2 and content/PL+2 for brand names, licence words and URLs: printer names only in print and check files, spec.md section 8 and the page 2 print box; no quarantine reference; no brand in a file name.",
+  "NOTICE.md has no PL+2 row, and none is needed because nothing is adapted. design/STORY_BIBLE.md section 8 and design/comparison_set.md: all rows DISTINCT."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/PL+2/spec.md section 11: add the public URL of CAND-101, or say that it is in research/candidates.jsonl; the spec gives only the id, while NOTICE.md says each spec names its source candidates with URL and licence."
+ ],
+ "judged_hash": "24c1b0a963ff2876c64e9af7e02b5ed5e64a6b18e44ecbaf66146cc0c5924f81",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No adapted element is declared or was found."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapting file, so no attribution line or NOTICE.md row is needed."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "spec.md section 11: only the title of the commercial kit family was read; design rebuilt from the concept."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No reference to a quarantined file in the episode files."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Printer names only in print_notes.md, print check files, the spec print line and the booklet print box (page 2)."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "No kit, book or programme is named; printer names are factual; A1 mini facts carry their URL in check_mesh.json and plates.json."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation, character, panel or layout from elsewhere seen on pages 1-6."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "STORY_BIBLE.md sections 8, 8.1 and 8.2: every row DISTINCT with a reason; dated provenance kept. The card has no characters."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "One original part and its variant; parametric source pl_plus_2.py with model.py beside the STL and 3MF; licence note in print_notes.md."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "Repository-run item. For this episode: LICENSE is Apache-2.0 and NOTICE.md exists; the full repository run was not done here."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "No adapted asset to trace; the declared provenance is redesign from concept."
+  }
+ ]
+}

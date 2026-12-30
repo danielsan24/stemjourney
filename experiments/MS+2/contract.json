@@ -1,0 +1,801 @@
+{
+ "item": "MS+2",
+ "title": "The Overflow Can Detective",
+ "station": null,
+ "concept": "A thing under water pushes out exactly as much water as the room it takes. Weigh the thing and that water, and you know how heavy it is for its size.",
+ "variable": "what goes into the can: a stone or three steel spoons. The can, the level and the way of measuring are the same",
+ "explorers_question": "Which is heavier for its size: the stone or the steel spoons?",
+ "answer": {
+  "statement": "The spoons: about 6 to 10 times as heavy as their water. The stone is only about 2 to 3 times as heavy as its water, although it weighs more.",
+  "tokens": [
+   "(?i)\\bspoons?\\b[^.]{0,60}\\b(6 to 10|seven|eight|8) times",
+   "(?i)\\bstone\\b[^.]{0,60}\\b2 to 3 times",
+   "(?i)\\bspoons (are|were) heavier for their size",
+   "(?i)\\bsteel is (much )?heavier (than stone )?for its size"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bdens(e|er|ity)\\b",
+   "(?i)\\bpacked (more )?tight(ly|er)?\\b",
+   "(?i)\\bmore stuff in the same (room|space)\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the can, pots, scale and the things in the water; an empty table to fill in; '?' on the scale. No reading of the stone's or the spoons' water, no finished number. The worked example is 60 g and 15 g"
+ },
+ "guesses": [
+  {
+   "guess": "The stone. It weighs more.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)The[\\s*]+stone\\.[\\s*]+It[\\s*]+weighs[\\s*]+more\\."
+  },
+  {
+   "guess": "The spoons. They are made of metal.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)The[\\s*]+spoons\\.[\\s*]+They[\\s*]+are[\\s*]+made[\\s*]+of[\\s*]+metal\\."
+  },
+  {
+   "guess": "Both the same. Water is water.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)Both[\\s*]+the[\\s*]+same\\.[\\s*]+Water[\\s*]+is[\\s*]+water\\."
+  }
+ ],
+ "parts": [
+  {
+   "id": "can",
+   "name": "can",
+   "qty": 1,
+   "role": "holds the water; its notch, spout and nose let all water above one level run out over the pot",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "smooth, hard stone, 3 to 4 cm wide and at most 8 cm long, heavier than the three spoons and 60 g or more",
+    "qty": "1"
+   },
+   {
+    "item": "small spoons all of steel, at most 14 cm long",
+    "qty": "3"
+   },
+   {
+    "item": "rubber bands",
+    "qty": "2 or 3"
+   },
+   {
+    "item": "string",
+    "qty": "2 pieces of 40 cm"
+   },
+   {
+    "item": "kitchen scale that shows single grams",
+    "qty": "1"
+   },
+   {
+    "item": "light plastic pots, such as yoghurt pots, 6 to 10 cm across and at most 12 cm tall",
+    "qty": "2"
+   },
+   {
+    "item": "plastic measuring jug",
+    "qty": "1"
+   },
+   {
+    "item": "tap water",
+    "qty": "about 500 ml"
+   },
+   {
+    "item": "tray with a rim, or a washing-up bowl with a flat bottom, at least 25 cm long",
+    "qty": "1"
+   },
+   {
+    "item": "tape",
+    "qty": "2 short strips"
+   },
+   {
+    "item": "dry cloth",
+    "qty": "1"
+   },
+   {
+    "item": "marker",
+    "qty": "1"
+   },
+   {
+    "item": "pencil and paper",
+    "qty": "1"
+   },
+   {
+    "item": "scissors (grown-up only)",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "calculator, such as the one on a phone",
+    "why": "for the two divisions"
+   },
+   {
+    "item": "second stone of another size",
+    "why": "for 9–12: go further"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "stone_times_low",
+   "what": "the stone's number, 5 % of simulated homes are lower",
+   "unit": "times",
+   "planned": 2.3,
+   "tolerance": 0.3,
+   "booklet_regex": "(?i)stone[^.]{0,60}about (\\d+) to 3 times",
+   "page": 6
+  },
+  {
+   "id": "stone_times_high",
+   "what": "the stone's number, 5 % of simulated homes are higher",
+   "unit": "times",
+   "planned": 3.0,
+   "tolerance": 0.1,
+   "booklet_regex": "(?i)stone[^.]{0,60}about 2 to (\\d+) times",
+   "page": 6
+  },
+  {
+   "id": "spoons_times_low",
+   "what": "the spoons' number, 5 % of simulated homes are lower",
+   "unit": "times",
+   "planned": 6.0,
+   "tolerance": 0.2,
+   "booklet_regex": "(?i)spoons[^.]{0,60}about (\\d+) to 10 times",
+   "page": 6
+  },
+  {
+   "id": "spoons_times_high",
+   "what": "the spoons' number, 5 % of simulated homes are higher",
+   "unit": "times",
+   "planned": 9.4,
+   "tolerance": 0.6,
+   "booklet_regex": "(?i)spoons[^.]{0,60}about 6 to (\\d+) times",
+   "page": 6
+  },
+  {
+   "id": "stone_water_g_low",
+   "what": "water the stone pushes out, 5 % of simulated homes are lower",
+   "unit": "g",
+   "planned": 29,
+   "tolerance": 1,
+   "booklet_regex": "(?i)stone pushes out about (\\d+) to 70 g",
+   "page": 3
+  },
+  {
+   "id": "stone_water_g_high",
+   "what": "water the stone pushes out, 5 % of simulated homes are higher",
+   "unit": "g",
+   "planned": 72,
+   "tolerance": 2,
+   "booklet_regex": "(?i)stone pushes out about 30 to (\\d+) g",
+   "page": 3
+  },
+  {
+   "id": "spoons_water_g_low",
+   "what": "water the three spoons push out, 5 % of simulated homes are lower",
+   "unit": "g",
+   "planned": 6,
+   "tolerance": 0,
+   "booklet_regex": "(?i)spoons only about (\\d+) to 13 g",
+   "page": 3
+  },
+  {
+   "id": "spoons_water_g_high",
+   "what": "water the three spoons push out, 5 % of simulated homes are higher",
+   "unit": "g",
+   "planned": 13,
+   "tolerance": 0,
+   "booklet_regex": "(?i)spoons only about 6 to (\\d+) g",
+   "page": 3
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "Water runs down the outside of the can.",
+   "recovery": "The spout is full of strings, or it went in too fast. Clear the spout. Lower the thing more slowly and count to five. Do this one again: empty and dry the weighed pot, fill the can to the last drop first.",
+   "fix_regex": "(?i)count[\\s*]+to[\\s*]+five"
+  },
+  {
+   "symptom": "The drops never stop.",
+   "recovery": "Somebody nudged the table, or the can leaks. Wait a little longer. Still dripping, or wet somewhere else? Stop: the can leaks, and a new one is printed before the next session.",
+   "fix_regex": "(?i)Wait[\\s*]+a[\\s*]+little[\\s*]+longer\\."
+  },
+  {
+   "symptom": "Water hangs at the nose and does not fall.",
+   "recovery": "Touch the drop with the rim of the pot. Do the same every time.",
+   "fix_regex": "(?i)Touch[\\s*]+the[\\s*]+drop[\\s*]+with[\\s*]+the[\\s*]+rim[\\s*]+of[\\s*]+the[\\s*]+pot\\."
+  },
+  {
+   "symptom": "The spoons' number is under 5 or over 11.",
+   "recovery": "Every gram counts here. Was the pot dry? Was the can full to the last drop? Do the spoons again.",
+   "fix_regex": "(?i)Do[\\s*]+the[\\s*]+spoons[\\s*]+again\\."
+  },
+  {
+   "symptom": "One thing, done twice: its water differs by 4 g or more.",
+   "recovery": "The grown-up stirs one small drop of dish soap into the can. Then start again.",
+   "fix_regex": "(?i)one[\\s*]+small[\\s*]+drop[\\s*]+of[\\s*]+dish[\\s*]+soap"
+  },
+  {
+   "symptom": "The scale shows 0 for the empty pot.",
+   "recovery": "The pot is too light for it. Weigh the pot together with another dry spoon, not one of the three, and both times with the same spoon.",
+   "fix_regex": "(?i)both[\\s*]+times[\\s*]+with[\\s*]+the[\\s*]+same[\\s*]+spoon"
+  },
+  {
+   "symptom": "The spoons stick out of the water.",
+   "recovery": "They are too long, or they stand crooked. Lift them a little and let them down again, handles down. Still out? Use shorter spoons. The grown-up ties them; weigh the new bundle dry and write its weight down.",
+   "fix_regex": "(?i)Use[\\s*]+shorter[\\s*]+spoons\\."
+  },
+  {
+   "symptom": "The stone's number is under 2.",
+   "recovery": "It may have small holes with air in them. That is a real result. Try a smooth, hard stone too.",
+   "fix_regex": "(?i)a[\\s*]+smooth,[\\s*]+hard[\\s*]+stone[\\s*]+too"
+  },
+  {
+   "symptom": "The stone or the spoons slip off the string.",
+   "recovery": "The grown-up empties the can into the sink, takes them out and winds the rubber band tighter. Do this one again: empty and dry the weighed pot, fill the can to the last drop first.",
+   "fix_regex": "(?i)winds[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+tighter"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: a smooth, hard stone, 3 to 4 cm wide and at most 8 cm long, heavier than the three spoons and 60 g or more; 3 small spoons all of steel, at most 14 cm long; 2 or 3 rubber bands; 2 pieces of string of 40 cm; a kitchen scale that shows single grams; 2 light plastic pots, such as yoghurt pots, 6 to 10 cm across and at most 12 cm tall; a plastic measuring jug; about 500 ml of tap water; a tray with a rim, or a washing-up bowl with a flat bottom, at least 25 cm long; tape; a dry cloth; a marker; a pencil and paper; scissors (grown-up only).",
+   "regex": "(?i)Needed:[\\s*]+a[\\s*]+smooth,[\\s*]+hard[\\s*]+stone,[\\s*]+3[\\s*]+to[\\s*]+4[\\s*]+cm[\\s*]+wide[\\s*]+and[\\s*]+at[\\s*]+most[\\s*]+8[\\s*]+cm[\\s*]+long,[\\s*]+heavier[\\s*]+than[\\s*]+the[\\s*]+three[\\s*]+spoons[\\s*]+and[\\s*]+60[\\s*]+g[\\s*]+or[\\s*]+more;[\\s*]+3[\\s*]+small[\\s*]+spoons[\\s*]+all[\\s*]+of[\\s*]+steel,[\\s*]+at[\\s*]+most[\\s*]+14[\\s*]+cm[\\s*]+long;[\\s*]+2[\\s*]+or[\\s*]+3[\\s*]+rubber[\\s*]+bands;[\\s*]+2[\\s*]+pieces[\\s*]+of[\\s*]+string[\\s*]+of[\\s*]+40[\\s*]+cm;[\\s*]+a[\\s*]+kitchen[\\s*]+scale[\\s*]+that[\\s*]+shows[\\s*]+single[\\s*]+grams;[\\s*]+2[\\s*]+light[\\s*]+plastic[\\s*]+pots,[\\s*]+such[\\s*]+as[\\s*]+yoghurt[\\s*]+pots,[\\s*]+6[\\s*]+to[\\s*]+10[\\s*]+cm[\\s*]+across[\\s*]+and[\\s*]+at[\\s*]+most[\\s*]+12[\\s*]+cm[\\s*]+tall;[\\s*]+a[\\s*]+plastic[\\s*]+measuring[\\s*]+jug;[\\s*]+about[\\s*]+500[\\s*]+ml[\\s*]+of[\\s*]+tap[\\s*]+water;[\\s*]+a[\\s*]+tray[\\s*]+with[\\s*]+a[\\s*]+rim,[\\s*]+or[\\s*]+a[\\s*]+washing-up[\\s*]+bowl[\\s*]+with[\\s*]+a[\\s*]+flat[\\s*]+bottom,[\\s*]+at[\\s*]+least[\\s*]+25[\\s*]+cm[\\s*]+long;[\\s*]+tape;[\\s*]+a[\\s*]+dry[\\s*]+cloth;[\\s*]+a[\\s*]+marker;[\\s*]+a[\\s*]+pencil[\\s*]+and[\\s*]+paper;[\\s*]+scissors[\\s*]+\\(grown-up[\\s*]+only\\)\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a calculator, such as the one on a phone; a second stone of another size.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+calculator,[\\s*]+such[\\s*]+as[\\s*]+the[\\s*]+one[\\s*]+on[\\s*]+a[\\s*]+phone;[\\s*]+a[\\s*]+second[\\s*]+stone[\\s*]+of[\\s*]+another[\\s*]+size\\.",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download MS-plus-2-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (one plate).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+MS-plus-2-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(one[\\s*]+plate\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA. Start from your slicer's standard 0.20 mm profile, then set 4 wall loops, 6 top and 6 bottom shell layers: that makes the can hold water. No supports, no brim. The can prints upside down, with its rim on the plate: leave it as it lies.",
+   "regex": "(?i)Ordinary[\\s*]+PLA\\.[\\s*]+Start[\\s*]+from[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+then[\\s*]+set[\\s*]+4[\\s*]+wall[\\s*]+loops,[\\s*]+6[\\s*]+top[\\s*]+and[\\s*]+6[\\s*]+bottom[\\s*]+shell[\\s*]+layers:[\\s*]+that[\\s*]+makes[\\s*]+the[\\s*]+can[\\s*]+hold[\\s*]+water\\.[\\s*]+No[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+The[\\s*]+can[\\s*]+prints[\\s*]+upside[\\s*]+down,[\\s*]+with[\\s*]+its[\\s*]+rim[\\s*]+on[\\s*]+the[\\s*]+plate:[\\s*]+leave[\\s*]+it[\\s*]+as[\\s*]+it[\\s*]+lies\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the print: pull off strings and any sharp first-layer lip by hand, above all round the rim, in the spout and at its nose. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+above[\\s*]+all[\\s*]+round[\\s*]+the[\\s*]+rim,[\\s*]+in[\\s*]+the[\\s*]+spout[\\s*]+and[\\s*]+at[\\s*]+its[\\s*]+nose\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "leak_test",
+   "page": 2,
+   "text": "Leak test, right after printing: stand the can on dry kitchen paper, fill it up to the notch and leave it for an hour, out of reach. The paper must stay dry. Wet? Do not use this can. After the hour, empty the can into the sink straight away and dry it.",
+   "regex": "(?i)Leak[\\s*]+test,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+the[\\s*]+can[\\s*]+on[\\s*]+dry[\\s*]+kitchen[\\s*]+paper,[\\s*]+fill[\\s*]+it[\\s*]+up[\\s*]+to[\\s*]+the[\\s*]+notch[\\s*]+and[\\s*]+leave[\\s*]+it[\\s*]+for[\\s*]+an[\\s*]+hour,[\\s*]+out[\\s*]+of[\\s*]+reach\\.[\\s*]+The[\\s*]+paper[\\s*]+must[\\s*]+stay[\\s*]+dry\\.[\\s*]+Wet\\?[\\s*]+Do[\\s*]+not[\\s*]+use[\\s*]+this[\\s*]+can\\.[\\s*]+After[\\s*]+the[\\s*]+hour,[\\s*]+empty[\\s*]+the[\\s*]+can[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away[\\s*]+and[\\s*]+dry[\\s*]+it\\.",
+   "why": "K"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new can is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+can[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "tie",
+   "page": 2,
+   "text": "The day before, wash the stone and the spoons. Only the grown-up cuts the two strings, 40 cm each; put the scissors away, out of reach, before the child comes. Put two rubber bands crosswise round the stone, or one wound tight, and tie a string to them. Hold the three spoons together, wind a rubber band tight round the handles just below the bowls, and tie the other string to it. Lift each by its string and shake it gently: nothing slips.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+wash[\\s*]+the[\\s*]+stone[\\s*]+and[\\s*]+the[\\s*]+spoons\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+cuts[\\s*]+the[\\s*]+two[\\s*]+strings,[\\s*]+40[\\s*]+cm[\\s*]+each;[\\s*]+put[\\s*]+the[\\s*]+scissors[\\s*]+away,[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+comes\\.[\\s*]+Put[\\s*]+two[\\s*]+rubber[\\s*]+bands[\\s*]+crosswise[\\s*]+round[\\s*]+the[\\s*]+stone,[\\s*]+or[\\s*]+one[\\s*]+wound[\\s*]+tight,[\\s*]+and[\\s*]+tie[\\s*]+a[\\s*]+string[\\s*]+to[\\s*]+them\\.[\\s*]+Hold[\\s*]+the[\\s*]+three[\\s*]+spoons[\\s*]+together,[\\s*]+wind[\\s*]+a[\\s*]+rubber[\\s*]+band[\\s*]+tight[\\s*]+round[\\s*]+the[\\s*]+handles[\\s*]+just[\\s*]+below[\\s*]+the[\\s*]+bowls,[\\s*]+and[\\s*]+tie[\\s*]+the[\\s*]+other[\\s*]+string[\\s*]+to[\\s*]+it\\.[\\s*]+Lift[\\s*]+each[\\s*]+by[\\s*]+its[\\s*]+string[\\s*]+and[\\s*]+shake[\\s*]+it[\\s*]+gently:[\\s*]+nothing[\\s*]+slips\\.",
+   "why": "K: adult job"
+  },
+  {
+   "id": "fit_dry",
+   "page": 2,
+   "text": "Lower the stone, then the spoons with their handles down, into the dry can. Both slide in and out freely and stay below the notch. Too wide or too long? Choose another.",
+   "regex": "(?i)Lower[\\s*]+the[\\s*]+stone,[\\s*]+then[\\s*]+the[\\s*]+spoons[\\s*]+with[\\s*]+their[\\s*]+handles[\\s*]+down,[\\s*]+into[\\s*]+the[\\s*]+dry[\\s*]+can\\.[\\s*]+Both[\\s*]+slide[\\s*]+in[\\s*]+and[\\s*]+out[\\s*]+freely[\\s*]+and[\\s*]+stay[\\s*]+below[\\s*]+the[\\s*]+notch\\.[\\s*]+Too[\\s*]+wide[\\s*]+or[\\s*]+too[\\s*]+long\\?[\\s*]+Choose[\\s*]+another\\.",
+   "why": "K: test fit"
+  },
+  {
+   "id": "spout_test",
+   "page": 2,
+   "text": "Try the spout once. Stand the can in the tray and tape its foot down with two strips, on the side away from the spout. Put a pot under the nose, fill the can until it runs over and wait for the last drop. Weigh the other pot, dry, and put it under the nose. Then pour in 20 g of water and wait again. Weigh this pot and take away its dry weight: 18 to 22 g is right. Not right? Make the tray level, stir one small drop of dish soap into the can, and try again. Still not right? Clear any plastic strings out of the notch, the spout and the nose, and try once more. Still wrong? Do not use this can. Then empty the can and the pots into the sink straight away and dry them.",
+   "regex": "(?i)Try[\\s*]+the[\\s*]+spout[\\s*]+once\\.[\\s*]+Stand[\\s*]+the[\\s*]+can[\\s*]+in[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+tape[\\s*]+its[\\s*]+foot[\\s*]+down[\\s*]+with[\\s*]+two[\\s*]+strips,[\\s*]+on[\\s*]+the[\\s*]+side[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+spout\\.[\\s*]+Put[\\s*]+a[\\s*]+pot[\\s*]+under[\\s*]+the[\\s*]+nose,[\\s*]+fill[\\s*]+the[\\s*]+can[\\s*]+until[\\s*]+it[\\s*]+runs[\\s*]+over[\\s*]+and[\\s*]+wait[\\s*]+for[\\s*]+the[\\s*]+last[\\s*]+drop\\.[\\s*]+Weigh[\\s*]+the[\\s*]+other[\\s*]+pot,[\\s*]+dry,[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+under[\\s*]+the[\\s*]+nose\\.[\\s*]+Then[\\s*]+pour[\\s*]+in[\\s*]+20[\\s*]+g[\\s*]+of[\\s*]+water[\\s*]+and[\\s*]+wait[\\s*]+again\\.[\\s*]+Weigh[\\s*]+this[\\s*]+pot[\\s*]+and[\\s*]+take[\\s*]+away[\\s*]+its[\\s*]+dry[\\s*]+weight:[\\s*]+18[\\s*]+to[\\s*]+22[\\s*]+g[\\s*]+is[\\s*]+right\\.[\\s*]+Not[\\s*]+right\\?[\\s*]+Make[\\s*]+the[\\s*]+tray[\\s*]+level,[\\s*]+stir[\\s*]+one[\\s*]+small[\\s*]+drop[\\s*]+of[\\s*]+dish[\\s*]+soap[\\s*]+into[\\s*]+the[\\s*]+can,[\\s*]+and[\\s*]+try[\\s*]+again\\.[\\s*]+Still[\\s*]+not[\\s*]+right\\?[\\s*]+Clear[\\s*]+any[\\s*]+plastic[\\s*]+strings[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+notch,[\\s*]+the[\\s*]+spout[\\s*]+and[\\s*]+the[\\s*]+nose,[\\s*]+and[\\s*]+try[\\s*]+once[\\s*]+more\\.[\\s*]+Still[\\s*]+wrong\\?[\\s*]+Do[\\s*]+not[\\s*]+use[\\s*]+this[\\s*]+can\\.[\\s*]+Then[\\s*]+empty[\\s*]+the[\\s*]+can[\\s*]+and[\\s*]+the[\\s*]+pots[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away[\\s*]+and[\\s*]+dry[\\s*]+them\\.",
+   "why": "K: one trial the day before"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (model estimate): the stone pushes out about 30 to 70 g of water, the spoons only about 6 to 13 g. So every drop counts.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+the[\\s*]+stone[\\s*]+pushes[\\s*]+out[\\s*]+about[\\s*]+30[\\s*]+to[\\s*]+70[\\s*]+g[\\s*]+of[\\s*]+water,[\\s*]+the[\\s*]+spoons[\\s*]+only[\\s*]+about[\\s*]+6[\\s*]+to[\\s*]+13[\\s*]+g\\.[\\s*]+So[\\s*]+every[\\s*]+drop[\\s*]+counts\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "not_yet_tried",
+   "page": 2,
+   "text": "Nobody has tried this can yet: the numbers are worked out.",
+   "regex": "(?i)Nobody[\\s*]+has[\\s*]+tried[\\s*]+this[\\s*]+can[\\s*]+yet:[\\s*]+the[\\s*]+numbers[\\s*]+are[\\s*]+worked[\\s*]+out\\.",
+   "why": "M: nothing measured"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: a low, steady table, with the scale beside the tray, on a dry place. Stand the can in the tray and tape its foot down with two strips, on the side away from the spout. Put a pot under the nose of the spout, close to the foot of the can.",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+low,[\\s*]+steady[\\s*]+table,[\\s*]+with[\\s*]+the[\\s*]+scale[\\s*]+beside[\\s*]+the[\\s*]+tray,[\\s*]+on[\\s*]+a[\\s*]+dry[\\s*]+place\\.[\\s*]+Stand[\\s*]+the[\\s*]+can[\\s*]+in[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+tape[\\s*]+its[\\s*]+foot[\\s*]+down[\\s*]+with[\\s*]+two[\\s*]+strips,[\\s*]+on[\\s*]+the[\\s*]+side[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+spout\\.[\\s*]+Put[\\s*]+a[\\s*]+pot[\\s*]+under[\\s*]+the[\\s*]+nose[\\s*]+of[\\s*]+the[\\s*]+spout,[\\s*]+close[\\s*]+to[\\s*]+the[\\s*]+foot[\\s*]+of[\\s*]+the[\\s*]+can\\.",
+   "why": "N, F16: a taped can does not tip"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session, also while the can stands full.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session,[\\s*]+also[\\s*]+while[\\s*]+the[\\s*]+can[\\s*]+stands[\\s*]+full\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, test, cut the strings, tie, tape the can down, fill the jug, carry it and empty the can. The child does: weighs, pours, guesses, lowers the stone and the spoons, waits for the last drop, and divides.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+test,[\\s*]+cut[\\s*]+the[\\s*]+strings,[\\s*]+tie,[\\s*]+tape[\\s*]+the[\\s*]+can[\\s*]+down,[\\s*]+fill[\\s*]+the[\\s*]+jug,[\\s*]+carry[\\s*]+it[\\s*]+and[\\s*]+empty[\\s*]+the[\\s*]+can\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+weighs,[\\s*]+pours,[\\s*]+guesses,[\\s*]+lowers[\\s*]+the[\\s*]+stone[\\s*]+and[\\s*]+the[\\s*]+spoons,[\\s*]+waits[\\s*]+for[\\s*]+the[\\s*]+last[\\s*]+drop,[\\s*]+and[\\s*]+divides\\.",
+   "why": "F17"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "text": "Everything wet stays over the tray. Wipe up spills at once: wet floors are slippery. Dry your hands before you touch the scale.",
+   "regex": "(?i)Everything[\\s*]+wet[\\s*]+stays[\\s*]+over[\\s*]+the[\\s*]+tray\\.[\\s*]+Wipe[\\s*]+up[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+wet[\\s*]+floors[\\s*]+are[\\s*]+slippery\\.[\\s*]+Dry[\\s*]+your[\\s*]+hands[\\s*]+before[\\s*]+you[\\s*]+touch[\\s*]+the[\\s*]+scale\\.",
+   "why": "F16"
+  },
+  {
+   "id": "no_drink",
+   "page": 3,
+   "text": "Nobody drinks from the can or the pots, and nothing from them is tasted. The can is never used for food or drink.",
+   "regex": "(?i)Nobody[\\s*]+drinks[\\s*]+from[\\s*]+the[\\s*]+can[\\s*]+or[\\s*]+the[\\s*]+pots,[\\s*]+and[\\s*]+nothing[\\s*]+from[\\s*]+them[\\s*]+is[\\s*]+tasted\\.[\\s*]+The[\\s*]+can[\\s*]+is[\\s*]+never[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+or[\\s*]+drink\\.",
+   "why": "F18"
+  },
+  {
+   "id": "stone_low",
+   "page": 3,
+   "text": "Hold the stone and the spoons only over the tray and lower them slowly by the string. Nobody swings or throws them.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+stone[\\s*]+and[\\s*]+the[\\s*]+spoons[\\s*]+only[\\s*]+over[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+lower[\\s*]+them[\\s*]+slowly[\\s*]+by[\\s*]+the[\\s*]+string\\.[\\s*]+Nobody[\\s*]+swings[\\s*]+or[\\s*]+throws[\\s*]+them\\.",
+   "why": "F: a stone of up to 200 g on a string"
+  },
+  {
+   "id": "smallest",
+   "page": 3,
+   "text": "The stone is at least 3 cm wide. No coins, marbles, beads or pebbles: small children can choke on them.",
+   "regex": "(?i)The[\\s*]+stone[\\s*]+is[\\s*]+at[\\s*]+least[\\s*]+3[\\s*]+cm[\\s*]+wide\\.[\\s*]+No[\\s*]+coins,[\\s*]+marbles,[\\s*]+beads[\\s*]+or[\\s*]+pebbles:[\\s*]+small[\\s*]+children[\\s*]+can[\\s*]+choke[\\s*]+on[\\s*]+them\\.",
+   "why": "F13"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "The can is 17 cm tall. There are no small printed parts.",
+   "regex": "(?i)The[\\s*]+can[\\s*]+is[\\s*]+17[\\s*]+cm[\\s*]+tall\\.[\\s*]+There[\\s*]+are[\\s*]+no[\\s*]+small[\\s*]+printed[\\s*]+parts\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the can: rim, spout, nose, wall and foot. No cracks, no sharp edges. Look at the rubber bands and the strings too.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+can:[\\s*]+rim,[\\s*]+spout,[\\s*]+nose,[\\s*]+wall[\\s*]+and[\\s*]+foot\\.[\\s*]+No[\\s*]+cracks,[\\s*]+no[\\s*]+sharp[\\s*]+edges\\.[\\s*]+Look[\\s*]+at[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+and[\\s*]+the[\\s*]+strings[\\s*]+too\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the can cracks or drips anywhere but at the nose, if its spout or foot breaks, if the tape lets go and the can wobbles, or if a rubber band or a string slips or snaps. Then you empty the can into the sink and wipe everything dry.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+can[\\s*]+cracks[\\s*]+or[\\s*]+drips[\\s*]+anywhere[\\s*]+but[\\s*]+at[\\s*]+the[\\s*]+nose,[\\s*]+if[\\s*]+its[\\s*]+spout[\\s*]+or[\\s*]+foot[\\s*]+breaks,[\\s*]+if[\\s*]+the[\\s*]+tape[\\s*]+lets[\\s*]+go[\\s*]+and[\\s*]+the[\\s*]+can[\\s*]+wobbles,[\\s*]+or[\\s*]+if[\\s*]+a[\\s*]+rubber[\\s*]+band[\\s*]+or[\\s*]+a[\\s*]+string[\\s*]+slips[\\s*]+or[\\s*]+snaps\\.[\\s*]+Then[\\s*]+you[\\s*]+empty[\\s*]+the[\\s*]+can[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+and[\\s*]+wipe[\\s*]+everything[\\s*]+dry\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the water, the stone, the rubber bands, the strings and any broken bits out of reach. They can choke on a rubber band or a broken bit, a string can go round a neck, and a little water is enough to drown.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+water,[\\s*]+the[\\s*]+stone,[\\s*]+the[\\s*]+rubber[\\s*]+bands,[\\s*]+the[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach\\.[\\s*]+They[\\s*]+can[\\s*]+choke[\\s*]+on[\\s*]+a[\\s*]+rubber[\\s*]+band[\\s*]+or[\\s*]+a[\\s*]+broken[\\s*]+bit,[\\s*]+a[\\s*]+string[\\s*]+can[\\s*]+go[\\s*]+round[\\s*]+a[\\s*]+neck,[\\s*]+and[\\s*]+a[\\s*]+little[\\s*]+water[\\s*]+is[\\s*]+enough[\\s*]+to[\\s*]+drown\\.",
+   "why": "F13, F16"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: you empty the can, both pots, the jug and the tray into the sink straight away. Take off the tape, the rubber bands and the strings. Wash the spoons before they are used for food again. Dry the can.",
+   "regex": "(?i)Clean-up:[\\s*]+you[\\s*]+empty[\\s*]+the[\\s*]+can,[\\s*]+both[\\s*]+pots,[\\s*]+the[\\s*]+jug[\\s*]+and[\\s*]+the[\\s*]+tray[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away\\.[\\s*]+Take[\\s*]+off[\\s*]+the[\\s*]+tape,[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+and[\\s*]+the[\\s*]+strings\\.[\\s*]+Wash[\\s*]+the[\\s*]+spoons[\\s*]+before[\\s*]+they[\\s*]+are[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+again\\.[\\s*]+Dry[\\s*]+the[\\s*]+can\\.",
+   "why": "F16, F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the dry can, the stone, the rubber bands and the strings out of reach of children under 3. The pots go in the recycling.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+dry[\\s*]+can,[\\s*]+the[\\s*]+stone,[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+and[\\s*]+the[\\s*]+strings[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+The[\\s*]+pots[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+recycling\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Where does the water in the pot come from?\" \"Which one needed more room?\"",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"Where[\\s*]+does[\\s*]+the[\\s*]+water[\\s*]+in[\\s*]+the[\\s*]+pot[\\s*]+come[\\s*]+from\\?\"[\\s*]+\"Which[\\s*]+one[\\s*]+needed[\\s*]+more[\\s*]+room\\?\"",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: at the steps"
+  },
+  {
+   "id": "dry_hands_step",
+   "page": 4,
+   "text": "Dry your hands before you touch the scale.",
+   "regex": "(?i)Dry[\\s*]+your[\\s*]+hands[\\s*]+before[\\s*]+you[\\s*]+touch[\\s*]+the[\\s*]+scale\\.",
+   "why": "F16: at the step"
+  },
+  {
+   "id": "spills_step",
+   "page": 4,
+   "text": "Wipe up spills at once: wet floors are slippery.",
+   "regex": "(?i)Wipe[\\s*]+up[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+wet[\\s*]+floors[\\s*]+are[\\s*]+slippery\\.",
+   "why": "F16: at the step"
+  },
+  {
+   "id": "no_drink_step",
+   "page": 4,
+   "text": "Nobody drinks from the can or the pots.",
+   "regex": "(?i)Nobody[\\s*]+drinks[\\s*]+from[\\s*]+the[\\s*]+can[\\s*]+or[\\s*]+the[\\s*]+pots\\.",
+   "why": "F18: at the step"
+  },
+  {
+   "id": "fill_step",
+   "page": 4,
+   "text": "Pour slowly until water runs out of the spout. Stop. Wait until no drop has fallen for 10 seconds.",
+   "regex": "(?i)Pour[\\s*]+slowly[\\s*]+until[\\s*]+water[\\s*]+runs[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+spout\\.[\\s*]+Stop\\.[\\s*]+Wait[\\s*]+until[\\s*]+no[\\s*]+drop[\\s*]+has[\\s*]+fallen[\\s*]+for[\\s*]+10[\\s*]+seconds\\.",
+   "why": "K: the level is set by the spout"
+  },
+  {
+   "id": "no_top_up",
+   "page": 4,
+   "text": "Now nobody pours, pushes or lifts the can.",
+   "regex": "(?i)Now[\\s*]+nobody[\\s*]+pours,[\\s*]+pushes[\\s*]+or[\\s*]+lifts[\\s*]+the[\\s*]+can\\.",
+   "why": "K"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "N, C"
+  },
+  {
+   "id": "lower_step",
+   "page": 5,
+   "text": "Hold the stone over the can. Lower it slowly by its string, over the tray, and count to five. Let it stand on the bottom, right under water. Keep hold of the string.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+stone[\\s*]+over[\\s*]+the[\\s*]+can\\.[\\s*]+Lower[\\s*]+it[\\s*]+slowly[\\s*]+by[\\s*]+its[\\s*]+string,[\\s*]+over[\\s*]+the[\\s*]+tray,[\\s*]+and[\\s*]+count[\\s*]+to[\\s*]+five\\.[\\s*]+Let[\\s*]+it[\\s*]+stand[\\s*]+on[\\s*]+the[\\s*]+bottom,[\\s*]+right[\\s*]+under[\\s*]+water\\.[\\s*]+Keep[\\s*]+hold[\\s*]+of[\\s*]+the[\\s*]+string\\.",
+   "why": "K, F: at the step"
+  },
+  {
+   "id": "fingers_step",
+   "page": 5,
+   "text": "Fingers stay out of the water: they push water out too.",
+   "regex": "(?i)Fingers[\\s*]+stay[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+water:[\\s*]+they[\\s*]+push[\\s*]+water[\\s*]+out[\\s*]+too\\.",
+   "why": "K"
+  },
+  {
+   "id": "wait_step",
+   "page": 5,
+   "text": "Wait until no drop has fallen for 10 seconds.",
+   "regex": "(?i)Wait[\\s*]+until[\\s*]+no[\\s*]+drop[\\s*]+has[\\s*]+fallen[\\s*]+for[\\s*]+10[\\s*]+seconds\\.",
+   "why": "K"
+  },
+  {
+   "id": "weigh_step",
+   "page": 5,
+   "text": "Weigh the pot with its water. Take away the weight of the empty pot. That is the weight of the water.",
+   "regex": "(?i)Weigh[\\s*]+the[\\s*]+pot[\\s*]+with[\\s*]+its[\\s*]+water\\.[\\s*]+Take[\\s*]+away[\\s*]+the[\\s*]+weight[\\s*]+of[\\s*]+the[\\s*]+empty[\\s*]+pot\\.[\\s*]+That[\\s*]+is[\\s*]+the[\\s*]+weight[\\s*]+of[\\s*]+the[\\s*]+water\\.",
+   "why": "K"
+  },
+  {
+   "id": "spoons_step",
+   "page": 5,
+   "text": "Now the spoons, handles down, in the same way. The pot must be empty and dry, and the can full to the last drop again.",
+   "regex": "(?i)Now[\\s*]+the[\\s*]+spoons,[\\s*]+handles[\\s*]+down,[\\s*]+in[\\s*]+the[\\s*]+same[\\s*]+way\\.[\\s*]+The[\\s*]+pot[\\s*]+must[\\s*]+be[\\s*]+empty[\\s*]+and[\\s*]+dry,[\\s*]+and[\\s*]+the[\\s*]+can[\\s*]+full[\\s*]+to[\\s*]+the[\\s*]+last[\\s*]+drop[\\s*]+again\\.",
+   "why": "K"
+  },
+  {
+   "id": "spoons_low_step",
+   "page": 5,
+   "text": "Lower them slowly by the string, over the tray, and count to five. The spoons must be right under water.",
+   "regex": "(?i)Lower[\\s*]+them[\\s*]+slowly[\\s*]+by[\\s*]+the[\\s*]+string,[\\s*]+over[\\s*]+the[\\s*]+tray,[\\s*]+and[\\s*]+count[\\s*]+to[\\s*]+five\\.[\\s*]+The[\\s*]+spoons[\\s*]+must[\\s*]+be[\\s*]+right[\\s*]+under[\\s*]+water\\.",
+   "why": "F, K: at the step"
+  },
+  {
+   "id": "divide_step",
+   "page": 5,
+   "text": "Divide: weight of the thing ÷ weight of its water. For example, 60 g ÷ 15 g = 4: four times as heavy as its water.",
+   "regex": "(?i)Divide:[\\s*]+weight[\\s*]+of[\\s*]+the[\\s*]+thing[\\s*]+÷[\\s*]+weight[\\s*]+of[\\s*]+its[\\s*]+water\\.[\\s*]+For[\\s*]+example,[\\s*]+60[\\s*]+g[\\s*]+÷[\\s*]+15[\\s*]+g[\\s*]+=[\\s*]+4:[\\s*]+four[\\s*]+times[\\s*]+as[\\s*]+heavy[\\s*]+as[\\s*]+its[\\s*]+water\\.",
+   "why": "K, M"
+  },
+  {
+   "id": "clean_up_step",
+   "page": 5,
+   "text": "All done? The grown-up empties the can and the pots into the sink straight away.",
+   "regex": "(?i)All[\\s*]+done\\?[\\s*]+The[\\s*]+grown-up[\\s*]+empties[\\s*]+the[\\s*]+can[\\s*]+and[\\s*]+the[\\s*]+pots[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away\\.",
+   "why": "F16: at the step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "second_stone",
+   "page": 6,
+   "text": "Use a stone at least 3 cm wide, never a small pebble. The grown-up puts the rubber bands round it. Lower it slowly by its string, over the tray.",
+   "regex": "(?i)Use[\\s*]+a[\\s*]+stone[\\s*]+at[\\s*]+least[\\s*]+3[\\s*]+cm[\\s*]+wide,[\\s*]+never[\\s*]+a[\\s*]+small[\\s*]+pebble\\.[\\s*]+The[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+round[\\s*]+it\\.[\\s*]+Lower[\\s*]+it[\\s*]+slowly[\\s*]+by[\\s*]+its[\\s*]+string,[\\s*]+over[\\s*]+the[\\s*]+tray\\.",
+   "why": "F13: at the step"
+  },
+  {
+   "id": "dish_soap_step",
+   "page": 6,
+   "text": "The grown-up stirs one small drop of dish soap into the can.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+stirs[\\s*]+one[\\s*]+small[\\s*]+drop[\\s*]+of[\\s*]+dish[\\s*]+soap[\\s*]+into[\\s*]+the[\\s*]+can\\.",
+   "why": "F, K: help row"
+  },
+  {
+   "id": "new_spoons_weighed",
+   "page": 5,
+   "text": "Weigh them dry, write down the new weight, and fill the can to the last drop.",
+   "regex": "(?i)Weigh[\\s*]+them[\\s*]+dry,[\\s*]+write[\\s*]+down[\\s*]+the[\\s*]+new[\\s*]+weight,[\\s*]+and[\\s*]+fill[\\s*]+the[\\s*]+can[\\s*]+to[\\s*]+the[\\s*]+last[\\s*]+drop\\.",
+   "why": "K: other spoons, other weight"
+  },
+  {
+   "id": "hold_still",
+   "page": 5,
+   "text": "Hard to hold still? Rest your elbow on the table, or let the grown-up hold the string.",
+   "regex": "(?i)Hard[\\s*]+to[\\s*]+hold[\\s*]+still\\?[\\s*]+Rest[\\s*]+your[\\s*]+elbow[\\s*]+on[\\s*]+the[\\s*]+table,[\\s*]+or[\\s*]+let[\\s*]+the[\\s*]+grown-up[\\s*]+hold[\\s*]+the[\\s*]+string\\.",
+   "why": "R: easier way"
+  },
+  {
+   "id": "do_again",
+   "page": 6,
+   "text": "To do one again: lift it out, empty and dry the weighed pot, and fill the can to the last drop.",
+   "regex": "(?i)To[\\s*]+do[\\s*]+one[\\s*]+again:[\\s*]+lift[\\s*]+it[\\s*]+out,[\\s*]+empty[\\s*]+and[\\s*]+dry[\\s*]+the[\\s*]+weighed[\\s*]+pot,[\\s*]+and[\\s*]+fill[\\s*]+the[\\s*]+can[\\s*]+to[\\s*]+the[\\s*]+last[\\s*]+drop\\.",
+   "why": "K: lost water makes the weighing wrong"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "can": [
+   "beaker",
+   "vessel"
+  ],
+  "spout": [
+   "channel"
+  ],
+  "nose": [
+   "beak"
+  ],
+  "notch": [
+   "gap"
+  ],
+  "pot": [
+   "beaker"
+  ],
+  "number": [
+   "ratio"
+  ],
+  "push out": [
+   "displace"
+  ],
+  "small spoon": [
+   "teaspoon"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+above[\\s*]+all[\\s*]+round[\\s*]+the[\\s*]+rim,[\\s*]+in[\\s*]+the[\\s*]+spout[\\s*]+and[\\s*]+at[\\s*]+its[\\s*]+nose\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "leak_test",
+   "when": "right after printing",
+   "regex": "(?i)Leak[\\s*]+test,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+the[\\s*]+can[\\s*]+on[\\s*]+dry[\\s*]+kitchen[\\s*]+paper,[\\s*]+fill[\\s*]+it[\\s*]+up[\\s*]+to[\\s*]+the[\\s*]+notch[\\s*]+and[\\s*]+leave[\\s*]+it[\\s*]+for[\\s*]+an[\\s*]+hour,[\\s*]+out[\\s*]+of[\\s*]+reach\\.[\\s*]+The[\\s*]+paper[\\s*]+must[\\s*]+stay[\\s*]+dry\\.[\\s*]+Wet\\?[\\s*]+Do[\\s*]+not[\\s*]+use[\\s*]+this[\\s*]+can\\.[\\s*]+After[\\s*]+the[\\s*]+hour,[\\s*]+empty[\\s*]+the[\\s*]+can[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away[\\s*]+and[\\s*]+dry[\\s*]+it\\."
+  },
+  {
+   "id": "tie",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+wash[\\s*]+the[\\s*]+stone[\\s*]+and[\\s*]+the[\\s*]+spoons\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+cuts[\\s*]+the[\\s*]+two[\\s*]+strings,[\\s*]+40[\\s*]+cm[\\s*]+each;[\\s*]+put[\\s*]+the[\\s*]+scissors[\\s*]+away,[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+comes\\.[\\s*]+Put[\\s*]+two[\\s*]+rubber[\\s*]+bands[\\s*]+crosswise[\\s*]+round[\\s*]+the[\\s*]+stone,[\\s*]+or[\\s*]+one[\\s*]+wound[\\s*]+tight,[\\s*]+and[\\s*]+tie[\\s*]+a[\\s*]+string[\\s*]+to[\\s*]+them\\.[\\s*]+Hold[\\s*]+the[\\s*]+three[\\s*]+spoons[\\s*]+together,[\\s*]+wind[\\s*]+a[\\s*]+rubber[\\s*]+band[\\s*]+tight[\\s*]+round[\\s*]+the[\\s*]+handles[\\s*]+just[\\s*]+below[\\s*]+the[\\s*]+bowls,[\\s*]+and[\\s*]+tie[\\s*]+the[\\s*]+other[\\s*]+string[\\s*]+to[\\s*]+it\\.[\\s*]+Lift[\\s*]+each[\\s*]+by[\\s*]+its[\\s*]+string[\\s*]+and[\\s*]+shake[\\s*]+it[\\s*]+gently:[\\s*]+nothing[\\s*]+slips\\."
+  },
+  {
+   "id": "fit_dry",
+   "when": "the day before",
+   "regex": "(?i)Lower[\\s*]+the[\\s*]+stone,[\\s*]+then[\\s*]+the[\\s*]+spoons[\\s*]+with[\\s*]+their[\\s*]+handles[\\s*]+down,[\\s*]+into[\\s*]+the[\\s*]+dry[\\s*]+can\\.[\\s*]+Both[\\s*]+slide[\\s*]+in[\\s*]+and[\\s*]+out[\\s*]+freely[\\s*]+and[\\s*]+stay[\\s*]+below[\\s*]+the[\\s*]+notch\\.[\\s*]+Too[\\s*]+wide[\\s*]+or[\\s*]+too[\\s*]+long\\?[\\s*]+Choose[\\s*]+another\\."
+  },
+  {
+   "id": "spout_test",
+   "when": "the day before",
+   "regex": "(?i)Try[\\s*]+the[\\s*]+spout[\\s*]+once\\.[\\s*]+Stand[\\s*]+the[\\s*]+can[\\s*]+in[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+tape[\\s*]+its[\\s*]+foot[\\s*]+down[\\s*]+with[\\s*]+two[\\s*]+strips,[\\s*]+on[\\s*]+the[\\s*]+side[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+spout\\.[\\s*]+Put[\\s*]+a[\\s*]+pot[\\s*]+under[\\s*]+the[\\s*]+nose,[\\s*]+fill[\\s*]+the[\\s*]+can[\\s*]+until[\\s*]+it[\\s*]+runs[\\s*]+over[\\s*]+and[\\s*]+wait[\\s*]+for[\\s*]+the[\\s*]+last[\\s*]+drop\\.[\\s*]+Weigh[\\s*]+the[\\s*]+other[\\s*]+pot,[\\s*]+dry,[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+under[\\s*]+the[\\s*]+nose\\.[\\s*]+Then[\\s*]+pour[\\s*]+in[\\s*]+20[\\s*]+g[\\s*]+of[\\s*]+water[\\s*]+and[\\s*]+wait[\\s*]+again\\.[\\s*]+Weigh[\\s*]+this[\\s*]+pot[\\s*]+and[\\s*]+take[\\s*]+away[\\s*]+its[\\s*]+dry[\\s*]+weight:[\\s*]+18[\\s*]+to[\\s*]+22[\\s*]+g[\\s*]+is[\\s*]+right\\.[\\s*]+Not[\\s*]+right\\?[\\s*]+Make[\\s*]+the[\\s*]+tray[\\s*]+level,[\\s*]+stir[\\s*]+one[\\s*]+small[\\s*]+drop[\\s*]+of[\\s*]+dish[\\s*]+soap[\\s*]+into[\\s*]+the[\\s*]+can,[\\s*]+and[\\s*]+try[\\s*]+again\\.[\\s*]+Still[\\s*]+not[\\s*]+right\\?[\\s*]+Clear[\\s*]+any[\\s*]+plastic[\\s*]+strings[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+notch,[\\s*]+the[\\s*]+spout[\\s*]+and[\\s*]+the[\\s*]+nose,[\\s*]+and[\\s*]+try[\\s*]+once[\\s*]+more\\.[\\s*]+Still[\\s*]+wrong\\?[\\s*]+Do[\\s*]+not[\\s*]+use[\\s*]+this[\\s*]+can\\.[\\s*]+Then[\\s*]+empty[\\s*]+the[\\s*]+can[\\s*]+and[\\s*]+the[\\s*]+pots[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away[\\s*]+and[\\s*]+dry[\\s*]+them\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+low,[\\s*]+steady[\\s*]+table,[\\s*]+with[\\s*]+the[\\s*]+scale[\\s*]+beside[\\s*]+the[\\s*]+tray,[\\s*]+on[\\s*]+a[\\s*]+dry[\\s*]+place\\.[\\s*]+Stand[\\s*]+the[\\s*]+can[\\s*]+in[\\s*]+the[\\s*]+tray[\\s*]+and[\\s*]+tape[\\s*]+its[\\s*]+foot[\\s*]+down[\\s*]+with[\\s*]+two[\\s*]+strips,[\\s*]+on[\\s*]+the[\\s*]+side[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+spout\\.[\\s*]+Put[\\s*]+a[\\s*]+pot[\\s*]+under[\\s*]+the[\\s*]+nose[\\s*]+of[\\s*]+the[\\s*]+spout,[\\s*]+close[\\s*]+to[\\s*]+the[\\s*]+foot[\\s*]+of[\\s*]+the[\\s*]+can\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+can:[\\s*]+rim,[\\s*]+spout,[\\s*]+nose,[\\s*]+wall[\\s*]+and[\\s*]+foot\\.[\\s*]+No[\\s*]+cracks,[\\s*]+no[\\s*]+sharp[\\s*]+edges\\.[\\s*]+Look[\\s*]+at[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+and[\\s*]+the[\\s*]+strings[\\s*]+too\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean-up:[\\s*]+you[\\s*]+empty[\\s*]+the[\\s*]+can,[\\s*]+both[\\s*]+pots,[\\s*]+the[\\s*]+jug[\\s*]+and[\\s*]+the[\\s*]+tray[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away\\.[\\s*]+Take[\\s*]+off[\\s*]+the[\\s*]+tape,[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+and[\\s*]+the[\\s*]+strings\\.[\\s*]+Wash[\\s*]+the[\\s*]+spoons[\\s*]+before[\\s*]+they[\\s*]+are[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+again\\.[\\s*]+Dry[\\s*]+the[\\s*]+can\\."
+  },
+  {
+   "id": "storage",
+   "when": "clean-up",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+dry[\\s*]+can,[\\s*]+the[\\s*]+stone,[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+and[\\s*]+the[\\s*]+strings[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+The[\\s*]+pots[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+recycling\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "room",
+   "text": "Two things cannot be in the same place. The stone needs room, so water has to go. It pushes out exactly as much water as the room it takes.",
+   "true_for": [
+    "everything that is right under water and soaks up none"
+   ],
+   "false_for": [
+    "things that float",
+    "things with open holes that fill with water"
+   ]
+  },
+  {
+   "id": "fair",
+   "text": "The water in the pot is as big as the stone. That is fair: the same room, filled with stone or water.",
+   "true_for": [
+    "the stone",
+    "the spoons"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "answer_why",
+   "text": "The stone weighs more because it is bigger. But steel has more stuff in the same room than stone. That is called density.",
+   "true_for": [
+    "a stone heavier than the three spoons, as chosen by the grown-up"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "true_values",
+   "text": "Stainless steel is really a bit under 8 times as heavy as water, most hard stones 2½ to 3 times.",
+   "true_for": [
+    "stainless steel, 7.7 to 8.0",
+    "hard stones; the model uses 2.3 to 3.0"
+   ],
+   "false_for": [
+    "aluminium spoons",
+    "pumice, brick"
+   ]
+  },
+  {
+   "id": "float",
+   "text": "A thing lighter than its own size in water floats. This can cannot measure it: part stays above the water.",
+   "true_for": [
+    "cork, wood, ice"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "second_stone_912",
+   "text": "A bigger stone of the same kind pushes out more water, but its number stays nearly the same: it belongs to the kind of stone, not to the size.",
+   "true_for": [
+    "two hard stones of the same rock"
+   ],
+   "false_for": [
+    "two different rocks",
+    "a stone with holes"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 5, stone and spoons go in",
+   "part": "stone, up to about 200 g, on its string",
+   "load_off_by": "child, over the tray; it stands on the bottom of the can",
+   "hands_away": "no hand on the can; fingers out of the water",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 4, filling",
+   "part": "jug with at most 500 ml",
+   "load_off_by": "child pours, grown-up steadies the jug when asked",
+   "hands_away": "no hand on the can, which is taped to the tray",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "stone about 30 to 70 g of water, spoons about 6 to 13 g",
+   "model_output": "stone_water_g 29 / 51 / 72, spoons_water_g 6 / 9 / 13 (5 %, middle, 95 % of homes)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "the spoons' number is clearly larger",
+   "model_output": "homes_spoons_clearly_larger_pct = 100.0 (at least 1.5 times the stone's)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "stone about 2 to 3 times, spoons about 6 to 10 times",
+   "model_output": "homes_stone_2_to_3_pct = 97.9, homes_spoons_6_to_10_pct = 92.8",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 spout test",
+   "text": "20 g in, 18 to 22 g out",
+   "model_output": "spout_test_18_to_22_g_pct = 94.5",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 lowering",
+   "text": "lower it slowly, count to five",
+   "model_output": "water stays inside the rim in 98.8 % of homes; dropped in within 1 second in 11.3 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "a second stone of the same kind has nearly the same number",
+   "model_output": "differs by 0.08 in the middle home, by less than 0.25 in 95 of 100",
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "judge": "F",
+ "item": "MA+2",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MA+2/page-1.png, dist/preview/MA+2/page-2.png, dist/preview/MA+2/page-3.png, dist/preview/MA+2/page-4.png, dist/preview/MA+2/page-5.png, dist/preview/MA+2/page-6.png",
+  "page-1.png: needs are paper, washable felt-tip 8-14 mm, thin rubber band, tape, table; no prohibited material",
+  "page-2.png: adult printing, test fit, trial the day before, 10 cm from the table edge, board taped by the grown-up",
+  "page-3.png: grown-up stays for the whole session; pinch picture with points 1 (gears) and 2 (arms); marker, band, cap, broken-part, under-3 and clean-up lines all present",
+  "page-4.png: 'A grown-up stays with you'; the grown-up tapes the board (step 3); 'Something cracks? Stop and tell your grown-up'",
+  "page-5.png: cap warning in step 8, band wound by the grown-up in step 9, pinch and face warning before step 10 and again in step 11",
+  "page-6.png: 'Do not press' and 'Do not force it' in the help box; put-away count with the band out of reach of children under 3",
+  "Measured: experiments/MA+2/cad/out/*.stl longest sizes 39.0 (handle), 62.0 (stand), 86.0 (short arm), 149.4 mm (long arm), all watertight; MC-1 pins S, M, L 30.0 mm from mc_1.py",
+  "cad/assembly_checks.json: no overlap through both turns, short arm to handle 29.5 mm or more; handle peg 33 MPa at 20 N (model estimate, not bench-tested), covered by 'Nobody forces the handle' and the inspection line"
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+2/story.md, page 4 step 4: say who prepares the short tape strips, e.g. 'with short strips that the grown-up tears off'"
+ ],
+ "judged_hash": "714d50b492bf9a1106f77214bfba3cbc9ccee39510493ca19121c8ffadfddda9",
+ "pages_viewed": [
+  "dist/preview/MA+2/page-1.png",
+  "dist/preview/MA+2/page-2.png",
+  "dist/preview/MA+2/page-3.png",
+  "dist/preview/MA+2/page-4.png",
+  "dist/preview/MA+2/page-5.png",
+  "dist/preview/MA+2/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS",
+   "note": "no flame in any step, page or spec section"
+  },
+  {
+   "item": "F2",
+   "result": "PASS",
+   "note": "hand-turned only; printing is a separate grown-up job under 'before the day' (page 2)"
+  },
+  {
+   "item": "F3",
+   "result": "PASS",
+   "note": "no heat step"
+  },
+  {
+   "item": "F4",
+   "result": "PASS",
+   "note": "no chemicals; the only consumable is a washable felt-tip marker (page 1); nothing eaten or drunk"
+  },
+  {
+   "item": "F5",
+   "result": "PASS",
+   "note": "no laser or light source"
+  },
+  {
+   "item": "F6",
+   "result": "PASS",
+   "note": "no mirror"
+  },
+  {
+   "item": "F7",
+   "result": "PASS",
+   "note": "nothing that can grow"
+  },
+  {
+   "item": "F8",
+   "result": "PASS",
+   "note": "no balloon"
+  },
+  {
+   "item": "F9",
+   "result": "PASS",
+   "note": "page 2: 'Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.' Plain PLA; lip and strings peeled off in the same grown-up section, before the day"
+  },
+  {
+   "item": "F10",
+   "result": "PASS",
+   "note": "no magnet in BOM, spec or CAD"
+  },
+  {
+   "item": "F11",
+   "result": "PASS",
+   "note": "no battery"
+  },
+  {
+   "item": "F12",
+   "result": "PASS",
+   "note": "nothing sealed or pressurised"
+  },
+  {
+   "item": "F13",
+   "result": "PASS",
+   "note": "smallest new part handle 39 mm, smallest of all the pin 30 mm (both measured); pegs are part of the short arm and handle; snapped-peg fragments named and binned at once (page 3); marker cap goes on the marker or is kept by the grown-up (pages 3 and 5); under-3 line lists pins, handle, band, cap and broken bits (page 3)"
+  },
+  {
+   "item": "F14",
+   "result": "PASS",
+   "note": "no knife, drill, skewer or scissors in any step; the strips on the board are taped by the grown-up; the short strips in step 4 need no sharp tool"
+  },
+  {
+   "item": "F15",
+   "result": "PASS",
+   "note": "nothing launched; slow hand-turned gears and arms, pinch points drawn and named (page 3), repeated before turning (page 5, box above step 10, and step 11); CAD keeps the short arm 29.5 mm or more from the handle; rubber band wound and removed by the grown-up; parts inspected before every session with a stop rule"
+  },
+  {
+   "item": "F16",
+   "result": "PASS",
+   "note": "no water used"
+  },
+  {
+   "item": "F17",
+   "result": "PASS",
+   "note": "pages 2-3: (a) pinch, marker point and eyes, rubber band, snapping peg, cap; (b) 'You do'; (c) 'The child does'; (d) children under 3; (e) clean up, count into a bag, broken bits in the bin"
+  },
+  {
+   "item": "F18",
+   "result": "PASS",
+   "note": "no food use of printed parts, nothing tasted; the cap 'does not go in the mouth'"
+  },
+  {
+   "item": "F19",
+   "result": "PASS",
+   "note": "spec, CAD, meshes, print notes and booklet give every size and role needed; no separate bom.md exists, the BOM is on page 1 and in spec section 8"
+  }
+ ]
+}

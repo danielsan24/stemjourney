@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MC+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=MC+5 were run: 'assembly checks: all passed'; frame x2 ok=True, watertight, 1 body, 118.47 x 103.4 x 83.0 mm (envelope 170), problems []. Own trimesh check of cad/out/frame.stl, frame.3mf and both bed_180mm plates: watertight, one body, millimetres, one object per file, bed at z = 0.",
+  "Overhang and bridges, measured on the mesh: underside of the leaning arm is at 43.6 degrees; the only faces above 45 degrees are 13.6 mm2 in the 0.4 mm first-layer chamfer; bridges 7.0 mm (hollows) and 6.0 mm (dot), limit 20. No supports or brim needed.",
+  "Walls: 3.2 mm beside a hollow, 3.0 mm over it, 4.0 mm beside the arm's slit; thinner than 1.6 mm only in small corners at the open ends (about 1 mm2 per section).",
+  "Caps: volume model 31.4 g / 1.03 h, light tier, no shrink-pass line needed; print_notes.md also quotes the slicer estimate, 28.9 g / 1.82 h, and spec.md sections 7 and 8 use it. Both are far under 72 g / 3.6 h. print_notes.md states that no frame has been made.",
+  "Fits (mc_plus_5.py): SLIT_END, SLIT_WIDE, SLIT_TAPER, SLIT_FLARE, HOLLOW_W, KNOT_K are named parameters, HOLLOW_H is taken from model.py. The tapered slit is self-adjusting: strings of 0.7, 1.0 and 1.2 mm jam within the taper at -0.15 / 0 / +0.15 mm (asserted in assembly_checks). Adjustment, clearing of the slits and a full test fit are in print_notes.md 'Fits' and 'After printing'; the week 1 coupon is referenced, with the reason it has no string ladder.",
+  "The knot hollow is labelled class 'free' but its height leaves only 0.2 mm over the thickest assumed knot (5.0 against 4.8 mm; 0.05 mm at -0.15). It still holds in the check, a knot is soft, and spec.md section 6 'the base rocks' gives the adjustment.",
+  "print/compatibility.md: verified bed and named stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; print_notes.md uses the same names and says honestly that CORE One+ and K3 were not sliced.",
+  "A1 mini: native fit, tightest margin 30.77 mm; two plates in cad/out/bed_180mm (the current name of the a1mini folder, tools/a1mini.py); 'A1 mini: native fit' in spec.md section 8. No LW-PLA, so A5.4 does not apply.",
+  "Image viewed: experiments/MC+5/cad/out/preview/frame.png (matches the described star, leaning arm, open slits). bed_180mm/plate_1.svg was read as source together with plates.json, not viewed as an image."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MC+5/cad/print_notes.md, 'Fits' table, row 'knot in the hollow', and HOLLOW in experiments/MC+5/model.py: the class 'free' (+0.35 to +0.50 mm) does not match the 0.2 mm of height over a 4.8 mm knot, and a 7 mm bridge can sag into it. Raise HOLLOW to about 5.3 mm (T_PAD to 8.3 to keep 3.0 mm above), or write in the row that the height is a 0.2 mm clearance on a soft knot and why that is enough.",
+  "print/a1mini.md, fit table, the MC+5 rows: they still describe the earlier design (corner holes S/M/L, six tapered pins, 120 mm gauge mark, load tray). Replace them with the four string slits (0.7 to 1.2 mm string) and the knot hollows.",
+  "experiments/MC+5/cad/mc_plus_5.py, frame(): the 3.0 mm corner rounding of the leg ends leaves about 0.2 mm of wall beside the 7 mm hollow at the very end face. A radius of 2.0 mm avoids the sliver."
+ ],
+ "judged_hash": "b5be666a7e541300254a81b30021b40b67a87ad25bd01931f0521c17d110cb87",
+ "confidence": "high"
+}

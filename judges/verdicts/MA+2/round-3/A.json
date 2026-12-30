@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MA+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check MA+2 (run by the judge): 'assembly checks: all passed'; stand, long_arm, short_arm, handle and variant handle_L all ok=True, no problems. Own trimesh check: every .stl and .3mf in cad/out watertight, one body, same size in both formats; largest dimension 149.4 mm (long_arm), under the 170 mm envelope.",
+  "Overhangs, own check: long_arm and short_arm have none above 45 deg. handle has about 7 mm2 up to 57 deg in the first 0.5 mm beside the thin peg's flat; stand has 0.2 mm steps at z 54 to 55 (band groove). Both are declared in cad/print_notes.md 'Mesh checks'. Reported bridge spans are at most 10.2 mm. No supports or brim.",
+  "Walls, own sections of stand.stl: 3.6 mm behind the band groove, but 1.81 mm at the front edges of the V inside the groove (z 46 to 54); long arm 3.78 mm beside a hole. All at or above 1.6 mm.",
+  "Caps: 26.8 g / 0.9 h by the volume model, 23.5 g / 1.39 h by slicer (release/slicer.json, print_notes 'Estimates', spec 7). Light tier, under the 72 g / 3.6 h target, so no shrink pass is needed.",
+  "Fits (ma_plus_2.py, model.py, mc_1.py): all named parameters. Thin peg 6.0 in MC-1's 6.3 hole (0.15 / 0.30 / 0.45 at -0.15 / 0 / +0.15), the pair the added check in references/scoring.md accepts; free fits 8.0 in 8.45 (0.30 to 0.60) and key 6.0 in 6.4 (0.25 to 0.55). Variant handle_L 6.15 (0.00 to 0.30) for a loose handle; a remedy is given for a tight fit; V plus rubber band takes 8 to 14 mm markers. No bought object goes in a bore.",
+  "print_notes.md 'Fits' names the Week 1 coupon and says honestly that it has no ladder for these fits (confirmed in print/fit_coupon/print_notes.md).",
+  "Printers: the notes record slicing without a warning on A1, P2S, A1 mini and CORE One HF0.4 stock profiles; K3 is stated as compatible by bed size and stock profile only, not sliced. The bed sizes and PLA profile names match print/compatibility.md. Nothing has been printed, and the notes say so.",
+  "A1 mini: 'native fit'. cad/out/bed_180mm/plates.json and plate_1.3mf hold all four parts on one plate, extents 169.4 x 86 x 62 mm, clear of the detection corner; variants.3mf holds handle_L. No LW-PLA, so A5.4 does not apply.",
+  "4 and not 5: only the documentation polish listed in non_blocking remains. The input list names no image for judge A, so none was opened. No other verdict was read."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+2/cad/print_notes.md, 'Mesh checks', Walls: add the thinnest wall of the pen stand, 1.8 mm at the front edges of the V inside the band groove (the notes give only 3.6 mm behind the groove); set WALLS['stand'] in cad/ma_plus_2.py (min_wall_mm in parts.json) to 1.8.",
+  "experiments/MA+2/cad/print_notes.md, 'Fits', first row: say that the 0.30 mm nominal play lies between the location class (+0.15 to +0.25) and the free class (+0.35 to +0.50) and is kept because the gears of MC-1 fix the hole.",
+  "experiments/MA+2/cad/print_notes.md, 'Printer compatibility': slice the plate with the Creality K3 stock profile when the maker's slicer is at hand and record the result (already listed under 'Needs a human')."
+ ],
+ "judged_hash": "fe795242e56d714cf796f9dfd5343ba5653245e058565f8bf3ce6ec28420b57d",
+ "confidence": "high"
+}

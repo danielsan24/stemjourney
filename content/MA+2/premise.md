@@ -1,5 +1,7 @@
 # MA+2 — The Two-Arm Drawing Machine · premise
 
+> **Superseded.** This early story premise describes an older machine (two equal wheels, 3 and 6 crank turns). The episode is now an activity card without a story, with gears of 45 and 30 teeth and 2 turns: `story.md` and `experiments/MA+2/spec.md` are the source. Nothing below is on the card.
+
 **Arc 1, The Hum Room · optional side-quest off MA-1 (Rollers That Aren't Round) · bands 6–8 and 9–12 · difficulty 2**
 
 **Hook.** Behind the Hum Room's coat hooks hangs an old, faded paper covered in looping flowers, all perfectly even. In the corner someone has written: "drawn by a machine". Teo traces a loop with his finger: "No hand can do that." Pia already has three ideas for a machine, all with lots of extra arms. Mira wants to know how the machine knows when to stop. Ines asks: "What turns round and round and never forgets where it started?"

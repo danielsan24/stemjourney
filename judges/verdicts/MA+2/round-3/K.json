@@ -1,0 +1,24 @@
+{
+ "judge": "K",
+ "item": "MA+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/MA+2/page-1.png to page-6.png (the rendered dist/pdf-a4/MA+2.pdf; pages 4 and 5 also enlarged) and experiments/MA+2/cad/out/preview/stand.png, long_arm.png, short_arm.png, handle.png, handle_L.png.",
+  "K5.1 met. Page 5 step 10 defines success so a child can see it: stop when the big gear's arrow is at its triangle, look from the open side of the pen stand, a few millimetres beside the dot counts as back. expected.md: about 115 mm (hole 1) and 97 mm (hole 2) away after 1 turn against a middle miss of 2.0 and 2.4 mm after 2 turns; ratios 27 and 23, 'clear'. Model estimates, not a bench test.",
+  "I recomputed the linkage from the CAD coordinates in features.json: 1 turn 115 / 97 mm, 2 turns 0 mm, arms 34-120 and 28-100 degrees. One tooth to either side still gives 113 / 113 mm and 103 / 87 mm, so 'One tooth to the side is fine' (page 4 step 2) is correct. A small gear 5 to 8 teeth off does bring the pen back within about 2 to 5 mm after 1 turn, or brings the arms down to 12-24 degrees: the last failure row on page 6 names exactly those symptoms and gives a full recovery.",
+  "K5.2 met. Fits: thin peg 6.0 in 6.3 (play 0.15 to 0.45 at +/-0.15), bores 8.45 on 8.0, key 6.4 on 6.0; handle_L is present in dist/print/MA+2/bed_220mm and bed_180mm fit_variants.3mf. Page 2 gives remedies for tight pegs, a handle that lifts out and a stiff or loose gear pin. The V and band take markers of 8 to 14 mm (stated on page 1), and the marker size shifts the drawing by only a few mm.",
+  "Page 6 'If it doesn't work' has nine rows with visible symptoms and usable recoveries: small gear or arms will not go down, handle lifts out, gaps or rocking stand, missed dot, smudge, stand falls over, sticking (pin, paper edge, tape, arrows), wrong start of the small gear.",
+  "No unstated skill found: page 4 shows the start arrows in close-up, paper placement by a fold and the board's feet, and which way the pen stand faces; page 5 shows the tip and band close up. The adult has a trial the day before with four things to look for (page 2), and page 4 'Tricky?' and page 5 'Tired?' give the younger band a fallback.",
+  "K5.3 met. 40 min (6-8) and 50 min (9-12) on page 1, 5 min clearing up on page 3: within the 45 and 60 min caps. Adult preparation 5 + 10 min on page 2; about 1.4 h of printing.",
+  "Conditions that could still make it fail, not bench-tested: ink still wet when the foot slides over it, the foot catching on the paper's near edge, or light marker pressure. Each has a trial check or a recovery row."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+2/story.md, page 6 'If it doesn't work', row 'The pen passes its dot by more than 1 cm': say when it applies, e.g. 'After the last turn the pen is still more than 1 cm from its dot, but near it', so that nobody applies it after turn 1, when 12 cm away is correct.",
+  "content/MA+2/story.md, page 6, row 'The line has gaps': add 'Still gaps? Try a fresher marker.' A half-dry felt-tip is a likely household cause that moving the tip does not cure.",
+  "content/MA+2/story.md, page 5 step 11: name both ends of the short arm again: 'long foot into the small gear as before, thick peg into hole 2'."
+ ],
+ "judged_hash": "fe795242e56d714cf796f9dfd5343ba5653245e058565f8bf3ce6ec28420b57d",
+ "confidence": "med"
+}

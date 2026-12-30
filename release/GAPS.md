@@ -119,6 +119,19 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   the CH+5 row of `print/a1mini.md` still lists the thread-holder bar; `research/url_ledger.csv` has no rows for the two
   cited fact pages; `experiments/CH+5/cad/print_notes.md` does not explain the 0.38 mm wall sample in the mesh check;
   small drawing and preview points in the other rows.
+- **Card PL+2** (2026-12-30) passed its seven AI judges in round 1, with rows, and was sliced. The swaying is a model
+  estimate; a first build must show that both plain towers sway alike and that the one with the paper cross sways
+  clearly less. Open blocking rows of judge A (no fixer or closing check on file):
+  `experiments/PL+2/cad/print_notes.md` does not give the cost of the thick-tower pair at 100 % infill (about 95 g and
+  2.8 h by mesh volume, above the 90 g cap), does not record the 1.2 mm walls of `tower_thick` as a second deviation
+  from the 1.6 mm wall rule, and its per-part table is at 20 % infill, so the rows do not add up to the total. Notes
+  left open (none blocks; `judges/verdicts/PL+2/round-1/`): the print pack's read-me does not say to print the thick
+  tower twice; no slice result is recorded for the P2S and A1 mini in `release/slicer.json`; the stop lists on pages 4
+  to 6 omit a bent wall and loose base tape; the finger push on page 6 lacks the 30 cm face distance and does not say
+  what one tap is; no recovery is given for a roof that swings too wide, and "open hand" can be read as the palm; page
+  2 does not say to take the towers off after the trial or that more tape is needed, and "nothing smaller than 30 mm"
+  is loose; no easier way for the taping in step 2 or the sliding; small writing lines on page 6; small wording and
+  drawing points in the other rows; `experiments/PL+2/spec.md` gives no URL for CAND-101.
 - **The other 58 prepared Optional episodes:** their specs were written before any CAD existed. The triage
   (`experiments/OPTIONAL_TRIAGE.md`) says which to build, simplify, merge or hold. Eleven of the 13 that were known to reuse
   Core parts name wrong sizes, so check the real CAD first (`experiments/CARD_A_BRIEF.md`).
@@ -277,6 +290,46 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   the "Hard to hold?" help stands under step 7, though it belongs to step 6; the print notes name a 220 mm plate that is
   not in `cad/out/`, do not mark the clip and pot sizes as assumed, and the Prusa and Creality profiles were not sliced;
   small drawing points on pages 4 and 5.
+- **Card LO+5** (2026-12-30) passed its seven AI judges in round 1 and was sliced. The logic is a model estimate; a first
+  build must show that everything slides home when the tray is tipped, that the bar stops short of the window slide with
+  one stick pushed slowly, and that both sticks pushed together turn the window to 1. Notes left open (none blocks;
+  `judges/verdicts/LO+5/round-1/`): page 5 gives no cure for a slide left part-way by a quick push with one stick, names
+  no last resort for a stuck piece and does not name who clears the strings and bins them; step 9 does not repeat the
+  easier way of holding and pushing; page 2 names only one slicer's word for the tight-fit setting and could say that
+  colouring the figures helps a child who sees low contrast poorly; the print notes give no cure for a loose fit and do
+  not mention the fit coupon; page 6 does not say that stick out is 0 and stick in is 1, labels the gap left after the
+  push "a gap" and marks 14 mm on a span that is 15.1 mm in the drawing; the middle piece is hard to tell from the tray
+  in greyscale; small drawing points on pages 3 and 5.
+- **Card MS+2** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The water weighing is a model
+  estimate; a first build must show that the can holds water, that the dripping stops at the same level each time, and
+  that the spoons' number comes out clearly above the stone's. Notes left open (none blocks;
+  `judges/verdicts/MS+2/round-2/`): the dish soap found necessary in the spout test is not repeated for the session; no
+  help for spoons that hang crooked, or for a stone's number well over 3; the 4 g repeat limit is loose for the spoons'
+  water; page 2 gives no remedy for poor grip on the plate; the Needed list is one long sentence; the CORE One+ and K3
+  profiles were not sliced; `experiments/MS+2/cad/print_notes.md` names 15 % infill while the volume model assumes 20 %;
+  the MS+2 rows of `print/a1mini.md` still describe the dropped design; `content/MS+2/premise.md` still says the snail
+  blocks float; small wording and drawing points in the other rows.
+- **Card MC+5** (2026-12-30) passed its seven AI judges in round 3, by closing check, and was sliced. The standing and
+  tipping are model estimates; a first build must show that the middle string holds in the slits without slipping (at 10
+  mm of slip the model tower does not stand), that the tower stands about level, and that it tips over when the string
+  at the dot is slid out. Notes left open (none blocks; `judges/verdicts/MC+5/round-3/`): the MC+5 rows of
+  `print/a1mini.md` still describe the prepared design with corner holes and tapered pins; page 1 "stands on four
+  strings" can suggest that the strings carry the top from below; step 6 on page 4 does not say to keep the middle
+  string tight while sliding it in; step 1 has no "Tricky?" line; the 9-12 help does not check for loose strings, nor
+  that the marker touches nothing; page 2 does not point to the help on page 5 or get the tape ready before the scissors
+  go away; one help bullet on page 5 lacks the hands-and-faces line; the dot is very small in the pictures of steps 7
+  and 8; some pictures leave out the loose string ends; a head on page 3 is close to the arm tip; `NOTICE.md` says each
+  spec gives a URL for its sources, but CAND-144 has none.
+- **Card MA+2** (2026-12-30) passed its seven AI judges in round 3 and was sliced. The drawing is a model estimate; a
+  first build must show that the pen is back at its dot after two turns of the big gear and far from it after one, with
+  both holes, that the foot of the pen stand does not smudge the line or catch on the paper's edge, and that the handle
+  stays in its hole. Notes left open (none blocks; `judges/verdicts/MA+2/round-3/`): the print notes leave out the pen
+  stand's 1.8 mm wall at the V, do not say that the 0.30 mm crank play lies between the location and free classes, and
+  the Creality K3 profile was not sliced; page 3 does not list the board among the parts to look at, and "rubber band
+  off, marker out first" reads as two firsts; the help row for a pen that passes its dot does not say it applies after
+  the last turn, the row for gaps does not suggest a fresher marker, and step 11 names only one end of the short arm;
+  the 12 cm estimate is not given for hole 2 (about 10 cm); step 8 does not say that the grown-up takes off a stiff
+  cap; small drawing points on pages 4 and 5.
 
 ## 3. Languages
 

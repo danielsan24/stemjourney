@@ -1,0 +1,22 @@
+{
+ "judge": "A",
+ "item": "MC+5",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "A5.1: make cad and make cad-check EP=MC+5 rebuilt experiments/MC+5/cad/out/frame.stl and frame.3mf from the parametric cad/mc_plus_5.py: watertight, one body, 119.2 x 103.77 x 83.0 mm, no overhang islands, no problems, all assembly checks passed. I loaded both files and both A1 mini plates separately: all watertight, one body, same volume 25.07 cm3, lying on z = 0.",
+  "cad/print_notes.md records PLA, 0.20 mm, stock infill, star flat with the arm up, no brim, no supports, 16.3 g per frame (model) and 30.1 g / 1.86 h in total (slicer estimate); it explains the gap to the model's 32.6 g / 1.07 h and says that no frame has been made.",
+  "A5.2: string slit parameters SLIT_END 0.3, SLIT_WIDE 1.9, SLIT_TAPER 6.4 and hollow parameters HOLLOW_W, HOLLOW_SIDE, ROOF are named in cad/mc_plus_5.py and ../model.py. The taper is the adjustable feature: strings of 0.7 to 1.2 mm all jam inside the slit at -0.15 / 0 / +0.15 mm (assembly_checks output), and the biggest knot keeps 0.37 / 0.59 / 0.82 mm of air under it. print_notes.md 'Fits' names the week 1 coupon, says it has no ladder for string, and gives the grown-up's test fit instead.",
+  "A5.3: longest side 119.2 mm (170 allowed); arm underside slope 1.05 and hollow roof 46.4 degrees from the bed, both steeper than 45; only bridge 6 mm over the dot (20 allowed). Walls 3.2 mm beside the hollow where the string pulls, 3.0 mm over the ridge, 4.0 mm beside the arm's slit; 1.2 mm only at the rounded outer end face of a leg, away from the string's seat, and it thickens past 1.6 mm at once behind that face. Light tier, under 72 g and 3.6 h: no shrink pass needed.",
+  "A5.4 does not apply: PLA only, no LW-PLA.",
+  "Question 3: print_notes.md names the stock PLA profile of all five printers, matching print/compatibility.md, each with a verified bed. It says openly that the CORE One+ and the K3 were not sliced for this part.",
+  "Question 4: 'A1 mini: native fit' in spec.md section 8 and print_notes.md; worst margin 30.4 mm per side, height 83 mm; two plates in cad/out/bed_180mm with plates.json (that folder holds the A1 mini plates).",
+  "Viewed as an image: experiments/MC+5/cad/out/preview/frame.png (star, three slit leg ends, leaning arm with slit tip; agrees with the source)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "print/a1mini.md, the MC+5 rows in the bought-object table (lines 348-352): they still describe the prepared design (S/M/L corner holes, six tapered pins, 120 mm gauge mark, load tray). Replace them with one row: frame, open tapered slits 0.3 to 1.9 mm, string 0.7 to 1.2 mm."
+ ],
+ "judged_hash": "2a9733bad790b24d0d7dce745bd84ea223a4b92193bfc08660b045ead4bdbcda",
+ "confidence": "high"
+}

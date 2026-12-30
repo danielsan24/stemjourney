@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "LO+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/LO+5/cad/out/preview/tray.png, stick.png, slide.png, u_piece.png, bar.png and dist/preview/LO+5/page-1.png to page-6.png; also the figures of pages 1-6 enlarged from the PDF. The score is set on the page images.",
+  "Q5.1 counts: page-1.png parts box shows 1 tray, 2 push sticks, 1 window slide, 1 U-piece, 1 bar = spec.md section 8 and print_notes.md (1/2/1/1/1). The step pills on page-4.png and page-5.png (1 tray, 1 window slide, 2 push stick, 1 U-piece, 1 bar) add up to the same six.",
+  "Q5.1 shape: page-1.png against experiments/LO+5/cad/out/preview/*.png: tray with three openings, long slot, two grooves, L-shaped lips and 0 nearer than 1; stick with round nose, sloping shoulders and raised head; slide with square window and tapered round tongue; U-piece with bevelled arm tips; bar with low pad and round peg. All match. The bar lies peg up on page 1 as printed (bar.png), and is turned peg down for use on pages 2 and 5.",
+  "Q5.2: page-2.png pointers 'channel', 'long slot', 'groove' x2 land on those features of tray.png; page-1.png pointers and page-4.png 'head' land on their parts; page-3.png badge 2 lies in the gap between U-piece and slide, badge 1 on the tray floor beside stick A between head and groove block.",
+  "Q5.3 build order, page-4.png steps 1-3: slide, then sticks, then U-piece, all lowered from above; lo_plus_5.py has open grooves, channel and yard, so nothing blocks. Arms point away, heads and tongue towards the child; A is left, B right, not mirrored.",
+  "Q5.3 states, page-4.png: step 4 only stick A in, head at the groove block, U-piece straight and moved, B at home; step 5 tray tipped 45 degrees on its near edge, all at home, 11 cm = 152 mm x sin 45; step 6 both sticks in.",
+  "page-5.png: step 8 bar lowered in front of the stick noses over the slot, close-up shows the real pad and peg underneath; step 9 and the three guess pictures show the bar at rest, window covered by a card.",
+  "page-6.png: the four bar states match bar_pose() (straight, leaning 27 degrees each way, straight at full push), slide moves only with both; U-piece at 28 mm touches the slide with 1 in the window; leaning bar leaves a small gap with 0 in the window.",
+  "Drawn from the CAD by make_figs.py, so proportions follow the CAD (Q5.5). Not a 5: the small polish items below."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/LO+5/illustrations/make_figs.py science(), page 6, right picture: the dimension marked '14 mm' spans front face to front face, 15.1 mm in the CAD pose (39.0 to 54.1 mm; the bar's centre moves 14.8 mm). Label it 'about 15 mm' or draw the span between the bar's centre lines, and use 'about' as the text does.",
+  "make_figs.py step8(), page 5: the 'peg down' label covers the tip of the right arm of the removed U-piece. Move the U-piece down or the label up so both arms are whole.",
+  "make_figs.py step8(), page 5: the U-piece already lies beside the tray; a small arrow from the tray to it would show 'U-piece out'.",
+  "make_figs.py adult_pinch(), page 3: badge 1 points at the tray floor beside stick A; put the dot nearer the head's far face and the groove block, the two faces that close."
+ ],
+ "judged_hash": "92ab62d9094e37cf3916f6a2dc864457d894da914e26481b167ae1d8047d01f1",
+ "pages_viewed": [
+  "dist/preview/LO+5/page-1.png",
+  "dist/preview/LO+5/page-2.png",
+  "dist/preview/LO+5/page-3.png",
+  "dist/preview/LO+5/page-4.png",
+  "dist/preview/LO+5/page-5.png",
+  "dist/preview/LO+5/page-6.png"
+ ],
+ "confidence": "high"
+}

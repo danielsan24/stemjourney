@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "MA+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MA+2/cad/out/preview/handle.png, long_arm.png, short_arm.png, stand.png and dist/preview/MA+2/page-1.png to page-6.png; figure details checked on crops of dist/pdf-a4/MA+2.pdf.",
+  "page-1.png parts box against the four previews: long arm (round end hole, 1, two holes, 2, oblong hole) = long_arm.png; short arm with long stepped foot and thick peg = short_arm.png; handle with collar and grip = handle.png; pen stand with two-rail foot, block with oblong key, V column and band groove = stand.png. Counts x1 each agree with spec section 8 and print_notes.md; station 2 parts are board, 45 and 30 gears, 2 pins, as in the spec.",
+  "page-1.png hero: short arm above the long arm with its peg in hole 1, long foot on the small gear, key through the oblong hole, band in the groove, marker in the V: the posed CAD arrangement.",
+  "page-2.png test fit: dashed lines run from the thick peg to hole 1 and from the oblong hole to the key; the arrow from the end hole goes to the handle. Pin picture: split tail seen from below, arrows close the slit. Table picture: tape on the two near corners and right-hand edge, as the text says.",
+  "page-3.png: ring 1 is on the gear mesh, ring 2 on the crossing of the arms; the handle is opposite its start side after about half a turn, as the geometry requires.",
+  "page-4.png steps 1-7: gear on pin into 45 and T30; both arrows the same way in the step 2 close-up; tape; paper with the fold in line with triangle 45; handle and pen stand with the V away from the board; long arm numbers up; short arm last with pegs down. Nothing blocks a later part. The chips x1 match; arrows end at the big gear's hole, the key, the grip, hole 1 and the small gear's hole.",
+  "page-5.png step 8: the close-up shows the tip in front of the V, at paper level; step 9: band in the groove, label on the band; step 10: hand on the handle, dot at the start of the line, arrow at triangle 45 in the close-up; step 11: arrow and label at hole 2, the hole nearer the pen stand, as in long_arm.png.",
+  "page-6.png: the small gear's arrow and crank hole are reversed after 1 turn and back after 2, as 45:30 teeth gives.",
+  "Polish that keeps this from a 5: on page-4.png the arrow tails cover the handle's thin peg (step 5) and the short arm's thick peg (step 7), which the captions name. Both pegs are visible on page 1 (short arm) or in the preview, and the long foot is visible in step 7, so the build is not misread.",
+  "Figures are drawn from the CAD solids by content/MA+2/illustrations/make_figs.py, so a CAD change carries over; design/style/assets.svg was checked by its ids only, and the listed ids are characters, not parts of this card."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+2/illustrations/make_figs.py step5() (page 4, step 5): start the arrow below the thin peg, or shift it sideways, so that the peg under the collar is visible.",
+  "content/MA+2/illustrations/make_figs.py step7() (page 4, step 7): start the left arrow lower, or lift the short arm more, so that the thick peg is visible above hole 1.",
+  "content/MA+2/illustrations/make_figs.py parts() (page 1): the handle's thin peg is hidden below its collar; tilt the handle so that the peg shows, as in handle.png.",
+  "content/MA+2/illustrations/make_figs.py adult_table() (page 2): the leader's white edge cuts through the left tape strip, which looks split; end the leader at the edge of the strip."
+ ],
+ "judged_hash": "714d50b492bf9a1106f77214bfba3cbc9ccee39510493ca19121c8ffadfddda9",
+ "pages_viewed": [
+  "dist/preview/MA+2/page-1.png",
+  "dist/preview/MA+2/page-2.png",
+  "dist/preview/MA+2/page-3.png",
+  "dist/preview/MA+2/page-4.png",
+  "dist/preview/MA+2/page-5.png",
+  "dist/preview/MA+2/page-6.png"
+ ],
+ "confidence": "high"
+}

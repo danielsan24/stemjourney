@@ -9,108 +9,121 @@ branches_from: PL-1
 row: R09
 bands: [6-8, 9-12]
 difficulty: 2
-session_minutes: {6-8: 45, 9-12: 55}
-print_hours: 2.2
-filament_grams: 66
-mass_model: corrected
+session_minutes: {6-8: 30, 9-12: 40}
+print_hours: 2.1
+filament_grams: 69
 source_candidates: [CAND-101]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# PL+2 — The Shake Table Towers
+# PL+2: The Shake Table Towers (activity card)
 
-## 1. Concept
-When the ground shakes, a tower sways; diagonal braces make it much stiffer so it sways far less, and every tower has a shaking speed at which it sways the most.
-- **6–8:** on the shaking table, the tower without cross-pieces wobbles and topples its roof; with diagonal braces it stays straight.
-- **9–12:** a plain frame of posts and floors can lean into a parallelogram easily; a diagonal brace forms triangles, which can't change shape without stretching or squashing a side, so the frame is much stiffer. Each tower also has its own natural swaying rhythm (like a pendulum); if the table shakes at that rhythm, the sway grows (resonance). Bracing raises the natural rhythm and cuts the sway.
+An activity card (`design/CARD_TEMPLATE.md`), English only. The words to print are in `contract.json`.
 
-## 2. Bands and what differs
+## 1. What the card does
+Two equal springy towers stand side by side on one piece of card. The child slides the card left and right between two books: both towers sway alike. Then one tower gets a cross of two paper strips, and the same card shakes both again.
+
+- **Question:** Can two strips of paper calm a shaking tower?
+- **One thing changes:** the paper cross, on one tower and not on the other. Both stand on the same card, so they always get the same shake.
+- **Answer:** yes. The tower with the cross moves 2 cm or less from side to side; the other still swings about 5 to 15 cm.
+- **Idea:** when a tower leans, one corner-to-corner line gets longer. Paper bends easily but hardly stretches, so the strip on that line pulls tight and stops the lean. Two strips, one for each way.
+- **Honest wording:** a cross is one of several ways to help a real building; it does not make one safe in every earthquake.
+
+## 2. The numbers
+Model: `model.py`, results `expected.md`. All are **model estimates, not bench-tested**.
+
+**2000 simulated homes** (plastic, wall thickness, weight, damping, loose strips, tape, the way between the books, an uneven hand that starts slowly and gets faster, and a child's eye, all varied at once). Clear means at least 12 mm and 2.5 times more sway:
+
+| arrangement | difference clear in | plain tower, side to side | with the cross |
+|---|---|---|---|
+| **chosen: one-piece towers, paper cross** | 99 % | 51 to 151 mm | 1 to 15 mm |
+| roof made at the stock 15 % infill by mistake | 77 % | 18 to 84 mm | 1 to 14 mm |
+| optional thick towers | 90 % | 24 to 142 mm | 2 to 16 mm |
+| strips taped very loosely (3 to 6 mm) | 79 % | 52 to 149 mm | 19 to 34 mm |
+| walls cut from a cereal box | 63 % (in 32 % they fold at once) | 9 to 127 mm | 2 to 15 mm |
+| the prepared straw tower | 44 % | 0 to 14 mm | |
+
+- Both plain towers look alike in the first shake in 100 % of homes.
+- A plain tower's own beat: 1.6 to 2.6 swings a second, middle 2.1.
+- 9–12: at half its beat a plain tower sways about 2 cm, at its own beat about 10 cm, at 1.7 times the beat about 3 cm (middle home). Its own beat gives the most in 98 % of homes.
+- What the grown-up tries the day before: the flick test on each tower and the whole card once.
+
+## 3. Ages
 | | 6–8 | 9–12 |
 |---|---|---|
-| child's role | builds a 3-floor straw tower, turns the crank slowly then fast while a partner watches the roof, then tapes on the card X-braces and tries again | builds one tower and tests it unbraced, then braced; cranks at a steady counted rate (turns per 10 s) from slow to fast; finds the rate where each tower sways most; measures sway on the upright ruler |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | unbraced vs braced, slow and fast crank | 2 towers × 5 crank rates; sway table; the "most sway" rate for each |
-| prediction form | pick a picture: braced or unbraced tower stands | sentence + reason: "The braced tower's worst rate will be faster/slower because…" |
-| why-it-works | contrast picture: square frame squashing into a slanted shape vs a triangle that won't + ≤ 2 sentences | Claim–Evidence–Reasoning with their sway table |
+| does | tapes, slides the card, guesses, tapes the cross, slides again | the same, cuts the paper strips (round-tip child scissors, grown-up watching), then the "go further" |
+| guess | points at one of three pictures | the same, with a reason |
+| go further | | Find a tower's own beat: push the plain roof 2 cm aside with one finger, let go, tap along. Shake the card at that beat, then half as fast, then nearly twice as fast. When does the plain roof swing most? |
+| session | about 30 min | about 40 min |
 
-## 3. Pedagogical devices used
-- **POE:** predict which stands and where it sways most → crank → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the sway table.
-- **Productive failure:** Pia's first tower is the tallest possible with a heavy roof of extra coins, "to make it strong"; it topples at the slowest crank. Removing weight from the top and adding braces is the fix; Pia now suggests the removal herself (introduced MS-1).
-- **Dialogic prompts:** "What shape does the floor make when it leans?", "Why might there be one 'worst' speed?"
-- **Guided-discovery fading:** the 6–8 build is pictured; the 9–12 brace layout is chosen by the child.
+## 4. Reuse of other parts: none
+The card needs no part of another station.
 
-## 4. Builds on
-- **Earlier episodes:** PL-1 (the seismograph: ground shaking, a heavy mass, recording sway); AC-3 (pendulums have a natural rhythm; resonance), if done; DY-1 (fair test).
-- **Prerequisites for an optional entry:** PL-1 done. Skills: shaking-and-recording idea; counting turns with a timer. AC-3 is earlier in the Core; its "natural rhythm" idea is recapped in one box.
+## 5. Steps (the same for both ages)
+1. **Towers on the card.** Long side of the card towards the child. Flat fronts to the child, 11 cm from the near edge, 9 cm apart. The grown-up holds a tower; the child tapes both ends of its base to the card.
+2. **Books.** Grown-up: one closed book flat on each side of the card, from 12 cm behind its near edge. Pencil in one gap, push everything together, pencil out and away.
+3. **First shake.** Grown-up's hands flat on top of the books. The child holds the near edge and slides the card from book to book: slowly, then faster and faster, counting to twelve. Do both roofs swing alike?
+4. **First strip.** Choose one tower. Tape a strip on its front, from low on the left to high on the right. The grown-up holds the roof from behind.
+5. **Second strip** the other way: a cross. Flat and straight.
+6. **Guess first.** Which of the three pictures?
+7. **Second shake,** just like the first.
+8. **Look:** which roof swings, and how far?
 
-## 5. Episode premise
-A news report shows buildings swaying in a distant earthquake. Teo worries about Spindle Street's nine floors. The children print a hand-cranked shake table and build straw towers to test what keeps a building standing. Side-quest off Draw the Shake. Full premise: `content/PL+2/premise.md`.
+**It comes apart again:** peel the tape off.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** the unbraced tower sways widely and its roof box often falls off at some crank rate; the braced tower sways much less at the same rates. Each tower has a crank rate at which it sways most; for the braced tower that rate is faster (or above what a hand can crank). A heavy roof makes swaying worse.
-- **Designed expected failure (productive failure):** tall tower with a heavy roof topples at once.
-- **Failure modes:**
-
-| symptom | cause | recovery |
-|---|---|---|
-| platform jams | crank cam rubbing; card platform bent | check the rubber-band return is fitted; flatten or replace the card platform in its edge clip |
-| tower walks off the platform | ground floor plate loose | tape the ground floor plate to the card platform with two strips |
-| straws pop out of floor plates | straw loose | use the S/M/L floor-plate sockets; one tape turn (adjustable) |
-| sway hard to compare | crank rate uneven | count turns aloud with a timer: 5, 10, 15, 20 turns per 10 s |
-| table slides on the table top | base frame not taped | tape both rails' ends to the table top |
+## 6. If it doesn't work
+| sign | do |
+|---|---|
+| both towers hardly swing in the first shake | go on a little longer and change speed slowly: about two times there and back each second works best |
+| they do not swing alike | a base is loose: press the tape down again or use longer tape |
+| the tower with the cross still swings a lot | a strip is baggy or its tape slipped: tape it again, flat and straight |
+| the tape comes off the tower | wipe the plastic dry; 5 cm of tape, its end round the side |
+| the card jams or slides over a book | thicker book with a hard cover; set the gap again with the pencil |
+| a gap gets wider | stop, set it again with the pencil; press down a little more |
+| the towers only shiver, very fast | roof too light: next time, 100 % infill |
+| a wall has gaps or breaks | stop, bin the bits; before the next session, print the thick tower twice |
 
 ## 7. Time
-- **Printing:** ≈ 2.2 h, 66 g on the corrected mass model (Q-009). The pre-Q-009 plan (78 g, 3.8 h) re-estimates to about 98 g, 4.6 h, the largest share in the solid base with ballast pocket and the sliding platform. The base becomes an open ladder frame taped to the table (no ballast pocket or bottle); the platform becomes doubled corrugated card held in a printed edge clip that takes the cam push and the return band; the six printed brace strips become card strips taped across the walls as X-braces (triangles either way); the sway scale becomes the ruler taped upright to the frame end; the floor plates become open frames and the roof box shrinks to Ø 34. The ± 6 mm cam shake, the straw towers, braced vs unbraced and the "worst rate" search are unchanged. Per part (corrected model: shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - base frame (×1): two 160 × 6 × 8 rails with lips that hold the card platform, two 110 × 10 × 3 ties, crank bearing block with 1.6 mm walls; volume ≈ 28.0 cm³, area ≈ 225 cm² → 25.9 g, 0.73 h
-  - platform edge clip (×1): 90 mm U-clip on the card platform's edge, cam face and band hook; volume ≈ 6.2 cm³ → 7.7 g, 0.22 h
-  - crank with eccentric cam (×1): 40 mm arm, handle, Ø 24 cam (± 6 mm), axle; volume ≈ 7.1 cm³ → 6.0 g, 0.17 h
-  - floor plate (×4): 60 × 60 × 1.6 open frame with four straw sockets; volume ≈ 3.8 cm³, area ≈ 56 cm² → 4.8 g, 0.13 h each
-  - roof box with snap lid (×1): Ø 34 × 22, 1.2 mm walls, holds up to 6 coins; ≈ 5.6 cm³ → 7.0 g, 0.20 h
-  - plate overhead (2 plates) 0.3 h. Total 65.7 g, 2.14 h (rounded to 66 g, 2.2 h); walls ≥ 1.6 mm on frame, clip and crank (load-bearing), ≥ 1.2 mm on the roof box.
-- **Shrink pass:** 98 g, 4.6 h → 66 g, 2.2 h (target met). Tried: open taped frame, card platform in a printed clip, card X-braces, ruler as sway scale, open floor plates, smaller roof box. Kept printed: frame, cam and crank (the shake must repeat), floor plates (S/M/L straw sockets) and the sealed coin box (small-parts safety).
-- **Family session:** 6–8: 45 min; 9–12: 55 min.
-- **Adult prep:** 15 min: cut two 120 × 100 card sheets from a box, tape them together and push them into the edge clip; cut 12 card strips 10 × 125 mm (braces); tape the base frame to the table and the ruler upright at its end; check the rubber band return; count out straws and coins.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+- **Printing:** 1 plate, about 2.1 h, about 69 g (slicer estimate: 68.5 g, 2.08 h at 100 % infill; `release/slicer.json`; sliced, not made yet). Two plates on a 180 mm bed.
+- **Grown-up before:** about 20 min, with the trial the day before. **Session:** 30 or 40 min. **Clearing up:** 5 min.
 
-## 8. Bill of materials
-**Printed parts**
+## 8. What you need
+| printed part | size (mm) | what it does |
+|---|---|---|
+| tower ×2 | 76 wide, 170 tall, 26 deep | base, two thin springy walls and a heavy roof in one piece; both are the same |
+| thick tower (optional, then ×2) | the same outside | only if a wall comes out with gaps or breaks |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| base frame | open ladder frame taped to the table: two rails with lips that guide the card platform, a crank bearing | 160 × 110 × 25 | PLA | — |
-| platform edge clip | grips the edge of the card platform; the cam pushes it, a rubber band returns it | 90 × 15 × 10 | PLA | card slot fit with a tape-shim strip (adjustable) |
-| crank with eccentric cam | crank handle on an axle; the cam moves the platform ± 6 mm per turn | 60 × 40 × 40 | PLA | — |
-| floor plates (×4) | 60 × 60 open frames with four straw sockets at the corners | 60 × 60 × 10 | PLA | straw sockets S/M/L by straw ladder |
-| roof box with lid | Ø 34 box holding up to 6 coins as the roof mass; snap lid | Ø 34 × 22 | PLA | — |
+**Needed, from home:** a flat piece of corrugated card from a box, 30 cm by 21 cm; 1 sheet of plain paper (two strips, 17 cm by 15 mm); sticky tape, 15 to 19 mm wide; a pencil; a ruler; 2 heavy books with hard covers, at least 2 cm thick; scissors; a firm, level table.
+**Nice to have:** a smartphone to film in slow motion; markers to draw windows on the roofs.
+**Bought:** nothing.
 
-All parts print flat without supports. Walls ≥ 1.6 mm on frame, clip and crank.
+A1 mini: native fit.
 
-Episode total: **≈ 66 g, ≈ 2.2 h** (corrected-model plan, not yet confirmed by CAD).
+## 9. Safety
+In full in `contract.json`, `required_lines`.
+- **Designed out:** no coins and no box to seal, no rubber band, no crank or cam, no loose small part, nothing launched. The roof's weight is part of the tower.
+- **Fingers:** the card moves less than 12 mm, by hand. The child holds the near edge, 12 cm from the books; the grown-up's hands lie on top of the books.
+- **Swinging roofs:** about 24 g, rounded corners, up to about 7 cm to each side. Faces stay 30 cm away.
+- **Thin walls:** they can snap if somebody folds them, with a sharp edge. Never fold; a look before every session; bin at once.
+- **Books:** closed, flat, 20 cm from every table edge. **Pencil:** put away before the card moves. **Scissors:** the grown-up cuts the card.
+- **Feelings:** earthquakes can frighten children: a game with a small tower.
+- **Small parts:** each tower is 17 cm tall; tape pieces at least 5 cm. All out of reach of children under 3.
+- No magnets, heat, water, chemicals, pressure or batteries.
 
-**Home kit:** 12 straws (columns, 100 mm each, cut by the adult or 9–12 with child-safe scissors); corrugated card (two 120 × 100 sheets: the platform); thin card from a cereal box (12 brace strips 10 × 125 mm, taped on as X-braces); 1–6 coins (in the roof box); 1 rubber band; tape; ruler (taped upright as the sway scale); clock or timer.
-
-**Top-up:** none (no motor: the shaking is hand-cranked).
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Rotating parts (F15):** a hand crank at walking pace; the cam is under the platform, covered; fingers stay on the handle. Nothing is launched: falling towers drop a few centimetres onto the table.
-- **Small parts (rule 21, F13):** coins are sealed in the 40 mm roof box (snap lid closed by the adult); braces are 125 mm card strips; all printed parts ≥ 34 mm. Younger children in the house: coins and rubber bands go away after.
-- **Tools (F14):** 6–8: the adult cuts straws and card; 9–12: child-safe scissors with the adult present.
-- **Emotional note:** earthquakes can frighten children; the adult keeps the talk on how engineers make buildings safer, not on disasters.
-- **Magnets, heat, chemicals, water, pressure, batteries:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** checks the return band; seals coins; asks "what shape does the floor make when it leans?"
-- **What the child does:** builds towers, cranks, counts, measures sway, records.
-- **Clean-up:** count coins; straws and card reused or recycled.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — Earth (earthquakes), forces and structures; technology — design and test structures; mathematics — triangles and quadrilaterals, rates.
-- **NGSS (K–6 practices):** planning and carrying out investigations; designing and comparing solutions. Content pointer: 4-ESS3-2 (design solutions to reduce the impact of natural Earth processes), 3–5-ETS1-3.
+## 10. Curriculum
+- NGSS: 4-ESS3-2 (reducing the impact of natural Earth processes), 3-5-ETS1-3 (fair tests on a model). Indicazioni Nazionali: Scienze (Earth, forces), Tecnologia (build and compare structures), Matematica (triangles and quadrilaterals).
 
 ## 11. Licence provenance
-- Source candidate CAND-101 (seed): "STEM kit family: Earthquakes", from the seed catalogue (`research/seeds.jsonl`, SEED-101; kit-family title only, no URL or per-activity content). Licence: commercial kit, not allowed; nothing was read beyond the title.
-- **Redesign from concept: no geometry, text or images copied.** The cam-driven shake table, edge clip, floor plates and roof box are original designs; shake tables are a public engineering-education idea.
+CAND-101: a commercial kit-family title only; nothing beyond the title was read, no open licence, nothing adapted. Shake tables and cross bracing are public engineering ideas. Redesign from concept: no geometry, text or picture copied; no outside source or number was used for the CAD.
+
+## 12. Needs a human
+No part has been made yet. To try on a bench: the real beat and damping, how wide a child makes the roofs swing, how straight a child of 6 tapes the strips, whether tape holds on a textured print, how long the thin walls last. The grown-up's trial the day before is the check in each home.
+
+## 13. Changes from the prepared spec
+- **Crank, cam and base frame are gone:** the child slides the card between two books; a pencil sets the way.
+- **The straw towers, floor plates and coin box are gone too, against the triage's advice.** Paper straws in sockets are too stiff: the tower's own beat is 8 to 40 swings a second, faster than a hand can shake. The sway would be 0 to 14 mm, and the difference clear in 44 % of homes. The new tower is one piece with two thin walls and a solid roof: about two swings a second, nothing to put together, no coins.
+- **Two towers at once** on the same card, not one tower twice: nobody can shake twice in just the same way.
+- **Cross of paper strips,** not card: even paper is enough, and it shows that a strip only pulls.
+- **The search for the "worst speed"** with a timer and table became the 9–12 "go further", with tapping along. The ruler scale, the heavy-roof failure and the story sections went out.
+- **Print:** 66 g and 2.2 h planned, now 69 g and 2.1 h (slicer).

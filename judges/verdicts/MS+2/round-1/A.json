@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "MS+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Card, 6 pages; one printed part. make cad and make cad-check run on the current files: can.stl and can.3mf exist, both watertight, same volume (57.0 cm3), one body, ok=True, no problems.",
+  "A5.1: editable build123d source cad/ms_plus_2.py; cad/print_notes.md records orientation (rim on the bed), layer, 4 wall loops, 6 top and 6 bottom layers, no supports, no brim, grams and hours (model 70.7 g / 2.13 h; slicer estimate 67.1 g / 2.71 h). It says plainly that nothing was printed.",
+  "Own mesh check of out/can.stl as it lies on the bed: steepest large faces 40 to 43.5 deg; over 45 deg only 2.76 mm2 in total, the 1.2 mm wide blunt cone tip (z 164.8) and two ledges under 1.4 mm2 beside the drip nose (x 55 to 60, z 21 to 22). No bridge reported. No supports needed.",
+  "A5.3 caps: 109.9 x 90.0 x 169.0 mm (envelope 170); light tier, under 72 g and 3.6 h, so no shrink-pass line is due. Walls: can 1.6, cone floor 2.0, spout 1.8, foot skirt 1.3 (FOOT_T). The min 0.64 mm in check_mesh.json: my samples under 1.15 mm all lie at sharp edges of the spout and nose, not in a thin wall.",
+  "The foot skirt is 1.3 mm and carries the full can (314 g, about 3 N). The rule is 1.6 mm load-bearing, 1.2 otherwise. print_notes.md records the wall and the load, and parts.json has load_path false. I accept the 1.2 mm class because the stress over the ring is about 0.01 MPa; the notes do not give that reason.",
+  "A5.2: no printed fit. The two openings are named parameters (BORE_D 48 for STONE_W 42; HIGH, FREEBOARD, APEX_Z, SPOON_L, SPOON_LIFT), loose with 6 mm across and about 3.7 mm of water over the longest spoon, tabled at -0.15/+0.15, with a dry fit and a swap of stone or spoons as the adjustment. The week 1 coupon is named as not needed, which is right for these clearances.",
+  "Q3: print_notes.md names a stock PLA profile for all four target printers and the A1 mini, matching print/compatibility.md. It reports slicing for A1, P2S and A1 mini and says openly that CORE One+ and K3 were not sliced. I did not re-run the slicer. No LW-PLA, so A5.4 does not apply.",
+  "Q4: A1 mini native fit, 11 mm of height to spare; plate layout and 3MF in cad/out/bed_180mm/ (plate_1.3mf, plates.json); with the optional 5 mm brim the footprint is still about 120 x 100 mm.",
+  "Image viewed: experiments/MS+2/cad/out/preview/can.png (upside-down can, cone floor, flared foot, spout and nose; agrees with the source and the notes)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+2/cad/print_notes.md, 'Mesh checks', Walls: after 'foot 1.3 mm (it holds up 0.3 kg and no water)' give the reason it is in the 1.2 mm class (about 3 N over the whole ring, about 0.01 MPa), or set FOOT_T = 1.6 in ms_plus_2.py and recheck the 72 g tier.",
+  "experiments/MS+2/cad/print_notes.md, 'Mesh checks', first bullet: 'no overhang above 45 deg' should name the 2.8 mm2 exception (blunt cone tip and the two small ledges beside the drip nose).",
+  "experiments/MS+2/cad/print_notes.md, part table: est. h (each) 1.98 differs from the 2.08 h that cad-check prints for the part; say that 1.98 h is with the print settings line, or use one figure.",
+  "experiments/MS+2/cad/print_notes.md, 'Mesh checks', Bed contact: the part is 169 mm tall on 909 mm2; state that the optional 5 mm brim still fits the A1 mini."
+ ],
+ "judged_hash": "b6c1432acfaabd6e3ba3adc7a12008ab47460f3d08fca9d9bab8506c1afe86b1",
+ "confidence": "high"
+}

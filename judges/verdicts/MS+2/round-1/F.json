@@ -1,0 +1,127 @@
+{
+ "judge": "F",
+ "item": "MS+2",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Viewed as images: dist/preview/MS+2/page-1.png, dist/preview/MS+2/page-2.png, dist/preview/MS+2/page-3.png, dist/preview/MS+2/page-4.png, dist/preview/MS+2/page-5.png, dist/preview/MS+2/page-6.png.",
+  "F16 FAIL. dist/preview/MS+2/page-2.png and content/MS+2/story.md, 'Leak test' and '3 Try the spout once': the can (244 ml, print_notes.md) is filled twice before the session, the second time the day before. Neither paragraph says to empty the can or the pot afterwards. The only emptying lines are for the session or a stop (page 3 'Stop if' and 'Clean-up', pages 4-6). As written, water, possibly with dish soap, can stand overnight in an untaped can. '2 Fit' says 'dry can', which only implies that the leak-test water was emptied. The rubric asks for containers emptied after use; unsure whether the session line covers these tests, so the lower anchor applies.",
+  "Page 3: the grown-up stays the whole session, also while the can stands full; spills are wiped at once; the can is taped to a rimmed tray (print_notes.md: untaped, about 0.8 N at the rim tips it, a model estimate).",
+  "cad/ms_plus_2.py, parts.json, features.json and check_mesh.json: one watertight open part, no small part, no cavity, no magnet.",
+  "No experiments/MS+2/bom.md exists; the material list on page 1 was used."
+ ],
+ "blocking_fixes": [
+  "content/MS+2/story.md, page 2, Grown-up check, 'The day before', end of '3 Try the spout once.' (after 'and try again.'): add 'Then empty the can and the pot into the sink straight away and dry them.' Also at the end of 'Leak test, right after printing' (page 2): add 'After the hour, empty the can into the sink straight away and dry it.'"
+ ],
+ "non_blocking": [
+  "content/MS+2/story.md, page 2, '1 Tie.': say that the grown-up cuts the two 40 cm strings; nobody is named for the cutting now.",
+  "content/MS+2/story.md, page 2, '3 Try the spout once.': say to stand the can in the tray and tape its foot before filling; the tape is only named on page 3."
+ ],
+ "judged_hash": "b6c1432acfaabd6e3ba3adc7a12008ab47460f3d08fca9d9bab8506c1afe86b1",
+ "pages_viewed": [
+  "dist/preview/MS+2/page-1.png",
+  "dist/preview/MS+2/page-2.png",
+  "dist/preview/MS+2/page-3.png",
+  "dist/preview/MS+2/page-4.png",
+  "dist/preview/MS+2/page-5.png",
+  "dist/preview/MS+2/page-6.png"
+ ],
+ "confidence": "med",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS",
+   "note": "No flame in any step or preparation."
+  },
+  {
+   "item": "F2",
+   "result": "PASS",
+   "note": "No mains in the experiment; page 2: 'Printing is a grown-up job', done before the day, children away from the running printer."
+  },
+  {
+   "item": "F3",
+   "result": "PASS",
+   "note": "Tap water only; no heating step."
+  },
+  {
+   "item": "F4",
+   "result": "PASS",
+   "note": "Only dish soap (home kit), 'one small drop', stirred in by the grown-up; no mixing; pages 3, 4 and 5 say nobody drinks; spoons are washed before food use."
+  },
+  {
+   "item": "F5",
+   "result": "PASS",
+   "note": "No lasers."
+  },
+  {
+   "item": "F6",
+   "result": "PASS",
+   "note": "No mirrors."
+  },
+  {
+   "item": "F7",
+   "result": "PASS",
+   "note": "No culturing."
+  },
+  {
+   "item": "F8",
+   "result": "PASS",
+   "note": "No balloons."
+  },
+  {
+   "item": "F9",
+   "result": "PASS",
+   "note": "Page 2: grown-up job, ventilated room, children away; ordinary PLA, no LW-PLA; the grown-up clears strings and lip and bins them."
+  },
+  {
+   "item": "F10",
+   "result": "PASS",
+   "note": "No magnets."
+  },
+  {
+   "item": "F11",
+   "result": "PASS",
+   "note": "No battery is asked for as material; the only electronic item is the household kitchen scale from the home kit."
+  },
+  {
+   "item": "F12",
+   "result": "PASS",
+   "note": "Open can with an open spout; no closed volume."
+  },
+  {
+   "item": "F13",
+   "result": "PASS",
+   "note": "One printed part, 110 x 90 x 169 mm (parts.json, check_mesh.json). Stone at least 3 cm wide, also for the second stone (page 6). Rubber bands, strings and broken bits are named for children under 3; the grown-up fits the bands; broken bits go in the bin."
+  },
+  {
+   "item": "F14",
+   "result": "PASS",
+   "note": "No blade or cutting in any child step; tying and clearing the print are grown-up preparation (page 2)."
+  },
+  {
+   "item": "F15",
+   "result": "PASS",
+   "note": "Nothing rotates or is launched; page 3 and page 5: nobody swings or throws the stone or spoons."
+  },
+  {
+   "item": "F16",
+   "result": "FAIL",
+   "note": "Supervision and spill control are complete, and the session's clean-up empties everything. But the two water tests on page 2 (one-hour leak test, spout test the day before) end with a full can and a pot of water, and no line says to empty them."
+  },
+  {
+   "item": "F17",
+   "result": "PASS",
+   "note": "Pages 2-3: hazards, 'You do' / 'The child does', children under 3, clean-up and disposal are all present."
+  },
+  {
+   "item": "F18",
+   "result": "PASS",
+   "note": "Page 3: nothing is tasted, the can is never used for food or drink."
+  },
+  {
+   "item": "F19",
+   "result": "PASS",
+   "note": "Every item could be checked from the inputs."
+  }
+ ]
+}

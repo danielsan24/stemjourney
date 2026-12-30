@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "PL+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/PL+2/cad/out/preview/tower.png, tower_thick.png, and dist/preview/PL+2/page-1.png, dist/preview/PL+2/page-2.png, dist/preview/PL+2/page-3.png, dist/preview/PL+2/page-4.png, dist/preview/PL+2/page-5.png, dist/preview/PL+2/page-6.png; close-ups of the figures were cut from dist/pdf-a4/PL+2.pdf to check callout tips.",
+  "Q5.1: tower.png against page-1.png 'What you need': same silhouette (flat plank with raised front edge, two thin walls set in from the sides, block roof with rounded corners, roof deeper than the walls); 'tower x2' matches parts.json qty 2; the 17 cm dimension matches the 170 mm of the CAD. page-4.png step 1 uses '2 x tower'.",
+  "tower_thick.png: optional reprint, qty 0; named in text only on page-2.png and page-4.png with 'print it twice'. It is not part of the normal build, so no picture is missing.",
+  "Q5.2: page-1.png hero: 'roof', 'thin wall', 'base', 'card', 'book' and 'table' each end on the named thing. page-6.png: 'longer', 'shorter' and 'tight' sit on the right diagonals for a push to the right.",
+  "Q5.3: page-4.png steps 1 to 3: flat front to the child, tape on the free plank ends behind the walls (20 mm free in the CAD), then books, pencil in the left gap with a close-up. page-5.png steps 5 and 6: strip 1 low left to high right, strip 2 over it the other way, both from the base's front edge to the roof, hand behind the roof. The order is possible with a one-piece tower. Tape 4 + 2 + 2 = the eight pieces of page-2.png.",
+  "page-4.png step 4 and page-6.png: walls bend in an S with the roof level, sideways only, as the two clamped walls of tower.png allow; base stays put. page-2.png and page-6.png 2 cm flick: same part, same bend.",
+  "Print orientation (tower.png, lying on its front) is not confused with use orientation: every figure shows it standing.",
+  "Q5.4: judged on the A4 page images. Q5.5: assets.svg holds no symbol for this part; the figures are projected from the CAD solids by make_figs.py, which serves the same purpose.",
+  "Why not 5: page-3.png face figure. Seen from the side and slightly above, the two towers fall in one line, so they read as one taller tower with a roof of two stacked blocks and two tape stacks, unlike tower.png. It is a distance picture for the grown-up, not a build step, and the 30 cm reads correctly."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+2/illustrations/make_figs.py adult_face (adult-face.svg, page 3): draw the side view at elevation 0, or put only one tower on the card, so that one tower with one roof block and the right 17 cm height is seen.",
+  "content/PL+2/illustrations/make_figs.py step3 (step-3.svg, page 4): the round close-up covers most of the left tower's base; move the circle down or left so the taped base stays visible."
+ ],
+ "judged_hash": "24c1b0a963ff2876c64e9af7e02b5ed5e64a6b18e44ecbaf66146cc0c5924f81",
+ "pages_viewed": [
+  "dist/preview/PL+2/page-1.png",
+  "dist/preview/PL+2/page-2.png",
+  "dist/preview/PL+2/page-3.png",
+  "dist/preview/PL+2/page-4.png",
+  "dist/preview/PL+2/page-5.png",
+  "dist/preview/PL+2/page-6.png"
+ ],
+ "confidence": "high"
+}

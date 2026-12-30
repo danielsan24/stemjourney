@@ -1,0 +1,75 @@
+{
+ "judge": "L",
+ "item": "MS+2",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MS+2/page-1.png to page-6.png and experiments/MS+2/cad/out/preview/can.png. No logo, brand mark, mascot or character on any of them.",
+  "experiments/MS+2/spec.md section 11: CAND-201 (homesciencetools.com density kit) read for understanding only; redesign from concept, no geometry, text, picture or number copied. The URL is in research/url_ledger.csv line 105 (200, read). The source page itself was not reopened; the comparison rests on this record and on the card's own design.",
+  "experiments/MS+2/cad/ms_plus_2.py docstring and cad/print_notes.md 'Licence': original design, Apache-2.0, no outside geometry. The build123d source has named parameters and imports only the project's cadlib and model.py.",
+  "content/MS+2/illustrations/make_figs.py draws the pictures from the CAD and from solids defined in code; no SVG holds an embedded or linked image, which agrees with NOTICE.md 'Images and figures'.",
+  "Search of experiments/MS+2 and content/MS+2 for brand names and URLs: only spec section 11, print_notes.md 'Printer compatibility' and the bed-size source in the check files. The booklet has 'A1 mini' in the print text on page 2 only; household items are generic.",
+  "Fonts: NOTICE.md 'Open point: fonts' already discloses that built PDFs embed system fonts; repository-wide, no font file in the episode."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "acb4d9ba2cb812edf87610bca3266648c936bfd1829594a4686d096989a7db80",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No outside material adapted; concept only."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "Nothing adapted, so no attribution line or NOTICE.md row is due."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "CAND-201 is a commercial page, cited by URL as read for understanding only; own can, own text and figures."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No reference to quarantine in the episode files; the repository-run part does not apply."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Printer names only in print_notes.md and mesh/bed check files; 'A1 mini' only in the print box, page 2; none in title, figures or file names."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "The only commercial kit reference is spec section 11, factual, with its URL."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation; no reproduced sheet, panel, character or layout seen on pages 1-6."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "The card has no characters; the STORY_BIBLE section 8 table exists, all rows DISTINCT, with dated provenance in 8.1."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "One part, original; ms_plus_2.py is the parametric source; licence stated in print_notes.md."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "Repository-run item; LICENSE is Apache-2.0 and NOTICE.md exists."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "The source URL of CAND-201 is in research/url_ledger.csv line 105 (status 200, read)."
+  }
+ ]
+}

@@ -9,106 +9,133 @@ branches_from: MS-1
 row: R11
 bands: [9-12]
 difficulty: 2
-session_minutes: {9-12: 55}
-print_hours: 1.2
-filament_grams: 36
-mass_model: corrected
+session_minutes: {9-12: 45}
+print_hours: 2.7
+filament_grams: 67
 source_candidates: [CAND-201]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
 # MS+2 — The Overflow Can Detective
 
+An activity card (`design/CARD_TEMPLATE.md`), 6 pages, English only. The words to print are in `contract.json`.
+
 ## 1. Concept
-Density is how much mass is packed into each millilitre (mass ÷ volume); an object pushed under water pushes out exactly its own volume of water, so an overflow can measures the volume of odd-shaped things, and a scale measures their mass.
-- **6–8:** not a target band (see §2).
-- **9–12:** Weigh a batch of identical samples on the kitchen scale, sink them in the full overflow can, catch and measure the water that spills out, and divide: steel washers come out near 8 g/ml, glass marbles near 2.5 g/ml, water is 1 g/ml, and a printed snail block (mostly air inside) comes out below 1, so it floats.
+A thing under water pushes out exactly as much water as the room it takes. Weigh the thing, weigh that water, divide: now you know how heavy it is for its size.
 
-Science note (judge M): the overflow equals the volume of the part that is under water, so the sample basket keeps every sample fully under. "Heavy" and "dense" are kept apart: a big cork can weigh more than one washer and still be less dense. Results are about ±10 % because the kitchen scale reads to 1 g and the syringe to 0.2–0.5 ml; that uncertainty is part of the lesson (measure 10 together, then divide).
+- **Question:** Which is heavier for its size: the stone or the steel spoons?
+- **One thing changes:** what goes into the can.
+- **Answer:** the spoons, about 6 to 10 times as heavy as their water. The stone is only about 2 to 3 times as heavy as its water, although it weighs more.
+- **Only a scale:** the water is weighed, not read in a syringe. 1 ml of water weighs 1 g, so the two weights compare the same room filled with stone and with water.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 2. How it works, and the numbers
+All water above the notch runs down the spout and drips from its nose into a pot. The can is slim: half a millimetre of water is 0.9 ml here, 2.5 ml in a can 80 mm wide. It is tall, so that small spoons go right under.
+
+Model: `model.py`, results `expected.md`. All are **model estimates, not bench-tested**; every assumption is varied at once over 5000 simulated homes.
+
+| arrangement | spoons' number at least 1.5 times the stone's | spoons 6 to 10 |
 |---|---|---|
-| child's role | not a target band. A younger sibling may pour the water to the spout, watch for the first drip and say "stop!", and sort samples into "sinks / floats" pictures | runs the whole method: weighs samples, primes the can, lowers the basket, measures the overflow with the syringe, calculates mass ÷ volume, compares four materials |
-| reading | — | reads alone |
-| steps the child does | — | weigh 10 washers (g); fill the can until it drips from the spout and wait for the drips to stop; hang the empty basket under water, refill to the drip; lift the basket, load samples, close the lid, lower it slowly with the catch cup under the spout; draw the spilled water into the syringe and read ml; divide; repeat for coins, marbles, 4 snail blocks; table: sample · mass g · volume ml · g per ml · sinks/floats |
-| prediction form | — | sentence + reason: "Ranking from most to least dense: …, because…"; and "the plastic snail block will sink / float, because…" |
-| why-it-works | — | Claim–Evidence–Reasoning from the table |
+| **this card:** slim can, three spoons, wait for the last drop | 100.0 % | 92.8 % |
+| one spoon instead of three | 93.8 % | 51.0 % |
+| a can 80 mm wide | 99.0 % | 68.4 % |
+| the prepared can (52.8 mm), one spoon | 92.0 % | 47.9 % |
+| no waiting for the last drop | 90.6 % | 50.1 % |
+| filled by eye up to the notch | 99.6 % | 48.3 % |
 
-## 3. Pedagogical devices used
-- **POE:** Prediction Moment (density ranking; will the printed block sink?), Try It (measure), Why It Works. Introduced in MS-1.
-- **CER (9–12):** from the g-per-ml table. Introduced in MC-1.
-- **Productive failure:** the first test uses one washer: almost nothing spills (a drop or two held back by the water's "skin"), so the volume cannot be read. The fix is to measure ten together and divide. A second surprise: the plastic snail block is lighter per ml than water although "plastic sinks" in the prediction.
-- **Dialogic prompts:** "Where did the water go?", "Why did one washer not work?", "What is inside the printed block?"
-- **Guided discovery:** the method is fully pictured for the washers; the other samples are "do it the same way".
-- **Trail of discovery stamps:** MS-1.
+| 5 % / middle / 95 % of homes | weight | its water | number |
+|---|---|---|---|
+| stone | 79 / 135 / 196 g | 29 / 51 / 72 g | 2.3 / 2.7 / 3.0 |
+| three spoons | 48 / 69 / 93 g | 6 / 9 / 13 g | 6.0 / 7.3 / 9.4 |
 
-## 4. Builds on
-- **Earlier episodes:** MS-1 (branch station): "biggest is not always heaviest" (the foil ball vs the spoon), weighing identical units and zeroing first. Here the same surprise gets a number: density.
-- **Prerequisites for an optional entry:** MS-1 done. Needed from it: four snail blocks (a sample), the zero-first habit (here: tare the kitchen scale with the empty basket, and fill the can to the drip before measuring). Recap in the booklet: "The big foil ball was lighter than the small spoon. Today we find out why, with numbers." A 10 ml syringe from the home kit is used to read the water; reading its scale is shown in a picture.
-- **Parts made here for later:** none.
+- **True values:** stainless steel 7.7 to 8.0, hard stones about 2.3 to 3.0 (assumed range). The middle home reads a little low for the spoons: the string, the band and a bubble push out water too.
+- **Lowering:** the water climbs about 9 mm above the notch; the rim is 13.7 mm above it. Lowered in 2.5 to 9 seconds it stays inside in 98.8 % of homes, dropped in within one second in only 11.3 %. So the child counts to five.
+- **What the grown-up tries the day before:** the spout test, with the can taped in the tray. Full can, 20 g of water in, 18 to 22 g out: 94.5 % of homes. Both water tests end with the can (and the pots) emptied into the sink straight away and dried.
+- **9–12, go further:** a second stone of the same kind, another size. The numbers differ by 0.08 in the middle home and by less than 0.25 in 95 of 100.
 
-## 5. Episode premise
-Teo's foil ball from the first week is back, and so is the question nobody fully answered: why can something small be heavier than something big? The children print an overflow can and a sample basket and measure how tightly packed each material is. Full premise: `content/MS+2/premise.md`.
+## 3. Ages
+9–12 only: two divisions and exact waiting. A younger brother or sister can watch for the last drop; the hazards and rules are the same.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation (approximate):** 10 steel washers (M10) ≈ 35 g / 4.5 ml ≈ 7.8 g/ml; 10 copper-coloured 1- or 2-cent coins ≈ 25–30 g / 3.5 ml ≈ 7–8 g/ml (steel inside); 5 glass marbles ≈ 26 g / 10.5 ml ≈ 2.5 g/ml; 4 snail blocks (Ø 31 × 4 mm each, 15 % infill, sealed) ≈ 8–10 g / 12 ml ≈ 0.7–0.8 g/ml, which float when let out of the basket. Water is about 1 g/ml (check: 10 ml of water from the syringe weighs about 10 g on the kitchen scale).
-- **Designed expected failure (productive failure):** one washer alone: 0–2 drops spill. Mira's "measure many and divide" turns an unreadable 0.4 ml into a readable 4.5 ml.
+## 4. Reuse of MS-1 parts: none
+The prepared spec used four MS-1 snail blocks and said they float (0.7 to 0.8 g/ml). The CAD says otherwise: one block is 1.77 cm³ and about 2.0 g (`experiments/MS-1/cad/check_mesh.json`, `block.stl`), so about 1.1 g/ml: it sinks. The blocks are gone. From station 1 the card takes the idea only: bigger is not always heavier.
 
-| symptom | cause | recovery |
+## 5. Steps (pages 4 and 5)
+Before the session the grown-up has tied the string to the stone and to the bundle of spoons, tried both in the dry can, tested the spout, and taped the can's foot to the tray.
+
+Page 4:
+1. Weigh the stone and the spoons, dry, with their strings. Write both down.
+2. Weigh one empty, dry pot. Write its weight on it. The other pot goes under the nose.
+3. Pour until water runs out of the spout. Stop. Wait until no drop has fallen for 10 seconds.
+4. **Guess:** which is heavier for its size?
+
+Page 5:
+5. Swap the pots: the weighed, dry pot goes under the nose.
+6. Lower the stone by its string, slowly, counting to five, until it stands on the bottom. Hold the string. Wait until no drop has fallen for 10 seconds.
+7. Weigh the pot. Take away the weight of the empty pot: that is the water.
+8. Stone out, pot emptied and dried, the other pot under the nose, can filled again to the last drop. Then the same with the spoons, handles down.
+9. Divide: weight ÷ weight of its water. (Example on the card: 60 ÷ 15 = 4.)
+
+**It comes apart again:** stone and spoons come out by the string; the grown-up peels off the tape and empties the can.
+**Hands:** the child pours with both hands; the grown-up steadies the jug if asked. The taped can needs no hand. While the stone goes in, one hand of the child holds the string.
+
+## 6. If it doesn't work
+| sign | cause | do |
 |---|---|---|
-| No water, or a few drops, comes out | Sample too small; surface skin holds water back at the spout | Measure 10 identical samples at once; prime the can (fill until it drips, wait 30 s) before every test |
-| Too much water came out | Can was topped up after priming, or the basket was dropped in and splashed | Re-prime; lower the basket slowly on its string; keep the jug away once primed |
-| Volume reads low each time | Water carried out on the basket when it is lifted to load | Lift the basket slowly and let it drip back into the can (not into the cup) before loading |
-| Volume reads high each time | Can re-primed while the basket was out, so the basket's own volume spills too | Prime only with the empty basket hanging in place; after lifting, never top up: load and lower |
-| Can weeps at the bottom | Under-extruded wall | Adult leak-tests before the session in the sink; if it weeps, reprint with 5 perimeters (or in PETG for a tougher, tighter wall; reason recorded in print notes) |
-| Snail blocks give a strange result | Water entered through a gap in the top skin | Dry them; record it; Try This Too compares a 100 %-infill block |
-| Syringe reading is off | Air bubble in the syringe | Point the tip up, push the bubble out, read at the black ring of the plunger |
+| water runs down the outside of the can | strings in the spout; dropped in too fast | clear the spout; count to five |
+| drops never stop | table nudged; a leak | wait longer; else stop, and a new can before the next session |
+| water hangs at the nose | the water's skin | touch the drop with the rim of the pot, the same way every time |
+| spoons' number under 5 or over 11 | wet pot; can not full to the last drop | do the spoons again |
+| one thing, done twice: its water differs by 4 g or more | greasy or dusty plastic | one small drop of dish soap, by the grown-up |
+| scale shows 0 for the pot | pot too light for the scale | weigh it with one dry spoon, both times |
+| spoons stick out | too long or crooked | lift and lower again; shorter spoons |
+| stone's number under 2 | holes with air in it | a real result; also try a smooth, hard stone |
+| stone or spoons slip off | band too loose | the grown-up empties the can and winds the band tighter |
 
 ## 7. Time
-- **Printing:** ≈ 1.2 h, 36 g on the corrected mass model (Q-009), one plate. The pre-Q-009 plan (58 g, 3.2 h) re-estimates to 72.5 g, 3.9 h; re-planned in the shrink pass (§8): a smaller can, a shorter basket, no pot stand. Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - overflow can: Ø 56 × 62, 1.6 mm wall, 1.2 mm floor, 20 mm U-spout; volume ≈ 20.5 cm³ (all wall, printed solid) → 25.4 g, 0.71 h
-  - sample basket with lid: Ø 40 × 36, 1.2 mm walls, about 15 % of the wall open as Ø 4 mm holes, Ø 42 snap lid; volume ≈ 8.6 cm³ (printed solid) → 10.7 g, 0.30 h
-  - plate overhead (1 plate) 0.15 h. Total 36.1 g, 1.16 h (rounded to 36 g, 1.2 h); can walls 1.6 mm (watertight, 4 perimeters), basket walls 1.2 mm (non-structural).
-- **Family session:** 9–12: 55 min (≤ 60).
-- **Adult prep:** 15 min: leak-test the can in the sink; count samples into four labelled pots (10 washers, 10 coins, 5 marbles, 4 snail blocks); cut the bottom 30 mm off a plastic bottle as the catch cup and tape its cut edge; set up a tray and towel.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+- **Printing:** 1 plate, about 2.7 h, about 67 g (slicer estimate: 67.1 g, 2.71 h; `release/slicer.json`; sliced, not printed).
+- **Grown-up before:** about 20 min, and one hour of leak test. **Session:** about 45 min. **Clearing up:** 5 min.
 
-## 8. Bill of materials
-**Printed parts**
+## 8. What you need
+| printed part | size (mm) | what it does |
+|---|---|---|
+| can ×1 | 110 × 90 × 169, 48 inside | holds 244 ml up to the notch; spout and nose drip into a pot |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Overflow can | Ø 56 × 62 cylinder, walls 1.6 mm (4 perimeters), 6 bottom layers; open U-channel spout at 54 mm, 20 mm long, sloping down at 30° so its lip sits ≈ 44 mm up, above the 30 mm catch cup; ml-free (volume is read in the syringe) | Ø 56 × 62 (with spout 56 + 20) | PLA (watertight settings) | — |
-| Sample basket | Ø 40 × 36 cup with round Ø 4 mm drain holes (a coin or washer cannot slip out edge-on, as it could through a long slot), a string loop on top, and a snap-on lid that holds floaters under; hangs fully under the water with 6 mm to spare | Ø 42 × 40 (with lid) | PLA | lid snap has a tape-shim flat as the adjustable feature |
+**Needed, from home:** a smooth, hard stone, 3 to 4 cm wide and at most 8 cm long, heavier than the spoons and 60 g or more; 3 small spoons all of steel, at most 14 cm long; 2 or 3 rubber bands; 2 pieces of string of 40 cm; a kitchen scale that shows single grams; 2 light plastic pots (yoghurt pots), 6 to 10 cm across, at most 12 cm tall; a plastic measuring jug; about 500 ml of tap water; a tray with a rim or a washing-up bowl with a flat bottom, at least 25 cm long; tape, 2 short strips; a dry cloth; a marker; a pencil and paper; scissors (grown-up only, for the two strings).
+**Nice to have:** a calculator, such as the one on a phone; a second stone of another size.
+**For the grown-up's tests, only if asked for:** kitchen paper, one drop of dish soap.
+**Bought:** nothing.
 
-Both parts print upright without supports on one plate; both are ≥ 40 mm.
+A1 mini: native fit.
 
-Episode total: **≈ 36 g, ≈ 1.2 h** (corrected-model plan, not yet confirmed by CAD).
+## 9. Safety
+In full in `contract.json`, `required_lines`.
+- **Designed out:** coins, washers, marbles and the cork (a wine cork is about 24 mm across) are gone; no bottle is cut; no syringe. The can is taped to a tray that holds all its water.
+- **Water:** about 500 ml, over the tray, a grown-up stays while the can stands full; spills are wiped at once; everything is emptied straight away.
+- **Tipping:** untaped, about 0.8 N at the rim tips the full can (model estimate). Hence tape and tray.
+- **Stone:** up to about 200 g, on a string, only over the tray, never swung or thrown. At least 3 cm wide.
+- **Rubber bands and strings:** the grown-up puts them on; out of reach of children under 3.
+- **Scale:** beside the tray, dry hands. **Mouth:** nobody drinks from the can or the pots.
+- **Small parts:** the can is 169 mm tall; no small printed part.
+- **Scissors:** only the grown-up cuts the two strings, the day before, and puts the scissors away before the child comes.
+- No heat, chemicals, magnets, pressure or launched parts.
 
-- **Shrink pass:** 72.5 g, 3.9 h → 36 g, 1.2 h. Tried and kept: the can shrinks from Ø 66 × 100 to Ø 56 × 62 (the largest sample load, 5 marbles or 4 snail blocks, still sits fully under water in the shorter basket, and less water is needed); the base ring goes (a can with a 54 mm water column stands firmly); the basket drops to 36 mm tall, enough for two layers of marbles; the pot stand goes, and a 30 mm catch cup cut from a bottle base sits on the tray under the lowered spout. Tried and rejected: walls below 1.6 mm (the can must stay watertight) and a card or yoghurt-pot can (no spout, and the level would not be repeatable). Under the design target.
-
-**Home kit:** water ≈ 250 ml; measuring jug ×1; needle-free 10 ml syringe ×1 (reads the spilt water); plastic bottle ×1 (its bottom 30 mm is the catch cup, cut by the adult); kitchen scale ×1; string 30 cm and a pencil (hangs the basket across the can top); samples: steel washers ×10, 1- or 2-cent coins ×10, marbles ×5, MS-1 snail blocks ×4, a cork ×1 (Try This Too); tray and towel; pencil and paper.
-
-**Top-up:** none.
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** tap water only; nothing is drunk; no heat or chemicals. Printing adult-only, ventilated; the can is never used for food or drink (F18).
-- **Rule 18 (magnets):** none. **Rule 19 (batteries):** none.
-- **Rule 20 (pressure):** none; the can is open.
-- **Rule 21 (small parts):** washers, coins and marbles are under 30 mm. The adult counts them out of a lidded pot into the basket, and back in; during the test they are captive in the lidded basket (≥ 40 mm). Younger children in the house: these are choking hazards; keep the sample pots closed and put them away straight after. All printed parts are ≥ 40 mm. Tools (F14): the adult cuts the catch cup from the bottle with scissors and tapes the cut edge; the child does not cut.
-- **Water (F16):** work on a tray with a towel; the adult supervises filling; empty the can, catch cup and syringe into the sink straight after; dry the samples.
-- **Rotating or launched parts:** none.
-- **Rule 22 (Grown-up check):** hazards: small samples (choking), spills. Adult: leak-tests, counts samples out and in, supervises water, asks "where did the water go?". Child: weighs, primes, lowers, measures, calculates. Clean-up: empty everything, dry, count samples back (29 items).
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Scienze: "individuare … proprietà di alcuni materiali come, ad esempio: la durezza, il peso, l'elasticità, la trasparenza, la densità"; "utilizzare semplici strumenti di misura … imparando a servirsi di unità convenzionali". Matematica: divisione, numeri decimali, stime.
-- **NGSS:** planning and carrying out investigations; using mathematics and computational thinking (mass ÷ volume); analysing data; arguing from evidence (CER); 5-PS1-3 (identify materials based on their properties).
+## 10. Science
+- A sunken thing that soaks up no water pushes out its own volume. Weight ÷ weight of its water is its density compared with water.
+- "Heavy" and "heavy for its size" are kept apart: the stone weighs more, the steel is denser.
+- A thing that is lighter than its own size in water floats. The can does not measure it: part of it stays above the water, and it pushes out only its own weight of water (number about 1).
+- NGSS 5-PS1-3 (identify materials by their properties); using mathematics. Indicazioni Nazionali: properties of materials, density, measuring instruments, division.
 
 ## 11. Licence provenance
-- CAND-201: density measurement kit product page, https://www.homesciencetools.com/product/density-measurement-kit/ — commercial page (©), not allowed; read for understanding only.
-- The overflow ("Eureka") can is a classical public method.
-- **Redesign from concept: no geometry, text or images copied.** No spring scale, graduated cylinder or metal cylinders: kitchen scale, syringe and home samples instead. No brand name in the title or child-facing text.
+CAND-201: https://www.homesciencetools.com/product/density-measurement-kit/ is a commercial page: read for understanding only. The overflow can is a classical public method. Redesign from concept: no geometry, text, picture or number copied. No outside source was used for the CAD.
+
+## 12. Needs a human
+No part has been printed. Not tried by anyone: whether the can holds water, how evenly the dripping stops, whether the drops fall from the nose, whether the bands hold. The leak test, the dry fit and the spout test are the check in each home.
+
+## 13. Changes from the prepared spec
+- **Samples:** ten washers, ten coins, five marbles, four blocks → one stone and three small steel spoons. The triage's big spoon does not fit a can that prints in one piece, and one small spoon gives a number between 6 and 10 in only half of the homes; three do in 93 %.
+- **Cork dropped** (triage: keep): too thin to be safe near small children, and it needs a second way of working, held under with a pencil. "What floats?" stays as one sentence of science.
+- **Basket and lid dropped:** a string and a rubber band do the job.
+- **Syringe and cut bottle dropped:** the water is caught in a pot and weighed.
+- **Can:** 56 × 62 mm → 48 mm inside and 169 mm tall. The old spout, sloping down from an upright can, could not be printed without supports; this can prints upside down. A V-shaped notch and a drip nose make the dripping stop at one level.
+- **Print:** 36 g and 1.2 h planned, now 67 g and 2.7 h (slicer).
+- **Dropped:** the one-washer failure, story sections, stamps, the row for ages 6–8.

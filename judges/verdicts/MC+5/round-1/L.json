@@ -1,0 +1,20 @@
+{"judge": "L", "item": "MC+5", "round": 1, "score": 1,
+ "evidence": [
+  "L11 FAIL: experiments/MC+5/spec.md section 11 gives https://www.printables.com/model/380369-triangle-tensegrity as the page of CAND-144. research/candidates.jsonl CAND-144 has urls [] and licence 'title only, no source page'; research/README.md says no seed has a public URL of its own; research/url_ledger.csv has no row for that URL. The inputs therefore contradict the only outside-source statement of the card: they do not show whether this page, a third-party model of the same kind of object, exists, was opened, or what its licence is. AGENTS.md rule 9: a source counts only if it was fetched and is recorded in the ledger. Unresolved provenance is scored as blocked; the conservative reading applies. No copying was found.",
+  "L1, L2: no adapted element found in the card. Spec section 11, cad/print_notes.md 'Licence' and the header of cad/mc_plus_5.py all state a redesign from concept with no outside geometry or number, so no MC+5 row in NOTICE.md is needed. The slit taper comes from the project's own AC+1.",
+  "L3, L9: cad/mc_plus_5.py builds the frame from primitives and named parameters in build123d; it imports no mesh. One printed part (frame x2), with a licence note in print_notes.md and the editable source next to the part data. Viewed cad/out/preview/frame.png.",
+  "L4: no reference to quarantine in content/MC+5 or experiments/MC+5.",
+  "L5, L6: printer makers appear only in cad/print_notes.md (compatibility) and as source URLs in check data; the booklet has only 'A1 mini' in the print box of page 2. No brand in the title, pictures, captions or file names.",
+  "L7: viewed dist/preview/MC+5/page-1.png to page-6.png. All pictures are the project's own CAD drawings from illustrations/make_figs.py; no quotation, logo, mascot or outside panel seen. The SVG files hold no embedded image and no remote link other than the SVG namespace.",
+  "L8: the card has no characters. design/STORY_BIBLE.md section 8 has the distinctiveness tables, all rows DISTINCT, with dated provenance in 8.1.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md exists; the full repository run was not done here.",
+  "Disclosure: a text search for the source also returned the licence-provenance paragraphs of the AC+1/PL+1/MA+3 specs, which are not inputs; they were not used for the score. The URL was not opened on the web."
+ ],
+ "blocking_fixes": ["experiments/MC+5/spec.md, section 11: replace 'CAND-144 (seed SEED-144): \"Triangle Tensegrity\", https://www.printables.com/model/380369-triangle-tensegrity. Licence not verified, so treated as not allowed.' with 'CAND-144 (seed SEED-144): \"Triangle Tensegrity Structure\", title only, no source page; nothing read beyond the title.' if that is true. If the page was in fact opened, keep the URL, state the licence shown on the page, and add its real fetch to research/url_ledger.csv (URL, date, HTTP status, read or skimmed) and the URL and licence to CAND-144 in research/candidates.jsonl."],
+ "non_blocking": [],
+ "judged_hash": "b5be666a7e541300254a81b30021b40b67a87ad25bd01931f0521c17d110cb87",
+ "confidence": "med",
+ "checklist": [
+  {"item": "L1", "result": "PASS"}, {"item": "L2", "result": "PASS"}, {"item": "L3", "result": "PASS"}, {"item": "L4", "result": "PASS"},
+  {"item": "L5", "result": "PASS"}, {"item": "L6", "result": "PASS"}, {"item": "L7", "result": "PASS"}, {"item": "L8", "result": "PASS"},
+  {"item": "L9", "result": "PASS"}, {"item": "L10", "result": "PASS"}, {"item": "L11", "result": "FAIL"}]}

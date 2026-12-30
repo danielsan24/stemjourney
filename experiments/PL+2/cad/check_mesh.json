@@ -1,0 +1,150 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "PL+2",
+  "total_grams": 67.9,
+  "total_hours": 2.05,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 2,
+   "total_hours": 2.2,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "tower",
+    5.0
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  },
+  "print_settings": {
+   "walls": 2.0,
+   "top": 5.0,
+   "bottom": 3.0,
+   "infill": 100.0,
+   "line": "Print settings: wall loops 2, top shell layers 5, bottom shell layers 3, sparse infill 100 %."
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/PL+2/cad/out/tower.stl",
+   "faces": 1072,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 27.377,
+   "area_mm2": 14846.9,
+   "bodies": 1,
+   "bbox_mm": [
+    76.0,
+    170.0,
+    26.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 0.87,
+    "p01_mm": 0.14,
+    "min_mm": 0.06,
+    "median_mm": 12.15
+   },
+   "est_grams": 19.3,
+   "est_hours": 0.64,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 2,
+   "min_wall_override_mm": 0.8,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     76.0,
+     170.0
+    ],
+    "height_mm": 26.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 52.0,
+     "y": 5.0,
+     "z": 154.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  },
+  {
+   "file": "experiments/PL+2/cad/out/tower_thick.stl",
+   "faces": 1236,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 38.218,
+   "area_mm2": 15793.8,
+   "bodies": 1,
+   "bbox_mm": [
+    76.0,
+    170.0,
+    26.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.29,
+    "p01_mm": 0.2,
+    "min_mm": 0.06,
+    "median_mm": 14.25
+   },
+   "est_grams": 22.8,
+   "est_hours": 0.74,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 0,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     76.0,
+     170.0
+    ],
+    "height_mm": 26.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 52.0,
+     "y": 5.0,
+     "z": 154.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

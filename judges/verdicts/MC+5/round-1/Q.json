@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "MC+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed experiments/MC+5/cad/out/preview/frame.png (the only part preview) and all six page images dist/preview/MC+5/page-1.png, dist/preview/MC+5/page-2.png, dist/preview/MC+5/page-3.png, dist/preview/MC+5/page-4.png, dist/preview/MC+5/page-5.png, dist/preview/MC+5/page-6.png; the fine lines of pages 1, 2, 4, 5 and 6 were also viewed in enlarged crops of dist/pdf-a4/MC+5.pdf.",
+  "Q5.1 met. page-1.png 'What you need' against frame.png: same three-legged star, hub, forked leg ends, upright and leaning arm, slit in the tip. Frame x2 agrees with spec.md section 8 and parts.json (qty 2). The upside-down view is the true turned part, not a mirror image: dot on a leg without the arm, hollows upwards. 3 outside strings and 1 middle string are right.",
+  "page-2.png test-fit close-ups: slit open at the leg end, knot in the hollow from below: both match the mesh. page-3.png: hold and arm pictures show the real frame.",
+  "page-4.png step 1 (3 strings, knot in hollow), step 2 (tape on the two legs without the arm, slits free), step 3 (knot on the outer side of the tip), step 5 (pen mark in the upturned hollow) and step 6 (1 up, 2 into the slit from the open side) match the CAD features and assembly geometry in print_notes.md.",
+  "Q5.3 not met, page-4.png step 4: the top is drawn in its final place with one arrow straight down onto it. Both arm tips end on the same centre line, so that path is blocked: moving the CAD top straight up from its place, the solids overlap from about 30 to 55 mm above it (up to 967 mm3; clear at 20 mm and at 60 mm). The top's tip has to come in from the side, under the base's tip; a sideways path along the top's own arm leg, 5 mm above the final height, is clear in the CAD. Neither the caption nor an arrow says so, and the help line 'The arms touch? turn the top by one leg' does not cure this case. The close-up does show the right end state, so an adult can still do the step: Q3.1, not Q1.1.",
+  "Q5.2 not met, page-6.png 'Why it works': the black arrow labelled 'middle string pulls up' lies over the yellow arm, to the right of the white middle string, and the label line ends on the arrow. The three red arrows lie on their strings; this one points near its referent, not at it (Q3.1).",
+  "page-5.png guess A and step 9, page-6.png 'go further': the string at the dot is off the base, but its knot is drawn right at the mouth of the base's leg end, so at print size it looks still attached. In 'go further' the text says it must hang free, while the string below the marker slants to the leg end.",
+  "page-6.png answer: tipped top, leg end on the table, still on the middle string: matches the 75 degree table angle of the CAD checks. page-5.png steps 7 and 8: the dot, the gap between the tips and the string leaving the slit are right.",
+  "Q5.5: figures are generated from the CAD solids by content/MC+5/illustrations/make_figs.py. Comic, cast, map and activity page do not apply to a card."
+ ],
+ "blocking_fixes": [
+  "content/MC+5/illustrations/make_figs.py step4() -> step-4.svg, page 4 step 4: replace the straight-down arrow by one that brings the top in from the side (from the side of the top's own arm leg, right in the picture), so that its tip goes under the tip of the base.",
+  "content/MC+5/story.md page 4 step 4 caption: add the end state the close-up shows, for example 'Bring it in from the side: its tip goes under the tip of the base.' In the 'The arms touch?' help line of page 4 add the same check.",
+  "content/MC+5/illustrations/make_figs.py science() -> science.svg, page 6 'Why it works': put the 'middle string pulls up' arrow on the white middle string (as the red arrows lie on theirs), or end the label line on the string itself with the arrow directly beside it and clear of the yellow arm.",
+  "content/MC+5/illustrations/make_figs.py off_dot() and further() -> guess-a.svg, step-9.svg, further.svg, pages 5 and 6: draw the freed knot with a clear visible gap from the base's leg end; in further.svg let the string below the marker hang straight down or shorten it so that it plainly does not reach the slit."
+ ],
+ "non_blocking": [
+  "page 1 parts.svg: the 'hollow' pointer covers the edge of the small hollow it names; point it at the hollow of the front-left leg end, where the opening is visible."
+ ],
+ "judged_hash": "b5be666a7e541300254a81b30021b40b67a87ad25bd01931f0521c17d110cb87",
+ "pages_viewed": [
+  "dist/preview/MC+5/page-1.png",
+  "dist/preview/MC+5/page-2.png",
+  "dist/preview/MC+5/page-3.png",
+  "dist/preview/MC+5/page-4.png",
+  "dist/preview/MC+5/page-5.png",
+  "dist/preview/MC+5/page-6.png"
+ ],
+ "confidence": "high"
+}

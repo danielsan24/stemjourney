@@ -1,0 +1,77 @@
+{
+ "judge": "L",
+ "item": "MC+5",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+5/page-1.png to page-6.png (made from dist/pdf-a4/MC+5.pdf by make build) and experiments/MC+5/cad/out/preview/frame.png. The pictures show only the project's own frame, string, tape, a plain marker, generic hands and heads; no logo, brand or known character.",
+  "experiments/MC+5/spec.md section 11 and research/candidates.jsonl row CAND-144: the idea source is a title only ('Triangle Tensegrity Structure'), no URL, nothing read beyond the title. No geometry, text or number is taken from it.",
+  "experiments/MC+5/cad/mc_plus_5.py: the frame is built in build123d from cylinders, boxes and polygons with named parameters; no mesh or outside file is imported. Header and print_notes.md 'Licence' state original design, Apache-2.0.",
+  "content/MC+5/illustrations/make_figs.py draws the figures from that CAD with tools/cadfig.py. A search of the episode's files found no <image> element and no base64 data; the PDF has no embedded raster image on any page.",
+  "Name search of experiments/MC+5 and content/MC+5: printer names only in print, compatibility and check files; on the pages only 'A1 mini', page 2, Print section. No kit maker is named.",
+  "NOTICE.md: no row for MC+5, which is right because nothing is adapted. The PDF embeds Avenir Next subsets; NOTICE.md 'Open point: fonts' already discloses that question for the release PDFs."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "NOTICE.md, 'Third-party references that are citations only': it says each spec names its source candidates with URL and licence, but CAND-144 has no URL. Add 'where one is recorded'."
+ ],
+ "judged_hash": "2a9733bad790b24d0d7dce745bd84ea223a4b92193bfc08660b045ead4bdbcda",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No outside material is adapted, so no inbound licence is needed."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapting file; the CAD and print notes state original design, Apache-2.0. No NOTICE.md row is needed."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "No copied text, geometry or picture found. CAND-144 is a title only, with no URL and no fetched page."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No reference to a quarantined file in the episode's files. The repository-run part was not judged here."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Printer names only in print_notes.md, spec.md, contract.json, check_mesh.json, HOW_TO_PRINT.md and the page 2 print box. None in the title, pictures or file names."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "Printer mentions are factual; check_mesh.json gives the vendor URL for the bed data. No kit, book or programme is named."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation, reproduced panel, sheet, character or mascot on pages 1-6."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "STORY_BIBLE.md section 8 has the table with every row DISTINCT and dated provenance in 8.1. The card has no story characters."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "One part, the frame, built from primitives in mc_plus_5.py with sizes in model.py; editable source is in the repository."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "LICENSE is Apache-2.0; NOTICE.md exists and states the scope of third-party items. The full repository run was not judged here."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "No adapted asset to trace; the idea is traced in spec.md section 11 to CAND-144 / SEED-144."
+  }
+ ]
+}

@@ -1,0 +1,872 @@
+{
+ "item": "MA+2",
+ "title": "The Two-Arm Drawing Machine",
+ "station": null,
+ "concept": "Two gears of different size push two linked arms, and the pen at the end draws. The pen is back at its start only when both gears have made whole turns at the same moment.",
+ "variable": "the hole of the long arm that the short arm's peg is in: hole 1 or hole 2",
+ "explorers_question": "How many turns of the big gear bring the pen back?",
+ "answer": {
+  "statement": "Two turns, with hole 1 and with hole 2. The other hole changes the drawing, not the number of turns.",
+  "tokens": [
+   "(?i)\\bafter two turns\\b",
+   "(?i)\\bit takes (two|2) turns\\b",
+   "(?i)\\bthree whole turns\\b",
+   "(?i)\\b90 teeth\\b",
+   "(?i)\\bnot the number of turns\\b",
+   "(?i)\\btwo turns (again|both times)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bone and a half turns\\b",
+   "(?i)\\bboth gears have made whole turns\\b",
+   "(?i)\\bhalf a turn (behind|ahead|further)\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "pages 1 to 5 may show the machine in every pose at the start and up to three quarters of the first turn, with the line drawn so far. Never a whole drawing, never the two arrows after one turn, and hole 2 only at its start, before page 6"
+ },
+ "guesses": [
+  {
+   "guess": "After 1 turn",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)after 1 turn\\b"
+  },
+  {
+   "guess": "After 2 turns",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)after 2 turns\\b"
+  },
+  {
+   "guess": "After 3 turns",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)after 3 turns\\b"
+  }
+ ],
+ "parts": [
+  {
+   "id": "stand",
+   "name": "pen stand",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pen stand",
+   "reused_from": null
+  },
+  {
+   "id": "long_arm",
+   "name": "long arm",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "long arm",
+   "reused_from": null
+  },
+  {
+   "id": "short_arm",
+   "name": "short arm",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pegs of the short arm",
+   "reused_from": null
+  },
+  {
+   "id": "handle",
+   "name": "handle",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "handle's thin peg",
+   "reused_from": null
+  },
+  {
+   "id": "board",
+   "name": "board",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "board",
+   "reused_from": "MC-1",
+   "note": "not reprinted: MC-1 out/board"
+  },
+  {
+   "id": "gear45",
+   "name": "big gear",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "gears' teeth",
+   "reused_from": "MC-1",
+   "note": "not reprinted: MC-1 out/gear45, marked 45; in hole 45"
+  },
+  {
+   "id": "gear30",
+   "name": "small gear",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "gears' teeth",
+   "reused_from": "MC-1",
+   "note": "not reprinted: MC-1 out/gear30, marked 30; in hole T30"
+  },
+  {
+   "id": "pin_M",
+   "name": "pin",
+   "qty": 2,
+   "role": "pin",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pins",
+   "reused_from": "MC-1",
+   "note": "not reprinted: use the size (S, M or L) that fitted in MC-1"
+  }
+ ],
+ "variants": [
+  {
+   "id": "pin_S",
+   "name": "S pin",
+   "for": "a gear is stiff on its pin (an MC-1 part)",
+   "fix_regex": "(?i)S pins?\\b"
+  },
+  {
+   "id": "pin_L",
+   "name": "L pin",
+   "for": "a pin is loose in the board (an MC-1 part)",
+   "fix_regex": "(?i)L pins?\\b"
+  },
+  {
+   "id": "handle_L",
+   "name": "handle L",
+   "for": "the handle lifts out of the big gear by itself: thin peg 6.15 instead of 6.0 mm",
+   "fix_regex": "(?i)handle_L\\b"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "paper",
+    "qty": "2 sheets, A4 or Letter"
+   },
+   {
+    "item": "marker",
+    "qty": "1 washable felt-tip, 8 to 14 mm thick"
+   },
+   {
+    "item": "rubber band",
+    "qty": "1, thin, 5 to 8 cm long when it lies flat"
+   },
+   {
+    "item": "tape",
+    "qty": "1 roll of sticky tape"
+   },
+   {
+    "item": "table",
+    "qty": "firm and flat, 50 x 55 cm free"
+   }
+  ],
+  "nice": [
+   {
+    "item": "marker",
+    "why": "a second colour for the second drawing, as thick as the first"
+   },
+   {
+    "item": "pencil",
+    "why": "to write your guess and count the turns"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "width_1_cm",
+   "what": "hole 1: drawing, left to right",
+   "unit": "cm",
+   "planned": 17,
+   "tolerance": 0,
+   "booklet_regex": "(?i)first drawing[^.]{0,20}about (\\d+) cm wide",
+   "page": 3
+  },
+  {
+   "id": "height_1_cm",
+   "what": "hole 1: drawing, near to far",
+   "unit": "cm",
+   "planned": 11,
+   "tolerance": 0,
+   "booklet_regex": "(?i)first drawing[^.]{0,50}about (\\d+) cm high",
+   "page": 3
+  },
+  {
+   "id": "away_1_cm",
+   "what": "hole 1: pen to its dot after one turn of the big gear",
+   "unit": "cm",
+   "planned": 12,
+   "tolerance": 0,
+   "booklet_regex": "(?i)after one turn[^.]{0,60}about (\\d+) cm",
+   "page": 6
+  },
+  {
+   "id": "turns_big",
+   "what": "turns of the big gear until the drawing closes",
+   "unit": "turns",
+   "planned": 2,
+   "tolerance": 0,
+   "booklet_regex": "(?i)big gear: (\\d+) turns",
+   "page": 6
+  },
+  {
+   "id": "turns_small",
+   "what": "turns of the small gear in the same time",
+   "unit": "turns",
+   "planned": 3,
+   "tolerance": 0,
+   "booklet_regex": "(?i)small gear: (\\d+) turns",
+   "page": 6
+  },
+  {
+   "id": "turns_36",
+   "what": "9-12: turns of the big gear with a 36-tooth small gear",
+   "unit": "turns",
+   "planned": 4,
+   "tolerance": 0,
+   "booklet_regex": "(?i)36 teeth[\\s\\S]{0,300}?(\\d+) turns",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "mesh",
+   "symptom": "The small gear will not go down.",
+   "recovery": "Turn it a little until the teeth fit, then press the pin.",
+   "fix_regex": "(?i)The[\\s*]+small[\\s*]+gear[\\s*]+will[\\s*]+not[\\s*]+go[\\s*]+down\\.[\\s\\S]{0,60}Turn[\\s*]+it[\\s*]+a[\\s*]+little[\\s*]+until[\\s*]+the[\\s*]+teeth[\\s*]+fit,[\\s*]+then[\\s*]+press[\\s*]+the[\\s*]+pin\\."
+  },
+  {
+   "id": "arms",
+   "symptom": "The arms will not go down.",
+   "recovery": "Do not press. The numbers face up, and the marker's side of the pen stand faces away from the board. Slide the pen stand a little and try again.",
+   "fix_regex": "(?i)The[\\s*]+arms[\\s*]+will[\\s*]+not[\\s*]+go[\\s*]+down\\.[\\s\\S]{0,60}Do[\\s*]+not[\\s*]+press\\.[\\s*]+The[\\s*]+numbers[\\s*]+face[\\s*]+up,[\\s*]+and[\\s*]+the[\\s*]+marker['’]s[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+pen[\\s*]+stand[\\s*]+faces[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+board\\.[\\s*]+Slide[\\s*]+the[\\s*]+pen[\\s*]+stand[\\s*]+a[\\s*]+little[\\s*]+and[\\s*]+try[\\s*]+again\\."
+  },
+  {
+   "id": "handle",
+   "symptom": "The handle lifts out.",
+   "recovery": "Put it back and press down lightly as you turn.",
+   "fix_regex": "(?i)The[\\s*]+handle[\\s*]+lifts[\\s*]+out\\.[\\s\\S]{0,60}Put[\\s*]+it[\\s*]+back[\\s*]+and[\\s*]+press[\\s*]+down[\\s*]+lightly[\\s*]+as[\\s*]+you[\\s*]+turn\\."
+  },
+  {
+   "id": "gaps",
+   "symptom": "The line has gaps, or the pen stand rocks.",
+   "recovery": "Slide the marker until its tip just touches the paper and the foot lies flat. The grown-up winds the rubber band tight.",
+   "fix_regex": "(?i)The[\\s*]+line[\\s*]+has[\\s*]+gaps,[\\s*]+or[\\s*]+the[\\s*]+pen[\\s*]+stand[\\s*]+rocks\\.[\\s\\S]{0,60}Slide[\\s*]+the[\\s*]+marker[\\s*]+until[\\s*]+its[\\s*]+tip[\\s*]+just[\\s*]+touches[\\s*]+the[\\s*]+paper[\\s*]+and[\\s*]+the[\\s*]+foot[\\s*]+lies[\\s*]+flat\\.[\\s*]+The[\\s*]+grown\\-up[\\s*]+winds[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+tight\\."
+  },
+  {
+   "id": "falls",
+   "symptom": "The pen stand falls over.",
+   "recovery": "Stand it up and put the long arm over it again. Hold the marker until the band is on.",
+   "fix_regex": "(?i)The[\\s*]+pen[\\s*]+stand[\\s*]+falls[\\s*]+over\\.[\\s\\S]{0,60}Stand[\\s*]+it[\\s*]+up[\\s*]+and[\\s*]+put[\\s*]+the[\\s*]+long[\\s*]+arm[\\s*]+over[\\s*]+it[\\s*]+again\\.[\\s*]+Hold[\\s*]+the[\\s*]+marker[\\s*]+until[\\s*]+the[\\s*]+band[\\s*]+is[\\s*]+on\\."
+  },
+  {
+   "id": "smudge",
+   "symptom": "The line smudges.",
+   "recovery": "Turn more slowly, so that the ink dries.",
+   "fix_regex": "(?i)The[\\s*]+line[\\s*]+smudges\\.[\\s\\S]{0,60}Turn[\\s*]+more[\\s*]+slowly,[\\s*]+so[\\s*]+that[\\s*]+the[\\s*]+ink[\\s*]+dries\\."
+  },
+  {
+   "id": "misses",
+   "symptom": "The pen passes its dot by more than 1 cm.",
+   "recovery": "Is the big gear's arrow right at its triangle? Did the board or the paper move? Tape it down again and start on a new sheet.",
+   "fix_regex": "(?i)The[\\s*]+pen[\\s*]+passes[\\s*]+its[\\s*]+dot[\\s*]+by[\\s*]+more[\\s*]+than[\\s*]+1[\\s*]+cm\\.[\\s\\S]{0,60}Is[\\s*]+the[\\s*]+big[\\s*]+gear['’]s[\\s*]+arrow[\\s*]+right[\\s*]+at[\\s*]+its[\\s*]+triangle\\?[\\s*]+Did[\\s*]+the[\\s*]+board[\\s*]+or[\\s*]+the[\\s*]+paper[\\s*]+move\\?[\\s*]+Tape[\\s*]+it[\\s*]+down[\\s*]+again[\\s*]+and[\\s*]+start[\\s*]+on[\\s*]+a[\\s*]+new[\\s*]+sheet\\."
+  },
+  {
+   "id": "stuck",
+   "symptom": "It sticks.",
+   "recovery": "Do not force it. Turn back a little, take the marker out, and press both pins down until they click. Is the pen stand caught on the paper's edge or on tape? Lift off the arms and the pen stand, press the edge flat, tape the corner tips again. Did both arrows point the same way at the start?",
+   "fix_regex": "(?i)It[\\s*]+sticks\\.[\\s\\S]{0,60}Do[\\s*]+not[\\s*]+force[\\s*]+it\\.[\\s*]+Turn[\\s*]+back[\\s*]+a[\\s*]+little,[\\s*]+take[\\s*]+the[\\s*]+marker[\\s*]+out,[\\s*]+and[\\s*]+press[\\s*]+both[\\s*]+pins[\\s*]+down[\\s*]+until[\\s*]+they[\\s*]+click\\.[\\s*]+Is[\\s*]+the[\\s*]+pen[\\s*]+stand[\\s*]+caught[\\s*]+on[\\s*]+the[\\s*]+paper['’]s[\\s*]+edge[\\s*]+or[\\s*]+on[\\s*]+tape\\?[\\s*]+Lift[\\s*]+off[\\s*]+the[\\s*]+arms[\\s*]+and[\\s*]+the[\\s*]+pen[\\s*]+stand,[\\s*]+press[\\s*]+the[\\s*]+edge[\\s*]+flat,[\\s*]+tape[\\s*]+the[\\s*]+corner[\\s*]+tips[\\s*]+again\\.[\\s*]+Did[\\s*]+both[\\s*]+arrows[\\s*]+point[\\s*]+the[\\s*]+same[\\s*]+way[\\s*]+at[\\s*]+the[\\s*]+start\\?"
+  },
+  {
+   "id": "wrong_start",
+   "symptom": "The pen is back after only 1 turn, or the arms nearly close up.",
+   "recovery": "The small gear started the wrong way. The grown-up takes off the band, marker and arms, turns the big gear's arrow to its triangle, takes off handle and tape, and pulls out the small gear's pin. Put the gear back, its arrow the same way as the big one's. Tape the board, take a new sheet.",
+   "fix_regex": "(?i)The[\\s*]+pen[\\s*]+is[\\s*]+back[\\s*]+after[\\s*]+only[\\s*]+1[\\s*]+turn,[\\s*]+or[\\s*]+the[\\s*]+arms[\\s*]+nearly[\\s*]+close[\\s*]+up\\.[\\s\\S]{0,60}The[\\s*]+small[\\s*]+gear[\\s*]+started[\\s*]+the[\\s*]+wrong[\\s*]+way\\.[\\s*]+The[\\s*]+grown\\-up[\\s*]+takes[\\s*]+off[\\s*]+the[\\s*]+band,[\\s*]+marker[\\s*]+and[\\s*]+arms,[\\s*]+turns[\\s*]+the[\\s*]+big[\\s*]+gear['’]s[\\s*]+arrow[\\s*]+to[\\s*]+its[\\s*]+triangle,[\\s*]+takes[\\s*]+off[\\s*]+handle[\\s*]+and[\\s*]+tape,[\\s*]+and[\\s*]+pulls[\\s*]+out[\\s*]+the[\\s*]+small[\\s*]+gear['’]s[\\s*]+pin\\.[\\s*]+Put[\\s*]+the[\\s*]+gear[\\s*]+back,[\\s*]+its[\\s*]+arrow[\\s*]+the[\\s*]+same[\\s*]+way[\\s*]+as[\\s*]+the[\\s*]+big[\\s*]+one['’]s\\.[\\s*]+Tape[\\s*]+the[\\s*]+board,[\\s*]+take[\\s*]+a[\\s*]+new[\\s*]+sheet\\."
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "station_parts",
+   "page": 1,
+   "text": "From station 2, Gear Teeth Count: the board, the gears 45 and 30, and two pins. Do you not have them? Print them from the download MC-1-print, folder single_parts: board ×1, gear45 ×1, gear30 ×1, pin_M ×2, about 54 g and 2.5 h (slicer estimate).",
+   "regex": "(?i)From[\\s*]+station[\\s*]+2,[\\s*]+Gear[\\s*]+Teeth[\\s*]+Count:[\\s*]+the[\\s*]+board,[\\s*]+the[\\s*]+gears[\\s*]+45[\\s*]+and[\\s*]+30,[\\s*]+and[\\s*]+two[\\s*]+pins\\.[\\s*]+Do[\\s*]+you[\\s*]+not[\\s*]+have[\\s*]+them\\?[\\s*]+Print[\\s*]+them[\\s*]+from[\\s*]+the[\\s*]+download[\\s*]+MC\\-1\\-print,[\\s*]+folder[\\s*]+single_parts:[\\s*]+board[\\s*]+×1,[\\s*]+gear45[\\s*]+×1,[\\s*]+gear30[\\s*]+×1,[\\s*]+pin_M[\\s*]+×2,[\\s*]+about[\\s*]+54[\\s*]+g[\\s*]+and[\\s*]+2\\.5[\\s*]+h[\\s*]+\\(slicer[\\s*]+estimate\\)\\.",
+   "why": "P: a family without station 2; sliced as one set"
+  },
+  {
+   "id": "marker_size",
+   "page": 1,
+   "text": "Marker: a washable felt-tip, 8 to 14 mm thick. A pencil or a ballpoint pen needs more pressing: here its line may be too faint or have gaps.",
+   "regex": "(?i)Marker:[\\s*]+a[\\s*]+washable[\\s*]+felt\\-tip,[\\s*]+8[\\s*]+to[\\s*]+14[\\s*]+mm[\\s*]+thick\\.[\\s*]+A[\\s*]+pencil[\\s*]+or[\\s*]+a[\\s*]+ballpoint[\\s*]+pen[\\s*]+needs[\\s*]+more[\\s*]+pressing:[\\s*]+here[\\s*]+its[\\s*]+line[\\s*]+may[\\s*]+be[\\s*]+too[\\s*]+faint[\\s*]+or[\\s*]+have[\\s*]+gaps\\.",
+   "why": "K"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown\\-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. One plate: 1 pen stand, 1 long arm, 1 short arm, 1 handle.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm,[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer[\\s*]+such[\\s*]+as[\\s*]+the[\\s*]+A1[\\s*]+mini\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+One[\\s*]+plate:[\\s*]+1[\\s*]+pen[\\s*]+stand,[\\s*]+1[\\s*]+long[\\s*]+arm,[\\s*]+1[\\s*]+short[\\s*]+arm,[\\s*]+1[\\s*]+handle\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any sharp first-layer lip, above all under the foot of the pen stand and in the holes.",
+   "regex": "(?i)Peel[\\s*]+off[\\s*]+loose[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first\\-layer[\\s*]+lip,[\\s*]+above[\\s*]+all[\\s*]+under[\\s*]+the[\\s*]+foot[\\s*]+of[\\s*]+the[\\s*]+pen[\\s*]+stand[\\s*]+and[\\s*]+in[\\s*]+the[\\s*]+holes\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: the long arm drops over the handle and over the pen stand by its own weight. The short arm's thick peg drops into hole 1 and hole 2. The thin pegs of the handle and the short arm drop into the small round holes of the gears and turn freely.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+the[\\s*]+long[\\s*]+arm[\\s*]+drops[\\s*]+over[\\s*]+the[\\s*]+handle[\\s*]+and[\\s*]+over[\\s*]+the[\\s*]+pen[\\s*]+stand[\\s*]+by[\\s*]+its[\\s*]+own[\\s*]+weight\\.[\\s*]+The[\\s*]+short[\\s*]+arm['’]s[\\s*]+thick[\\s*]+peg[\\s*]+drops[\\s*]+into[\\s*]+hole[\\s*]+1[\\s*]+and[\\s*]+hole[\\s*]+2\\.[\\s*]+The[\\s*]+thin[\\s*]+pegs[\\s*]+of[\\s*]+the[\\s*]+handle[\\s*]+and[\\s*]+the[\\s*]+short[\\s*]+arm[\\s*]+drop[\\s*]+into[\\s*]+the[\\s*]+small[\\s*]+round[\\s*]+holes[\\s*]+of[\\s*]+the[\\s*]+gears[\\s*]+and[\\s*]+turn[\\s*]+freely\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "too_tight",
+   "page": 2,
+   "text": "Too tight? Peel the lip off the hole and turn the peg in it 20 times. Still tight: print that part again with the slicer's X-Y contour compensation at -0.1 mm.",
+   "regex": "(?i)Too[\\s*]+tight\\?[\\s*]+Peel[\\s*]+the[\\s*]+lip[\\s*]+off[\\s*]+the[\\s*]+hole[\\s*]+and[\\s*]+turn[\\s*]+the[\\s*]+peg[\\s*]+in[\\s*]+it[\\s*]+20[\\s*]+times\\.[\\s*]+Still[\\s*]+tight:[\\s*]+print[\\s*]+that[\\s*]+part[\\s*]+again[\\s*]+with[\\s*]+the[\\s*]+slicer['’]s[\\s*]+X\\-Y[\\s*]+contour[\\s*]+compensation[\\s*]+at[\\s*]+\\-0\\.1[\\s*]+mm\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "too_loose",
+   "page": 2,
+   "text": "Handle lifts out by itself? Print handle_L from fit_variants.3mf, same folder. It is marked L. Its thin peg is thicker.",
+   "regex": "(?i)Handle[\\s*]+lifts[\\s*]+out[\\s*]+by[\\s*]+itself\\?[\\s*]+Print[\\s*]+handle_L[\\s*]+from[\\s*]+fit_variants\\.3mf,[\\s*]+same[\\s*]+folder\\.[\\s*]+It[\\s*]+is[\\s*]+marked[\\s*]+L\\.[\\s*]+Its[\\s*]+thin[\\s*]+peg[\\s*]+is[\\s*]+thicker\\.",
+   "why": "A, K: fit variant"
+  },
+  {
+   "id": "pin_fit",
+   "page": 2,
+   "text": "A gear is stiff on its pin? Use the S pin of station 2. A loose pin: the L pin.",
+   "regex": "(?i)A[\\s*]+gear[\\s*]+is[\\s*]+stiff[\\s*]+on[\\s*]+its[\\s*]+pin\\?[\\s*]+Use[\\s*]+the[\\s*]+S[\\s*]+pin[\\s*]+of[\\s*]+station[\\s*]+2\\.[\\s*]+A[\\s*]+loose[\\s*]+pin:[\\s*]+the[\\s*]+L[\\s*]+pin\\.",
+   "why": "K: fit of the MC-1 pins; a job for the trial the day before"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, build it once and draw one whole picture. Look for four things: the pen stand stands flat, its foot slides over the near edge of the paper without catching, the line has no gaps, nothing sticks. Then take it apart: the child builds it.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+build[\\s*]+it[\\s*]+once[\\s*]+and[\\s*]+draw[\\s*]+one[\\s*]+whole[\\s*]+picture\\.[\\s*]+Look[\\s*]+for[\\s*]+four[\\s*]+things:[\\s*]+the[\\s*]+pen[\\s*]+stand[\\s*]+stands[\\s*]+flat,[\\s*]+its[\\s*]+foot[\\s*]+slides[\\s*]+over[\\s*]+the[\\s*]+near[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+paper[\\s*]+without[\\s*]+catching,[\\s*]+the[\\s*]+line[\\s*]+has[\\s*]+no[\\s*]+gaps,[\\s*]+nothing[\\s*]+sticks\\.[\\s*]+Then[\\s*]+take[\\s*]+it[\\s*]+apart:[\\s*]+the[\\s*]+child[\\s*]+builds[\\s*]+it\\.",
+   "why": "K, N: bench check in each home"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Use a firm, flat table with 50 by 55 cm free. Everything stays at least 10 cm from the table edge. Clear away cups and glasses.",
+   "regex": "(?i)Use[\\s*]+a[\\s*]+firm,[\\s*]+flat[\\s*]+table[\\s*]+with[\\s*]+50[\\s*]+by[\\s*]+55[\\s*]+cm[\\s*]+free\\.[\\s*]+Everything[\\s*]+stays[\\s*]+at[\\s*]+least[\\s*]+10[\\s*]+cm[\\s*]+from[\\s*]+the[\\s*]+table[\\s*]+edge\\.[\\s*]+Clear[\\s*]+away[\\s*]+cups[\\s*]+and[\\s*]+glasses\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "tape_board",
+   "page": 2,
+   "text": "You tape the board to the table with three strips, 8 cm long: over the two corners nearest to the child, and over the right-hand edge. The left and the far side stay free: the pen stand passes there.",
+   "regex": "(?i)You[\\s*]+tape[\\s*]+the[\\s*]+board[\\s*]+to[\\s*]+the[\\s*]+table[\\s*]+with[\\s*]+three[\\s*]+strips,[\\s*]+8[\\s*]+cm[\\s*]+long:[\\s*]+over[\\s*]+the[\\s*]+two[\\s*]+corners[\\s*]+nearest[\\s*]+to[\\s*]+the[\\s*]+child,[\\s*]+and[\\s*]+over[\\s*]+the[\\s*]+right\\-hand[\\s*]+edge\\.[\\s*]+The[\\s*]+left[\\s*]+and[\\s*]+the[\\s*]+far[\\s*]+side[\\s*]+stay[\\s*]+free:[\\s*]+the[\\s*]+pen[\\s*]+stand[\\s*]+passes[\\s*]+there\\.",
+   "why": "K"
+  },
+  {
+   "id": "ink",
+   "page": 3,
+   "text": "Use a washable marker and old clothes, on a table that may get a spot of ink.",
+   "regex": "(?i)Use[\\s*]+a[\\s*]+washable[\\s*]+marker[\\s*]+and[\\s*]+old[\\s*]+clothes,[\\s*]+on[\\s*]+a[\\s*]+table[\\s*]+that[\\s*]+may[\\s*]+get[\\s*]+a[\\s*]+spot[\\s*]+of[\\s*]+ink\\.",
+   "why": "N: ink"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, taping the board, winding the rubber band, and pulling pins out. The child does: setting the gears, laying the paper, putting on the arms, guessing, turning, counting. If a pin, the paper or an arm is hard for small hands, you do that part. The child points and checks the arrows.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+the[\\s*]+printing,[\\s*]+taping[\\s*]+the[\\s*]+board,[\\s*]+winding[\\s*]+the[\\s*]+rubber[\\s*]+band,[\\s*]+and[\\s*]+pulling[\\s*]+pins[\\s*]+out\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+setting[\\s*]+the[\\s*]+gears,[\\s*]+laying[\\s*]+the[\\s*]+paper,[\\s*]+putting[\\s*]+on[\\s*]+the[\\s*]+arms,[\\s*]+guessing,[\\s*]+turning,[\\s*]+counting\\.[\\s*]+If[\\s*]+a[\\s*]+pin,[\\s*]+the[\\s*]+paper[\\s*]+or[\\s*]+an[\\s*]+arm[\\s*]+is[\\s*]+hard[\\s*]+for[\\s*]+small[\\s*]+hands,[\\s*]+you[\\s*]+do[\\s*]+that[\\s*]+part\\.[\\s*]+The[\\s*]+child[\\s*]+points[\\s*]+and[\\s*]+checks[\\s*]+the[\\s*]+arrows\\.",
+   "why": "F17"
+  },
+  {
+   "id": "pinch",
+   "page": 3,
+   "text": "Fingers can be pinched where the gears meet and between the arms. Hold only the handle, turn slowly, and keep the other hand, long hair and loose sleeves away.",
+   "regex": "(?i)Fingers[\\s*]+can[\\s*]+be[\\s*]+pinched[\\s*]+where[\\s*]+the[\\s*]+gears[\\s*]+meet[\\s*]+and[\\s*]+between[\\s*]+the[\\s*]+arms\\.[\\s*]+Hold[\\s*]+only[\\s*]+the[\\s*]+handle,[\\s*]+turn[\\s*]+slowly,[\\s*]+and[\\s*]+keep[\\s*]+the[\\s*]+other[\\s*]+hand,[\\s*]+long[\\s*]+hair[\\s*]+and[\\s*]+loose[\\s*]+sleeves[\\s*]+away\\.",
+   "why": "F15"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "text": "The marker stands upright: nobody bends their face over it. Take the marker out before anyone moves the arms.",
+   "regex": "(?i)The[\\s*]+marker[\\s*]+stands[\\s*]+upright:[\\s*]+nobody[\\s*]+bends[\\s*]+their[\\s*]+face[\\s*]+over[\\s*]+it\\.[\\s*]+Take[\\s*]+the[\\s*]+marker[\\s*]+out[\\s*]+before[\\s*]+anyone[\\s*]+moves[\\s*]+the[\\s*]+arms\\.",
+   "why": "F: eyes, point"
+  },
+  {
+   "id": "band",
+   "page": 3,
+   "text": "You wind the rubber band. Nobody stretches it more than needed or lets it fly at anyone.",
+   "regex": "(?i)You[\\s*]+wind[\\s*]+the[\\s*]+rubber[\\s*]+band\\.[\\s*]+Nobody[\\s*]+stretches[\\s*]+it[\\s*]+more[\\s*]+than[\\s*]+needed[\\s*]+or[\\s*]+lets[\\s*]+it[\\s*]+fly[\\s*]+at[\\s*]+anyone\\.",
+   "why": "F16: launch"
+  },
+  {
+   "id": "no_force",
+   "page": 3,
+   "text": "Nobody forces the handle or leans on the arms: a peg can snap. If it sticks, turn back a little, take the marker out and look.",
+   "regex": "(?i)Nobody[\\s*]+forces[\\s*]+the[\\s*]+handle[\\s*]+or[\\s*]+leans[\\s*]+on[\\s*]+the[\\s*]+arms:[\\s*]+a[\\s*]+peg[\\s*]+can[\\s*]+snap\\.[\\s*]+If[\\s*]+it[\\s*]+sticks,[\\s*]+turn[\\s*]+back[\\s*]+a[\\s*]+little,[\\s*]+take[\\s*]+the[\\s*]+marker[\\s*]+out[\\s*]+and[\\s*]+look\\.",
+   "why": "F: overload"
+  },
+  {
+   "id": "size",
+   "page": 3,
+   "text": "Every printed part is at least 3 cm long. Nothing smaller than 3 cm is used: no coins, beads or marbles on the machine.",
+   "regex": "(?i)Every[\\s*]+printed[\\s*]+part[\\s*]+is[\\s*]+at[\\s*]+least[\\s*]+3[\\s*]+cm[\\s*]+long\\.[\\s*]+Nothing[\\s*]+smaller[\\s*]+than[\\s*]+3[\\s*]+cm[\\s*]+is[\\s*]+used:[\\s*]+no[\\s*]+coins,[\\s*]+beads[\\s*]+or[\\s*]+marbles[\\s*]+on[\\s*]+the[\\s*]+machine\\.",
+   "why": "F13"
+  },
+  {
+   "id": "cap",
+   "page": 3,
+   "text": "The cap goes on the other end of the marker at once. If it does not fit there, you keep it. It does not lie on the table and does not go in the mouth: a cap can choke.",
+   "regex": "(?i)The[\\s*]+cap[\\s*]+goes[\\s*]+on[\\s*]+the[\\s*]+other[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+marker[\\s*]+at[\\s*]+once\\.[\\s*]+If[\\s*]+it[\\s*]+does[\\s*]+not[\\s*]+fit[\\s*]+there,[\\s*]+you[\\s*]+keep[\\s*]+it\\.[\\s*]+It[\\s*]+does[\\s*]+not[\\s*]+lie[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+does[\\s*]+not[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+mouth:[\\s*]+a[\\s*]+cap[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the pegs of the short arm and the handle, the long arm, the pen stand, the gears' teeth, the pins and the rubber band.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+pegs[\\s*]+of[\\s*]+the[\\s*]+short[\\s*]+arm[\\s*]+and[\\s*]+the[\\s*]+handle,[\\s*]+the[\\s*]+long[\\s*]+arm,[\\s*]+the[\\s*]+pen[\\s*]+stand,[\\s*]+the[\\s*]+gears['’][\\s*]+teeth,[\\s*]+the[\\s*]+pins[\\s*]+and[\\s*]+the[\\s*]+rubber[\\s*]+band\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a peg, an arm, the handle, the pen stand, a gear, a pin or the board cracks, or the rubber band tears. Take the marker out first.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+peg,[\\s*]+an[\\s*]+arm,[\\s*]+the[\\s*]+handle,[\\s*]+the[\\s*]+pen[\\s*]+stand,[\\s*]+a[\\s*]+gear,[\\s*]+a[\\s*]+pin[\\s*]+or[\\s*]+the[\\s*]+board[\\s*]+cracks,[\\s*]+or[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+tears\\.[\\s*]+Take[\\s*]+the[\\s*]+marker[\\s*]+out[\\s*]+first\\.",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the pins, the handle, the rubber band, the marker's cap, the other parts and any broken bits, such as a snapped peg, out of reach: small children can choke on them.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+pins,[\\s*]+the[\\s*]+handle,[\\s*]+the[\\s*]+rubber[\\s*]+band,[\\s*]+the[\\s*]+marker['’]s[\\s*]+cap,[\\s*]+the[\\s*]+other[\\s*]+parts[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits,[\\s*]+such[\\s*]+as[\\s*]+a[\\s*]+snapped[\\s*]+peg,[\\s*]+out[\\s*]+of[\\s*]+reach:[\\s*]+small[\\s*]+children[\\s*]+can[\\s*]+choke[\\s*]+on[\\s*]+them\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (estimate): the first drawing is about 17 cm wide and about 11 cm high. The pen can miss its starting dot by a few millimetres, now and then by 7. That counts as back.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(estimate\\):[\\s*]+the[\\s*]+first[\\s*]+drawing[\\s*]+is[\\s*]+about[\\s*]+17[\\s*]+cm[\\s*]+wide[\\s*]+and[\\s*]+about[\\s*]+11[\\s*]+cm[\\s*]+high\\.[\\s*]+The[\\s*]+pen[\\s*]+can[\\s*]+miss[\\s*]+its[\\s*]+starting[\\s*]+dot[\\s*]+by[\\s*]+a[\\s*]+few[\\s*]+millimetres,[\\s*]+now[\\s*]+and[\\s*]+then[\\s*]+by[\\s*]+7\\.[\\s*]+That[\\s*]+counts[\\s*]+as[\\s*]+back\\.",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: rubber band off (you do that), marker out first, cap on. Peel the tape off slowly. Count 1 pen stand, 1 long arm, 1 short arm, 1 handle, 1 board, 2 gears and 2 pins into a bag, with the rubber band, out of reach of children under 3.",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+rubber[\\s*]+band[\\s*]+off[\\s*]+\\(you[\\s*]+do[\\s*]+that\\),[\\s*]+marker[\\s*]+out[\\s*]+first,[\\s*]+cap[\\s*]+on\\.[\\s*]+Peel[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+slowly\\.[\\s*]+Count[\\s*]+1[\\s*]+pen[\\s*]+stand,[\\s*]+1[\\s*]+long[\\s*]+arm,[\\s*]+1[\\s*]+short[\\s*]+arm,[\\s*]+1[\\s*]+handle,[\\s*]+1[\\s*]+board,[\\s*]+2[\\s*]+gears[\\s*]+and[\\s*]+2[\\s*]+pins[\\s*]+into[\\s*]+a[\\s*]+bag,[\\s*]+with[\\s*]+the[\\s*]+rubber[\\s*]+band,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Where does the small gear's arrow point now?\" \"Which gear is faster?\"",
+   "regex": "(?i)Ask,[\\s*]+don['’]t[\\s*]+tell:[\\s*]+[\"“”]Where[\\s*]+does[\\s*]+the[\\s*]+small[\\s*]+gear['’]s[\\s*]+arrow[\\s*]+point[\\s*]+now\\?[\"“”][\\s*]+[\"“”]Which[\\s*]+gear[\\s*]+is[\\s*]+faster\\?[\"“”]",
+   "why": "N"
+  },
+  {
+   "id": "step_place",
+   "page": 4,
+   "text": "The paper lies at least 10 cm from the table edge.",
+   "regex": "(?i)The[\\s*]+paper[\\s*]+lies[\\s*]+at[\\s*]+least[\\s*]+10[\\s*]+cm[\\s*]+from[\\s*]+the[\\s*]+table[\\s*]+edge\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "step_gear_first",
+   "page": 4,
+   "text": "First the gear goes on the pin, then the pin clicks into the board.",
+   "regex": "(?i)First[\\s*]+the[\\s*]+gear[\\s*]+goes[\\s*]+on[\\s*]+the[\\s*]+pin,[\\s*]+then[\\s*]+the[\\s*]+pin[\\s*]+clicks[\\s*]+into[\\s*]+the[\\s*]+board\\.",
+   "why": "K: order of assembly, MC-1"
+  },
+  {
+   "id": "step_arrows",
+   "page": 4,
+   "text": "The big gear's arrow points at its triangle. The small gear's arrow points the same way. It does not point at the triangle beside T30. One tooth to the side is fine.",
+   "regex": "(?i)The[\\s*]+big[\\s*]+gear['’]s[\\s*]+arrow[\\s*]+points[\\s*]+at[\\s*]+its[\\s*]+triangle\\.[\\s*]+The[\\s*]+small[\\s*]+gear['’]s[\\s*]+arrow[\\s*]+points[\\s*]+the[\\s*]+same[\\s*]+way\\.[\\s*]+It[\\s*]+does[\\s*]+not[\\s*]+point[\\s*]+at[\\s*]+the[\\s*]+triangle[\\s*]+beside[\\s*]+T30\\.[\\s*]+One[\\s*]+tooth[\\s*]+to[\\s*]+the[\\s*]+side[\\s*]+is[\\s*]+fine\\.",
+   "why": "K: the only setting that matters"
+  },
+  {
+   "id": "step_paper",
+   "page": 4,
+   "text": "Push the long edge of the paper under the board until it touches the two feet. The fold lies in line with the big gear's triangle. Tape only the tips of its four corners down flat, with short strips that the grown-up tears off.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+long[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+paper[\\s*]+under[\\s*]+the[\\s*]+board[\\s*]+until[\\s*]+it[\\s*]+touches[\\s*]+the[\\s*]+two[\\s*]+feet\\.[\\s*]+The[\\s*]+fold[\\s*]+lies[\\s*]+in[\\s*]+line[\\s*]+with[\\s*]+the[\\s*]+big[\\s*]+gear['’]s[\\s*]+triangle\\.[\\s*]+Tape[\\s*]+only[\\s*]+the[\\s*]+tips[\\s*]+of[\\s*]+its[\\s*]+four[\\s*]+corners[\\s*]+down[\\s*]+flat,[\\s*]+with[\\s*]+short[\\s*]+strips[\\s*]+that[\\s*]+the[\\s*]+grown\\-up[\\s*]+tears[\\s*]+off\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_tape",
+   "page": 4,
+   "text": "The grown-up tapes the board to the table: over the two corners nearest to you and over the right-hand edge. The left and the far side stay free.",
+   "regex": "(?i)The[\\s*]+grown\\-up[\\s*]+tapes[\\s*]+the[\\s*]+board[\\s*]+to[\\s*]+the[\\s*]+table:[\\s*]+over[\\s*]+the[\\s*]+two[\\s*]+corners[\\s*]+nearest[\\s*]+to[\\s*]+you[\\s*]+and[\\s*]+over[\\s*]+the[\\s*]+right\\-hand[\\s*]+edge\\.[\\s*]+The[\\s*]+left[\\s*]+and[\\s*]+the[\\s*]+far[\\s*]+side[\\s*]+stay[\\s*]+free\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_easier",
+   "page": 4,
+   "text": "Tricky? You show where it goes; the grown-up presses the pins in, lays and tapes the paper, or lowers the arms.",
+   "regex": "(?i)Tricky\\?[\\s*]+You[\\s*]+show[\\s*]+where[\\s*]+it[\\s*]+goes;[\\s*]+the[\\s*]+grown\\-up[\\s*]+presses[\\s*]+the[\\s*]+pins[\\s*]+in,[\\s*]+lays[\\s*]+and[\\s*]+tapes[\\s*]+the[\\s*]+paper,[\\s*]+or[\\s*]+lowers[\\s*]+the[\\s*]+arms\\.",
+   "why": "R"
+  },
+  {
+   "id": "step_marker",
+   "page": 5,
+   "text": "Take the cap off and put it on the other end of the marker at once: a cap can choke. If it does not fit, the grown-up keeps it.",
+   "regex": "(?i)Take[\\s*]+the[\\s*]+cap[\\s*]+off[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+on[\\s*]+the[\\s*]+other[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+marker[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+cap[\\s*]+can[\\s*]+choke\\.[\\s*]+If[\\s*]+it[\\s*]+does[\\s*]+not[\\s*]+fit,[\\s*]+the[\\s*]+grown\\-up[\\s*]+keeps[\\s*]+it\\.",
+   "why": "F13, step"
+  },
+  {
+   "id": "step_band",
+   "page": 5,
+   "text": "One of you holds the marker. Its tip is just on the paper. The grown-up winds the rubber band round both, in the groove, until it is tight. Nobody lets the band fly at anyone.",
+   "regex": "(?i)One[\\s*]+of[\\s*]+you[\\s*]+holds[\\s*]+the[\\s*]+marker\\.[\\s*]+Its[\\s*]+tip[\\s*]+is[\\s*]+just[\\s*]+on[\\s*]+the[\\s*]+paper\\.[\\s*]+The[\\s*]+grown\\-up[\\s*]+winds[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+round[\\s*]+both,[\\s*]+in[\\s*]+the[\\s*]+groove,[\\s*]+until[\\s*]+it[\\s*]+is[\\s*]+tight\\.[\\s*]+Nobody[\\s*]+lets[\\s*]+the[\\s*]+band[\\s*]+fly[\\s*]+at[\\s*]+anyone\\.",
+   "why": "F16, K, step"
+  },
+  {
+   "id": "step_flat",
+   "page": 5,
+   "text": "The foot of the pen stand lies flat on the paper.",
+   "regex": "(?i)The[\\s*]+foot[\\s*]+of[\\s*]+the[\\s*]+pen[\\s*]+stand[\\s*]+lies[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+paper\\.",
+   "why": "K"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: how many turns of the big gear until the pen is back at its start?",
+   "regex": "(?i)Guess[\\s*]+first:[\\s*]+how[\\s*]+many[\\s*]+turns[\\s*]+of[\\s*]+the[\\s*]+big[\\s*]+gear[\\s*]+until[\\s*]+the[\\s*]+pen[\\s*]+is[\\s*]+back[\\s*]+at[\\s*]+its[\\s*]+start\\?",
+   "why": "G"
+  },
+  {
+   "id": "step_pinch",
+   "page": 5,
+   "text": "Fingers can be pinched where the gears meet and between the arms. Hold only the handle, turn slowly, and keep the other hand, long hair and loose sleeves away. The marker stands upright: nobody bends their face over it.",
+   "regex": "(?i)Fingers[\\s*]+can[\\s*]+be[\\s*]+pinched[\\s*]+where[\\s*]+the[\\s*]+gears[\\s*]+meet[\\s*]+and[\\s*]+between[\\s*]+the[\\s*]+arms\\.[\\s*]+Hold[\\s*]+only[\\s*]+the[\\s*]+handle,[\\s*]+turn[\\s*]+slowly,[\\s*]+and[\\s*]+keep[\\s*]+the[\\s*]+other[\\s*]+hand,[\\s*]+long[\\s*]+hair[\\s*]+and[\\s*]+loose[\\s*]+sleeves[\\s*]+away\\.[\\s*]+The[\\s*]+marker[\\s*]+stands[\\s*]+upright:[\\s*]+nobody[\\s*]+bends[\\s*]+their[\\s*]+face[\\s*]+over[\\s*]+it\\.",
+   "why": "F, first drawing step"
+  },
+  {
+   "id": "step_count",
+   "page": 5,
+   "text": "One turn is done when the big gear's arrow points at its triangle again. Stop there each time. Let go of the handle. Look from the left side of the paper, at the open side of the pen stand: is the pen back on its dot? A few millimetres beside it counts as back.",
+   "regex": "(?i)One[\\s*]+turn[\\s*]+is[\\s*]+done[\\s*]+when[\\s*]+the[\\s*]+big[\\s*]+gear['’]s[\\s*]+arrow[\\s*]+points[\\s*]+at[\\s*]+its[\\s*]+triangle[\\s*]+again\\.[\\s*]+Stop[\\s*]+there[\\s*]+each[\\s*]+time\\.[\\s*]+Let[\\s*]+go[\\s*]+of[\\s*]+the[\\s*]+handle\\.[\\s*]+Look[\\s*]+from[\\s*]+the[\\s*]+left[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+paper,[\\s*]+at[\\s*]+the[\\s*]+open[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+pen[\\s*]+stand:[\\s*]+is[\\s*]+the[\\s*]+pen[\\s*]+back[\\s*]+on[\\s*]+its[\\s*]+dot\\?[\\s*]+A[\\s*]+few[\\s*]+millimetres[\\s*]+beside[\\s*]+it[\\s*]+counts[\\s*]+as[\\s*]+back\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_help",
+   "page": 5,
+   "text": "Tired? The grown-up steadies the handle, or you swap hands between turns.",
+   "regex": "(?i)Tired\\?[\\s*]+The[\\s*]+grown\\-up[\\s*]+steadies[\\s*]+the[\\s*]+handle,[\\s*]+or[\\s*]+you[\\s*]+swap[\\s*]+hands[\\s*]+between[\\s*]+turns\\.",
+   "why": "R"
+  },
+  {
+   "id": "step_marker_out",
+   "page": 5,
+   "text": "The grown-up takes the rubber band off. Next, take the marker out. Then lift the short arm and the long arm straight up.",
+   "regex": "(?i)The[\\s*]+grown\\-up[\\s*]+takes[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+off\\.[\\s*]+Next,[\\s*]+take[\\s*]+the[\\s*]+marker[\\s*]+out\\.[\\s*]+Then[\\s*]+lift[\\s*]+the[\\s*]+short[\\s*]+arm[\\s*]+and[\\s*]+the[\\s*]+long[\\s*]+arm[\\s*]+straight[\\s*]+up\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "step_arrows_2",
+   "page": 5,
+   "text": "Do both arrows point the same way? If not, make one more turn with the handle.",
+   "regex": "(?i)Do[\\s*]+both[\\s*]+arrows[\\s*]+point[\\s*]+the[\\s*]+same[\\s*]+way\\?[\\s*]+If[\\s*]+not,[\\s*]+make[\\s*]+one[\\s*]+more[\\s*]+turn[\\s*]+with[\\s*]+the[\\s*]+handle\\.",
+   "why": "K: second drawing after an odd number of turns"
+  },
+  {
+   "id": "step_only_hole",
+   "page": 5,
+   "text": "Only one thing changes: the short arm's thick peg goes into hole 2.",
+   "regex": "(?i)Only[\\s*]+one[\\s*]+thing[\\s*]+changes:[\\s*]+the[\\s*]+short[\\s*]+arm['’]s[\\s*]+thick[\\s*]+peg[\\s*]+goes[\\s*]+into[\\s*]+hole[\\s*]+2\\.",
+   "why": "K: one change"
+  },
+  {
+   "id": "step_pinch_2",
+   "page": 5,
+   "text": "Hold only the handle, turn slowly, and keep the other hand, long hair and loose sleeves away from the gears and the arms. Do not bend your face over the marker.",
+   "regex": "(?i)Hold[\\s*]+only[\\s*]+the[\\s*]+handle,[\\s*]+turn[\\s*]+slowly,[\\s*]+and[\\s*]+keep[\\s*]+the[\\s*]+other[\\s*]+hand,[\\s*]+long[\\s*]+hair[\\s*]+and[\\s*]+loose[\\s*]+sleeves[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+gears[\\s*]+and[\\s*]+the[\\s*]+arms\\.[\\s*]+Do[\\s*]+not[\\s*]+bend[\\s*]+your[\\s*]+face[\\s*]+over[\\s*]+the[\\s*]+marker\\.",
+   "why": "F, second drawing step"
+  },
+  {
+   "id": "step_look_2",
+   "page": 5,
+   "text": "Let go and look from the open side again.",
+   "regex": "(?i)Let[\\s*]+go[\\s*]+and[\\s*]+look[\\s*]+from[\\s*]+the[\\s*]+open[\\s*]+side[\\s*]+again\\.",
+   "why": "K: where to look from, second drawing"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? Rubber band off (the grown-up does that), marker out first, cap on. Count 1 pen stand, 1 long arm, 1 short arm, 1 handle, 1 board, 2 gears and 2 pins into the bag, with the rubber band, out of reach of children under 3.",
+   "regex": "(?i)Finished\\?[\\s*]+Rubber[\\s*]+band[\\s*]+off[\\s*]+\\(the[\\s*]+grown\\-up[\\s*]+does[\\s*]+that\\),[\\s*]+marker[\\s*]+out[\\s*]+first,[\\s*]+cap[\\s*]+on\\.[\\s*]+Count[\\s*]+1[\\s*]+pen[\\s*]+stand,[\\s*]+1[\\s*]+long[\\s*]+arm,[\\s*]+1[\\s*]+short[\\s*]+arm,[\\s*]+1[\\s*]+handle,[\\s*]+1[\\s*]+board,[\\s*]+2[\\s*]+gears[\\s*]+and[\\s*]+2[\\s*]+pins[\\s*]+into[\\s*]+the[\\s*]+bag,[\\s*]+with[\\s*]+the[\\s*]+rubber[\\s*]+band,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "gear": [
+   "wheel",
+   "cog"
+  ],
+  "handle": [
+   "crank",
+   "knob"
+  ],
+  "pen stand": [
+   "pen holder",
+   "tower"
+  ],
+  "arm": [
+   "bar",
+   "rod",
+   "beam"
+  ],
+  "peg": [
+   "stud"
+  ],
+  "pin": [
+   "axle",
+   "bolt"
+  ],
+  "triangle": [
+   "start mark"
+  ],
+  "drawing": [
+   "pattern"
+  ],
+  "turn": [
+   "rotation",
+   "revolution"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Peel[\\s*]+off[\\s*]+loose[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first\\-layer[\\s*]+lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:"
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+build[\\s*]+it[\\s*]+once[\\s*]+and[\\s*]+draw[\\s*]+one[\\s*]+whole[\\s*]+picture\\."
+  },
+  {
+   "id": "place",
+   "when": "before the child joins",
+   "regex": "(?i)50[\\s*]+by[\\s*]+55[\\s*]+cm[\\s*]+free"
+  },
+  {
+   "id": "tape_board",
+   "when": "with the child, step 3",
+   "regex": "(?i)You[\\s*]+tape[\\s*]+the[\\s*]+board[\\s*]+to[\\s*]+the[\\s*]+table"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+rubber[\\s*]+band[\\s*]+off[\\s*]+\\(you[\\s*]+do[\\s*]+that\\),[\\s*]+marker[\\s*]+out[\\s*]+first,[\\s*]+cap[\\s*]+on\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "one",
+   "text": "After one turn the big gear is back, but the small gear is not. It has made one and a half turns, so its arrow points the wrong way and the pen is about 12 cm from its dot.",
+   "true_for": [
+    "hole 1"
+   ],
+   "false_for": [
+    "hole 2: about 10 cm"
+   ]
+  },
+  {
+   "id": "two",
+   "text": "After two turns both gears have made whole turns: big gear: 2 turns, small gear: 3 turns. Both arms are where they began, so the pen is too.",
+   "true_for": [
+    "hole 1",
+    "hole 2"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "teeth",
+   "text": "Gears that touch pass the same number of teeth. Two turns of the big gear are 90 teeth, and three turns of the small gear are 90 teeth too.",
+   "true_for": [
+    "45 and 30 teeth"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "hole",
+   "text": "The hole changes the shape of the arms, so it changes the drawing. It does not change the teeth, so it does not change the number of turns.",
+   "true_for": [
+    "hole 1",
+    "hole 2"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "further",
+   "text": "With 36 teeth on the small gear, count in steps of 45 and in steps of 36. They first meet at 180: that is 4 turns of the big gear and 5 of the small one.",
+   "true_for": [
+    "45 and 36 teeth"
+   ],
+   "false_for": [
+    "45 and 30 teeth: 90"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, putting on the arms",
+   "part": "long arm (about 7 g), short arm (about 5 g)",
+   "load_off_by": "child or grown-up lowers them, one hand at each end",
+   "hands_away": "no finger under an arm when it drops",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5, marker and rubber band",
+   "part": "marker in the pen stand",
+   "load_off_by": "child holds marker and pen stand, grown-up winds the band",
+   "hands_away": "nobody turns the handle",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5, drawing",
+   "part": "gears and arms",
+   "load_off_by": "nothing to hold up",
+   "hands_away": "the other hand stays off gears, arms and pen stand",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 6 answer",
+   "text": "two turns, both holes",
+   "model_output": "after 1 turn the pen is 115 mm (hole 1) and 97 mm (hole 2) from its dot, after 2 turns 2 mm in the middle home; seen in 99.6 % of 1000 simulated homes",
+   "result": "clear, more than 20 times the reading noise"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "the other hole changes the drawing",
+   "model_output": "166 x 107 mm against 180 x 71 mm",
+   "result": "clear"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "misses by a few millimetres, now and then by 7",
+   "model_output": "19 of 20 homes under 5.4 mm (hole 1) and 7.0 mm (hole 2)",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 arrows",
+   "text": "one tooth to the side is fine",
+   "model_output": "arms 24 to 150 degrees apart and stand clear of board and gears with the small gear one tooth either side; asserted in cad/ma_plus_2.py",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 paper",
+   "text": "the drawing stays on the sheet",
+   "model_output": "at least 10 mm inside A4 and Letter on every side, both holes; asserted in assembly_checks()",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 'The pen is back after only 1 turn'",
+   "text": "small gear set the wrong way round",
+   "model_output": "model.py place(), hole 1, small gear's arrow at its own T30 triangle (8 teeth off): the pen is 5 mm from its dot after 1 turn, the arms close to 21 degrees (34 at the right start); hole 2: 50 mm, 13 degrees (28)",
+   "result": "ok"
+  },
+  {
+   "where": "page 5, second drawing",
+   "text": "both arrows the same way before the arms go on",
+   "model_output": "after an odd number of big-gear turns the small gear has made an extra half turn; one more turn of the big gear brings both arrows back",
+   "result": "ok"
+  }
+ ]
+}

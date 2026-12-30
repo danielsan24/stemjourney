@@ -1,0 +1,25 @@
+{
+ "judge": "K",
+ "item": "MC+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MC+5/cad/out/preview/frame.png; dist/preview/MC+5/page-1.png to page-6.png (all six pages of dist/pdf-a4/MC+5.pdf, built from the judged files).",
+  "K5.1 met. Success is stated and visible: p2 'It must stand by itself for one minute', about 11 cm high, about 3 cm of clear air, a little lean is fine; p5 step 7 'The top stands on strings!'; p6 'The top tipped right over, away from the dot'. expected.md (model estimate, not a bench test): lean 0.7 to 6.2 deg with four strings, against a complete tip-over without the string at the dot, far above the assumed 3 deg eye noise. 100 % of 400 simulated homes stand, 100 % tip.",
+  "Tolerance to a sloppy build: the outside strings are set to a pen mark, and only one string is pulled tight (p4 steps 5-6). The model accepts 3 mm error per outside string, 3 mm of slip and a table 1.5 deg out of level. It fails at 10 mm of slip of the middle string (77 % tip over, none stand); the booklet's grown-up trial the day before (p2) and the re-tightening recovery (p5) cover this.",
+  "K5.2 met. mc_plus_5.py: the tapered slit (0.3 to 1.9 mm) jams every allowed string (0.7, 1.0, 1.2 mm) at -0.15 / 0 / +0.15 mm; hollow 5.3 mm for a knot of at most 4.8 mm. p2 has a string-thickness check (10 turns = 7 to 12 mm) and a test fit in every slit.",
+  "Both allowed ways of turning the top work: with the CAD solids I tipped the top in way 0 and way 1 in 10 deg steps, and it met no part of the base before a leg end reached the table (between 70 and 90 deg). assembly_checks() itself tests the fall only for way 0.",
+  "Recoveries with a visible sign: arms touch (p4); base rocks, top leans or does not stand, string will not go in, string slips (p5); top still stands, marker too light or on the table (p6). Each gives a usable action.",
+  "No hidden skill: the grown-up holds the top and base in steps 4 to 8, and swaps for small hands are given on p3 and p5. The hardest move, step 6, is shown in two numbered arrows and rehearsed by the grown-up beforehand.",
+  "K5.3 met: 30 min (6-8) and 40 min (9-12) against caps of 45 and 60; 20 min of preparation and 5 min of clean-up are stated.",
+  "Limit: spec section 12 says no frame has been made; string hold in the slits and slip-back are assumed, not measured. Not a 5 because of the small wording gaps listed in non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+5/story.md, p6 'If it doesn't work': 'The wrong string is out. It must be the one at the dot, on the leg without an arm.' If the top is turned the other allowed way (dot over the base's arm leg), the lower end of the right string is on a base leg that has an arm. Say 'on the top's leg with the dot', and add 'The grown-up holds the top. Slide the wrong string back in, then take out the string at the dot.'",
+  "content/MC+5/story.md, p5 'It does not stand well?': 'leans more than a little' has no visible limit. Add a sign, for example that an outside string hangs loose.",
+  "experiments/MC+5/cad/mc_plus_5.py, assembly_checks() part 4: run the fall check for way 1 as well as way 0; both are allowed by step 4."
+ ],
+ "judged_hash": "fc11c94d06e602c0c3e41c76d79fba8a570cf45ebb5afae0cbb4cfe1dbde2eb9",
+ "confidence": "med"
+}

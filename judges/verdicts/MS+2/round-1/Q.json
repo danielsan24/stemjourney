@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "MS+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MS+2/cad/out/preview/can.png and dist/preview/MS+2/page-1.png, dist/preview/MS+2/page-2.png, dist/preview/MS+2/page-3.png, dist/preview/MS+2/page-4.png, dist/preview/MS+2/page-5.png, dist/preview/MS+2/page-6.png; also enlarged crops of the built PDF, pages 1 to 5, to check details.",
+  "Q5.1: one printed part. experiments/MS+2/cad/out/preview/can.png shows it in its print pose (rim down): cylinder, flared foot with upright ring, cone floor, collar, V-shaped spout with drip nose. page-1.png (hero and 'can x1' box) shows the same silhouette and proportions the right way up; the pose change is the one print_notes.md gives. Count x1 in the box, the printed line, the step 3 tag, spec.md section 8 and parts.json.",
+  "Q5.2: on page-1.png the callouts can, spout, drip nose, tape, tray and pot touch their referents; in the enlarged inset 'notch' sits on the bottom of the V where the spout leaves the bore, 'spout' on its floor and 'drip nose' on the nose under its end (features.json: notch, spout_middle, nose). page-3.png: nose, spout, can, pot, 2 strips, tray and scale are right; the two strips are on the side away from the spout, as features.json foot_tape_front/back.",
+  "Cut-open views, page-2.png (Fit) and page-5.png steps 6 and 9: cone floor, hollow skirt foot, sloping spout floor and nose match ms_plus_2.py; the dashed line is at the bottom of the notch. Stone and spoons (handles down) are below that line and clear of the bore, as assembly_checks() gives.",
+  "Q5.3: page-4.png steps 1 to 3 and page-5.png steps 5 to 10 can be done in this order: weigh, weigh the pot, fill over the other (purple) pot, swap to the weighed (white, '? g') pot, lower the stone, weigh, refill over the purple pot, swap to the white pot, lower the spoons, divide. The pot fits beside the foot and under the nose; the drops fall from the nose. The can is never mirrored and keeps one viewpoint.",
+  "Q5.4: judged on the page PNGs; every feature a step depends on is readable at that size.",
+  "Q5.5: the can figures are generated from the CAD solid by content/MS+2/illustrations/make_figs.py (as_printed(can()), turned back 180 degrees), so they follow a CAD change; design/style/assets.svg has no separate drawing of this can.",
+  "Not a 5: small drawing faults on the household things, listed in non_blocking. None concerns the printed part or changes what the child does."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+2/illustrations/make_figs.py step9 (page 5, step 9): the front spoon pokes through the see-through water, so its bowl shows a blue oval like a hole and one spoon is grey while two are blue. Move the spoon bundle back behind the cut plane, or draw all three spoons in front of the water, so that all three look alike.",
+  "make_figs.py step8 (page 5, step 8): the stone in the tray has its bands but no string, though the text says to lift it out by its string. Draw the string lying in the tray from the knot.",
+  "make_figs.py step1 (page 4, step 1): only one of the two crossed bands can be seen on the lying stone, and the stone almost touches the top edge of the panel. Turn the stone about its long axis so that both bands show, and leave a little space above it.",
+  "make_figs.py adult_tie (page 2, Tie): the label '2 bands' covers the bottom of the stone, where the bands cross. Move the label to the side."
+ ],
+ "judged_hash": "b6c1432acfaabd6e3ba3adc7a12008ab47460f3d08fca9d9bab8506c1afe86b1",
+ "pages_viewed": [
+  "dist/preview/MS+2/page-1.png",
+  "dist/preview/MS+2/page-2.png",
+  "dist/preview/MS+2/page-3.png",
+  "dist/preview/MS+2/page-4.png",
+  "dist/preview/MS+2/page-5.png",
+  "dist/preview/MS+2/page-6.png"
+ ],
+ "confidence": "high"
+}

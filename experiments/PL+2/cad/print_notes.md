@@ -1,0 +1,75 @@
+# PL+2 The Shake Table Towers: print notes
+
+The parametric source is `pl_plus_2.py` (build123d); the sizes that set the swaying are in `../model.py`. Meshes are in `out/` (`.stl` and `.3mf`, mm), previews in `out/preview/`, checks in `check_mesh.json` and `assembly_checks.json`. Nothing here has been made on a printer yet.
+
+| part | qty | file | size (mm) | filament | orientation | layer | infill | est. g (each) | est. h (each) |
+|---|---|---|---|---|---|---|---|---|---|
+| tower | 2 | `out/tower` | 76 × 170 × 26.0 | PLA | lying on its front | 0.20 mm | 100 % | 19.3 | 0.54 |
+| thick tower | 0 | `out/tower_thick` | 76 × 170 × 26.0 | PLA | lying on its front | 0.20 mm | 100 % | 22.8 | 0.64 |
+| **episode total** (1 plate, +0.15 h each) | | | | | | | | **67.9 g** (hard cap 90; design ≤ 72) | **2.05 h** (hard cap 5; design ≤ 3.6) |
+
+## No part of another station is needed
+Every family prints the same file, `tower`, twice.
+
+## Settings and estimates
+Print settings: wall loops 2, top shell layers 5, bottom shell layers 3, sparse infill 100 %.
+
+- Only the infill differs from the stock 0.20 mm PLA profile; it stands in `print/settings.yaml`. The roof is the weight that sets the rhythm. With the stock 15 % it weighs about 40 % as much (volume model): the towers swing faster and less far, and the difference is clear in 77 % of simulated homes, not 99 %.
+- **Slicer estimate** (`release/slicer.json`, Bambu Lab A1 profile, 100 % infill): **68.5 g, 2.08 h**, one plate. Sliced, not made yet. The card says: about 69 g, about 2.1 h.
+- The table above is the volume model at 20 % infill, a rough check only. With the settings line above the same model gives 67.9 g and 2.05 h (light tier; no shrink pass needed).
+- No supports, no brim. The tower lies on its front: do not stand it up in the slicer.
+
+## Mesh checks (`check_mesh.json`)
+- Both parts are watertight, one body, no overhang, no bridge.
+- **One deviation from the wall rule (rule 23), on purpose:** the two upright walls of `tower` are 0.8 mm thick (`--minwall tower=0.8`), two printed lines side by side. They are the springs of the experiment: at 1.2 mm and the same depth they would be more than three times as stiff. They lie along the bed, so they bend along the printed lines, not across the layers. With the roof 60 mm to one side the plastic stretches 0.7 %.
+- **The way out:** `tower_thick`, no wall under 1.2 mm, with a deeper, heavier roof (25 mm, not 16) to keep the swing slow; T cut into the back of the roof. Use it when a wall of the tower comes out with gaps or breaks, always as a pair. The difference is clear in 90 % of simulated homes. The variant file holds one tower: print it twice.
+- Base plank and front edge 2.4 mm. Every part is 170 mm long: no small part.
+
+## Fits (rule 25)
+None. The tower is one piece, and no bought object goes into a hole. So no S/M/L variant and no fit coupon is needed.
+
+| size that matters | parameter | nominal | what happens at the edge of its range |
+|---|---|---|---|
+| wall thickness | `M.T_WALL` | 0.8 | 0.74 to 0.88 mm is in the simulated homes: rhythm 1.6 to 2.6 swings a second, all varied at once |
+| way of the card between the books | `M.STROKE` | 7.5 | set by the family with a pencil; 6 to 11.5 mm is in the simulated homes |
+| space between the roofs | `M.GAP_TOWERS` | 90 | the roofs touch in 2 % of homes: a harmless tap |
+
+## Assembly geometry (for the card's steps; checked in `assembly_checks()`)
+Use frame: x left to right, y away from the reader, z up, top of the card 0. `scene(dx, sway_left, sway_right, cross)` gives the posed parts of every picture; `tower(sway=…)` draws bent walls.
+1. **Card** 300 × 210 mm, long side towards the child. **Towers** on it with their flat fronts to the child, 110 mm from the near edge, 90 mm apart. Tape goes over both ends of each base plank onto the card: 20 mm of plank is free behind each wall. Until it is taped a tower tips forward at 4 degrees, so a hand stays on it.
+2. **Books** left and right of the card, starting 120 mm from its near edge: the child's hands stay clear of the gaps. A pencil in one gap sets the way.
+3. **First shake:** both towers plain. The walls bend left and right only.
+4. **Paper cross** on the front of one tower: two strips 170 × 15 mm, from a low corner of the base's front edge to the opposite high corner of the roof, 68 degrees from level. The grown-up holds the roof from behind: a push from the front of about 2.8 N (280 g), with the roof 4 cm back, would bend the walls for good (model estimate, not bench-tested).
+5. **Second shake.**
+
+**It comes apart again:** peel the tape. Nothing clicks or sticks.
+
+## Print quantities per file
+| file | qty |
+|---|---|
+| `out/tower` | 2 |
+| `out/tower_thick` | 0 (optional, then 2) |
+
+One plate on a 220 mm bed, two plates on a 180 mm bed. Print pack: `dist/print/PL+2/`.
+
+## After printing
+Pull off strings and any sharp first-layer lip by hand. Test: hold the base, push the roof 2 cm sideways with one finger, let go. It must swing left and right about twice a second, and both towers must do the same. The day before: try the whole card once.
+
+**One colour only?** Fine.
+
+## Printer compatibility
+Stock profiles as named in `print/compatibility.md`, 0.4 mm nozzle, 0.20 mm layers, infill 100 %. Sliced without a warning on the Bambu Lab A1, P2S and A1 mini profiles (`tools/slice_check.py`). The CORE One+ and the K3 are compatible by bed size and stock profile; the parts were not sliced for them.
+- Bambu Lab A1: **Generic PLA @BBL A1**
+- Bambu Lab P2S: **Generic PLA @BBL P2S**
+- Prusa CORE One+: **Generic PLA @COREONE HF0.4**
+- Creality K3: **Generic PLA @Creality K3**
+- Bambu Lab A1 mini: **Generic PLA @BBL A1M** with process `0.20mm Standard @BBL A1M`
+
+A1 mini: native fit.
+
+## Licence
+Original design, Apache-2.0, The StemJourney contributors. Redesign from concept (CAND-101): no outside geometry and no outside number.
+
+## Needs a human
+- **Bench test:** the rhythm and the damping of a real tower (both assumed in the model); how wide the roofs swing when a child pushes; how straight a child of 6 tapes the strips; whether tape holds on the textured front of the print; how often the walls can bend before one cracks.
+- **Trial by a grown-up the day before:** see "After printing".

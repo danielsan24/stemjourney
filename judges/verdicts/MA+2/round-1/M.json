@@ -1,0 +1,20 @@
+{"judge": "M", "item": "MA+2", "round": 1, "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MA+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png (the two upper figures of page 6 also enlarged).",
+  "Main result (page 6, 'It takes 2 turns, both times'): correct. 2 x 45 = 90 = 3 x 30 teeth, so both gears return together first after 2 turns of the big gear, whichever hole is used.",
+  "Independent kinematic calculation from the spec's sizes (cranks 30 and 20 mm, centres 75 mm apart, short arm 72 mm, pen at 152 mm, holes at 72 and 90 mm; gear offset read from the page 6 picture): hole 1 gives 116 mm after 1 turn, 0 after 2 turns, drawing 167 x 105 mm; hole 2 gives 94 mm, 0, 179 x 66 mm. This agrees with expected.md (115 / 97 mm; 166 x 107 / 180 x 71 mm) and with page 6 'about 12 cm' and page 3 'about 17 cm wide and about 11 cm high'. It is a calculation, not a bench test.",
+  "Page 3 'What to expect (estimate)': a miss of a few millimetres, now and then 7, matches expected.md (19 of 20 homes under 5.4 and 7.0 mm) and is labelled an estimate. Page 6 gives a row for a miss of more than 1 cm, so an unexpected result is handled.",
+  "Page 6 'Why it works': real cause kept for 6-8 (only the big gear is back; both gears are back, so arms and pen are back) and elaborated without contradiction for 9-12 (same number of teeth passes; 45 teeth = one and a half turns). No intention is given to gears or pen.",
+  "Page 6 science figure: small gear's arrow up, down, up at 0, 1.5 and 3 turns while the big arrow is up each time: correct. Answer figure: closed curves, start and one-turn marks in the right places, the distances to scale with the calculated ones (about 11 and 9.5 cm).",
+  "Page 5: the guess pictures show 1, 2 and 3 turns in one direction; the step 10 arrow agrees with the drawn arrow of the gear. 'Always the same way' is right, and either direction gives 2.",
+  "Page 6 'go further': 45, 90, 135, 180 and 36, 72, 108, 144, 180; first common value 180, 4 and 5 turns: correct, and the number of blanks is right.",
+  "Units are SI (cm, mm, g, h) throughout; print figures are labelled slicer estimates."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+2/story.md, 'What you need' (page 1): 'A pencil or a ballpoint pen is too light here and leaves no line' is firmer than anything established; a ballpoint or soft pencil can leave a faint or broken line, and the cause is too little pressure on the paper. Change to: 'A pencil or a ballpoint pen needs more pressing: here its line is too faint or has gaps.'",
+  "content/MA+2/story.md, 'Why it works', 9-12 (page 6): the link from gears to pen is only implied. Add after 'Small gear: 3 turns are 90 teeth too.': 'The two gears set where the arms are, and the arms set where the pen is.'",
+  "content/MA+2/premise.md still describes the older machine (two equal wheels, 3 and 6 crank turns). It is not printed on the card, but it contradicts it; mark it as superseded."
+ ],
+ "judged_hash": "087c710b7feb99639bcd776db6f43dce06f370b7cd567e0ec6d3a873bf6ee1a9",
+ "confidence": "high"}

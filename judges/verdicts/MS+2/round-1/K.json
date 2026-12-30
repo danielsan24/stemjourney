@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "MS+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MS+2/cad/out/preview/can.png and all six pages of dist/pdf-a4/MS+2.pdf, rendered to PNG.",
+  "K5.1: success is stated and visible. p6 'What did you see?' asks which number is bigger and gives about 2 to 3 times for the stone and about 6 to 10 times for the spoons; the p4 table leads to those two numbers, and p5 step 10 has a worked division.",
+  "K5.1, size of the effect: expected.md rates the difference 'clear' (4.7 against a between-home spread of 1.05, ratio 4.5). In 5000 simulated homes the spoons' number is at least 1.5 times the stone's in 100.0 %, still 90.6 % with no waiting and 99.6 % when filled by eye. These are model estimates on assumed ranges (level at which dripping stops 0.1 to 0.5 mm, spoon mass, stone density), not a bench test; p2 says so to the family. A dripping level much less regular than assumed would push the spoons' number out of 6 to 10 first.",
+  "K5.2, variation: ms_plus_2.py BORE_D 48.0 for a stone up to 42 mm wide (6 mm to spare, at least 5.85 at -0.15 mm); 151.7 mm of depth for spoons up to 140 mm. p1 gives the limits for stone, spoons and pots, and p2 step 2 is a dry fit with 'choose another'. No printed part mates with another.",
+  "K5.2, sloppy build: one-hour leak test and a 20 g spout test (p2) come before the session; the foot is taped (p3); the slow five-count (p5 steps 6 and 9) keeps the water inside in 98.8 % of modelled homes, against 11.3 % when dropped in within 1 s.",
+  "K5.2, recoveries present for: endless dripping or a leak, a scale that shows 0 (p4); a hanging drop, spoons sticking out, cracks or wobble (p5); water down the outside, odd numbers, irregular dripping, a porous stone, slipping bands (p6). Several stop short of saying how to restart, and one symptom is hard to see (non_blocking). They do not reverse the answer: 10 g lost from 50 g of stone water moves the stone from about 2.7 to about 3.4, still well under the spoons.",
+  "No unstated rehearsal: the stop rule is observable ('no drop has fallen for 10 seconds'), and the refill, dry pot and full-to-the-last-drop conditions are repeated at steps 8 and 9. Arithmetic is one subtraction and one division, suitable for 9-12; a calculator is listed.",
+  "K5.3: 45 min session, about 20 min the day before, 5 min clean-up (p1 to p3); inside the 60 min cap for 9-12. The one-hour leak test is unattended waiting."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+2/story.md, p6 'If it doesn't work', bullet 3: 'The can stops dripping at a different place every time?' is not something a child can see. Replace the symptom with a visible one, e.g. 'You did the same thing twice and the water weighs 3 g more or less?'",
+  "content/MS+2/story.md, p6 bullets 1 and 5 (water down the outside; the thing slips off): the lost water makes that weighing wrong, but the restart is not stated. Add 'Then do this one again: empty and dry the weighed pot, and fill the can to the last drop first (step 8).'",
+  "content/MS+2/story.md, p2 step 3 'Try the spout once': the set-up is assumed, and 'Make the tray level' names a tray not yet mentioned. Begin 'Stand the can in the tray and tape it down (page 3)', say to weigh the dry pot first and take its weight away, and say what to do when the second try still misses 18 to 22 g (clear the notch, spout and nose of strings; still wrong: do not use this can).",
+  "content/MS+2/story.md, p5 'Still out? Use shorter spoons': add that the grown-up ties the new bundle and it is weighed dry again (step 1), otherwise the old weight is used.",
+  "content/MS+2/story.md, p4 'Put in a dry spoon': the three spoons are already tied together and weighed. Say 'another dry spoon, not one of the three', and that 'empty pot' in the table then means pot with spoon."
+ ],
+ "judged_hash": "b6c1432acfaabd6e3ba3adc7a12008ab47460f3d08fca9d9bab8506c1afe86b1",
+ "confidence": "med"
+}

@@ -1,0 +1,101 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "MS+2",
+  "total_grams": 70.7,
+  "total_hours": 2.13,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 1,
+   "total_hours": 2.13,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "can",
+    11.0
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  },
+  "print_settings": {
+   "walls": 4.0,
+   "top": 6.0,
+   "bottom": 6.0,
+   "infill": null,
+   "line": "**Print settings:** stock 0.20 mm PLA profile, then **wall loops 4, top shell layers 6, bottom shell layers 6** (`print/settings.yaml`). No supports, no brim. The can prints upside down, rim on the pl"
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/MS+2/cad/out/can.stl",
+   "faces": 2688,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 57.023,
+   "area_mm2": 70566.7,
+   "bodies": 1,
+   "bbox_mm": [
+    109.94,
+    89.97,
+    169.0
+   ],
+   "overhang_area_mm2": 2.7582780895964505,
+   "overhang_islands": [],
+   "bridges": [],
+   "wall": {
+    "p05_mm": 1.22,
+    "p01_mm": 1.21,
+    "min_mm": 0.64,
+    "median_mm": 1.99
+   },
+   "est_grams": 70.7,
+   "est_hours": 2.08,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     109.94,
+     89.97
+    ],
+    "height_mm": 169.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 35.03,
+     "y": 45.02,
+     "z": 11.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

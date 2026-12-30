@@ -1,0 +1,735 @@
+{
+ "item": "MC+5",
+ "title": "The Floating Tower",
+ "station": null,
+ "concept": "A string can only pull. One short string in the middle pulls the top up; three strings outside pull its legs down and keep it from tipping. All the pulls balance, so the top stands on strings alone.",
+ "variable": "the outside string at the dot: in or out",
+ "explorers_question": "The top stands on four strings. What if the string at the dot goes?",
+ "answer": {
+  "statement": "The top tips right over, away from the dot, until a leg end lies on the table. It still hangs on the middle string.",
+  "tokens": [
+   "(?i)\\btips? right over\\b",
+   "(?i)\\btipped right over\\b",
+   "(?i)\\baway from the dot\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bpulls? (its|the) legs? down\\b",
+   "(?i)\\bpulls? the top up\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "pages 4 and 5 may show every state up to the standing tower, the three guess pictures, and the grown-up holding the top still while the string at the dot is slid out; never the top after the hands let go. Do not say before page 6 that the outside strings pull down or that the middle string holds the top up"
+ },
+ "guesses": [
+  {
+   "guess": "It stays up. Three strings are enough.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)stays up\\. three strings are enough"
+  },
+  {
+   "guess": "It drops straight down.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)drops straight down"
+  },
+  {
+   "guess": "It falls over to one side.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)falls over to one side"
+  }
+ ],
+ "parts": [
+  {
+   "id": "frame",
+   "name": "frame",
+   "qty": 2,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "both frames, above all the arms and the slits",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "string",
+    "qty": "4 pieces of 30 cm, 0.7 to 1.2 mm thick"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, for the grown-up"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "marker",
+    "qty": "1, with a cap (for the marks; 9-12 also hang it on the tower)"
+   },
+   {
+    "item": "tape",
+    "qty": "4 strips of about 5 cm"
+   },
+   {
+    "item": "table",
+    "qty": "firm and level"
+   }
+  ],
+  "nice": [
+   {
+    "item": "smartphone",
+    "why": "film the test in slow motion"
+   },
+   {
+    "item": "pencil",
+    "why": "draw what the top did"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "mark_cm",
+   "what": "knot to pen mark on an outside string",
+   "unit": "cm",
+   "planned": 10,
+   "tolerance": 0,
+   "booklet_regex": "(?i)pen mark (\\d+) cm from the knot",
+   "page": 2
+  },
+  {
+   "id": "string_piece_cm",
+   "what": "length of each piece of string",
+   "unit": "cm",
+   "planned": 30,
+   "tolerance": 0,
+   "booklet_regex": "(?i)four pieces of string, (\\d+) cm",
+   "page": 2
+  },
+  {
+   "id": "height_cm",
+   "what": "height of the standing tower",
+   "unit": "cm",
+   "planned": 11,
+   "tolerance": 0,
+   "booklet_regex": "(?i)about (\\d+) cm high",
+   "page": 2
+  },
+  {
+   "id": "gap_cm",
+   "what": "clear air between the two arm tips",
+   "unit": "cm",
+   "planned": 3,
+   "tolerance": 0,
+   "booklet_regex": "(?i)about (\\d+) cm of clear air",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "leans",
+   "symptom": "the top leans more than a little, and an outside string hangs loose",
+   "recovery": "the middle string has slipped, or one outside string is too long: the grown-up holds the top; slide in each outside string until it jams, pen mark at its slit; then the grown-up steadies the top and lets it rise, the middle string is pulled gently up until all three outside strings are tight, then slid into the slit",
+   "fix_regex": "(?i)leans more than a little, and an outside string hangs loose[\\s\\S]{0,200}pen mark[\\s\\S]{0,200}lets it rise[\\s\\S]{0,140}all three outside strings are tight"
+  },
+  {
+   "id": "falls_over",
+   "symptom": "the top tips over as soon as you let go",
+   "recovery": "a string is loose: the grown-up holds the top; slide in each outside string until it jams, pen mark at its slit; then the grown-up steadies the top and lets it rise, the middle string is pulled gently up until all three outside strings are tight, then slid into the slit",
+   "fix_regex": "(?i)as soon as you let go[\\s\\S]{0,120}until it jams[\\s\\S]{0,100}lets it rise[\\s\\S]{0,140}all three outside strings are tight"
+  },
+  {
+   "id": "slips",
+   "symptom": "a string slips in its slit",
+   "recovery": "slide it in further; if it still slips, the grown-up winds the loose end once round the leg or arm and slides it into the slit again, or takes a thicker string, up to 1.2 mm",
+   "fix_regex": "(?i)slips in its slit[\\s\\S]{0,200}grown-up winds the loose end once round"
+  },
+  {
+   "id": "too_thick",
+   "symptom": "a string will not go into a slit",
+   "recovery": "a grown-up clears plastic out of the slit or takes a thinner string",
+   "fix_regex": "(?i)will not go into a slit[\\s\\S]{0,120}thinner string"
+  },
+  {
+   "id": "base_rocks",
+   "symptom": "the base rocks",
+   "recovery": "a knot is not in its hollow: push it in; if it is too big, a grown-up ties a smaller one",
+   "fix_regex": "(?i)base rocks[\\s\\S]{0,120}hollow"
+  },
+  {
+   "id": "arms_touch",
+   "symptom": "the arms touch or are in each other's way",
+   "recovery": "the grown-up turns the top by one leg: the two arms are over different legs, and the tip of the top is under the tip of the base",
+   "fix_regex": "(?i)arms touch[\\s\\S]{0,120}different legs[\\s\\S]{0,60}under the tip of the base"
+  },
+  {
+   "id": "still_stands",
+   "symptom": "the top still stands without the string",
+   "recovery": "the wrong string is out: it must be the one on the top's leg with the dot; the grown-up holds the top, the wrong string is slid back in, then the string at the dot is taken out; hands and faces away before the grown-up lets go",
+   "fix_regex": "(?i)still stands without the string[\\s\\S]{0,120}that string back in[\\s\\S]{0,60}top.s leg with the dot[\\s\\S]{0,20}hands and faces away"
+  },
+  {
+   "id": "pen_tips",
+   "symptom": "9-12: the top tips although the marker hangs on it",
+   "recovery": "the marker is too light or lies on the table: take a heavier one, and tape it halfway up the string",
+   "fix_regex": "(?i)it still tips\\?[\\s\\S]{0,120}heavier one"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print the frame twice.",
+   "regex": "(?i)No[\\s*]+part[\\s*]+from[\\s*]+another[\\s*]+station[\\s*]+is[\\s*]+needed:[\\s*]+print[\\s*]+the[\\s*]+frame[\\s*]+twice\\.",
+   "why": "P"
+  },
+  {
+   "id": "string_size",
+   "page": 1,
+   "text": "String, 0.7 to 1.2 mm thick: four pieces of 30 cm.",
+   "regex": "(?i)0\\.7 to 1\\.2 mm thick[\\s\\S]{0,40}30 cm",
+   "why": "K"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. You need 2 frames: one plate on the large bed, two on the small one.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,140}no supports[\\s\\S]{0,60}2 frames",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings of plastic and any sharp first-layer lip, above all in the slits and hollows.",
+   "regex": "(?i)Peel[\\s*]+off[\\s*]+loose[\\s*]+strings[\\s*]+of[\\s*]+plastic[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip,[\\s*]+above[\\s*]+all[\\s*]+in[\\s*]+the[\\s*]+slits[\\s*]+and[\\s*]+hollows\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: slide the string you will use into every slit. It must jam and hold when you pull along the string, and slide out again towards the open end. The knot must lie in the hollow, so that the base stands flat.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,80}every slit[\\s\\S]{0,180}stands flat",
+   "why": "K, N"
+  },
+  {
+   "id": "scissors",
+   "page": 2,
+   "text": "You cut the string. Put the scissors away before the child joins.",
+   "regex": "(?i)You[\\s*]+cut[\\s*]+the[\\s*]+string\\.[\\s*]+Put[\\s*]+the[\\s*]+scissors[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+joins\\.",
+   "why": "F: sharp tool"
+  },
+  {
+   "id": "prepare_strings",
+   "page": 2,
+   "text": "Cut four pieces of string, 30 cm long. Tie a double knot near one end of each. On three of them, make a pen mark 10 cm from the knot: these are the outside strings. The fourth is the middle string.",
+   "regex": "(?i)four pieces of string, 30 cm[\\s\\S]{0,160}pen mark 10 cm from the knot",
+   "why": "K"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "Build the tower once yourself the day before, up to step 7, with somebody to hold the top. It must stand by itself for one minute. Then take it apart: the child builds it.",
+   "regex": "(?i)build the tower once yourself the day before[\\s\\S]{0,140}one minute",
+   "why": "K, N: bench check in each home"
+  },
+  {
+   "id": "trial_marker",
+   "page": 2,
+   "text": "For 9–12, also hang the marker you will use: the top must stand with it.",
+   "regex": "(?i)hang the marker you will use: the top must stand",
+   "why": "K: weight of the marker"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Use a firm, level table. Build at least 20 cm from its edge.",
+   "regex": "(?i)firm, level table[\\s\\S]{0,60}20 cm from (its|the) edge",
+   "why": "F: falls"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (estimate): the tower is about 11 cm high, with about 3 cm of clear air between the two arm tips. The top may lean a little: that is fine.",
+   "regex": "(?i)about 11 cm high[\\s\\S]{0,60}about 3 cm of clear air[\\s\\S]{0,80}lean a little",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "easier_swap",
+   "page": 3,
+   "text": "In steps 6 and 8 you can swap. Step 6: the child steadies the top and lets it rise, you pull the string up. Step 8: the child holds the top still, you slide the string out. Then you hold the top again: only you let it go.",
+   "regex": "(?i)child steadies the top and lets it rise, you pull the string up[\\s\\S]{0,40}child holds the top still, you slide the string out[\\s\\S]{0,60}only you let it go",
+   "why": "R, K, F: small hands"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: print, cut and knot the strings, tape the base down, hold the top and the base. The child does: slides in the strings, pulls the middle string, guesses, slides out the string at the dot.",
+   "regex": "(?i)you do:[\\s\\S]{0,200}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "string_neck",
+   "page": 3,
+   "text": "String: never round a neck, a wrist or a finger.",
+   "regex": "(?i)String:[\\s*]+never[\\s*]+round[\\s*]+a[\\s*]+neck,[\\s*]+a[\\s*]+wrist[\\s*]+or[\\s*]+a[\\s*]+finger\\.",
+   "why": "F: string"
+  },
+  {
+   "id": "top_falls",
+   "page": 3,
+   "text": "The top can fall in the test: hands and faces away before you let go.",
+   "regex": "(?i)top can fall in the test:[\\s*]+hands and faces away before you let go",
+   "why": "F: falling part; does not say which way (the answer is on page 6)"
+  },
+  {
+   "id": "eyes_arm",
+   "page": 3,
+   "text": "The arm of the base points up. Nobody bends over it with their face, and nobody leans or presses on the tower: an arm can snap and leave a sharp edge.",
+   "regex": "(?i)The[\\s*]+arm[\\s*]+of[\\s*]+the[\\s*]+base[\\s*]+points[\\s*]+up\\.[\\s*]+Nobody[\\s*]+bends[\\s*]+over[\\s*]+it[\\s*]+with[\\s*]+their[\\s*]+face,[\\s*]+and[\\s*]+nobody[\\s*]+leans[\\s*]+or[\\s*]+presses[\\s*]+on[\\s*]+the[\\s*]+tower:[\\s*]+an[\\s*]+arm[\\s*]+can[\\s*]+snap[\\s*]+and[\\s*]+leave[\\s*]+a[\\s*]+sharp[\\s*]+edge\\.",
+   "why": "F: eyes, overload"
+  },
+  {
+   "id": "size",
+   "page": 3,
+   "text": "Each frame is about 12 cm across, and nothing you use from home is smaller than 30 mm. The marker keeps its cap on.",
+   "regex": "(?i)about 12 cm across, and nothing you use from home is smaller than 30 mm[\\s\\S]{0,40}cap on",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at both frames, above all at the arms and the slits, and at the strings and their knots.",
+   "regex": "(?i)before every session(?=[^.]*frames)(?=[^.]*arms)(?=[^.]*slits)(?=[^.]*strings)(?=[^.]*knots)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a frame, an arm or a slit cracks, a string frays or a knot comes undone.",
+   "regex": "(?i)stop if(?=[^.]*frame)(?=[^.]*arm)(?=[^.]*slit)(?=[^.]*string)(?=[^.]*knot)",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the frames, the strings, the marker and any broken bits out of reach: small children can choke on bits and get caught in string.",
+   "regex": "(?i)under 3 in the house(?=[^.]*frames)(?=[^.]*strings)(?=[^.]*marker)[^.]*broken bits out of reach",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: slide the strings out, peel off the tape, put bits of string in the bin. Store the 2 frames and the 4 strings in a bag. Keep the bag and the marker out of reach of children under 3.",
+   "regex": "(?i)clean up:[\\s\\S]{0,120}2 frames and the 4 strings in a bag\\. Keep the bag and the marker out of reach of children under 3",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Which way does this string pull?\" \"Can a string push?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_place",
+   "page": 4,
+   "text": "Build on a firm, level table, at least 20 cm from its edge.",
+   "regex": "(?i)firm, level table[\\s\\S]{0,30}20 cm from (its|the) edge",
+   "why": "F, before step 1"
+  },
+  {
+   "id": "step_neck",
+   "page": 4,
+   "text": "String: never round a neck, a wrist or a finger.",
+   "regex": "(?i)String:[\\s*]+never[\\s*]+round[\\s*]+a[\\s*]+neck,[\\s*]+a[\\s*]+wrist[\\s*]+or[\\s*]+a[\\s*]+finger\\.",
+   "why": "F, before step 1"
+  },
+  {
+   "id": "step_arm",
+   "page": 4,
+   "text": "The arm of the base points up. Nobody bends over it with their face, and nobody leans or presses on the tower: an arm can snap and leave a sharp edge.",
+   "regex": "(?i)The[\\s*]+arm[\\s*]+of[\\s*]+the[\\s*]+base[\\s*]+points[\\s*]+up\\.[\\s*]+Nobody[\\s*]+bends[\\s*]+over[\\s*]+it[\\s*]+with[\\s*]+their[\\s*]+face,[\\s*]+and[\\s*]+nobody[\\s*]+leans[\\s*]+or[\\s*]+presses[\\s*]+on[\\s*]+the[\\s*]+tower:[\\s*]+an[\\s*]+arm[\\s*]+can[\\s*]+snap[\\s*]+and[\\s*]+leave[\\s*]+a[\\s*]+sharp[\\s*]+edge\\.",
+   "why": "F, at step 1"
+  },
+  {
+   "id": "step5_easier",
+   "page": 4,
+   "text": "Tricky? Point: the grown-up slides the string in. (steps 3 and 5)",
+   "regex": "(?i)(point:\\s+the\\s+grown-\\s*up\\s+slides\\s+the\\s+string\\s+in[\\s\\S]*){2}",
+   "why": "R: easier way"
+  },
+  {
+   "id": "step6_easier",
+   "page": 4,
+   "text": "Tricky? Swap: the child steadies the top and lets it rise, the grown-up pulls the string up.",
+   "regex": "(?i)child\\s+steadies\\s+the\\s+top\\s+and\\s+lets\\s+it\\s+rise,\\s+the\\s+grown-\\s*up\\s+pulls\\s+the\\s+string\\s+up",
+   "why": "R: easier way"
+  },
+  {
+   "id": "step_tape",
+   "page": 4,
+   "text": "Grown-up: tape two legs of the base to the table.",
+   "regex": "(?i)tape two legs of the base to the table",
+   "why": "K, F: the tower stays put"
+  },
+  {
+   "id": "step_arms_apart",
+   "page": 4,
+   "text": "Grown-up: turn the other frame upside down and hold it over the base. The two arms are over different legs. Bring it in from the side: its tip goes under the tip of the base.",
+   "regex": "(?i)upside down[\\s\\S]{0,80}arms are over different legs[\\s\\S]{0,60}its tip goes under the tip of the base",
+   "why": "K"
+  },
+  {
+   "id": "step_hold",
+   "page": 4,
+   "text": "Grown-up: steady the top with one hand, but let it rise. The other hand presses the base down. Child: gently pull the middle string up. The top goes up. Stop when all three outside strings are tight. Now slide it into the slit.",
+   "regex": "(?i)steady the top with one hand, but let it rise[\\s\\S]{0,40}other hand presses the base down[\\s\\S]{0,40}gently pull the middle string up[\\s\\S]{0,60}all three outside strings are tight[\\s\\S]{0,60}into the slit",
+   "why": "K, F: who holds"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: what will the top do without the string at the dot?",
+   "regex": "(?i)guess[\\s\\S]{0,60}without the string at the dot",
+   "why": "G"
+  },
+  {
+   "id": "step7_faces",
+   "page": 5,
+   "text": "Hands off the strings. Faces away from the tower. The grown-up slowly lets go.",
+   "regex": "(?i)faces\\s+away\\s+from\\s+the\\s+tower\\.\\s+the\\s+grown-\\s*up\\s+slowly\\s+lets\\s+go",
+   "why": "F: first release"
+  },
+  {
+   "id": "step_still",
+   "page": 5,
+   "text": "Grown-up: hold the middle of the top quite still with one hand and the base with the other.",
+   "regex": "(?i)hold the middle of the top quite still",
+   "why": "K: a fair test"
+  },
+  {
+   "id": "step8_easier",
+   "page": 5,
+   "text": "Tricky? Swap: the child holds the top still, the grown-up slides the string out. Then the grown-up holds the top again.",
+   "regex": "(?i)the\\s+child\\s+holds\\s+the\\s+top\\s+still,\\s+the\\s+grown-\\s*up\\s+slides\\s+the\\s+string\\s+out\\.\\s+then\\s+the\\s+grown-\\s*up\\s+holds\\s+the\\s+top\\s+again",
+   "why": "R: easier way"
+  },
+  {
+   "id": "step_hands_out",
+   "page": 5,
+   "text": "Hands and faces away from the tower before the grown-up lets go of the top.",
+   "regex": "(?i)Hands[\\s*]+and[\\s*]+faces[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+tower[\\s*]+before[\\s*]+the[\\s*]+grown-up[\\s*]+lets[\\s*]+go[\\s*]+of[\\s*]+the[\\s*]+top\\.",
+   "why": "F: falling part, eyes"
+  },
+  {
+   "id": "step_neck_2",
+   "page": 5,
+   "text": "String: never round a neck, a wrist or a finger.",
+   "regex": "(?i)String:[\\s*]+never[\\s*]+round[\\s*]+a[\\s*]+neck,[\\s*]+a[\\s*]+wrist[\\s*]+or[\\s*]+a[\\s*]+finger\\.",
+   "why": "F, string is loose in the hand"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "say_or_write",
+   "page": 6,
+   "text": "say or write",
+   "regex": "(?i)say or write[\\s\\S]*say or write",
+   "why": "R: a child who does not write easily"
+  },
+  {
+   "id": "further_hold",
+   "page": 6,
+   "text": "9–12: the grown-up holds the top still again. Hands and faces away from the tower before the grown-up lets go of the top.",
+   "regex": "(?i)holds the top still again[\\s\\S]{0,20}hands and faces away from the tower before the grown-up lets go",
+   "why": "F, 9-12 step"
+  },
+  {
+   "id": "further_marker",
+   "page": 6,
+   "text": "Leave the cap on the marker.",
+   "regex": "(?i)Leave[\\s*]+the[\\s*]+cap[\\s*]+on[\\s*]+the[\\s*]+marker\\.",
+   "why": "F: small part, marks"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? Slide the strings out and peel off the tape. Store the 2 frames, the 4 strings and the marker out of reach of children under 3.",
+   "regex": "(?i)2 frames, the 4 strings and the marker out of reach of children under 3",
+   "why": "F13"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "frame": [
+   "star",
+   "tripod"
+  ],
+  "arm": [
+   "hook",
+   "crane"
+  ],
+  "leg": [
+   "spoke",
+   "foot"
+  ],
+  "slit": [
+   "slot",
+   "groove",
+   "notch"
+  ],
+  "hollow": [
+   "pocket",
+   "recess"
+  ],
+  "outside string": [
+   "outer string",
+   "side string"
+  ],
+  "middle string": [
+   "centre string",
+   "short string"
+  ],
+  "dot": [
+   "spot",
+   "mark on the frame"
+  ],
+  "pen mark": [
+   "line on the string"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings of plastic"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "prepare_strings",
+   "when": "the day before",
+   "regex": "(?i)pen mark 10 cm from the knot"
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)build the tower once yourself the day before"
+  },
+  {
+   "id": "trial_marker",
+   "when": "the day before (9-12)",
+   "regex": "(?i)hang the marker you will use"
+  },
+  {
+   "id": "place",
+   "when": "before the child joins",
+   "regex": "(?i)20 cm from (its|the) edge"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:[\\s\\S]{0,120}bag"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "middle",
+   "text": "The middle string pulls the top up. It carries the whole weight of the top.",
+   "true_for": [
+    "all four strings",
+    "string at the dot out"
+   ],
+   "false_for": [
+    "middle string loose"
+   ]
+  },
+  {
+   "id": "outside",
+   "text": "The outside strings do not hold the top up. They pull its legs down, and that stops it tipping.",
+   "true_for": [
+    "all four strings tight"
+   ],
+   "false_for": [
+    "a slack outside string: it does nothing"
+   ]
+  },
+  {
+   "id": "dot_out",
+   "text": "Without the string at the dot, no string pulls that leg down. The leg goes up and the top tips over to the other side. Most of the top's weight is above the place where the middle string holds it.",
+   "true_for": [
+    "string at the dot out"
+   ],
+   "false_for": [
+    "the outside string at the top's own arm out: the arm's weight pulls that side down, and the top can still stand"
+   ]
+  },
+  {
+   "id": "only_pull",
+   "text": "A string can only pull. It can never push.",
+   "true_for": [
+    "every string"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "honest",
+   "text": "Nothing really floats: every pull is passed on by a string to a frame, and the base stands on the table. The frames are pushed and bent a little.",
+   "true_for": [
+    "the whole tower"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "further",
+   "text": "The hanging marker pulls the leg down with its weight, just as the string did. So the top stands again.",
+   "true_for": [
+    "9-12: a marker that hangs free and weighs about 7 g or more"
+   ],
+   "false_for": [
+    "a marker that lies on the table"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4 steps 4 and 5",
+   "part": "top frame, held over the base",
+   "load_off_by": "grown-up holds the top",
+   "hands_away": "none: nothing is loaded yet",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 4 step 6",
+   "part": "middle string pulled tight",
+   "load_off_by": "grown-up: one hand steadies the top and lets it rise, one on the base",
+   "hands_away": "the grown-up lets go only when the string is in the slit",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5 steps 8 and 9",
+   "part": "top frame, string at the dot slid out of the base",
+   "load_off_by": "grown-up holds the top still with one hand, the base with the other",
+   "hands_away": "hands and faces away before the grown-up lets go",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 6, 9-12",
+   "part": "top frame with the marker on it",
+   "load_off_by": "grown-up holds the top still while the child tapes the marker to the string",
+   "hands_away": "hands and faces away before the grown-up lets go",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 4 step 7",
+   "text": "the tower stands",
+   "model_output": "lean under 10 degrees in 100.0 % and under 5 degrees in 90.0 % of 400 simulated homes; middle home 2.4 degrees",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "the top tips right over",
+   "model_output": "tips over in 100.0 % of 400 simulated homes; the frames are clear of each other for 75 degrees, then a leg end lies on the table (CAD)",
+   "result": "clear"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "it still hangs on the middle string",
+   "model_output": "the middle string is the only string still pulling in the rest position of the model",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 help",
+   "text": "the wrong string is out: the top still stands",
+   "model_output": "without the string at the top's own arm it stands in 99.8 % of homes; without the other outside string without an arm it tips over in 100.0 %",
+   "result": "ok: the card names the string at the dot"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "with the marker hanging from the leg the top stands again",
+   "model_output": "stands in 100.0 % of homes, marker of 7 to 25 g",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "about 11 cm high, about 3 cm of clear air",
+   "model_output": "111.7 mm and 26.3 mm; height 108 to 113 mm in 9 of 10 homes",
+   "result": "ok"
+  }
+ ]
+}
