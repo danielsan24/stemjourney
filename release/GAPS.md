@@ -126,13 +126,12 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   shape its own a little too firmly, and its "No needles in well E?" row does not say to wash hands; the water in the
   tilted pot on page 5 has a straight side edge; no easier way for the minute of stirring or the slow push; the drawing
   circles are small; two phrases on page 4 are idiomatic; no other base is named for a home without a wide flat plate;
-   `experiments/CH+5/cad/print_notes.md` does not explain the 0.38 mm wall sample in the mesh check;
+  `experiments/CH+5/cad/print_notes.md` does not explain the 0.38 mm wall sample in the mesh check;
   small drawing and preview points in the other rows.
 - **Card PL+2** (2026-12-30) passed its seven AI judges in round 3, with no blocking row, after its pictures were redrawn.
   The swaying is a model estimate; a first build must show that both plain towers sway alike and that the one with the
   paper cross sways clearly less. Notes left open (none blocks; `judges/verdicts/PL+2/round-3/`): the 180 mm plates start
-  at the bed corner, leaving no room for the brim; `HOW_TO_PRINT.md` says to delete unneeded versions although both thick
-  towers are needed; CORE One+ and K3 were not sliced; a leftover `experiments/PL+2/cad/zz_old.py` should be deleted;
+  at the bed corner, leaving no room for the brim; CORE One+ and K3 were not sliced; a leftover `experiments/PL+2/cad/zz_old.py` is a judged file, so deleting it needs new verdicts;
   page 3 does not list the paper strips under what the grown-up cuts and gives no route for a home with one grown-up;
   page 4 does not say that untaped towers tip easily, offers no easier way to place them, and its help misses the
   pencil-wide gap; pages 2 and 4 name a light roof or a loose base as certain causes; step 8 does not say to ignore the

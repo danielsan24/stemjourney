@@ -23,7 +23,7 @@ Every episode uses only the home kit (`design/GUIDANCE.md` §5.4) plus printed p
 
 ## Filament and print time
 
-Built items so far: **3750 g, 152.2 h** (plus the Week 1 fit coupon, about 33 g and 1.2 h).
+Built items so far: **3749 g, 152.2 h** (plus the Week 1 fit coupon, about 33 g and 1.2 h).
 
 Prepared items carry spec estimates. Estimates made before the mass model was corrected (QUESTIONS.md Q-009) under-count by about 25 %, so the **corrected g** column shows estimate × 1.25 and the **corrected h** column estimate × 1.22 for them (the built items' hours rose by 20–24 % under the corrected model). A row is flagged **mass at risk** when that corrected value exceeds the 72 g design margin or the spec sets `mass_at_risk: true` (re-planned on the corrected model, not yet confirmed by CAD). Flagged rows are not within caps until their CAD passes `tools/check_mesh.py`.
 
@@ -124,7 +124,7 @@ Flagged rows: **18** (6 Core, 12 Optional).
 | optional | BI+4 | BI-1 | The Pulse Pointer | prepared | 26 | 1.2 | 32.5 | 1.46 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | BI+5 | BI-1 | The Window Bee Hotel | prepared | 66 | 2.1 | 66.0 | 2.1 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | PL+1 | PL-1 | Stars on the Ceiling | passed | 48.2 | 1.66 | 48.2 | 1.66 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
-| optional | PL+2 | PL-1 | The Shake Table Towers | passed | 68.5 | 2.08 | 68.5 | 2.08 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | PL+2 | PL-1 | The Shake Table Towers | passed | 67.3 | 2.01 | 67.3 | 2.01 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | PL+3 | PL-1 | The Crank-Turned Sky Machine | prepared | 60 | 1.9 | 60.0 | 1.9 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | PL+4 | PL-1 | The Weather Pointer | prepared | 50 | 2.4 | 62.5 | 2.93 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | PL+5 | PL-1 | Count the Wind | passed | 55.7 | 2.98 | 55.7 | 2.98 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
@@ -238,7 +238,7 @@ Side-quests: **43 fit in their week**, **19 buffer week only**, **0 not shippabl
 | 33 | BI-1 | 1.58 | 3.42 | BI+4 The Pulse Pointer | 32.5 | 1.46 | fits in its week |
 | 33 | BI-1 | 1.58 | 3.42 | BI+5 The Window Bee Hotel | 66.0 | 2.1 | fits in its week |
 | 41 | PL-1 | 2.3 | 2.7 | PL+1 Stars on the Ceiling | 48.2 | 1.66 | fits in its week |
-| 41 | PL-1 | 2.3 | 2.7 | PL+2 The Shake Table Towers | 68.5 | 2.08 | fits in its week |
+| 41 | PL-1 | 2.3 | 2.7 | PL+2 The Shake Table Towers | 67.3 | 2.01 | fits in its week |
 | 41 | PL-1 | 2.3 | 2.7 | PL+3 The Crank-Turned Sky Machine | 60.0 | 1.9 | fits in its week |
 | 41 | PL-1 | 2.3 | 2.7 | PL+4 The Weather Pointer | 62.5 | 2.93 | buffer week only |
 | 41 | PL-1 | 2.3 | 2.7 | PL+5 Count the Wind | 55.7 | 2.98 | buffer week only |
