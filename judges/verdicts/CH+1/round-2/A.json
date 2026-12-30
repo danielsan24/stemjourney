@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "CH+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check run on the current files: pull_disc x1 ok=True, watertight, 1 body, 40.0 x 39.99 x 130.0 mm, no problems; pull_disc.stl, pull_disc.3mf and the plate 3mf re-loaded independently: all watertight, 1 body, 35.4 cm3.",
+  "Overhang measured on the mesh: disc edge and knob underside 41-43 deg after faceting (42 deg nominal, LEAN 0.90); only horizontal undersides are the three channel roofs at z = 4 mm, 7 mm span (cap 20 mm). No supports. Longest side 130 mm (envelope 170 mm).",
+  "Walls: ribs 3.0 mm (RIB_W), disc plate 4 mm, stem 14 mm; check_mesh wall p05 4.0, p01 2.56 mm; the isolated 0.58 mm minimum is a sampled edge, not a wall.",
+  "cad/print_notes.md: 17.0 g / 1.9 h, stated as OrcaSlicer, stock A1 profile, 'Sliced, not printed'; volume model 18.0 g / 0.65 h, with the difference explained. Far below 72 g / 3.6 h; tier light, no shrink pass needed.",
+  "cad/ch_plus_1.py: every dimension, including the two free clearances (DISC_D/POT_W_MIN, HEIGHT/POT_H_MAX), is a named parameter. Pot clearance 15 mm, 14.7 mm at +/-0.15 mm; adjustable by choosing another pot (finger check). No bore, press or slip fit exists, so S/M/L and the +0.15 mm bore rule do not apply; print_notes.md names the fit coupon and says it is not needed.",
+  "print/compatibility.md: verified bed and named stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; print_notes.md quotes the same names and says honestly that the Prusa and Creality profiles were not sliced for this card.",
+  "A1 mini: native fit, 1 plate in cad/out/bed_180mm/ (plate_1.3mf, svg, plates.json; the current name of the a1mini folder), 50 mm height headroom; the optional 5 mm brim also fits.",
+  "First layer sliced from the mesh at z = 0.1 mm: four separate strips, 265 mm2 in all, under a 130 mm tall part. print_notes.md states this risk, asks for a clean bed and gives a brim as the recovery, including clearing the channels.",
+  "No LW-PLA: A5.4 does not apply.",
+  "Images viewed: cad/out/preview/pull_disc.png, cad/out/preview/pull_disc_below.png (three open channels, four ribs, knob slope as described).",
+  "Seen beyond the input list: the CH+1 row of release/slicer.json (17.0 g, 1.86 h), which print_notes.md cites; it agrees with the notes. The score does not rest on it."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "cad/print_notes.md, 'Mesh checks', last bullet: bed adhesion of a 130 mm tall part on four separate ribs is unproven (no print), and the brim recovery fills the channels that make the slow pull work. A slightly larger foot (wider outer ribs) in ch_plus_1.py would reduce the need for the brim.",
+  "cad/print_notes.md, 'Printer compatibility': slice the plate once with the Prusa CORE One+ and Creality K3 profiles and record it, so all target printers have the same evidence.",
+  "cad/check_mesh.json and bed_180mm/plates.json still say 'sliced': false for the A1 mini plate while print_notes.md says the A1 mini plate was sliced; add a pointer to the slicer record."
+ ],
+ "judged_hash": "eeaaad0f83573df77ac73b9b680fe449ea9abc463a4b63f786c03292d5caa940",
+ "confidence": "high"
+}

@@ -1,0 +1,23 @@
+{
+ "judge": "A",
+ "item": "MS+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=MS+2 run cleanly: can ok=True, watertight, one body, no bridge, 109.94 x 89.97 x 169.0 mm (envelope 170), wall p05 1.22 mm, 70.7 g / 2.13 h (volume model), light tier, no shrink pass needed (<= 72 g, <= 3.6 h). can.stl and can.3mf both exist and load.",
+  "Own mesh check of cad/out/can.stl in print orientation (rim on bed): faces steeper than 45 deg total about 2.8 mm2, only the 0.6 mm radius cone tip (z 164.76) and two ledges about 1.6 mm wide beside the drip nose (z 21-22), as cad/print_notes.md 'Mesh checks' states. Every layer section sampled is supported; bed contact 912 mm2 (notes: 909). Locally thinner ray hits (min 0.64 mm in the checker) lie at the corners of the spout edge and nose, not in a wall.",
+  "Viewed image experiments/MS+2/cad/out/preview/can.png: tube upside down, wide rim and V spout on the bed, cone floor and flared foot on top; agrees with the declared orientation.",
+  "cad/ms_plus_2.py: fit dimensions are named parameters (BORE_D, STONE_W, STONE_L, FREEBOARD, APEX_Z, SPOON_L, SPOON_LIFT, POT_H), checked in assembly_checks(). No printed part mates with another. print_notes.md 'Fits' gives +/-0.15 mm values: bore 47.85/48.15 for a stone up to 42 mm, depth 151.55/151.85 for spoons up to 140 mm; about 6 mm and 3.7 mm spare, adjustment by choice of object after a dry fit. The week 1 coupon is named as not needed.",
+  "print/compatibility.md records bed and stock PLA profile for all four target printers and the A1 mini; print_notes.md 'Printer compatibility' names the same profiles, claims slicing only for A1, P2S and A1 mini, and says plainly that CORE One+ and K3 were not sliced and nothing was printed. The slicer result file is not an input of this judge and was not opened; the claim is taken as recorded.",
+  "A1 mini: native fit (spec section 8); 169 mm tall, 11 mm headroom, also with the optional 5 mm brim (120 x 100 mm). Plate layout exists in cad/out/bed_180mm/plate_1.3mf (tools/a1mini.py plates_dir() names this as the current folder in place of out/a1mini/) and keeps the detection corner free.",
+  "No LW-PLA: A5.4 and A3.2 do not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+2/cad/print_notes.md, 'Printer compatibility': also slice the can with the CORE One+ and K3 profiles, or keep the present honest statement.",
+  "print/a1mini.md, fit table rows for MS+2 (lines 321-326): still describe the prepared design (56 x 62 mm can, catch cup, sample basket, snap-on lid); replace with the present one-part can or delete them.",
+  "experiments/MS+2/cad/print_notes.md, table column 'infill': says 15 % while the volume model behind the grams and hours assumes 20 %; add that to 'Estimates'."
+ ],
+ "judged_hash": "acb4d9ba2cb812edf87610bca3266648c936bfd1829594a4686d096989a7db80",
+ "confidence": "high"
+}

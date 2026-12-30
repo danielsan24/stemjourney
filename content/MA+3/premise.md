@@ -1,5 +1,7 @@
 # MA+3 — Soap Film Shortcuts · premise
 
+> **Superseded.** This premise belongs to the prepared story design (sugar, a ten-minute wait, a cube frame). The card has no story; `experiments/MA+3/spec.md` holds the design, section 13 what changed. Nothing here is printed.
+
 **Arc 1, The Hum Room · optional side-quest off MA-1 (Rollers That Aren't Round) · bands 6–8 and 9–12 · difficulty 2**
 
 **Hook.** Three new benches have arrived in the courtyard, and the building's notice board asks: "What is the shortest path to join all three?" Mira has measured it four times with string and got four answers. Pia wants a path round the outside "just to be safe". Teo wants to walk it and see. Ines sets a wide bowl of soapy water on the bench and a box of printed frames beside it. She only says: "Ask the soap."

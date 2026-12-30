@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MA+4",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "A5.3 not met: deck wall. experiments/MA+4/cad/ma_plus_4.py cuts V grooves CUT_DEEP = 1.0 mm into a plate DECK_T = 2.4 mm, leaving 1.4 mm. Measured by ray on cad/out/deck.stl: 1.40 mm at the root of both rings (r 24.2 and 31.7 mm). cad/parts.json declares the deck load_path = true with min_wall_mm = 1.4, and the pot stands on this face. The project cap is 1.6 mm for a load-bearing wall.",
+  "cad/print_notes.md 'Mesh checks' states the 1.4 mm and then says 'No rule-23 deviation': no reason is recorded and no alternative offered. The breach is local (about 0.35 mm wide at each groove root) and the load is only 2.25 N by the project's model, so it is a small breach; but it is a numeric cap in the project's own figures, so the lower anchor (A3.3 level) applies. make cad-check does not flag it because it tests the 5th-percentile wall (2.4 mm) against 1.2 mm.",
+  "A5.1 met: make cad EP=MA+4 and make cad-check EP=MA+4 ran cleanly. long_stick x6 (152 x 8 x 6), cross_stick x3 (88 x 8 x 6.83) and deck x1 (72 x 72 x 6.4) all ok=True: watertight, one body, no overhang islands, no bridges. STL and 3MF volumes and sizes agree. Settings, orientation, time and grams are in print_notes.md.",
+  "Caps otherwise met: 54.5 g and 1.7 h by the volume model (light tier, no shrink-pass line needed); envelope 152 mm of 170; cross stick flat cut at 45 degrees; other walls 2.4 mm or more.",
+  "A5.2 met: cross stick in notch is a named parameter (model.py NOTCH_CLEAR = 0.40, D_ROD), in the free class, still 0.10 mm clear with both parts 0.15 mm off; the open notch is self-seating. Deck lip LIP_CLEAR = 2.0 mm is a deliberate loose drop-on. No bought object enters a bore. The Week 1 coupon is referenced and said, correctly, not to be needed.",
+  "Q3: print/compatibility.md has a verified bed and stock PLA profile for the A1, P2S, CORE One+, K3 and A1 mini, and print_notes.md names each one. The notes say honestly that nothing was printed and that the CORE One+ and K3 were not sliced. Their slicing claim (release/slicer.json) lies outside this judge's inputs and was not checked. No LW-PLA: A5.4 does not apply.",
+  "Q4 A1 mini: native fit, no brim; tightest part long_stick, 14 mm per side. One plate exists in cad/out/bed_180mm/ (not a1mini/): plate_1.3mf holds 10 bodies in 180 x 170 mm, with total volume equal to the current STLs.",
+  "Images viewed: cad/out/preview/deck.png, long_stick.png, cross_stick.png. deck.png shows only the lip side, not the ring grooves; those were checked on the mesh and in the source."
+ ],
+ "blocking_fixes": [
+  "experiments/MA+4/cad/ma_plus_4.py, deck block: leave at least 1.6 mm under the pot rings and the centre cross. Set CUT_DEEP = 0.8 and CUT_W = 1.2 (V sides stay steeper than 45 degrees, DECK_T and every height stay unchanged); set WALLS['deck'] = 1.6 and change 'cut 1 mm deep' to 'cut 0.8 mm deep' in MARKS['deck']. Re-run make cad and make cad-check, and rebuild the 180 mm plate.",
+  "experiments/MA+4/cad/print_notes.md, 'Mesh checks', Walls line: replace '1.4 mm under the pot rings (V-shaped grooves, 1.6 mm wide)' with '1.6 mm under the pot rings (V-shaped grooves, 1.2 mm wide, 0.8 mm deep)', so that 'No rule-23 deviation' becomes true."
+ ],
+ "non_blocking": [
+  "experiments/MA+4/cad/ma_plus_4.py, assembly_checks(): add an assert DECK_T - CUT_DEEP >= 1.6, since the mesh checker's percentile test cannot see a narrow groove."
+ ],
+ "judged_hash": "cf332584207a6c4605466af6cebf5149c98ec3b37146a441b29742fd0459577c",
+ "confidence": "med"
+}

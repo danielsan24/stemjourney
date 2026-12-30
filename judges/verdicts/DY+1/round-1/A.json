@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "DY+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check were run. cad/out/launcher and former exist as .stl and .3mf; both watertight, one body, ok=True, no bridges, no overhang islands. Own trimesh check: .3mf and .stl volumes agree (49.39 and 13.26 cm3); the only area steeper than 45 deg overhang is 0.36 mm2 at the mouth of a hole (z 100.1).",
+  "Viewed as images: cad/out/preview/launcher.png (foot flat on the bed, three webs tied by a cross wall, three slanted hole bodies) and cad/out/preview/former.png (rod on a 30 mm knob). Orientations match print_notes.md, table.",
+  "A5.3: launcher 75 x 90 x 131.05 mm, former 30 x 30 x 122 mm, inside 170 mm. Volume model 54.1 g / 1.67 h; print_notes.md 'Estimates' states a slicer estimate of 53.2 g / 2.67 h (quoted, not re-sliced by this judge). Light tier, so no shrink pass is needed.",
+  "Walls: 1.6 mm round the bores (WALL_MIN), webs and cross wall 2.4 mm, foot 3.0 mm; check_mesh p05 1.62 mm. The low readings (p01 0.55, min 0.09 mm) are explained in print_notes.md 'Mesh checks' as sharp edges of slanted faces and marks.",
+  "A5.2: fits are named parameters in experiments/DY-1/cad/dy_1.py, imported by dy_plus_1.py: HOLE_D 7.4 for a straw of at most 7.0 mm (+0.4, +0.25 at -0.15), FORMER_D 7.5 (+0.5, +0.35 at -0.15). Both in the free class at nominal. Adjustment: tape round a thin straw, swap a fat one, roll the tube looser. print_notes.md 'Fits' and assembly_checks.json agree.",
+  "A5.2, gap: neither cad/print_notes.md nor spec.md mentions the Week 1 fit-gauge coupon, although its straw ladder (print/fit_coupon/print_notes.md, 4.5 to 9.0 mm) measures the straw this card depends on. Counted as minor polish: a direct test fit of a straw in each hole is asked for in 'After printing' and the bore has 0.4 mm of room.",
+  "Question 3: print_notes.md 'Printer compatibility' names the stock PLA profile for all five printers, matching print/compatibility.md. It says sliced on A1, P2S and A1 mini, not on CORE One+ and K3, and that nothing has been printed.",
+  "Question 4: A1 mini native fit, one plate (cad/out/bed_180mm/plate_1.3mf, plates.json), no brim, tightest margin 45 mm per side, tallest part 131 mm. The rubric calls the folder a1mini; the build now names it bed_180mm.",
+  "A5.4 does not apply: no LW-PLA."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+1/cad/print_notes.md, section 'Fits (rule 25)', after the table: add 'If you have the Week 1 fit-gauge coupon (print/fit_coupon/), try your straw in its straw ladder first: a straw that does not go into the 7.5 mm hole is too fat for this launcher.' This is the item between this score and a 5.",
+  "experiments/DY+1/cad/print_notes.md, section 'After printing' or 'Mesh checks': say what to do if the former's thin upright rod (7.5 mm, 110 mm high) wobbles or comes loose on a machine: add the slicer's default 5 mm brim to the former; it still fits the 180 mm plate."
+ ],
+ "judged_hash": "1630fadeca82e3503fced6250d46f646dcb9f1315db1691c82bff5a5bf79be35",
+ "confidence": "high"
+}

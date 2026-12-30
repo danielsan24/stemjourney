@@ -1,0 +1,38 @@
+{
+ "judge": "Q",
+ "item": "MA+4",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed part renders: experiments/MA+4/cad/out/preview/long_stick.png (one notch on one edge, two on the other), experiments/MA+4/cad/out/preview/cross_stick.png (round, bevelled ends, two ring marks), experiments/MA+4/cad/out/preview/deck.png (lip side; the ring side is not in the preview, checked in cad/ma_plus_4.py deck()).",
+  "Viewed dist/preview/MA+4/page-1.png to dist/preview/MA+4/page-6.png, and enlarged crops of pages 1, 2, 4, 5 and 6 to settle details.",
+  "Q5.1 met: dist/preview/MA+4/page-1.png 'What you need' shows 6 long sticks, 3 cross sticks and 1 deck, matching spec.md section 8 and parts.json. Notches, ring marks, lip and rings match the three renders. The step chips on dist/preview/MA+4/page-4.png add up to 3 cross sticks and 2+1+1+2 = 6 long sticks; dist/preview/MA+4/page-5.png step 6 adds 1 deck.",
+  "Weave correct where visible: dist/preview/MA+4/page-1.png hero, dist/preview/MA+4/page-4.png steps 3 and 5 and dist/preview/MA+4/page-5.png steps 6 and 7 show the level pair over the left and right cross sticks and under the middle one, and the outer pairs under their own cross stick and over the middle one, as in bridge() and stage(). Step order is feasible (assembly_checks.json: no part overlap; the middle stick slides out).",
+  "Q5.3 not met, dist/preview/MA+4/page-4.png step 2 against experiments/MA+4/cad/out/preview/cross_stick.png: the caption says to lift the left cross stick by both ends, but the far hand is drawn gripping the end of the far level LONG stick; the far end of the cross stick is not visible. The near hand is drawn over the place where the new long stick passes under the left cross stick, and looks as if it pinches the long stick. The 'under' dot lies beside the hand, with the crossing itself partly hidden.",
+  "Same fault, dist/preview/MA+4/page-4.png step 4: the near hand covers the near end of the right cross stick and the under-crossing; the 'under' dot sits at the edge of the fingers. The far hand covers the upper part of the far new stick, so the second of the '2 x long stick' is hard to find.",
+  "These are the two steps on which the weave depends, and the card is also for ages 6-8, where the picture must carry the step alone. Steps 3 and 5 and the captions let a grown-up recover the right state, and no part is false or missing: hence 3 (Q3.1, conservative reading), not 1.",
+  "dist/preview/MA+4/page-2.png: test fit matches the notch; the build-alone picture shows the under and over crossings clearly; the top view shows 6 long and 3 cross sticks. dist/preview/MA+4/page-3.png and dist/preview/MA+4/page-5.png step 9: hands at the two top crossings, middle cross stick free to slide towards the child, feasible.",
+  "dist/preview/MA+4/page-6.png: flat pile (eight sticks), side view with 'presses down' and 'holds up' at the right cross sticks, and the 9-12 picture all match the CAD poses."
+ ],
+ "blocking_fixes": [
+  "content/MA+4/illustrations/make_figs.py step2() -> step-2.svg, page 4 step 2: redraw so that both hands visibly grip the two ends of the left CROSS stick. Use a viewpoint in which its far end shows beyond the far level stick (for example a higher elevation), and put the far hand on that end, not on the long stick. Move or turn the near hand outward so that it touches only the tip of the cross stick and the place where the new long stick passes under it is uncovered; put the 'under' dot on that crossing.",
+  "content/MA+4/illustrations/make_figs.py step4() -> step-4.svg, page 4 step 4: the same for the right cross stick: hands only on its two tips, the under-crossing of the near new stick uncovered with the 'under' dot on it, and the far new stick visible enough that both of the '2 x long stick' can be counted."
+ ],
+ "non_blocking": [
+  "Page 4 step 4: the top face of the near right long stick is so narrow that its outlines merge into a solid black band; a slightly different viewpoint would show it in yellow.",
+  "Page 4 step 2: no child's hand is shown; only the arrow says that someone else pushes the stick in. A green-cuffed hand at the outer end would show who does what.",
+  "Page 6 answer.svg: the 8 cm and 2 cm bars stand at the near foot, so in this view they end visibly below the highest stick; a thin level line from the bar to the top would make clear what is measured.",
+  "Page 4 step 1: 'on their flat sides' is not visible in any picture; a small end view of the cross stick would show the flat.",
+  "experiments/MA+4/cad/out/preview/deck.png shows only the lip side; a second view of the ring side would let the page be compared directly."
+ ],
+ "judged_hash": "cf332584207a6c4605466af6cebf5149c98ec3b37146a441b29742fd0459577c",
+ "pages_viewed": [
+  "dist/preview/MA+4/page-1.png",
+  "dist/preview/MA+4/page-2.png",
+  "dist/preview/MA+4/page-3.png",
+  "dist/preview/MA+4/page-4.png",
+  "dist/preview/MA+4/page-5.png",
+  "dist/preview/MA+4/page-6.png"
+ ],
+ "confidence": "high"
+}

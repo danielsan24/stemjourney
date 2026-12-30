@@ -1,0 +1,29 @@
+{
+ "judge": "A",
+ "item": "DY+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run for this verdict: wheel 56.0 x 56.0 x 78.7 mm and stand 80.2 x 60.0 x 24.5 mm, both ok=True, no problems. check_mesh.json: watertight, 1 body, overhang area 0, longest flat span 12.0 mm, wall p05 1.2 mm (wheel) and 2.4 mm (stand). Both .stl and .3mf exist; I loaded both .3mf files: watertight, one body, same size.",
+  "Totals: 36.3 g / 1.17 h (volume model), 33.7 g / 1.87 h (release/slicer.json, quoted in print_notes.md 'Estimates' and spec section 7). Light tier, so no shrink pass is due.",
+  "Sampled wall thickness on wheel.stl: no parallel wall under 1.15 mm. The 0.6 mm minimum in check_mesh.json is therefore not a thin wall found by this sample. Ring and ribs 1.6 mm, drum tube 1.8 mm (dy_plus_4.py RING_T, RIB_T, TUBE_R/BORE_D). Slot walls 1.2 mm, with the reason in print_notes.md 'Mesh checks'.",
+  "Fits: all are named parameters in dy_plus_4.py (BORE_D, SLOT_T, SLOT_W, GRIP_GAP, FORK_GAP, FORK_PLAY, POCKET_W). print_notes.md 'Fits' gives class, clearance at -0.15 and +0.15 and an adjustment for each. assembly_checks() asserts that clearances stay positive at -0.15 and that the pose is free for skewers of 3, 3.5 and 4 mm and lengths of 118 to 122 mm; smallest wheel-to-stand gap 0.67 mm.",
+  "Card grip (assembly_checks.json): 0.40 mm card 0.41 to 1.22 N, 0.60 mm card 3.21 to 5.97 N, 0.25 mm card only 0.0 to 0.2 N. The notes give tape round the tongue as the adjustment and a test fit after printing.",
+  "The fit coupon is referenced; print_notes.md says plainly that it has no skewer or card ladder and that both are tested in the printed wheel.",
+  "Viewed cross-sections I cut from wheel.stl and stand.stl, and the images cad/out/preview/wheel.png and cad/out/preview/stand.png. In each flat slot two corner wedges have a level underside 2.0 mm wide at z = 2.2 mm, held along the side wall and at the inner end but free along the other long side. In each slanted slot one wedge has a level step of 0.8 mm at z = 13.5 mm. check_mesh.json lists them as 'bridges' (8 x 2.0 mm, 4 x 0.8 mm), within the 20 mm cap; print_notes.md mentions only the 12.0 mm roof and the 44.4 to 44.6 degree slopes. They are small, but they set the card gap.",
+  "BORE_D 4.4 on the thickest skewer (4.0) is +0.40: in the rotating class, but without the extra +0.15 for a bought object. It is 0.9 on the nominal 3.5 mm skewer and still 0.25 on a 4 mm skewer at -0.15, so the wheel stays free; the notes do not explain this choice.",
+  "Printers: print/compatibility.md gives a bed and a stock PLA profile for all four target printers and the A1 mini; print_notes.md names each profile. It says sliced without a warning for A1, P2S and A1 mini, and that CORE One+ and K3 were not sliced. I did not re-run the slicer.",
+  "A1 mini: native fit, one plate, cad/out/bed_180mm/plate_1.3mf and plates.json (stand and wheel side by side, no brim, 6 mm gap). This is the current folder name for a1mini plates (tools/a1mini.py).",
+  "No LW-PLA part: A5.4 does not apply. No part has been printed; the notes say so."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+4/cad/print_notes.md, 'Mesh checks': name the level undersides of the grip wedges (eight of 2.0 mm at z 2.2 mm in the flat slots, four of 0.8 mm at z 13.5 mm in the slanted slots), and say they may sag a little and that the test fit of a blade in a flat slot checks them. Or, in experiments/DY+4/cad/dy_plus_4.py slot_outline(lying=True), slope the wedge underside from the side wall at 45 degrees or move the wedges to the slot floor.",
+  "experiments/DY+4/cad/print_notes.md, 'Fits', row 'wheel on the skewer': say why the extra +0.15 mm for a bought object is not added on a 4 mm skewer, or set BORE_D to 4.55 in dy_plus_4.py (and bore_mm in model.py) and rebuild.",
+  "experiments/DY+4/cad/print_notes.md, 'Fits', row 'card tongue in a slot, grip': write the figures in the table (0.25 mm card 0.0 to 0.2 N; 0.40 mm 0.4 to 1.2 N; 0.60 mm 3.2 to 6.0 N) and say that card near 0.25 mm needs the tape, not only 'may slip'.",
+  "experiments/DY+4/cad/print_notes.md, 'Mesh checks', walls: add the 1.4 mm front plate (PLATE_T), which is not listed.",
+  "print/a1mini.md, fit rows 'DY+4': they still describe the old design (bottle-top yoke, 20 mm drum, bucket); replace them with the wheel and the stand."
+ ],
+ "judged_hash": "fc364510a1bc6828796a438dacee14706c48c7df79a57491aba102c7038db576",
+ "confidence": "med"
+}

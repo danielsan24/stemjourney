@@ -9,104 +9,122 @@ branches_from: MA-1
 row: R10
 bands: [9-12]
 difficulty: 2
-session_minutes: {9-12: 50}
-print_hours: 1.3
-filament_grams: 39
-mass_model: corrected
+session_minutes: {9-12: 40}
+print_hours: 1.7
+filament_grams: 40
 source_candidates: [CAND-143]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# MA+5 — The Oval-Drawing Machine
+# MA+5: The Oval-Drawing Machine (activity card)
 
-## 1. Concept
-When the two ends of a rod slide along two crossed straight grooves, a pen fixed on the rod beyond them draws an ellipse, while a pen at the rod's middle draws a circle.
-- **6–8:** not a target band (see §2).
-- **9–12:** Slider A runs in the left–right groove and slider B in the up–down groove, a fixed distance apart. A pen on the rod draws an ellipse whose half-width equals the pen's distance to B and whose half-height equals its distance to A; the midpoint between the sliders is always the same distance from the crossing point, so it draws a circle of radius half the slider spacing (the "sliding ladder").
+An activity card (`design/CARD_TEMPLATE.md`), English only. The words to print are in `contract.json`.
 
-Science note (judge M): this is geometry, not a force effect. The statements are exact for the ideal mechanism; printed slack (about 0.4 mm) makes the drawn curve slightly thick, not a different shape. The text calls the curve an "ellipse (a stretched circle)", not an "egg" (an egg is not symmetric).
+## 1. What the card does
+Two sliders run in two crossed grooves. They carry an arm with a pencil, and the pencil draws an oval round the machine, in one line on one sheet of paper. Then slider A goes into another hole of the arm, 2 cm nearer to the pencil, and the child draws again.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+- **Question:** Slider A moves nearer to the pencil. How will the oval change?
+- **One thing changes:** the hole for slider A, 1 or 3. Slider B and the pencil stay where they are on the arm.
+- **Answer:** only the height changes, from about 18 cm to about 14 cm. Both ovals are about 24 cm wide: they touch at the left and at the right.
+- **Idea:** when the pencil is at the top, slider A is exactly in the middle of the cross, so half the height is the distance from peg A to the pencil. At the far left and right slider B is in the middle, so half the width is the distance from peg B to the pencil.
+- **Honest wording:** this is geometry, not a force. The oval is an ellipse, not an egg. "Height" means up and down on the paper.
+
+## 2. The numbers
+Model: `model.py`, results `expected.md`. All are **model estimates, not bench-tested**.
+
+| slider A in | peg A to pencil | peg B to pencil | oval, width × height | read by a child, 9 of 10 homes (height) |
+|---|---|---|---|---|
+| hole 1 | 9 cm | 12.2 cm | 244 × 180 mm | 176 to 184 mm |
+| hole 3 | 7 cm | 12.2 cm | 244 × 140 mm | 136 to 144 mm |
+| hole 2 (go further) | 8 cm | 12.2 cm | 244 × 160 mm | 156 to 164 mm |
+
+The change of 40 mm is 14 times a child's reading error. The two widths read within about 6 mm of each other.
+
+**2000 simulated homes** (print size, play, pencil, a cross laid crooked or beside the folds, creeping tape, rubbing, a hand that pushes askew, the ruler, all varied at once). "Seen" = the arm turns, the widths read within 10 mm, the second oval reads at least 25 mm lower:
+
+| arrangement | seen in |
+|---|---|
+| **chosen: slider A from hole 1 to hole 3, one bore for every ordinary pencil** | 99 % |
+| the same, with a paper sleeve round the pencil | 100 % |
+| the pencil moves along the arm instead of slider A | 0 % (both sizes shrink) |
+| prepared spec, 30 mm spacing: the arm gets round at all | 26 % (the sliders touch) |
+
+The model does not know a child's hands. The least certain part is keeping the pencil upright all the way round.
+
+## 3. Ages
+9 to 12, as in the selection record, about 40 min. A younger sibling can push the pencil round with help.
+**Go further:** measure on the arm from the middle of hole 2 to the middle of the pencil's hole (8 cm). How high will that oval be? Double it, then draw it on the second sheet: about 16 cm high. What would the machine need for a circle? (Both pegs in the same place.)
+
+## 4. Reuse of other parts: none
+The prepared spec took the pencil sizes of MA-1. Checked against `experiments/MA-1/cad/ma_1.py`, lines 46 to 49: the bores are 7.7, 8.2 and 8.7 mm, not 7.6, 8.1 and 8.6, for pencils of 7.0 to 8.5 mm. Only the 8.7 mm bore is used, so the family does not choose a size.
+
+## 5. Steps (pages 4-5)
+1. **Paper:** fold a sheet in half left to right, then bottom to top. Open it, long side towards you. Tape its corners to the table.
+2. **Cross** in the middle, letters A left and right, a fold in each of the four notches. Tape its four thin corners to the paper, strips 4 cm long.
+3. **Sliders**, pegs up: one in groove B, in the middle; one in groove A, its peg about 3 cm further right (32 mm in the CAD).
+4. **Pencil holder** on the fold at the right, slanted corners away from the cross. **Arm**, letters up, over the holder, then hole B and hole 1 onto the pegs.
+5. **First oval:** pencil in, point down. Hold it upright just above the holder, fingertips on the tube. Push slowly round, once. Stop and change hands at any time.
+6. **Guess:** slider A goes 2 cm nearer to the pencil. How will the oval change?
+7. **Pencil out, arm straight up and off.** Slide slider A 2 cm outwards. Arm on again, hole 3 on its peg.
+8. **Second oval**, in another colour if there is one.
+9. **Measure:** pencil out, machine off, tape off slowly. Measure both ovals along the folds, width and height, and write down four numbers.
+
+**It comes apart again:** everything lifts straight up; nothing clicks.
+
+## 6. If it doesn't work
+| sign | cause | do |
 |---|---|---|
-| child's role | not a target band. A younger sibling may push the arm round slowly while the older child holds the groove cross, and pick "circle / oval / square" pictures | assembles sliders, arm and pen; draws ellipses from four pen holes; measures half-width and half-height; predicts and tests the midpoint hole |
-| reading | — | reads alone |
-| steps the child does | — | slide A and B into the grooves; drop the arm onto the pegs (A in hole "30"); clip the pencil collar into pen hole "60"; tape the four card squares on the quadrants and a paper square on each; push the arm round once; measure; repeat with holes 40 and 50; then the midpoint hole "15"; table: pen hole · distance to A · distance to B · measured half-height · measured half-width |
-| prediction form | — | sentence + reason: "The pen in hole 60 will draw a __, about __ mm wide, because…"; then "The middle hole will draw a __" |
-| why-it-works | — | Claim–Evidence–Reasoning from the table: the half-width always matches the distance to B, the half-height the distance to A |
-
-## 3. Pedagogical devices used
-- **POE:** Prediction Moment (shape and size), Try It (draw and measure), Why It Works. Introduced in MS-1.
-- **CER (9–12):** from the measurement table. Introduced in MC-1.
-- **Productive failure:** most children predict the midpoint will draw "a smaller oval" or "a straight line"; it draws a circle. The prediction is compared in the Story Return.
-- **Dialogic prompts:** "Where is slider A when the pen is at the top?", "Which distance matches the width?", "What would happen if the sliders were further apart?"
-- **Guided discovery:** the first ellipse is fully pictured; finding which distance gives which size is left to the table (fading, late Arc 1).
-- **Trail of discovery stamps:** MS-1.
-
-## 4. Builds on
-- **Earlier episodes:** MA-1 (branch station): following the path of a moving point (the bobbing centre of the rounded triangle drew a wave on card); MC-1: holes on an arm at known distances (crank holes); MS-1: estimate then measure.
-- **Prerequisites for an optional entry:** MA-1 done. Needed from it: the idea that a point on a moving part draws a path, and the pencil hub-insert size the family chose (S/M/L 7.6 / 8.1 / 8.6 mm), reused here for the pencil collar. Recap in the booklet: "In the rollers episode, the wheel's middle drew a wave. Today a point on a sliding rod draws a shape."
-- **Parts made here for later:** none.
-
-## 5. Episode premise
-The neighbour who paints the shop signs on Spindle Street has lost her oval stencil, and the new nameplate for the building needs a neat oval border. Freehand ovals come out lopsided. In the Hum Room the children build a machine with two crossed grooves that draws the oval for them. Full premise: `content/MA+5/premise.md`.
-
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** with A at hole 30 (slider spacing 30 mm): pen hole 40 → ellipse about 80 × 20 mm; hole 50 → about 100 × 40 mm; hole 60 → about 120 × 60 mm (whole width 2 × distance to B, whole height 2 × distance to A). The midpoint hole 15 draws a circle about 30 mm across. Moving A to hole 45 makes the ellipses less flat.
-- **Designed expected failure (productive failure):** the midpoint. Children predict an oval or a line; it draws a circle every time.
-
-| symptom | cause | recovery |
-|---|---|---|
-| Arm jams at one point of the turn | A slider reaching the end of its groove (pen hole too far for the chosen spacing) or a slider rubbing | Use the holes marked for this spacing (labels on the arm); add one turn of tape to the slider sides only if it rattles, never if it rubs |
-| Drawn curve is wobbly or doubled | Pencil loose in its collar, or pressing too hard so the arm lifts | Swap to the collar size that matches the pencil (S/M/L) or add a tape shim; let the pencil's own weight draw |
-| Pencil skips at the grooves | Card and paper squares don't reach the groove edges | Tape the squares right up to the groove lips; the gap is only 8 mm, so the curve can be joined by eye |
-| Sliders slide out of a groove end | Grooves are open at the ends for assembly | Only lift the arm off after the drawing; while the arm is on, it keeps each slider at least 15 mm from the groove end (most travel 45 + 15 mm of a 75 mm half-groove) |
-| Measured sizes are 2–3 mm off | Measuring to the outside of a thick line | Measure to the middle of the line; repeat once |
+| the arm will not go down over the pencil holder | holder the wrong way round | slanted corners away from the cross |
+| the arm will not drop onto the pegs | a slider sits beside its hole | do not press: lift the arm off, move the slider a little, lower the arm again |
+| the arm sticks | a string in a groove | do not force it: pencil out, arm off; pick out strings; run a slider along each groove |
+| the pencil runs off the paper | paper or cross turned | long side and groove A lie left to right; hole B on the slider in groove B |
+| the cross moves, or the line misses its start by more than half a centimetre | tape loose | back on the folds, tape down again, draw once more |
+| the line is faint or has gaps | the pencil does not slide down | press it down a little as you go |
+| the line wobbles | thin pencil | paper sleeve: tear off a strip 4 cm wide and roll it round the pencil, just above its sharpened part, until it only just slides |
+| the pencil holder tips | pushed too high up | pencil upright, fingertips on the tube |
+| the pencil does not go in | too thick | take an ordinary pencil |
 
 ## 7. Time
-- **Printing:** ≈ 1.3 h, 39 g on the corrected mass model (Q-009); the pre-Q-009 plan (62 g, 3.3 h) re-estimates to 77.5 g, 4.03 h. Re-planned in the shrink pass (§8). Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - groove cross (×1): two crossed 150 × 19.2 × 5.6 rails with the dovetail grooves, four 3 mm diagonal ribs to corner pads; volume ≈ 24.6 cm³, area ≈ 221 cm² → 24.8 g, 0.69 h
-  - arm (×1): 84 × 18 × 4 with 5 pen holes and 3 peg holes; volume ≈ 3.4 cm³ → 4.2 g, 0.12 h
-  - sliders (×2): 30 mm dovetail runners with a 6 mm snap peg → 2 × 2.5 g = 5.0 g, 0.14 h
-  - pencil collar (×1): Ø 20 flange, Ø 14 tube 32 mm tall, 12 mm snap spigot; volume ≈ 3.6 cm³ → 4.4 g, 0.12 h
-  - one plate 0.15 h. Total 38.4 g, 1.23 h (rounded to 39 g, 1.3 h); walls ≥ 1.6 mm on the rails and groove flanks.
-- **Family session:** 9–12: 50 min (≤ 60).
-- **Adult prep:** 10 min: check sliders run freely, cut four 66 × 66 mm squares of thin card (cereal box) and four 66 × 66 mm paper squares, sharpen one pencil.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm it when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+- **Printing:** 1 plate, about 1.7 h, about 40 g (slicer estimate: 39.5 g, 1.71 h; `release/slicer.json`; sliced, not printed).
+- **Grown-up before:** about 10 min, with one build the day before. **Session:** 40 min. **Clearing up:** 5 min.
 
-## 8. Bill of materials
-**Printed parts**
+## 8. What you need
+| printed part | size (mm) | what it does |
+|---|---|---|
+| cross ×1 | 120 × 120 × 8 | two crossed grooves marked A and B; four thin corners for the tape |
+| slider ×2 | 31 × 8 × 16 | block with a peg; both are the same |
+| arm ×1 | 147 × 22 × 4 | holes B, 1, 2, 3 and one for the pencil holder |
+| pencil holder ×1 (file `holder`) | 20 × 31 × 44 | stands on the paper and keeps the pencil upright |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Groove cross | two crossed rails with dovetail grooves (8 mm wide at the top, 4 mm deep, 45° flanks); four diagonal ribs to corner pads (tape the pads to the table); rails, ribs and pads are flush on top, so four card squares taped on make the drawing floor | 150 × 150 × 5.6 | PLA (load-bearing) | groove width +0.40 sliding fit; tape on the slider sides is the adjustable feature |
-| Sliders ×2 | dovetail runners with an integral 6 mm snap peg | 30 × 12 × 14 | PLA | — |
-| Arm | flat bar with labelled holes: peg holes B at 0 and A at 30 or 45; 12 mm pen holes 15 (middle), 40, 50, 60, 70 | 84 × 18 × 4 | PLA | peg holes 6.45 (free rotation) |
-| Pencil collar | snaps into any pen hole and holds a pencil upright; the Ø 20 flange clears the peg heads when it sits in the middle hole 15 | Ø 20 × 32 | PLA | S/M/L bore for the family's pencil: 7.6 / 8.1 / 8.6 mm (same as MA-1 hub inserts); slot + tape shim as the adjustable feature |
+**Needed, from home:** 2 sheets of paper, A4 or Letter; 1 ordinary pencil, 10 to 18 cm long, sharpened (7.0 to 8.5 mm across: a thick one does not fit); sticky tape; a ruler of 30 cm; a firm, flat table with 60 x 60 cm free.
+**Nice to have:** a coloured pencil as thick as an ordinary one, for the second oval.
+**Bought:** nothing.
 
-Episode total: **≈ 39 g, ≈ 1.3 h** (corrected-model plan, not yet confirmed by CAD).
+A1 mini: native fit.
 
-- **Shrink pass:** 77.5 g, 4.03 h → 39 g, 1.3 h (target met). Tried and kept: the 150 × 150 × 10 lattice plate → a 5.6 mm groove cross with diagonal ribs, the drawing floor made of four card squares taped on top; the gates dropped (with the arm on, the sliders cannot reach the groove ends, and they are 30 mm long, not small parts); the arm 150 → 84 mm (the last hole is 70). Design fixes from the fresh look: a Ø 30 collar in the middle hole 15 would have hit the peg heads at 0 and 30, so the flange is now Ø 20 and the collar 32 mm tall (still ≥ 30 mm); a 14 mm arm could not hold the collar's 12 mm pen holes, so it is 18 mm wide. Tried and rejected: drawing on paper under a thin cross (the 20 mm rails would hide the ends of each oval, where the half-width is measured; the 8 mm grooves hide almost nothing).
+## 9. Safety
+In full in `contract.json`, `required_lines`.
+- **Designed out:** no paper cutting; no water, magnet, heat, spinning or launched part. The arm is moved only by hand, with about 1 N. No loose part is under 30 mm.
+- **Eyes and point:** the pencil stands upright, so nobody bends their face over it. Point down; the pencil comes out before anyone touches arm or sliders. The grown-up sharpens it beforehand and puts the sharpener away.
+- **Pinch:** arm, sliders and cross can pinch a finger. One hand on the pencil and the tube, the other hand and long hair away, slowly.
+- **Broken parts:** a snapped peg is a small part, about 8 mm long: into the bin at once. Nobody leans on the arm.
+- **Small children:** sliders, other parts and broken bits out of reach of children under 3.
 
-**Home kit:** paper ×1 sheet (four 66 × 66 mm squares), thin card (four 66 × 66 mm squares, cereal box), tape, pencil ×1, ruler ×1, pencil and paper for the table.
-
-**Top-up:** none.
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** none of the listed hazards. Printing adult-only, ventilated; children away from the printer.
-- **Rule 18 (magnets):** none. **Rule 19 (batteries):** none. **Rule 20 (pressure):** none.
-- **Rule 21 (small parts, tools, moving parts):** every part is ≥ 30 mm, and the sliders stay in the grooves while the arm is on. Hand-moved only, slowly; a finger can be pinched between arm and plate at the crossing: push the arm by its end. The pencil point faces down, away from faces; the adult sharpens it. Paper squares are cut by the adult (or by the child with child-safe scissors, adult present).
-- **Water, launched parts:** none.
-- **Rule 22 (Grown-up check):** hazards: pinch at the crossing; pencil point; small-part caution for under-3s (keep the sliders and collar in the bag). Adult: cuts paper, checks free running, asks "which distance matches the width?". Child: assembles, draws, measures, explains. Clean-up: lift off the arm, slide out the sliders, store all 5 parts in a bag.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Matematica (spazio e figure): "riconoscere, denominare e descrivere figure geometriche", "utilizzare strumenti per il disegno geometrico (riga, compasso…)"; misurare lunghezze. Tecnologia: usare e descrivere semplici meccanismi.
-- **NGSS:** developing and using models (a mechanism as a model of a shape); using mathematics (half-width = distance); analysing and interpreting data (table); constructing explanations (CER).
+## 10. Curriculum
+- NGSS practices: developing and using models; using mathematics; analysing data. Indicazioni Nazionali: Matematica (describe and draw figures, measure lengths), Tecnologia (use and describe a simple mechanism).
 
 ## 11. Licence provenance
-- CAND-143 (seed SEED-143): "Educational Gear Examples 3 – lantern" collection, multiple-trammel mechanism, https://www.printables.com/model/1451958-educational-gear-examples-3-lantern — licence not verified in the research (seed source); treated as not allowed.
-- The trammel (ellipsograph) is a classical geometric construction, public knowledge.
-- **Redesign from concept: no geometry, text or images copied.** Groove cross, sliders, arm and collar are original; this is a single trammel, not the source's multiple-trammel gear.
+CAND-143 (SEED-143): "Multiple-Trammel Gear Mechanism", title only, no source page (`research/candidates.jsonl`); no licence known, so treated as not allowed. The trammel is a classical geometric construction, public knowledge. Redesign from concept: no geometry, text or picture copied; no outside number was used for the CAD.
+
+## 12. Needs a human
+No part has been printed. Still to try on a bench: a full turn by a child of 9, the holder flat on the paper, the tape through two ovals, the wobble of a thin pencil and the paper sleeve. The grown-up's trial the day before is the check in each home.
+
+## 13. Changes from the prepared spec
+- **The machine now draws round itself on one sheet.** Before, the oval crossed the grooves on four paper squares taped to four card squares, all cut by hand. No gap in the line now, and nothing to cut.
+- **The 30 mm spacing is gone** (the sliders hit each other) and so are the overlapping pen holes. The pencil has one place; slider A has three, 10 mm apart.
+- **New question:** slider A nearer to the pencil, instead of four pen holes and a circle at the midpoint. One change, one clear answer. The circle is now a thinking question.
+- **Sliders are plain blocks that drop in from above**, not dovetails pushed in from the ends: no overhang, no snap.
+- **The pencil holder stands on the paper**, so the long arm lies level. It fits the arm one way only.
+- **One pencil bore, not S, M and L.**
+- **Print:** 39 g and 1.3 h planned, now 40 g and 1.7 h (slicer). The story sections went out.

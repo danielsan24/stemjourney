@@ -1,5 +1,7 @@
 # MC+5 — The Floating Tower · premise
 
+> **Superseded.** This early story premise describes an older design (pins, block loads, a street sculpture). The episode is now an activity card without a story: two equal frames, four strings in slits, and one question, what the top does without the string at the dot. `story.md` and `experiments/MC+5/spec.md` are the source. Nothing below is on the card.
+
 **Arc 1, The Hum Room · optional side-quest off MC-1 (Gear Teeth Count) · bands 6–8 and 9–12 · difficulty 2**
 
 **Hook.** A new sculpture has appeared on the corner of Spindle Street: a top block hangs above a bottom block, with only four thin wires in between. Teo walks round it three times. "There's a glass stick inside. There must be." Pia wants to build one, with "a few extra strings, just in case". Mira wants to know which wire does the holding. Ines asks: "What could a string do that a stick can't?"

@@ -1,0 +1,24 @@
+{
+ "judge": "K",
+ "item": "MA+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: all 6 pages of dist/pdf-a4/MA+5.pdf (rendered to PNG at 110 dpi) and experiments/MA+5/cad/out/preview/arm.png, cross.png, holder.png, slider.png. The booklet and CAD output already present were used, not rebuilt: a file-time check found no episode source, template or style file newer than the PDF.",
+  "K5.1: the effect is 40 mm of height against 2.8 mm of reading noise (expected.md: ratio 14.1, 'clear'); both widths stay 244 mm. Page 5 step 10 shows where to measure and gives a four-number table; page 6 states success: about 18 cm, then about 14 cm, both about 24 cm wide, touching left and right. Page 2 gives the adult the first oval's size. These are model estimates, not bench-tested.",
+  "K5.2, fits: assembly_checks.json gives play of 0.25 / 0.40 / 0.55 mm at tight / nominal / loose print for slider, pegs and holder; the 8.7 mm bore takes pencils of 7.0 to 8.5 mm. Page 2 has the test fit, 20 strokes, X-Y compensation for reprints and a paper sleeve for a thin pencil. The holder enters the arm one way only.",
+  "K5.2, sloppy build: a crooked or off-centre cross leaves the oval's size unchanged (expected.md, turn, dx, dy). The holder foot reaches 135.9 x 104.2 mm from the middle, inside A4 and Letter; the sliders keep 3.1 mm or more apart.",
+  "K5.2, recoveries: holder wrong way round, arm not on the pegs, pencil too thick, hard to keep upright (page 4); arm not on the pegs, holder tips (page 5); arm sticks, runs off the paper, cross moves or line misses its start, faint line, wobble, crack (page 6). Each has a visible sign and an action.",
+  "K5.3: 40 min session, 10 min trial the day before, 5 min clean-up; within the 60 min cap for 9-12. Two single turns by hand and four ruler readings fit it.",
+  "No hidden skill: slider places are given in words and picture (page 4 step 3, page 5 step 7), the child may stop and change hands (page 4, step 6), and the grown-up may lower the arm. The least certain point is keeping the pencil upright for a full turn (spec section 2); the card answers it with fingertips on the tube and taking turns."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+5/story.md, page 4, help lines under step 6: the recoveries for a sticking arm, a moving cross and a faint line are only on page 6, beside the answer, with no pointer. Add: 'The arm sticks? Do not force it. Pencil out, arm off. Pick strings out of the grooves.'",
+  "content/MA+5/story.md, page 6, 'The cross moves...': 'Draw again' does not say where. Add that the child draws in another colour or on the second sheet, so the spoiled line is not measured.",
+  "content/MA+5/story.md, page 6, 'go further': say that the second sheet is folded and set up as in steps 1 to 5.",
+  "content/MA+5/story.md, page 2, 'Print': print_notes.md foresees the pencil holder coming loose from the bed and advises a brim, but the card only says 'no brim'. Add: 'The pencil holder comes loose while printing? Print it alone with a brim and peel the brim off.'"
+ ],
+ "judged_hash": "35402971bfce80b0b3544d7e7fea13a7f01f3875ced85cf7b3b28d098b9ee0b2",
+ "confidence": "med"
+}

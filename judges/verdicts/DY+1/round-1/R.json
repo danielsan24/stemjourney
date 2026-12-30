@@ -1,0 +1,37 @@
+{
+ "judge": "R",
+ "item": "DY+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images, one by one: dist/preview/DY+1/page-1.png, dist/preview/DY+1/page-2.png, dist/preview/DY+1/page-3.png, dist/preview/DY+1/page-4.png, dist/preview/DY+1/page-5.png, dist/preview/DY+1/page-6.png; also greyscale copies of all six pages and a greyscale enlargement of page 4 (kept in a temporary folder).",
+  "R5.1 met: tools/check_pdf.py reports min_text_pt 11.0 and no small text; templates/booklet-card.css sets 11.5 pt for the page and the steps, 11 pt for fix lists and safety boxes; templates/booklet-a4.css margins are 14 to 16 mm. Only the page number is 9 pt.",
+  "R5.2 met in the greyscale copies: page 6 answer figure doubles colour with solid, dashed and dotted lines and labels hole 30/60/80; page 6 arrows are labelled; pages 4 and 5 mark the hole by number, ring and arrow; the colour swatches on page 4 have the part name beside them.",
+  "R5.3 met except polish: Avenir Next, left-aligned and ragged-right, line-height 1.4, dark text on plain pale ground, no italic or all-caps paragraphs. Page 5's first box is one unbroken paragraph of nine lines.",
+  "R5.4 partly met: the grown-up does all cutting; page 4 intro gives an alternative for rolling and taping (steps 1 to 4), and page 3 'Easier' gives one for lying down and for blowing.",
+  "R3.1 reached: steps 6, 11 and 12 ask a child of 6 to 8 to hold the foot with one hand and push a bent straw into a narrow hole with the other, 'it tips easily', 'never with force' (page 4 box 'Step 6, the straw'). This is a two-handed, precise-force task done three times and no easier way is printed: neither the page 4 intro nor page 3 'Easier' covers it, and page 3 gives 'moves the straw' to the child. The adult is beside the child and could reasonably step in, so this is a 3 and not a 1.",
+  "R5.5 weak spot: page 1 'Needed' lists only 'a lane outdoors, 10 m long and 3 m wide', while page 2 'Choose the place' also allows a large hall with a ceiling of at least 3 m. A family without outdoor space of its own is told on page 1 that the card is not for them, and no free public place is named. No garden, car or appliance is assumed; materials are cheap and the straws are declared.",
+  "R5.6 met as far as a card can show it: hands and heads of several skin tones (pages 2, 3, 4), ordinary participants, no family type assumed; alternatives for a child who cannot lie down or blow hard are given without comment. No comic or cast, so those criteria do not apply.",
+  "Plain English: short, literal sentences, no idioms; one unclear comparison on page 6 (see non_blocking)."
+ ],
+ "blocking_fixes": [
+  "content/DY+1/story.md, page 4 'Build it', box 'Step 6, the straw' (applies again at steps 11 and 12 on page 5): add an easier way after the existing safety words, which stay unchanged, for example 'Tricky with two hands? A grown-up holds the foot. You push the straw.' Add the matching line to page 3 'Easier': 'Can't hold and push at once? You hold the foot, or push the straw in yourself, every time the hole changes.'",
+  "content/DY+1/story.md, page 1 'What you need', 'Needed': replace 'a lane outdoors, 10 m long and 3 m wide' with wording that matches page 2, for example 'a flat, empty lane, 10 m long and 3 m wide, outdoors (a park will do) or in a large hall'; and on page 2 'Choose the place' name the free public options, for example 'such as a park' and 'such as a school or sports hall', keeping every safety condition there unchanged."
+ ],
+ "non_blocking": [
+  "content/DY+1/story.md, page 5 'Try it', first box: break the nine-line paragraph into three or four short paragraphs (lane and 'Clear!'; where people stand; face and falling rockets; breath) with no word cut, moved out of the box or made smaller.",
+  "content/DY+1/story.md, page 5, step 8 or the line above the steps: repeat the page 3 alternative where it is needed, for example 'Can't lie down? Kneel, with your face behind the holes.'",
+  "content/DY+1/story.md, page 4 intro: name the fold too, for example 'Fiddly rolling, folding or taping?', since step 4 folds a narrow tube twice.",
+  "content/DY+1/story.md, page 6, 'Its rocket flies about twice as high': say as what, for example 'about twice as high as from hole 30', for non-native readers."
+ ],
+ "judged_hash": "1630fadeca82e3503fced6250d46f646dcb9f1315db1691c82bff5a5bf79be35",
+ "pages_viewed": [
+  "dist/preview/DY+1/page-1.png",
+  "dist/preview/DY+1/page-2.png",
+  "dist/preview/DY+1/page-3.png",
+  "dist/preview/DY+1/page-4.png",
+  "dist/preview/DY+1/page-5.png",
+  "dist/preview/DY+1/page-6.png"
+ ],
+ "confidence": "med"
+}

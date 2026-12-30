@@ -1,0 +1,72 @@
+{
+ "judge": "L",
+ "item": "BI+2",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/BI+2/page-1.png to page-6.png and the part previews experiments/BI+2/cad/out/preview/windpipe.png, nut.png, handle.png (placed side by side on one sheet).",
+  "experiments/BI+2/cad/bi_plus_2.py, comment above NECK_BORE: full attribution for the only outside input, two nominal bottle-neck figures (21.74 mm, 24.20 mm): BOSL2 bottlecaps.scad, Revar Desmera and BOSL2 contributors, copyright line, BSD 2-Clause, URL, what was adapted, no code or geometry copied. Same credit in spec.md section 10 and cad/print_notes.md 'Licence'.",
+  "NOTICE.md 'Material adapted from outside sources' has the BOSL2 row with BSD 2-Clause and URL; research/url_ledger.csv rows 1146-1147 record the BOSL2 LICENSE and bottlecaps.scad as fetched and read 2026-11-27. The licence was checked through these records, not re-fetched by this judge.",
+  "spec.md section 10: CAND-316 pages (a kit publisher's lung model page and the ANU page) have no stated licence, are treated as not allowed and cited by URL only; both URLs are in url_ledger.csv (rows 437, 918). The card differs in construction as described: printed threaded windpipe, nut, tied handle, food-bag corners. The outside pages were not opened for a side-by-side comparison, as they are not inputs.",
+  "content/BI+2/illustrations/make_figs.py draws the figures from the project's CAD through tools/cadfig.py; a search of the SVGs found no embedded image, outside link or font-face; the PDF holds no raster images.",
+  "PDF text search: the only product name is 'A1 mini' on page 2, in the Print section of the Grown-up check. No brand in title, story, figures or file names. Printer and slicer names otherwise only in spec.md printing and licence sections, print_notes.md and mesh/plate check data.",
+  "No file in experiments/BI+2 or content/BI+2 mentions quarantine/.",
+  "design/STORY_BIBLE.md section 8: distinctiveness tables, all rows DISTINCT with reasons, dated provenance in 8.1. The card shows no cast member; pages 5 and 6 show a generic figure.",
+  "The parametric build123d source of all three parts is in experiments/BI+2/cad/bi_plus_2.py; print_notes.md 'Licence' states original design, Apache-2.0. LICENSE is Apache-2.0."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "NOTICE.md, BOSL2 row, first column: also name experiments/BI+2/cad/bi_plus_2.py (two neck figures), so the row lists every file that uses the figures."
+ ],
+ "judged_hash": "441b677033da6dc35603c6e46207faa9290dde360dd5c620ba419d8b728ec8df",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "Episode part checked; the repository-run-only checks were not part of this run."
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "Table checked; the card has no cast."
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "Repository-run item: LICENSE and NOTICE.md were read and meet it; no full repository audit was done."
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

@@ -101,7 +101,7 @@ Core first (in journey order inside the topic), then Optional (in order of the C
 | **AC-2** | Stretch a Note | station 16 (week 19) | – |
 | **AC-3** | The Dancing Pendulums | station 17 (week 20) | DY |
 | AC+1 | The Wave Ladder | from AC-1 | – |
-| AC+2 | Three Sizes of Whistle | from AC-1 | – |
+| AC+2 | Two Sizes of Whistle | from AC-1 | – |
 | AC+3 | The String Telephone | from AC-1 | – |
 | AC+4 | Tubes That Sing When You Blow | from AC-1 | – |
 | AC+5 | The Copycat Comb | from AC-1 | – |

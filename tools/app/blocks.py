@@ -83,6 +83,7 @@ YES_NO = r"\b(?:[Yy]es|[Ss]ì|[Oo]ui|[Ss]í|[Jj]a) / (?:no|non|nein)(?: / (?:not
 TRUE_SIZE = {("OP-2", "activity"), ("DY-5", "bom")}
 # empty elements of a booklet that are drawings of its style sheet, not places to tick
 ORNAMENT = {"poe"}
+TICK = {"tb", "tick"}          # an empty box to tick in the text
 
 
 def norm(s):
@@ -199,10 +200,12 @@ class Builder:
                 out.append("<br>")
             elif t == "i" and not (ch.text or len(ch)) and "ticks" in (el.getparent().get("class") or "") + (el.get("class") or ""):
                 out.append(f'<span data-nf="{self.field("check")}" data-nk="check"></span>')          # a box drawn by the style sheet
-            elif t in ("span", "i", "b", "em", "u") and not (ch.text or len(ch)) and not set(cls) & ({"wl", "tb"} | ORNAMENT) and not RULE.search(ch.get("style") or ""):
+            elif t == "span" and not (ch.text or len(ch) or ch.attrib):
+                pass          # a bare empty span prints nothing: it only keeps a card's bold help line from opening its paragraph
+            elif t in ("span", "i", "b", "em", "u") and not (ch.text or len(ch)) and not set(cls) & ({"wl"} | TICK | ORNAMENT) and not RULE.search(ch.get("style") or ""):
                 raise ValueError(f"{self.exp} {self.ldir} page {self.page}: an empty <{t} class={ch.get('class')!r}>: a box to tick, a line to write on, or an ornament? (tools/app/blocks.py)")
-            elif t == "span" and (set(cls) & {"wl", "tb"} or RULE.search(ch.get("style") or "")) and not (ch.text or len(ch)):
-                k = "check" if "tb" in cls else "blank"
+            elif t == "span" and (set(cls) & ({"wl"} | TICK) or RULE.search(ch.get("style") or "")) and not (ch.text or len(ch)):
+                k = "check" if set(cls) & TICK else "blank"
                 big = ' data-size="long"' if k == "blank" else ""
                 out.append(f'<span data-nf="{self.field(k)}" data-nk="{k}"{big}></span>')
             else:
@@ -612,7 +615,7 @@ class Builder:
             self.role_comic = "comic" in cls.split()
             self.on_cover = self.role == "cover"
             # every box to tick of the printed page (a sign, or drawn by the style sheet) must become a field
-            boxes = sum((x or "").count("☐") for x in sec.itertext()) + len(sec.xpath(".//span[contains(concat(' ',@class,' '),' tb ')]")) + len(sec.xpath(".//*[contains(concat(' ',@class,' '),' ticks ')]//i[not(node())]"))
+            boxes = sum((x or "").count("☐") for x in sec.itertext()) + len(sec.xpath(".//span[contains(concat(' ',@class,' '),' tb ') or contains(concat(' ',@class,' '),' tick ')]")) + len(sec.xpath(".//*[contains(concat(' ',@class,' '),' ticks ')]//i[not(node())]"))
             had = len(self.fields)
             self.style = " ".join(st.text or "" for st in sec.iter("style"))
             for st in sec.iter("style"):

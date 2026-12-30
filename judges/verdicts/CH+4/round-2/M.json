@@ -1,0 +1,19 @@
+{"judge": "M", "item": "CH+4", "round": 2, "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/CH+4/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png. Read story.md, spec.md, premise.md, expected.md, GUIDANCE.md sections 1 to 8, and the dimension lines of model.py (for the arithmetic only).",
+  "M5.1, story.md 'Why it works' and page-6.png: the mechanism is electron-pair repulsion (bonds repel; the two pairs without a bond on O push the two O-H bonds closer; the C of carbon dioxide has none, so its double bonds are opposite). Correct at this level, and it covers both molecules compared in the question.",
+  "M5.2, story.md 'Why it works': the stated cause is mechanical ('push'). 'They need room too' is a mild figure of speech, followed at once by the push, so it does not replace the mechanism.",
+  "M5.3: the band is 9-12 only; there is no separate 6-8 explanation to contradict it.",
+  "M5.4, page 2 'What to expect' and page-6.png: 'about 1 cm' is labelled a model estimate. Recomputed: 47 mm x sin(104.5 - 90 deg) = 11.8 mm; expected.md gives 6 to 18 mm in 9 of 10 simulated homes. 'If it doesn't work' covers H under the paper, letters out of line and a rocking molecule. A tetrahedral methane rests on 3 H whichever way up. All of this is modelled, not bench-tested.",
+  "M5.5: 'more than 400 million times closer' recomputed from model centre distances 47, 49 and 48 mm and bond lengths of about 0.096, 0.116 and 0.109 nm (judge's domain knowledge): 491, 422 and 442 million. Correct. 90 degrees for a flat cross and about 109 and a half for the pyramid are correct.",
+  "Pictures, page-6.png: water is bent slightly wider than the paper's corner, with the 1 cm offset on the correct side; carbon dioxide is straight; methane has 3 balls down; the science figure has two electron pairs on O, single bonds in water and double bonds in carbon dioxide. Page-4.png and page-5.png: push and pull arrows are in the right directions and the results stay hidden.",
+  "Model limits are stated on page 6: the holes were placed from measurements, the model copies the shape and does not prove it, and real atoms are not coloured balls on pegs."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+4/story.md, page 6 'Why it works', second paragraph: change 'They need room too, and push the two bonds closer: water is bent.' to 'They push too, and press the two bonds closer together: water is bent.' This removes the hint of a need and makes 'closer' unambiguous (closer to each other, not to the O).",
+  "content/CH+4/story.md, page 2 'What to expect': change 'in about 97 of 100 homes' to 'in about 97 of 100 simulated homes', so that a model figure cannot be read as a count of real homes.",
+  "content/CH+4/story.md, page 4 first line: 'everything is made of' could be 'every solid, liquid and gas is made of' (light is not made of atoms)."
+ ],
+ "judged_hash": "b3817c68b824b2cddf6d5b3fda9d6e937aba33ee1a6d2e1e6f13e277f892ff7d",
+ "confidence": "high"}

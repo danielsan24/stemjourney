@@ -1,0 +1,78 @@
+{
+ "judge": "L",
+ "item": "MA+4",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MA+4/page-1.png to page-6.png and cad/out/preview/long_stick.png, cross_stick.png, deck.png, deck_ring_side.png. No logo, brand, mascot or outside artwork.",
+  "experiments/MA+4/spec.md §11 and front matter: redesign-from-concept; CAND-119 is a kit-family title only, the over-and-under stick bridge is described as a centuries-old public idea.",
+  "experiments/MA+4/cad/ma_plus_4.py: docstring 'Original design, Apache-2.0'; every part is built from primitives with sizes read from model.py; no imported mesh.",
+  "content/MA+4/illustrations/make_figs.py draws the pictures from the project's CAD with tools/cadfig.py; the SVGs contain no embedded image or linked font, and the PDF contains no raster image.",
+  "Booklet page 2, print box: 'A1 mini' is the only product name in the card, a factual bed-size mention.",
+  "NOTICE.md 'Open point: fonts' discloses the system fonts embedded in the PDFs (Avenir Next, Arial, Menlo in this one) and says they are not relicensed.",
+  "The cited provenance rests on the project's own statement; the panel inputs give no sign against it."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+4/spec.md §11: add the licence status of CAND-119 (for example 'commercial kit, all rights reserved or not established; nothing adapted'), since NOTICE.md says each spec names its candidates with URL and licence."
+ ],
+ "judged_hash": "dfb16bf49fa9ce12488fb866f43d2b86974a26356ce3673f19456bfdbb9b4d19",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No adapted element: spec.md §11 and ma_plus_4.py docstring declare an original design."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "Nothing adapted, so no attribution line or NOTICE row is due; the A1 mini bed facts already have a NOTICE row and a ledger row."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "CAND-119 is a commercial kit-family title only; no contents or instructions were read (spec.md §11). Sizes come from the project model."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No reference to quarantine in experiments/MA+4 or content/MA+4."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Company names only in cad/print_notes.md (printer compatibility, print estimates) and check_mesh/plates source fields; booklet has only \"A1 mini\" in the print box, p2. File names are clean."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "Printer mentions are factual; no kit or book is named."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation; no reproduced panel, sheet or character on any of the 6 pages."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "STORY_BIBLE.md §8, 8.1, 8.2: table present, all rows DISTINCT, dated provenance. The card shows no character."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "Three parts, original parametric source ma_plus_4.py plus model.py beside the meshes; licence note in print_notes.md."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "Repository-run item; LICENSE is Apache-2.0 and NOTICE.md exists with third-party scope."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "No adapted asset to trace; the only outside URL (A1 mini tech specs) is in url_ledger.csv and NOTICE.md."
+  }
+ ]
+}

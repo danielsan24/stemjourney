@@ -1,0 +1,27 @@
+{
+ "judge": "K",
+ "item": "DY+4",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/pdf-a4/DY+4.pdf pages 1, 2, 3, 4, 5, 6 (rendered at 110 dpi); experiments/DY+4/cad/out/preview/wheel.png; experiments/DY+4/cad/out/preview/stand.png. Read: spec.md, expected.md, cad/print_notes.md, cad/dy_plus_4.py, parts.json, features.json, assembly_checks.json, oracle.json, check_mesh.json, design/GUIDANCE.md.",
+  "K5.2 not met, K3.1 reached. Page 5 (top) and page 6 (reminder box) say that after the lift 'the passenger comes down by itself: hands off until the wheel stands still'; spec section 13 relies on it because there is no ratchet. The card's own model says it will not. expected.md, row 'push at the start against what it must beat': 3.551 at mu 0.2, 2.68 at 0.3, 1.959 at 0.45. The inverse is a straight line in mu: about 0.10 without friction (the load) and 0.27 from friction at mu 0.3, so rubbing is almost 3 times the passenger's pull. It descends only if mu is under about 0.11; the assumed range is 0.20 to 0.45.",
+  "Direct check of the same point: load 2.2 g on a 4.4 mm arm (drum plus half the string) = about 0.09 N mm; friction 0.3 x about 32 g (wheel 20.9 g, four blades about 8 g, string and passenger) x 2.2 mm = about 0.2 N mm. Even with the lowest friction (0.2) and the heaviest passenger (3.2 g) the two are at best about equal. Estimate from the card's stated numbers, not a bench test.",
+  "Consequence for the child: after step 7 (slanted) the passenger is likely to stay up with the string wound. Step 8 (edge-on) then starts with the passenger already at the top, so 'does it rise?' cannot be read, and the picture on page 6 (edge-on, passenger at the floor) does not match. The same happens between the grown-up's trials on page 2 and between the first load tries for 9-12 on page 6. No step or 'If it doesn't work' row tells the family to unwind the string or gives a start position; the only instruction is hands off.",
+  "K5.1 met: success is defined and visible (flag reaches the drum, passenger rises, count to 30; pages 3, 5, 6). Model: slanted reaches the flag within the count in 92.9 % of simulated homes, flat 0.2 %, edge-on 0 %. The wind is assumed, not measured; with weak fanning (0.6 to 1.0 m/s) only 46.1 % lift within the count. The card supplies a trial the day before with gentle fanning, bigger strokes and a second person.",
+  "Fits tolerate variation: 4.4 mm hole over a 3 to 4 mm skewer, fork groove takes a skewer cut 118 to 122 mm, card 0.25 to 0.6 mm with tape round a loose tongue or thinner card for a tight one, blades trimmed if they touch (page 2). Stand needs tape and the card says so before the wheel goes in (page 4, step 1).",
+  "Recoveries present and usable: wheel will not turn, stand tips or slides (page 4); nothing lifts, more than one kind lifts, blade slides out, string does not wind (page 5).",
+  "K5.3 met: 25 min the day before, 5 min set-up, 35 min (6-8) or 45 min (9-12), 5 min clean-up; within the caps."
+ ],
+ "blocking_fixes": [
+  "content/DY+4/story.md, page 5 (Try it), steps 7 and 8, and the 'Stop fanning' paragraph: add a reset before every new try. Exact change: keep 'hands off until the wheel stands still' and add after it 'Passenger still up? When the wheel stands still, turn it back slowly by hand until the passenger hangs down low again and the string is off the drum.' Start steps 7 and 8 with 'Is the wheel still, and the passenger down?'.",
+  "content/DY+4/story.md, page 5 and page 6 (reminder box), and the matching sentences in experiments/DY+4/contract.json: replace the promise 'Then the passenger comes down by itself' with 'Then the passenger may come down by itself or stay up', keeping the hands-off sentence whole. Correct experiments/DY+4/spec.md section 13 ('it comes down by itself when the fanning stops') in the same way.",
+  "content/DY+4/story.md, page 5, 'If it doesn't work': add a row 'The passenger stays up after you stop? That is fine: the wheel rubs on the skewer. Wait until it stands still, then turn it back by hand until the passenger is down.' On page 6, 9-12, add 'Bring the passenger down before each try', and on page 2, 'Try it once', add the same reset between the three kinds of slot."
+ ],
+ "non_blocking": [
+  "Page 3 cuts 8 cm of tape for the flag, so it can stick out up to 4 cm. The string hangs about 17 mm in front of the table edge and the slanted blades' back edges are about 12 mm in front of it (features.json, assembly_checks.json), so near the top the flag can brush a blade or catch under the table edge. A 3 cm strip-width flag trimmed by the grown-up, or a line 'Flag catches? It is high enough: stop', would remove the doubt; the lift is already visible by then.",
+  "expected.md lists no assumption for unequal blades. One blade weighs about 2 g at about 83 mm, so a 5 % difference gives roughly the same turning effect as the passenger. A short hint on page 2 ('cut all four the same size') would help in homes with weak fanning."
+ ],
+ "judged_hash": "fc364510a1bc6828796a438dacee14706c48c7df79a57491aba102c7038db576",
+ "confidence": "med"
+}

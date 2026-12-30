@@ -1,0 +1,28 @@
+{"judge": "K", "item": "MS+5", "round": 1, "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/MS+5/page-1.png to page-6.png (the rendered dist/pdf-a4/MS+5.pdf) and experiments/MS+5/cad/out/preview/gauge.png and weight.png. Read: spec.md, expected.md, model.py (the source of expected.md, to see which tree errors it covers), cad/ms_plus_5.py, parts.json, features.json, check_mesh.json, assembly_checks.json, print_notes.md, GUIDANCE.md.",
+  "K5.1 met for the wall: pages 4 and 6 define success visibly (string on the long 45 line, nearest tape B). expected.md rates it clear: 0.09 strings of noise against gaps of 0.5 and 1 string (ratios 5.5 and 11.1), nearest tape B in 99.9 % of simulated homes. This is a model estimate; nothing has been printed or tried.",
+  "K5.2, apparatus: tolerant. No printed-to-printed fit; string hole 2.6 mm (2.45 to 2.75) for string of 1 to 2 mm, with extra knots as the adjustment; string 7 mm clear of the plate, so about 3.5 degrees of sideways lean is allowed; zero check on page 4 step 2.",
+  "K5.2 not met, ordinary variation of the tree: page 2 item 5 limits height, ground and branches but not crown shape. The pictures on pages 1, 2, 3, 5 and 6 show a wide, rounded crown. From 45 degrees the highest edge a child sees on such a crown is its near side, not the top above the trunk. My geometry for a round crown of radius R gives a height too large by about 0.41 R: 0.8 m for R = 2 m, 1.0 m for 2.5 m, 1.2 m for 3 m, before any reading error. model.py has only 'lean' of +/-0.5 m, so the 0.86 m for 9 of 10 homes and the 'within about 1 m' on page 3 do not cover it. The bias is always upwards and the child gets no sign of it.",
+  "The same bias at 60 is about 1.0 R (2 m for R = 2 m). Page 6 sends the family to the 60 row when a fence is in the way, and asks 'Do the heights agree?' in go further; with a broad crown they will not, and no line explains why.",
+  "K5.2 not met, recovery missing: page 6 states 'You stood nearest to tape B' as a fact. A child who ends nearest A or C (tape A or C laid wrongly, 45 overshot, string read while it swings) has no symptom line and no recovery on page 4 or 6. Page 4 step 5 only says to step closer; what to do past 45 appears only for the tree (page 5 step 7).",
+  "K5.2 not met, recovery hard to use: page 6 'Two people get different heights?' says measure from another side with the sun behind you. The sun rule (pages 3 and 5: the shadow must point towards the tree) allows only about one side at any one time, so this cannot be done in the same session.",
+  "K5.3 met: 20 min before, 50 min session, 5 min clearing up (spec section 7), under the 60 min cap for ages 9-12.",
+  "Other recoveries are present and visible to the child: no zero, string sticks, treetop not found, string will not hang still, eye height forgotten, no room, crack or slipped knot (pages 4 to 6).",
+  "Score 3 by K3.1: a novice can get the effect, but the tree result is sensitive to the tree chosen, and two recoveries need knowledge that is not supplied. No criterion of K1.1 is present."
+ ],
+ "blocking_fixes": [
+  "content/MS+5/story.md, page 2, Get ready item 5 'Choose the tree': add 'Best: a tree with a narrow or pointed top that you can see from far away. A wide, round tree comes out too tall.' Keep every safety line as it is.",
+  "content/MS+5/story.md, page 6, 'If it doesn't work': add a row 'The tree comes out too tall, or 45 and 60 do not agree? A wide tree hides its real top: you look at the near edge of the leaves. Use a tree with a narrow top, or the 30 row from further away.' On page 3 'What to expect', limit the 'within about 1 m' claim to a tree with a narrow top.",
+  "experiments/MS+5/model.py, ASSUMPTIONS and tree_found, then regenerate experiments/MS+5/expected.md: add crown radius as an assumption (the line of sight touches the near edge of a round crown) and report the error at 45 and 60, so that the 'about 1 m' on pages 3 and 6 rests on the trees the card allows. Update spec.md sections 2 and 6 to match.",
+  "content/MS+5/story.md, page 4, help lines under step 5 (or page 6, 'If it doesn't work'): add 'Not nearest to B? Check the tapes with the string: A half, B one, C two strings from the wall. Check 0 at the eye mark. Start behind C again. Past 45? Gauge down, one small step back.'",
+  "content/MS+5/story.md, page 6, row 'Two people get different heights?': replace 'Measure from another side, with the sun behind you. Take the middle.' with a recovery that works in the same session, for example 'Each measure once more from the same side, with the sun behind you. Take the middle. Another side: at another time of day, when your shadow points towards the tree from there.'"
+ ],
+ "non_blocking": [
+  "Page 4, 'It sticks to the gauge?': say which way to tip: the top a little towards the grown-up, the side with the numbers.",
+  "Page 4 step 2: say how close to 0 is good enough (for example, touching the 0 line), and what to do if a small offset stays: turn or retie the knot at the back.",
+  "Page 6, 'Measure from another distance. Multiply': say what is multiplied (your distance to the trunk).",
+  "Page 2 item 4: 1.2 m of measuring string is tight for a tall grown-up and a short child; add 'or stick the high tape lower if the string is too short'."
+ ],
+ "judged_hash": "5584c97ba5dcc22dc155194592a9d0720fc239dd6898b32a01b4edccb5629038",
+ "confidence": "med"}

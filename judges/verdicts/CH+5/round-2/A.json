@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "CH+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "A5.1: experiments/CH+5/cad/ch_plus_5.py (parametric build123d) rebuilt with make cad; out/tray.stl, out/tray.3mf and out/bed_180mm/plate_1.3mf each load as one watertight body of 160 x 71 x 12 mm and equal volume (33.98 cm3), so the plate matches the current part.",
+  "make cad-check: tray ok=True, no problems, no overhang islands, no bridges. My own check of the mesh: the only downward faces off the bed are the 45 degree first-layer chamfer (0.4 mm). No supports, no brim, flat floor down.",
+  "A5.3 walls: wells, floor and rim 2.0 mm; 1.2 mm floor under the 0.8 mm deep marks, not load-bearing (limit 1.2 mm). The check's wall min_mm 0.38 is a sampling effect: in my own 6000 rays the only reading under 1.2 mm was between two side faces of a cut mark (at about x 13, y -28, z 1.7), not a wall.",
+  "A5.3 caps: volume model 42.1 g / 1.33 h with the card's settings, tier light, under the 72 g / 3.6 h target, so no shrink pass is needed; longest side 160 mm is inside the 170 mm envelope.",
+  "cad/print_notes.md records layer 0.20 mm, 3 wall loops, 6 top and 6 bottom layers, orientation, grams and hours, the reason for the settings (solid floor of 10 layers, 6 under the marks) and an overnight leak test. It says plainly that nobody has printed the tray.",
+  "A5.2: one part, nothing mates and no bought object enters a bore, so there is no fit to adjust; print_notes.md 'Fits' says so and names the fit coupon as not needed. All dimensions are named parameters at the top of ch_plus_5.py.",
+  "Compatibility: the profile names in print_notes.md for A1, P2S, A1 mini, CORE One+ and K3 match print/compatibility.md. The notes report slicing for A1, P2S and A1 mini and state that Prusa and Creality were not sliced. I did not open the slicer record: it is not among my inputs.",
+  "A1 mini: native fit, 10 mm to spare per side in x; out/bed_180mm/plates.json and plate_1.svg place the tray at x 0-160, y 0-71, clear of the detection corner (the 180 mm plates are in bed_180mm, not a1mini).",
+  "A5.4 does not apply: no LW-PLA part.",
+  "Image viewed: experiments/CH+5/cad/out/preview/tray.png (three open wells, rim, letters and scale bars cut into the floor)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "print/a1mini.md, bought-object table, row CH+5: it still lists the 'Thread-holder bar' of the prepared design; replace with 'none' (shared file, not the card's own).",
+  "experiments/CH+5/cad/print_notes.md, 'Mesh checks': add one sentence that the wall min_mm 0.38 in check_mesh.json is a ray sample beside a cut mark, not a thin wall."
+ ],
+ "judged_hash": "4da3e7f8b1186dc242966f6e662b96b878edb05bb7533fb33b8ce9a762c355eb",
+ "confidence": "high"
+}

@@ -1,0 +1,28 @@
+{
+ "judge": "K",
+ "item": "PL+1",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "Images viewed: dist/preview/PL+1/page-1.png to page-6.png (rendered from dist/pdf-a4/PL+1.pdf, rebuilt with make build); experiments/PL+1/cad/out/preview/star_box.png, cap.png, star_box_thick.png. The CAD outputs already in cad/out were used; make cad was not re-run.",
+  "K5.1 met on the main path. The effect is a count (one smudge, then seven dots) and a change of star size; page 6 pictures both states and says 'The ring comes apart into seven dots!'. expected.md rates it clear (89 points of dip, 12.6 times the eye's step) and shows the change in 91 % of simulated homes, 100 % seven dots with the cap. Conditions are declared on pages 1-2 (really dark room: 'you cannot read this page'; pale ceiling; phone up to 1.3 cm). All this is a model estimate; page 3 says nobody has built it.",
+  "K5.2 good parts: the phone passes freely (GAP 20 mm, 1.0 mm free over the thickest assumed phone, bump and cap); 32 phones and their 32 mirrored versions are posed; the 'other short wall' rule and a figure are on page 2; closed holes, torn thin spots, wobble, glow, no stars with the cap and a persisting smudge each have a visible symptom and a recovery on pages 2, 4, 5 and 6.",
+  "K5.2 not met, K3.1 reached: the paper recovery changes the screen halfway through the comparison. Page 4 'You see no stars, only a glow?', page 2 'No smudge without the cap?' and 'Dark enough means', and page 6 'You already see the dots without the cap?' move the FIRST look to paper 30 cm above the box. Nothing says that the look WITH the cap must use the same paper: page 2 says the scrap and paper are 'for the first look', and page 5 says 'Look only at the ceiling' and step 6 'Look up!'. My run of model.width(): bare torch on paper at 30 cm, star about 2.1 cm, then cap on the ceiling about 5.0 cm; with the scrap, about 4.0 cm on paper, then about 5.3 cm on the ceiling, bigger in 94 % of 1000 draws. Followed as written, the stars get BIGGER with the cap, the opposite of page 6. spec.md section 3 and expected.md count these recoveries (78 % and 99 %) only with paper for both looks; the family is not told.",
+  "K5.2, second gap: some stars missing WITH the cap. expected.md: the furthest star shows with the cap in 88 % of homes; in my 3000 draws it is missing in 11 % with the cap and 1 % without it. Page 5 covers only 'No stars at all with the cap?'. Page 6 'Some stars missing or dark?' blames the phone's place, then a closed hole. Among the missing cases, centring the cap's hole alone brings the star back in about half, and paper at 30 cm in about 86 %; neither is offered. The family is sent to open a hole that was already open in the first look.",
+  "Skills: hand-over, turn-over and slide are in words and pictures (page 4 a-c), done by the grown-up; the pale-window test for the cap is a clear yes/no check (page 5). No rehearsed technique is needed by the child.",
+  "K5.3 met: 25 and 40 min are under the 45 and 60 min caps of design/GUIDANCE.md; the 10 + 10 min beforehand and 5 min clean-up are declared on pages 2-3. 9-12 step: 3-6 mm against 8-13 mm, wider by 3 mm or more in 98 % of simulated homes, so it survives a child's marking error."
+ ],
+ "blocking_fixes": [
+  "content/PL+1/story.md, page 5 step 6, after 'Look at the ring, too.': add 'Did you use the white paper for the first look? Use it again now, 30 cm above the box, between your eyes and the box. Then you can compare.'",
+  "content/PL+1/story.md, page 2 'No smudge without the cap?' and 'Dark enough means', page 4 'You see no stars, only a glow?', and page 6 'You already see the dots without the cap?': end each with 'Use the paper at the same height for both looks, without the cap and with it.'",
+  "content/PL+1/story.md, page 5, the 'No stars at all with the cap?' row: make it cover 'No stars, or some stars missing, with the cap?'. Keep the present recovery (hole back over the middle of the torch until the pale window shows) and add: 'Still missing? The grown-up holds white paper flat, 30 cm above the box, between your eyes and the box. Look for the stars there. Do the first look on the paper again too, to compare.' On page 6, limit 'Some stars missing or dark?' to the look without the cap, or point to the page 5 row for the look with it."
+ ],
+ "non_blocking": [
+  "story.md page 4 step 3: the symptom 'dots already without the cap' appears here, but its recovery is on page 6, beside the answer. Add 'Seven dots already? Grown-up: see page 2, No smudge.'",
+  "story.md page 2 test fit: the torch cannot be seen from above once the phone is under the box. Suggest a pencil mark on the sheet of paper at the phone's edge when the torch is in the middle, so the same place is found again.",
+  "story.md page 1: 'at most 1.3 cm thick with its case' could add 'camera bump not counted', as spec.md section 8 does.",
+  "A bench run is still needed (print_notes.md 'Needs a human'): torch widths, open 1.6 mm holes and both looks are assumed, not measured."
+ ],
+ "judged_hash": "81883f17c1c2afa509a52e39e5740ee031f2066bc9e081c332046e3ce58b22eb",
+ "confidence": "med"
+}

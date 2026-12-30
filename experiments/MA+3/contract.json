@@ -1,0 +1,912 @@
+{
+ "item": "MA+3",
+ "title": "Soap Film Shortcuts",
+ "station": null,
+ "concept": "A soap film pulls itself as small as it can. Between a base and a clear top it stands upright and joins the pins with the shortest roads, and those roads always meet in threes.",
+ "variable": "the number of pins: three, then four",
+ "explorers_question": "Four pins in a square. Which roads will a soap film build to join them?",
+ "answer": {
+  "statement": "Two forks joined by a short bridge: about 16 cm of road, shorter than along three sides (18 cm) and shorter than a big X (17 cm).",
+  "tokens": [
+   "(?i)\\btwo forks\\b",
+   "(?i)\\bshort bridge\\b",
+   "(?i)\\bjoined by a (short )?bridge\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bmeet in threes\\b",
+   "(?i)\\bthree films? (meet|at a time)\\b",
+   "(?i)\\bas small as (it|they) can\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "pages 4 and 5 may show the boards, the dip, the lift, the look and the child's paper with its three or four dots; never the soap films' roads, with three pins or with four, except the three guess pictures side by side with equal weight. The three-pin road is for the child to find and draw; it is explained on page 6"
+ },
+ "guesses": [
+  {
+   "guess": "A road round the outside, along the sides.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)A\\**\\s+\\**road\\**\\s+\\**round\\**\\s+\\**the\\**\\s+\\**outside,\\**\\s+\\**along\\**\\s+\\**the\\**\\s+\\**sides"
+  },
+  {
+   "guess": "A big X through the middle.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)A\\**\\s+\\**big\\**\\s+\\**X\\**\\s+\\**through\\**\\s+\\**the\\**\\s+\\**middle"
+  },
+  {
+   "guess": "Two Ys, joined in the middle.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)Two\\**\\s+\\**Ys,\\**\\s+\\**joined\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**middle"
+  }
+ ],
+ "parts": [
+  {
+   "id": "base_triangle",
+   "name": "triangle base",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "triangle base, above all the foot of each pin",
+   "reused_from": null
+  },
+  {
+   "id": "frame_triangle",
+   "name": "triangle frame",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "triangle frame",
+   "reused_from": null
+  },
+  {
+   "id": "base_square",
+   "name": "square base",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "square base, above all the foot of each pin",
+   "reused_from": null
+  },
+  {
+   "id": "frame_square",
+   "name": "square frame",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "square frame",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "washing-up bowl, plastic, flat bottom 16 to 25 cm across",
+    "qty": "1"
+   },
+   {
+    "item": "tap water, lukewarm",
+    "qty": "2 litres"
+   },
+   {
+    "item": "dish soap for washing up by hand",
+    "qty": "200 ml, and 100 ml spare for the remedies"
+   },
+   {
+    "item": "cling film",
+    "qty": "2 pieces, about 11 × 11 cm, and 2 spare ones"
+   },
+   {
+    "item": "waterproof plastic sticky tape, not paper or masking tape",
+    "qty": "about 50 cm"
+   },
+   {
+    "item": "pair of scissors (grown-up only)",
+    "qty": "1"
+   },
+   {
+    "item": "measuring jug",
+    "qty": "1"
+   },
+   {
+    "item": "towel",
+    "qty": "2: one under the bowl, one for the wet boards and spills"
+   },
+   {
+    "item": "paper",
+    "qty": "2 sheets"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "coloured pencils",
+    "why": "one colour for each dip"
+   },
+   {
+    "item": "smartphone",
+    "why": "a grown-up with dry hands takes a photo from above, well away from the bowl"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "water_l",
+   "what": "water in the mix",
+   "unit": "litres",
+   "planned": 2,
+   "tolerance": 0,
+   "booklet_regex": "(?i)(\\d+) litres of lukewarm tap water",
+   "page": 2
+  },
+  {
+   "id": "soap_ml",
+   "what": "dish soap in the mix",
+   "unit": "ml",
+   "planned": 200,
+   "tolerance": 0,
+   "booklet_regex": "(?i)(\\d+) ml of dish soap",
+   "page": 2
+  },
+  {
+   "id": "depth_cm",
+   "what": "depth of the soapy water",
+   "unit": "cm",
+   "planned": 4,
+   "tolerance": 0,
+   "booklet_regex": "(?i)at least (\\d+) cm deep",
+   "page": 2
+  },
+  {
+   "id": "road4_film_cm",
+   "what": "9-12: four pins, the film's road on the child's drawing",
+   "unit": "cm",
+   "planned": 16,
+   "tolerance": 1,
+   "booklet_regex": "(?i)film.s road[^.]{0,40}about (\\d+) cm",
+   "page": 6
+  },
+  {
+   "id": "road4_three_sides_cm",
+   "what": "9-12: four pins, along three sides",
+   "unit": "cm",
+   "planned": 18,
+   "tolerance": 0,
+   "booklet_regex": "(?i)three sides[^.\\d]{0,40}(\\d+) cm",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "pops",
+   "symptom": "no film, or it pops at once",
+   "recovery": "wet the whole board first, lift more slowly and scoop off the foam; still popping: the grown-up stirs in 50 ml more dish soap",
+   "fix_regex": "(?i)pops at once[\\s\\S]{0,200}lift more slowly[\\s\\S]{0,160}50 ml more dish soap"
+  },
+  {
+   "id": "pops_drawing",
+   "symptom": "the film pops before the drawing is done",
+   "recovery": "dip again and draw the rest",
+   "fix_regex": "(?i)pops before you finish drawing[\\s\\S]{0,40}Dip again and draw the rest"
+  },
+  {
+   "id": "missing_pin",
+   "symptom": "a pin has no film",
+   "recovery": "dip again: lay the board flat on the bottom and lift it level",
+   "fix_regex": "(?i)pin has no film[\\s\\S]{0,120}lift it level"
+  },
+  {
+   "id": "closed_room",
+   "symptom": "the films make a closed ring or a bubble",
+   "recovery": "air was caught under the clear top: dip again on a slant, then lay it flat",
+   "fix_regex": "(?i)closed ring[\\s\\S]{0,120}air was caught[\\s\\S]{0,80}on a slant"
+  },
+  {
+   "id": "bent",
+   "symptom": "the roads are bent, or the cling film came loose",
+   "recovery": "the grown-up takes the frame off, dries it and tapes on a new piece of cling film, smooth like a drum",
+   "fix_regex": "(?i)roads are bent[\\s\\S]{0,160}new piece of cling film, smooth like a drum"
+  },
+  {
+   "id": "hard_to_see",
+   "symptom": "the films are hard to see",
+   "recovery": "let window light come from the side, look straight down, and tip the puddle off the clear top",
+   "fix_regex": "(?i)hard to see[\\s\\S]{0,120}window light[\\s\\S]{0,120}puddle off the clear top"
+  },
+  {
+   "id": "differs",
+   "symptom": "each dip looks different",
+   "recovery": "that is a finding, not a mistake: draw both; turn the paper and compare",
+   "fix_regex": "(?i)looks different[\\s\\S]{0,120}draw both"
+  },
+  {
+   "id": "frame_loose",
+   "symptom": "the frame lifts off",
+   "recovery": "press it straight down again, beside every pin; a torn hole in the film does no harm, a tear in the middle needs a new piece",
+   "fix_regex": "(?i)frame lifts off[\\s\\S]{0,120}straight down again"
+  },
+  {
+   "id": "frame_stuck",
+   "symptom": "the frame will not come off",
+   "recovery": "the grown-up holds the base and pulls the frame straight up, a little at each corner in turn",
+   "fix_regex": "(?i)will not come off[\\s\\S]{0,120}straight up"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed:",
+   "regex": "(?i)Needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have:",
+   "regex": "(?i)Nice\\**\\s+\\**to\\**\\s+\\**have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print these four.",
+   "regex": "(?i)No\\**\\s+\\**part\\**\\s+\\**from\\**\\s+\\**another\\**\\s+\\**station\\**\\s+\\**is\\**\\s+\\**needed:\\**\\s+\\**print\\**\\s+\\**these\\**\\s+\\**four\\.",
+   "why": "P"
+  },
+  {
+   "id": "soap_kind",
+   "page": 1,
+   "text": "Dish soap for washing up by hand, never dishwasher detergent.",
+   "regex": "(?i)Dish\\**\\s+\\**soap\\**\\s+\\**for\\**\\s+\\**washing\\**\\s+\\**up\\**\\s+\\**by\\**\\s+\\**hand,\\**\\s+\\**never\\**\\s+\\**dishwasher\\**\\s+\\**detergent\\.",
+   "why": "F: kitchen ingredient, not a caustic cleaner"
+  },
+  {
+   "id": "tape_kind",
+   "page": 1,
+   "text": "waterproof plastic sticky tape, not paper or masking tape",
+   "regex": "(?i)waterproof\\**\\s+\\**plastic\\**\\s+\\**sticky\\**\\s+\\**tape,\\**\\s+\\**not\\**\\s+\\**paper\\**\\s+\\**or\\**\\s+\\**masking\\**\\s+\\**tape",
+   "why": "K, r1"
+  },
+  {
+   "id": "soap_spare",
+   "page": 1,
+   "text": "200 ml of dish soap, and 100 ml spare",
+   "regex": "(?i)200\\**\\s+\\**ml\\**\\s+\\**of\\**\\s+\\**dish\\**\\s+\\**soap,\\**\\s+\\**and\\**\\s+\\**100\\**\\s+\\**ml\\**\\s+\\**spare",
+   "why": "K, r1"
+  },
+  {
+   "id": "scissors",
+   "page": 1,
+   "text": "1 pair of scissors (grown-up only)",
+   "regex": "(?i)1\\**\\s+\\**pair\\**\\s+\\**of\\**\\s+\\**scissors\\**\\s+\\**\\(grown\\-up\\**\\s+\\**only\\)",
+   "why": "F, r1"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing\\**\\s+\\**is\\**\\s+\\**a\\**\\s+\\**grown\\-up\\**\\s+\\**job\\.\\**\\s+\\**Print\\**\\s+\\**in\\**\\s+\\**a\\**\\s+\\**ventilated\\**\\s+\\**room;\\**\\s+\\**children\\**\\s+\\**stay\\**\\s+\\**away\\**\\s+\\**from\\**\\s+\\**the\\**\\s+\\**running\\**\\s+\\**printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, best in a dark colour, the printer's standard 0.20 mm setting, no supports, no brim. One plate: 2 bases, 2 frames.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,160}no supports, no brim[\\s\\S]{0,60}2 bases, 2 frames",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: peel off loose strings and any sharp first-layer lip, above all round the pins and in the holes. Put them in the bin straight away.",
+   "regex": "(?i)Clear\\**\\s+\\**the\\**\\s+\\**prints:\\**\\s+\\**peel\\**\\s+\\**off\\**\\s+\\**loose\\**\\s+\\**strings\\**\\s+\\**and\\**\\s+\\**any\\**\\s+\\**sharp\\**\\s+\\**first\\-layer\\**\\s+\\**lip,\\**\\s+\\**above\\**\\s+\\**all\\**\\s+\\**round\\**\\s+\\**the\\**\\s+\\**pins\\**\\s+\\**and\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**holes\\.\\**\\s+\\**Put\\**\\s+\\**them\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**bin\\**\\s+\\**straight\\**\\s+\\**away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing, with no cling film: each frame slides down over the pins of its base, stops by itself near the top of the pins and holds when you lift the board by its ears. It comes off straight up, without bending a pin.",
+   "regex": "(?i)Test\\**\\s+\\**fit,\\**\\s+\\**right\\**\\s+\\**after\\**\\s+\\**printing,\\**\\s+\\**with\\**\\s+\\**no\\**\\s+\\**cling\\**\\s+\\**film:\\**\\s+\\**each\\**\\s+\\**frame\\**\\s+\\**slides\\**\\s+\\**down\\**\\s+\\**over\\**\\s+\\**the\\**\\s+\\**pins\\**\\s+\\**of\\**\\s+\\**its\\**\\s+\\**base,\\**\\s+\\**stops\\**\\s+\\**by\\**\\s+\\**itself\\**\\s+\\**near\\**\\s+\\**the\\**\\s+\\**top\\**\\s+\\**of\\**\\s+\\**the\\**\\s+\\**pins\\**\\s+\\**and\\**\\s+\\**holds\\**\\s+\\**when\\**\\s+\\**you\\**\\s+\\**lift\\**\\s+\\**the\\**\\s+\\**board\\**\\s+\\**by\\**\\s+\\**its\\**\\s+\\**ears\\.\\**\\s+\\**It\\**\\s+\\**comes\\**\\s+\\**off\\**\\s+\\**straight\\**\\s+\\**up,\\**\\s+\\**without\\**\\s+\\**bending\\**\\s+\\**a\\**\\s+\\**pin\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "dots",
+   "page": 2,
+   "text": "Lay each bare frame on a sheet of paper and draw a dot through every hole: three dots, and four dots.",
+   "regex": "(?i)Lay\\**\\s+\\**each\\**\\s+\\**bare\\**\\s+\\**frame\\**\\s+\\**on\\**\\s+\\**a\\**\\s+\\**sheet\\**\\s+\\**of\\**\\s+\\**paper\\**\\s+\\**and\\**\\s+\\**draw\\**\\s+\\**a\\**\\s+\\**dot\\**\\s+\\**through\\**\\s+\\**every\\**\\s+\\**hole:\\**\\s+\\**three\\**\\s+\\**dots,\\**\\s+\\**and\\**\\s+\\**four\\**\\s+\\**dots\\.",
+   "why": "K: the child's drawing sheet"
+  },
+  {
+   "id": "clear_top",
+   "page": 2,
+   "text": "Make the clear tops: the grown-up cuts two pieces of cling film, about 11 × 11 cm. Lay a frame in the middle of each. Fold the film up over every side. Trim the film so that the folded edges lie only on the frame, not across the window: the triangle frame has the largest spare corners. Pull the film smooth like a drum and tape it down on top of the frame. Use waterproof plastic sticky tape, not paper or masking tape, and press it on dry. Push a pencil tip through the film at every hole.",
+   "regex": "(?i)Make\\**\\s+\\**the\\**\\s+\\**clear\\**\\s+\\**tops:\\**\\s+\\**the\\**\\s+\\**grown\\-up\\**\\s+\\**cuts\\**\\s+\\**two\\**\\s+\\**pieces\\**\\s+\\**of\\**\\s+\\**cling\\**\\s+\\**film,\\**\\s+\\**about\\**\\s+\\**11\\**\\s+\\**×\\**\\s+\\**11\\**\\s+\\**cm\\.\\**\\s+\\**Lay\\**\\s+\\**a\\**\\s+\\**frame\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**middle\\**\\s+\\**of\\**\\s+\\**each\\.\\**\\s+\\**Fold\\**\\s+\\**the\\**\\s+\\**film\\**\\s+\\**up\\**\\s+\\**over\\**\\s+\\**every\\**\\s+\\**side\\.\\**\\s+\\**Trim\\**\\s+\\**the\\**\\s+\\**film\\**\\s+\\**so\\**\\s+\\**that\\**\\s+\\**the\\**\\s+\\**folded\\**\\s+\\**edges\\**\\s+\\**lie\\**\\s+\\**only\\**\\s+\\**on\\**\\s+\\**the\\**\\s+\\**frame,\\**\\s+\\**not\\**\\s+\\**across\\**\\s+\\**the\\**\\s+\\**window:\\**\\s+\\**the\\**\\s+\\**triangle\\**\\s+\\**frame\\**\\s+\\**has\\**\\s+\\**the\\**\\s+\\**largest\\**\\s+\\**spare\\**\\s+\\**corners\\.\\**\\s+\\**Pull\\**\\s+\\**the\\**\\s+\\**film\\**\\s+\\**smooth\\**\\s+\\**like\\**\\s+\\**a\\**\\s+\\**drum\\**\\s+\\**and\\**\\s+\\**tape\\**\\s+\\**it\\**\\s+\\**down\\**\\s+\\**on\\**\\s+\\**top\\**\\s+\\**of\\**\\s+\\**the\\**\\s+\\**frame\\.\\**\\s+\\**Use\\**\\s+\\**waterproof\\**\\s+\\**plastic\\**\\s+\\**sticky\\**\\s+\\**tape,\\**\\s+\\**not\\**\\s+\\**paper\\**\\s+\\**or\\**\\s+\\**masking\\**\\s+\\**tape,\\**\\s+\\**and\\**\\s+\\**press\\**\\s+\\**it\\**\\s+\\**on\\**\\s+\\**dry\\.\\**\\s+\\**Push\\**\\s+\\**a\\**\\s+\\**pencil\\**\\s+\\**tip\\**\\s+\\**through\\**\\s+\\**the\\**\\s+\\**film\\**\\s+\\**at\\**\\s+\\**every\\**\\s+\\**hole\\.",
+   "why": "K; sharp cutter edge stays with the grown-up"
+  },
+  {
+   "id": "cling_safe",
+   "page": 2,
+   "text": "Cling film can stop a child's breathing. The roll and all pieces stay with the grown-up, never near a face. Put scraps in the bin straight away.",
+   "regex": "(?i)Cling\\**\\s+\\**film\\**\\s+\\**can\\**\\s+\\**stop\\**\\s+\\**a\\**\\s+\\**child.s\\**\\s+\\**breathing\\.\\**\\s+\\**The\\**\\s+\\**roll\\**\\s+\\**and\\**\\s+\\**all\\**\\s+\\**pieces\\**\\s+\\**stay\\**\\s+\\**with\\**\\s+\\**the\\**\\s+\\**grown\\-up,\\**\\s+\\**never\\**\\s+\\**near\\**\\s+\\**a\\**\\s+\\**face\\.\\**\\s+\\**Put\\**\\s+\\**scraps\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**bin\\**\\s+\\**straight\\**\\s+\\**away\\.",
+   "why": "F"
+  },
+  {
+   "id": "scissors_adult",
+   "page": 2,
+   "text": "The scissors stay with the grown-up too.",
+   "regex": "(?i)The\\**\\s+\\**scissors\\**\\s+\\**stay\\**\\s+\\**with\\**\\s+\\**the\\**\\s+\\**grown\\-up\\**\\s+\\**too\\.",
+   "why": "F, r1"
+  },
+  {
+   "id": "mix",
+   "page": 2,
+   "text": "Mix the soapy water yourself: 2 litres of lukewarm tap water and 200 ml of dish soap, nothing else. Never mix in another cleaner. Stir slowly and scoop off the foam. It must stand at least 4 cm deep.",
+   "regex": "(?i)Mix\\**\\s+\\**the\\**\\s+\\**soapy\\**\\s+\\**water\\**\\s+\\**yourself:\\**\\s+\\**2\\**\\s+\\**litres\\**\\s+\\**of\\**\\s+\\**lukewarm\\**\\s+\\**tap\\**\\s+\\**water\\**\\s+\\**and\\**\\s+\\**200\\**\\s+\\**ml\\**\\s+\\**of\\**\\s+\\**dish\\**\\s+\\**soap,\\**\\s+\\**nothing\\**\\s+\\**else\\.\\**\\s+\\**Never\\**\\s+\\**mix\\**\\s+\\**in\\**\\s+\\**another\\**\\s+\\**cleaner\\.\\**\\s+\\**Stir\\**\\s+\\**slowly\\**\\s+\\**and\\**\\s+\\**scoop\\**\\s+\\**off\\**\\s+\\**the\\**\\s+\\**foam\\.\\**\\s+\\**It\\**\\s+\\**must\\**\\s+\\**stand\\**\\s+\\**at\\**\\s+\\**least\\**\\s+\\**4\\**\\s+\\**cm\\**\\s+\\**deep\\.",
+   "why": "F14, K"
+  },
+  {
+   "id": "mix_deeper",
+   "page": 2,
+   "text": "Not deep enough? Add more of the same mix: 100 ml of dish soap to each litre of water.",
+   "regex": "(?i)Not\\**\\s+\\**deep\\**\\s+\\**enough\\?\\**\\s+\\**Add\\**\\s+\\**more\\**\\s+\\**of\\**\\s+\\**the\\**\\s+\\**same\\**\\s+\\**mix:\\**\\s+\\**100\\**\\s+\\**ml\\**\\s+\\**of\\**\\s+\\**dish\\**\\s+\\**soap\\**\\s+\\**to\\**\\s+\\**each\\**\\s+\\**litre\\**\\s+\\**of\\**\\s+\\**water\\.",
+   "why": "K, r1"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Put the bowl on a towel in the middle of a firm, level table. Keep phones, plugs and cables away from the water.",
+   "regex": "(?i)Put\\**\\s+\\**the\\**\\s+\\**bowl\\**\\s+\\**on\\**\\s+\\**a\\**\\s+\\**towel\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**middle\\**\\s+\\**of\\**\\s+\\**a\\**\\s+\\**firm,\\**\\s+\\**level\\**\\s+\\**table\\.\\**\\s+\\**Keep\\**\\s+\\**phones,\\**\\s+\\**plugs\\**\\s+\\**and\\**\\s+\\**cables\\**\\s+\\**away\\**\\s+\\**from\\**\\s+\\**the\\**\\s+\\**water\\.",
+   "why": "F16"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "Before the child joins, dip the triangle board once yourself. If soap films stand between the pins for ten seconds, you are ready.",
+   "regex": "(?i)Before\\**\\s+\\**the\\**\\s+\\**child\\**\\s+\\**joins,\\**\\s+\\**dip\\**\\s+\\**the\\**\\s+\\**triangle\\**\\s+\\**board\\**\\s+\\**once\\**\\s+\\**yourself\\.\\**\\s+\\**If\\**\\s+\\**soap\\**\\s+\\**films\\**\\s+\\**stand\\**\\s+\\**between\\**\\s+\\**the\\**\\s+\\**pins\\**\\s+\\**for\\**\\s+\\**ten\\**\\s+\\**seconds,\\**\\s+\\**you\\**\\s+\\**are\\**\\s+\\**ready\\.",
+   "why": "K, N: bench check in each home"
+  },
+  {
+   "id": "trial_how",
+   "page": 3,
+   "text": "Take the frame off again before the child starts with step 1.",
+   "regex": "(?i)Take\\**\\s+\\**the\\**\\s+\\**frame\\**\\s+\\**off\\**\\s+\\**again\\**\\s+\\**before\\**\\s+\\**the\\**\\s+\\**child\\**\\s+\\**starts\\**\\s+\\**with\\**\\s+\\**step\\**\\s+\\**1\\.",
+   "why": "K, r1"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (estimate): soap films last from a few seconds to a minute. About six dips in ten work the first time, so plan on two or three dips for each board.",
+   "regex": "(?i)soap films last from a few seconds to a minute\\. about six dips in ten work the first time",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session. Never leave a child alone with the bowl of water, not even for a moment.",
+   "regex": "(?i)Stay\\**\\s+\\**with\\**\\s+\\**the\\**\\s+\\**child\\**\\s+\\**for\\**\\s+\\**the\\**\\s+\\**whole\\**\\s+\\**session\\.\\**\\s+\\**Never\\**\\s+\\**leave\\**\\s+\\**a\\**\\s+\\**child\\**\\s+\\**alone\\**\\s+\\**with\\**\\s+\\**the\\**\\s+\\**bowl\\**\\s+\\**of\\**\\s+\\**water,\\**\\s+\\**not\\**\\s+\\**even\\**\\s+\\**for\\**\\s+\\**a\\**\\s+\\**moment\\.",
+   "why": "F16"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, cutting the cling film, making the clear tops, mixing, carrying and emptying the bowl, wiping up. The child does: pressing on the frames, dipping, looking, guessing, drawing.",
+   "regex": "(?i)you do:[\\s\\S]{0,240}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "text": "Soap stings in the eyes. Lift the board slowly, keep faces well above the bowl, and do not rub your eyes with soapy hands. Soap in an eye? Rinse it with plenty of clean, lukewarm tap water. If it still hurts, ask a doctor.",
+   "regex": "(?i)Soap\\**\\s+\\**stings\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**eyes\\.\\**\\s+\\**Lift\\**\\s+\\**the\\**\\s+\\**board\\**\\s+\\**slowly,\\**\\s+\\**keep\\**\\s+\\**faces\\**\\s+\\**well\\**\\s+\\**above\\**\\s+\\**the\\**\\s+\\**bowl,\\**\\s+\\**and\\**\\s+\\**do\\**\\s+\\**not\\**\\s+\\**rub\\**\\s+\\**your\\**\\s+\\**eyes\\**\\s+\\**with\\**\\s+\\**soapy\\**\\s+\\**hands\\.\\**\\s+\\**Soap\\**\\s+\\**in\\**\\s+\\**an\\**\\s+\\**eye\\?\\**\\s+\\**Rinse\\**\\s+\\**it\\**\\s+\\**with\\**\\s+\\**plenty\\**\\s+\\**of\\**\\s+\\**clean,\\**\\s+\\**lukewarm\\**\\s+\\**tap\\**\\s+\\**water\\.\\**\\s+\\**If\\**\\s+\\**it\\**\\s+\\**still\\**\\s+\\**hurts,\\**\\s+\\**ask\\**\\s+\\**a\\**\\s+\\**doctor\\.",
+   "why": "F"
+  },
+  {
+   "id": "skin",
+   "page": 3,
+   "text": "Sore or broken skin on the hands? Then the grown-up does the dipping. Everybody rinses their hands with clean water at the end.",
+   "regex": "(?i)Sore\\**\\s+\\**or\\**\\s+\\**broken\\**\\s+\\**skin\\**\\s+\\**on\\**\\s+\\**the\\**\\s+\\**hands\\?\\**\\s+\\**Then\\**\\s+\\**the\\**\\s+\\**grown\\-up\\**\\s+\\**does\\**\\s+\\**the\\**\\s+\\**dipping\\.\\**\\s+\\**Everybody\\**\\s+\\**rinses\\**\\s+\\**their\\**\\s+\\**hands\\**\\s+\\**with\\**\\s+\\**clean\\**\\s+\\**water\\**\\s+\\**at\\**\\s+\\**the\\**\\s+\\**end\\.",
+   "why": "F"
+  },
+  {
+   "id": "drink",
+   "page": 3,
+   "text": "Nobody drinks or tastes the soapy water.",
+   "regex": "(?i)Nobody\\**\\s+\\**drinks\\**\\s+\\**or\\**\\s+\\**tastes\\**\\s+\\**the\\**\\s+\\**soapy\\**\\s+\\**water\\.",
+   "why": "F18"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "text": "Wipe up drips and spills at once: a wet, soapy floor is very slippery.",
+   "regex": "(?i)Wipe\\**\\s+\\**up\\**\\s+\\**drips\\**\\s+\\**and\\**\\s+\\**spills\\**\\s+\\**at\\**\\s+\\**once:\\**\\s+\\**a\\**\\s+\\**wet,\\**\\s+\\**soapy\\**\\s+\\**floor\\**\\s+\\**is\\**\\s+\\**very\\**\\s+\\**slippery\\.",
+   "why": "F16"
+  },
+  {
+   "id": "pins",
+   "page": 3,
+   "text": "The pins stick up. Keep the boards flat on the table, away from faces, and never leave one on a chair or on the floor.",
+   "regex": "(?i)The\\**\\s+\\**pins\\**\\s+\\**stick\\**\\s+\\**up\\.\\**\\s+\\**Keep\\**\\s+\\**the\\**\\s+\\**boards\\**\\s+\\**flat\\**\\s+\\**on\\**\\s+\\**the\\**\\s+\\**table,\\**\\s+\\**away\\**\\s+\\**from\\**\\s+\\**faces,\\**\\s+\\**and\\**\\s+\\**never\\**\\s+\\**leave\\**\\s+\\**one\\**\\s+\\**on\\**\\s+\\**a\\**\\s+\\**chair\\**\\s+\\**or\\**\\s+\\**on\\**\\s+\\**the\\**\\s+\\**floor\\.",
+   "why": "F: poking"
+  },
+  {
+   "id": "size",
+   "page": 3,
+   "text": "Every printed part is more than 6 cm long. A pin that snaps off is small: it can choke. Do not press sideways on the pins.",
+   "regex": "(?i)Every\\**\\s+\\**printed\\**\\s+\\**part\\**\\s+\\**is\\**\\s+\\**more\\**\\s+\\**than\\**\\s+\\**6\\**\\s+\\**cm\\**\\s+\\**long\\.\\**\\s+\\**A\\**\\s+\\**pin\\**\\s+\\**that\\**\\s+\\**snaps\\**\\s+\\**off\\**\\s+\\**is\\**\\s+\\**small:\\**\\s+\\**it\\**\\s+\\**can\\**\\s+\\**choke\\.\\**\\s+\\**Do\\**\\s+\\**not\\**\\s+\\**press\\**\\s+\\**sideways\\**\\s+\\**on\\**\\s+\\**the\\**\\s+\\**pins\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at both bases, above all at the foot of every pin, at both frames, the cling film and the bowl.",
+   "regex": "(?i)before every session(?=[^.]*bases)(?=[^.]*foot of every pin)(?=[^.]*frames)(?=[^.]*cling film)(?=[^.]*bowl)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a pin, a base or a frame cracks, the cling film comes loose, the bowl leaks, or soap gets in an eye.",
+   "regex": "(?i)stop if(?=[^.]*pin)(?=[^.]*base)(?=[^.]*frame)(?=[^.]*cling film)(?=[^.]*bowl)(?=[^.]*eye)",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put\\**\\s+\\**broken\\**\\s+\\**bits\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**bin\\**\\s+\\**straight\\**\\s+\\**away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A\\**\\s+\\**new\\**\\s+\\**part\\**\\s+\\**is\\**\\s+\\**printed\\**\\s+\\**before\\**\\s+\\**the\\**\\s+\\**next\\**\\s+\\**session,\\**\\s+\\**never\\**\\s+\\**during\\**\\s+\\**it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the bowl of water, the cling film, the dish soap, the boards and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children\\**\\s+\\**under\\**\\s+\\**3\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**house:\\**\\s+\\**keep\\**\\s+\\**the\\**\\s+\\**bowl\\**\\s+\\**of\\**\\s+\\**water,\\**\\s+\\**the\\**\\s+\\**cling\\**\\s+\\**film,\\**\\s+\\**the\\**\\s+\\**dish\\**\\s+\\**soap,\\**\\s+\\**the\\**\\s+\\**boards\\**\\s+\\**and\\**\\s+\\**any\\**\\s+\\**broken\\**\\s+\\**bits\\**\\s+\\**out\\**\\s+\\**of\\**\\s+\\**reach,\\**\\s+\\**during\\**\\s+\\**and\\**\\s+\\**after\\**\\s+\\**the\\**\\s+\\**session\\.",
+   "why": "F13, F16"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: the grown-up pours the soapy water down the sink straight after the session, rinses the bowl and wipes the table and the floor dry. Take the cling film off and put it in the bin.",
+   "regex": "(?i)Clean\\**\\s+\\**up:\\**\\s+\\**the\\**\\s+\\**grown\\-up\\**\\s+\\**pours\\**\\s+\\**the\\**\\s+\\**soapy\\**\\s+\\**water\\**\\s+\\**down\\**\\s+\\**the\\**\\s+\\**sink\\**\\s+\\**straight\\**\\s+\\**after\\**\\s+\\**the\\**\\s+\\**session,\\**\\s+\\**rinses\\**\\s+\\**the\\**\\s+\\**bowl\\**\\s+\\**and\\**\\s+\\**wipes\\**\\s+\\**the\\**\\s+\\**table\\**\\s+\\**and\\**\\s+\\**the\\**\\s+\\**floor\\**\\s+\\**dry\\.\\**\\s+\\**Take\\**\\s+\\**the\\**\\s+\\**cling\\**\\s+\\**film\\**\\s+\\**off\\**\\s+\\**and\\**\\s+\\**put\\**\\s+\\**it\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**bin\\.",
+   "why": "F16, F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Rinse the 2 bases and 2 frames in clean water, dry them and keep them in a closed box, out of reach of children under 3.",
+   "regex": "(?i)Rinse\\**\\s+\\**the\\**\\s+\\**2\\**\\s+\\**bases\\**\\s+\\**and\\**\\s+\\**2\\**\\s+\\**frames\\**\\s+\\**in\\**\\s+\\**clean\\**\\s+\\**water,\\**\\s+\\**dry\\**\\s+\\**them\\**\\s+\\**and\\**\\s+\\**keep\\**\\s+\\**them\\**\\s+\\**in\\**\\s+\\**a\\**\\s+\\**closed\\**\\s+\\**box,\\**\\s+\\**out\\**\\s+\\**of\\**\\s+\\**reach\\**\\s+\\**of\\**\\s+\\**children\\**\\s+\\**under\\**\\s+\\**3\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"How many films meet in one place?\" \"Could a road be shorter?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_supervision",
+   "page": 4,
+   "text": "Never leave a child alone with the bowl of water, not even for a moment.",
+   "regex": "(?i)Never\\**\\s+\\**leave\\**\\s+\\**a\\**\\s+\\**child\\**\\s+\\**alone\\**\\s+\\**with\\**\\s+\\**the\\**\\s+\\**bowl\\**\\s+\\**of\\**\\s+\\**water,\\**\\s+\\**not\\**\\s+\\**even\\**\\s+\\**for\\**\\s+\\**a\\**\\s+\\**moment\\.",
+   "why": "F16, before step 1"
+  },
+  {
+   "id": "step_press",
+   "page": 4,
+   "text": "Press the frame straight down with flat fingers beside the pins, until it stops. Do not press sideways on the pins.",
+   "regex": "(?i)Press\\**\\s+\\**the\\**\\s+\\**frame\\**\\s+\\**straight\\**\\s+\\**down\\**\\s+\\**with\\**\\s+\\**flat\\**\\s+\\**fingers\\**\\s+\\**beside\\**\\s+\\**the\\**\\s+\\**pins,\\**\\s+\\**until\\**\\s+\\**it\\**\\s+\\**stops\\.\\**\\s+\\**Do\\**\\s+\\**not\\**\\s+\\**press\\**\\s+\\**sideways\\**\\s+\\**on\\**\\s+\\**the\\**\\s+\\**pins\\.",
+   "why": "F, K at step 1"
+  },
+  {
+   "id": "step1_tricky",
+   "page": 4,
+   "text": "Tricky? The grown-up presses. You watch the pins come through.",
+   "regex": "(?i)Tricky\\?\\**\\s+\\**The\\**\\s+\\**grown\\-up\\**\\s+\\**presses\\.\\**\\s+\\**You\\**\\s+\\**watch\\**\\s+\\**the\\**\\s+\\**pins\\**\\s+\\**come\\**\\s+\\**through\\.",
+   "why": "R, r1"
+  },
+  {
+   "id": "step_cling",
+   "page": 4,
+   "text": "The cling film stays on the frame, never near a face.",
+   "regex": "(?i)The\\**\\s+\\**cling\\**\\s+\\**film\\**\\s+\\**stays\\**\\s+\\**on\\**\\s+\\**the\\**\\s+\\**frame,\\**\\s+\\**never\\**\\s+\\**near\\**\\s+\\**a\\**\\s+\\**face\\.",
+   "why": "F, at step 1"
+  },
+  {
+   "id": "step_eyes",
+   "page": 4,
+   "text": "Soap stings in the eyes. Lift the board slowly, keep faces well above the bowl, and do not rub your eyes with soapy hands.",
+   "regex": "(?i)Soap\\**\\s+\\**stings\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**eyes\\.\\**\\s+\\**Lift\\**\\s+\\**the\\**\\s+\\**board\\**\\s+\\**slowly,\\**\\s+\\**keep\\**\\s+\\**faces\\**\\s+\\**well\\**\\s+\\**above\\**\\s+\\**the\\**\\s+\\**bowl,\\**\\s+\\**and\\**\\s+\\**do\\**\\s+\\**not\\**\\s+\\**rub\\**\\s+\\**your\\**\\s+\\**eyes\\**\\s+\\**with\\**\\s+\\**soapy\\**\\s+\\**hands\\.",
+   "why": "F, at the first dip"
+  },
+  {
+   "id": "step_drink",
+   "page": 4,
+   "text": "Nobody drinks or tastes the soapy water.",
+   "regex": "(?i)Nobody\\**\\s+\\**drinks\\**\\s+\\**or\\**\\s+\\**tastes\\**\\s+\\**the\\**\\s+\\**soapy\\**\\s+\\**water\\.",
+   "why": "F18, at the first dip"
+  },
+  {
+   "id": "step_dip",
+   "page": 4,
+   "text": "Hold the two ears. Slide the board into the water on a slant, so that no air stays under the clear top. Then lay it flat on the bottom.",
+   "regex": "(?i)hold (both|the two) ears[\\s\\S]{0,40}on a slant, so that no air stays under the clear top[\\s\\S]{0,60}flat on the bottom",
+   "why": "K"
+  },
+  {
+   "id": "step2_tricky",
+   "page": 4,
+   "text": "Tricky? Hold one ear each and dip together, or the grown-up dips.",
+   "regex": "(?i)Tricky\\?\\**\\s+\\**Hold\\**\\s+\\**one\\**\\s+\\**ear\\**\\s+\\**each\\**\\s+\\**and\\**\\s+\\**dip\\**\\s+\\**together,\\**\\s+\\**or\\**\\s+\\**the\\**\\s+\\**grown\\-up\\**\\s+\\**dips\\.",
+   "why": "R, r1"
+  },
+  {
+   "id": "step_lift",
+   "page": 4,
+   "text": "Keep it flat and lift it straight up, slowly: count to five. Stand it on the towel.",
+   "regex": "(?i)keep it flat and lift it straight up, slowly: count to five",
+   "why": "K"
+  },
+  {
+   "id": "step_spills",
+   "page": 4,
+   "text": "Wipe up drips and spills at once: a wet, soapy floor is very slippery.",
+   "regex": "(?i)Wipe\\**\\s+\\**up\\**\\s+\\**drips\\**\\s+\\**and\\**\\s+\\**spills\\**\\s+\\**at\\**\\s+\\**once:\\**\\s+\\**a\\**\\s+\\**wet,\\**\\s+\\**soapy\\**\\s+\\**floor\\**\\s+\\**is\\**\\s+\\**very\\**\\s+\\**slippery\\.",
+   "why": "F16, at the lift"
+  },
+  {
+   "id": "step_look",
+   "page": 4,
+   "text": "Look straight down through the clear top, from about 30 cm above: the pins stick up.",
+   "regex": "(?i)Look\\**\\s+\\**straight\\**\\s+\\**down\\**\\s+\\**through\\**\\s+\\**the\\**\\s+\\**clear\\**\\s+\\**top,\\**\\s+\\**from\\**\\s+\\**about\\**\\s+\\**30\\**\\s+\\**cm\\**\\s+\\**above:\\**\\s+\\**the\\**\\s+\\**pins\\**\\s+\\**stick\\**\\s+\\**up\\.",
+   "why": "F, K: at the look"
+  },
+  {
+   "id": "step4_draw",
+   "page": 4,
+   "text": "Look first. Dry your hands. Draw the roads on your three dots. Tricky? Point. The grown-up draws.",
+   "regex": "(?i)Look\\**\\s+\\**first\\.\\**\\s+\\**Dry\\**\\s+\\**your\\**\\s+\\**hands\\.\\**\\s+\\**Draw\\**\\s+\\**the\\**\\s+\\**roads\\**\\s+\\**on\\**\\s+\\**your\\**\\s+\\**three\\**\\s+\\**dots\\.\\**\\s+\\**Tricky\\?\\**\\s+\\**Point\\.\\**\\s+\\**The\\**\\s+\\**grown\\-up\\**\\s+\\**draws\\.",
+   "why": "K, R, r1"
+  },
+  {
+   "id": "pop_again",
+   "page": 4,
+   "text": "The film pops before you finish drawing? Dip again and draw the rest.",
+   "regex": "(?i)The\\**\\s+\\**film\\**\\s+\\**pops\\**\\s+\\**before\\**\\s+\\**you\\**\\s+\\**finish\\**\\s+\\**drawing\\?\\**\\s+\\**Dip\\**\\s+\\**again\\**\\s+\\**and\\**\\s+\\**draw\\**\\s+\\**the\\**\\s+\\**rest\\.",
+   "why": "K, r1"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: which roads will the soap films build between four pins?",
+   "regex": "(?i)guess[\\s\\S]{0,60}four pins",
+   "why": "G"
+  },
+  {
+   "id": "step5_supervision",
+   "page": 5,
+   "text": "Never leave a child alone with the bowl of water, not even for a moment.",
+   "regex": "(?i)Never\\**\\s+\\**leave\\**\\s+\\**a\\**\\s+\\**child\\**\\s+\\**alone\\**\\s+\\**with\\**\\s+\\**the\\**\\s+\\**bowl\\**\\s+\\**of\\**\\s+\\**water,\\**\\s+\\**not\\**\\s+\\**even\\**\\s+\\**for\\**\\s+\\**a\\**\\s+\\**moment\\.",
+   "why": "F16, a page may be used alone"
+  },
+  {
+   "id": "step5_press",
+   "page": 5,
+   "text": "Press the frame straight down with flat fingers beside the pins, until it stops. Do not press sideways on the pins.",
+   "regex": "(?i)Press\\**\\s+\\**the\\**\\s+\\**frame\\**\\s+\\**straight\\**\\s+\\**down\\**\\s+\\**with\\**\\s+\\**flat\\**\\s+\\**fingers\\**\\s+\\**beside\\**\\s+\\**the\\**\\s+\\**pins,\\**\\s+\\**until\\**\\s+\\**it\\**\\s+\\**stops\\.\\**\\s+\\**Do\\**\\s+\\**not\\**\\s+\\**press\\**\\s+\\**sideways\\**\\s+\\**on\\**\\s+\\**the\\**\\s+\\**pins\\.",
+   "why": "F, K at step 5"
+  },
+  {
+   "id": "step5_cling",
+   "page": 5,
+   "text": "The cling film stays on the frame, never near a face.",
+   "regex": "(?i)The\\**\\s+\\**cling\\**\\s+\\**film\\**\\s+\\**stays\\**\\s+\\**on\\**\\s+\\**the\\**\\s+\\**frame,\\**\\s+\\**never\\**\\s+\\**near\\**\\s+\\**a\\**\\s+\\**face\\.",
+   "why": "F, r1"
+  },
+  {
+   "id": "step5_eyes",
+   "page": 5,
+   "text": "Soap stings in the eyes. Lift the board slowly, keep faces well above the bowl, and do not rub your eyes with soapy hands.",
+   "regex": "(?i)Soap\\**\\s+\\**stings\\**\\s+\\**in\\**\\s+\\**the\\**\\s+\\**eyes\\.\\**\\s+\\**Lift\\**\\s+\\**the\\**\\s+\\**board\\**\\s+\\**slowly,\\**\\s+\\**keep\\**\\s+\\**faces\\**\\s+\\**well\\**\\s+\\**above\\**\\s+\\**the\\**\\s+\\**bowl,\\**\\s+\\**and\\**\\s+\\**do\\**\\s+\\**not\\**\\s+\\**rub\\**\\s+\\**your\\**\\s+\\**eyes\\**\\s+\\**with\\**\\s+\\**soapy\\**\\s+\\**hands\\.",
+   "why": "F, at the second board"
+  },
+  {
+   "id": "step5_spills",
+   "page": 5,
+   "text": "Wipe up drips and spills at once: a wet, soapy floor is very slippery.",
+   "regex": "(?i)Wipe\\**\\s+\\**up\\**\\s+\\**drips\\**\\s+\\**and\\**\\s+\\**spills\\**\\s+\\**at\\**\\s+\\**once:\\**\\s+\\**a\\**\\s+\\**wet,\\**\\s+\\**soapy\\**\\s+\\**floor\\**\\s+\\**is\\**\\s+\\**very\\**\\s+\\**slippery\\.",
+   "why": "F16"
+  },
+  {
+   "id": "step7_tricky",
+   "page": 5,
+   "text": "Tricky? The grown-up dips and lifts. You count.",
+   "regex": "(?i)Tricky\\?\\**\\s+\\**The\\**\\s+\\**grown\\-up\\**\\s+\\**dips\\**\\s+\\**and\\**\\s+\\**lifts\\.\\**\\s+\\**You\\**\\s+\\**count\\.",
+   "why": "R, r1"
+  },
+  {
+   "id": "step8_draw",
+   "page": 5,
+   "text": "Look first. Dry your hands. Draw the roads on your four dots. Tricky? Point. The grown-up draws.",
+   "regex": "(?i)Look\\**\\s+\\**first\\.\\**\\s+\\**Dry\\**\\s+\\**your\\**\\s+\\**hands\\.\\**\\s+\\**Draw\\**\\s+\\**the\\**\\s+\\**roads\\**\\s+\\**on\\**\\s+\\**your\\**\\s+\\**four\\**\\s+\\**dots\\.\\**\\s+\\**Tricky\\?\\**\\s+\\**Point\\.\\**\\s+\\**The\\**\\s+\\**grown\\-up\\**\\s+\\**draws\\.",
+   "why": "K, R, r1"
+  },
+  {
+   "id": "pop_again5",
+   "page": 5,
+   "text": "No film, or it pops too soon? Wet the whole board, lift more slowly, dip again and draw the rest.",
+   "regex": "(?i)No\\**\\s+\\**film,\\**\\s+\\**or\\**\\s+\\**it\\**\\s+\\**pops\\**\\s+\\**too\\**\\s+\\**soon\\?\\**\\s+\\**Wet\\**\\s+\\**the\\**\\s+\\**whole\\**\\s+\\**board,\\**\\s+\\**lift\\**\\s+\\**more\\**\\s+\\**slowly,\\**\\s+\\**dip\\**\\s+\\**again\\**\\s+\\**and\\**\\s+\\**draw\\**\\s+\\**the\\**\\s+\\**rest\\.",
+   "why": "K, r1"
+  },
+  {
+   "id": "step5_again",
+   "page": 5,
+   "text": "Dip it three times. Draw what you see each time.",
+   "regex": "(?i)dip it three times",
+   "why": "K, G"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "film_loose",
+   "page": 6,
+   "text": "The roads are bent, or the cling film came loose? The grown-up takes the frame off, dries it and tapes on a new piece of cling film, smooth like a drum.",
+   "regex": "(?i)The\\**\\s+\\**roads\\**\\s+\\**are\\**\\s+\\**bent,\\**\\s+\\**or\\**\\s+\\**the\\**\\s+\\**cling\\**\\s+\\**film\\**\\s+\\**came\\**\\s+\\**loose\\?\\**\\s+\\**The\\**\\s+\\**grown\\-up\\**\\s+\\**takes\\**\\s+\\**the\\**\\s+\\**frame\\**\\s+\\**off,\\**\\s+\\**dries\\**\\s+\\**it\\**\\s+\\**and\\**\\s+\\**tapes\\**\\s+\\**on\\**\\s+\\**a\\**\\s+\\**new\\**\\s+\\**piece\\**\\s+\\**of\\**\\s+\\**cling\\**\\s+\\**film,\\**\\s+\\**smooth\\**\\s+\\**like\\**\\s+\\**a\\**\\s+\\**drum\\.",
+   "why": "K, r1"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? The grown-up pours the soapy water down the sink, takes the cling film off and puts it in the bin. Rinse your hands with clean water.",
+   "regex": "(?i)grown-up pours the soapy water down the sink, takes the cling film off and puts it in the bin\\.[\\s\\S]{0,40}rinse your hands with clean water",
+   "why": "F16, F18"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "soap film": [
+   "soap skin",
+   "membrane"
+  ],
+  "clear top": [
+   "lid",
+   "see-through roof"
+  ],
+  "road": [
+   "path",
+   "route"
+  ],
+  "pin": [
+   "post",
+   "peg"
+  ],
+  "ear": [
+   "handle",
+   "tab"
+  ],
+  "fork": [
+   "junction",
+   "Steiner point"
+  ],
+  "board": [
+   "gadget",
+   "device"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any sharp first-layer lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit, right after printing"
+  },
+  {
+   "id": "dots",
+   "when": "before the child joins (or with the child)",
+   "regex": "(?i)draw a dot through every hole"
+  },
+  {
+   "id": "clear_top",
+   "when": "before the child joins",
+   "regex": "(?i)make the clear tops"
+  },
+  {
+   "id": "mix",
+   "when": "before the child joins",
+   "regex": "(?i)mix the soapy water yourself"
+  },
+  {
+   "id": "place",
+   "when": "before the child joins",
+   "regex": "(?i)towel in the middle of a firm, level table"
+  },
+  {
+   "id": "trial",
+   "when": "before the child joins",
+   "regex": "(?i)dip the triangle board once yourself"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:[\\s\\S]{0,140}rinses the bowl"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "pull",
+   "text": "A soap film is a thin layer of soapy water. It pulls itself as small as it can.",
+   "true_for": [
+    "both boards"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "height",
+   "text": "All the films here are equally high. So a smaller film means a shorter road.",
+   "true_for": [
+    "a smooth clear top"
+   ],
+   "false_for": [
+    "a clear top with deep folds: the roads bend"
+   ]
+  },
+  {
+   "id": "threes",
+   "text": "Soap films always meet in threes, with three equal angles.",
+   "true_for": [
+    "three pins: one fork",
+    "four pins: two forks"
+   ],
+   "false_for": [
+    "the place where a film touches a pin"
+   ]
+  },
+  {
+   "id": "no_x",
+   "text": "In a big X four films would meet in one place. That does not last: the crossing pulls apart into two forks with a short bridge.",
+   "true_for": [
+    "four pins in a square"
+   ],
+   "false_for": [
+    "three pins"
+   ]
+  },
+  {
+   "id": "turned",
+   "text": "The bridge can lie one way or the other. Both roads are equally long.",
+   "true_for": [
+    "four pins in a square"
+   ],
+   "false_for": [
+    "four pins in an oblong"
+   ]
+  },
+  {
+   "id": "honest",
+   "text": "The film does not know the shortest road. It slides to a shorter one close by, until no small move makes it shorter.",
+   "true_for": [
+    "all boards"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4 step 1, page 5",
+   "part": "frame pressed on the pins",
+   "load_off_by": "the frame stops by itself on the tapered pins",
+   "hands_away": "nothing falls or springs back",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "pages 4 and 5, dip and lift",
+   "part": "wet board, held by its two ears",
+   "load_off_by": "the child stands it on the towel; too tricky: the grown-up lifts",
+   "hands_away": "thumbs stay on the ears, outside the pins",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 2, page 6",
+   "part": "bowl with 2 litres of soapy water",
+   "load_off_by": "grown-up fills it on the table and empties it",
+   "hands_away": "the child does not carry it",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 6 answer",
+   "text": "two forks joined by a short bridge",
+   "model_output": "2000 simulated homes: the near-X start opens into two forks in every one, bridge 17.6 to 25.1 mm (ideal 25.4), angles at a fork 111 to 125 degrees; 10 mm is enough to tell it from an X",
+   "result": "clear"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "film's road about 16 cm, three sides 18 cm",
+   "model_output": "163.9 mm ideal, 162 to 167 mm on a child's drawing, against 180 mm; difference 15.7 mm, 5 times the noise. A fork drawn 7 mm off adds only 2.4 mm",
+   "result": "clear"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "the big X is 17 cm",
+   "model_output": "169.7 mm; only 5.4 mm longer than the drawn film's road, 1.7 times the noise",
+   "result": "marginal: do not ask the child to measure this one; the X is ruled out by eye"
+  },
+  {
+   "where": "page 6",
+   "text": "three pins: one fork in the middle, about 10 cm; along two sides 12 cm",
+   "model_output": "103.9 mm against 120 mm; difference about 16 mm",
+   "result": "clear"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "about six dips in ten work the first time; two or three dips for each board",
+   "model_output": "57 % of first dips, 95 % of homes within five dips; film life and the share of good dips are assumed, not measured",
+   "result": "ok as an estimate; the trial dip is the check in each home"
+  },
+  {
+   "where": "page 2 mix",
+   "text": "2 litres and 200 ml stand at least 4 cm deep",
+   "model_output": "2.2 litres on a flat bottom 25 cm across: 4.5 cm; the board needs 2.6 cm",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 help",
+   "text": "folds in the clear top bend the roads",
+   "model_output": "folds 2 to 4 mm deep: angles 105 to 139 degrees, a readable bridge in 95 % of homes",
+   "result": "ok"
+  }
+ ]
+}

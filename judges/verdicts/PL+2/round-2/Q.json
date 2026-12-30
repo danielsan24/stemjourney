@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "PL+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed experiments/PL+2/cad/out/preview/tower.png and tower_thick.png, and dist/preview/PL+2/page-1.png to page-6.png; figures also viewed as enlarged crops of dist/pdf-a4/PL+2.pdf for detail. Fidelity was scored on the page images.",
+  "Q5.1: page-1.png 'tower x2' against tower.png: same silhouette and proportions (wide shallow L-shaped base with upright front edge and rear plank, two thin walls inset from the sides with small fillets, rounded solid roof), 17 cm = 170 mm. Count 2 agrees with spec section 8, parts.json qty 2, story.md and the '2 x tower' chip of step 1 (page-4.png). No picture shows a part that does not exist. The optional thick tower (print qty 0) is named in the text of page 2 only.",
+  "Q5.2: page-1.png callouts roof, thin wall, base, card, book and table all end on the named thing; page-4.png step 1 measures 9 cm between the facing base ends and 11 cm from base front to near edge, as in the CAD (GAP_TOWERS 90, TOWER_Y 110); step 2 'tape' points at the tape on the plank end behind the wall, where the CAD leaves 20 mm free.",
+  "Q5.3: page-4.png steps 1-4: stand towers, hold roof and tape plank ends, books with the pencil in the left gap (close-up), shake with pencil gone. page-5.png steps 5-6: strip low left to high right, then the other diagonal, taped on base front edge and roof front, hand behind the roof. All reachable in this order; no part is blocked by an earlier one; flat front faces the reader throughout, no mirrored tower.",
+  "page-5.png guesses A-C and step 7: plain tower left, cross tower right, same as steps 5-6; the towers stand still with '?' so the answer is not shown. Step 8 shows 0 of the ruler at one hand.",
+  "page-6.png: the drawn swing of the plain roof matches the 9 cm label at the figure's scale; in 'Why it works' a roof pushed right makes the low-left to high-right diagonal longer and that same strip is marked tight: correct for this geometry. The beat figure shows the plain, taped tower pushed 2 cm.",
+  "page-2.png: flick test shows base held and roof pushed 2 cm, walls bending in S-shape as the clamped walls do; card and strips are drawn to one scale (30 x 21 cm, 17 cm x 15 mm). page-3.png: side view shows the front edge towards the face and the plank behind, right way round; hands on books and near edge match step 4.",
+  "Q5.5: content/PL+2/illustrations/make_figs.py draws the towers, bent towers and strips from pl_plus_2.py itself, so a CAD change changes the figures; design/style/assets.svg holds no separate drawing of these parts."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+2/illustrations/make_figs.py step56(), page 5 steps 5 and 6: the motion arrow starts beside the tower, over the tape on the card, not on the base; start it on the base's front corner or move it closer to the strip.",
+  "make_figs.py adult_place(), page 3: the 'card' label touches the two towers seen from above; move it below them.",
+  "make_figs.py step4(), page 4: the double arrow covers the tip of the child's right thumb; lower it slightly.",
+  "story.md page 2, 'A wall has gaps or breaks?': add that the thick towers have a T in the back of the roof, since they are not pictured."
+ ],
+ "judged_hash": "d7342904ece38294f76a8943fd58c2e613dfb3b7d0317156a01f33498e352808",
+ "pages_viewed": [
+  "dist/preview/PL+2/page-1.png",
+  "dist/preview/PL+2/page-2.png",
+  "dist/preview/PL+2/page-3.png",
+  "dist/preview/PL+2/page-4.png",
+  "dist/preview/PL+2/page-5.png",
+  "dist/preview/PL+2/page-6.png"
+ ],
+ "confidence": "high"
+}

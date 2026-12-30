@@ -1,0 +1,38 @@
+{
+ "judge": "Q",
+ "item": "EM+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/EM+1/cad/out/preview/stand.png (the only part preview) and dist/preview/EM+1/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png; enlarged crops of the PDF figures were used only to check callout end points.",
+  "stand.png against page-1.png (What you need) and page-4.png step 1: same silhouette and proportions: two columns, drawer block off-centre to the left, lower shoulder block on the right, central scale post, raised base with string hole, two flat outer feet. Marks match the CAD: a line every 5 mm, longer lines with numbers 10 to 50.",
+  "Count: spec section 8 and parts.json give stand x1 (plus the EM-1 wand x1). page-1.png shows stand x1 and wand x1; page-4.png chips show 1 x stand and 1 x clip on its string (step 1), 1 x wand (step 2). No extra or missing printed part.",
+  "Wand: no EM-1 preview file is present, so it was checked against wand() in experiments/EM-1/cad/em_1.py: head 32 mm, handle 16 mm, length 120 mm, three dots along the handle. page-1.png and page-3.png agree.",
+  "page-2.png test fit and page-4.png step 2: wand enters from the open front, lifted over the ridge, handle to the right; this is the path assembly_checks() tests. The close-up from below shows one dot beside the right column, as in the CAD (third dot at x = 42 mm, column ends at 35 mm).",
+  "page-2.png section picture: string runs from the clip through the hole, under the raised base and out to the front, matching HOLE_D, LIFT and the hollow post; the labels hole in the base, paper clip, double knot and flag of tape point at their referents.",
+  "Order on page-4.png and page-5.png is feasible: tape feet, wand in, clip up under the magnet over the hole, pull, fall, read, sheet. The 60 mm sheet fits between columns 66 mm apart and lies above the clip at 15 mm (page-5.png step 8).",
+  "Scale readings drawn correctly: example 12 lies between the 10 and 15 lines and the clip top is at the 15 line (page-5.png steps 7 and 8); the band 22 to 28 mm sits between the 20 and 30 lines, and the clip tops are at 15 and 25 (page-6.png).",
+  "page-6.png go further: second clip hooked on the lower end of the first, string still on the first clip: possible with these parts.",
+  "Why not 5: two labels are not quite at their referent (page-1.png scale, page-5.png step 6 string still) and the drawn string tail does not change length; none changes what the reader does.",
+  "design/style/assets.svg holds no EM+1 part; make_figs.py draws the stand and wand directly from the CAD, which meets the intent of Q5.5."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+1/illustrations/make_figs.py parts() (page 1): the scale callout ends on the blank lower post (32 mm above the base; the marks run from 50 to 95 mm). Move its end point up onto the marks, for example height 62.",
+  "make_figs.py step6() (page 5, step 6): the label 'string still' sits under the close-up at the right, without a leader, while the held string is at the left. Put it beside the hand or add a leader to the string.",
+  "make_figs.py step1(), step2(), step3() (page 4): the tape flag lies at the same place with the clip on the base and with the clip lifted about 100 mm, and the tail is much shorter than the 50 cm string allows. Draw a longer tail, or let it run out of the frame.",
+  "make_figs.py step8() (page 5, step 8): the string ends just past the table tape and the tape flag is missing. Let the string run on to its flag or out of the frame.",
+  "make_figs.py step1() (page 4, step 1): the part chips cover the top of the drawer. Show the whole stand below the chips.",
+  "make_figs.py parts() (page 1): the leader's end covers the middle one of the three dots. End it just beside the dots."
+ ],
+ "judged_hash": "f68980e04058f6ca84f4378cefaf7efec9891b0f96a4fd31871ce415bf0d23ab",
+ "pages_viewed": [
+  "dist/preview/EM+1/page-1.png",
+  "dist/preview/EM+1/page-2.png",
+  "dist/preview/EM+1/page-3.png",
+  "dist/preview/EM+1/page-4.png",
+  "dist/preview/EM+1/page-5.png",
+  "dist/preview/EM+1/page-6.png"
+ ],
+ "confidence": "high"
+}

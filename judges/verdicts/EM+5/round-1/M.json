@@ -1,0 +1,24 @@
+{
+ "judge": "M",
+ "item": "EM+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+5/page-1.png to page-6.png (all six), and an enlarged crop of the science diagram on page 6 of dist/pdf-a4/EM+5.pdf.",
+  "Page 6 'Why it works', picture 3 (illustrations/science.svg): the arrow with the '−' starts on top of the foil beside the fingertip and points straight up into empty air. The text says '− flows from the foil into you'. Out of the foil is right, but the path is wrong: the picture shows charge leaving into the air, not through the finger. It also has the same shape and direction as the lift arrows in pictures 2 and 4, so it can be read as 'lift'. This is the key step of the card. M3.1. M1.2 (arrow in the wrong direction) was considered and not applied: the sign and the outward flow are right and the sentence below states the correct path.",
+  "Page 6, line 1: 'In foil, charge can move. The sheet pulls + to the underside and pushes − to the top.' In metal only the − charge (electrons) moves; the underside is + because − has left it. The wording says + travels through the foil, a known misconception, and fits poorly with line 3, where only − flows. M3.1, one-line fix.",
+  "The rest of the mechanism is correct: charging by induction, earthing through the finger, net + after the lift, attraction of uncharged paper, energy from the work of lifting, the sheet keeping almost all its charge. Signs in pictures 1, 2 and 4 are right. The − sign on a rubbed drinks-bottle sheet is the usual one. No intention is given to matter (M5.2 met).",
+  "Predicted result: page 2 labels it 'model estimate' and matches expected.md: 85 % = 17 of 20, damp day 32 % = about 6 of 20, 10 or more lifts 65 % = 13 of 20, swing from 22 to 60 mm = 'about 2 to 6 cm', without a touch up to about 12 mm = 'about 1 cm'. Page 6 gives help rows for no swing and for a swing without a touch, so M3.2 is not reached.",
+  "Tick 'weaker than the spark from a door handle': spec.md section 9 gives at most 0.14 mJ against 1.25 mJ (100 pF at 5 kV; 0.5CV^2 = 1.25 mJ checked). Units are SI and materials are named."
+ ],
+ "blocking_fixes": [
+  "content/EM+5/illustrations/science.svg (and its generator if there is one), page 6 'Why it works', picture 3: replace the vertical arrow and its '−' with an arrow that starts in the foil under the fingertip and runs into the finger and along the hand, with the '−' on that path. Make it look different from the black lift arrows of pictures 2 and 4.",
+  "content/EM+5/story.md, 'Why it works', line 1 (page 6): replace 'In foil, charge can move. The sheet pulls + to the underside and pushes − to the top.' with 'In foil, − can move. The sheet pushes − to the top. Too much + is left at the underside.' Line 2: replace 'Just lift, and they mix again.' with 'Just lift, and the − spreads back.'"
+ ],
+ "non_blocking": [
+  "story.md page 2, 'from about 2 to 6 cm away': 6 cm is the limit of the model, not a computed maximum (expected.md, 'How near'); 'from about 2 cm away or more' would be more exact.",
+  "story.md page 5, step 6: the first 'Just lift' is done without emptying the plate, though wrapping can leave stray charge on it. 'Touch the foil in the air first' would make try 1 equal to tries 2 and 3."
+ ],
+ "judged_hash": "df85bda2b626aef3a90d78a3ff9b8940d5374a79799c7c8390162c56413c77c0",
+ "confidence": "high"
+}

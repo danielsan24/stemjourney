@@ -1,0 +1,67 @@
+{
+ "judge": "L",
+ "item": "PL+5",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Images opened and viewed: dist/preview/PL+5/page-1.png to page-6.png (rendered from dist/pdf-a4/PL+5.pdf), experiments/PL+5/cad/out/preview/rotor.png and handle.png. Only the project's own rotor, handle, plain people, trees, wall and arrows; no logo, mascot, foreign artwork or reproduced instruction panel.",
+  "L1/L2/L3/L11: experiments/PL+5/spec.md section 10 names CAND-359 with two URLs, both 'all rights reserved, cited by URL only', 'Redesign from concept: no geometry, text or images copied'. Both URLs are in research/url_ledger.csv (rows 513 and 527, HTTP 200, read). No adapted element is declared or was found, so no attribution line or NOTICE.md row is due for the card; the sources' own pages were not re-fetched for this verdict.",
+  "L9: experiments/PL+5/cad/pl_plus_5.py builds both parts from named parameters in build123d (rotor(), handle()); no imported mesh or outside geometry. Header: 'Original design, Apache-2.0 (The StemJourney contributors)'; cad/print_notes.md 'Licence' covers both parts of the card. The editable source is in the tree and HOW_TO_PRINT.md points to it.",
+  "L3/L7: content/PL+5/illustrations/make_figs.py draws the figures from the project CAD and own primitives; a search of the 19 SVGs found no <image> or base64 data and no URL besides the SVG namespace. story.md has no quotation from a source.",
+  "L5/L6: the only product name in story.md is 'A1 mini' in the print box (page 2). Printer and slicer names otherwise stand in spec.md section 7, cad/print_notes.md, plate files and HOW_TO_PRINT.md, as factual compatibility mentions. No brand in the title, illustrations or file names; no endorsement implied.",
+  "L6: check_mesh.json and plates.json give the URL of the 180 mm bed figures; NOTICE.md has a row for those numeric facts.",
+  "L4: no file of the episode refers to a quarantined file. The repository-run parts of L4 and L10 are not judged here; LICENSE is Apache-2.0 and NOTICE.md exists.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness tables, every row DISTINCT with a reason, and 8.1 dated development provenance. The card itself shows no characters; premise.md uses only the project's own cast.",
+  "experiments/PL+5/status.json (an episode input) carries a 'passed' status; it was not used for this score."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "91e1854ba950963fdccbd9a340bdd82662ae03aa678692717aeee1d07b8d94cf",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

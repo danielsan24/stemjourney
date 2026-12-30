@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "MA+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check EP=MA+2 ran clean. experiments/MA+2/cad/ma_plus_2.py exports stand, long_arm, short_arm and handle as .stl and .3mf; each pair was loaded and compared here: watertight, one body, identical size and volume. check_mesh ok=True for all four; largest part 149.4 mm (envelope 170).",
+  "A5.1: cad/print_notes.md records orientation, layer, infill, filament, grams and hours per part, and separates the volume model (26.8 g, 0.9 h) from the slicer estimate (23.5 g, 1.39 h). It says plainly that nothing has been printed.",
+  "A5.3 overhangs and bridges: 2.1 mm2 of overhang on the handle's thin peg beside its flat; the band groove's top slope is made of 0.2 mm steps (reported as bridges of at most 10.2 mm at z 53.8 to 54.8, limit 20). Both named in print_notes.md 'Mesh checks'. No support, no brim.",
+  "A5.3 walls: designed minimum 3.6 mm (stand, behind the band groove), 3.78 mm (long arm beside a hole), 4 mm (short arm). Light print tier, no shrink pass needed.",
+  "A5.2: PEG_D, JOINT_D, GRIP_D, M.BORE_FREE, KEY_W and M.KEY_FREE are named parameters. Play tight/nominal/loose: thin pegs 0.15/0.30/0.45; arm on handle and thick peg 0.30/0.45/0.60; key 0.25/0.40/0.55 mm. The three new fits are in the free class (+0.35 to +0.50); the thin peg takes MC-1's 6.0 in 6.3 slip fit by import. No fit locks at -0.15 mm.",
+  "A5.2: the only bought object, a marker of 8 to 14 mm, sits in an open V with a rubber band, which is truly adjustable. The four other fits have a written remedy (peel the lip, turn the peg, contour compensation -0.1 mm), not a slot, shim, wedge or variant. The fit coupon is referenced, with the honest note that it has no ladder for these fits.",
+  "Assembly checks (script output): 48 positions per hole, overlap 0 mm3; thin-peg stress 10.6 MPa (short arm) and 33 MPa (handle) at 20 N.",
+  "Question 3: print/compatibility.md gives a bed and a stock PLA profile for all five printers. print_notes.md states the parts were sliced for the A1, P2S and A1 mini, and not for the CORE One+ and K3. No LW-PLA part, so A5.4 does not apply.",
+  "Question 4: native fit on 180 x 180 mm. cad/out/bed_180mm/plate_1.3mf was opened: four watertight parts, extents 169.4 x 86 x 62 mm, volumes equal to the single meshes; tightest part long_arm, 15.3 mm per side.",
+  "Images viewed: cad/out/preview/stand.png and cad/out/preview/handle.png (the handle's peg meets its collar at a sharp corner). No image is on judge A's input list."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+2/cad/ma_plus_2.py handle(), and print_notes.md 'Loads': the thin peg meets the collar at a sharp corner, the highest-stressed point (33 MPa before the notch effect). Add a root fillet of PEG_FILLET (1 mm) sunk in a ring-shaped relief in the collar face, or fillet it and shorten the collar by SEAT as short_arm() does, so the arm stays at 33 mm.",
+  "experiments/MA+2/cad/ma_plus_2.py and print_notes.md 'Fits', row 'thin pegs': offer a variant handle with MC-1's CRANK_PEG_TIGHT (6.15 mm) for a printer whose handle lifts out; today the row says 'no variant'.",
+  "experiments/MA+2/cad/print_notes.md 'Printer compatibility': slice the plate with the CORE One+ and K3 stock profiles too and record the result, or keep the present statement that this was not done.",
+  "experiments/MA+2/cad/ma_plus_2.py handle(): the bed edge of the collar has no bevel, so a first-layer lip there can tilt the handle on the gear. Bevel it by EF, or name this edge in print_notes.md 'After printing'."
+ ],
+ "judged_hash": "714d50b492bf9a1106f77214bfba3cbc9ccee39510493ca19121c8ffadfddda9",
+ "confidence": "high"
+}

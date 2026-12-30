@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "AC+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/AC+3/cad/out/preview/cup_thin.png, cup_thick.png, cup_thin_strong.png; all 6 rendered pages of dist/pdf-a4/AC+3.pdf.",
+  "K5.1 met. PDF p.5 steps 5, 7 and 8 give the child a countable result (words right of 5) and p.6 'What did you see?' states success (straight: most words; on the floor: hardly a word). p.3 tells the grown-up what to expect: 4 or 5 (3 now and then) against 0 or 1 (2 now and then), labelled as model estimates.",
+  "First-try likelihood: expected.md (an estimate, nothing printed or tried) gives at least 3 words of difference in 92 % of simulated homes, 88 % (3 dB steps) when the whisper is found word by word as on the card. Conditions that would make it fail: whisper too loud (heard through the air), string not lying on the floor, string or cup floor touched. Each is handled on p.5 or p.6.",
+  "The sensitive point, whisper loudness, is a written procedure and not an unstated skill: p.5 step 5 starts softest, goes louder after a missed word, confirms on a new list, then 'Keep this whisper' and step 7 'Not louder!'. New words every time stop memory from faking a score.",
+  "K5.2 met. Fits: ac_plus_3.py SLOT_W 2.0, HOLE_D 8.0, DENT_R 3.5 pass string of 1 to 1.5 mm and assumed knots of 3 to 6.75 mm at +/-0.15 mm; the adjustable feature is one more or a smaller knot (p.2 Test fit). String variation is handled by the named material, thickness and stretch check (p.2). A 0.8 mm floor with gaps or tears has a light check and a spare 1.2 mm cup, with its lower expected success (8 homes in 10) disclosed.",
+  "Failure rows with a visible symptom and a recovery: knot will not go in, comes out, slips through (p.4); too few words with the string straight, noisy room (p.5); words still heard with the floppy string, numbers keep changing (p.6); thick cup not fewer (p.6); crack, fray or sore ear (p.4 to 6). Hard scooting and tricky knots have a helper route (p.4).",
+  "K5.3 met. Stated session 20 min (6-8) and 30 min (9-12), set-up 3 min and clean-up 2 min, under the 45 and 60 min caps; string, word lists and trial (10 min each) are declared for the day before (p.2). Five lists of 5 words plausibly fit, with room for a repeat.",
+  "Bands: 6-8 have pictures for each step, grown-up reading and drawn words for non-readers (p.2); 9-12 have a separate one-change test with its own recovery (p.6).",
+  "Why not 5: small gaps in the word-list supply and in the wording of the whisper search (non_blocking).",
+  "Disclosure: spec.md section 12 row 10, an allowed input, lists changes made 'after judging round 1'. It was not used for the score. No verdict or log was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+3/story.md, p.5 step 5: nothing says what to do if list 3 also gives fewer than 4. Add after 'with list 3.': 'Still fewer? See the help below.'",
+  "content/AC+3/story.md, p.2 Word lists: the p.5 retry uses up lists 7 and 8, so a further whisper search or the p.6 rows ('Use new words each time') have no list left and the grown-up must write words mid-session. Change to ten lists, 7 to 10 spare, and name them in the p.6 rows.",
+  "content/AC+3/story.md, p.5 step 5: change 'A word is wrong?' to 'A word is wrong, or you hear nothing?', since the softest whisper may give silence at first."
+ ],
+ "judged_hash": "62f5fc227770678c721d391af0052cd3259f51fe4b82bb349f3e61c574a89e0e",
+ "confidence": "med"
+}

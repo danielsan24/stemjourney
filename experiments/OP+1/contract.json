@@ -1,0 +1,690 @@
+{
+ "item": "OP+1",
+ "title": "The Turn-Dark Window",
+ "station": null,
+ "concept": "Polarising film lets through only light that wobbles one way, so turning one piece of film over another dims the light, and a quarter turn stops nearly all of it.",
+ "variable": "how far the dial is turned",
+ "explorers_question": "How far must you turn the dial to make the window darkest?",
+ "answer": {
+  "statement": "A quarter turn: from 12 to 3. It is dark again at 9, and bright at 12 and at 6.",
+  "tokens": [
+   "(?i)\\b(a|one) quarter[- ]turn\\b",
+   "(?i)\\bdarkest at 3\\b",
+   "(?i)\\bdark(est)? (again )?at 9\\b",
+   "(?i)\\b90 degrees\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bwobbl",
+   "(?i)\\bpolaris(ed|es)\\b",
+   "(?i)\\bskipping rope\\b",
+   "(?i)\\bone way only\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the window with the pointer at 12 (bright) and between 12 and 1 with a turning arrow; never a dark window, never the pointer at 3 or 9. The Grown-up check gives the numbers and says that some screens' light already wobbles one way: it speaks to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "To 1: a tiny turn is enough.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)to 1: a tiny turn"
+  },
+  {
+   "guess": "To 3: a quarter of the way round.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)to 3: a quarter of the way round"
+  },
+  {
+   "guess": "To 6: it must be upside down.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)to 6: it must be upside down"
+  }
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "name": "base",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "base, its film piece and tape",
+   "reused_from": null
+  },
+  {
+   "id": "dial",
+   "name": "dial",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "dial, its pointer, its film piece and tape",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "phone or tablet",
+    "qty": "1, screen at least 6 cm wide"
+   },
+   {
+    "item": "linear polarising film (bought)",
+    "qty": "1 sheet, at least 10 × 10 cm, at most 0.8 mm thick, not sticky-backed"
+   },
+   {
+    "item": "clear sticky tape",
+    "qty": "4 bits, about 1 × 2.5 cm; 9–12: 6 strips, about 8 cm long"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "dark pen",
+    "qty": "1"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, grown-up only"
+   }
+  ],
+  "nice": [
+   {
+    "item": "flat, clear plastic lid, at least 8 cm wide",
+    "why": "9–12: go further, with layers of the shiny clear tape"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "dark_first",
+   "what": "first darkest number, turning from 12",
+   "unit": "number on the base",
+   "planned": 3,
+   "tolerance": 0,
+   "booklet_regex": "(?i)darkest close to (\\d+) and close to 9",
+   "page": 3
+  },
+  {
+   "id": "dark_second",
+   "what": "second darkest number",
+   "unit": "number on the base",
+   "planned": 9,
+   "tolerance": 0,
+   "booklet_regex": "(?i)darkest close to 3 and close to (\\d+)",
+   "page": 3
+  },
+  {
+   "id": "bright_far",
+   "what": "bright again at",
+   "unit": "number on the base",
+   "planned": 6,
+   "tolerance": 0,
+   "booklet_regex": "(?i)bright at 12 and at (\\d+)",
+   "page": 3
+  },
+  {
+   "id": "percent_at_1",
+   "what": "share of the brightest light at 1, perfect films",
+   "unit": "%",
+   "planned": 75,
+   "tolerance": 0,
+   "booklet_regex": "(?i)at 1[^.]{0,40}about (\\d+) %",
+   "page": 6
+  },
+  {
+   "id": "percent_at_2",
+   "what": "share of the brightest light at 2, perfect films",
+   "unit": "%",
+   "planned": 25,
+   "tolerance": 0,
+   "booklet_regex": "(?i)at 2[^.]{0,40}about (\\d+) %",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "always_dim",
+   "symptom": "The window is dim all the way round.",
+   "recovery": "Pointer to 12. The grown-up turns base and dial together on the screen until the window is brightest, then you start again. Check that the screen is at full brightness.",
+   "fix_regex": "(?i)dim all the way round[\\s\\S]{0,160}until the window is brightest"
+  },
+  {
+   "id": "dark_at_12",
+   "symptom": "It is dark at 12 and bright at 3.",
+   "recovery": "One film piece lies the other way. The grown-up turns one piece over like a page and tapes it in again. Still dark at 12? The grown-up cuts one new piece with its long side across the sheet, the other way from before.",
+   "fix_regex": "(?i)dark at 12[\\s\\S]{0,140}turns one piece over like a page"
+  },
+  {
+   "id": "not_dark",
+   "symptom": "It gets dimmer, but never really dark.",
+   "recovery": "Dim the room and move away from the window: room light shines on the film. Check that the cover sheets are off both faces of the film.",
+   "fix_regex": "(?i)never really dark[\\s\\S]{0,200}cover sheets are off"
+  },
+  {
+   "id": "no_change",
+   "symptom": "Nothing changes when you turn the dial.",
+   "recovery": "One film piece is missing, or it is not linear polarising film. The grown-up checks both pockets and the film's label.",
+   "fix_regex": "(?i)nothing changes when you turn the dial[\\s\\S]{0,160}both pockets"
+  },
+  {
+   "id": "between",
+   "symptom": "The darkest place is between two numbers.",
+   "recovery": "That happens when a film piece lies a little crooked. Choose the nearest number, or the grown-up straightens the film.",
+   "fix_regex": "(?i)between two numbers[\\s\\S]{0,120}nearest number"
+  },
+  {
+   "id": "base_turns",
+   "symptom": "The base turns too, or tips.",
+   "recovery": "One hand, either one, holds the base flat on the screen all the time. Or the grown-up holds the base and you turn.",
+   "fix_regex": "(?i)base turns too[\\s\\S]{0,160}grown-up holds the base"
+  },
+  {
+   "id": "stiff",
+   "symptom": "The dial is stiff.",
+   "recovery": "A bit of tape sticks up. The grown-up presses it flat and peels off any strings.",
+   "fix_regex": "(?i)dial is stiff[\\s\\S]{0,120}presses it flat"
+  },
+  {
+   "id": "screen_off",
+   "symptom": "The screen goes off or dims.",
+   "recovery": "The grown-up sets it to stay on, at full brightness, and turns automatic brightness off.",
+   "fix_regex": "(?i)screen goes off[\\s\\S]{0,120}stay on"
+  },
+  {
+   "id": "no_colours",
+   "symptom": "9–12: the tape shows no colours.",
+   "recovery": "Turn the lid a little more. Matt tape often shows none: try another shiny clear tape.",
+   "fix_regex": "(?i)no colours[\\s\\S]{0,80}matt tape often shows none"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: a phone or tablet with a screen at least 6 cm wide; one sheet of linear polarising film, at least 10 × 10 cm and at most 0.8 mm thick, not sticky-backed; clear sticky tape; a ruler; a pencil; a dark pen; scissors (grown-up only).",
+   "regex": "(?i)Needed:[\\s*]+a[\\s*]+phone[\\s*]+or[\\s*]+tablet[\\s*]+with[\\s*]+a[\\s*]+screen[\\s*]+at[\\s*]+least[\\s*]+6[\\s*]+cm[\\s*]+wide;[\\s*]+one[\\s*]+sheet[\\s*]+of[\\s*]+linear[\\s*]+polarising[\\s*]+film,[\\s*]+at[\\s*]+least[\\s*]+10[\\s*]+×[\\s*]+10[\\s*]+cm[\\s*]+and[\\s*]+at[\\s*]+most[\\s*]+0\\.8[\\s*]+mm[\\s*]+thick,[\\s*]+not[\\s*]+sticky-backed;[\\s*]+clear[\\s*]+sticky[\\s*]+tape;[\\s*]+a[\\s*]+ruler;[\\s*]+a[\\s*]+pencil;[\\s*]+a[\\s*]+dark[\\s*]+pen;[\\s*]+scissors[\\s*]+\\(grown-up[\\s*]+only\\)\\.",
+   "why": "B, K"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have, for 9–12: a flat, clear plastic lid, at least 8 cm wide, washed and dry.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have,[\\s*]+for[\\s*]+9–12:[\\s*]+a[\\s*]+flat,[\\s*]+clear[\\s*]+plastic[\\s*]+lid,[\\s*]+at[\\s*]+least[\\s*]+8[\\s*]+cm[\\s*]+wide,[\\s*]+washed[\\s*]+and[\\s*]+dry\\.",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from station 13 is needed: print these two.",
+   "regex": "(?i)No[\\s*]+part[\\s*]+from[\\s*]+station[\\s*]+13[\\s*]+is[\\s*]+needed:[\\s*]+print[\\s*]+these[\\s*]+two\\.",
+   "why": "A: families without OP-1"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm (one plate), or bed_180mm (two plates) for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\),[\\s*]+or[\\s*]+bed_180mm[\\s*]+\\(two[\\s*]+plates\\)[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer[\\s*]+such[\\s*]+as[\\s*]+the[\\s*]+A1[\\s*]+mini\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "light_colour",
+   "page": 2,
+   "text": "Choose a light colour, so that the dark numbers show.",
+   "regex": "(?i)Choose[\\s*]+a[\\s*]+light[\\s*]+colour,[\\s*]+so[\\s*]+that[\\s*]+the[\\s*]+dark[\\s*]+numbers[\\s*]+show\\.",
+   "why": "R: the marks are inked with a dark pen"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any sharp first-layer lip, above all round the dial's foot and round both windows. Bin them straight away.",
+   "regex": "(?i)Peel[\\s*]+off[\\s*]+loose[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip,[\\s*]+above[\\s*]+all[\\s*]+round[\\s*]+the[\\s*]+dial's[\\s*]+foot[\\s*]+and[\\s*]+round[\\s*]+both[\\s*]+windows\\.[\\s*]+Bin[\\s*]+them[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "ink",
+   "page": 2,
+   "text": "Go over the pointer, the lines and the numbers with a dark pen.",
+   "regex": "(?i)Go[\\s*]+over[\\s*]+the[\\s*]+pointer,[\\s*]+the[\\s*]+lines[\\s*]+and[\\s*]+the[\\s*]+numbers[\\s*]+with[\\s*]+a[\\s*]+dark[\\s*]+pen\\.",
+   "why": "K, R: one-colour prints"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: put the dial in the base and turn it once round. It turns with one finger and lifts out.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+put[\\s*]+the[\\s*]+dial[\\s*]+in[\\s*]+the[\\s*]+base[\\s*]+and[\\s*]+turn[\\s*]+it[\\s*]+once[\\s*]+round\\.[\\s*]+It[\\s*]+turns[\\s*]+with[\\s*]+one[\\s*]+finger[\\s*]+and[\\s*]+lifts[\\s*]+out\\.",
+   "why": "K"
+  },
+  {
+   "id": "cut_film",
+   "page": 2,
+   "text": "The day before, the grown-up cuts the film. Draw two pieces, each 4.5 × 3.5 cm, with their long sides along the same edge of the sheet. Cut them out. Only the grown-up cuts; bin the offcuts and put the scissors away before the child joins.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+the[\\s*]+grown-up[\\s*]+cuts[\\s*]+the[\\s*]+film\\.[\\s*]+Draw[\\s*]+two[\\s*]+pieces,[\\s*]+each[\\s*]+4\\.5[\\s*]+×[\\s*]+3\\.5[\\s*]+cm,[\\s*]+with[\\s*]+their[\\s*]+long[\\s*]+sides[\\s*]+along[\\s*]+the[\\s*]+same[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+sheet\\.[\\s*]+Cut[\\s*]+them[\\s*]+out\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+cuts;[\\s*]+bin[\\s*]+the[\\s*]+offcuts[\\s*]+and[\\s*]+put[\\s*]+the[\\s*]+scissors[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+joins\\.",
+   "why": "F13, F14, K"
+  },
+  {
+   "id": "fit_film",
+   "page": 2,
+   "text": "Peel the thin cover sheets off both faces of each piece and bin them. Lay one piece in the pocket of the base and one in the pocket of the dial. Too big? Trim it until it lies flat. Tape each short end down with a bit of tape about 1 × 2.5 cm, clear of the round window.",
+   "regex": "(?i)Peel[\\s*]+the[\\s*]+thin[\\s*]+cover[\\s*]+sheets[\\s*]+off[\\s*]+both[\\s*]+faces[\\s*]+of[\\s*]+each[\\s*]+piece[\\s*]+and[\\s*]+bin[\\s*]+them\\.[\\s*]+Lay[\\s*]+one[\\s*]+piece[\\s*]+in[\\s*]+the[\\s*]+pocket[\\s*]+of[\\s*]+the[\\s*]+base[\\s*]+and[\\s*]+one[\\s*]+in[\\s*]+the[\\s*]+pocket[\\s*]+of[\\s*]+the[\\s*]+dial\\.[\\s*]+Too[\\s*]+big\\?[\\s*]+Trim[\\s*]+it[\\s*]+until[\\s*]+it[\\s*]+lies[\\s*]+flat\\.[\\s*]+Tape[\\s*]+each[\\s*]+short[\\s*]+end[\\s*]+down[\\s*]+with[\\s*]+a[\\s*]+bit[\\s*]+of[\\s*]+tape[\\s*]+about[\\s*]+1[\\s*]+×[\\s*]+2\\.5[\\s*]+cm,[\\s*]+clear[\\s*]+of[\\s*]+the[\\s*]+round[\\s*]+window\\.",
+   "why": "F13, K"
+  },
+  {
+   "id": "check_film",
+   "page": 2,
+   "text": "Check the film the day before: do the set-up, then turn the pointer from 12 to 6. The window must be bright at 12 and darkest close to 3. Dark at 12? Take one piece out, turn it over like a page and tape it in again. Still dark at 12? Cut one new piece with its long side across the sheet, the other way from before.",
+   "regex": "(?i)Check[\\s*]+the[\\s*]+film[\\s*]+the[\\s*]+day[\\s*]+before:[\\s*]+do[\\s*]+the[\\s*]+set-up,[\\s*]+then[\\s*]+turn[\\s*]+the[\\s*]+pointer[\\s*]+from[\\s*]+12[\\s*]+to[\\s*]+6\\.[\\s*]+The[\\s*]+window[\\s*]+must[\\s*]+be[\\s*]+bright[\\s*]+at[\\s*]+12[\\s*]+and[\\s*]+darkest[\\s*]+close[\\s*]+to[\\s*]+3\\.[\\s*]+Dark[\\s*]+at[\\s*]+12\\?[\\s*]+Take[\\s*]+one[\\s*]+piece[\\s*]+out,[\\s*]+turn[\\s*]+it[\\s*]+over[\\s*]+like[\\s*]+a[\\s*]+page[\\s*]+and[\\s*]+tape[\\s*]+it[\\s*]+in[\\s*]+again\\.[\\s*]+Still[\\s*]+dark[\\s*]+at[\\s*]+12\\?[\\s*]+Cut[\\s*]+one[\\s*]+new[\\s*]+piece[\\s*]+with[\\s*]+its[\\s*]+long[\\s*]+side[\\s*]+across[\\s*]+the[\\s*]+sheet,[\\s*]+the[\\s*]+other[\\s*]+way[\\s*]+from[\\s*]+before\\.",
+   "why": "K: untried by anyone, so checked in each home"
+  },
+  {
+   "id": "check_film_help",
+   "page": 2,
+   "text": "No change? Check for film in both pockets, and for \"linear\" on its label. Never really dark? Dim the room, and check that all cover sheets are off.",
+   "regex": "(?i)No[\\s*]+change\\?[\\s*]+Check[\\s*]+for[\\s*]+film[\\s*]+in[\\s*]+both[\\s*]+pockets,[\\s*]+and[\\s*]+for[\\s*]+\"linear\"[\\s*]+on[\\s*]+its[\\s*]+label\\.[\\s*]+Never[\\s*]+really[\\s*]+dark\\?[\\s*]+Dim[\\s*]+the[\\s*]+room,[\\s*]+and[\\s*]+check[\\s*]+that[\\s*]+all[\\s*]+cover[\\s*]+sheets[\\s*]+are[\\s*]+off\\.",
+   "why": "K"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: make the whole screen plain white, for example with an empty note (dark mode off, keyboard closed). Full brightness, automatic brightness off, and set the screen to stay on. Never use the torch. Lay the phone or tablet flat on a table. Dim the room, away from a sunny window, but leave enough light to walk about safely.",
+   "regex": "(?i)Set-up:[\\s*]+make[\\s*]+the[\\s*]+whole[\\s*]+screen[\\s*]+plain[\\s*]+white,[\\s*]+for[\\s*]+example[\\s*]+with[\\s*]+an[\\s*]+empty[\\s*]+note[\\s*]+\\(dark[\\s*]+mode[\\s*]+off,[\\s*]+keyboard[\\s*]+closed\\)\\.[\\s*]+Full[\\s*]+brightness,[\\s*]+automatic[\\s*]+brightness[\\s*]+off,[\\s*]+and[\\s*]+set[\\s*]+the[\\s*]+screen[\\s*]+to[\\s*]+stay[\\s*]+on\\.[\\s*]+Never[\\s*]+use[\\s*]+the[\\s*]+torch\\.[\\s*]+Lay[\\s*]+the[\\s*]+phone[\\s*]+or[\\s*]+tablet[\\s*]+flat[\\s*]+on[\\s*]+a[\\s*]+table\\.[\\s*]+Dim[\\s*]+the[\\s*]+room,[\\s*]+away[\\s*]+from[\\s*]+a[\\s*]+sunny[\\s*]+window,[\\s*]+but[\\s*]+leave[\\s*]+enough[\\s*]+light[\\s*]+to[\\s*]+walk[\\s*]+about[\\s*]+safely\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "align",
+   "page": 3,
+   "text": "Wipe the screen and the base. Set the pointer to 12 and put the window on the screen. Turn base and dial together, slowly, until the window is brightest. Nothing changes? Any way round is fine. Then turn the phone, with the window on it, so that 12 is far from the child.",
+   "regex": "(?i)Wipe[\\s*]+the[\\s*]+screen[\\s*]+and[\\s*]+the[\\s*]+base\\.[\\s*]+Set[\\s*]+the[\\s*]+pointer[\\s*]+to[\\s*]+12[\\s*]+and[\\s*]+put[\\s*]+the[\\s*]+window[\\s*]+on[\\s*]+the[\\s*]+screen\\.[\\s*]+Turn[\\s*]+base[\\s*]+and[\\s*]+dial[\\s*]+together,[\\s*]+slowly,[\\s*]+until[\\s*]+the[\\s*]+window[\\s*]+is[\\s*]+brightest\\.[\\s*]+Nothing[\\s*]+changes\\?[\\s*]+Any[\\s*]+way[\\s*]+round[\\s*]+is[\\s*]+fine\\.[\\s*]+Then[\\s*]+turn[\\s*]+the[\\s*]+phone,[\\s*]+with[\\s*]+the[\\s*]+window[\\s*]+on[\\s*]+it,[\\s*]+so[\\s*]+that[\\s*]+12[\\s*]+is[\\s*]+far[\\s*]+from[\\s*]+the[\\s*]+child\\.",
+   "why": "K: some screens' light already wobbles one way"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, the cutting, the film and its tape, the screen, the set-up. The child does: looking, guessing, turning the dial, reading the numbers; ages 9–12: sticking tape strips on the lid.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+the[\\s*]+printing,[\\s*]+the[\\s*]+cutting,[\\s*]+the[\\s*]+film[\\s*]+and[\\s*]+its[\\s*]+tape,[\\s*]+the[\\s*]+screen,[\\s*]+the[\\s*]+set-up\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+looking,[\\s*]+guessing,[\\s*]+turning[\\s*]+the[\\s*]+dial,[\\s*]+reading[\\s*]+the[\\s*]+numbers;[\\s*]+ages[\\s*]+9–12:[\\s*]+sticking[\\s*]+tape[\\s*]+strips[\\s*]+on[\\s*]+the[\\s*]+lid\\.",
+   "why": "F17"
+  },
+  {
+   "id": "no_sun",
+   "page": 3,
+   "text": "Never look at the sun, with the film or without it: it can blind you. The film is no protection.",
+   "regex": "(?i)Never[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+sun,[\\s*]+with[\\s*]+the[\\s*]+film[\\s*]+or[\\s*]+without[\\s*]+it:[\\s*]+it[\\s*]+can[\\s*]+blind[\\s*]+you\\.[\\s*]+The[\\s*]+film[\\s*]+is[\\s*]+no[\\s*]+protection\\.",
+   "why": "F: eyes"
+  },
+  {
+   "id": "only_light",
+   "page": 3,
+   "text": "A phone or tablet lying flat on the table is the only light you look at.",
+   "regex": "(?i)A[\\s*]+phone[\\s*]+or[\\s*]+tablet[\\s*]+lying[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+is[\\s*]+the[\\s*]+only[\\s*]+light[\\s*]+you[\\s*]+look[\\s*]+at\\.",
+   "why": "F: eyes"
+  },
+  {
+   "id": "not_glasses",
+   "page": 3,
+   "text": "The window stays on the table: nobody holds it up to a window, a lamp or the sky, and nobody makes glasses from the film.",
+   "regex": "(?i)The[\\s*]+window[\\s*]+stays[\\s*]+on[\\s*]+the[\\s*]+table:[\\s*]+nobody[\\s*]+holds[\\s*]+it[\\s*]+up[\\s*]+to[\\s*]+a[\\s*]+window,[\\s*]+a[\\s*]+lamp[\\s*]+or[\\s*]+the[\\s*]+sky,[\\s*]+and[\\s*]+nobody[\\s*]+makes[\\s*]+glasses[\\s*]+from[\\s*]+the[\\s*]+film\\.",
+   "why": "F: eyes"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the base, the dial, its pointer, both film pieces and their tape.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+dial,[\\s*]+its[\\s*]+pointer,[\\s*]+both[\\s*]+film[\\s*]+pieces[\\s*]+and[\\s*]+their[\\s*]+tape\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the base, the dial or the pointer cracks, a film piece comes loose, or the phone or tablet gets hot.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+dial[\\s*]+or[\\s*]+the[\\s*]+pointer[\\s*]+cracks,[\\s*]+a[\\s*]+film[\\s*]+piece[\\s*]+comes[\\s*]+loose,[\\s*]+or[\\s*]+the[\\s*]+phone[\\s*]+or[\\s*]+tablet[\\s*]+gets[\\s*]+hot\\.",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 2,
+   "text": "Children under 3 in the house: keep the film, the offcuts, the tape and broken bits out of reach: small bits can choke.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+film,[\\s*]+the[\\s*]+offcuts,[\\s*]+the[\\s*]+tape[\\s*]+and[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach:[\\s*]+small[\\s*]+bits[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "test_objects",
+   "page": 3,
+   "text": "The child handles only the base, the dial, the lid, the phone or tablet and, at ages 9–12, tape strips about 8 cm long: nothing smaller than 3 cm.",
+   "regex": "(?i)The[\\s*]+child[\\s*]+handles[\\s*]+only[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+dial,[\\s*]+the[\\s*]+lid,[\\s*]+the[\\s*]+phone[\\s*]+or[\\s*]+tablet[\\s*]+and,[\\s*]+at[\\s*]+ages[\\s*]+9–12,[\\s*]+tape[\\s*]+strips[\\s*]+about[\\s*]+8[\\s*]+cm[\\s*]+long:[\\s*]+nothing[\\s*]+smaller[\\s*]+than[\\s*]+3[\\s*]+cm\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (estimate): the window is darkest close to 3 and close to 9, and bright at 12 and at 6. Dark means very dim, not always black. Keep it to yourself until the child has looked.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(estimate\\):[\\s*]+the[\\s*]+window[\\s*]+is[\\s*]+darkest[\\s*]+close[\\s*]+to[\\s*]+3[\\s*]+and[\\s*]+close[\\s*]+to[\\s*]+9,[\\s*]+and[\\s*]+bright[\\s*]+at[\\s*]+12[\\s*]+and[\\s*]+at[\\s*]+6\\.[\\s*]+Dark[\\s*]+means[\\s*]+very[\\s*]+dim,[\\s*]+not[\\s*]+always[\\s*]+black\\.[\\s*]+Keep[\\s*]+it[\\s*]+to[\\s*]+yourself[\\s*]+until[\\s*]+the[\\s*]+child[\\s*]+has[\\s*]+looked\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: put the phone's settings back. Store the base and the dial together, with the spare film, in a bag, out of reach of children under 3. Peel the tape off the lid and bin it.",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+put[\\s*]+the[\\s*]+phone's[\\s*]+settings[\\s*]+back\\.[\\s*]+Store[\\s*]+the[\\s*]+base[\\s*]+and[\\s*]+the[\\s*]+dial[\\s*]+together,[\\s*]+with[\\s*]+the[\\s*]+spare[\\s*]+film,[\\s*]+in[\\s*]+a[\\s*]+bag,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+Peel[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+lid[\\s*]+and[\\s*]+bin[\\s*]+it\\.",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What changed when you turned it?\" \"Is that the darkest place, or does it go on?\"",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+changed[\\s*]+when[\\s*]+you[\\s*]+turned[\\s*]+it\\?\"[\\s*]+\"Is[\\s*]+that[\\s*]+the[\\s*]+darkest[\\s*]+place,[\\s*]+or[\\s*]+does[\\s*]+it[\\s*]+go[\\s*]+on\\?\"",
+   "why": "N"
+  },
+  {
+   "id": "step_no_sun",
+   "page": 4,
+   "text": "Never look at the sun, with the film or without it: it can blind you. The film is no protection.",
+   "regex": "(?i)Never[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+sun,[\\s*]+with[\\s*]+the[\\s*]+film[\\s*]+or[\\s*]+without[\\s*]+it:[\\s*]+it[\\s*]+can[\\s*]+blind[\\s*]+you\\.[\\s*]+The[\\s*]+film[\\s*]+is[\\s*]+no[\\s*]+protection\\.",
+   "why": "F, before the first look"
+  },
+  {
+   "id": "step_only_light",
+   "page": 4,
+   "text": "A phone or tablet lying flat on the table is the only light you look at.",
+   "regex": "(?i)A[\\s*]+phone[\\s*]+or[\\s*]+tablet[\\s*]+lying[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+is[\\s*]+the[\\s*]+only[\\s*]+light[\\s*]+you[\\s*]+look[\\s*]+at\\.",
+   "why": "F, before the first look"
+  },
+  {
+   "id": "step_hold",
+   "page": 4,
+   "text": "One hand holds the base flat on the screen all the time.",
+   "regex": "(?i)One[\\s*]+hand[\\s*]+holds[\\s*]+the[\\s*]+base[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+screen[\\s*]+all[\\s*]+the[\\s*]+time\\.",
+   "why": "K: the base sticks out past a phone"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess: how far must you turn the pointer from 12? Where is the window darkest: at 1, at 3 or at 6?",
+   "regex": "(?i)Guess:[\\s*]+how[\\s*]+far[\\s*]+must[\\s*]+you[\\s*]+turn[\\s*]+the[\\s*]+pointer[\\s*]+from[\\s*]+12\\?[\\s*]+Where[\\s*]+is[\\s*]+the[\\s*]+window[\\s*]+darkest:[\\s*]+at[\\s*]+1,[\\s*]+at[\\s*]+3[\\s*]+or[\\s*]+at[\\s*]+6\\?",
+   "why": "G"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "extra_no_sun",
+   "page": 6,
+   "text": "Never look at the sun, with the film or without it: it can blind you. The film is no protection.",
+   "regex": "(?i)Never[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+sun,[\\s*]+with[\\s*]+the[\\s*]+film[\\s*]+or[\\s*]+without[\\s*]+it:[\\s*]+it[\\s*]+can[\\s*]+blind[\\s*]+you\\.[\\s*]+The[\\s*]+film[\\s*]+is[\\s*]+no[\\s*]+protection\\.",
+   "why": "F, at 9–12: go further"
+  },
+  {
+   "id": "extra_only_light",
+   "page": 6,
+   "text": "A phone or tablet lying flat on the table is the only light you look at.",
+   "regex": "(?i)A[\\s*]+phone[\\s*]+or[\\s*]+tablet[\\s*]+lying[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+is[\\s*]+the[\\s*]+only[\\s*]+light[\\s*]+you[\\s*]+look[\\s*]+at\\.",
+   "why": "F, at 9–12: go further"
+  },
+  {
+   "id": "extra_tape",
+   "page": 6,
+   "text": "The grown-up cuts six 8 cm tape strips and puts the scissors away before you start.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+cuts[\\s*]+six[\\s*]+8[\\s*]+cm[\\s*]+tape[\\s*]+strips[\\s*]+and[\\s*]+puts[\\s*]+the[\\s*]+scissors[\\s*]+away[\\s*]+before[\\s*]+you[\\s*]+start\\.",
+   "why": "F14, at 9–12: go further"
+  },
+  {
+   "id": "extra_scissors",
+   "page": 6,
+   "text": "The grown-up cuts a new piece, long side across the sheet, the other way from before, bins the offcuts and puts the scissors away before you go on.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+cuts[\\s*]+a[\\s*]+new[\\s*]+piece,[\\s*]+long[\\s*]+side[\\s*]+across[\\s*]+the[\\s*]+sheet,[\\s*]+the[\\s*]+other[\\s*]+way[\\s*]+from[\\s*]+before,[\\s*]+bins[\\s*]+the[\\s*]+offcuts[\\s*]+and[\\s*]+puts[\\s*]+the[\\s*]+scissors[\\s*]+away[\\s*]+before[\\s*]+you[\\s*]+go[\\s*]+on\\.",
+   "why": "F14, at the second cut"
+  },
+  {
+   "id": "step_no_sun_try",
+   "page": 5,
+   "text": "Never look at the sun, with the film or without it: it can blind you. The film is no protection.",
+   "regex": "(?i)Never[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+sun,[\\s*]+with[\\s*]+the[\\s*]+film[\\s*]+or[\\s*]+without[\\s*]+it:[\\s*]+it[\\s*]+can[\\s*]+blind[\\s*]+you\\.[\\s*]+The[\\s*]+film[\\s*]+is[\\s*]+no[\\s*]+protection\\.",
+   "why": "F, before the first look"
+  },
+  {
+   "id": "step_only_light_try",
+   "page": 5,
+   "text": "A phone or tablet lying flat on the table is the only light you look at.",
+   "regex": "(?i)A[\\s*]+phone[\\s*]+or[\\s*]+tablet[\\s*]+lying[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+is[\\s*]+the[\\s*]+only[\\s*]+light[\\s*]+you[\\s*]+look[\\s*]+at\\.",
+   "why": "F, before the first look"
+  },
+  {
+   "id": "step_hold_try",
+   "page": 5,
+   "text": "One hand holds the base flat on the screen all the time.",
+   "regex": "(?i)One[\\s*]+hand[\\s*]+holds[\\s*]+the[\\s*]+base[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+screen[\\s*]+all[\\s*]+the[\\s*]+time\\.",
+   "why": "K: the base sticks out past a phone"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "film": [
+   "polariser",
+   "filter",
+   "foil",
+   "lens"
+  ],
+  "dial": [
+   "ring",
+   "knob",
+   "wheel"
+  ],
+  "base": [
+   "frame"
+  ],
+  "pointer": [
+   "arrow",
+   "needle"
+  ],
+  "window": [
+   "porthole",
+   "viewer"
+  ],
+  "wobble": [
+   "vibrate",
+   "oscillate"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any sharp first-layer lip"
+  },
+  {
+   "id": "ink",
+   "when": "right after printing",
+   "regex": "(?i)go over the pointer, the lines and the numbers"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit, right after printing"
+  },
+  {
+   "id": "cut_film",
+   "when": "the day before",
+   "regex": "(?i)the day before, the grown-up cuts the film"
+  },
+  {
+   "id": "fit_film",
+   "when": "the day before",
+   "regex": "(?i)peel the thin cover sheets off both faces"
+  },
+  {
+   "id": "check_film",
+   "when": "the day before",
+   "regex": "(?i)check the film the day before"
+  },
+  {
+   "id": "set_up",
+   "when": "just before the session",
+   "regex": "(?i)set-up: make the whole screen plain white"
+  },
+  {
+   "id": "align",
+   "when": "just before the session",
+   "regex": "(?i)until the window is brightest"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up: put the phone's settings back"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "wobble",
+   "text": "Light wobbles from side to side as it travels, a bit like a wave on a skipping rope. The film lets through only the light that wobbles one way.",
+   "true_for": [
+    "both films"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "same_way",
+   "text": "At 12 both films point the same way: the light that gets through the first film gets through the second one too. At 6 the dial has made half a turn, and the films point the same way again.",
+   "true_for": [
+    "pointer at 12 and 6"
+   ],
+   "false_for": [
+    "every other place"
+   ]
+  },
+  {
+   "id": "crossed",
+   "text": "A quarter turn, and the second film points across the first. It stops nearly all the light that the first film lets through.",
+   "true_for": [
+    "pointer at 3 and 9"
+   ],
+   "false_for": [
+    "every other place"
+   ]
+  },
+  {
+   "id": "between",
+   "text": "In between, only part of the light gets through: at 1 about 75 % of the light at 12, at 2 about 25 %.",
+   "true_for": [
+    "pointer at 1 and 2, films lined up at 12"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "screens",
+   "text": "The light of many screens already wobbles mostly one way. That is why the window itself had to be turned to its brightest place first.",
+   "true_for": [
+    "many phones, tablets and laptops"
+   ],
+   "false_for": [
+    "screens whose light wobbles every way"
+   ]
+  },
+  {
+   "id": "tape",
+   "text": "Clear tape changes the way the light wobbles, and not by the same amount for each colour. So some colours get through the second film and others do not. One more layer changes the mix.",
+   "true_for": [
+    "most shiny clear tapes"
+   ],
+   "false_for": [
+    "many matt tapes"
+   ]
+  },
+  {
+   "id": "glare",
+   "text": "Light that bounces off water or a shiny table at a slant also wobbles mostly one way. That is how some sunglasses, made with this film, cut the glare. No sunglasses make it safe to look at the sun.",
+   "true_for": [
+    "polarising sunglasses"
+   ],
+   "false_for": [
+    "ordinary sunglasses"
+   ]
+  }
+ ],
+ "load_steps": [],
+ "model_checks": [
+  {
+   "where": "page 5 test, page 6 answer",
+   "text": "darkest at 3",
+   "model_output": "works in 97.1 % of 4000 simulated homes; the child's darkest place lies at 2.64 to 3.36 in 9 of 10",
+   "result": "clear"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "dark again at 9, bright at 12 and 6",
+   "model_output": "dark = [3, 9], bright = [6, 12]",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "very dim, not always black",
+   "model_output": "63.6 times less light than at 12 in the middle home, 22.4 times at the 5th percentile",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why it works",
+   "text": "at 1 about 75 %, at 2 about 25 %",
+   "model_output": "cos² 30 = 75 %, cos² 60 = 25 % (perfect films)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9–12: go further",
+   "text": "most shiny clear tapes show colours that change with the layers",
+   "model_output": "two of the three layer counts look clearly different in 86.7 % of homes, with a clear colour in 81.0 %; tape values are assumed",
+   "result": "ok with 'most', and a help row"
+  }
+ ]
+}

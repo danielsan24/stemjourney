@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "OP+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/OP+1/cad/out/preview/base.png and dial.png; dist/preview/OP+1/page-1.png to page-6.png, plus enlarged crops of the figures on all six pages to check details.",
+  "Q5.1 count: spec section 8 and cad/parts.json list base x1 and dial x1. page-1.png shows 'base x1' and 'dial x1' in the What-you-need picture and text; page-4.png step 1 repeats '1 x base, 1 x dial'. No invented or missing printed part.",
+  "Q5.1 shape: base.png (round plate, 12 upright cut numbers with lines, stepped well, oblong pocket, round window) matches the base on page-1.png and page-2.png. dial.png (open cup, 12 finger hollows, wedge pointer between two hollows, oblong pocket, round window) matches the dial in page-1.png, page-2.png and page-4.png; the pointer is black because the grown-up inks it (page 2).",
+  "page-2.png: the test-fit picture lowers the dial straight into the well (CAD assembly_checks lift 1, 3 and 5 mm clear). The film picture shows oblong film with long side 9 to 3 in both pockets and two tapes over the short ends, clear of the window, as in FILM_L/FILM_W and TAPE_IN. The cutting picture shows 4.5 cm sides on one edge.",
+  "page-3.png: both hands on the base turn base and dial together with the pointer at 12; the base overhangs the phone as in print_notes (106 mm on a 70 mm phone).",
+  "page-4.png steps 1 to 4: lift out, set beside, put back, look from 30 cm. The order is possible: nothing holds the dial down. The film, tape and pointer keep the same orientation from step to step; the close-up in step 3 shows the pointer just inside the line at 12, as in the CAD (tip 40.5 mm, line end 41.5 mm).",
+  "page-5.png steps 5 to 7: the film and tape turn with the pointer, clockwise arrows agree with the numbers; the question marks cover only the answer.",
+  "page-6.png: at 3 and 9 the dial's film stands across, at 12 and 6 it lies along, matching dial_in_use(). The tape picture has the possible order base, lid, dial, with the pointer at 3.",
+  "Q5.2: the leaders for pointer, base, dial, window, film, tape and phone end on the right feature (pages 1, 2, 4). Only the 'lid' leader on page 6 ends at a spot where the clear lid overlaps the base's rim, so it can be read as the rim.",
+  "Q5.5: the printed parts are not in design/style/assets.svg; content/OP+1/illustrations/make_figs.py draws them directly from the CAD solids, so the proportions follow the CAD. The purpose of the criterion is met."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/OP+1/illustrations/tape.svg (make_figs.py tape()), page 6: end the 'lid' leader on a part of the lid that is not over the base, for example its upper left corner beside the dial, and draw the lid's edge a little stronger.",
+  "content/OP+1/illustrations/step-7.svg, page 5: add the hand that holds the base at 7 and the hand on the dial, as in step 5; the text says one hand holds the base all the time.",
+  "content/OP+1/illustrations/adult-align.svg and step-7.svg, pages 3 and 5: the slanted view makes the pointer's tip touch the foot of the number 12; a view from straight above would show the gap."
+ ],
+ "judged_hash": "55856f6b111a116483e39feb6bfb8a09870fe738ea1ecdc69a31cc95d198fb6f",
+ "pages_viewed": [
+  "dist/preview/OP+1/page-1.png",
+  "dist/preview/OP+1/page-2.png",
+  "dist/preview/OP+1/page-3.png",
+  "dist/preview/OP+1/page-4.png",
+  "dist/preview/OP+1/page-5.png",
+  "dist/preview/OP+1/page-6.png"
+ ],
+ "confidence": "high"
+}

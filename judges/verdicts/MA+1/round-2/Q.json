@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "MA+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed all four CAD previews as images: experiments/MA+1/cad/out/preview/square_box.png, experiments/MA+1/cad/out/preview/pyramid.png, experiments/MA+1/cad/out/preview/round_box.png, experiments/MA+1/cad/out/preview/cone.png; and all six pages dist/preview/MA+1/page-1.png to dist/preview/MA+1/page-6.png, one by one; then enlarged crops of the figures from the built PDF to check details.",
+  "Parts and counts: dist/preview/MA+1/page-1.png 'What you need' draws exactly four parts, labelled square box, pyramid, round box, cone, text x1 each; this matches spec.md section 8 and parts.json (qty 1 each). Silhouettes match the previews: thin-walled open boxes, wide flat rim with rounded corners on the pyramid, round rim on the cone, blunt tips. No invented or missing part.",
+  "dist/preview/MA+1/page-2.png: plate picture has boxes open side up and cups tip up, as print_notes.md. Fit picture: pyramid stands high in the round box and the cone's rim sits just above the square box, matching the CAD seat heights 17.8 mm and 3.1 mm. Hill/flat pair shows the same seated pyramid.",
+  "dist/preview/MA+1/page-3.png: tray picture shows all four parts once, with bowl, spoon and card; leaders end on salt, spoon handle and card.",
+  "dist/preview/MA+1/page-4.png: step 1 side view shows box and pyramid equally tall (CAD 49.2 mm both), top view shows equal inside mouths (50 mm) with the dashed lines on the inner edges and the pyramid rim outside them. Step 2 lowers the pyramid tip down into the round box, inset shows the seated state. Steps 3 and 4 keep it seated with a hand on the rim. Chips 1x square box, 1x pyramid, 1x round box are right.",
+  "dist/preview/MA+1/page-5.png: step 5 pours over one rim corner into the square box, round box left empty; step 6 cut-away box with one low layer of salt; step 7 rim, gap, pencil and salt labels are on the right features; step 8 tips the square box over the bowl; step 9 cone tip down in the square box, arrow to the round box, chip 1x cone. The order is feasible: each cup lifts straight out and the box to be filled is free.",
+  "dist/preview/MA+1/page-6.png: three pyramids to the cut square box, three cones to the cut round box, three equal layers; the 'half as wide' leader ends on the halfway slice, 25 mm against 50 mm in features.json; the scale picture shows the real square box and pyramid.",
+  "Q5.5: content/MA+1/illustrations/make_figs.py draws the parts from the CAD solids in ma_plus_1.py, so a CAD change carries into the figures; assets.svg has no MA+1 part drawings, the card does not use any.",
+  "4, not 5, because of the small polish items in non_blocking; none misstates a part, a count, an orientation or an order."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+1/illustrations/make_figs.py step4() (page 4, step 4): the ridge of pushed-off salt is completely hidden behind the card, so the picture shows only the flat side and not the hill being pushed off, although the alt text describes it. Turn the card or lengthen the ridge so that some salt shows in front of the card.",
+  "make_figs.py step6() (page 5, step 6): the front wall of the box is cut away with no word on the page, and the salt block stands proud of the cut walls. Cut the salt at the same plane as the walls, or add a small 'cut open' label.",
+  "make_figs.py step2() (page 4, step 2): the arrow ends on the left inside edge of the round box, not at the middle of its mouth. End it at the middle of the opening, below the tip.",
+  "make_figs.py hero() (page 1): the alt text names 'a bowl of salt with a spoon', but no spoon is drawn. Remove 'with a spoon' or draw the spoon."
+ ],
+ "judged_hash": "e12b7886b29cb1df910f31ab795b9b4eab09cb42ba2fbf578c7e5f54f2afe5cc",
+ "pages_viewed": [
+  "dist/preview/MA+1/page-1.png",
+  "dist/preview/MA+1/page-2.png",
+  "dist/preview/MA+1/page-3.png",
+  "dist/preview/MA+1/page-4.png",
+  "dist/preview/MA+1/page-5.png",
+  "dist/preview/MA+1/page-6.png"
+ ],
+ "confidence": "high"
+}

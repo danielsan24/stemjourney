@@ -1,0 +1,834 @@
+{
+ "item": "PL+1",
+ "title": "Stars on the Ceiling",
+ "station": null,
+ "concept": "Light goes in straight lines, so every hole throws a dot that is as wide as the lamp makes it: a small light makes small stars and a sharper picture.",
+ "variable": "the size of the light: the bare torch, or the torch under a cap with one tiny hole; the box, its holes and the ceiling stay the same",
+ "explorers_question": "A cap covers almost the whole torch. What will happen to the stars on the ceiling?",
+ "answer": {
+  "statement": "The stars get smaller, and the whole picture gets sharper. The middle of each star is only a little less bright (estimate). The ring, one smudge before, comes apart into seven dots.",
+  "tokens": [
+   "(?i)\\bseven (separate |small |sharp |little )*dots\\b",
+   "(?i)\\bcomes? apart\\b",
+   "(?i)\\bsharper\\b",
+   "(?i)\\bdark between the dots\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bstraight lines?\\b",
+   "(?i)\\b(small|tiny|wide) (light|torch) makes\\b",
+   "(?i)\\brun into one\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the box, the phone under it, the cap, the ring as holes in the plate; the ceiling without the cap (fuzzy stars, ring as one smudge) only at the first look. Never the ceiling with the cap on before the result page"
+ },
+ "guesses": [
+  {
+   "guess": "They go out. The cap covers nearly all the light.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)They[\\s*]+go[\\s*]+out\\.[\\s*]+The[\\s*]+cap[\\s*]+covers[\\s*]+nearly[\\s*]+all[\\s*]+the[\\s*]+light\\."
+  },
+  {
+   "guess": "The same stars, only much darker.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)The[\\s*]+same[\\s*]+stars,[\\s*]+only[\\s*]+much[\\s*]+darker\\."
+  },
+  {
+   "guess": "They get smaller.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)They[\\s*]+get[\\s*]+smaller\\."
+  }
+ ],
+ "parts": [
+  {
+   "id": "star_box",
+   "name": "star box",
+   "qty": 1,
+   "role": "stands over the phone's torch; 14 holes: seven stars and a ring of seven close holes",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "cap",
+   "name": "cap",
+   "qty": 1,
+   "role": "covers the torch except for one small hole",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [
+  {
+   "id": "star_box_thick",
+   "name": "thick star box",
+   "for": "a 0.8 mm spot round a light hole of the star box is torn or has gaps (fit_variants.3mf)",
+   "fix_regex": "(?i)thick[\\s*]+star[\\s*]+box"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "phone with a torch",
+    "qty": "1, at most 1.3 cm thick with its case, camera bump not counted"
+   },
+   {
+    "item": "tape, sticky",
+    "qty": "2 strips, about 5 cm"
+   },
+   {
+    "item": "paper, plain and white",
+    "qty": "2 sheets"
+   },
+   {
+    "item": "clip for paper, metal",
+    "qty": "1, grown-up only"
+   },
+   {
+    "item": "ruler",
+    "qty": "1, ages 9 to 12"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "cushions",
+    "why": "to lean back and look up"
+   },
+   {
+    "item": "lamp on the table",
+    "why": "its switch is within reach while the grown-up slides the phone"
+   },
+   {
+    "item": "books, a few",
+    "why": "ages 9 to 12: two equal piles hold the paper still"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "homes_change_seen_pct",
+   "what": "simulated homes in which the change is seen",
+   "unit": "%",
+   "planned": 91,
+   "tolerance": 3,
+   "booklet_regex": "(?i)about[\\s*]+9[\\s*]+of[\\s*]+10[\\s*]+simulated[\\s*]+homes",
+   "page": 3
+  },
+  {
+   "id": "holes",
+   "what": "holes in the star plate",
+   "unit": "",
+   "planned": 14,
+   "tolerance": 0,
+   "booklet_regex": "(?i)14[\\s*]+open[\\s*]+holes",
+   "page": 2
+  },
+  {
+   "id": "star_cap_middle_cm",
+   "what": "width of a star on the ceiling with the cap, middle home",
+   "unit": "cm",
+   "planned": 5,
+   "tolerance": 1,
+   "booklet_regex": "(?i)about (\\d+) cm wide with the cap",
+   "page": 6
+  },
+  {
+   "id": "star_no_cap_middle_cm",
+   "what": "width of a star on the ceiling without the cap, middle home",
+   "unit": "cm",
+   "planned": 12,
+   "tolerance": 1,
+   "booklet_regex": "(?i)about (\\d+) cm wide without (?:it|the cap)",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "You see no stars, only a glow.",
+   "recovery": "The room is not dark enough. Wait for the evening, or close shutters and doors. Or use the white paper: the grown-up holds it flat, 30 cm above the box, between your eyes and the box. Look for the stars there. Use the paper at the same height for both looks, without the cap and with it.",
+   "fix_regex": "(?i)Wait[\\s*]+for[\\s*]+the[\\s*]+evening,[\\s*]+or[\\s*]+close[\\s*]+shutters[\\s*]+and[\\s*]+doors\\.[\\s*]+Or[\\s*]+use[\\s*]+the[\\s*]+white[\\s*]+paper\\."
+  },
+  {
+   "symptom": "Some stars are missing or dark without the cap.",
+   "recovery": "The torch is not under the middle of the box. The grown-up slides the phone a little. Stuck, or still missing? Lamp on, phone out, torch off. The grown-up covers the torch with a hand as it comes out, then slides the phone in under the other short wall, or opens the hole with a straightened paper clip. Put the paper clip away again and any bits in the bin. Never look into the torch, into the box or into its holes.",
+   "fix_regex": "(?i)The[\\s*]+torch[\\s*]+is[\\s*]+not[\\s*]+under[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+box\\."
+  },
+  {
+   "symptom": "With the cap there are no stars, or some stars are missing.",
+   "recovery": "The cap's hole is not over the middle of the torch. Lamp on, phone out, torch off. The grown-up covers the torch with a hand as it comes out, moves the cap until the pale window shows in the hole, and tapes it again. Still missing? The grown-up holds white paper flat, 30 cm above the box, between your eyes and the box. Look for the stars there. Do the first look on the paper again too, to compare.",
+   "fix_regex": "(?i)The[\\s*]+cap['’]s[\\s*]+hole[\\s*]+is[\\s*]+not[\\s*]+over[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+torch\\."
+  },
+  {
+   "symptom": "You can count single dots in the ring at the first look.",
+   "recovery": "This torch is very small. Lamp on, phone out, torch off. The grown-up covers the torch with a hand as it comes out, tapes a thin white paper scrap over it, then uses the white paper. Take the scrap off before the cap goes on. Use the paper at the same height for both looks, without the cap and with it.",
+   "fix_regex": "(?i)This[\\s*]+torch[\\s*]+is[\\s*]+very[\\s*]+small\\."
+  },
+  {
+   "symptom": "The ring is still one smudge with the cap on.",
+   "recovery": "The cap does not lie flat, or light slips out at its side. Lamp on, phone out, torch off. The grown-up covers the torch with a hand as it comes out, presses the cap flat and tapes the rim again.",
+   "fix_regex": "(?i)presses[\\s*]+the[\\s*]+cap[\\s*]+flat[\\s*]+and[\\s*]+tapes[\\s*]+the[\\s*]+rim[\\s*]+again\\."
+  },
+  {
+   "symptom": "The phone does not fit under the box.",
+   "recovery": "Take the phone out of its case. It stops at a long wall? Use the other short wall.",
+   "fix_regex": "(?i)Take[\\s*]+the[\\s*]+phone[\\s*]+out[\\s*]+of[\\s*]+its[\\s*]+case\\.[\\s*]+It[\\s*]+stops[\\s*]+at[\\s*]+a[\\s*]+long[\\s*]+wall\\?[\\s*]+Use[\\s*]+the[\\s*]+other[\\s*]+short[\\s*]+wall\\."
+  },
+  {
+   "symptom": "The box wobbles or tips.",
+   "recovery": "Lamp on, torch off. Stand the box on its two feet again, away from the phone. Something is cracked? Stop. Print a new part before the next session.",
+   "fix_regex": "(?i)Stand[\\s*]+the[\\s*]+box[\\s*]+on[\\s*]+its[\\s*]+two[\\s*]+feet[\\s*]+again,[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+phone\\."
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:** a phone with a torch; sticky tape; a pencil; two sheets of plain white paper; a paper clip (grown-up only); a room that gets really dark, with a pale ceiling. **Ages 9 to 12 also:** a ruler.",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:** cushions, to lean back and look up; a lamp on the table, its switch close; ages 9 to 12: a few books, to rest the paper on.",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print these two.",
+   "regex": "(?i)No[\\s*]+part[\\s*]+from[\\s*]+another[\\s*]+station[\\s*]+is[\\s*]+needed:[\\s*]+print[\\s*]+these[\\s*]+two\\.",
+   "why": "P"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. Leave the parts as they lie: the star box prints upside down.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm,[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer[\\s*]+such[\\s*]+as[\\s*]+the[\\s*]+A1[\\s*]+mini\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+parts[\\s*]+as[\\s*]+they[\\s*]+lie:[\\s*]+the[\\s*]+star[\\s*]+box[\\s*]+prints[\\s*]+upside[\\s*]+down\\.",
+   "why": "K, A"
+  },
+  {
+   "id": "dark_filament",
+   "page": 2,
+   "text": "Use black or another very dark filament. A pale box glows, and the stars get lost.",
+   "regex": "(?i)Use[\\s*]+black[\\s*]+or[\\s*]+another[\\s*]+very[\\s*]+dark[\\s*]+filament\\.[\\s*]+A[\\s*]+pale[\\s*]+box[\\s*]+glows,[\\s*]+and[\\s*]+the[\\s*]+stars[\\s*]+get[\\s*]+lost\\.",
+   "why": "K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand. Put the bits in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "count_holes",
+   "page": 2,
+   "text": "Hold the star box in front of white paper, never towards the sun. You must see 14 open holes: 7 stars and a ring of 7. A hole is closed? Push a straightened paper clip through it. That is a grown-up job: put the paper clip away before the child comes. Look through the cap's hole too.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+star[\\s*]+box[\\s*]+in[\\s*]+front[\\s*]+of[\\s*]+white[\\s*]+paper,[\\s*]+never[\\s*]+towards[\\s*]+the[\\s*]+sun\\.[\\s*]+You[\\s*]+must[\\s*]+see[\\s*]+14[\\s*]+open[\\s*]+holes:[\\s*]+7[\\s*]+stars[\\s*]+and[\\s*]+a[\\s*]+ring[\\s*]+of[\\s*]+7\\.[\\s*]+A[\\s*]+hole[\\s*]+is[\\s*]+closed\\?[\\s*]+Push[\\s*]+a[\\s*]+straightened[\\s*]+paper[\\s*]+clip[\\s*]+through[\\s*]+it\\.[\\s*]+That[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job:[\\s*]+put[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+comes\\.[\\s*]+Look[\\s*]+through[\\s*]+the[\\s*]+cap['’]s[\\s*]+hole[\\s*]+too\\.",
+   "why": "K, F14"
+  },
+  {
+   "id": "thick_box",
+   "page": 2,
+   "text": "A thin spot round a hole is torn or has gaps? Print and use the thick star box instead (fit_variants, same folder).",
+   "regex": "(?i)A[\\s*]+thin[\\s*]+spot[\\s*]+round[\\s*]+a[\\s*]+hole[\\s*]+is[\\s*]+torn[\\s*]+or[\\s*]+has[\\s*]+gaps\\?[\\s*]+Print[\\s*]+and[\\s*]+use[\\s*]+the[\\s*]+thick[\\s*]+star[\\s*]+box[\\s*]+instead[\\s*]+\\(fit_variants,[\\s*]+same[\\s*]+folder\\)\\.",
+   "why": "A: the way out of the 0.8 mm deviation"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, with the torch off: lay the phone on its screen and the cap over the torch. Slide the phone in under one short wall until the torch is under the middle of the box. The phone stops at a long wall before the middle? Slide it in under the other short wall. Remember which wall works. Nothing may touch. Too thick? Take it out of its case.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+with[\\s*]+the[\\s*]+torch[\\s*]+off:[\\s*]+lay[\\s*]+the[\\s*]+phone[\\s*]+on[\\s*]+its[\\s*]+screen[\\s*]+and[\\s*]+the[\\s*]+cap[\\s*]+over[\\s*]+the[\\s*]+torch\\.[\\s*]+Slide[\\s*]+the[\\s*]+phone[\\s*]+in[\\s*]+under[\\s*]+one[\\s*]+short[\\s*]+wall[\\s*]+until[\\s*]+the[\\s*]+torch[\\s*]+is[\\s*]+under[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+box\\.[\\s*]+The[\\s*]+phone[\\s*]+stops[\\s*]+at[\\s*]+a[\\s*]+long[\\s*]+wall[\\s*]+before[\\s*]+the[\\s*]+middle\\?[\\s*]+Slide[\\s*]+it[\\s*]+in[\\s*]+under[\\s*]+the[\\s*]+other[\\s*]+short[\\s*]+wall\\.[\\s*]+Remember[\\s*]+which[\\s*]+wall[\\s*]+works\\.[\\s*]+Nothing[\\s*]+may[\\s*]+touch\\.[\\s*]+Too[\\s*]+thick\\?[\\s*]+Take[\\s*]+it[\\s*]+out[\\s*]+of[\\s*]+its[\\s*]+case\\.",
+   "why": "K, A"
+  },
+  {
+   "id": "mark_place",
+   "page": 2,
+   "text": "Look in from the side: is the torch under the middle? Pencil round the phone's edges and the box's feet. Keep the sheet for the day.",
+   "regex": "(?i)Look[\\s*]+in[\\s*]+from[\\s*]+the[\\s*]+side:[\\s*]+is[\\s*]+the[\\s*]+torch[\\s*]+under[\\s*]+the[\\s*]+middle\\?[\\s*]+Pencil[\\s*]+round[\\s*]+the[\\s*]+phone['’]s[\\s*]+edges[\\s*]+and[\\s*]+the[\\s*]+box['’]s[\\s*]+feet\\.[\\s*]+Keep[\\s*]+the[\\s*]+sheet[\\s*]+for[\\s*]+the[\\s*]+day\\.",
+   "why": "K r2"
+  },
+  {
+   "id": "cap_place",
+   "page": 2,
+   "text": "Tape the cap on with the torch off: flat side down, funnel up, the hole over the middle of the torch. Look down through the hole: you must see the torch's pale window, not black. Two strips of tape hold the rim. The cap sticks out past the phone's edge? Tape the sides on the phone, or fold the tape round its edge. Put no tape on a camera lens.",
+   "regex": "(?i)Tape[\\s*]+the[\\s*]+cap[\\s*]+on[\\s*]+with[\\s*]+the[\\s*]+torch[\\s*]+off:[\\s*]+flat[\\s*]+side[\\s*]+down,[\\s*]+funnel[\\s*]+up,[\\s*]+the[\\s*]+hole[\\s*]+over[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+torch\\.[\\s*]+Look[\\s*]+down[\\s*]+through[\\s*]+the[\\s*]+hole:[\\s*]+you[\\s*]+must[\\s*]+see[\\s*]+the[\\s*]+torch['’]s[\\s*]+pale[\\s*]+window,[\\s*]+not[\\s*]+black\\.[\\s*]+Two[\\s*]+strips[\\s*]+of[\\s*]+tape[\\s*]+hold[\\s*]+the[\\s*]+rim\\.[\\s*]+The[\\s*]+cap[\\s*]+sticks[\\s*]+out[\\s*]+past[\\s*]+the[\\s*]+phone['’]s[\\s*]+edge\\?[\\s*]+Tape[\\s*]+the[\\s*]+sides[\\s*]+on[\\s*]+the[\\s*]+phone,[\\s*]+or[\\s*]+fold[\\s*]+the[\\s*]+tape[\\s*]+round[\\s*]+its[\\s*]+edge\\.[\\s*]+Put[\\s*]+no[\\s*]+tape[\\s*]+on[\\s*]+a[\\s*]+camera[\\s*]+lens\\.",
+   "why": "K"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "Try it once yourself, first without the cap, then with it. Without the cap, the ring of close holes must look like one smudge on the ceiling. With the cap, it must look clearly different. Keep that to yourself. Never look into the torch, into the box or into its holes.",
+   "regex": "(?i)Try[\\s*]+it[\\s*]+once[\\s*]+yourself,[\\s*]+first[\\s*]+without[\\s*]+the[\\s*]+cap,[\\s*]+then[\\s*]+with[\\s*]+it\\.[\\s*]+Without[\\s*]+the[\\s*]+cap,[\\s*]+the[\\s*]+ring[\\s*]+of[\\s*]+close[\\s*]+holes[\\s*]+must[\\s*]+look[\\s*]+like[\\s*]+one[\\s*]+smudge[\\s*]+on[\\s*]+the[\\s*]+ceiling\\.[\\s*]+With[\\s*]+the[\\s*]+cap,[\\s*]+it[\\s*]+must[\\s*]+look[\\s*]+clearly[\\s*]+different\\.[\\s*]+Keep[\\s*]+that[\\s*]+to[\\s*]+yourself\\.[\\s*]+Never[\\s*]+look[\\s*]+into[\\s*]+the[\\s*]+torch,[\\s*]+into[\\s*]+the[\\s*]+box[\\s*]+or[\\s*]+into[\\s*]+its[\\s*]+holes\\.",
+   "why": "K: untested design"
+  },
+  {
+   "id": "trial_small_torch",
+   "page": 2,
+   "text": "No smudge without the cap? Your torch is very small. For the first look, tape a scrap of thin white paper over it and use white paper. Take the scrap off before the cap goes on.",
+   "regex": "(?i)No[\\s*]+smudge[\\s*]+without[\\s*]+the[\\s*]+cap\\?[\\s*]+Your[\\s*]+torch[\\s*]+is[\\s*]+very[\\s*]+small\\.[\\s*]+For[\\s*]+the[\\s*]+first[\\s*]+look,[\\s*]+tape[\\s*]+a[\\s*]+scrap[\\s*]+of[\\s*]+thin[\\s*]+white[\\s*]+paper[\\s*]+over[\\s*]+it[\\s*]+and[\\s*]+use[\\s*]+white[\\s*]+paper\\.[\\s*]+Take[\\s*]+the[\\s*]+scrap[\\s*]+off[\\s*]+before[\\s*]+the[\\s*]+cap[\\s*]+goes[\\s*]+on\\.",
+   "why": "K: 7 % of homes with a torch under 2.6 mm"
+  },
+  {
+   "id": "dark_enough",
+   "page": 2,
+   "text": "Dark enough means: with the lamp off, you cannot read this page. Wait for the evening, or close shutters and doors. A dark, sloping or very high ceiling? Use white paper.",
+   "regex": "(?i)Dark[\\s*]+enough[\\s*]+means:[\\s*]+with[\\s*]+the[\\s*]+lamp[\\s*]+off,[\\s*]+you[\\s*]+cannot[\\s*]+read[\\s*]+this[\\s*]+page\\.[\\s*]+Wait[\\s*]+for[\\s*]+the[\\s*]+evening,[\\s*]+or[\\s*]+close[\\s*]+shutters[\\s*]+and[\\s*]+doors\\.[\\s*]+A[\\s*]+dark,[\\s*]+sloping[\\s*]+or[\\s*]+very[\\s*]+high[\\s*]+ceiling\\?[\\s*]+Use[\\s*]+white[\\s*]+paper\\.",
+   "why": "K: 26 % of homes in a half-dark room; paper 78 %"
+  },
+  {
+   "id": "paper_adult",
+   "page": 2,
+   "text": "White paper: hold it flat, 30 cm above the box, between your eyes and the box. Look for the stars there. Use it at the same height for both looks, without the cap and with it.",
+   "regex": "(?i)White[\\s*]+paper:[\\s*]+hold[\\s*]+it[\\s*]+flat,[\\s*]+30[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+box,[\\s*]+between[\\s*]+your[\\s*]+eyes[\\s*]+and[\\s*]+the[\\s*]+box\\.[\\s*]+Look[\\s*]+for[\\s*]+the[\\s*]+stars[\\s*]+there\\.[\\s*]+Use[\\s*]+it[\\s*]+at[\\s*]+the[\\s*]+same[\\s*]+height[\\s*]+for[\\s*]+both[\\s*]+looks,[\\s*]+without[\\s*]+the[\\s*]+cap[\\s*]+and[\\s*]+with[\\s*]+it\\.",
+   "why": "K r2"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: unplug the phone from its charger. Set its torch to full brightness. Put the box on a steady table, away from the edge, on the sheet of paper with your pencil marks. The paper keeps the phone's screen clean.",
+   "regex": "(?i)Set-up:[\\s*]+unplug[\\s*]+the[\\s*]+phone[\\s*]+from[\\s*]+its[\\s*]+charger\\.[\\s*]+Set[\\s*]+its[\\s*]+torch[\\s*]+to[\\s*]+full[\\s*]+brightness\\.[\\s*]+Put[\\s*]+the[\\s*]+box[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table,[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+edge,[\\s*]+on[\\s*]+the[\\s*]+sheet[\\s*]+of[\\s*]+paper[\\s*]+with[\\s*]+your[\\s*]+pencil[\\s*]+marks\\.[\\s*]+The[\\s*]+paper[\\s*]+keeps[\\s*]+the[\\s*]+phone['’]s[\\s*]+screen[\\s*]+clean\\.",
+   "why": "K, F2"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, the checks, the lamp, everything with the phone and the torch, and taping the cap. The child does: setting up the box, looking, counting, guessing and telling you what changed.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+the[\\s*]+printing,[\\s*]+the[\\s*]+checks,[\\s*]+the[\\s*]+lamp,[\\s*]+everything[\\s*]+with[\\s*]+the[\\s*]+phone[\\s*]+and[\\s*]+the[\\s*]+torch,[\\s*]+and[\\s*]+taping[\\s*]+the[\\s*]+cap\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+setting[\\s*]+up[\\s*]+the[\\s*]+box,[\\s*]+looking,[\\s*]+counting,[\\s*]+guessing[\\s*]+and[\\s*]+telling[\\s*]+you[\\s*]+what[\\s*]+changed\\.",
+   "why": "F17"
+  },
+  {
+   "id": "torch_eyes",
+   "page": 3,
+   "text": "Never look into the torch, into the box or into its holes. Look only at the ceiling. Never shine the torch into anyone's eyes.",
+   "regex": "(?i)Never[\\s*]+look[\\s*]+into[\\s*]+the[\\s*]+torch,[\\s*]+into[\\s*]+the[\\s*]+box[\\s*]+or[\\s*]+into[\\s*]+its[\\s*]+holes\\.[\\s*]+Look[\\s*]+only[\\s*]+at[\\s*]+the[\\s*]+ceiling\\.[\\s*]+Never[\\s*]+shine[\\s*]+the[\\s*]+torch[\\s*]+into[\\s*]+anyone['’]s[\\s*]+eyes\\.",
+   "why": "F: light"
+  },
+  {
+   "id": "torch_order",
+   "page": 3,
+   "text": "Only you handle the lit phone. Switch the torch on while it points down at the table. Cover it with your hand, turn the phone over and slide it straight under the box. Take it out the same way and switch the torch off.",
+   "regex": "(?i)Only[\\s*]+you[\\s*]+handle[\\s*]+the[\\s*]+lit[\\s*]+phone\\.[\\s*]+Switch[\\s*]+the[\\s*]+torch[\\s*]+on[\\s*]+while[\\s*]+it[\\s*]+points[\\s*]+down[\\s*]+at[\\s*]+the[\\s*]+table\\.[\\s*]+Cover[\\s*]+it[\\s*]+with[\\s*]+your[\\s*]+hand,[\\s*]+turn[\\s*]+the[\\s*]+phone[\\s*]+over[\\s*]+and[\\s*]+slide[\\s*]+it[\\s*]+straight[\\s*]+under[\\s*]+the[\\s*]+box\\.[\\s*]+Take[\\s*]+it[\\s*]+out[\\s*]+the[\\s*]+same[\\s*]+way[\\s*]+and[\\s*]+switch[\\s*]+the[\\s*]+torch[\\s*]+off\\.",
+   "why": "F: light, designed so that the bare torch never points at a face"
+  },
+  {
+   "id": "torch_warm",
+   "page": 3,
+   "text": "A torch gets warm. Leave it on for 5 minutes at most, then switch it off and wait 5 minutes. Stop if the phone or the cap feels hot.",
+   "regex": "(?i)A[\\s*]+torch[\\s*]+gets[\\s*]+warm\\.[\\s*]+Leave[\\s*]+it[\\s*]+on[\\s*]+for[\\s*]+5[\\s*]+minutes[\\s*]+at[\\s*]+most,[\\s*]+then[\\s*]+switch[\\s*]+it[\\s*]+off[\\s*]+and[\\s*]+wait[\\s*]+5[\\s*]+minutes\\.[\\s*]+Stop[\\s*]+if[\\s*]+the[\\s*]+phone[\\s*]+or[\\s*]+the[\\s*]+cap[\\s*]+feels[\\s*]+hot\\.",
+   "why": "F3"
+  },
+  {
+   "id": "dark_room",
+   "page": 3,
+   "text": "Before the lamp goes off, clear the floor of things to trip over, chairs too. The grown-up stays within reach of the lamp switch. Everyone else sits still while it is dark.",
+   "regex": "(?i)Before[\\s*]+the[\\s*]+lamp[\\s*]+goes[\\s*]+off,[\\s*]+clear[\\s*]+the[\\s*]+floor[\\s*]+of[\\s*]+things[\\s*]+to[\\s*]+trip[\\s*]+over,[\\s*]+chairs[\\s*]+too\\.[\\s*]+The[\\s*]+grown-up[\\s*]+stays[\\s*]+within[\\s*]+reach[\\s*]+of[\\s*]+the[\\s*]+lamp[\\s*]+switch\\.[\\s*]+Everyone[\\s*]+else[\\s*]+sits[\\s*]+still[\\s*]+while[\\s*]+it[\\s*]+is[\\s*]+dark\\.",
+   "why": "F: dark"
+  },
+  {
+   "id": "lamp_close",
+   "page": 3,
+   "text": "A lamp on or beside the table is best: you can reach it while you slide the phone.",
+   "regex": "(?i)A[\\s*]+lamp[\\s*]+on[\\s*]+or[\\s*]+beside[\\s*]+the[\\s*]+table[\\s*]+is[\\s*]+best:[\\s*]+you[\\s*]+can[\\s*]+reach[\\s*]+it[\\s*]+while[\\s*]+you[\\s*]+slide[\\s*]+the[\\s*]+phone\\.",
+   "why": "K, F: the switch in reach"
+  },
+  {
+   "id": "dark_stop",
+   "page": 3,
+   "text": "If the child does not like the dark, put the lamp on and stop for now.",
+   "regex": "(?i)If[\\s*]+the[\\s*]+child[\\s*]+does[\\s*]+not[\\s*]+like[\\s*]+the[\\s*]+dark,[\\s*]+put[\\s*]+the[\\s*]+lamp[\\s*]+on[\\s*]+and[\\s*]+stop[\\s*]+for[\\s*]+now\\.",
+   "why": "F, R"
+  },
+  {
+   "id": "no_climbing",
+   "page": 3,
+   "text": "Never climb on a chair or a table to reach the stars.",
+   "regex": "(?i)Never[\\s*]+climb[\\s*]+on[\\s*]+a[\\s*]+chair[\\s*]+or[\\s*]+a[\\s*]+table[\\s*]+to[\\s*]+reach[\\s*]+the[\\s*]+stars\\.",
+   "why": "F: height"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "The child handles only the star box, the cap, paper, a pencil and a ruler: nothing smaller than 3 cm. You keep the tape and the paper clip.",
+   "regex": "(?i)The[\\s*]+child[\\s*]+handles[\\s*]+only[\\s*]+the[\\s*]+star[\\s*]+box,[\\s*]+the[\\s*]+cap,[\\s*]+paper,[\\s*]+a[\\s*]+pencil[\\s*]+and[\\s*]+a[\\s*]+ruler:[\\s*]+nothing[\\s*]+smaller[\\s*]+than[\\s*]+3[\\s*]+cm\\.[\\s*]+You[\\s*]+keep[\\s*]+the[\\s*]+tape[\\s*]+and[\\s*]+the[\\s*]+paper[\\s*]+clip\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the box's walls, its two feet, the star plate and the cap for cracks and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+box['’]s[\\s*]+walls,[\\s*]+its[\\s*]+two[\\s*]+feet,[\\s*]+the[\\s*]+star[\\s*]+plate[\\s*]+and[\\s*]+the[\\s*]+cap[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F13"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a wall, a foot, the star plate or the cap cracks, or if the box wobbles: lamp on, torch off.",
+   "regex": "(?i)Stop if(?=[^.]*wall)(?=[^.]*foot)(?=[^.]*star plate)(?=[^.]*cap)(?=[^.]*wobbles)[^.]*lamp on, torch off\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the box, the cap, the tape, the paper clip and any broken bits out of reach, during and after the session: small bits can choke.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+box,[\\s*]+the[\\s*]+cap,[\\s*]+the[\\s*]+tape,[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session:[\\s*]+small[\\s*]+bits[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (model estimate, nobody has built it yet): the first look is a little disappointing. That is planned. With the cap the change is plain in about 9 of 10 simulated homes.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate,[\\s*]+nobody[\\s*]+has[\\s*]+built[\\s*]+it[\\s*]+yet\\):[\\s*]+the[\\s*]+first[\\s*]+look[\\s*]+is[\\s*]+a[\\s*]+little[\\s*]+disappointing\\.[\\s*]+That[\\s*]+is[\\s*]+planned\\.[\\s*]+With[\\s*]+the[\\s*]+cap[\\s*]+the[\\s*]+change[\\s*]+is[\\s*]+plain[\\s*]+in[\\s*]+about[\\s*]+9[\\s*]+of[\\s*]+10[\\s*]+simulated[\\s*]+homes\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: torch off, peel the tape off the phone and put it in the bin. Keep the paper for drawing. Keep the box and the cap in a closed box, out of reach of children under 3 and out of the hot sun.",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+torch[\\s*]+off,[\\s*]+peel[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+phone[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin\\.[\\s*]+Keep[\\s*]+the[\\s*]+paper[\\s*]+for[\\s*]+drawing\\.[\\s*]+Keep[\\s*]+the[\\s*]+box[\\s*]+and[\\s*]+the[\\s*]+cap[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3[\\s*]+and[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+hot[\\s*]+sun\\.",
+   "why": "F17, F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What do you see in the ring?\" \"What changed, and what stayed the same?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_supervision",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "step_box",
+   "page": 4,
+   "text": "Stand the star box on the sheet of paper, star plate up. It stands on its two long walls and their feet.",
+   "regex": "(?i)Stand[\\s*]+the[\\s*]+star[\\s*]+box[\\s*]+on[\\s*]+the[\\s*]+sheet[\\s*]+of[\\s*]+paper,[\\s*]+star[\\s*]+plate[\\s*]+up\\.[\\s*]+It[\\s*]+stands[\\s*]+on[\\s*]+its[\\s*]+two[\\s*]+long[\\s*]+walls[\\s*]+and[\\s*]+their[\\s*]+feet\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_torch",
+   "page": 4,
+   "text": "Grown-up: switch the torch on while it points down at the table. Cover it with one hand, turn the phone over and slide it in under the short wall that worked in the test fit, until the torch is under the middle of the box. The phone's wide side, beside the torch, goes toward the other short wall.",
+   "regex": "(?i)Grown-up:[\\s*]+switch[\\s*]+the[\\s*]+torch[\\s*]+on[\\s*]+while[\\s*]+it[\\s*]+points[\\s*]+down[\\s*]+at[\\s*]+the[\\s*]+table\\.[\\s*]+Cover[\\s*]+it[\\s*]+with[\\s*]+one[\\s*]+hand,[\\s*]+turn[\\s*]+the[\\s*]+phone[\\s*]+over[\\s*]+and[\\s*]+slide[\\s*]+it[\\s*]+in[\\s*]+under[\\s*]+the[\\s*]+short[\\s*]+wall[\\s*]+that[\\s*]+worked[\\s*]+in[\\s*]+the[\\s*]+test[\\s*]+fit,[\\s*]+until[\\s*]+the[\\s*]+torch[\\s*]+is[\\s*]+under[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+box\\.[\\s*]+The[\\s*]+phone['’]s[\\s*]+wide[\\s*]+side,[\\s*]+beside[\\s*]+the[\\s*]+torch,[\\s*]+goes[\\s*]+toward[\\s*]+the[\\s*]+other[\\s*]+short[\\s*]+wall\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "step_eyes",
+   "page": 4,
+   "text": "Never look into the torch, into the box or into its holes. Look only at the ceiling.",
+   "regex": "(?i)Never[\\s*]+look[\\s*]+into[\\s*]+the[\\s*]+torch,[\\s*]+into[\\s*]+the[\\s*]+box[\\s*]+or[\\s*]+into[\\s*]+its[\\s*]+holes\\.[\\s*]+Look[\\s*]+only[\\s*]+at[\\s*]+the[\\s*]+ceiling\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "step_dark",
+   "page": 4,
+   "text": "Before the lamp goes off, clear the floor of things to trip over, chairs too. The grown-up stays within reach of the lamp switch. Everyone else sits still while it is dark.",
+   "regex": "(?i)Before[\\s*]+the[\\s*]+lamp[\\s*]+goes[\\s*]+off,[\\s*]+clear[\\s*]+the[\\s*]+floor[\\s*]+of[\\s*]+things[\\s*]+to[\\s*]+trip[\\s*]+over,[\\s*]+chairs[\\s*]+too\\.[\\s*]+The[\\s*]+grown-up[\\s*]+stays[\\s*]+within[\\s*]+reach[\\s*]+of[\\s*]+the[\\s*]+lamp[\\s*]+switch\\.[\\s*]+Everyone[\\s*]+else[\\s*]+sits[\\s*]+still[\\s*]+while[\\s*]+it[\\s*]+is[\\s*]+dark\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "step_wait",
+   "page": 4,
+   "text": "Wait one minute. Your eyes must get used to the dark.",
+   "regex": "(?i)Wait[\\s*]+one[\\s*]+minute\\.[\\s*]+Your[\\s*]+eyes[\\s*]+must[\\s*]+get[\\s*]+used[\\s*]+to[\\s*]+the[\\s*]+dark\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_all_seven",
+   "page": 4,
+   "text": "Are all seven big stars bright? If not, the grown-up slides the phone a little.",
+   "regex": "(?i)Are[\\s*]+all[\\s*]+seven[\\s*]+big[\\s*]+stars[\\s*]+bright\\?[\\s*]+If[\\s*]+not,[\\s*]+the[\\s*]+grown-up[\\s*]+slides[\\s*]+the[\\s*]+phone[\\s*]+a[\\s*]+little\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_ring",
+   "page": 4,
+   "text": "Now look at the ring, beside the big stars. How many dots can you count in it?",
+   "regex": "(?i)Now[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+ring,[\\s*]+beside[\\s*]+the[\\s*]+big[\\s*]+stars\\.[\\s*]+How[\\s*]+many[\\s*]+dots[\\s*]+can[\\s*]+you[\\s*]+count[\\s*]+in[\\s*]+it\\?",
+   "why": "K"
+  },
+  {
+   "id": "paper_both_looks",
+   "page": 4,
+   "text": "White paper: the grown-up holds it flat, 30 cm above the box, between your eyes and the box. Look for the stars there. Use it at the same height for both looks, without the cap and with it.",
+   "regex": "(?i)White[\\s*]+paper:[\\s*]+the[\\s*]+grown-up[\\s*]+holds[\\s*]+it[\\s*]+flat,[\\s*]+30[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+box,[\\s*]+between[\\s*]+your[\\s*]+eyes[\\s*]+and[\\s*]+the[\\s*]+box\\.[\\s*]+Look[\\s*]+for[\\s*]+the[\\s*]+stars[\\s*]+there\\.[\\s*]+Use[\\s*]+it[\\s*]+at[\\s*]+the[\\s*]+same[\\s*]+height[\\s*]+for[\\s*]+both[\\s*]+looks,[\\s*]+without[\\s*]+the[\\s*]+cap[\\s*]+and[\\s*]+with[\\s*]+it\\.",
+   "why": "K r2"
+  },
+  {
+   "id": "single_dots_first_look",
+   "page": 4,
+   "text": "This torch is very small. Lamp on, phone out, torch off. The grown-up covers the torch with a hand as it comes out, tapes a thin white paper scrap over it, then uses the white paper. Take the scrap off before the cap goes on.",
+   "regex": "(?i)This[\\s*]+torch[\\s*]+is[\\s*]+very[\\s*]+small\\.[\\s*]+Lamp[\\s*]+on,[\\s*]+phone[\\s*]+out,[\\s*]+torch[\\s*]+off\\.[\\s*]+The[\\s*]+grown-up[\\s*]+covers[\\s*]+the[\\s*]+torch[\\s*]+with[\\s*]+a[\\s*]+hand[\\s*]+as[\\s*]+it[\\s*]+comes[\\s*]+out,[\\s*]+tapes[\\s*]+a[\\s*]+thin[\\s*]+white[\\s*]+paper[\\s*]+scrap[\\s*]+over[\\s*]+it,[\\s*]+then[\\s*]+uses[\\s*]+the[\\s*]+white[\\s*]+paper\\.[\\s*]+Take[\\s*]+the[\\s*]+scrap[\\s*]+off[\\s*]+before[\\s*]+the[\\s*]+cap[\\s*]+goes[\\s*]+on\\.",
+   "why": "K r2"
+  },
+  {
+   "id": "step_cap",
+   "page": 5,
+   "text": "Lamp on. Grown-up: take the phone out. Cover the torch with your hand as it comes out. Turn the phone over, then switch the torch off. Tape the cap on: flat side down, the hole over the middle of the torch.",
+   "regex": "(?i)Lamp[\\s*]+on\\.[\\s*]+Grown-up:[\\s*]+take[\\s*]+the[\\s*]+phone[\\s*]+out\\.[\\s*]+Cover[\\s*]+the[\\s*]+torch[\\s*]+with[\\s*]+your[\\s*]+hand[\\s*]+as[\\s*]+it[\\s*]+comes[\\s*]+out\\.[\\s*]+Turn[\\s*]+the[\\s*]+phone[\\s*]+over,[\\s*]+then[\\s*]+switch[\\s*]+the[\\s*]+torch[\\s*]+off\\.[\\s*]+Tape[\\s*]+the[\\s*]+cap[\\s*]+on:[\\s*]+flat[\\s*]+side[\\s*]+down,[\\s*]+the[\\s*]+hole[\\s*]+over[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+torch\\.",
+   "why": "K, F"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first! The cap covers almost the whole torch. What will the stars do?",
+   "regex": "(?i)Guess[\\s*]+first![\\s*]+The[\\s*]+cap[\\s*]+covers[\\s*]+almost[\\s*]+the[\\s*]+whole[\\s*]+torch\\.[\\s*]+What[\\s*]+will[\\s*]+the[\\s*]+stars[\\s*]+do\\?",
+   "why": "G"
+  },
+  {
+   "id": "step_torch_2",
+   "page": 5,
+   "text": "The grown-up switches the torch on while it points down at the table, covers it with a hand, turns the phone over and slides it back under the same short wall. The child's hands are off the box. Then lamp off.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+switches[\\s*]+the[\\s*]+torch[\\s*]+on[\\s*]+while[\\s*]+it[\\s*]+points[\\s*]+down[\\s*]+at[\\s*]+the[\\s*]+table,[\\s*]+covers[\\s*]+it[\\s*]+with[\\s*]+a[\\s*]+hand,[\\s*]+turns[\\s*]+the[\\s*]+phone[\\s*]+over[\\s*]+and[\\s*]+slides[\\s*]+it[\\s*]+back[\\s*]+under[\\s*]+the[\\s*]+same[\\s*]+short[\\s*]+wall\\.[\\s*]+The[\\s*]+child['’]s[\\s*]+hands[\\s*]+are[\\s*]+off[\\s*]+the[\\s*]+box\\.[\\s*]+Then[\\s*]+lamp[\\s*]+off\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "paper_second_look",
+   "page": 5,
+   "text": "Did you use the white paper for the first look? Use it again now. The grown-up holds it 30 cm above the box, between your eyes and the box. Then you can compare.",
+   "regex": "(?i)Did[\\s*]+you[\\s*]+use[\\s*]+the[\\s*]+white[\\s*]+paper[\\s*]+for[\\s*]+the[\\s*]+first[\\s*]+look\\?[\\s*]+Use[\\s*]+it[\\s*]+again[\\s*]+now\\.[\\s*]+The[\\s*]+grown-up[\\s*]+holds[\\s*]+it[\\s*]+30[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+box,[\\s*]+between[\\s*]+your[\\s*]+eyes[\\s*]+and[\\s*]+the[\\s*]+box\\.[\\s*]+Then[\\s*]+you[\\s*]+can[\\s*]+compare\\.",
+   "why": "K r2"
+  },
+  {
+   "id": "step_eyes_2",
+   "page": 5,
+   "text": "Never look into the torch, into the box or into its holes. Look only at the ceiling.",
+   "regex": "(?i)Never[\\s*]+look[\\s*]+into[\\s*]+the[\\s*]+torch,[\\s*]+into[\\s*]+the[\\s*]+box[\\s*]+or[\\s*]+into[\\s*]+its[\\s*]+holes\\.[\\s*]+Look[\\s*]+only[\\s*]+at[\\s*]+the[\\s*]+ceiling\\.",
+   "why": "F: at the second look"
+  },
+  {
+   "id": "step_dark_2",
+   "page": 5,
+   "text": "The grown-up stays within reach of the lamp switch. Everyone else sits still while it is dark. Never climb on a chair or a table to reach the stars.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+stays[\\s*]+within[\\s*]+reach[\\s*]+of[\\s*]+the[\\s*]+lamp[\\s*]+switch\\.[\\s*]+Everyone[\\s*]+else[\\s*]+sits[\\s*]+still[\\s*]+while[\\s*]+it[\\s*]+is[\\s*]+dark\\.[\\s*]+Never[\\s*]+climb[\\s*]+on[\\s*]+a[\\s*]+chair[\\s*]+or[\\s*]+a[\\s*]+table[\\s*]+to[\\s*]+reach[\\s*]+the[\\s*]+stars\\.",
+   "why": "F: at the second look"
+  },
+  {
+   "id": "step_warm",
+   "page": 5,
+   "text": "The torch stays on for 5 minutes at most.",
+   "regex": "(?i)The[\\s*]+torch[\\s*]+stays[\\s*]+on[\\s*]+for[\\s*]+5[\\s*]+minutes[\\s*]+at[\\s*]+most\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "step_end",
+   "page": 5,
+   "text": "Lamp on, phone out, torch off.",
+   "regex": "(?i)Lamp[\\s*]+on,[\\s*]+phone[\\s*]+out,[\\s*]+torch[\\s*]+off\\.",
+   "why": "F"
+  },
+  {
+   "id": "stars_missing_with_cap",
+   "page": 5,
+   "text": "No stars, or some stars missing, with the cap? The cap's hole is not over the middle of the torch. Lamp on, phone out, torch off. The grown-up covers the torch with a hand as it comes out, moves the cap until the pale window shows in the hole, and tapes it again. Still missing? The grown-up holds white paper flat, 30 cm above the box, between your eyes and the box. Look for the stars there. Do the first look on the paper again too, to compare.",
+   "regex": "(?i)No[\\s*]+stars,[\\s*]+or[\\s*]+some[\\s*]+stars[\\s*]+missing,[\\s*]+with[\\s*]+the[\\s*]+cap\\?[\\s*]+The[\\s*]+cap['’]s[\\s*]+hole[\\s*]+is[\\s*]+not[\\s*]+over[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+torch\\.[\\s*]+Lamp[\\s*]+on,[\\s*]+phone[\\s*]+out,[\\s*]+torch[\\s*]+off\\.[\\s*]+The[\\s*]+grown-up[\\s*]+covers[\\s*]+the[\\s*]+torch[\\s*]+with[\\s*]+a[\\s*]+hand[\\s*]+as[\\s*]+it[\\s*]+comes[\\s*]+out,[\\s*]+moves[\\s*]+the[\\s*]+cap[\\s*]+until[\\s*]+the[\\s*]+pale[\\s*]+window[\\s*]+shows[\\s*]+in[\\s*]+the[\\s*]+hole,[\\s*]+and[\\s*]+tapes[\\s*]+it[\\s*]+again\\.[\\s*]+Still[\\s*]+missing\\?[\\s*]+The[\\s*]+grown-up[\\s*]+holds[\\s*]+white[\\s*]+paper[\\s*]+flat,[\\s*]+30[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+box,[\\s*]+between[\\s*]+your[\\s*]+eyes[\\s*]+and[\\s*]+the[\\s*]+box\\.[\\s*]+Look[\\s*]+for[\\s*]+the[\\s*]+stars[\\s*]+there\\.[\\s*]+Do[\\s*]+the[\\s*]+first[\\s*]+look[\\s*]+on[\\s*]+the[\\s*]+paper[\\s*]+again[\\s*]+too,[\\s*]+to[\\s*]+compare\\.",
+   "why": "K r2"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn['’]t[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "other_wall",
+   "page": 6,
+   "text": "Stuck, or still missing? Lamp on, phone out, torch off. The grown-up covers the torch with a hand as it comes out, then slides the phone in under the other short wall, or opens the hole with a straightened paper clip.",
+   "regex": "(?i)Stuck,[\\s*]+or[\\s*]+still[\\s*]+missing\\?[\\s*]+Lamp[\\s*]+on,[\\s*]+phone[\\s*]+out,[\\s*]+torch[\\s*]+off\\.[\\s*]+The[\\s*]+grown-up[\\s*]+covers[\\s*]+the[\\s*]+torch[\\s*]+with[\\s*]+a[\\s*]+hand[\\s*]+as[\\s*]+it[\\s*]+comes[\\s*]+out,[\\s*]+then[\\s*]+slides[\\s*]+the[\\s*]+phone[\\s*]+in[\\s*]+under[\\s*]+the[\\s*]+other[\\s*]+short[\\s*]+wall,[\\s*]+or[\\s*]+opens[\\s*]+the[\\s*]+hole[\\s*]+with[\\s*]+a[\\s*]+straightened[\\s*]+paper[\\s*]+clip\\.",
+   "why": "K"
+  },
+  {
+   "id": "clip_away",
+   "page": 6,
+   "text": "Put the paper clip away again and any bits in the bin.",
+   "regex": "(?i)Put[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+away[\\s*]+again[\\s*]+and[\\s*]+any[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F r2"
+  },
+  {
+   "id": "further_paper",
+   "page": 6,
+   "text": "The grown-up holds white paper flat, 10 cm above the box, then 30 cm. Keep the paper between your eyes and the box. Mark both edges of one big star with a pencil. Then lamp on, phone out, torch off: measure.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+holds[\\s*]+white[\\s*]+paper[\\s*]+flat,[\\s*]+10[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+box,[\\s*]+then[\\s*]+30[\\s*]+cm\\.[\\s*]+Keep[\\s*]+the[\\s*]+paper[\\s*]+between[\\s*]+your[\\s*]+eyes[\\s*]+and[\\s*]+the[\\s*]+box\\.[\\s*]+Mark[\\s*]+both[\\s*]+edges[\\s*]+of[\\s*]+one[\\s*]+big[\\s*]+star[\\s*]+with[\\s*]+a[\\s*]+pencil\\.[\\s*]+Then[\\s*]+lamp[\\s*]+on,[\\s*]+phone[\\s*]+out,[\\s*]+torch[\\s*]+off:[\\s*]+measure\\.",
+   "why": "K, F: eyes behind the paper"
+  },
+  {
+   "id": "further_dark",
+   "page": 6,
+   "text": "Before the lamp goes off, clear the floor of things to trip over, chairs too. The grown-up stays within reach of the lamp switch. Everyone else sits still while it is dark. The torch stays on for 5 minutes at most. Never look into the torch, into the box or into its holes.",
+   "regex": "(?i)Before[\\s*]+the[\\s*]+lamp[\\s*]+goes[\\s*]+off,[\\s*]+clear[\\s*]+the[\\s*]+floor[\\s*]+of[\\s*]+things[\\s*]+to[\\s*]+trip[\\s*]+over,[\\s*]+chairs[\\s*]+too\\.[\\s*]+The[\\s*]+grown-up[\\s*]+stays[\\s*]+within[\\s*]+reach[\\s*]+of[\\s*]+the[\\s*]+lamp[\\s*]+switch\\.[\\s*]+Everyone[\\s*]+else[\\s*]+sits[\\s*]+still[\\s*]+while[\\s*]+it[\\s*]+is[\\s*]+dark\\.[\\s*]+The[\\s*]+torch[\\s*]+stays[\\s*]+on[\\s*]+for[\\s*]+5[\\s*]+minutes[\\s*]+at[\\s*]+most\\.[\\s*]+Never[\\s*]+look[\\s*]+into[\\s*]+the[\\s*]+torch,[\\s*]+into[\\s*]+the[\\s*]+box[\\s*]+or[\\s*]+into[\\s*]+its[\\s*]+holes\\.",
+   "why": "F: 9-12 step"
+  },
+  {
+   "id": "further_torch",
+   "page": 6,
+   "text": "Leave the cap on. Torch off for 5 minutes first. Switch it on while it points down at the table. Cover it with your hand, turn the phone over and slide it under the box. The child's hands are off the box. Then lamp off.",
+   "regex": "(?i)Leave[\\s*]+the[\\s*]+cap[\\s*]+on\\.[\\s*]+Torch[\\s*]+off[\\s*]+for[\\s*]+5[\\s*]+minutes[\\s*]+first\\.[\\s*]+Switch[\\s*]+it[\\s*]+on[\\s*]+while[\\s*]+it[\\s*]+points[\\s*]+down[\\s*]+at[\\s*]+the[\\s*]+table\\.[\\s*]+Cover[\\s*]+it[\\s*]+with[\\s*]+your[\\s*]+hand,[\\s*]+turn[\\s*]+the[\\s*]+phone[\\s*]+over[\\s*]+and[\\s*]+slide[\\s*]+it[\\s*]+under[\\s*]+the[\\s*]+box\\.[\\s*]+The[\\s*]+child['’]s[\\s*]+hands[\\s*]+are[\\s*]+off[\\s*]+the[\\s*]+box\\.[\\s*]+Then[\\s*]+lamp[\\s*]+off\\.",
+   "why": "K, F: set-up of the 9-12 step"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "star box": [
+   "lantern",
+   "projector"
+  ],
+  "cap": [
+   "lid",
+   "cover plate"
+  ],
+  "ring": [
+   "cluster",
+   "flower"
+  ],
+  "smudge": [
+   "blur",
+   "blob"
+  ],
+  "torch": [
+   "flashlight"
+  ],
+  "lamp": [
+   "ceiling light"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "printer_adult",
+   "when": "days before",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\."
+  },
+  {
+   "id": "dark_filament",
+   "when": "days before",
+   "regex": "(?i)Use[\\s*]+black[\\s*]+or[\\s*]+another[\\s*]+very[\\s*]+dark[\\s*]+filament\\.[\\s*]+A[\\s*]+pale[\\s*]+box[\\s*]+glows,[\\s*]+and[\\s*]+the[\\s*]+stars[\\s*]+get[\\s*]+lost\\."
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "count_holes",
+   "when": "right after printing",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+star[\\s*]+box[\\s*]+in[\\s*]+front[\\s*]+of[\\s*]+white[\\s*]+paper,[\\s*]+never[\\s*]+towards[\\s*]+the[\\s*]+sun\\.[\\s*]+You[\\s*]+must[\\s*]+see[\\s*]+14[\\s*]+open[\\s*]+holes:[\\s*]+7[\\s*]+stars[\\s*]+and[\\s*]+a[\\s*]+ring[\\s*]+of[\\s*]+7\\.[\\s*]+A[\\s*]+hole[\\s*]+is[\\s*]+closed\\?[\\s*]+Push[\\s*]+a[\\s*]+straightened[\\s*]+paper[\\s*]+clip[\\s*]+through[\\s*]+it\\.[\\s*]+That[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job:[\\s*]+put[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+comes\\.[\\s*]+Look[\\s*]+through[\\s*]+the[\\s*]+cap['’]s[\\s*]+hole[\\s*]+too\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+with[\\s*]+the[\\s*]+torch[\\s*]+off:[\\s*]+lay[\\s*]+the[\\s*]+phone[\\s*]+on[\\s*]+its[\\s*]+screen[\\s*]+and[\\s*]+the[\\s*]+cap[\\s*]+over[\\s*]+the[\\s*]+torch\\.[\\s*]+Slide[\\s*]+the[\\s*]+phone[\\s*]+in[\\s*]+under[\\s*]+one[\\s*]+short[\\s*]+wall[\\s*]+until[\\s*]+the[\\s*]+torch[\\s*]+is[\\s*]+under[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+box\\.[\\s*]+The[\\s*]+phone[\\s*]+stops[\\s*]+at[\\s*]+a[\\s*]+long[\\s*]+wall[\\s*]+before[\\s*]+the[\\s*]+middle\\?[\\s*]+Slide[\\s*]+it[\\s*]+in[\\s*]+under[\\s*]+the[\\s*]+other[\\s*]+short[\\s*]+wall\\.[\\s*]+Remember[\\s*]+which[\\s*]+wall[\\s*]+works\\.[\\s*]+Nothing[\\s*]+may[\\s*]+touch\\.[\\s*]+Too[\\s*]+thick\\?[\\s*]+Take[\\s*]+it[\\s*]+out[\\s*]+of[\\s*]+its[\\s*]+case\\."
+  },
+  {
+   "id": "cap_place",
+   "when": "right after printing, and in the session",
+   "regex": "(?i)Tape[\\s*]+the[\\s*]+cap[\\s*]+on[\\s*]+with[\\s*]+the[\\s*]+torch[\\s*]+off:[\\s*]+flat[\\s*]+side[\\s*]+down,[\\s*]+funnel[\\s*]+up,[\\s*]+the[\\s*]+hole[\\s*]+over[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+torch\\.[\\s*]+Look[\\s*]+down[\\s*]+through[\\s*]+the[\\s*]+hole:[\\s*]+you[\\s*]+must[\\s*]+see[\\s*]+the[\\s*]+torch['’]s[\\s*]+pale[\\s*]+window,[\\s*]+not[\\s*]+black\\.[\\s*]+Two[\\s*]+strips[\\s*]+of[\\s*]+tape[\\s*]+hold[\\s*]+the[\\s*]+rim\\.[\\s*]+The[\\s*]+cap[\\s*]+sticks[\\s*]+out[\\s*]+past[\\s*]+the[\\s*]+phone['’]s[\\s*]+edge\\?[\\s*]+Tape[\\s*]+the[\\s*]+sides[\\s*]+on[\\s*]+the[\\s*]+phone,[\\s*]+or[\\s*]+fold[\\s*]+the[\\s*]+tape[\\s*]+round[\\s*]+its[\\s*]+edge\\.[\\s*]+Put[\\s*]+no[\\s*]+tape[\\s*]+on[\\s*]+a[\\s*]+camera[\\s*]+lens\\."
+  },
+  {
+   "id": "trial",
+   "when": "the evening before",
+   "regex": "(?i)Try[\\s*]+it[\\s*]+once[\\s*]+yourself,[\\s*]+first[\\s*]+without[\\s*]+the[\\s*]+cap,[\\s*]+then[\\s*]+with[\\s*]+it\\.[\\s*]+Without[\\s*]+the[\\s*]+cap,[\\s*]+the[\\s*]+ring[\\s*]+of[\\s*]+close[\\s*]+holes[\\s*]+must[\\s*]+look[\\s*]+like[\\s*]+one[\\s*]+smudge[\\s*]+on[\\s*]+the[\\s*]+ceiling\\.[\\s*]+With[\\s*]+the[\\s*]+cap,[\\s*]+it[\\s*]+must[\\s*]+look[\\s*]+clearly[\\s*]+different\\.[\\s*]+Keep[\\s*]+that[\\s*]+to[\\s*]+yourself\\.[\\s*]+Never[\\s*]+look[\\s*]+into[\\s*]+the[\\s*]+torch,[\\s*]+into[\\s*]+the[\\s*]+box[\\s*]+or[\\s*]+into[\\s*]+its[\\s*]+holes\\."
+  },
+  {
+   "id": "trial_small_torch",
+   "when": "the evening before",
+   "regex": "(?i)No[\\s*]+smudge[\\s*]+without[\\s*]+the[\\s*]+cap\\?[\\s*]+Your[\\s*]+torch[\\s*]+is[\\s*]+very[\\s*]+small\\.[\\s*]+For[\\s*]+the[\\s*]+first[\\s*]+look,[\\s*]+tape[\\s*]+a[\\s*]+scrap[\\s*]+of[\\s*]+thin[\\s*]+white[\\s*]+paper[\\s*]+over[\\s*]+it[\\s*]+and[\\s*]+use[\\s*]+white[\\s*]+paper\\.[\\s*]+Take[\\s*]+the[\\s*]+scrap[\\s*]+off[\\s*]+before[\\s*]+the[\\s*]+cap[\\s*]+goes[\\s*]+on\\."
+  },
+  {
+   "id": "dark_enough",
+   "when": "the day itself",
+   "regex": "(?i)Dark[\\s*]+enough[\\s*]+means:[\\s*]+with[\\s*]+the[\\s*]+lamp[\\s*]+off,[\\s*]+you[\\s*]+cannot[\\s*]+read[\\s*]+this[\\s*]+page\\.[\\s*]+Wait[\\s*]+for[\\s*]+the[\\s*]+evening,[\\s*]+or[\\s*]+close[\\s*]+shutters[\\s*]+and[\\s*]+doors\\.[\\s*]+A[\\s*]+dark,[\\s*]+sloping[\\s*]+or[\\s*]+very[\\s*]+high[\\s*]+ceiling\\?[\\s*]+Use[\\s*]+white[\\s*]+paper\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+unplug[\\s*]+the[\\s*]+phone[\\s*]+from[\\s*]+its[\\s*]+charger\\.[\\s*]+Set[\\s*]+its[\\s*]+torch[\\s*]+to[\\s*]+full[\\s*]+brightness\\.[\\s*]+Put[\\s*]+the[\\s*]+box[\\s*]+on[\\s*]+a[\\s*]+steady[\\s*]+table,[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+edge,[\\s*]+on[\\s*]+the[\\s*]+sheet[\\s*]+of[\\s*]+paper[\\s*]+with[\\s*]+your[\\s*]+pencil[\\s*]+marks\\.[\\s*]+The[\\s*]+paper[\\s*]+keeps[\\s*]+the[\\s*]+phone['’]s[\\s*]+screen[\\s*]+clean\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+box['’]s[\\s*]+walls,[\\s*]+its[\\s*]+two[\\s*]+feet,[\\s*]+the[\\s*]+star[\\s*]+plate[\\s*]+and[\\s*]+the[\\s*]+cap[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+torch[\\s*]+off,[\\s*]+peel[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+phone[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin\\.[\\s*]+Keep[\\s*]+the[\\s*]+paper[\\s*]+for[\\s*]+drawing\\.[\\s*]+Keep[\\s*]+the[\\s*]+box[\\s*]+and[\\s*]+the[\\s*]+cap[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3[\\s*]+and[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+hot[\\s*]+sun\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "wide",
+   "text": "Light goes in straight lines. Every spot of the torch shines through every hole, to its own place on the ceiling. So a wide torch smears every star, and close stars overlap: the seven dots of the ring run into one smudge.",
+   "true_for": [
+    "no cap"
+   ],
+   "false_for": [
+    "cap"
+   ]
+  },
+  {
+   "id": "small",
+   "text": "The cap leaves only a tiny light. Now every hole makes a narrow star, and there is dark between the dots of the ring.",
+   "true_for": [
+    "cap"
+   ],
+   "false_for": [
+    "no cap"
+   ]
+  },
+  {
+   "id": "same_holes",
+   "text": "The holes in the box never changed. Only the shining spot got smaller.",
+   "true_for": [
+    "no cap",
+    "cap"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "spread",
+   "text": "The light goes on spreading behind each hole. So the further away the paper is, the wider the star.",
+   "true_for": [
+    "no cap",
+    "cap"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "plough",
+   "text": "The seven big stars have the shape of the Plough: seven bright stars that you can find in the northern sky. The ring is not a star picture. It is our test.",
+   "true_for": [
+    "no cap",
+    "cap"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "pages 4 and 5, sliding the lit phone under the box",
+   "part": "phone, torch on, pointing up under the box",
+   "load_off_by": "grown-up",
+   "hands_away": "the child's hands are off the box while the phone slides; nobody leans over the box",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 6, 9-12, paper above the box",
+   "part": "white paper, held flat",
+   "load_off_by": "grown-up",
+   "hands_away": "none",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "the change is plain in about 9 of 10 simulated homes",
+   "model_output": "homes_change_seen_pct = 91",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 dark enough",
+   "text": "with the lamp off you cannot read this page",
+   "model_output": "dark room assumed 0.01 to 0.2 lx; in a half-dark room (0.5 to 3 lx) homes_half_dark_pct = 26, on paper 30 cm above the box 78",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 very small torch",
+   "text": "no smudge without the cap: scrap of paper over the torch, stars on paper 30 cm above the box",
+   "model_output": "homes_small_torch_pct = 7 without the scrap, 99 with it",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 result",
+   "text": "a star is about 5 cm wide with the cap and about 12 cm without",
+   "model_output": "star_cap_cm = [4.2, 5.3, 6.5], star_no_cap_cm = [7.6, 12.4, 18.3] (5 %, middle, 95 % of homes)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 result",
+   "text": "a star's middle is just a bit less bright",
+   "model_output": "light in the middle of a star with the cap / without = 0.76 (nominal)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "wider on the paper at 30 cm than at 10 cm",
+   "model_output": "paper_10cm_mm = [2.6, 4.5, 6.2], paper_30cm_mm = [8.4, 10.4, 12.6]; 3 mm or more wider in 98 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why",
+   "text": "the shape of the Plough",
+   "model_output": "assembly_checks(): distances on the plate equal the flat map of the sky, not mirrored for a viewer below",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 thick star box",
+   "text": "print and use the thick star box instead",
+   "model_output": "homes_thick_box_change_seen_pct = 86, homes_thick_box_whole_plough_pct = 83 (star box: 91 and 88)",
+   "result": "ok"
+  }
+ ]
+}

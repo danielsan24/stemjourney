@@ -1,0 +1,30 @@
+{
+ "judge": "K",
+ "item": "AC+3",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: experiments/AC+3/cad/out/preview/cup_thin.png and cup_thick.png; all six pages of dist/pdf-a4/AC+3.pdf, rendered to images at 110 dpi (p1 to p6). Built files were read as found, not rebuilt.",
+  "K5.1 met: the effect is countable by the child (words of 5, steps 7 and 8 on page 5) and success is stated (page 2 'What to expect': 4 or 5 straight, 0 or 1 on the floor; page 6 'What did you see?'). expected.md gives 4.7 against 0.1 words nominal, far above the 0.6-word noise. All of it is a model estimate, not a bench test.",
+  "K5.2 not met, hidden condition: the 92 % of homes in expected.md ('about 9 homes in 10', page 2) comes from model.py set_whisper(), which starts at LOWEST = 28 dB ('softest whisper') and goes up in 3 dB steps. Page 5 step 5 only says 'Whisper list 1' and '4 or 5 words right? Keep this whisper!'. It never says to start with the softest whisper. A child whose first whisper is already loud scores 4 or 5 at once and keeps it. expected.md 'any whisper, floor 0.8 mm' then gives 69 % with a clear difference and 10 % with no difference; spec section 2 itself says 'Setting the whisper is the key'. The only cure is a row on page 6, after the floppy test has already failed and beside the answer.",
+  "K5.2 not met, retries reuse known words: page 5 step 5 says 'Try list 1 again', but the listener has just said those words back, so a better second score can come from memory and not from the louder whisper; the whisper is then set too soft and step 8 (list 3) falls short. Page 2 has only four lists and all four are used (steps 5, 7, 8 and the thick cup). The page 6 rows 'Then test both strings with this whisper' and 'Test both strings again' therefore have no unheard words, and known words raise the floppy score.",
+  "K5.2, step 8 recovery: page 5 'String straight, but too few words? ... Then whisper a little louder' can be used at step 8, after step 7 was done with the softer whisper. The two counts then differ in two things, and the row does not say to repeat the floppy test.",
+  "Fits hold up: ac_plus_3.py / print_notes.md: slot 2.0 mm on 1.5 mm string +0.35 / +0.50 / +0.65 at -0.15 / nominal / +0.15 mm; a 3.0 mm knot stays 0.85 mm or more wider than the slot; hole 8.0 mm on a 6.75 mm knot; adjustable feature is one more knot. Page 2 has a test fit, a stretch check and a trial with another grown-up; page 4 has symptom and recovery for a fat knot, a knot that comes out and a knot that slips through.",
+  "Page 5 rows also cover a finger on the floor, a touching or slack string, and a noisy room. Step 6 gives a visible end point ('until the string lies on the floor'), which matters because expected.md falls to 20 % in its worst guess if it only hangs.",
+  "K5.3 met: 20 min (6-8) and 30 min (9-12) with 3 min set-up and 2 min clean-up, under the 45 / 60 min caps; the 25 min of string, trial and lists are the day before.",
+  "Bands: 6-8 can do it with drawn words (page 2) and a grown-up reading; 9-12 thick-cup test has stated steps for taking the knot out (page 6)."
+ ],
+ "blocking_fixes": [
+  "content/AC+3/story.md, page 5 step 5: say to start with the softest whisper and go up in small steps, e.g. 'Start with your softest whisper. Whisper list 1, word by word.' and keep 'Fewer? Whisper a little louder.' Match spec.md section 4 step 5.",
+  "content/AC+3/story.md, page 5 step 5 and page 2 'Word lists' (and spec.md sections 4 and 6): never reuse heard words. Replace 'Try list 1 again' with 'Take a new list', and have the grown-up write enough lists on page 2 (for example eight lists of 5: up to three to find the whisper, one each for steps 7 and 8, one for the thick cup, two spare), with the list numbers in steps 5, 7, 8 and page 6 changed to match.",
+  "content/AC+3/story.md, page 6 'If it doesn't work', rows 'String on the floor, but you still hear the words?' and 'The numbers keep changing?': add 'Use new words each time' (the spare lists).",
+  "content/AC+3/story.md, page 5 row 'String straight, but too few words?': add that after any change of whisper the floppy test is done again, e.g. 'Changed your whisper? Do step 7 again too, with new words.'"
+ ],
+ "non_blocking": [
+  "Page 2 'Make the string': the small-room option is named only on pages 1 and 3, but the string is cut the day before. Add 'Small room? Cut 3.3 m, for 3 m between the knots.'",
+  "Page 2 'Try it once': the trial stops at step 5, so a whisper that is heard through the air is not found before the day. Consider steps 1 to 7.",
+  "Never printed or tried: string speed, loss and knot stiffness are assumed (spec section 11). A bench test with three household strings would settle it."
+ ],
+ "judged_hash": "ce5984c5300b94dcf5e073394ddce402a5818ffb4897742789466a1d4dc70f91",
+ "confidence": "med"
+}

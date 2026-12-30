@@ -1,0 +1,698 @@
+{
+ "item": "AC+1",
+ "title": "The Wave Ladder",
+ "station": null,
+ "concept": "A wave carries a turn along a ladder of bars while every bar stays at its place; at a free end it comes back on the same side, at a held end on the other side.",
+ "variable": "the bottom handle: free, or held still by a helper",
+ "explorers_question": "A wave runs down the ladder. What happens when the bottom is held still?",
+ "answer": {
+  "statement": "With the bottom held the wave comes back on the other side; with the bottom free it comes back on the same side.",
+  "tokens": [
+   "(?i)\\bheld bottom[^.]{0,60}other side\\b",
+   "(?i)\\bcame back on the other side\\b",
+   "(?i)\\bturned over\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bturned over\\b",
+   "(?i)\\bcannot turn, so\\b",
+   "(?i)\\bpull(s)? the bar above\\b"
+  ],
+  "symbols": [
+   "answer",
+   "result",
+   "flip"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "page 1: the ladder with one wave in its middle, bottom free; steps 1 to 6: building, the wave going down and, bottom free, bar 6 swinging twice to the same side; steps 7 and 8: fingers round the bottom handle, the wave going down, bar 6 with a question mark. The return of the wave with the bottom held is drawn on page 6 only. The Grown-up check gives the answer to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "A: it stops there",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)A:\\W*it\\s+stops\\s+there"
+  },
+  {
+   "guess": "B: it comes back, on the same side",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)B:\\W*it\\s+comes\\s+back,\\s+on\\s+the\\s+same\\s+side"
+  },
+  {
+   "guess": "C: it comes back, on the other side",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)C:\\W*it\\s+comes\\s+back,\\s+on\\s+the\\s+other\\s+side"
+  }
+ ],
+ "parts": [
+  {
+   "id": "bar",
+   "name": "bar",
+   "qty": 12,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "inspect_what": "round the slits",
+   "note": "dot on one end"
+  },
+  {
+   "id": "handle",
+   "name": "handle",
+   "qty": 2,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "inspect_what": "handles",
+   "note": "top handle and bottom handle are the same part"
+  },
+  {
+   "id": "rack",
+   "name": "rack",
+   "qty": 2,
+   "role": "jig",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "inspect_what": "fins of the racks",
+   "note": "wide slot for a handle, six narrow slots for bars"
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "string",
+    "qty": "150 cm, 0.7 to 1.5 mm thick (kitchen string or strong thread)"
+   },
+   {
+    "item": "roll of tape",
+    "qty": "50 to 120 g, one roll or two together; a bit of its tape makes the string's tip"
+   },
+   {
+    "item": "kitchen scale",
+    "qty": "1, for the grown-up, to weigh the roll"
+   },
+   {
+    "item": "marker",
+    "qty": "1, to colour the dot of bar 6"
+   },
+   {
+    "item": "scissors",
+    "qty": "1 pair, grown-up only, for the string"
+   }
+  ],
+  "nice": [
+   {
+    "item": "smartphone",
+    "why": "film the ladder from above and play it slowly"
+   },
+   {
+    "item": "pencil",
+    "why": "write the guess and tick what you saw"
+   },
+   {
+    "item": "box",
+    "why": "keeps the ladder, out of reach"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "round_s",
+   "what": "time for the wave down and back up, bottom free",
+   "unit": "s",
+   "planned": 1.6,
+   "tolerance": 0.3,
+   "booklet_regex": "(?i)comes back in about (\\d\\.\\d) seconds",
+   "page": 2
+  },
+  {
+   "id": "works_percent",
+   "what": "simulated homes that see both results (the card says \"almost every time\", no number)",
+   "unit": "%",
+   "planned": 99,
+   "tolerance": 1,
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "no_wave",
+   "symptom": "The bars hardly turn, no wave runs",
+   "cause": "the strings are slack, or the turn is too small",
+   "recovery": "Hold the ladder by the top handle only, so that the roll hangs free. Turn the handle further, there and back.",
+   "fix_regex": "(?i)The\\s+bars\\s+hardly\\s+turn,\\s+no\\s+wave\\s+runs\\?[\\s\\S]{0,20}Hold\\s+the\\s+ladder\\s+by\\s+the\\s+top\\s+handle"
+  },
+  {
+   "id": "blur",
+   "symptom": "Everything turns at once, or the bars blur",
+   "cause": "the hands went on turning, or the roll is too heavy",
+   "recovery": "Turn once, there and back, then hold quite still. Still a blur? Hang a lighter roll, 50 to 120 g.",
+   "fix_regex": "(?i)Everything\\s+turns\\s+at\\s+once,\\s+or\\s+the\\s+bars\\s+blur\\?[\\s\\S]{0,20}Turn\\s+once,\\s+there\\s+and\\s+back,\\s+then\\s+hold\\s+quite\\s+still\\.\\s+Still\\s+a\\s+blur\\?\\s+Hang\\s+a\\s+lighter\\s+roll,\\s+50\\s+to\\s+120\\s+g\\."
+  },
+  {
+   "id": "weak",
+   "symptom": "The wave dies on the way",
+   "cause": "a small turn, or a very light roll",
+   "recovery": "Turn further, up to a quarter turn. Add a roll, up to 120 g in all.",
+   "fix_regex": "(?i)The\\s+wave\\s+dies\\s+on\\s+the\\s+way\\?[\\s\\S]{0,20}Turn\\s+further,\\s+up\\s+to\\s+a\\s+quarter\\s+turn\\.\\s+Add\\s+a\\s+roll,\\s+up\\s+to\\s+120\\s+g\\s+in\\s+all\\."
+  },
+  {
+   "id": "slides",
+   "symptom": "A bar slides down or hangs crooked",
+   "cause": "the string is not deep enough in the slit",
+   "recovery": "Lay the ladder in the racks. Pull the string down hard on both sides of that bar. It still slides? A grown-up ties in a thicker string, up to 1.5 mm.",
+   "fix_regex": "(?i)A\\s+bar\\s+slides\\s+down\\s+or\\s+hangs\\s+crooked\\?[\\s\\S]{0,20}Lay\\s+the\\s+ladder\\s+in\\s+the\\s+racks\\.\\s+Pull"
+  },
+  {
+   "id": "slack",
+   "symptom": "A string is loose between two bars, or a bar still hangs crooked",
+   "cause": "the string was not snug when it was pulled into the slits",
+   "recovery": "Lay the ladder in the racks. The grown-up opens the top knot. Push the loose string up out of the slit, pull it snug towards the top handle, press it down. Do this at each bar up to the top. A grown-up ties the knot again.",
+   "fix_regex": "(?i)A\\s+string\\s+is\\s+loose\\s+between\\s+two\\s+bars,\\s+or\\s+a\\s+bar\\s+still\\s+hangs\\s+crooked\\?[\\s\\S]{0,20}Lay\\s+the\\s+ladder\\s+in\\s+the\\s+racks\\.\\s+The\\s+grown\\-up\\s+opens\\s+the\\s+top\\s+knot\\.\\s+Push\\s+the\\s+loose\\s+string\\s+up\\s+out\\s+of\\s+the\\s+slit,\\s+pull\\s+it\\s+snug\\s+towards\\s+the\\s+top\\s+handle,\\s+press\\s+it\\s+down\\.\\s+Do\\s+this\\s+at\\s+each\\s+bar\\s+up\\s+to\\s+the\\s+top\\.\\s+A\\s+grown\\-up\\s+ties\\s+the\\s+knot\\s+again\\."
+  },
+  {
+   "id": "thread",
+   "symptom": "The string will not go through the hole",
+   "cause": "the end is frayed",
+   "recovery": "Wrap a little tape tightly round the end, to make a stiff tip. A grown-up clears plastic out of the hole.",
+   "fix_regex": "(?i)The\\s+string\\s+will\\s+not\\s+go\\s+through\\s+the\\s+hole\\?[\\s\\S]{0,20}Wrap\\s+a\\s+little\\s+tape\\s+tightly\\s+round\\s+the"
+  },
+  {
+   "id": "knot",
+   "symptom": "The string will not go down into the slit",
+   "cause": "the string is too thick, or plastic is in the slit",
+   "recovery": "Pull down with two hands, one on each side of the bar. A grown-up clears the slit or takes a thinner string.",
+   "fix_regex": "(?i)The\\s+string\\s+will\\s+not\\s+go\\s+down\\s+into\\s+the\\s+slit\\?[\\s\\S]{0,20}Pull\\s+down\\s+with\\s+two\\s+hands,\\s+one\\s+on"
+  },
+  {
+   "id": "free_other_side",
+   "symptom": "Bottom free, but the wave comes back on the other side",
+   "cause": "a hasty turn, or the hands did not stop at the middle",
+   "recovery": "You turned too fast, or went past the middle. Wait until all bars rest. Turn as slowly as you say \"there, back\", then hold quite still.",
+   "fix_regex": "(?i)Bottom\\s+free,\\s+but\\s+the\\s+wave\\s+comes\\s+back\\s+on\\s+the\\s+other\\s+side\\?[\\s\\S]{0,20}You\\s+turned\\s+too\\s+fast,\\s+or\\s+went\\s+past\\s+the\\s+middle\\.\\s+Wait\\s+until\\s+all\\s+bars\\s+rest\\.\\s+Turn\\s+as\\s+slowly\\s+as\\s+you\\s+say\\s+.there,\\s+back.,\\s+then\\s+hold\\s+quite\\s+still\\."
+  },
+  {
+   "id": "held",
+   "symptom": "Bottom held, but the wave comes back on the same side",
+   "cause": "the handle still turns between the fingers",
+   "recovery": "Close the gap between your two fingers until the handle cannot turn. Do not lift it and do not pull it down.",
+   "fix_regex": "(?i)Bottom\\s+held,\\s+but\\s+the\\s+wave\\s+comes\\s+back\\s+on\\s+the\\s+same\\s+side\\?[\\s\\S]{0,20}Close\\s+the\\s+gap\\s+between\\s+your\\s+two\\s+fingers"
+  },
+  {
+   "id": "swing",
+   "symptom": "The whole ladder swings",
+   "cause": "it was moved sideways",
+   "recovery": "Elbows in. The helper calms the roll. Turn only your hands.",
+   "fix_regex": "(?i)The\\s+whole\\s+ladder\\s+swings\\?[\\s\\S]{0,20}Elbows\\s+in\\.\\s+The\\s+helper\\s+calms\\s+the\\s+roll\\.\\s+Turn\\s+only\\s+your\\s+hands\\."
+  },
+  {
+   "id": "side",
+   "symptom": "I can't tell which side",
+   "cause": "the bar is hard to follow",
+   "recovery": "Look only at the coloured dot of bar 6. Or film from above and play it slowly.",
+   "fix_regex": "(?i)I\\s+can.t\\s+tell\\s+which\\s+side\\?[\\s\\S]{0,20}Look\\s+only\\s+at\\s+the\\s+coloured\\s+dot\\s+of"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing\\s+is\\s+a\\s+grown-up\\s+job\\.\\s+Print\\s+in\\s+a\\s+ventilated\\s+room;\\s+children\\s+stay\\s+away\\s+from\\s+the\\s+running\\s+printer\\.",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Print files: the download AC-plus-1-print. Bed 220 mm or more: folder bed_220mm; A1 mini: folder bed_180mm; 2 plates either way. Stock 0.20 mm PLA profile, no brim, no supports, nothing to change.",
+   "regex": "(?i)Print\\s+files:\\s+the\\s+download\\s+AC-plus-1-print\\.\\s+Bed\\s+220\\s+mm\\s+or\\s+more:\\s+folder\\s+bed_220mm;\\s+A1\\s+mini:\\s+folder\\s+bed_180mm;\\s+2\\s+plates\\s+either\\s+way\\.\\s+Stock\\s+0\\.20\\s+mm\\s+PLA\\s+profile,\\s+no\\s+brim,\\s+no\\s+supports,\\s+nothing\\s+to\\s+change\\.",
+   "why": "A"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints. Peel off loose strings of plastic and any first-layer lip with your fingers, above all in the holes and slits of the bars and handles and in the slots of the racks. Feel along the ends of the bars and handles: nothing sharp may be left.",
+   "regex": "(?i)Clear\\s+the\\s+prints\\.\\s+Peel\\s+off\\s+loose\\s+strings\\s+of\\s+plastic\\s+and\\s+any\\s+first-layer\\s+lip\\s+with\\s+your\\s+fingers,\\s+above\\s+all\\s+in\\s+the\\s+holes\\s+and\\s+slits\\s+of\\s+the\\s+bars\\s+and\\s+handles\\s+and\\s+in\\s+the\\s+slots\\s+of\\s+the\\s+racks\\.\\s+Feel\\s+along\\s+the\\s+ends\\s+of\\s+the\\s+bars\\s+and\\s+handles:\\s+nothing\\s+sharp\\s+may\\s+be\\s+left\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing. Take the string you will use, 0.7 to 1.5 mm thick. Push it through a hole of one bar and pull it down into the slit: it must jam before the end of the slit, and the bar must not slide when you hang it on the string and shake it gently. It slides? Pull harder, or take a thicker string. It does not go into the slit? Take a thinner string. Stand a bar and a handle in a rack: they drop in and lift out freely.",
+   "regex": "(?i)Test\\s+fit,\\s+right\\s+after\\s+printing\\.\\s+Take\\s+the\\s+string\\s+you\\s+will\\s+use,\\s+0\\.7\\s+to\\s+1\\.5\\s+mm\\s+thick\\.\\s+Push\\s+it\\s+through\\s+a\\s+hole\\s+of\\s+one\\s+bar\\s+and\\s+pull\\s+it\\s+down\\s+into\\s+the\\s+slit:\\s+it\\s+must\\s+jam\\s+before\\s+the\\s+end\\s+of\\s+the\\s+slit,\\s+and\\s+the\\s+bar\\s+must\\s+not\\s+slide\\s+when\\s+you\\s+hang\\s+it\\s+on\\s+the\\s+string\\s+and\\s+shake\\s+it\\s+gently\\.\\s+It\\s+slides\\?\\s+Pull\\s+harder,\\s+or\\s+take\\s+a\\s+thicker\\s+string\\.\\s+It\\s+does\\s+not\\s+go\\s+into\\s+the\\s+slit\\?\\s+Take\\s+a\\s+thinner\\s+string\\.\\s+Stand\\s+a\\s+bar\\s+and\\s+a\\s+handle\\s+in\\s+a\\s+rack:\\s+they\\s+drop\\s+in\\s+and\\s+lift\\s+out\\s+freely\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "weigh",
+   "page": 2,
+   "text": "The weight. Take a roll of tape, or two together, that weigh 50 to 120 g on the kitchen scale. Lighter: the wave gets slow and weak. Heavier than 200 g: it is too fast to follow. Use nothing hard, sharp or breakable instead.",
+   "regex": "(?i)The\\s+weight\\.\\s+Take\\s+a\\s+roll\\s+of\\s+tape,\\s+or\\s+two\\s+together,\\s+that\\s+weigh\\s+50\\s+to\\s+120\\s+g\\s+on\\s+the\\s+kitchen\\s+scale\\.\\s+Lighter:\\s+the\\s+wave\\s+gets\\s+slow\\s+and\\s+weak\\.\\s+Heavier\\s+than\\s+200\\s+g:\\s+it\\s+is\\s+too\\s+fast\\s+to\\s+follow\\.\\s+Use\\s+nothing\\s+hard,\\s+sharp\\s+or\\s+breakable\\s+instead\\.",
+   "why": "K, F"
+  },
+  {
+   "id": "cut_string",
+   "page": 2,
+   "text": "String: cut one piece of 120 cm and one of 30 cm. Only the grown-up uses the scissors; put them away before the child starts.",
+   "regex": "(?i)String:\\s+cut\\s+one\\s+piece\\s+of\\s+120\\s+cm\\s+and\\s+one\\s+of\\s+30\\s+cm\\.\\s+Only\\s+the\\s+grown-up\\s+uses\\s+the\\s+scissors;\\s+put\\s+them\\s+away\\s+before\\s+the\\s+child\\s+starts\\.",
+   "why": "F14"
+  },
+  {
+   "id": "dry_run",
+   "page": 2,
+   "text": "The day before, try the wave once yourself. Build the ladder with the child, or thread it alone, and do steps 5 to 8 (alone: steps 5 and 6). Bar 6 must swing twice, with a clear pause between: once when the wave goes down, once when it comes back. Second swing too weak? Turn the handle further, up to a quarter turn. A blur? Turn once only, then hold quite still, or use a lighter roll. A bar hangs crooked? Pull its string down into the slit again. Still crooked? See \"If something goes wrong\" on page 4.",
+   "regex": "(?i)The\\s+day\\s+before,\\s+try\\s+the\\s+wave\\s+once\\s+yourself\\.\\s+Build\\s+the\\s+ladder\\s+with\\s+the\\s+child,\\s+or\\s+thread\\s+it\\s+alone,\\s+and\\s+do\\s+steps\\s+5\\s+to\\s+8\\s+\\(alone:\\s+steps\\s+5\\s+and\\s+6\\)\\.\\s+Bar\\s+6\\s+must\\s+swing\\s+twice,\\s+with\\s+a\\s+clear\\s+pause\\s+between:\\s+once\\s+when\\s+the\\s+wave\\s+goes\\s+down,\\s+once\\s+when\\s+it\\s+comes\\s+back\\.\\s+Second\\s+swing\\s+too\\s+weak\\?\\s+Turn\\s+the\\s+handle\\s+further,\\s+up\\s+to\\s+a\\s+quarter\\s+turn\\.\\s+A\\s+blur\\?\\s+Turn\\s+once\\s+only,\\s+then\\s+hold\\s+quite\\s+still,\\s+or\\s+use\\s+a\\s+lighter\\s+roll\\.\\s+A\\s+bar\\s+hangs\\s+crooked\\?\\s+Pull\\s+its\\s+string\\s+down\\s+into\\s+the\\s+slit\\s+again\\.\\s+Still\\s+crooked\\?\\s+See\\s+.If\\s+something\\s+goes\\s+wrong.\\s+on\\s+page\\s+4\\.",
+   "why": "K: no ladder has been made; r1 K3, R20"
+  },
+  {
+   "id": "expect",
+   "page": 2,
+   "text": "What to expect (model estimates). The wave goes down and comes back in about 1.6 seconds (1.3 to 1.8 is fine). Bottom handle free: bar 6 swings back to the same side. Bottom handle held: it swings to the other side. In our computer model this shows in at least 2 of 3 tries almost every time. That is for turns of 30 to 60 degrees at the pace of \"there, back\", with a roll of 50 to 120 g. Nobody has made this ladder yet.",
+   "regex": "(?i)What\\s+to\\s+expect\\s+\\(model\\s+estimates\\)\\.\\s+The\\s+wave\\s+goes\\s+down\\s+and\\s+comes\\s+back\\s+in\\s+about\\s+1\\.6\\s+seconds\\s+\\(1\\.3\\s+to\\s+1\\.8\\s+is\\s+fine\\)\\.\\s+Bottom\\s+handle\\s+free:\\s+bar\\s+6\\s+swings\\s+back\\s+to\\s+the\\s+same\\s+side\\.\\s+Bottom\\s+handle\\s+held:\\s+it\\s+swings\\s+to\\s+the\\s+other\\s+side\\.\\s+In\\s+our\\s+computer\\s+model\\s+this\\s+shows\\s+in\\s+at\\s+least\\s+2\\s+of\\s+3\\s+tries\\s+almost\\s+every\\s+time\\.\\s+That\\s+is\\s+for\\s+turns\\s+of\\s+30\\s+to\\s+60\\s+degrees\\s+at\\s+the\\s+pace\\s+of\\s+.there,\\s+back.,\\s+with\\s+a\\s+roll\\s+of\\s+50\\s+to\\s+120\\s+g\\.\\s+Nobody\\s+has\\s+made\\s+this\\s+ladder\\s+yet\\.",
+   "why": "N; r1 M11, K10"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up (3 min). A free table for the building. For the test, a clear floor with a big step of space all round, no steps or stairs near, and nothing breakable near the ladder.",
+   "regex": "(?i)Set-up\\s+\\(3\\s+min\\)\\.\\s+A\\s+free\\s+table\\s+for\\s+the\\s+building\\.\\s+For\\s+the\\s+test,\\s+a\\s+clear\\s+floor\\s+with\\s+a\\s+big\\s+step\\s+of\\s+space\\s+all\\s+round,\\s+no\\s+steps\\s+or\\s+stairs\\s+near,\\s+and\\s+nothing\\s+breakable\\s+near\\s+the\\s+ladder\\.",
+   "why": "N, F"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session. You do: print, cut the string, tie the knots, hang the roll, hold the bottom handle. The child does: threads, pulls the string into the slits, turns the top handle, watches, guesses.",
+   "regex": "(?i)Stay\\s+with\\s+the\\s+child\\s+for\\s+the\\s+whole\\s+session\\.\\s+You\\s+do:\\s+print,\\s+cut\\s+the\\s+string,\\s+tie\\s+the\\s+knots,\\s+hang\\s+the\\s+roll,\\s+hold\\s+the\\s+bottom\\s+handle\\.\\s+The\\s+child\\s+does:\\s+threads,\\s+pulls\\s+the\\s+string\\s+into\\s+the\\s+slits,\\s+turns\\s+the\\s+top\\s+handle,\\s+watches,\\s+guesses\\.",
+   "why": "F17"
+  },
+  {
+   "id": "stand",
+   "page": 3,
+   "text": "Stand on the floor to hold the ladder up, never on a chair or a stool. Hold the top handle with both hands in front of the chest, the ladder an arm's length from everybody's face. The helper sits on the floor with straight arms, never with the face under the ladder.",
+   "regex": "(?i)Stand\\s+on\\s+the\\s+floor\\s+to\\s+hold\\s+the\\s+ladder\\s+up,\\s+never\\s+on\\s+a\\s+chair\\s+or\\s+a\\s+stool\\.\\s+Hold\\s+the\\s+top\\s+handle\\s+with\\s+both\\s+hands\\s+in\\s+front\\s+of\\s+the\\s+chest,\\s+the\\s+ladder\\s+an\\s+arm.s\\s+length\\s+from\\s+everybody.s\\s+face\\.\\s+The\\s+helper\\s+sits\\s+on\\s+the\\s+floor\\s+with\\s+straight\\s+arms,\\s+never\\s+with\\s+the\\s+face\\s+under\\s+the\\s+ladder\\.",
+   "why": "F: falls, eyes"
+  },
+  {
+   "id": "strings",
+   "page": 3,
+   "text": "Strings: never put the ladder or a string round a neck, a wrist or a finger. Never pull or swing the ladder, and never hang on it.",
+   "regex": "(?i)Strings:\\s+never\\s+put\\s+the\\s+ladder\\s+or\\s+a\\s+string\\s+round\\s+a\\s+neck,\\s+a\\s+wrist\\s+or\\s+a\\s+finger\\.\\s+Never\\s+pull\\s+or\\s+swing\\s+the\\s+ladder,\\s+and\\s+never\\s+hang\\s+on\\s+it\\.",
+   "why": "F: cords"
+  },
+  {
+   "id": "roll",
+   "page": 3,
+   "text": "The hanging roll: tie it with a double knot and pull at it once before the child lifts the ladder. Keep feet and faces out from under it.",
+   "regex": "(?i)The\\s+hanging\\s+roll:\\s+tie\\s+it\\s+with\\s+a\\s+double\\s+knot\\s+and\\s+pull\\s+at\\s+it\\s+once\\s+before\\s+the\\s+child\\s+lifts\\s+the\\s+ladder\\.\\s+Keep\\s+feet\\s+and\\s+faces\\s+out\\s+from\\s+under\\s+it\\.",
+   "why": "F: falling weight"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "text": "Test objects: every printed part is 140 mm long or more. Hang only a roll of tape, at least 30 mm across: no coins, no beads, no marbles.",
+   "regex": "(?i)Test\\s+objects:\\s+every\\s+printed\\s+part\\s+is\\s+140\\s+mm\\s+long\\s+or\\s+more\\.\\s+Hang\\s+only\\s+a\\s+roll\\s+of\\s+tape,\\s+at\\s+least\\s+30\\s+mm\\s+across:\\s+no\\s+coins,\\s+no\\s+beads,\\s+no\\s+marbles\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Check before every session: look over the bars, above all round the slits, the handles, the fins of the racks, the string and its knots. If a piece has cracked or snapped off, bin the small piece straight away and print the part again.",
+   "regex": "(?i)Check\\s+before\\s+every\\s+session:\\s+look\\s+over\\s+the\\s+bars,\\s+above\\s+all\\s+round\\s+the\\s+slits,\\s+the\\s+handles,\\s+the\\s+fins\\s+of\\s+the\\s+racks,\\s+the\\s+string\\s+and\\s+its\\s+knots\\.\\s+If\\s+a\\s+piece\\s+has\\s+cracked\\s+or\\s+snapped\\s+off,\\s+bin\\s+the\\s+small\\s+piece\\s+straight\\s+away\\s+and\\s+print\\s+the\\s+part\\s+again\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop",
+   "page": 3,
+   "text": "Stop if a bar or a handle cracks, a string frays or slips out of a slit, a knot loosens, or the roll starts to slide off: lay the ladder on the table first, then look.",
+   "regex": "(?i)Stop\\s+if\\s+a\\s+bar\\s+or\\s+a\\s+handle\\s+cracks,\\s+a\\s+string\\s+frays\\s+or\\s+slips\\s+out\\s+of\\s+a\\s+slit,\\s+a\\s+knot\\s+loosens,\\s+or\\s+the\\s+roll\\s+starts\\s+to\\s+slide\\s+off:\\s+lay\\s+the\\s+ladder\\s+on\\s+the\\s+table\\s+first,\\s+then\\s+look\\.",
+   "why": "F17"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A\\s+new\\s+part\\s+is\\s+printed\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "F"
+  },
+  {
+   "id": "under3",
+   "page": 3,
+   "text": "Younger children in the house (under 3): keep the ladder, the string, the racks and any broken bits out of their reach: string can wind round a neck, and broken bits can choke.",
+   "regex": "(?i)Younger\\s+children\\s+in\\s+the\\s+house\\s+\\(under\\s+3\\):\\s+keep\\s+the\\s+ladder,\\s+the\\s+string,\\s+the\\s+racks\\s+and\\s+any\\s+broken\\s+bits\\s+out\\s+of\\s+their\\s+reach:\\s+string\\s+can\\s+wind\\s+round\\s+a\\s+neck,\\s+and\\s+broken\\s+bits\\s+can\\s+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up (3 min): untie the roll. Lay the ladder flat with its bars in the racks, or roll it up loosely, in a closed box, out of reach. Broken bits and ends of string go in the bin.",
+   "regex": "(?i)Clean-up\\s+\\(3\\s+min\\):\\s+untie\\s+the\\s+roll\\.\\s+Lay\\s+the\\s+ladder\\s+flat\\s+with\\s+its\\s+bars\\s+in\\s+the\\s+racks,\\s+or\\s+roll\\s+it\\s+up\\s+loosely,\\s+in\\s+a\\s+closed\\s+box,\\s+out\\s+of\\s+reach\\.\\s+Broken\\s+bits\\s+and\\s+ends\\s+of\\s+string\\s+go\\s+in\\s+the\\s+bin\\.",
+   "why": "F17"
+  },
+  {
+   "id": "ask",
+   "page": 3,
+   "text": "Ask, don't tell. At the guess, ask: \"What makes you think so?\" After the test: \"What went down the ladder, if the bars stayed where they are? What did we change at the bottom?\" The child explains first.",
+   "regex": "(?i)Ask,\\s+don.t\\s+tell\\.\\s+At\\s+the\\s+guess,\\s+ask:\\s+.What\\s+makes\\s+you\\s+think\\s+so\\?.\\s+After\\s+the\\s+test:\\s+.What\\s+went\\s+down\\s+the\\s+ladder,\\s+if\\s+the\\s+bars\\s+stayed\\s+where\\s+they\\s+are\\?\\s+What\\s+did\\s+we\\s+change\\s+at\\s+the\\s+bottom\\?.\\s+The\\s+child\\s+explains\\s+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "steps_build",
+   "page": 4,
+   "text": "A grown-up stays with you and uses the scissors. Never put a string round a neck, a wrist or a finger.",
+   "regex": "(?i)A\\s+grown-up\\s+stays\\s+with\\s+you\\s+and\\s+uses\\s+the\\s+scissors\\.\\s+Never\\s+put\\s+a\\s+string\\s+round\\s+a\\s+neck,\\s+a\\s+wrist\\s+or\\s+a\\s+finger\\.",
+   "why": "F: hazard at its step"
+  },
+  {
+   "id": "steps_try_p5",
+   "page": 5,
+   "text": "A grown-up stays with you. Stand on the floor, never on a chair. Keep the ladder an arm's length from every face. Never put the ladder or a string round a neck, a wrist or a finger. Never pull or swing the ladder. Keep feet and faces out from under the roll.",
+   "regex": "(?i)A\\s+grown-up\\s+stays\\s+with\\s+you\\.\\s+Stand\\s+on\\s+the\\s+floor,\\s+never\\s+on\\s+a\\s+chair\\.\\s+Keep\\s+the\\s+ladder\\s+an\\s+arm.s\\s+length\\s+from\\s+every\\s+face\\.\\s+Never\\s+put\\s+the\\s+ladder\\s+or\\s+a\\s+string\\s+round\\s+a\\s+neck,\\s+a\\s+wrist\\s+or\\s+a\\s+finger\\.\\s+Never\\s+pull\\s+or\\s+swing\\s+the\\s+ladder\\.\\s+Keep\\s+feet\\s+and\\s+faces\\s+out\\s+from\\s+under\\s+the\\s+roll\\.",
+   "why": "F: hazard at its step"
+  },
+  {
+   "id": "steps_try_p6",
+   "page": 6,
+   "text": "A grown-up stays with you. Stand on the floor, never on a chair. Keep the ladder an arm's length from every face. Never put the ladder or a string round a neck, a wrist or a finger. Never pull or swing the ladder. Keep feet and faces out from under the roll.",
+   "regex": "(?i)A\\s+grown-up\\s+stays\\s+with\\s+you\\.\\s+Stand\\s+on\\s+the\\s+floor,\\s+never\\s+on\\s+a\\s+chair\\.\\s+Keep\\s+the\\s+ladder\\s+an\\s+arm.s\\s+length\\s+from\\s+every\\s+face\\.\\s+Never\\s+put\\s+the\\s+ladder\\s+or\\s+a\\s+string\\s+round\\s+a\\s+neck,\\s+a\\s+wrist\\s+or\\s+a\\s+finger\\.\\s+Never\\s+pull\\s+or\\s+swing\\s+the\\s+ladder\\.\\s+Keep\\s+feet\\s+and\\s+faces\\s+out\\s+from\\s+under\\s+the\\s+roll\\.",
+   "why": "F: hazard at its step"
+  },
+  {
+   "id": "stop_p4",
+   "page": 4,
+   "text": "Something cracks, a string slips, a knot loosens or the roll slides? Stop: lay the ladder on the table and tell your grown-up. A new part is printed before the next session, never during it.",
+   "regex": "(?i)Something\\s+cracks,\\s+a\\s+string\\s+slips,\\s+a\\s+knot\\s+loosens\\s+or\\s+the\\s+roll\\s+slides\\?\\s+Stop:\\s+lay\\s+the\\s+ladder\\s+on\\s+the\\s+table\\s+and\\s+tell\\s+your\\s+grown-up\\.\\s+A\\s+new\\s+part\\s+is\\s+printed\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "F17 at the step"
+  },
+  {
+   "id": "stop_p5",
+   "page": 5,
+   "text": "Something cracks, a string slips, a knot loosens or the roll slides? Stop: lay the ladder on the table and tell your grown-up. A new part is printed before the next session, never during it.",
+   "regex": "(?i)Something\\s+cracks,\\s+a\\s+string\\s+slips,\\s+a\\s+knot\\s+loosens\\s+or\\s+the\\s+roll\\s+slides\\?\\s+Stop:\\s+lay\\s+the\\s+ladder\\s+on\\s+the\\s+table\\s+and\\s+tell\\s+your\\s+grown-up\\.\\s+A\\s+new\\s+part\\s+is\\s+printed\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "F17 at the step"
+  },
+  {
+   "id": "stop_p6",
+   "page": 6,
+   "text": "Something cracks, a string slips, a knot loosens or the roll slides? Stop: lay the ladder on the table and tell your grown-up. A new part is printed before the next session, never during it.",
+   "regex": "(?i)Something\\s+cracks,\\s+a\\s+string\\s+slips,\\s+a\\s+knot\\s+loosens\\s+or\\s+the\\s+roll\\s+slides\\?\\s+Stop:\\s+lay\\s+the\\s+ladder\\s+on\\s+the\\s+table\\s+and\\s+tell\\s+your\\s+grown-up\\.\\s+A\\s+new\\s+part\\s+is\\s+printed\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "F17 at the step"
+  },
+  {
+   "id": "one_adult",
+   "page": 2,
+   "text": "Steps 7 and 8 need a second adult. Only one adult at home? Do steps 5 and 6 alone; steps 7 and 8 wait for the session.",
+   "regex": "(?i)Steps\\s+7\\s+and\\s+8\\s+need\\s+a\\s+second\\s+adult\\.\\s+Only\\s+one\\s+adult\\s+at\\s+home\\?\\s+Do\\s+steps\\s+5\\s+and\\s+6\\s+alone;\\s+steps\\s+7\\s+and\\s+8\\s+wait\\s+for\\s+the\\s+session\\.",
+   "why": "r1 R20: one adult at home"
+  },
+  {
+   "id": "threaded_alone",
+   "page": 2,
+   "text": "Threaded it alone? Start the session at step 5, or untie it for the child to build.",
+   "regex": "(?i)Threaded\\s+it\\s+alone\\?\\s+Start\\s+the\\s+session\\s+at\\s+step\\s+5,\\s+or\\s+untie\\s+it\\s+for\\s+the\\s+child\\s+to\\s+build\\.",
+   "why": "r1 K9"
+  },
+  {
+   "id": "step1_racks",
+   "page": 4,
+   "text": "Lay the racks end to end, wide slots at the two outer ends.",
+   "regex": "(?i)Lay\\s+the\\s+racks\\s+end\\s+to\\s+end,\\s+wide\\s+slots\\s+at\\s+the\\s+two\\s+outer\\s+ends\\.",
+   "why": "r1 Q4: names a feature that exists"
+  },
+  {
+   "id": "trim_ends",
+   "page": 4,
+   "text": "The grown-up cuts loose ends to 5 cm and puts the scissors away.",
+   "regex": "(?i)The\\s+grown\\-up\\s+cuts\\s+loose\\s+ends\\s+to\\s+5\\s+cm\\s+and\\s+puts\\s+the\\s+scissors\\s+away\\.",
+   "why": "r1 F7; 5 cm, so that the top knot can be opened and tied again"
+  },
+  {
+   "id": "hold_low",
+   "page": 5,
+   "text": "The ladder hangs in front of you, below your chin. Do not bend your face towards it.",
+   "regex": "(?i)The\\s+ladder\\s+hangs\\s+in\\s+front\\s+of\\s+you,\\s+below\\s+your\\s+chin\\.\\s+Do\\s+not\\s+bend\\s+your\\s+face\\s+towards\\s+it\\.",
+   "why": "r1 F6"
+  },
+  {
+   "id": "step6_turn",
+   "page": 5,
+   "text": "Right hand towards you, left hand away: half a quarter turn. The picture shows how far. Straight back. Turn as you say \"there, back\", not faster. Now hold quite still.",
+   "regex": "(?i)Right\\s+hand\\s+towards\\s+you,\\s+left\\s+hand\\s+away:\\s+half\\s+a\\s+quarter\\s+turn\\.\\s+The\\s+picture\\s+shows\\s+how\\s+far\\.\\s+Straight\\s+back\\.\\s+Turn\\s+as\\s+you\\s+say\\s+.there,\\s+back.,\\s+not\\s+faster\\.\\s+Now\\s+hold\\s+quite\\s+still\\.",
+   "why": "r1 K1: size and pace of the turn"
+  },
+  {
+   "id": "sit_and_watch",
+   "page": 5,
+   "text": "Hard to stand or hold still? Another adult sends the wave. Sit an arm's length away and watch.",
+   "regex": "(?i)Hard\\s+to\\s+stand\\s+or\\s+hold\\s+still\\?\\s+Another\\s+adult\\s+sends\\s+the\\s+wave\\.\\s+Sit\\s+an\\s+arm.s\\s+length\\s+away\\s+and\\s+watch\\.",
+   "why": "r1 R21; the line \"Stand on the floor, never on a chair\" stays as it is"
+  },
+  {
+   "id": "third_smaller",
+   "page": 6,
+   "text": "This swing is smaller. Hard to see? Film it and play it slowly.",
+   "regex": "(?i)This\\s+swing\\s+is\\s+smaller\\.\\s+Hard\\s+to\\s+see\\?\\s+Film\\s+it\\s+and\\s+play\\s+it\\s+slowly\\.",
+   "why": "r1 M12"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "bar": [
+   "rung",
+   "stick"
+  ],
+  "handle": [
+   "grip"
+  ],
+  "slit": [
+   "groove",
+   "notch"
+  ],
+  "rack": [
+   "comb",
+   "jig",
+   "tray"
+  ],
+  "wave": [
+   "pulse",
+   "ripple"
+  ],
+  "roll": [
+   "bob"
+  ],
+  "swing": [
+   "oscillate",
+   "vibrate"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear\\s+the\\s+prints\\.\\s+Peel\\s+off\\s+loose\\s+strings\\s+of\\s+plastic\\s+and\\s+any\\s+first-layer\\s+lip\\s+with"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test\\s+fit,\\s+right\\s+after\\s+printing\\.\\s+Take\\s+the\\s+string\\s+you\\s+will\\s+use,\\s+0\\.7\\s+to\\s+1\\.5"
+  },
+  {
+   "id": "weigh",
+   "when": "the day before",
+   "regex": "(?i)The\\s+weight\\.\\s+Take\\s+a\\s+roll\\s+of\\s+tape,\\s+or\\s+two\\s+together,\\s+that\\s+weigh\\s+50\\s+to"
+  },
+  {
+   "id": "cut_string",
+   "when": "the day before",
+   "regex": "(?i)String:\\s+cut\\s+one\\s+piece\\s+of\\s+120\\s+cm\\s+and\\s+one\\s+of\\s+30\\s+cm\\.\\s+Only\\s+the"
+  },
+  {
+   "id": "dry_run",
+   "when": "the day before",
+   "regex": "(?i)The\\s+day\\s+before,\\s+try\\s+the\\s+wave\\s+once\\s+yourself\\.\\s+Build\\s+the\\s+ladder\\s+with\\s+the\\s+child,"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up\\s+\\(3\\s+min\\)\\.\\s+A\\s+free\\s+table\\s+for\\s+the\\s+building\\.\\s+For\\s+the\\s+test,\\s+a\\s+clear"
+  },
+  {
+   "id": "roll",
+   "when": "the day itself",
+   "regex": "(?i)The\\s+hanging\\s+roll:\\s+tie\\s+it\\s+with\\s+a\\s+double\\s+knot\\s+and\\s+pull\\s+at\\s+it\\s+once"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean-up\\s+\\(3\\s+min\\):\\s+untie\\s+the\\s+roll\\.\\s+Lay\\s+the\\s+ladder\\s+flat\\s+with\\s+its\\s+bars\\s+in"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "stay",
+   "text": "Every bar turns a little and comes back to its place. Only the wave travels down the ladder.",
+   "true_for": [
+    "bottom free",
+    "bottom held"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "link",
+   "text": "Turn one bar, and the strings twist. Twisted strings pull the next bar round. So the turn goes on from bar to bar.",
+   "true_for": [
+    "bottom free",
+    "bottom held"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "free",
+   "text": "The free bottom handle has no bar below it that holds it back. It swings out extra far and pulls the bars above it to the same side. The wave comes back on the same side.",
+   "true_for": [
+    "bottom free"
+   ],
+   "false_for": [
+    "bottom held"
+   ]
+  },
+  {
+   "id": "held",
+   "text": "The held handle cannot turn, so the strings pull the last bar back, past the middle, to the other side. The wave comes back turned over.",
+   "true_for": [
+    "bottom held"
+   ],
+   "false_for": [
+    "bottom free"
+   ]
+  },
+  {
+   "id": "third",
+   "text": "Your hands hold the top handle still. So the wave turns over every time it comes back to the top.",
+   "true_for": [
+    "bottom free",
+    "bottom held"
+   ],
+   "false_for": [
+    "the top handle hanging loose"
+   ]
+  },
+  {
+   "id": "sound",
+   "text": "Sound is a wave too. It comes back from a wall as an echo. In a sound wave the air moves to and fro along the way of the wave; here the bars turn.",
+   "true_for": [
+    "bottom free",
+    "bottom held"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4 step 4",
+   "part": "ladder with the roll",
+   "load_off_by": "the grown-up ties the roll while the ladder still lies in the racks, then lifts the top handle with both hands",
+   "hands_away": "the child lets go of the bars while the ladder is lifted",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 5 steps 5 to 8, page 6 go further",
+   "part": "ladder with the roll, about 0.05 kg and 0.05 to 0.12 kg",
+   "load_off_by": "the child holds the top handle with both hands; to put it down, the helper takes the roll, then the ladder is laid on the table",
+   "hands_away": "nobody touches the bars while a wave runs",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5 steps 7 and 8",
+   "part": "bottom handle between the helper's fingers",
+   "load_off_by": "the child holds the weight at the top handle; the helper only stops the turning",
+   "hands_away": "nobody touches the bars",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 expect",
+   "text": "down and back in about 1.6 seconds (1.3 to 1.8)",
+   "model_output": "round_s = 1.6 s, 5 to 95 % of homes 1.3 to 1.8 s",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 expect",
+   "text": "in our computer model it shows in at least 2 of 3 tries almost every time (turns of 30 to 60 degrees, roll of 50 to 120 g)",
+   "model_output": "works_percent = 99 of 600 simulated homes; turn_deg 30 to 60, turn_s 0.35 to 0.8, weight_g 50 to 120",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 step 6",
+   "text": "bottom free: two swings of bar 6 to the same side, with a clear pause",
+   "model_output": "first 42 deg, second 31 deg on the same side, 1.0 s later",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why it works",
+   "text": "bottom held: the second swing is on the other side",
+   "model_output": "expected.md: seen on the right side in 100 % of homes, median 30 deg",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why it works",
+   "text": "the free bottom handle swings out extra far",
+   "model_output": "bottom handle 66 deg, bar 6 42 deg",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 go further",
+   "text": "the third swing: free bottom, other side; held bottom, the first side again",
+   "model_output": "seen in 93 % (free) and 99 % (held) of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 weigh",
+   "text": "50 to 120 g; heavier than 200 g is too fast to follow",
+   "model_output": "works in 99 % of homes at 50 to 120 g, 96 % at 120 to 200 g, 40 % at 200 to 300 g",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 help row",
+   "text": "bottom free, second swing on the other side: turned too fast, or hands past the middle",
+   "model_output": "share of tries: 2.5 % at the usual turn, 31 % at 0.2 to 0.35 s, 88 % when the hands stop 8 to 25 degrees past the middle",
+   "result": "ok"
+  }
+ ]
+}

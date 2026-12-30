@@ -1,0 +1,25 @@
+{
+ "judge": "K",
+ "item": "EM+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/pdf-a4/EM+2.pdf pages 1-6 (rendered at 110 dpi) and experiments/EM+2/cad/out/preview/stand.png, nut.png, nut_L.png, screw.png.",
+  "K5.1 met: page 6 'What did you see?' states success ('The first turn takes away the most'; less than half left after turn 1; almost nothing after four) with an example bar chart marked as an estimate. The child reads grams into the page 5 table. expected.md: 68-202 g at turn 0 and 19-55 g after one turn against about 1 g of scale noise, so the first two drops stand far above the noise. Turns 3 and 4 (2-6 g, 0-2 g) are near it, and page 6 says that one gram more or less changes a lot. These are model estimates, no bench run (print_notes.md 'Needs a human').",
+  "K5.2 fit: page 2 'Test fit' gives a pass sign (turns with two fingers), ten turns in and out, then nut_L; tape for a wobbly handle; three slots for the scale height (page 2, gap at least 17 mm). print_notes.md 'Fits': every joint stays free at +/-0.15 mm.",
+  "K5.2 materials: page 1 gives sizes for the scale platform (12 x 8 cm, 16-50 mm high, single grams), bottle, magnet and a substitute coin (16-21 mm across, about 1.7 mm thick). Page 2 gives wide gram ranges and says every home gets its own numbers.",
+  "K5.2 recovery: page 6 has seven rows, each a visible symptom with an action: weak pull, wand resting on the lid, more than 5 g left, scale off, nut lifting, rim down too early, rounds far apart. Page 5 step 9 adds the too tight/too loose paper check and a new line.",
+  "Skill: the gap is set by whole turns against a pencil line, turn 0 by a paper strip that only just slides (page 4, 5a-5b). Pages 4 and 5 give a grown-up fallback for turning. The turning direction is given by left/right, by the clock seen from above and by arrows that agree with the right-handed thread (em_plus_2.py: clockwise from above = down). The page 2 trial the day before is written out, not hidden preparation.",
+  "K5.3 met: page 3 gives set-up 10, guess 3, rounds 15, result 10, clean-up 7 = 45 min, as on page 1. The graph is declared as about 10 min more; 15 min of preparation before the day is on page 1.",
+  "What would make it fail: a scale that does not follow a change of a few grams after tare, or tape that does not hold the nut. The page 2 trial shows the first; page 6 has a row for the second.",
+  "4 and not 5: only the minor polish in non_blocking remains."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+2/story.md, page 6 'If it doesn't work', row 'Three numbers far apart?': say how far is normal at turn 0. The model's three tries differ by up to 17 g there (expected.md), so a child may restart a good round. For example: 'More than about 20 g apart at turn 0?'",
+  "content/EM+2/story.md, page 5 step 9: 'Take the middle number' could say how: 'Put the three numbers in order and take the middle one.'",
+  "content/EM+2/story.md, page 2 'Choose the slot': add that the stand goes at a side of the scale where the housing does not stick out more than about 3 cm past the platform; print_notes.md gives 32 mm between the nut's foot and the platform's edge."
+ ],
+ "judged_hash": "288cd001ff82570275ef1f0e438456cf04da4d752119ac1b847bf36057532467",
+ "confidence": "med"
+}

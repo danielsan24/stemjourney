@@ -306,19 +306,35 @@ def more_like_this(c, S, lang, path, ep):
     return f'<div class="more"><h4>{esc(S("extras.more"))}</h4><ul>{items}</ul></div>'
 
 
+def card_pictures():
+    """{id: (src under site/app/, width, height)}: the cover drawing of each card, for a small picture in the list. The app's
+    build (make app) has drawn it, so the site keeps no second copy; its labels are left out there, so it is never shown large."""
+    p = os.path.join(OUT, "app", "data", "index.json")
+    if not os.path.exists(p):
+        die("site/app/data/index.json is missing: run make app first (the extras page shows its pictures)")
+    xs = json.load(open(p, encoding="utf-8"))["editions"]["en"]["extras"]
+    return {x["id"]: (x["cover"]["src"], round(x["cover"]["vb"][2]), round(x["cover"]["vb"][3])) for x in xs if x.get("cover")}
+
+
 def extras_page(c):
-    """en/extras/: every activity card, by topic. English only, so its words are only in strings/en.yaml (extras_page.*)."""
+    """en/extras/: every activity card, by topic, then from easy to hard; closed cards, as the adventures on the language pages.
+    English only, so its words are only in strings/en.yaml (extras_page.*)."""
     lang = c.by_dir["en"]
     S, d, dec = c.strings["en"], "en", lang["decimal"]
     X = lambda k, **kw: S("extras_page." + k, **kw)
     path = "en/extras/index.html"
     core = {e["id"]: (k + 1, e["fields"]["title"]) for k, e in enumerate(c.data["languages"]["en"]["episodes"])}
     xs = c.data["extras"]
+    pics = card_pictures()
+    lost = [x["id"] for x in xs if x["id"] not in pics]
+    if lost:
+        die(f"no cover picture in site/app/ for {', '.join(lost)}: run make app first")
     out = [head(c, S, lang["lang"], f'{X("title")} \u2013 {S("site.name")}', path, X("lead")), "<body>", top(c, S, path),
            f'<main id="main" class="wrap"><h1>{esc(X("title"))}</h1><p class="lead">{esc(X("lead"))}</p>',
            f'<div class="note" role="note"><p><strong>{esc(S("honest.line"))}</strong></p><p>{esc(X("safety"))}</p>'
            f'{btn(rel(path, "en/safety/"), S("honest.safety_button"))}</div>']
     topics = list(dict.fromkeys(x["topic"] for x in sorted(xs, key=lambda x: x["topic"])))
+    out.append(f'<p>{esc(X("how", n=len(xs)))}</p>')
     if len(topics) > 1:
         out.append(f'<nav aria-label="{esc(X("jump"))}"><p class="muted">{esc(X("jump"))}</p><ul class="jump">'
                    + "".join(f'<li><a href="#topic-{next(x["topic_code"] for x in xs if x["topic"] == t)}">{esc(t)}</a></li>' for t in topics) + "</ul></nav>")
@@ -331,19 +347,27 @@ def extras_page(c):
         for x in sorted((x for x in xs if x["topic"] == t), key=lambda x: (x["difficulty"], x["id"])):
             bk, p220, p180 = (c.asset(k, lang, id=extra_anchor(x["id"])) for k in ("card", "print220", "print180"))
             times = " \u00b7 ".join(S("episode.time_band", minutes=m, ages=b.replace("-", "\u2013")) for b, m in sorted(x["session"].items()))
+            mins = sorted(set(x["session"].values()))
             pkey = "episode.print_value_one" if x["parts"] == 1 else "episode.print_value"
             printv = S(pkey, parts=x["parts"], hours=num(x["hours"], dec, 1), grams=num(x["grams"], dec))
-            out.append(f'<article class="ep extra" id="{extra_anchor(x["id"])}"><h3>{esc(x["title"])}</h3><div class="ep-body"><dl>'
+            src, w, h = pics[x["id"]]
+            src = esc(rel(path, "app/" + src))
+            out.append(f'<details class="ep extra" id="{extra_anchor(x["id"])}"><summary>'
+                       f'<img class="thumb" src="{src}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(X("picture"))}" aria-hidden="true">'
+                       f'<span class="ep-title">{esc(x["title"])}<span class="ep-ages">{esc(S("episode.ages", ages=band_text(x["bands"], S)))} \u00b7 '
+                       f'{esc(X("minutes", minutes=chr(0x2013).join(map(str, mins))))}<br>{esc(X("level_" + str(x["difficulty"])))}</span></span></summary>'
+                       f'<div class="ep-body"><dl>'
                        f'<dt>{esc(S("episode.question"))}</dt><dd>{esc(x["question"])}</dd>'
-                       f'<dt>{esc(S("episode.time_title"))}</dt><dd>{esc(times)}<br>{esc(X("level_" + str(x["difficulty"])))}</dd>'
+                       f'<dt>{esc(S("episode.time_title"))}</dt><dd>{esc(times)}</dd>'
                        f'<dt>{esc(S("episode.print_title"))}</dt><dd>{esc(printv)}<br><span class="muted">{esc(S("episode.print_note"))}</span></dd>'
+                       + (f'<dt>{esc(S("episode.buy_title"))}</dt><dd>{esc(x["buy"])}</dd>' if x["buy"] else "")
                        + (f'<dt>{esc(X("reuses"))}</dt><dd>{", ".join(link(i) for i in x["reuses"])}<br><span class="muted">{esc(X("reuses_note"))}</span></dd>' if x["reuses"] else "")
                        + f'<dt>{esc(X("goes_with"))}</dt><dd>{link(x["branches_from"])}</dd></dl>'
                        f'<p class="muted">{esc(S("bed.rule"))}</p><div class="btns">'
                        + btn(app_url(path, d, x["id"]), S("app.episode"))
                        + btn(bk[0], X("button", size=size_text(bk[1], S, dec)))
                        + btn(p220[0], S("button.print220", size=size_text(p220[1], S, dec)), alt=True)
-                       + btn(p180[0], S("button.print180", size=size_text(p180[1], S, dec)), alt=True) + "</div></div></article>")
+                       + btn(p180[0], S("button.print180", size=size_text(p180[1], S, dec)), alt=True) + "</div></div></details>")
         out.append("</section>")
     al = c.asset("extras_all")
     out.append(f'<h2>{esc(X("all_title"))}</h2><p>{esc(X("all_text"))}</p>{btn(al[0], X("all_button", size=size_text(al[1], S, dec)), alt=True)}')

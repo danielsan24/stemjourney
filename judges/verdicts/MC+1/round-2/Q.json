@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "MC+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images opened: experiments/MC+1/cad/out/preview/base.png, experiments/MC+1/cad/out/preview/winder.png, experiments/MC+1/cad/out/preview/pin.png, experiments/MC+1/cad/out/preview/pin_S.png, experiments/MC+1/cad/out/preview/pin_L.png, experiments/MC+1/cad/out/preview/winder_loose.png, experiments/MC+1/cad/out/preview/winder_snug.png; dist/preview/MC+1/page-1.png to page-6.png at page size, then enlarged crops of the figures on all six pages to check details.",
+  "Parts and counts: page-1.png shows base x1, winder x1, pin x1, as in spec.md section 8 and parts.json; the steps on page-4.png count 1 x base (step 1), 1 x winder (step 3), 1 x pin (step 4). The four variants (quantity 0) are named on page 2 only as spare prints; pin_S.png and pin_L.png differ from pin.png by the letter in the head and the shaft, the two winder variants look the same as winder.png.",
+  "Base: base.png against page-1.png and page-4.png steps 1 to 3: same plate with two windows, guard ring open at the click arm, hollow post, slanted tab, grooved nose off centre, engraved arrow. Not mirrored: seen from the click-arm side the nose is at the left, as in the CAD frame.",
+  "Winder: winder.png against page-1.png, page-2.png (knot) and page-4.png step 3: toothed wheel, drum, flange, slanted arm and round handle in one piece, small string hole opposite the handle. Pin: pin.png against page-1.png and page-4.png step 4: wide head with one flat side, long split shaft; it goes in tail first.",
+  "Order and direction: page-4.png steps 1 to 5 agree with mc_plus_1.py and print_notes.md: base taped with only the nose over the edge, winder lowered with the tab pulled out, pin down through the post, string from the drum over the groove. The turning arrows of steps 5 and 6 (page-5.png) run clockwise from above like the engraved arrow; step 8 runs the other way with the tab pulled out.",
+  "Mechanism: page-6.png 'Why it works' against the tooth outline in winder.png (top view) and the arm tip in base.png (top view): the gentle side pushes the arm out when turning, the steep side stands against the tip when let go. Correct handedness.",
+  "Labels: nose, edges level, tape, winder, tab, click arm (page 4), knot, string, tail of the pin, cap, neck (page 2), 1 teeth, 2 drum, 3 string (page 3), click arm and tooth (page 6) all end on the named feature.",
+  "Q5.5: design/style/assets.svg holds no MC+1 part; make_figs.py draws every crane figure directly from the CAD solids, so a CAD change reaches the figures when they are regenerated.",
+  "Why 4 and not 5: only the small polish items in non_blocking; none hides a part or changes what the reader does."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+1/illustrations/make_figs.py step4 (page 4, step 4): 'Snap!' stands over the root of the click arm, away from the pin; move it beside the pin so that the sound clearly belongs to the pin.",
+  "make_figs.py step3 (page 4, step 3): the winder's handle is cut off by the top of the frame and the down arrow stands beside the ring, over the plate; show more of the handle or move the arrow nearer the post.",
+  "make_figs.py step1 (page 4, step 1): the slide arrow is drawn on a base that is already taped, two actions in one panel; the arrow could be a small inset or go.",
+  "make_figs.py adult_apart (page 2): the fingertip covers most of the pin's tail, so its split end is hardly seen; move the finger a little further off."
+ ],
+ "judged_hash": "2531a859db49944710ba040f940056b236c94b59b41747cf1c9adfe113f67105",
+ "pages_viewed": [
+  "dist/preview/MC+1/page-1.png",
+  "dist/preview/MC+1/page-2.png",
+  "dist/preview/MC+1/page-3.png",
+  "dist/preview/MC+1/page-4.png",
+  "dist/preview/MC+1/page-5.png",
+  "dist/preview/MC+1/page-6.png"
+ ],
+ "confidence": "high"
+}

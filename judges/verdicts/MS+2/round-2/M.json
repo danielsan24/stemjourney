@@ -1,0 +1,24 @@
+{
+ "judge": "M",
+ "item": "MS+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/MS+2/page-1.png to page-6.png (all six), plus enlarged crops of the step 3 and steps 6 to 10 figures from dist/pdf-a4/MS+2.pdf. Text read: story.md, spec.md, premise.md, expected.md, GUIDANCE.md (sections 1 to 7).",
+  "M5.1, page 6 Why it works: displacement ('It pushes out exactly as much water as the room it takes') and density ('steel has more stuff in the same room than stone') are the correct mechanism for this apparatus. 'Heavier' and 'heavier for its size' are kept apart.",
+  "M5.2, page 6: no intention is given to matter; 'needs room' is said of space taken, not of a wish.",
+  "M5.3, page 6: the short explanation stays true when the 9-12 lines add equal volume and density.",
+  "M5.4, pages 3 and 6: stone about 2 to 3 (rock 2.3 to 3.0 g/ml) and spoons about 6 to 10 (steel 7.7 to 8.0 g/ml, widened by reading errors) match expected.md (stone 2.3/2.7/3.0, spoons 6.0/7.3/9.4). They are worded 'about', page 3 says 'model estimate', page 2 says nobody has tried the can, and page 6 treats odd numbers as evidence to interpret.",
+  "Arithmetic checked: 60 g / 15 g = 4; 30 to 70 g and 6 to 13 g of water agree with the model's 29 to 72 g and 6 to 13 g; 0.5 mm of water over a 48 mm bore is 0.9 ml. M5.5: g, cm, mm and ml are used correctly.",
+  "Diagrams: step 3 (page 4) shows the water level at the notch; steps 6 and 9 (page 5) show the thing wholly under water, a downward lowering arrow and drops falling into the pot; step 7 shows pot with water minus empty pot; step 10 shows equal-sized cubes, 60 g = 4 x 15 g; page 6 shows stone and its water at the same size. All correct.",
+  "Page 6 Go further: density belongs to the kind of stone, not its size; things lighter than their own size in water float and cannot be measured by this can. Both true."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+2/story.md, page 6, If it doesn't work, 'Its water differs by 4 g or more': this limit suits the stone (30 to 70 g) but is loose for the spoons, whose water is only 6 to 13 g. Suggest: 'Its water differs by 4 g or more (stone) or 2 g or more (spoons)?', after checking the 2 g limit in model.py.",
+  "content/MS+2/premise.md (not printed), Story Return: it still says the snail blocks are less than 1 g/ml, float and are 'full of air inside'. spec.md section 4 says about 1.1 g/ml and that they sink. Mark the premise as superseded or delete those sentences.",
+  "content/MS+2/story.md, page 6, 9-12: 'The water in the pot is as big as the stone' leaves out the small volume of band and string (about 0.5 ml). Optional: 'about as big as the stone'."
+ ],
+ "judged_hash": "acb4d9ba2cb812edf87610bca3266648c936bfd1829594a4686d096989a7db80",
+ "confidence": "high"
+}

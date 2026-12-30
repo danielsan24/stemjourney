@@ -1,0 +1,675 @@
+{
+ "item": "LO+5",
+ "title": "Push-Stick Logic Gates",
+ "station": null,
+ "concept": "A machine can follow a rule. Two push sticks are the inputs, a window with 0 or 1 is the output, and the shape of the middle piece decides the rule.",
+ "variable": "the middle piece in the tray: the U-piece or the bar",
+ "explorers_question": "The bar replaces the U-piece. When will the window show 1 now?",
+ "answer": {
+  "statement": "Only when both sticks are pushed in. With the U-piece one stick was enough.",
+  "tokens": [
+   "(?i)\\bonly (when |if )?both\\b",
+   "(?i)\\bone stick is not enough\\b",
+   "(?i)\\bthe rule is AND\\b",
+   "(?-i:\\bAND gate\\b)"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bhalf as far\\b",
+   "(?i)\\bthe middle (of the bar )?goes only half\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "pages 1 to 5 may show the tray with the U-piece in every state, and the bar at rest. The bar leaning, or the bar with both sticks in, and its filled-in table stand on the result page only (bar: a '?' in the window)"
+ },
+ "guesses": [
+  {
+   "guess": "One stick will do, just as before.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)one stick will do, just as before"
+  },
+  {
+   "guess": "It takes A and B together.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)it takes A and B together"
+  },
+  {
+   "guess": "Never: the bar is too thin.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)never: the bar is too thin"
+  }
+ ],
+ "parts": [
+  {
+   "id": "tray",
+   "name": "tray",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "tray",
+   "reused_from": null
+  },
+  {
+   "id": "stick",
+   "name": "push stick",
+   "qty": 2,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "push stick",
+   "reused_from": null
+  },
+  {
+   "id": "slide",
+   "name": "window slide",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "window slide",
+   "reused_from": null
+  },
+  {
+   "id": "u_piece",
+   "name": "U-piece",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "U-piece",
+   "reused_from": null
+  },
+  {
+   "id": "bar",
+   "name": "bar",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "bar",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "paper",
+    "qty": "1 sheet, for your own tables"
+   },
+   {
+    "item": "table",
+    "qty": "flat and level, 40 x 40 cm free"
+   }
+  ],
+  "nice": [
+   {
+    "item": "marker",
+    "why": "to colour the cut figures 0 and 1 in the tray, so that they are easy to read"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "slide_cm",
+   "what": "how far the window slide moves from 0 to 1",
+   "unit": "cm",
+   "planned": 1,
+   "tolerance": 0,
+   "booklet_regex": "(?i)slide moves about (\\d+) cm",
+   "page": 3
+  },
+  {
+   "id": "tip_height_cm",
+   "what": "how high the far edge is lifted to bring everything home",
+   "unit": "cm",
+   "planned": 11,
+   "tolerance": 0,
+   "booklet_regex": "(?i)far edge about (\\d+) cm",
+   "page": 4
+  },
+  {
+   "id": "push_mm",
+   "what": "way of a push stick",
+   "unit": "mm",
+   "planned": 28,
+   "tolerance": 0,
+   "booklet_regex": "(?i)as far as the stick: (\\d+) mm",
+   "page": 6
+  },
+  {
+   "id": "middle_one_stick_mm",
+   "what": "way of the bar's middle when one stick is pushed in",
+   "unit": "mm",
+   "planned": 14,
+   "tolerance": 0,
+   "booklet_regex": "(?i)half as far: about (\\d+) mm",
+   "page": 6
+  },
+  {
+   "id": "gap_mm",
+   "what": "gap before the middle piece touches the window slide",
+   "unit": "mm",
+   "planned": 18,
+   "tolerance": 0,
+   "booklet_regex": "(?i)gap[^.]{0,40}is (\\d+) mm",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "not_home",
+   "symptom": "The window already shows 1 before you push.",
+   "recovery": "Tip the tray again, a little steeper, until everything has slid home.",
+   "fix_regex": "(?i)already shows 1[\\s\\S]{0,60}tip the tray again, a little steeper"
+  },
+  {
+   "id": "between",
+   "symptom": "The window stands between 0 and 1.",
+   "recovery": "Push the stick in until its head touches the tray. Then look again.",
+   "fix_regex": "(?i)between 0 and 1[\\s\\S]{0,40}push the stick in until its head touches the tray"
+  },
+  {
+   "id": "flung",
+   "symptom": "The bar or the slide shoots forward.",
+   "recovery": "You pushed too fast. Tip everything home and push slowly: count to two.",
+   "fix_regex": "(?i)shoots forward[\\s\\S]{0,40}too fast[\\s\\S]{0,60}push slowly: count to two"
+  },
+  {
+   "id": "bar_loose",
+   "symptom": "The bar slips sideways.",
+   "recovery": "Its peg must point down, in the long slot. Lift the bar out and turn it over.",
+   "fix_regex": "(?i)slips sideways[\\s\\S]{0,20}peg must point down, in the long slot"
+  },
+  {
+   "id": "u_wrong",
+   "symptom": "The U-piece does not go in.",
+   "recovery": "Turn it round: its two arms point away from you.",
+   "fix_regex": "(?i)U-piece does not go in[\\s\\S]{0,30}two arms point away from you"
+  },
+  {
+   "id": "sticks",
+   "symptom": "A piece sticks.",
+   "recovery": "Do not force it. Lift it out and pick strings of plastic out of its path. Slide it to and fro on its own.",
+   "fix_regex": "(?i)a piece sticks[\\s\\S]{0,20}do not force it[\\s\\S]{0,40}pick strings of plastic out of its path"
+  },
+  {
+   "id": "tray_slides",
+   "symptom": "The whole tray slides away.",
+   "recovery": "Hold it down with your other hand.",
+   "fix_regex": "(?i)whole tray slides away[\\s\\S]{0,20}hold it down with your other hand"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print these six.",
+   "regex": "(?i)no part from another station is needed",
+   "why": "P"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. One plate: 1 tray, 2 push sticks, 1 window slide, 1 U-piece and 1 bar.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,120}no supports[\\s\\S]{0,60}1 tray, 2 push sticks, 1 window slide, 1 U-piece and 1 bar",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any sharp first-layer lip, above all in the two grooves, the long slot and the slide's channel.",
+   "regex": "(?i)peel off loose strings and any sharp first-layer lip[\\s\\S]{0,40}grooves, the long slot and the slide.s channel",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: each push stick, the window slide and the U-piece run to and fro with one fingertip, and the bar's peg runs along the whole slot. Lay all parts in the tray and lift its far edge: everything slides home by itself.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,120}one fingertip[\\s\\S]{0,80}peg runs along the whole slot[\\s\\S]{0,100}slides home by itself",
+   "why": "K, N"
+  },
+  {
+   "id": "too_tight",
+   "page": 2,
+   "text": "Too tight? Push the part to and fro 20 times. Still tight: print that part again with the slicer's X-Y contour compensation at -0.1 mm.",
+   "regex": "(?i)to and fro 20 times[\\s\\S]{0,60}print that part again[\\s\\S]{0,60}contour compensation at .0\\.1 mm",
+   "why": "A, K"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, try all four pushes with the U-piece and all four with the bar. Then take everything out: the child builds it.",
+   "regex": "(?i)the day before, try all four pushes with the U-piece and all four with the bar",
+   "why": "K, N: bench check in each home"
+  },
+  {
+   "id": "place",
+   "page": 3,
+   "text": "Use a flat, level table with 40 by 40 cm free.",
+   "regex": "(?i)flat, level table with 40 by 40 cm free",
+   "why": "K"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)stay with the child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, the test fit and the check of the parts. The child does: building, pushing, tipping the tray, guessing, filling in the tables.",
+   "regex": "(?i)you do:[\\s\\S]{0,160}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "pinch",
+   "page": 3,
+   "text": "Fingers can be pinched between a stick's head and the tray, and between the pieces inside. Push from behind, slowly, and keep fingers out of the tray while a stick moves.",
+   "regex": "(?i)pinched between a stick.s head and the tray, and between the pieces inside\\.[\\s\\S]{0,10}push from behind, slowly, and keep fingers out of the tray while a stick moves",
+   "why": "F15"
+  },
+  {
+   "id": "no_force",
+   "page": 3,
+   "text": "Nobody forces a stick or leans on the tray: a part can snap.",
+   "regex": "(?i)nobody forces a stick or leans on the tray: a part can snap",
+   "why": "F: overload"
+  },
+  {
+   "id": "size",
+   "page": 3,
+   "text": "Every printed part is at least 4 cm long. Nothing smaller than 3 cm goes in the tray: no coins, beads or marbles.",
+   "regex": "(?i)every printed part is at least 4 cm long\\. nothing smaller than 3 cm goes in the tray: no coins, beads or marbles",
+   "why": "F13"
+  },
+  {
+   "id": "mouth",
+   "page": 3,
+   "text": "No part goes in the mouth.",
+   "regex": "(?i)no part goes in the mouth",
+   "why": "F18"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the tray, both push sticks, the window slide, the U-piece, and the bar with its peg.",
+   "regex": "(?i)before every session(?=[^.]*tray)(?=[^.]*push sticks)(?=[^.]*window slide)(?=[^.]*U-piece)(?=[^.]*bar with its peg)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the tray, a push stick, the window slide, the U-piece, the bar or its peg cracks or snaps.",
+   "regex": "(?i)stop if(?=[^.]*tray)(?=[^.]*push stick)(?=[^.]*window slide)(?=[^.]*U-piece)(?=[^.]*bar)(?=[^.]*peg)[^.]*cracks or snaps",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)broken bits in the bin straight away",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep all the parts and any broken bits, such as a snapped peg, out of reach: small children can choke on them.",
+   "regex": "(?i)under 3 in the house: keep all the parts and any broken bits, such as a snapped peg, out of reach: small children can choke",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (estimate): the window slide moves about 1 cm, from 0 to 1. A stick needs only a light push. The bar can turn a little in its slot: it is meant to.",
+   "regex": "(?i)window slide moves about 1 cm, from 0 to 1[\\s\\S]{0,60}light push",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: count 1 tray, 2 push sticks, 1 window slide, 1 U-piece and 1 bar into a bag, out of reach of children under 3.",
+   "regex": "(?i)clean up:[\\s\\S]{0,20}count 1 tray, 2 push sticks, 1 window slide, 1 U-piece and 1 bar into a bag, out of reach",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Can you say the rule in one sentence?\" \"What does the middle piece do when you push one stick?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_place",
+   "page": 4,
+   "text": "The tray lies flat on the table, the letters A and B towards you.",
+   "regex": "(?i)letters A and B towards you",
+   "why": "K, step 1"
+  },
+  {
+   "id": "step_slide",
+   "page": 4,
+   "text": "Window slide into its channel, tip towards you. The window shows 0.",
+   "regex": "(?i)tip towards you[\\s\\S]{0,20}window shows 0",
+   "why": "K, step 1"
+  },
+  {
+   "id": "step_sticks",
+   "page": 4,
+   "text": "A push stick into groove A and one into groove B, heads towards you.",
+   "regex": "(?i)groove A and one into groove B, heads towards you",
+   "why": "K, step 2"
+  },
+  {
+   "id": "step_u",
+   "page": 4,
+   "text": "U-piece in, its two arms pointing away from you.",
+   "regex": "(?i)U-piece in, its two arms pointing away from you",
+   "why": "K, step 3"
+  },
+  {
+   "id": "step_hold",
+   "page": 4,
+   "text": "Hold the tray flat on the table with one hand; push slowly with the other. Fingers stay out of the tray while a stick moves: they can be pinched between the stick's head and the tray.",
+   "regex": "(?i)hold the tray flat on the table with one hand; push slowly with the other\\.[\\s\\S]{0,10}fingers stay out of the tray while a stick moves: they can be pinched between the stick.s head and the tray",
+   "why": "F, K, first pushing step"
+  },
+  {
+   "id": "step_full",
+   "page": 4,
+   "text": "Push until the stick's head touches the tray.",
+   "regex": "(?i)push until the stick.s head touches the tray",
+   "why": "K"
+  },
+  {
+   "id": "step_together",
+   "page": 4,
+   "text": "For both: push A and B in together, thumb on one, finger on the other. The grown-up holds the tray.",
+   "regex": "(?i)push A and B in together, thumb on one, finger on the other\\.[\\s\\S]{0,10}the grown-up holds the tray",
+   "why": "K; the tray needs a hand"
+  },
+  {
+   "id": "step_tip",
+   "page": 4,
+   "text": "After every push, bring everything home: near edge stays on the table, lift the far edge about 11 cm, until everything has slid towards you. Lay it flat again. Never tip it past upright: the pieces fall out.",
+   "regex": "(?i)after every push[\\s\\S]{0,60}near edge stays on the table, lift the far edge about 11 cm[\\s\\S]{0,50}slid towards you\\.[\\s\\S]{0,30}never tip it past upright: the pieces fall out",
+   "why": "K, F: reset"
+  },
+  {
+   "id": "step_easier",
+   "page": 4,
+   "text": "Hard to hold and push at once? The grown-up holds the tray, you push.",
+   "regex": "(?i)hard to hold and push at once\\?[^.]{0,10}the grown-up holds the tray, you push",
+   "why": "R"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: when will the window show 1 now?",
+   "regex": "(?i)guess first: when will the window show 1 now",
+   "why": "G"
+  },
+  {
+   "id": "step_bar",
+   "page": 5,
+   "text": "U-piece out, bar in: peg down, into the long slot.",
+   "regex": "(?i)U-piece out, bar in: peg down, into the long slot",
+   "why": "K, one change"
+  },
+  {
+   "id": "step_hold_2",
+   "page": 5,
+   "text": "Push slowly, as before, and keep your fingers out of the tray while a stick moves: they can be pinched.",
+   "regex": "(?i)push slowly, as before, and keep your fingers out of the tray while a stick moves: they can be pinched",
+   "why": "F, K, second pushing step"
+  },
+  {
+   "id": "step_tip_2",
+   "page": 5,
+   "text": "Bring everything home after every push.",
+   "regex": "(?i)bring everything home after every push",
+   "why": "K, second pushing step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 5,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "further_safe",
+   "page": 6,
+   "text": "9-12: push slowly and keep your fingers out of the tray while a stick moves: they can be pinched.",
+   "regex": "(?i)push slowly and keep your fingers out of the tray while a stick moves: they can be pinched",
+   "why": "F, go further"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? Count 1 tray, 2 push sticks, 1 window slide, 1 U-piece and 1 bar into the bag, out of reach of children under 3.",
+   "regex": "(?i)count 1 tray, 2 push sticks, 1 window slide, 1 U-piece and 1 bar into the bag, out of reach of children under 3",
+   "why": "F13"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "tray": [
+   "board",
+   "base plate"
+  ],
+  "push stick": [
+   "rod",
+   "lever",
+   "handle"
+  ],
+  "window slide": [
+   "slider",
+   "flag",
+   "indicator"
+  ],
+  "U-piece": [
+   "fork",
+   "block",
+   "yoke"
+  ],
+  "bar": [
+   "beam",
+   "plank"
+  ],
+  "rule": [
+   "function"
+  ],
+  "home": [
+   "zero position"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any sharp first-layer lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)the day before, try all four pushes"
+  },
+  {
+   "id": "place",
+   "when": "before the child joins",
+   "regex": "(?i)40 by 40 cm free"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:[\\s\\S]{0,20}count 1 tray"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "or",
+   "text": "The U-piece has long arms that run along the side walls. It cannot turn. Push one stick, and its middle goes just as far as the stick: 28 mm. The gap to the window slide is 18 mm, so the slide moves on to 1. One stick is enough. This rule is called OR: A or B, or both.",
+   "true_for": [
+    "U-piece: A",
+    "U-piece: B",
+    "U-piece: both"
+   ],
+   "false_for": [
+    "bar with one stick"
+   ]
+  },
+  {
+   "id": "and",
+   "text": "The bar can turn. Push one stick, and only that end goes all the way. The middle goes half as far: about 14 mm. That is less than the gap of 18 mm, so the window stays at 0. Push both, and the middle goes all the way. This rule is called AND: A and B.",
+   "true_for": [
+    "bar: A",
+    "bar: B",
+    "bar: both"
+   ],
+   "false_for": [
+    "U-piece"
+   ]
+  },
+  {
+   "id": "gate",
+   "text": "A part that turns noughts and ones into a new nought or one by a fixed rule is called a logic gate. In a phone or a computer, billions of tiny electric switches work together as gates with rules like these.",
+   "true_for": [
+    "U-piece",
+    "bar"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "not",
+   "text": "9-12: swap every 0 and 1 in the window column of the bar's table. The new rule says: 1, unless A and B are both in. Engineers call it NAND. From this one gate every other rule can be built.",
+   "true_for": [
+    "bar"
+   ],
+   "false_for": [
+    "the U-piece's table swapped: 1 only when nobody pushes (NOR)"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "pages 4 and 5, one stick",
+   "part": "push stick, light push",
+   "load_off_by": "nothing to hold up",
+   "hands_away": "no finger in the tray while a stick moves",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "pages 4 and 5, both sticks",
+   "part": "two push sticks, thumb and finger of one hand (heads 54 mm apart)",
+   "load_off_by": "nothing to hold up",
+   "hands_away": "no finger in the tray while a stick moves",
+   "hands": {
+    "grown-up": 1,
+    "child": 1
+   }
+  },
+  {
+   "where": "pages 4 and 5, bringing everything home",
+   "part": "tray with all parts, about 50 g",
+   "load_off_by": "near edge stays on the table, the far edge is lifted about 11 cm and laid down again",
+   "hands_away": "no finger inside the tray",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 6, tables",
+   "text": "U-piece 0, 1, 1, 1; bar 0, 0, 0, 1",
+   "model_output": "way of the slide on the posed solids 0, 10, 10, 10 and 0, 0, 0, 10 mm (cad/assembly_checks.json); all eight tries right in about 99 % of 4000 simulated homes",
+   "result": "clear"
+  },
+  {
+   "where": "page 6, why",
+   "text": "the bar's middle goes half as far, 14 mm, less than the gap of 18 mm",
+   "model_output": "middle_one_stick_mm = 14; a leaning bar with round ends reaches a little further, 2.5 mm of gap are left on the solids",
+   "result": "ok"
+  },
+  {
+   "where": "pages 4 and 5, pushing slowly",
+   "text": "push slowly",
+   "model_output": "up to 0.25 m/s at the stop is in the simulated homes; at 0.5 m/s the bar's middle can slide on by 11 mm and show a false 1",
+   "result": "ok, the line stands in the step and in a help row"
+  },
+  {
+   "where": "pages 4 and 5, bringing everything home",
+   "text": "lift the far edge about 11 cm",
+   "model_output": "45 degrees; the stickiest simulated home needs 37 degrees",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, go further",
+   "text": "swapping 0 and 1 in the bar's table gives 1 unless both are in",
+   "model_output": "table_bar 0, 0, 0, 1 becomes 1, 1, 1, 0",
+   "result": "ok"
+  }
+ ]
+}

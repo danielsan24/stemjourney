@@ -1,0 +1,30 @@
+{
+ "judge": "K",
+ "item": "DY+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/pdf-a4/DY+1.pdf pages 1-6 (rendered to PNG at 110 dpi); experiments/DY+1/cad/out/preview/launcher.png and former.png.",
+  "K5.1 met: p5 step 10 and 'Now look!' define a result the child can see (which middle marker is nearer the target), and p6 states and draws it. expected.md: hole 60 is nearer in 98.6 % of simulated homes and by over 0.5 m in 90.4 %; still 91.6 % with 40 % uneven puffs and 98.8 % with half the push. These are model estimates with an assumed puff; nothing was printed or flown (spec section 12).",
+  "K5.2, what works: bore 7.4 mm against 5-7 mm straws stays clear at -0.15 mm (0.25 mm); tape takes up a thin straw (p2 picture, p4 Step 6 box, p5 help row); launcher tipping (0.15 N forward) is covered by 'Hold the launcher's foot with one hand: it tips easily'; spare strips, crumpled nose, tumbling and markers far apart have rows with a visible symptom.",
+  "K5.2 not met, markers: the whole result is carried by paper tents (p2 'Paper': folded half sheets) that must stand outdoors through nine puffs and be compared at the end (p5 'Now look!', p6 9-12 step count). A light paper tent blowing over or away is foreseeable even on a day with 'little wind'. No page says how to hold a tent down or what to do when one moves.",
+  "K5.2 not met, leaking thin straw: p2 'One puff' and p5 'It drops by the launcher?' both say to roll the tube tighter, but the tube is rolled on a 7.5 mm rod (print_notes.md, FORMER_D), so it cannot become narrower than the rod. A 5 mm straw is inside the declared 5-7 mm range and leaves about 2.5 mm of play in the tube. If the 1 m check fails for that reason, a family that already rolled snugly has no recovery. model.py's inputs, as listed in expected.md, have no term for straw width or leak.",
+  "K5.2 not met, ground and tape: p2 'Choose the place' asks to tape a line across the start of a 3 m wide lane and draws it over the full width, while p1 and p2 allow about 2 m of tape for everything. The ground is only called 'flat': on grass tape does not hold and the launcher foot does not stand level. expected.md assumes paving for the slide.",
+  "K5.3 met: p2 states 15 min of preparation the day before, 5 min set-up, 35 or 45 min session, 3 min clean-up; within the 45 and 60 min caps.",
+  "Score: K5.1 and K5.3 are met; three foreseeable ordinary conditions rely on troubleshooting knowledge the card does not supply (K3.1), so 3. No criterion of K1.1 applies."
+ ],
+ "blocking_fixes": [
+  "content/DY+1/story.md, page 5 'If it doesn't work' (and page 2 'Paper'): add a row such as 'A marker blows over or away? Mark its spot with a strip of tape on the ground before you go on. Spot lost? Do that hole again.' On page 2 tell the grown-up how the tents are held down outdoors, for example one edge taped to the ground.",
+  "content/DY+1/story.md, page 2 'One puff' and page 5 row 'It drops by the launcher?': add a recovery that works when the tube is already snug on the 7.5 mm former, for example 'Still short? Take a fatter straw, 6 to 7 mm.' On page 1 'Needed' say that 6 to 7 mm is best and 5 mm also fits with tape.",
+  "content/DY+1/story.md, page 2 'Choose the place': name the ground ('hard, level ground such as paving, not grass') and give the launch line a length the tape allows ('a line about 1 m long'), with the lane and launch-line pictures on pages 2 and 3 to match; or raise the tape quantity on page 1 'Needed' and page 2 'Tape' to cover a 3 m line."
+ ],
+ "non_blocking": [
+  "Page 4 step 2: the caption does not say that the long side (100 mm) lies along the former; only the picture shows it.",
+  "Page 1 'Needed': give a least length for the straw's long end (the CAD uses 130 mm: 30 mm hole plus 100 mm in front), so that a short juice-box straw is not chosen.",
+  "Page 2 'Paper': nine markers and one rocket serve one blower, while page 1 speaks of 'each child who blows'; say what a second child needs.",
+  "Page 5 row 'The nose or the tube is crumpled?': after a new rocket only the current hole is repeated, although the target came from the old rocket; one line could say to repeat hole 30 too if the comparison is close.",
+  "A human bench test of nine puffs with 5, 6 and 7 mm straws is still open (print_notes.md 'Needs a human')."
+ ],
+ "judged_hash": "1630fadeca82e3503fced6250d46f646dcb9f1315db1691c82bff5a5bf79be35",
+ "confidence": "med"
+}

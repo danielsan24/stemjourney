@@ -1,0 +1,768 @@
+{
+ "item": "BI+2",
+ "title": "The Bottle That Breathes",
+ "station": null,
+ "concept": "When the sheet under the bottle is pulled down, the room inside gets bigger, the pressure in it drops a little, and air from outside flows in through the windpipe and fills the lungs.",
+ "variable": "the handle: pulled down or pushed up; the bottle, the lungs and the hole stay the same",
+ "explorers_question": "Nobody blows. What do the bottle's lungs do when you pull the sheet down?",
+ "answer": {
+  "statement": "They get fatter. More room inside, so air comes in through the windpipe. Pushed up, they go flat again.",
+  "tokens": [
+   "(?i)\\blungs? (gets?|grows?|goes|go|become|becomes) (fatter|bigger|fat|full|wider)\\b",
+   "(?i)\\bpuffs? up\\b",
+   "(?i)\\blungs? fills?\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bmore room\\b",
+   "(?i)\\bpressure\\b",
+   "(?i)\\bpush(es|ed)? (the )?air in\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the build; the lungs hanging flat; the handle with an arrow down or up. Never a fat lung before page 6"
+ },
+ "guesses": [
+  {
+   "guess": "They go flat. You pull the air out of them.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)you pull the air out of them"
+  },
+  {
+   "guess": "They get fat. Air comes in from the top.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)air comes in from the top"
+  },
+  {
+   "guess": "Nothing. Somebody has to blow.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)somebody has to blow"
+  }
+ ],
+ "parts": [
+  {
+   "id": "windpipe",
+   "name": "windpipe",
+   "qty": 1,
+   "role": "the way in for air: a hole at the top, two branches for the lungs, a cone that closes the bottle's neck from inside",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "nut",
+   "name": "nut",
+   "qty": 1,
+   "role": "turns on the windpipe's thread and pulls the cone tight in the neck",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "handle",
+   "name": "handle",
+   "qty": 1,
+   "role": "holds the middle of the sheet; its length sets how far the sheet starts pushed in",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "clear, smooth drinks bottle, 0.5 litre, 6 to 7 cm wide, at least 20 cm tall, ordinary cap about 3 cm wide",
+    "qty": "1"
+   },
+   {
+    "item": "thin, clear food bag without a zip, at least 22 cm × 32 cm",
+    "qty": "1"
+   },
+   {
+    "item": "rubber bands, 5 to 8 cm long when flat",
+    "qty": "4"
+   },
+   {
+    "item": "sticky tape, about 2 cm wide",
+    "qty": "1 roll"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, grown-up only"
+   }
+  ],
+  "nice": [
+   {
+    "item": "felt pen that writes on plastic",
+    "why": "coloured lungs are easier to see; the grown-up colours them the day before"
+   },
+   {
+    "item": "second food bag",
+    "why": "spare lungs and sheet"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "homes_both_lungs_grow_pct",
+   "what": "simulated homes where both lungs get at least 8 mm wider",
+   "unit": "%",
+   "planned": 88,
+   "tolerance": 3,
+   "booklet_regex": "(?i)both[\\s*]+lungs[\\s*]+in[\\s*]+about[\\s*]+9[\\s*]+of[\\s*]+10[\\s*]+homes",
+   "page": 3
+  },
+  {
+   "id": "cut_below_neck_ring_mm",
+   "what": "cut line below the ring under the bottle's thread, in cm on the card",
+   "unit": "mm",
+   "planned": 150,
+   "tolerance": 0,
+   "booklet_regex": "(?i)15[\\s*]+cm[\\s*]+below[\\s*]+the[\\s*]+ring",
+   "page": 2
+  },
+  {
+   "id": "lung_corner_mm",
+   "what": "cut along each edge of the bag's corner, in cm on the card",
+   "unit": "mm",
+   "planned": 90,
+   "tolerance": 0,
+   "booklet_regex": "(?i)9[\\s*]+cm[\\s*]+along[\\s*]+each[\\s*]+edge",
+   "page": 2
+  },
+  {
+   "id": "sheet_square_mm",
+   "what": "side of the sheet, in cm on the card",
+   "unit": "mm",
+   "planned": 200,
+   "tolerance": 0,
+   "booklet_regex": "(?i)20[\\s*]+cm[\\s*]+×[\\s*]+20[\\s*]+cm",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "Neither lung changes.",
+   "recovery": "Air leaks in. Turn the nut tighter. The grown-up presses the tape down.",
+   "fix_regex": "(?i)Turn[\\s*]+the[\\s*]+nut[\\s*]+tighter"
+  },
+  {
+   "symptom": "Still nothing.",
+   "recovery": "The grown-up takes the sheet off, lets the windpipe out and checks that the whole cut edge is still taped. Open each lung with your fingers: its sides must not stick. Wind the band round once more, above the little rim. Build it again: push the handle in until its grip is level with the edge. Still nothing? Next time the grown-up tries a thinner bag.",
+   "fix_regex": "(?i)push[\\s*]+the[\\s*]+handle[\\s*]+in[\\s*]+until[\\s*]+its[\\s*]+grip[\\s*]+is[\\s*]+level"
+  },
+  {
+   "symptom": "Only one lung changes.",
+   "recovery": "That can happen: the softer one goes first. Pull a little faster.",
+   "fix_regex": "(?i)the[\\s*]+softer[\\s*]+one[\\s*]+goes[\\s*]+first"
+  },
+  {
+   "symptom": "The handle is hard to push up.",
+   "recovery": "Too much air has leaked in. Push gently and wait until it has gone out again. Never force it.",
+   "fix_regex": "(?i)Never[\\s*]+force[\\s*]+it"
+  },
+  {
+   "symptom": "A lung slips off.",
+   "recovery": "The grown-up takes the sheet off, lets the windpipe out and checks that the whole cut edge is still taped. Open each lung with your fingers: its sides must not stick. Wind the band round once more, above the little rim. Build it again: push the handle in until its grip is level with the edge. Still nothing? Next time the grown-up tries a thinner bag.",
+   "fix_regex": "(?i)Wind[\\s*]+the[\\s*]+band[\\s*]+round[\\s*]+once[\\s*]+more"
+  },
+  {
+   "symptom": "The windpipe does not close the neck.",
+   "recovery": "The bottle's neck is too wide or too narrow. Use another drinks bottle with an ordinary cap about 3 cm wide. The grown-up cuts and tapes it without the child, before the next session.",
+   "fix_regex": "(?i)Use[\\s*]+another[\\s*]+drinks[\\s*]+bottle"
+  },
+  {
+   "symptom": "The nut is stiff.",
+   "recovery": "The grown-up turns it up and down a few times and pulls off strings. Still stiff? It is printed again before the next session.",
+   "fix_regex": "(?i)printed[\\s*]+again[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: one clear, smooth drinks bottle, 0.5 litre, 6 to 7 cm wide and at least 20 cm tall, with an ordinary cap about 3 cm wide one thin, clear food bag without a zip, flat, at least 22 cm × 32 cm, with a straight seam along the bottom four ordinary rubber bands, 5 to 8 cm long when they lie flat sticky tape, about 2 cm wide a ruler scissors, for the grown-up only",
+   "regex": "(?i)Needed:[\\s*•]+one[\\s*•]+clear,[\\s*•]+smooth[\\s*•]+drinks[\\s*•]+bottle,[\\s*•]+0\\.5[\\s*•]+litre,[\\s*•]+6[\\s*•]+to[\\s*•]+7[\\s*•]+cm[\\s*•]+wide[\\s*•]+and[\\s*•]+at[\\s*•]+least[\\s*•]+20[\\s*•]+cm[\\s*•]+tall,[\\s*•]+with[\\s*•]+an[\\s*•]+ordinary[\\s*•]+cap[\\s*•]+about[\\s*•]+3[\\s*•]+cm[\\s*•]+wide[\\s*•]+one[\\s*•]+thin,[\\s*•]+clear[\\s*•]+food[\\s*•]+bag[\\s*•]+without[\\s*•]+a[\\s*•]+zip,[\\s*•]+flat,[\\s*•]+at[\\s*•]+least[\\s*•]+22[\\s*•]+cm[\\s*•]+×[\\s*•]+32[\\s*•]+cm,[\\s*•]+with[\\s*•]+a[\\s*•]+straight[\\s*•]+seam[\\s*•]+along[\\s*•]+the[\\s*•]+bottom[\\s*•]+four[\\s*•]+ordinary[\\s*•]+rubber[\\s*•]+bands,[\\s*•]+5[\\s*•]+to[\\s*•]+8[\\s*•]+cm[\\s*•]+long[\\s*•]+when[\\s*•]+they[\\s*•]+lie[\\s*•]+flat[\\s*•]+sticky[\\s*•]+tape,[\\s*•]+about[\\s*•]+2[\\s*•]+cm[\\s*•]+wide[\\s*•]+a[\\s*•]+ruler[\\s*•]+scissors,[\\s*•]+for[\\s*•]+the[\\s*•]+grown-up[\\s*•]+only",
+   "why": "B, R: a bulleted list"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a felt pen that writes on plastic, for the grown-up to colour the lungs the day before, so you see them better; a second food bag as a spare.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+felt[\\s*]+pen[\\s*]+that[\\s*]+writes[\\s*]+on[\\s*]+plastic,[\\s*]+for[\\s*]+the[\\s*]+grown-up[\\s*]+to[\\s*]+colour[\\s*]+the[\\s*]+lungs[\\s*]+the[\\s*]+day[\\s*]+before,[\\s*]+so[\\s*]+you[\\s*]+see[\\s*]+them[\\s*]+better;[\\s*]+a[\\s*]+second[\\s*]+food[\\s*]+bag[\\s*]+as[\\s*]+a[\\s*]+spare\\.",
+   "why": "B, R"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download BI-plus-2-print, folder bed_220mm or, for a 180 mm bed, bed_180mm: one plate with three parts.",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+BI-plus-2-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm:[\\s*]+one[\\s*]+plate[\\s*]+with[\\s*]+three[\\s*]+parts\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, your slicer's standard 0.20 mm profile, no supports. Set a 5 mm brim for the whole plate. Leave the parts as they lie on the plate.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports\\.[\\s*]+Set[\\s*]+a[\\s*]+5[\\s*]+mm[\\s*]+brim[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+plate\\.[\\s*]+Leave[\\s*]+the[\\s*]+parts[\\s*]+as[\\s*]+they[\\s*]+lie[\\s*]+on[\\s*]+the[\\s*]+plate\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off the brim, strings and any sharp first-layer lip by hand. Look through the windpipe: the hole and both branches must be open. Put the bits in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+the[\\s*]+brim,[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Look[\\s*]+through[\\s*]+the[\\s*]+windpipe:[\\s*]+the[\\s*]+hole[\\s*]+and[\\s*]+both[\\s*]+branches[\\s*]+must[\\s*]+be[\\s*]+open\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: the nut must turn all the way down the windpipe's thread by hand. Too stiff? Turn it up and down a few times.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+the[\\s*]+nut[\\s*]+must[\\s*]+turn[\\s*]+all[\\s*]+the[\\s*]+way[\\s*]+down[\\s*]+the[\\s*]+windpipe's[\\s*]+thread[\\s*]+by[\\s*]+hand\\.[\\s*]+Too[\\s*]+stiff\\?[\\s*]+Turn[\\s*]+it[\\s*]+up[\\s*]+and[\\s*]+down[\\s*]+a[\\s*]+few[\\s*]+times\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "cut_bottle",
+   "page": 2,
+   "text": "The day before, without the child: take off the cap and the label, rinse the bottle and dry it. Stick tape round it, 15 cm below the ring under the thread. Squash the bottle flat there, snip into the fold with the scissors and cut round along the tape. The cut plastic is sharp.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+without[\\s*]+the[\\s*]+child:[\\s*]+take[\\s*]+off[\\s*]+the[\\s*]+cap[\\s*]+and[\\s*]+the[\\s*]+label,[\\s*]+rinse[\\s*]+the[\\s*]+bottle[\\s*]+and[\\s*]+dry[\\s*]+it\\.[\\s*]+Stick[\\s*]+tape[\\s*]+round[\\s*]+it,[\\s*]+15[\\s*]+cm[\\s*]+below[\\s*]+the[\\s*]+ring[\\s*]+under[\\s*]+the[\\s*]+thread\\.[\\s*]+Squash[\\s*]+the[\\s*]+bottle[\\s*]+flat[\\s*]+there,[\\s*]+snip[\\s*]+into[\\s*]+the[\\s*]+fold[\\s*]+with[\\s*]+the[\\s*]+scissors[\\s*]+and[\\s*]+cut[\\s*]+round[\\s*]+along[\\s*]+the[\\s*]+tape\\.[\\s*]+The[\\s*]+cut[\\s*]+plastic[\\s*]+is[\\s*]+sharp\\.",
+   "why": "F14, K"
+  },
+  {
+   "id": "tape_edge",
+   "page": 2,
+   "text": "Fold tape over the whole cut edge, inside and outside, two layers all the way round. No bare plastic may be left. The child gets the bottle only when the edge is taped.",
+   "regex": "(?i)Fold[\\s*]+tape[\\s*]+over[\\s*]+the[\\s*]+whole[\\s*]+cut[\\s*]+edge,[\\s*]+inside[\\s*]+and[\\s*]+outside,[\\s*]+two[\\s*]+layers[\\s*]+all[\\s*]+the[\\s*]+way[\\s*]+round\\.[\\s*]+No[\\s*]+bare[\\s*]+plastic[\\s*]+may[\\s*]+be[\\s*]+left\\.[\\s*]+The[\\s*]+child[\\s*]+gets[\\s*]+the[\\s*]+bottle[\\s*]+only[\\s*]+when[\\s*]+the[\\s*]+edge[\\s*]+is[\\s*]+taped\\.",
+   "why": "F14"
+  },
+  {
+   "id": "cut_film",
+   "page": 2,
+   "text": "Cut the food bag: both bottom corners, 9 cm along each edge, for the two lungs, and from one side of the rest a single square of 20 cm × 20 cm, for the sheet. Only the grown-up uses the scissors. Put them, the bottle's cap, the cut-off bottom, the film scraps and any whole food bag away before the child joins.",
+   "regex": "(?i)Cut[\\s*]+the[\\s*]+food[\\s*]+bag:[\\s*]+both[\\s*]+bottom[\\s*]+corners,[\\s*]+9[\\s*]+cm[\\s*]+along[\\s*]+each[\\s*]+edge,[\\s*]+for[\\s*]+the[\\s*]+two[\\s*]+lungs,[\\s*]+and[\\s*]+from[\\s*]+one[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+rest[\\s*]+a[\\s*]+single[\\s*]+square[\\s*]+of[\\s*]+20[\\s*]+cm[\\s*]+×[\\s*]+20[\\s*]+cm,[\\s*]+for[\\s*]+the[\\s*]+sheet\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+uses[\\s*]+the[\\s*]+scissors\\.[\\s*]+Put[\\s*]+them,[\\s*]+the[\\s*]+bottle's[\\s*]+cap,[\\s*]+the[\\s*]+cut-off[\\s*]+bottom,[\\s*]+the[\\s*]+film[\\s*]+scraps[\\s*]+and[\\s*]+any[\\s*]+whole[\\s*]+food[\\s*]+bag[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+joins\\.",
+   "why": "F13, F14, K"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, build it once yourself, steps 1 to 6, with rubber bands but no tape on the sheet. Pull the handle down once. Does at least one lung change clearly? Then take the sheet, the windpipe and the lungs off again for the child.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+build[\\s*]+it[\\s*]+once[\\s*]+yourself,[\\s*]+steps[\\s*]+1[\\s*]+to[\\s*]+6,[\\s*]+with[\\s*]+rubber[\\s*]+bands[\\s*]+but[\\s*]+no[\\s*]+tape[\\s*]+on[\\s*]+the[\\s*]+sheet\\.[\\s*]+Pull[\\s*]+the[\\s*]+handle[\\s*]+down[\\s*]+once\\.[\\s*]+Does[\\s*]+at[\\s*]+least[\\s*]+one[\\s*]+lung[\\s*]+change[\\s*]+clearly\\?[\\s*]+Then[\\s*]+take[\\s*]+the[\\s*]+sheet,[\\s*]+the[\\s*]+windpipe[\\s*]+and[\\s*]+the[\\s*]+lungs[\\s*]+off[\\s*]+again[\\s*]+for[\\s*]+the[\\s*]+child\\.",
+   "why": "K: untested film and bottle are checked before the session"
+  },
+  {
+   "id": "trial_recovery",
+   "page": 2,
+   "text": "No change? Air often leaks in at the untaped sheet. Stick tape over the film's whole edge and pull again. Still not? Turn the nut tighter and wind the lungs' bands tighter. Still not? Use another, thinner bag.",
+   "regex": "(?i)No[\\s*]+change\\?[\\s*]+Air[\\s*]+often[\\s*]+leaks[\\s*]+in[\\s*]+at[\\s*]+the[\\s*]+untaped[\\s*]+sheet\\.[\\s*]+Stick[\\s*]+tape[\\s*]+over[\\s*]+the[\\s*]+film's[\\s*]+whole[\\s*]+edge[\\s*]+and[\\s*]+pull[\\s*]+again\\.[\\s*]+Still[\\s*]+not\\?[\\s*]+Turn[\\s*]+the[\\s*]+nut[\\s*]+tighter[\\s*]+and[\\s*]+wind[\\s*]+the[\\s*]+lungs'[\\s*]+bands[\\s*]+tighter\\.[\\s*]+Still[\\s*]+not\\?[\\s*]+Use[\\s*]+another,[\\s*]+thinner[\\s*]+bag\\.",
+   "why": "K, M: without tape only 75 % of homes see a lung grow, so the untaped edge comes first"
+  },
+  {
+   "id": "fresh_square",
+   "page": 2,
+   "text": "Taped the sheet? Peeling it can tear the film. Without the child, you cut a fresh square, 20 cm × 20 cm, from the other side of the bag.",
+   "regex": "(?i)Taped[\\s*]+the[\\s*]+sheet\\?[\\s*]+Peeling[\\s*]+it[\\s*]+can[\\s*]+tear[\\s*]+the[\\s*]+film\\.[\\s*]+Without[\\s*]+the[\\s*]+child,[\\s*]+you[\\s*]+cut[\\s*]+a[\\s*]+fresh[\\s*]+square,[\\s*]+20[\\s*]+cm[\\s*]+×[\\s*]+20[\\s*]+cm,[\\s*]+from[\\s*]+the[\\s*]+other[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+bag\\.",
+   "why": "K, F: a sheet weakened by the trial is not used; the cut stays the grown-up's"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, cut and tape the bottle, cut the film, hold the taped end, fix the sheet to the bottle, clear away. The child does: puts on the lungs, lets the windpipe slide in, turns the nut, ties the sheet to the handle, guesses, pulls and watches.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+cut[\\s*]+and[\\s*]+tape[\\s*]+the[\\s*]+bottle,[\\s*]+cut[\\s*]+the[\\s*]+film,[\\s*]+hold[\\s*]+the[\\s*]+taped[\\s*]+end,[\\s*]+fix[\\s*]+the[\\s*]+sheet[\\s*]+to[\\s*]+the[\\s*]+bottle,[\\s*]+clear[\\s*]+away\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+puts[\\s*]+on[\\s*]+the[\\s*]+lungs,[\\s*]+lets[\\s*]+the[\\s*]+windpipe[\\s*]+slide[\\s*]+in,[\\s*]+turns[\\s*]+the[\\s*]+nut,[\\s*]+ties[\\s*]+the[\\s*]+sheet[\\s*]+to[\\s*]+the[\\s*]+handle,[\\s*]+guesses,[\\s*]+pulls[\\s*]+and[\\s*]+watches\\.",
+   "why": "F17"
+  },
+  {
+   "id": "little_hands",
+   "page": 3,
+   "text": "Little hands? You open the film corners, wind the rubber bands and turn the nut. The child says where.",
+   "regex": "(?i)Little[\\s*]+hands\\?[\\s*]+You[\\s*]+open[\\s*]+the[\\s*]+film[\\s*]+corners,[\\s*]+wind[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+and[\\s*]+turn[\\s*]+the[\\s*]+nut\\.[\\s*]+The[\\s*]+child[\\s*]+says[\\s*]+where\\.",
+   "why": "R"
+  },
+  {
+   "id": "film_warning",
+   "page": 3,
+   "text": "Food bags and film can stop a person breathing. Keep every piece away from faces: never over a nose or a mouth, never over a head. Nobody plays with it. You hand out one piece at a time and count them back.",
+   "regex": "(?i)Food[\\s*]+bags[\\s*]+and[\\s*]+film[\\s*]+can[\\s*]+stop[\\s*]+a[\\s*]+person[\\s*]+breathing\\.[\\s*]+Keep[\\s*]+every[\\s*]+piece[\\s*]+away[\\s*]+from[\\s*]+faces:[\\s*]+never[\\s*]+over[\\s*]+a[\\s*]+nose[\\s*]+or[\\s*]+a[\\s*]+mouth,[\\s*]+never[\\s*]+over[\\s*]+a[\\s*]+head\\.[\\s*]+Nobody[\\s*]+plays[\\s*]+with[\\s*]+it\\.[\\s*]+You[\\s*]+hand[\\s*]+out[\\s*]+one[\\s*]+piece[\\s*]+at[\\s*]+a[\\s*]+time[\\s*]+and[\\s*]+count[\\s*]+them[\\s*]+back\\.",
+   "why": "F: suffocation"
+  },
+  {
+   "id": "no_mouth",
+   "page": 3,
+   "text": "Nobody puts the mouth on the windpipe. Nobody blows or sucks. The parts are never used for food or drink.",
+   "regex": "(?i)Nobody[\\s*]+puts[\\s*]+the[\\s*]+mouth[\\s*]+on[\\s*]+the[\\s*]+windpipe\\.[\\s*]+Nobody[\\s*]+blows[\\s*]+or[\\s*]+sucks\\.[\\s*]+The[\\s*]+parts[\\s*]+are[\\s*]+never[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+or[\\s*]+drink\\.",
+   "why": "F18"
+  },
+  {
+   "id": "thumb_rule",
+   "page": 3,
+   "text": "9–12 only: with a thumb on the hole, only pull, gently. Take the thumb off before you push.",
+   "regex": "(?i)9–12[\\s*]+only:[\\s*]+with[\\s*]+a[\\s*]+thumb[\\s*]+on[\\s*]+the[\\s*]+hole,[\\s*]+only[\\s*]+pull,[\\s*]+gently\\.[\\s*]+Take[\\s*]+the[\\s*]+thumb[\\s*]+off[\\s*]+before[\\s*]+you[\\s*]+push\\.",
+   "why": "F12: nothing closed is squeezed"
+  },
+  {
+   "id": "bands",
+   "page": 3,
+   "text": "Rubber bands: wind them on, never stretch them near a face, never shoot them. Allergic to latex? Then you use tape instead of bands.",
+   "regex": "(?i)Rubber[\\s*]+bands:[\\s*]+wind[\\s*]+them[\\s*]+on,[\\s*]+never[\\s*]+stretch[\\s*]+them[\\s*]+near[\\s*]+a[\\s*]+face,[\\s*]+never[\\s*]+shoot[\\s*]+them\\.[\\s*]+Allergic[\\s*]+to[\\s*]+latex\\?[\\s*]+Then[\\s*]+you[\\s*]+use[\\s*]+tape[\\s*]+instead[\\s*]+of[\\s*]+bands\\.",
+   "why": "F13, F15"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "Nothing a child handles loose is smaller than 30 mm. Do not swap the parts for beads, balls or coins, and never use a balloon.",
+   "regex": "(?i)Nothing[\\s*]+a[\\s*]+child[\\s*]+handles[\\s*]+loose[\\s*]+is[\\s*]+smaller[\\s*]+than[\\s*]+30[\\s*]+mm\\.[\\s*]+Do[\\s*]+not[\\s*]+swap[\\s*]+the[\\s*]+parts[\\s*]+for[\\s*]+beads,[\\s*]+balls[\\s*]+or[\\s*]+coins,[\\s*]+and[\\s*]+never[\\s*]+use[\\s*]+a[\\s*]+balloon\\.",
+   "why": "F8, F13"
+  },
+  {
+   "id": "breathe",
+   "page": 3,
+   "text": "When you feel your own breathing, breathe as usual. No deep or fast breathing, no holding your breath.",
+   "regex": "(?i)When[\\s*]+you[\\s*]+feel[\\s*]+your[\\s*]+own[\\s*]+breathing,[\\s*]+breathe[\\s*]+as[\\s*]+usual\\.[\\s*]+No[\\s*]+deep[\\s*]+or[\\s*]+fast[\\s*]+breathing,[\\s*]+no[\\s*]+holding[\\s*]+your[\\s*]+breath\\.",
+   "why": "F"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the windpipe, the nut and the handle for cracks, the taped edge for bare plastic, and the lungs, the sheet and the bands for tears.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+windpipe,[\\s*]+the[\\s*]+nut[\\s*]+and[\\s*]+the[\\s*]+handle[\\s*]+for[\\s*]+cracks,[\\s*]+the[\\s*]+taped[\\s*]+edge[\\s*]+for[\\s*]+bare[\\s*]+plastic,[\\s*]+and[\\s*]+the[\\s*]+lungs,[\\s*]+the[\\s*]+sheet[\\s*]+and[\\s*]+the[\\s*]+bands[\\s*]+for[\\s*]+tears\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the windpipe, the nut or the handle cracks, if the bottle splits or its cut edge shows, if a lung or the sheet tears, or if a rubber band snaps. You take the pieces away, and the child waits.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+windpipe,[\\s*]+the[\\s*]+nut[\\s*]+or[\\s*]+the[\\s*]+handle[\\s*]+cracks,[\\s*]+if[\\s*]+the[\\s*]+bottle[\\s*]+splits[\\s*]+or[\\s*]+its[\\s*]+cut[\\s*]+edge[\\s*]+shows,[\\s*]+if[\\s*]+a[\\s*]+lung[\\s*]+or[\\s*]+the[\\s*]+sheet[\\s*]+tears,[\\s*]+or[\\s*]+if[\\s*]+a[\\s*]+rubber[\\s*]+band[\\s*]+snaps\\.[\\s*]+You[\\s*]+take[\\s*]+the[\\s*]+pieces[\\s*]+away,[\\s*]+and[\\s*]+the[\\s*]+child[\\s*]+waits\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the film, the rubber bands, the bottle, the parts and any broken bits out of reach, from the day before until after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+film,[\\s*]+the[\\s*]+rubber[\\s*]+bands,[\\s*]+the[\\s*]+bottle,[\\s*]+the[\\s*]+parts[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+from[\\s*]+the[\\s*]+day[\\s*]+before[\\s*]+until[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (model estimate): at least one lung changes clearly in nearly every home, both lungs in about 9 of 10 homes. One often starts before the other. With stiff or sticky film it works less often, so try your bag the day before.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+at[\\s*]+least[\\s*]+one[\\s*]+lung[\\s*]+changes[\\s*]+clearly[\\s*]+in[\\s*]+nearly[\\s*]+every[\\s*]+home,[\\s*]+both[\\s*]+lungs[\\s*]+in[\\s*]+about[\\s*]+9[\\s*]+of[\\s*]+10[\\s*]+homes\\.[\\s*]+One[\\s*]+often[\\s*]+starts[\\s*]+before[\\s*]+the[\\s*]+other\\.[\\s*]+With[\\s*]+stiff[\\s*]+or[\\s*]+sticky[\\s*]+film[\\s*]+it[\\s*]+works[\\s*]+less[\\s*]+often,[\\s*]+so[\\s*]+try[\\s*]+your[\\s*]+bag[\\s*]+the[\\s*]+day[\\s*]+before\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: you take the sheet and its tape off the bottle and off the handle. Then take the nut off: the windpipe comes out at the open end. Then take the bands and the lungs off. Put the film and its tape in the bin straight away. The tape on the cut edge stays on. Recycle the bottle. Wipe the three parts with a damp cloth and dry them.",
+   "regex": "(?i)Clean-up:[\\s*]+you[\\s*]+take[\\s*]+the[\\s*]+sheet[\\s*]+and[\\s*]+its[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+bottle[\\s*]+and[\\s*]+off[\\s*]+the[\\s*]+handle\\.[\\s*]+Then[\\s*]+take[\\s*]+the[\\s*]+nut[\\s*]+off:[\\s*]+the[\\s*]+windpipe[\\s*]+comes[\\s*]+out[\\s*]+at[\\s*]+the[\\s*]+open[\\s*]+end\\.[\\s*]+Then[\\s*]+take[\\s*]+the[\\s*]+bands[\\s*]+and[\\s*]+the[\\s*]+lungs[\\s*]+off\\.[\\s*]+Put[\\s*]+the[\\s*]+film[\\s*]+and[\\s*]+its[\\s*]+tape[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+The[\\s*]+tape[\\s*]+on[\\s*]+the[\\s*]+cut[\\s*]+edge[\\s*]+stays[\\s*]+on\\.[\\s*]+Recycle[\\s*]+the[\\s*]+bottle\\.[\\s*]+Wipe[\\s*]+the[\\s*]+three[\\s*]+parts[\\s*]+with[\\s*]+a[\\s*]+damp[\\s*]+cloth[\\s*]+and[\\s*]+dry[\\s*]+them\\.",
+   "why": "F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the parts and the rubber bands in a closed box, out of reach of children under 3.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+parts[\\s*]+and[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Where could air get in?\" \"What got bigger when you pulled?\" \"What moves in you when you breathe?\"",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"Where[\\s*]+could[\\s*]+air[\\s*]+get[\\s*]+in\\?\"[\\s*]+\"What[\\s*]+got[\\s*]+bigger[\\s*]+when[\\s*]+you[\\s*]+pulled\\?\"[\\s*]+\"What[\\s*]+moves[\\s*]+in[\\s*]+you[\\s*]+when[\\s*]+you[\\s*]+breathe\\?\"",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: at the steps"
+  },
+  {
+   "id": "film_step",
+   "page": 4,
+   "text": "Keep the film away from your face. Never let it cover your nose or mouth.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+film[\\s*]+away[\\s*]+from[\\s*]+your[\\s*]+face\\.[\\s*]+Never[\\s*]+let[\\s*]+it[\\s*]+cover[\\s*]+your[\\s*]+nose[\\s*]+or[\\s*]+mouth\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "lung_open",
+   "page": 4,
+   "text": "Open a film corner with your fingers. Its sides must not stick together. Tricky? The grown-up opens it. You hold it.",
+   "regex": "(?i)Open[\\s*]+a[\\s*]+film[\\s*]+corner[\\s*]+with[\\s*]+your[\\s*]+fingers\\.[\\s*]+Its[\\s*]+sides[\\s*]+must[\\s*]+not[\\s*]+stick[\\s*]+together\\.[\\s*]+Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+opens[\\s*]+it\\.[\\s*]+You[\\s*]+hold[\\s*]+it\\.",
+   "why": "K, R"
+  },
+  {
+   "id": "lung_on",
+   "page": 4,
+   "text": "Put it over one branch of the windpipe and wind a rubber band tightly round it, above the little rim. The pocket hangs down loose. Do the same with the other one. Tricky? Point. The grown-up winds the band.",
+   "regex": "(?i)Put[\\s*]+it[\\s*]+over[\\s*]+one[\\s*]+branch[\\s*]+of[\\s*]+the[\\s*]+windpipe[\\s*]+and[\\s*]+wind[\\s*]+a[\\s*]+rubber[\\s*]+band[\\s*]+tightly[\\s*]+round[\\s*]+it,[\\s*]+above[\\s*]+the[\\s*]+little[\\s*]+rim\\.[\\s*]+The[\\s*]+pocket[\\s*]+hangs[\\s*]+down[\\s*]+loose\\.[\\s*]+Do[\\s*]+the[\\s*]+same[\\s*]+with[\\s*]+the[\\s*]+other[\\s*]+one\\.[\\s*]+Tricky\\?[\\s*]+Point\\.[\\s*]+The[\\s*]+grown-up[\\s*]+winds[\\s*]+the[\\s*]+band\\.",
+   "why": "K, R: the help stands at the first hard step"
+  },
+  {
+   "id": "band_step",
+   "page": 4,
+   "text": "Wind the rubber bands on. Never stretch them near a face, never shoot them.",
+   "regex": "(?i)Wind[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+on\\.[\\s*]+Never[\\s*]+stretch[\\s*]+them[\\s*]+near[\\s*]+a[\\s*]+face,[\\s*]+never[\\s*]+shoot[\\s*]+them\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "windpipe_in",
+   "page": 4,
+   "text": "Turn the bottle upside down. The grown-up holds the taped end. Let the windpipe slide in, thread first, until the thread sticks out of the neck.",
+   "regex": "(?i)Turn[\\s*]+the[\\s*]+bottle[\\s*]+upside[\\s*]+down\\.[\\s*]+The[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+taped[\\s*]+end\\.[\\s*]+Let[\\s*]+the[\\s*]+windpipe[\\s*]+slide[\\s*]+in,[\\s*]+thread[\\s*]+first,[\\s*]+until[\\s*]+the[\\s*]+thread[\\s*]+sticks[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+neck\\.",
+   "why": "K, F14"
+  },
+  {
+   "id": "edge_step",
+   "page": 4,
+   "text": "The grown-up checks: is tape on the whole cut edge? No bare plastic?",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+checks:[\\s*]+is[\\s*]+tape[\\s*]+on[\\s*]+the[\\s*]+whole[\\s*]+cut[\\s*]+edge\\?[\\s*]+No[\\s*]+bare[\\s*]+plastic\\?",
+   "why": "F14: at the step"
+  },
+  {
+   "id": "nut_on",
+   "page": 4,
+   "text": "Hold the thread and turn the nut on until it is snug on the bottle's neck. Finger-tight is enough. The windpipe does not wobble. Tricky? The grown-up turns the nut, or reaches in and holds the windpipe still.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+thread[\\s*]+and[\\s*]+turn[\\s*]+the[\\s*]+nut[\\s*]+on[\\s*]+until[\\s*]+it[\\s*]+is[\\s*]+snug[\\s*]+on[\\s*]+the[\\s*]+bottle's[\\s*]+neck\\.[\\s*]+Finger-tight[\\s*]+is[\\s*]+enough\\.[\\s*]+The[\\s*]+windpipe[\\s*]+does[\\s*]+not[\\s*]+wobble\\.[\\s*]+Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+turns[\\s*]+the[\\s*]+nut,[\\s*]+or[\\s*]+reaches[\\s*]+in[\\s*]+and[\\s*]+holds[\\s*]+the[\\s*]+windpipe[\\s*]+still\\.",
+   "why": "K, R"
+  },
+  {
+   "id": "sheet_on",
+   "page": 4,
+   "text": "Lay the middle of the sheet on the handle's head. Wind a rubber band round the film, right under the head.",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+sheet[\\s*]+on[\\s*]+the[\\s*]+handle's[\\s*]+head\\.[\\s*]+Wind[\\s*]+a[\\s*]+rubber[\\s*]+band[\\s*]+round[\\s*]+the[\\s*]+film,[\\s*]+right[\\s*]+under[\\s*]+the[\\s*]+head\\.",
+   "why": "K"
+  },
+  {
+   "id": "push_in",
+   "page": 4,
+   "text": "Keep the bottle upside down. Push the handle in, head first, until the top of its grip is level with the taped edge. Hold it there.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+bottle[\\s*]+upside[\\s*]+down\\.[\\s*]+Push[\\s*]+the[\\s*]+handle[\\s*]+in,[\\s*]+head[\\s*]+first,[\\s*]+until[\\s*]+the[\\s*]+top[\\s*]+of[\\s*]+its[\\s*]+grip[\\s*]+is[\\s*]+level[\\s*]+with[\\s*]+the[\\s*]+taped[\\s*]+edge\\.[\\s*]+Hold[\\s*]+it[\\s*]+there\\.",
+   "why": "K: the starting place decides whether it works"
+  },
+  {
+   "id": "sheet_fix",
+   "page": 4,
+   "text": "The grown-up folds the sheet down over the outside of the bottle, winds a rubber band round it and sticks tape over the film's whole edge, all the way round.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+folds[\\s*]+the[\\s*]+sheet[\\s*]+down[\\s*]+over[\\s*]+the[\\s*]+outside[\\s*]+of[\\s*]+the[\\s*]+bottle,[\\s*]+winds[\\s*]+a[\\s*]+rubber[\\s*]+band[\\s*]+round[\\s*]+it[\\s*]+and[\\s*]+sticks[\\s*]+tape[\\s*]+over[\\s*]+the[\\s*]+film's[\\s*]+whole[\\s*]+edge,[\\s*]+all[\\s*]+the[\\s*]+way[\\s*]+round\\.",
+   "why": "K: the tape closes the leaks"
+  },
+  {
+   "id": "push_in_help",
+   "page": 4,
+   "text": "Tricky? The grown-up pushes the handle in. You hold it there with both hands.",
+   "regex": "(?i)Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+pushes[\\s*]+the[\\s*]+handle[\\s*]+in\\.[\\s*]+You[\\s*]+hold[\\s*]+it[\\s*]+there[\\s*]+with[\\s*]+both[\\s*]+hands\\.",
+   "why": "R"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "no_mouth_step",
+   "page": 5,
+   "text": "No mouth on the windpipe. Nobody blows or sucks.",
+   "regex": "(?i)No[\\s*]+mouth[\\s*]+on[\\s*]+the[\\s*]+windpipe\\.[\\s*]+Nobody[\\s*]+blows[\\s*]+or[\\s*]+sucks\\.",
+   "why": "F18: at the step"
+  },
+  {
+   "id": "hold",
+   "page": 5,
+   "text": "Turn the bottle the right way up. Hold it by the neck, not by its soft sides. For ages 6 to 8 the grown-up holds it.",
+   "regex": "(?i)Turn[\\s*]+the[\\s*]+bottle[\\s*]+the[\\s*]+right[\\s*]+way[\\s*]+up\\.[\\s*]+Hold[\\s*]+it[\\s*]+by[\\s*]+the[\\s*]+neck,[\\s*]+not[\\s*]+by[\\s*]+its[\\s*]+soft[\\s*]+sides\\.[\\s*]+For[\\s*]+ages[\\s*]+6[\\s*]+to[\\s*]+8[\\s*]+the[\\s*]+grown-up[\\s*]+holds[\\s*]+it\\.",
+   "why": "K"
+  },
+  {
+   "id": "pull_step",
+   "page": 5,
+   "text": "Pull the handle down in about one second, until the sheet is tight. Do not tug. Watch both lungs.",
+   "regex": "(?i)Pull[\\s*]+the[\\s*]+handle[\\s*]+down[\\s*]+in[\\s*]+about[\\s*]+one[\\s*]+second,[\\s*]+until[\\s*]+the[\\s*]+sheet[\\s*]+is[\\s*]+tight\\.[\\s*]+Do[\\s*]+not[\\s*]+tug\\.[\\s*]+Watch[\\s*]+both[\\s*]+lungs\\.",
+   "why": "K"
+  },
+  {
+   "id": "pull_help",
+   "page": 5,
+   "text": "Tricky? Pull with the grown-up.",
+   "regex": "(?i)Tricky\\?[\\s*]+Pull[\\s*]+with[\\s*]+the[\\s*]+grown-up\\.",
+   "why": "R"
+  },
+  {
+   "id": "push_step",
+   "page": 5,
+   "text": "Now push the handle back up until its grip is level with the edge. Watch again. Do it five times.",
+   "regex": "(?i)Now[\\s*]+push[\\s*]+the[\\s*]+handle[\\s*]+back[\\s*]+up[\\s*]+until[\\s*]+its[\\s*]+grip[\\s*]+is[\\s*]+level[\\s*]+with[\\s*]+the[\\s*]+edge\\.[\\s*]+Watch[\\s*]+again\\.[\\s*]+Do[\\s*]+it[\\s*]+five[\\s*]+times\\.",
+   "why": "K"
+  },
+  {
+   "id": "breathe_step",
+   "page": 5,
+   "text": "Put a hand on your belly and breathe as usual. No deep or fast breathing, no holding your breath.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+hand[\\s*]+on[\\s*]+your[\\s*]+belly[\\s*]+and[\\s*]+breathe[\\s*]+as[\\s*]+usual\\.[\\s*]+No[\\s*]+deep[\\s*]+or[\\s*]+fast[\\s*]+breathing,[\\s*]+no[\\s*]+holding[\\s*]+your[\\s*]+breath\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "rebuild_row",
+   "page": 6,
+   "text": "The grown-up takes the sheet off, lets the windpipe out and checks that the whole cut edge is still taped. Open each lung with your fingers: its sides must not stick.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+takes[\\s*]+the[\\s*]+sheet[\\s*]+off,[\\s*]+lets[\\s*]+the[\\s*]+windpipe[\\s*]+out[\\s*]+and[\\s*]+checks[\\s*]+that[\\s*]+the[\\s*]+whole[\\s*]+cut[\\s*]+edge[\\s*]+is[\\s*]+still[\\s*]+taped\\.[\\s*]+Open[\\s*]+each[\\s*]+lung[\\s*]+with[\\s*]+your[\\s*]+fingers:[\\s*]+its[\\s*]+sides[\\s*]+must[\\s*]+not[\\s*]+stick\\.",
+   "why": "F, K: peeling can lift the edge tape; a stuck lung looks like a leak"
+  },
+  {
+   "id": "thumb_step",
+   "page": 6,
+   "text": "Push the handle up. Put your thumb on the hole. Now only pull, gently. Take the thumb off before you push.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+handle[\\s*]+up\\.[\\s*]+Put[\\s*]+your[\\s*]+thumb[\\s*]+on[\\s*]+the[\\s*]+hole\\.[\\s*]+Now[\\s*]+only[\\s*]+pull,[\\s*]+gently\\.[\\s*]+Take[\\s*]+the[\\s*]+thumb[\\s*]+off[\\s*]+before[\\s*]+you[\\s*]+push\\.",
+   "why": "F12: at the 9–12 step"
+  },
+  {
+   "id": "tear_row",
+   "page": 6,
+   "text": "Something cracks or tears? Stop. The grown-up takes the pieces away and puts them in the bin straight away.",
+   "regex": "(?i)Something[\\s*]+cracks[\\s*]+or[\\s*]+tears\\?[\\s*]+Stop\\.[\\s*]+The[\\s*]+grown-up[\\s*]+takes[\\s*]+the[\\s*]+pieces[\\s*]+away[\\s*]+and[\\s*]+puts[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "windpipe": [
+   "straw",
+   "tube"
+  ],
+  "handle": [
+   "knob",
+   "pull tab"
+  ],
+  "sheet": [
+   "membrane"
+  ],
+  "lungs": [
+   "pouches"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+the[\\s*]+brim,[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Look[\\s*]+through[\\s*]+the[\\s*]+windpipe:[\\s*]+the[\\s*]+hole[\\s*]+and[\\s*]+both[\\s*]+branches[\\s*]+must[\\s*]+be[\\s*]+open\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+the[\\s*]+nut[\\s*]+must[\\s*]+turn[\\s*]+all[\\s*]+the[\\s*]+way[\\s*]+down[\\s*]+the[\\s*]+windpipe's[\\s*]+thread[\\s*]+by[\\s*]+hand\\.[\\s*]+Too[\\s*]+stiff\\?[\\s*]+Turn[\\s*]+it[\\s*]+up[\\s*]+and[\\s*]+down[\\s*]+a[\\s*]+few[\\s*]+times\\."
+  },
+  {
+   "id": "cut_bottle",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+without[\\s*]+the[\\s*]+child:[\\s*]+take[\\s*]+off[\\s*]+the[\\s*]+cap[\\s*]+and[\\s*]+the[\\s*]+label,[\\s*]+rinse[\\s*]+the[\\s*]+bottle[\\s*]+and[\\s*]+dry[\\s*]+it\\.[\\s*]+Stick[\\s*]+tape[\\s*]+round[\\s*]+it,[\\s*]+15[\\s*]+cm[\\s*]+below[\\s*]+the[\\s*]+ring[\\s*]+under[\\s*]+the[\\s*]+thread\\.[\\s*]+Squash[\\s*]+the[\\s*]+bottle[\\s*]+flat[\\s*]+there,[\\s*]+snip[\\s*]+into[\\s*]+the[\\s*]+fold[\\s*]+with[\\s*]+the[\\s*]+scissors[\\s*]+and[\\s*]+cut[\\s*]+round[\\s*]+along[\\s*]+the[\\s*]+tape\\.[\\s*]+The[\\s*]+cut[\\s*]+plastic[\\s*]+is[\\s*]+sharp\\."
+  },
+  {
+   "id": "tape_edge",
+   "when": "the day before",
+   "regex": "(?i)Fold[\\s*]+tape[\\s*]+over[\\s*]+the[\\s*]+whole[\\s*]+cut[\\s*]+edge,[\\s*]+inside[\\s*]+and[\\s*]+outside,[\\s*]+two[\\s*]+layers[\\s*]+all[\\s*]+the[\\s*]+way[\\s*]+round\\.[\\s*]+No[\\s*]+bare[\\s*]+plastic[\\s*]+may[\\s*]+be[\\s*]+left\\.[\\s*]+The[\\s*]+child[\\s*]+gets[\\s*]+the[\\s*]+bottle[\\s*]+only[\\s*]+when[\\s*]+the[\\s*]+edge[\\s*]+is[\\s*]+taped\\."
+  },
+  {
+   "id": "cut_film",
+   "when": "the day before",
+   "regex": "(?i)Cut[\\s*]+the[\\s*]+food[\\s*]+bag:[\\s*]+both[\\s*]+bottom[\\s*]+corners,[\\s*]+9[\\s*]+cm[\\s*]+along[\\s*]+each[\\s*]+edge,[\\s*]+for[\\s*]+the[\\s*]+two[\\s*]+lungs,[\\s*]+and[\\s*]+from[\\s*]+one[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+rest[\\s*]+a[\\s*]+single[\\s*]+square[\\s*]+of[\\s*]+20[\\s*]+cm[\\s*]+×[\\s*]+20[\\s*]+cm,[\\s*]+for[\\s*]+the[\\s*]+sheet\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+uses[\\s*]+the[\\s*]+scissors\\.[\\s*]+Put[\\s*]+them,[\\s*]+the[\\s*]+bottle's[\\s*]+cap,[\\s*]+the[\\s*]+cut-off[\\s*]+bottom,[\\s*]+the[\\s*]+film[\\s*]+scraps[\\s*]+and[\\s*]+any[\\s*]+whole[\\s*]+food[\\s*]+bag[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+joins\\."
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+build[\\s*]+it[\\s*]+once[\\s*]+yourself,[\\s*]+steps[\\s*]+1[\\s*]+to[\\s*]+6,[\\s*]+with[\\s*]+rubber[\\s*]+bands[\\s*]+but[\\s*]+no[\\s*]+tape[\\s*]+on[\\s*]+the[\\s*]+sheet\\.[\\s*]+Pull[\\s*]+the[\\s*]+handle[\\s*]+down[\\s*]+once\\.[\\s*]+Does[\\s*]+at[\\s*]+least[\\s*]+one[\\s*]+lung[\\s*]+change[\\s*]+clearly\\?[\\s*]+Then[\\s*]+take[\\s*]+the[\\s*]+sheet,[\\s*]+the[\\s*]+windpipe[\\s*]+and[\\s*]+the[\\s*]+lungs[\\s*]+off[\\s*]+again[\\s*]+for[\\s*]+the[\\s*]+child\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+windpipe,[\\s*]+the[\\s*]+nut[\\s*]+and[\\s*]+the[\\s*]+handle[\\s*]+for[\\s*]+cracks,[\\s*]+the[\\s*]+taped[\\s*]+edge[\\s*]+for[\\s*]+bare[\\s*]+plastic,[\\s*]+and[\\s*]+the[\\s*]+lungs,[\\s*]+the[\\s*]+sheet[\\s*]+and[\\s*]+the[\\s*]+bands[\\s*]+for[\\s*]+tears\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean-up:[\\s*]+you[\\s*]+take[\\s*]+the[\\s*]+sheet[\\s*]+and[\\s*]+its[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+bottle[\\s*]+and[\\s*]+off[\\s*]+the[\\s*]+handle\\.[\\s*]+Then[\\s*]+take[\\s*]+the[\\s*]+nut[\\s*]+off:[\\s*]+the[\\s*]+windpipe[\\s*]+comes[\\s*]+out[\\s*]+at[\\s*]+the[\\s*]+open[\\s*]+end\\.[\\s*]+Then[\\s*]+take[\\s*]+the[\\s*]+bands[\\s*]+and[\\s*]+the[\\s*]+lungs[\\s*]+off\\.[\\s*]+Put[\\s*]+the[\\s*]+film[\\s*]+and[\\s*]+its[\\s*]+tape[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+The[\\s*]+tape[\\s*]+on[\\s*]+the[\\s*]+cut[\\s*]+edge[\\s*]+stays[\\s*]+on\\.[\\s*]+Recycle[\\s*]+the[\\s*]+bottle\\.[\\s*]+Wipe[\\s*]+the[\\s*]+three[\\s*]+parts[\\s*]+with[\\s*]+a[\\s*]+damp[\\s*]+cloth[\\s*]+and[\\s*]+dry[\\s*]+them\\."
+  },
+  {
+   "id": "storage",
+   "when": "clean-up",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+parts[\\s*]+and[\\s*]+the[\\s*]+rubber[\\s*]+bands[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "pull",
+   "text": "Pull the sheet down and there is more room inside the bottle. The air in it spreads out, so it presses less than the air outside. The air outside pushes air in through the windpipe, and the lungs fill.",
+   "true_for": [
+    "handle pulled down, hole open"
+   ],
+   "false_for": [
+    "thumb on the hole",
+    "handle pushed up"
+   ]
+  },
+  {
+   "id": "push",
+   "text": "Push the sheet up and there is less room. Air goes out through the windpipe again.",
+   "true_for": [
+    "handle pushed up, hole open"
+   ],
+   "false_for": [
+    "handle pulled down"
+   ]
+  },
+  {
+   "id": "body",
+   "text": "Under your lungs is a thin, wide muscle, the diaphragm. When you breathe in, it moves down and your ribs move out: more room, so air flows in.",
+   "true_for": [
+    "breathing in"
+   ],
+   "false_for": [
+    "breathing out as usual"
+   ]
+  },
+  {
+   "id": "limits",
+   "text": "The bottle is a model, not the real thing. Real lungs fill almost the whole chest, they are spongy and not empty bags, and your ribs move too. The bottle's sides stay still.",
+   "true_for": [
+    "always"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "thumb_912",
+   "text": "With a thumb on the hole, air cannot come in through the windpipe, so the lungs stay flat. The sheet is hard to pull, or it comes down slowly because a little air leaks in elsewhere.",
+   "true_for": [
+    "thumb on the hole, handle pulled"
+   ],
+   "false_for": [
+    "hole open"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, fixing the sheet",
+   "part": "handle",
+   "load_off_by": "child holds the bottle and keeps the handle level; nothing heavy, no spring",
+   "hands_away": "child's fingers stay on the grip, not on the taped edge",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 4, windpipe and nut",
+   "part": "bottle",
+   "load_off_by": "grown-up holds the taped end",
+   "hands_away": "child's hands stay at the neck",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5, pulling",
+   "part": "handle",
+   "load_off_by": "child lets go or pushes up; the sheet does not spring back",
+   "hands_away": "none",
+   "hands": {
+    "grown-up": 1,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "at least one lung changes clearly in nearly every home, both in about 9 of 10",
+   "model_output": "homes_a_lung_grows_pct = 99; homes_both_lungs_grow_pct = 88",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "with stiff or sticky film it works less often",
+   "model_output": "stiffer film: a lung grows in 75 % of homes; cling film: 78 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 push in",
+   "text": "the starting place decides whether it works",
+   "model_output": "sheet fixed flat instead of 32 mm pushed in: 19 % instead of 99 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 sheet",
+   "text": "the tape closes the leaks",
+   "model_output": "band without tape: 75 % instead of 99 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "thumb on the hole: the lungs stay flat",
+   "model_output": "homes_a_lung_grows_pct_thumb_on_hole = 0; at most 2 mm wider in 95 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 result",
+   "text": "the fatter lung ends about 2 to 4 cm wide",
+   "model_output": "fatter_lung_width_mm_5_50_95 = 26, 32, 37 mm",
+   "result": "ok"
+  }
+ ]
+}

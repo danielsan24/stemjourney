@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "LO+4",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/LO+4/cad/out/preview/frame.png, bead_1.png, bead_5.png and dist/preview/LO+4/page-1.png to page-6.png, plus enlarged crops of the PDF for page 1 (hero, parts), page 2 (three figures), page 4 (steps 1 and 2) and page 6 (science) to confirm a defect first seen at page scale.",
+  "Q3.1, one feature drawn wrong: frame.png (top view) shows every rod symmetrical: on the long child's-side stretch it is 8 mm wide, with a sloping shoulder on BOTH sides of the narrow place. Mesh sections of out/frame.stl confirm it: x from -4.0 to +4.0 at y = -22, -40 and -60, and -2.0 to +2.0 at the narrow place. In the booklet the right sloping flank of all three long rods is missing: background colour shows where there is plastic. The rod is drawn about 6.6 mm wide and off-centre, and the lower end of the narrow place has a shoulder on the left only. The short stubs next to the bars, which have the same profile, are drawn with both flanks, so the picture contradicts itself.",
+  "Where it shows: page-4.png steps 1 and 2, including the step 2 close-up labelled 'narrow place', the very feature the child must find; page-1.png 'What you need'; page-2.png 'Test the fit'; page-6.png 'Why it works' (rod 10); and the free end of the rod marked 1 in the page-1.png hero. This is a 6-8 picture-led step, where the rubric makes any mismatch blocking. The step can still be done: the narrow place is at the right position and reads as narrower, so this is not a 1-anchor.",
+  "The facet is in the mesh and in the output of _planes_faces in tools/cadfig.py (both upper flanks of each long rod, 83.6 mm2 each), so it is lost later, when the figure is drawn; the CAD is right.",
+  "Q5.1 counts: frame x1, 1-bead x12, 5-bead x3 agree in spec.md section 8, parts.json, the page-1.png list and picture, page-3.png '12' and '3', and the page 4 chips (1 frame; 1 + 11 1-beads; 3 5-beads). Beads match bead_1.png and bead_5.png: bevelled bar, cut mark, dovetail groove across the short direction. page-2.png shows the groove correctly on the turned-over bead.",
+  "Q5.2 labels: 5-bead, middle bar, rod, 1-bead (page 1), groove (pages 2 and 4), narrow places on both sides of the bar (page 2), narrow place (page 4 steps 2 and 4), marks 10 and 1 (page 5 step 9), one ten and clear (page 6) all end on the named feature; positions agree with features.json.",
+  "Q5.3 order: the frame first, a bead straight down at the narrow place, slid towards the child, the fourth still finding the narrow place free, then the 5-beads behind the bar. This agrees with print_notes.md and assembly_checks.json. Longer rods point to the child everywhere; nothing is mirrored. Page 5 shows 4, 5 and 9, guesses A 9, B 19, C 10, and page 6 shows 10, each with the right beads at the bar."
+ ],
+ "blocking_fixes": [
+  "content/LO+4/illustrations/ step-1.svg, step-2.svg (main view and close-up), parts.svg, adult-fit.svg, science.svg and hero.svg (pages 4, 1, 2, 6): draw the missing right upper flank of each long rod (CAD facet x = +2.6 to +4.0 from the rod's centre, z 3.6 to 5.0, y about -22 to -63), so that the rod is 8 mm wide and symmetrical, with a sloping shoulder on both sides of the narrow place, as in experiments/LO+4/cad/out/preview/frame.png. The facet is lost after _planes_faces in tools/cadfig.py, in the drawing stage: correct it there or work round it in make_figs.py, regenerate every figure of the card with make_figs.py, and compare each visible long rod with frame.png."
+ ],
+ "non_blocking": [
+  "content/LO+4/illustrations/science.svg (page 6): the piece of rod marked 10 ends in a cut without a break line; a break line would show that it is part of the frame."
+ ],
+ "judged_hash": "cdeb4e1492b8cd0d1a7f76ee73cf4d1474a3750ceadf0d6161ee707b8dd1e37b",
+ "pages_viewed": [
+  "dist/preview/LO+4/page-1.png",
+  "dist/preview/LO+4/page-2.png",
+  "dist/preview/LO+4/page-3.png",
+  "dist/preview/LO+4/page-4.png",
+  "dist/preview/LO+4/page-5.png",
+  "dist/preview/LO+4/page-6.png"
+ ],
+ "confidence": "high"
+}

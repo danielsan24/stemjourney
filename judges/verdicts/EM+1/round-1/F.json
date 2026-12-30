@@ -1,0 +1,142 @@
+{
+ "judge": "F",
+ "item": "EM+1",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+1/page-1.png, dist/preview/EM+1/page-2.png, dist/preview/EM+1/page-3.png, dist/preview/EM+1/page-4.png, dist/preview/EM+1/page-5.png, dist/preview/EM+1/page-6.png.",
+  "F1: No flame in preparation or session (story.md, all pages).",
+  "F2: No mains in the experiment; page 2: printing is a grown-up job before the day, 'A new part is printed before the next session, never during it'; page 3: table away from the printer.",
+  "F3: No heat step; the hot nozzle and bed are named only for the adult who seals the wand alone (page 2).",
+  "F4: No chemicals used; nothing eaten or drunk.",
+  "F5: No laser or other light source.",
+  "F6: No mirror.",
+  "F7: Nothing that can grow.",
+  "F8: No balloons; band 9-12 only.",
+  "F9: Page 2: grown-up job, ventilated room, children away from the running printer; ordinary PLA, no LW-PLA; strings and sharp lip cleared by the adult before the session.",
+  "F10: One magnet, 25 mm across x 5 mm, sealed in the wand (120 x 32 x 10.5 mm, spec section 6). Page 3: no other magnet out, nobody opens the wand; page 2: the adult alone seals a new wand, children never handle the loose magnet. em_plus_1.py: 2 mm drawer floor plus 1 mm skin between magnet and clip.",
+  "F11: No batteries.",
+  "F12: No pressure, gas or syringe.",
+  "F13: Stand 102 x 122 x 46 mm. Clip at least 30 mm and always tied, tape flag holds the string; second clip is handled by the adult only (pages 3 and 6). Cracks checked before every session, broken bits binned, stop rule, under-3 line.",
+  "F14: Scissors are adult-only (page 1) and put away before the session (page 3); string and sheets cut the day before; the adult does the taping in steps 1 and 8.",
+  "F15: Nothing launched or spinning. Tip-over controlled: both feet taped as step 1 before the wand goes in, plus a hand on the foot in step 5; assembly_checks.json gives 0.17-0.21 N untaped tipping force. Wand held behind a ridge.",
+  "F16: No water used.",
+  "F17: Pages 2-3: hazards (magnet, pinch, implants, small parts, tipping, hot nozzle, cracks), 'You do', 'The child does', children under 3, clean-up and disposal all present.",
+  "F18: No printed part touches food or the mouth.",
+  "F19: All items could be checked from story.md, the six pages, spec.md (section 8 is the BOM; no bom.md exists), CAD source and JSON, print_notes.md.",
+  "Pages 4 and 5 each repeat at the top: adult stays, 10 cm distance, no finger between wand and steel, never open the wand, stop on a crack or a loose clip.",
+  "The design has not been made or bench-tested (print_notes.md 'Needs a human'); forces quoted are model estimates."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+1/story.md, page 3 'Before every session': add the stand's base to the crack check (drawer, columns, base and feet), as spec.md section 9 and the 'Stop if' line already have it.",
+  "content/EM+1/story.md, page 3 'Clean-up': the string goes in the bin but the clips are kept; say that the grown-up takes the clip off the string, and ties it on again before the next session, so no loose clip reaches the child."
+ ],
+ "judged_hash": "f68980e04058f6ca84f4378cefaf7efec9891b0f96a4fd31871ce415bf0d23ab",
+ "pages_viewed": [
+  "dist/preview/EM+1/page-1.png",
+  "dist/preview/EM+1/page-2.png",
+  "dist/preview/EM+1/page-3.png",
+  "dist/preview/EM+1/page-4.png",
+  "dist/preview/EM+1/page-5.png",
+  "dist/preview/EM+1/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS",
+   "note": "No flame in preparation or session (story.md, all pages)."
+  },
+  {
+   "item": "F2",
+   "result": "PASS",
+   "note": "No mains in the experiment; page 2: printing is a grown-up job before the day, 'A new part is printed before the next session, never during it'; page 3: table away from the printer."
+  },
+  {
+   "item": "F3",
+   "result": "PASS",
+   "note": "No heat step; the hot nozzle and bed are named only for the adult who seals the wand alone (page 2)."
+  },
+  {
+   "item": "F4",
+   "result": "PASS",
+   "note": "No chemicals used; nothing eaten or drunk."
+  },
+  {
+   "item": "F5",
+   "result": "PASS",
+   "note": "No laser or other light source."
+  },
+  {
+   "item": "F6",
+   "result": "PASS",
+   "note": "No mirror."
+  },
+  {
+   "item": "F7",
+   "result": "PASS",
+   "note": "Nothing that can grow."
+  },
+  {
+   "item": "F8",
+   "result": "PASS",
+   "note": "No balloons; band 9-12 only."
+  },
+  {
+   "item": "F9",
+   "result": "PASS",
+   "note": "Page 2: grown-up job, ventilated room, children away from the running printer; ordinary PLA, no LW-PLA; strings and sharp lip cleared by the adult before the session."
+  },
+  {
+   "item": "F10",
+   "result": "PASS",
+   "note": "One magnet, 25 mm across x 5 mm, sealed in the wand (120 x 32 x 10.5 mm, spec section 6). Page 3: no other magnet out, nobody opens the wand; page 2: the adult alone seals a new wand, children never handle the loose magnet. em_plus_1.py: 2 mm drawer floor plus 1 mm skin between magnet and clip."
+  },
+  {
+   "item": "F11",
+   "result": "PASS",
+   "note": "No batteries."
+  },
+  {
+   "item": "F12",
+   "result": "PASS",
+   "note": "No pressure, gas or syringe."
+  },
+  {
+   "item": "F13",
+   "result": "PASS",
+   "note": "Stand 102 x 122 x 46 mm. Clip at least 30 mm and always tied, tape flag holds the string; second clip is handled by the adult only (pages 3 and 6). Cracks checked before every session, broken bits binned, stop rule, under-3 line."
+  },
+  {
+   "item": "F14",
+   "result": "PASS",
+   "note": "Scissors are adult-only (page 1) and put away before the session (page 3); string and sheets cut the day before; the adult does the taping in steps 1 and 8."
+  },
+  {
+   "item": "F15",
+   "result": "PASS",
+   "note": "Nothing launched or spinning. Tip-over controlled: both feet taped as step 1 before the wand goes in, plus a hand on the foot in step 5; assembly_checks.json gives 0.17-0.21 N untaped tipping force. Wand held behind a ridge."
+  },
+  {
+   "item": "F16",
+   "result": "PASS",
+   "note": "No water used."
+  },
+  {
+   "item": "F17",
+   "result": "PASS",
+   "note": "Pages 2-3: hazards (magnet, pinch, implants, small parts, tipping, hot nozzle, cracks), 'You do', 'The child does', children under 3, clean-up and disposal all present."
+  },
+  {
+   "item": "F18",
+   "result": "PASS",
+   "note": "No printed part touches food or the mouth."
+  },
+  {
+   "item": "F19",
+   "result": "PASS",
+   "note": "All items could be checked from story.md, the six pages, spec.md (section 8 is the BOM; no bom.md exists), CAD source and JSON, print_notes.md."
+  }
+ ]
+}

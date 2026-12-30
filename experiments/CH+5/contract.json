@@ -1,0 +1,812 @@
+{
+ "item": "CH+5",
+ "title": "The Crystal Garden Tray",
+ "station": null,
+ "concept": "A salt stirred into water is spread out too finely to see. When the water dries away, it comes back as crystals, and each kind of salt builds its own shape.",
+ "variable": "what is dissolved: kitchen salt, Epsom salt or baking soda. The wells, the 5 ml in each, the place and the time are the same",
+ "explorers_question": "Three waters, all clear. What is left in each well when the water has dried away?",
+ "answer": {
+  "statement": "Crystals, with a shape of their own in each well: small cubes from kitchen salt, long needles from Epsom salt, a fine white crust from baking soda.",
+  "tokens": [
+   "(?i)\\b(salt|well S)[^.]{0,40}\\bcubes?\\b",
+   "(?i)\\b(Epsom|well E)[^.]{0,40}\\bneedles?\\b",
+   "(?i)\\b(baking soda|well B)[^.]{0,40}\\bcrust\\b",
+   "(?i)\\beach (salt|well) (has|grows|makes|builds) its own shape\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\btoo (small|fine(ly)?) to see\\b",
+   "(?i)\\bnot enough water\\b",
+   "(?i)\\b(same|repeating) pattern\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the empty tray; pots, spoon and syringe; wells filled with clear water; empty boxes to draw in; a '?' in a well. Never a crystal, a cube, a needle or a crust. The cover shows the tray with clear water. The Grown-up check names no shape either"
+ },
+ "guesses": [
+  {
+   "guess": "They all look the same. White is white.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)They[\\s*]+all[\\s*]+look[\\s*]+the[\\s*]+same\\.[\\s*]+White[\\s*]+is[\\s*]+white\\."
+  },
+  {
+   "guess": "Every well looks different.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)Every[\\s*]+well[\\s*]+looks[\\s*]+different\\."
+  },
+  {
+   "guess": "Nothing. The salt is gone for good.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)Nothing\\.[\\s*]+The[\\s*]+salt[\\s*]+is[\\s*]+gone[\\s*]+for[\\s*]+good\\."
+  }
+ ],
+ "parts": [
+  {
+   "id": "tray",
+   "name": "tray",
+   "qty": 1,
+   "role": "three wells S, E and B, a 10 mm scale bar in front of each, a rim that catches drips",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "kitchen salt, nothing but salt on the label (iodine is fine)",
+    "qty": "half a small spoon, about 3 g"
+   },
+   {
+    "item": "plain Epsom salt (magnesium sulfate), no scent or colour",
+    "qty": "1½ small spoons, about 7 g"
+   },
+   {
+    "item": "baking soda (sodium bicarbonate)",
+    "qty": "a quarter of a small spoon, about 1 g"
+   },
+   {
+    "item": "small spoon that holds about 5 ml",
+    "qty": "1"
+   },
+   {
+    "item": "warm tap water",
+    "qty": "30 ml, and some for rinsing"
+   },
+   {
+    "item": "10 ml syringe that never had a needle",
+    "qty": "1"
+   },
+   {
+    "item": "clean plastic yoghurt pots",
+    "qty": "3"
+   },
+   {
+    "item": "marker",
+    "qty": "1"
+   },
+   {
+    "item": "large plate with a flat middle at least 18 cm wide",
+    "qty": "1"
+   },
+   {
+    "item": "kitchen paper",
+    "qty": "a few sheets"
+   },
+   {
+    "item": "bowl",
+    "qty": "1"
+   },
+   {
+    "item": "pencil and paper",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "phone with a camera",
+    "why": "a photo every day, made bigger on the screen"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "homes_three_shapes_in_a_week_pct",
+   "what": "simulated homes in which all three wells show their own shape within a week",
+   "unit": "%",
+   "planned": 89,
+   "tolerance": 3,
+   "booklet_regex": "(?i)in about 9 of 10 homes",
+   "page": 2
+  },
+  {
+   "id": "scale_bar_mm",
+   "what": "length of the scale bar, outside to outside",
+   "unit": "mm",
+   "planned": 10,
+   "tolerance": 0,
+   "booklet_regex": "(?i)bar[^.]{0,30}is (\\d+) mm long",
+   "page": 5
+  },
+  {
+   "id": "fill_ml",
+   "what": "salt water in each well",
+   "unit": "ml",
+   "planned": 5,
+   "tolerance": 0,
+   "booklet_regex": "(?i)Pull (\\d+) ml",
+   "page": 5
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "Nothing to see after three days.",
+   "recovery": "The room may be damp or cool. The grown-up carries the plate, level and slowly, with both hands, to a drier, warmer room. Wait another week.",
+   "fix_regex": "(?i)to[\\s*]+a[\\s*]+drier,[\\s*]+warmer[\\s*]+room\\."
+  },
+  {
+   "symptom": "The salt well is still wet after a week.",
+   "recovery": "Salt water dries slowly. Wait another week. No cubes yet? Too damp! The grown-up carries the plate, level and slowly, with both hands, to a drier room.",
+   "fix_regex": "(?i)Salt[\\s*]+water[\\s*]+dries[\\s*]+slowly\\.[\\s*]+Wait[\\s*]+another[\\s*]+week\\."
+  },
+  {
+   "symptom": "The salt grew little branches or crumbs, not cubes.",
+   "recovery": "The salt has something added to keep it loose, or it dried very fast. That is a real result. Next time, use salt with nothing added.",
+   "fix_regex": "(?i)use[\\s*]+salt[\\s*]+with[\\s*]+nothing[\\s*]+added\\."
+  },
+  {
+   "symptom": "No needles in well E.",
+   "recovery": "Still wet: drop in two or three dry grains of Epsom salt, or the grown-up drops them from the tip of a dry spoon. Look again tomorrow. Already dry: the grown-up checks the warm tap water. Put 5 ml in well E with the clean syringe. Stir gently with the clean spoon handle until the crystals are gone. Wait again. The syringe never goes in a mouth.",
+   "fix_regex": "(?i)two[\\s*]+or[\\s*]+three[\\s*]+dry[\\s*]+grains[\\s*]+of[\\s*]+Epsom[\\s*]+salt"
+  },
+  {
+   "symptom": "The needles turned white, like chalk.",
+   "recovery": "The air is very dry. Epsom crystals hold water inside them, and some of it has gone. The shape is still there.",
+   "fix_regex": "(?i)The[\\s*]+shape[\\s*]+is[\\s*]+still[\\s*]+there\\."
+  },
+  {
+   "symptom": "A white crust climbs up the wall of a well.",
+   "recovery": "That is normal. Salt water creeps up and dries there. The rim of the tray catches it. Leave it until the end.",
+   "fix_regex": "(?i)The[\\s*]+rim[\\s*]+of[\\s*]+the[\\s*]+tray[\\s*]+catches[\\s*]+it\\."
+  },
+  {
+   "symptom": "The water does not cover the floor of the well.",
+   "recovery": "Push it gently to the edge with the clean, dry handle of the spoon.",
+   "fix_regex": "(?i)with[\\s*]+the[\\s*]+clean,[\\s*]+dry[\\s*]+handle[\\s*]+of[\\s*]+the[\\s*]+spoon\\."
+  },
+  {
+   "symptom": "Water on the tray floor.",
+   "recovery": "The grown-up dries it with kitchen paper. Look again tomorrow. Wet there again: the tray leaks.",
+   "fix_regex": "(?i)The[\\s*]+grown-up[\\s*]+dries[\\s*]+it[\\s*]+with[\\s*]+kitchen[\\s*]+paper\\."
+  },
+  {
+   "symptom": "The tray floor is wet again, or the paper under the tray is wet.",
+   "recovery": "The tray leaks. Stop. The grown-up pours the wells away and wipes the plate dry. A new tray is printed before the next session.",
+   "fix_regex": "(?i)The[\\s*]+grown-up[\\s*]+pours[\\s*]+the[\\s*]+wells[\\s*]+away"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: kitchen salt whose label names nothing but salt (iodine is fine); plain Epsom salt (magnesium sulfate) with no scent or colour; baking soda (sodium bicarbonate); a small spoon that holds about 5 ml; warm tap water; a clean 10 ml syringe that never had a needle; 3 clean plastic yoghurt pots; a marker; a large plate with a flat middle at least 18 cm wide, so that the whole tray stands flat; kitchen paper; a bowl; a pencil and paper.",
+   "regex": "(?i)Needed:[\\s*]+kitchen[\\s*]+salt[\\s*]+whose[\\s*]+label[\\s*]+names[\\s*]+nothing[\\s*]+but[\\s*]+salt[\\s*]+\\(iodine[\\s*]+is[\\s*]+fine\\);[\\s*]+plain[\\s*]+Epsom[\\s*]+salt[\\s*]+\\(magnesium[\\s*]+sulfate\\)[\\s*]+with[\\s*]+no[\\s*]+scent[\\s*]+or[\\s*]+colour;[\\s*]+baking[\\s*]+soda[\\s*]+\\(sodium[\\s*]+bicarbonate\\);[\\s*]+a[\\s*]+small[\\s*]+spoon[\\s*]+that[\\s*]+holds[\\s*]+about[\\s*]+5[\\s*]+ml;[\\s*]+warm[\\s*]+tap[\\s*]+water;[\\s*]+a[\\s*]+clean[\\s*]+10[\\s*]+ml[\\s*]+syringe[\\s*]+that[\\s*]+never[\\s*]+had[\\s*]+a[\\s*]+needle;[\\s*]+3[\\s*]+clean[\\s*]+plastic[\\s*]+yoghurt[\\s*]+pots;[\\s*]+a[\\s*]+marker;[\\s*]+a[\\s*]+large[\\s*]+plate[\\s*]+with[\\s*]+a[\\s*]+flat[\\s*]+middle[\\s*]+at[\\s*]+least[\\s*]+18[\\s*]+cm[\\s*]+wide,[\\s*]+so[\\s*]+that[\\s*]+the[\\s*]+whole[\\s*]+tray[\\s*]+stands[\\s*]+flat;[\\s*]+kitchen[\\s*]+paper;[\\s*]+a[\\s*]+bowl;[\\s*]+a[\\s*]+pencil[\\s*]+and[\\s*]+paper\\.",
+   "why": "B, F4"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a phone with a camera, to take a photo every day and make it bigger.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+phone[\\s*]+with[\\s*]+a[\\s*]+camera,[\\s*]+to[\\s*]+take[\\s*]+a[\\s*]+photo[\\s*]+every[\\s*]+day[\\s*]+and[\\s*]+make[\\s*]+it[\\s*]+bigger\\.",
+   "why": "B"
+  },
+  {
+   "id": "week",
+   "page": 1,
+   "text": "It takes 30 minutes today, then 2 minutes a day for a week.",
+   "regex": "(?i)It[\\s*]+takes[\\s*]+30[\\s*]+minutes[\\s*]+today,[\\s*]+then[\\s*]+2[\\s*]+minutes[\\s*]+a[\\s*]+day[\\s*]+for[\\s*]+a[\\s*]+week\\.",
+   "why": "N: time"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download CH-plus-5-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (one plate).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+CH-plus-5-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(one[\\s*]+plate\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA in a dark colour, so the white crystals show. Start from your slicer's standard 0.20 mm profile, then set 3 wall loops, 6 top and 6 bottom shell layers: that makes the wells hold water. No supports, no brim. Leave the tray as it lies on the plate.",
+   "regex": "(?i)Ordinary[\\s*]+PLA[\\s*]+in[\\s*]+a[\\s*]+dark[\\s*]+colour,[\\s*]+so[\\s*]+the[\\s*]+white[\\s*]+crystals[\\s*]+show\\.[\\s*]+Start[\\s*]+from[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+then[\\s*]+set[\\s*]+3[\\s*]+wall[\\s*]+loops,[\\s*]+6[\\s*]+top[\\s*]+and[\\s*]+6[\\s*]+bottom[\\s*]+shell[\\s*]+layers:[\\s*]+that[\\s*]+makes[\\s*]+the[\\s*]+wells[\\s*]+hold[\\s*]+water\\.[\\s*]+No[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+tray[\\s*]+as[\\s*]+it[\\s*]+lies[\\s*]+on[\\s*]+the[\\s*]+plate\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the print: pull off strings and any sharp first-layer lip by hand. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "leak_test",
+   "page": 2,
+   "text": "Leak test, right after printing: stand the tray on dry kitchen paper, put 10 ml of tap water in each well and leave it overnight, out of reach. In the morning the paper and the floor of the tray round the wells must be dry. Wet? Do not use this tray.",
+   "regex": "(?i)Leak[\\s*]+test,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+dry[\\s*]+kitchen[\\s*]+paper,[\\s*]+put[\\s*]+10[\\s*]+ml[\\s*]+of[\\s*]+tap[\\s*]+water[\\s*]+in[\\s*]+each[\\s*]+well[\\s*]+and[\\s*]+leave[\\s*]+it[\\s*]+overnight,[\\s*]+out[\\s*]+of[\\s*]+reach\\.[\\s*]+In[\\s*]+the[\\s*]+morning[\\s*]+the[\\s*]+paper[\\s*]+and[\\s*]+the[\\s*]+floor[\\s*]+of[\\s*]+the[\\s*]+tray[\\s*]+round[\\s*]+the[\\s*]+wells[\\s*]+must[\\s*]+be[\\s*]+dry\\.[\\s*]+Wet\\?[\\s*]+Do[\\s*]+not[\\s*]+use[\\s*]+this[\\s*]+tray\\.",
+   "why": "K: a print can leak"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new tray is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+tray[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "check_salt",
+   "page": 2,
+   "text": "The day before, read the salt label. Does it name an anti-caking agent, such as E535, E536 or E538? Then buy another salt: that one can spoil the shapes.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+read[\\s*]+the[\\s*]+salt[\\s*]+label\\.[\\s*]+Does[\\s*]+it[\\s*]+name[\\s*]+an[\\s*]+anti-caking[\\s*]+agent,[\\s*]+such[\\s*]+as[\\s*]+E535,[\\s*]+E536[\\s*]+or[\\s*]+E538\\?[\\s*]+Then[\\s*]+buy[\\s*]+another[\\s*]+salt:[\\s*]+that[\\s*]+one[\\s*]+can[\\s*]+spoil[\\s*]+the[\\s*]+shapes\\.",
+   "why": "K"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): the first crystals show after about 2 days, and in about 9 of 10 homes all three wells show their own shape within a week. The salt well often needs the whole week to dry. In a damp room it can take two weeks or more.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+the[\\s*]+first[\\s*]+crystals[\\s*]+show[\\s*]+after[\\s*]+about[\\s*]+2[\\s*]+days,[\\s*]+and[\\s*]+in[\\s*]+about[\\s*]+9[\\s*]+of[\\s*]+10[\\s*]+homes[\\s*]+all[\\s*]+three[\\s*]+wells[\\s*]+show[\\s*]+their[\\s*]+own[\\s*]+shape[\\s*]+within[\\s*]+a[\\s*]+week\\.[\\s*]+The[\\s*]+salt[\\s*]+well[\\s*]+often[\\s*]+needs[\\s*]+the[\\s*]+whole[\\s*]+week[\\s*]+to[\\s*]+dry\\.[\\s*]+In[\\s*]+a[\\s*]+damp[\\s*]+room[\\s*]+it[\\s*]+can[\\s*]+take[\\s*]+two[\\s*]+weeks[\\s*]+or[\\s*]+more\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "not_yet_grown",
+   "page": 2,
+   "text": "Nobody has yet grown crystals in this tray: the days are worked out, the shapes are assumed.",
+   "regex": "(?i)Nobody[\\s*]+has[\\s*]+yet[\\s*]+grown[\\s*]+crystals[\\s*]+in[\\s*]+this[\\s*]+tray:[\\s*]+the[\\s*]+days[\\s*]+are[\\s*]+worked[\\s*]+out,[\\s*]+the[\\s*]+shapes[\\s*]+are[\\s*]+assumed\\.",
+   "why": "M: nothing measured"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Place for the week: a dry, warm room, on a steady, flat surface, out of reach of small children and pets. Not in the bathroom, not on a radiator, and not above or beside anything electrical.",
+   "regex": "(?i)Place[\\s*]+for[\\s*]+the[\\s*]+week:[\\s*]+a[\\s*]+dry,[\\s*]+warm[\\s*]+room,[\\s*]+on[\\s*]+a[\\s*]+steady,[\\s*]+flat[\\s*]+surface,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+small[\\s*]+children[\\s*]+and[\\s*]+pets\\.[\\s*]+Not[\\s*]+in[\\s*]+the[\\s*]+bathroom,[\\s*]+not[\\s*]+on[\\s*]+a[\\s*]+radiator,[\\s*]+and[\\s*]+not[\\s*]+above[\\s*]+or[\\s*]+beside[\\s*]+anything[\\s*]+electrical\\.",
+   "why": "K, F16"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: write S, E and B on the three pots. Put kitchen paper on the plate and the tray on the paper. Fill the bowl one third full with clean tap water, for rinsing.",
+   "regex": "(?i)Set-up:[\\s*]+write[\\s*]+S,[\\s*]+E[\\s*]+and[\\s*]+B[\\s*]+on[\\s*]+the[\\s*]+three[\\s*]+pots\\.[\\s*]+Put[\\s*]+kitchen[\\s*]+paper[\\s*]+on[\\s*]+the[\\s*]+plate[\\s*]+and[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+the[\\s*]+paper\\.[\\s*]+Fill[\\s*]+the[\\s*]+bowl[\\s*]+one[\\s*]+third[\\s*]+full[\\s*]+with[\\s*]+clean[\\s*]+tap[\\s*]+water,[\\s*]+for[\\s*]+rinsing\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session, and for every daily look.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session,[\\s*]+and[\\s*]+for[\\s*]+every[\\s*]+daily[\\s*]+look\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 2,
+   "text": "You do: print, test for leaks, read the labels, run the warm water, carry the plate, empty the pots and clean up. The child does: spoons, stirs, guesses, fills the wells, looks and draws.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+test[\\s*]+for[\\s*]+leaks,[\\s*]+read[\\s*]+the[\\s*]+labels,[\\s*]+run[\\s*]+the[\\s*]+warm[\\s*]+water,[\\s*]+carry[\\s*]+the[\\s*]+plate,[\\s*]+empty[\\s*]+the[\\s*]+pots[\\s*]+and[\\s*]+clean[\\s*]+up\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+spoons,[\\s*]+stirs,[\\s*]+guesses,[\\s*]+fills[\\s*]+the[\\s*]+wells,[\\s*]+looks[\\s*]+and[\\s*]+draws\\.",
+   "why": "F17"
+  },
+  {
+   "id": "only_three",
+   "page": 2,
+   "text": "Use only kitchen salt, Epsom salt and baking soda, in the small amounts on this card, one in each pot. Add nothing else, no bath salts and no cleaning product.",
+   "regex": "(?i)Use[\\s*]+only[\\s*]+kitchen[\\s*]+salt,[\\s*]+Epsom[\\s*]+salt[\\s*]+and[\\s*]+baking[\\s*]+soda,[\\s*]+in[\\s*]+the[\\s*]+small[\\s*]+amounts[\\s*]+on[\\s*]+this[\\s*]+card,[\\s*]+one[\\s*]+in[\\s*]+each[\\s*]+pot\\.[\\s*]+Add[\\s*]+nothing[\\s*]+else,[\\s*]+no[\\s*]+bath[\\s*]+salts[\\s*]+and[\\s*]+no[\\s*]+cleaning[\\s*]+product\\.",
+   "why": "F4"
+  },
+  {
+   "id": "no_taste",
+   "page": 3,
+   "text": "Nobody tastes or drinks anything, crystals included: a lot of salt or Epsom salt can make a child ill. The tray, the pots and the syringe are never used for food, drink or medicine afterwards.",
+   "regex": "(?i)Nobody[\\s*]+tastes[\\s*]+or[\\s*]+drinks[\\s*]+anything,[\\s*]+crystals[\\s*]+included:[\\s*]+a[\\s*]+lot[\\s*]+of[\\s*]+salt[\\s*]+or[\\s*]+Epsom[\\s*]+salt[\\s*]+can[\\s*]+make[\\s*]+a[\\s*]+child[\\s*]+ill\\.[\\s*]+The[\\s*]+tray,[\\s*]+the[\\s*]+pots[\\s*]+and[\\s*]+the[\\s*]+syringe[\\s*]+are[\\s*]+never[\\s*]+used[\\s*]+for[\\s*]+food,[\\s*]+drink[\\s*]+or[\\s*]+medicine[\\s*]+afterwards\\.",
+   "why": "F4, F18"
+  },
+  {
+   "id": "swallowed",
+   "page": 3,
+   "text": "Swallowed more than a taste? Call a doctor or poison centre at once.",
+   "regex": "(?i)Swallowed[\\s*]+more[\\s*]+than[\\s*]+a[\\s*]+taste\\?[\\s*]+Call[\\s*]+a[\\s*]+doctor[\\s*]+or[\\s*]+poison[\\s*]+centre[\\s*]+at[\\s*]+once\\.",
+   "why": "F4"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "text": "Keep salty fingers away from eyes, and cover cuts: salt stings. Salt water in an eye? Rinse it with clean, lukewarm tap water.",
+   "regex": "(?i)Keep[\\s*]+salty[\\s*]+fingers[\\s*]+away[\\s*]+from[\\s*]+eyes,[\\s*]+and[\\s*]+cover[\\s*]+cuts:[\\s*]+salt[\\s*]+stings\\.[\\s*]+Salt[\\s*]+water[\\s*]+in[\\s*]+an[\\s*]+eye\\?[\\s*]+Rinse[\\s*]+it[\\s*]+with[\\s*]+clean,[\\s*]+lukewarm[\\s*]+tap[\\s*]+water\\.",
+   "why": "F"
+  },
+  {
+   "id": "syringe",
+   "page": 3,
+   "text": "The syringe never had a needle. It never goes in a mouth. Point it down into the pot or the well, never at anyone, and push slowly.",
+   "regex": "(?i)The[\\s*]+syringe[\\s*]+never[\\s*]+had[\\s*]+a[\\s*]+needle\\.[\\s*]+It[\\s*]+never[\\s*]+goes[\\s*]+in[\\s*]+a[\\s*]+mouth\\.[\\s*]+Point[\\s*]+it[\\s*]+down[\\s*]+into[\\s*]+the[\\s*]+pot[\\s*]+or[\\s*]+the[\\s*]+well,[\\s*]+never[\\s*]+at[\\s*]+anyone,[\\s*]+and[\\s*]+push[\\s*]+slowly\\.",
+   "why": "F: 7.3 syringes"
+  },
+  {
+   "id": "tip_cap",
+   "page": 3,
+   "text": "Did it come with a small tip cap? Put the cap in the bin before the session.",
+   "regex": "(?i)Did[\\s*]+it[\\s*]+come[\\s*]+with[\\s*]+a[\\s*]+small[\\s*]+tip[\\s*]+cap\\?[\\s*]+Put[\\s*]+the[\\s*]+cap[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+before[\\s*]+the[\\s*]+session\\.",
+   "why": "F13: small part"
+  },
+  {
+   "id": "warm",
+   "page": 3,
+   "text": "Warm tap water only: no kettle, no pan, no microwave. You check it with your hand first. Do not speed up the drying with a hair dryer, an oven or a radiator.",
+   "regex": "(?i)Warm[\\s*]+tap[\\s*]+water[\\s*]+only:[\\s*]+no[\\s*]+kettle,[\\s*]+no[\\s*]+pan,[\\s*]+no[\\s*]+microwave\\.[\\s*]+You[\\s*]+check[\\s*]+it[\\s*]+with[\\s*]+your[\\s*]+hand[\\s*]+first\\.[\\s*]+Do[\\s*]+not[\\s*]+speed[\\s*]+up[\\s*]+the[\\s*]+drying[\\s*]+with[\\s*]+a[\\s*]+hair[\\s*]+dryer,[\\s*]+an[\\s*]+oven[\\s*]+or[\\s*]+a[\\s*]+radiator\\.",
+   "why": "F3"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "text": "Wipe up spills at once: wet floors are slippery. Carry the plate level and slowly, with both hands. Only you carry it.",
+   "regex": "(?i)Wipe[\\s*]+up[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+wet[\\s*]+floors[\\s*]+are[\\s*]+slippery\\.[\\s*]+Carry[\\s*]+the[\\s*]+plate[\\s*]+level[\\s*]+and[\\s*]+slowly,[\\s*]+with[\\s*]+both[\\s*]+hands\\.[\\s*]+Only[\\s*]+you[\\s*]+carry[\\s*]+it\\.",
+   "why": "F16"
+  },
+  {
+   "id": "crystals_small",
+   "page": 3,
+   "text": "The crystals are small and can be sharp: nobody picks them out of the wells. Look, do not touch.",
+   "regex": "(?i)The[\\s*]+crystals[\\s*]+are[\\s*]+small[\\s*]+and[\\s*]+can[\\s*]+be[\\s*]+sharp:[\\s*]+nobody[\\s*]+picks[\\s*]+them[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+wells\\.[\\s*]+Look,[\\s*]+do[\\s*]+not[\\s*]+touch\\.",
+   "why": "F13"
+  },
+  {
+   "id": "part_size",
+   "page": 2,
+   "text": "The tray is 160 mm long. There are no small printed parts.",
+   "regex": "(?i)The[\\s*]+tray[\\s*]+is[\\s*]+160[\\s*]+mm[\\s*]+long\\.[\\s*]+There[\\s*]+are[\\s*]+no[\\s*]+small[\\s*]+printed[\\s*]+parts\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the tray: the floor, the rim and the walls of the three wells. No cracks, no sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+tray:[\\s*]+the[\\s*]+floor,[\\s*]+the[\\s*]+rim[\\s*]+and[\\s*]+the[\\s*]+walls[\\s*]+of[\\s*]+the[\\s*]+three[\\s*]+wells\\.[\\s*]+No[\\s*]+cracks,[\\s*]+no[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "mould",
+   "page": 3,
+   "text": "Only salts and water are in the wells, so nothing should grow. Does something look fuzzy, like mould? Do not touch it. You slide the whole tray into a bag, close it and put it in the bin unopened.",
+   "regex": "(?i)Only[\\s*]+salts[\\s*]+and[\\s*]+water[\\s*]+are[\\s*]+in[\\s*]+the[\\s*]+wells,[\\s*]+so[\\s*]+nothing[\\s*]+should[\\s*]+grow\\.[\\s*]+Does[\\s*]+something[\\s*]+look[\\s*]+fuzzy,[\\s*]+like[\\s*]+mould\\?[\\s*]+Do[\\s*]+not[\\s*]+touch[\\s*]+it\\.[\\s*]+You[\\s*]+slide[\\s*]+the[\\s*]+whole[\\s*]+tray[\\s*]+into[\\s*]+a[\\s*]+bag,[\\s*]+close[\\s*]+it[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+unopened\\.",
+   "why": "F7"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the tray, its rim or the wall of a well cracks, if the paper under the tray gets wet, or if somebody tastes something. Then you pour the wells away and wipe the plate dry.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+tray,[\\s*]+its[\\s*]+rim[\\s*]+or[\\s*]+the[\\s*]+wall[\\s*]+of[\\s*]+a[\\s*]+well[\\s*]+cracks,[\\s*]+if[\\s*]+the[\\s*]+paper[\\s*]+under[\\s*]+the[\\s*]+tray[\\s*]+gets[\\s*]+wet,[\\s*]+or[\\s*]+if[\\s*]+somebody[\\s*]+tastes[\\s*]+something\\.[\\s*]+Then[\\s*]+you[\\s*]+pour[\\s*]+the[\\s*]+wells[\\s*]+away[\\s*]+and[\\s*]+wipe[\\s*]+the[\\s*]+plate[\\s*]+dry\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the packets, the pots, the syringe, the tray with its crystals and any broken bits out of reach, during the session and all week.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+packets,[\\s*]+the[\\s*]+pots,[\\s*]+the[\\s*]+syringe,[\\s*]+the[\\s*]+tray[\\s*]+with[\\s*]+its[\\s*]+crystals[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+the[\\s*]+session[\\s*]+and[\\s*]+all[\\s*]+week\\.",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up today: pour what is left in the pots and the bowl down the sink straight away and rinse it with plenty of water. The pots go in the recycling. Wash the spoon and the bowl before they are used for food again. Then everybody washes hands with soap.",
+   "regex": "(?i)Clean-up[\\s*]+today:[\\s*]+pour[\\s*]+what[\\s*]+is[\\s*]+left[\\s*]+in[\\s*]+the[\\s*]+pots[\\s*]+and[\\s*]+the[\\s*]+bowl[\\s*]+down[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away[\\s*]+and[\\s*]+rinse[\\s*]+it[\\s*]+with[\\s*]+plenty[\\s*]+of[\\s*]+water\\.[\\s*]+The[\\s*]+pots[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+recycling\\.[\\s*]+Wash[\\s*]+the[\\s*]+spoon[\\s*]+and[\\s*]+the[\\s*]+bowl[\\s*]+before[\\s*]+they[\\s*]+are[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+again\\.[\\s*]+Then[\\s*]+everybody[\\s*]+washes[\\s*]+hands[\\s*]+with[\\s*]+soap\\.",
+   "why": "F16, F17"
+  },
+  {
+   "id": "clean_up_end",
+   "page": 3,
+   "text": "Clean-up after the week: you put the tray in warm tap water until the crystals are gone, pour the water down the sink, and dry the tray. Wash the plate and the spoon before they are used for food again.",
+   "regex": "(?i)Clean-up[\\s*]+after[\\s*]+the[\\s*]+week:[\\s*]+you[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+in[\\s*]+warm[\\s*]+tap[\\s*]+water[\\s*]+until[\\s*]+the[\\s*]+crystals[\\s*]+are[\\s*]+gone,[\\s*]+pour[\\s*]+the[\\s*]+water[\\s*]+down[\\s*]+the[\\s*]+sink,[\\s*]+and[\\s*]+dry[\\s*]+the[\\s*]+tray\\.[\\s*]+Wash[\\s*]+the[\\s*]+plate[\\s*]+and[\\s*]+the[\\s*]+spoon[\\s*]+before[\\s*]+they[\\s*]+are[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+again\\.",
+   "why": "F17: no loose crystals to handle"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the packets, the syringe and the dry tray out of reach of children under 3.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+packets,[\\s*]+the[\\s*]+syringe[\\s*]+and[\\s*]+the[\\s*]+dry[\\s*]+tray[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Where did the salt go when you stirred?\" \"What has changed since yesterday?\"",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"Where[\\s*]+did[\\s*]+the[\\s*]+salt[\\s*]+go[\\s*]+when[\\s*]+you[\\s*]+stirred\\?\"[\\s*]+\"What[\\s*]+has[\\s*]+changed[\\s*]+since[\\s*]+yesterday\\?\"",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: at the steps"
+  },
+  {
+   "id": "no_taste_step",
+   "page": 4,
+   "text": "Nobody tastes or drinks anything: a lot of salt or Epsom salt can make a child ill.",
+   "regex": "(?i)Nobody[\\s*]+tastes[\\s*]+or[\\s*]+drinks[\\s*]+anything:[\\s*]+a[\\s*]+lot[\\s*]+of[\\s*]+salt[\\s*]+or[\\s*]+Epsom[\\s*]+salt[\\s*]+can[\\s*]+make[\\s*]+a[\\s*]+child[\\s*]+ill\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "amounts",
+   "page": 4,
+   "text": "With a dry spoon, put half a level spoon of kitchen salt in pot S, one and a half level spoons of Epsom salt in pot E, and a quarter of a level spoon of baking soda in pot B.",
+   "regex": "(?i)With[\\s*]+a[\\s*]+dry[\\s*]+spoon,[\\s*]+put[\\s*]+half[\\s*]+a[\\s*]+level[\\s*]+spoon[\\s*]+of[\\s*]+kitchen[\\s*]+salt[\\s*]+in[\\s*]+pot[\\s*]+S,[\\s*]+one[\\s*]+and[\\s*]+a[\\s*]+half[\\s*]+level[\\s*]+spoons[\\s*]+of[\\s*]+Epsom[\\s*]+salt[\\s*]+in[\\s*]+pot[\\s*]+E,[\\s*]+and[\\s*]+a[\\s*]+quarter[\\s*]+of[\\s*]+a[\\s*]+level[\\s*]+spoon[\\s*]+of[\\s*]+baking[\\s*]+soda[\\s*]+in[\\s*]+pot[\\s*]+B\\.",
+   "why": "K, F4"
+  },
+  {
+   "id": "spoon_help",
+   "page": 4,
+   "text": "Tricky? The grown-up fills and levels the spoon, and you tip it in.",
+   "regex": "(?i)Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+fills[\\s*]+and[\\s*]+levels[\\s*]+the[\\s*]+spoon,[\\s*]+and[\\s*]+you[\\s*]+tip[\\s*]+it[\\s*]+in\\.",
+   "why": "R: adult help at the step"
+  },
+  {
+   "id": "water_10",
+   "page": 4,
+   "text": "Put 10 ml of warm tap water in each pot: one full syringe.",
+   "regex": "(?i)Put[\\s*]+10[\\s*]+ml[\\s*]+of[\\s*]+warm[\\s*]+tap[\\s*]+water[\\s*]+in[\\s*]+each[\\s*]+pot:[\\s*]+one[\\s*]+full[\\s*]+syringe\\.",
+   "why": "K"
+  },
+  {
+   "id": "warm_step",
+   "page": 4,
+   "text": "Warm tap water only. The grown-up checks it first.",
+   "regex": "(?i)Warm[\\s*]+tap[\\s*]+water[\\s*]+only\\.[\\s*]+The[\\s*]+grown-up[\\s*]+checks[\\s*]+it[\\s*]+first\\.",
+   "why": "F3: at the step"
+  },
+  {
+   "id": "water_help",
+   "page": 4,
+   "text": "Tricky? The grown-up holds the syringe, or pulls while you say stop.",
+   "regex": "(?i)Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+syringe,[\\s*]+or[\\s*]+pulls[\\s*]+while[\\s*]+you[\\s*]+say[\\s*]+stop\\.",
+   "why": "R: adult help at the step"
+  },
+  {
+   "id": "syringe_step",
+   "page": 4,
+   "text": "The syringe never goes in a mouth. Point it down into the pot or the well, never at anyone, and push slowly.",
+   "regex": "(?i)The[\\s*]+syringe[\\s*]+never[\\s*]+goes[\\s*]+in[\\s*]+a[\\s*]+mouth\\.[\\s*]+Point[\\s*]+it[\\s*]+down[\\s*]+into[\\s*]+the[\\s*]+pot[\\s*]+or[\\s*]+the[\\s*]+well,[\\s*]+never[\\s*]+at[\\s*]+anyone,[\\s*]+and[\\s*]+push[\\s*]+slowly\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "stir",
+   "page": 4,
+   "text": "Stir each pot for one minute, until the water is clear. Rinse and dry the spoon before the next pot. A little baking soda may stay at the bottom: that is fine.",
+   "regex": "(?i)Stir[\\s*]+each[\\s*]+pot[\\s*]+for[\\s*]+one[\\s*]+minute,[\\s*]+until[\\s*]+the[\\s*]+water[\\s*]+is[\\s*]+clear\\.[\\s*]+Rinse[\\s*]+and[\\s*]+dry[\\s*]+the[\\s*]+spoon[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+pot\\.[\\s*]+A[\\s*]+little[\\s*]+baking[\\s*]+soda[\\s*]+may[\\s*]+stay[\\s*]+at[\\s*]+the[\\s*]+bottom:[\\s*]+that[\\s*]+is[\\s*]+fine\\.",
+   "why": "K"
+  },
+  {
+   "id": "grains_left",
+   "page": 4,
+   "text": "Some grains still left? That is fine: use only the clear water above them.",
+   "regex": "(?i)Some[\\s*]+grains[\\s*]+still[\\s*]+left\\?[\\s*]+That[\\s*]+is[\\s*]+fine:[\\s*]+use[\\s*]+only[\\s*]+the[\\s*]+clear[\\s*]+water[\\s*]+above[\\s*]+them\\.",
+   "why": "K: the end of the check"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "fill_5",
+   "page": 5,
+   "text": "Tilt pot S. Pull 5 ml of clear water into the syringe, and push it slowly into well S.",
+   "regex": "(?i)Tilt[\\s*]+pot[\\s*]+S\\.[\\s*]+Pull[\\s*]+5[\\s*]+ml[\\s*]+of[\\s*]+clear[\\s*]+water[\\s*]+into[\\s*]+the[\\s*]+syringe,[\\s*]+and[\\s*]+push[\\s*]+it[\\s*]+slowly[\\s*]+into[\\s*]+well[\\s*]+S\\.",
+   "why": "K"
+  },
+  {
+   "id": "syringe_fill_step",
+   "page": 5,
+   "text": "The syringe never goes in a mouth. Point it down into the pot or the well, never at anyone, and push slowly.",
+   "regex": "(?i)The[\\s*]+syringe[\\s*]+never[\\s*]+goes[\\s*]+in[\\s*]+a[\\s*]+mouth\\.[\\s*]+Point[\\s*]+it[\\s*]+down[\\s*]+into[\\s*]+the[\\s*]+pot[\\s*]+or[\\s*]+the[\\s*]+well,[\\s*]+never[\\s*]+at[\\s*]+anyone,[\\s*]+and[\\s*]+push[\\s*]+slowly\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "rinse",
+   "page": 5,
+   "text": "Rinse the syringe two times in the bowl before the next pot. One salt must not get into the next well.",
+   "regex": "(?i)Rinse[\\s*]+the[\\s*]+syringe[\\s*]+two[\\s*]+times[\\s*]+in[\\s*]+the[\\s*]+bowl[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+pot\\.[\\s*]+One[\\s*]+salt[\\s*]+must[\\s*]+not[\\s*]+get[\\s*]+into[\\s*]+the[\\s*]+next[\\s*]+well\\.",
+   "why": "K"
+  },
+  {
+   "id": "fill_rest",
+   "page": 5,
+   "text": "Rinse the syringe (step 5). Then pot E into well E. Rinse again. Then pot B into well B.",
+   "regex": "(?i)Rinse[\\s*]+the[\\s*]+syringe[\\s*]+\\(step[\\s*]+5\\)\\.[\\s*]+Then[\\s*]+pot[\\s*]+E[\\s*]+into[\\s*]+well[\\s*]+E\\.[\\s*]+Rinse[\\s*]+again\\.[\\s*]+Then[\\s*]+pot[\\s*]+B[\\s*]+into[\\s*]+well[\\s*]+B\\.",
+   "why": "K: the syringe is rinsed between the pots"
+  },
+  {
+   "id": "spills_step",
+   "page": 5,
+   "text": "Wipe up spills at once: wet floors are slippery.",
+   "regex": "(?i)Wipe[\\s*]+up[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+wet[\\s*]+floors[\\s*]+are[\\s*]+slippery\\.",
+   "why": "F16: at the step"
+  },
+  {
+   "id": "carry_step",
+   "page": 5,
+   "text": "Only the grown-up carries the plate to its place, level and slowly, with both hands. It stays there, out of reach of small children and pets.",
+   "regex": "(?i)Only[\\s*]+the[\\s*]+grown-up[\\s*]+carries[\\s*]+the[\\s*]+plate[\\s*]+to[\\s*]+its[\\s*]+place,[\\s*]+level[\\s*]+and[\\s*]+slowly,[\\s*]+with[\\s*]+both[\\s*]+hands\\.[\\s*]+It[\\s*]+stays[\\s*]+there,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+small[\\s*]+children[\\s*]+and[\\s*]+pets\\.",
+   "why": "F16, F13: at the step"
+  },
+  {
+   "id": "hands_step",
+   "page": 5,
+   "text": "The grown-up pours what is left in the pots and the bowl down the sink. Everybody washes hands with soap.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+pours[\\s*]+what[\\s*]+is[\\s*]+left[\\s*]+in[\\s*]+the[\\s*]+pots[\\s*]+and[\\s*]+the[\\s*]+bowl[\\s*]+down[\\s*]+the[\\s*]+sink\\.[\\s*]+Everybody[\\s*]+washes[\\s*]+hands[\\s*]+with[\\s*]+soap\\.",
+   "why": "F16: at the step"
+  },
+  {
+   "id": "look_rule",
+   "page": 5,
+   "text": "Look every day at the same time, with a grown-up. Look, do not touch, and do not shake the tray.",
+   "regex": "(?i)Look[\\s*]+every[\\s*]+day[\\s*]+at[\\s*]+the[\\s*]+same[\\s*]+time,[\\s*]+with[\\s*]+a[\\s*]+grown-up\\.[\\s*]+Look,[\\s*]+do[\\s*]+not[\\s*]+touch,[\\s*]+and[\\s*]+do[\\s*]+not[\\s*]+shake[\\s*]+the[\\s*]+tray\\.",
+   "why": "K, F13: at the step"
+  },
+  {
+   "id": "photo",
+   "page": 5,
+   "text": "Take a photo from straight above, or draw what you see. The bar in front of each well is 10 mm long.",
+   "regex": "(?i)Take[\\s*]+a[\\s*]+photo[\\s*]+from[\\s*]+straight[\\s*]+above,[\\s*]+or[\\s*]+draw[\\s*]+what[\\s*]+you[\\s*]+see\\.[\\s*]+The[\\s*]+bar[\\s*]+in[\\s*]+front[\\s*]+of[\\s*]+each[\\s*]+well[\\s*]+is[\\s*]+10[\\s*]+mm[\\s*]+long\\.",
+   "why": "K"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "no_pick_step",
+   "page": 6,
+   "text": "The crystals are small and can be sharp. Nobody picks them out of the wells. Nobody tastes them.",
+   "regex": "(?i)The[\\s*]+crystals[\\s*]+are[\\s*]+small[\\s*]+and[\\s*]+can[\\s*]+be[\\s*]+sharp\\.[\\s*]+Nobody[\\s*]+picks[\\s*]+them[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+wells\\.[\\s*]+Nobody[\\s*]+tastes[\\s*]+them\\.",
+   "why": "F13: at the result"
+  },
+  {
+   "id": "dry_e",
+   "page": 6,
+   "text": "Already dry: the grown-up checks the warm tap water. Put 5 ml in well E with the clean syringe. Stir gently with the clean spoon handle until the crystals are gone. Wait again. The syringe never goes in a mouth.",
+   "regex": "(?i)Already[\\s*]+dry:[\\s*]+the[\\s*]+grown-up[\\s*]+checks[\\s*]+the[\\s*]+warm[\\s*]+tap[\\s*]+water\\.[\\s*]+Put[\\s*]+5[\\s*]+ml[\\s*]+in[\\s*]+well[\\s*]+E[\\s*]+with[\\s*]+the[\\s*]+clean[\\s*]+syringe\\.[\\s*]+Stir[\\s*]+gently[\\s*]+with[\\s*]+the[\\s*]+clean[\\s*]+spoon[\\s*]+handle[\\s*]+until[\\s*]+the[\\s*]+crystals[\\s*]+are[\\s*]+gone\\.[\\s*]+Wait[\\s*]+again\\.[\\s*]+The[\\s*]+syringe[\\s*]+never[\\s*]+goes[\\s*]+in[\\s*]+a[\\s*]+mouth\\.",
+   "why": "K: well E dry without needles"
+  },
+  {
+   "id": "salt_damp",
+   "page": 6,
+   "text": "The grown-up carries the plate, level and slowly, with both hands, to a drier room.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+carries[\\s*]+the[\\s*]+plate,[\\s*]+level[\\s*]+and[\\s*]+slowly,[\\s*]+with[\\s*]+both[\\s*]+hands,[\\s*]+to[\\s*]+a[\\s*]+drier[\\s*]+room\\.",
+   "why": "K, F16: the plate is carried by the grown-up"
+  },
+  {
+   "id": "again_step",
+   "page": 6,
+   "text": "A grown-up stays with you. Put 5 ml of warm tap water in each well with the clean syringe. Stir gently with the clean handle of the spoon until the crystals are gone. Rinse and dry it before the next well. Wait a week again.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+with[\\s*]+you\\.[\\s*]+Put[\\s*]+5[\\s*]+ml[\\s*]+of[\\s*]+warm[\\s*]+tap[\\s*]+water[\\s*]+in[\\s*]+each[\\s*]+well[\\s*]+with[\\s*]+the[\\s*]+clean[\\s*]+syringe\\.[\\s*]+Stir[\\s*]+gently[\\s*]+with[\\s*]+the[\\s*]+clean[\\s*]+handle[\\s*]+of[\\s*]+the[\\s*]+spoon[\\s*]+until[\\s*]+the[\\s*]+crystals[\\s*]+are[\\s*]+gone\\.[\\s*]+Rinse[\\s*]+and[\\s*]+dry[\\s*]+it[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+well\\.[\\s*]+Wait[\\s*]+a[\\s*]+week[\\s*]+again\\.",
+   "why": "K: 9–12"
+  },
+  {
+   "id": "again_safe",
+   "page": 6,
+   "text": "The syringe never goes in a mouth, and nobody tastes the water. Wipe up spills at once and wash your hands.",
+   "regex": "(?i)The[\\s*]+syringe[\\s*]+never[\\s*]+goes[\\s*]+in[\\s*]+a[\\s*]+mouth,[\\s*]+and[\\s*]+nobody[\\s*]+tastes[\\s*]+the[\\s*]+water\\.[\\s*]+Wipe[\\s*]+up[\\s*]+spills[\\s*]+at[\\s*]+once[\\s*]+and[\\s*]+wash[\\s*]+your[\\s*]+hands\\.",
+   "why": "F: 9–12 step"
+  },
+  {
+   "id": "clean_up_step",
+   "page": 6,
+   "text": "All done? The grown-up puts the tray in warm tap water until the crystals are gone. Wash your hands.",
+   "regex": "(?i)All[\\s*]+done\\?[\\s*]+The[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+tray[\\s*]+in[\\s*]+warm[\\s*]+tap[\\s*]+water[\\s*]+until[\\s*]+the[\\s*]+crystals[\\s*]+are[\\s*]+gone\\.[\\s*]+Wash[\\s*]+your[\\s*]+hands\\.",
+   "why": "F17: at the end"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "well": [
+   "dish",
+   "cup",
+   "hole"
+  ],
+  "tray": [
+   "board"
+  ],
+  "small spoon": [
+   "teaspoon"
+  ],
+  "crust": [
+   "layer",
+   "film"
+  ],
+  "kitchen paper": [
+   "tissue",
+   "napkin"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+print:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "leak_test",
+   "when": "right after printing",
+   "regex": "(?i)Leak[\\s*]+test,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+dry[\\s*]+kitchen[\\s*]+paper,[\\s*]+put[\\s*]+10[\\s*]+ml[\\s*]+of[\\s*]+tap[\\s*]+water[\\s*]+in[\\s*]+each[\\s*]+well[\\s*]+and[\\s*]+leave[\\s*]+it[\\s*]+overnight,[\\s*]+out[\\s*]+of[\\s*]+reach\\.[\\s*]+In[\\s*]+the[\\s*]+morning[\\s*]+the[\\s*]+paper[\\s*]+and[\\s*]+the[\\s*]+floor[\\s*]+of[\\s*]+the[\\s*]+tray[\\s*]+round[\\s*]+the[\\s*]+wells[\\s*]+must[\\s*]+be[\\s*]+dry\\.[\\s*]+Wet\\?[\\s*]+Do[\\s*]+not[\\s*]+use[\\s*]+this[\\s*]+tray\\."
+  },
+  {
+   "id": "check_salt",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+read[\\s*]+the[\\s*]+salt[\\s*]+label\\.[\\s*]+Does[\\s*]+it[\\s*]+name[\\s*]+an[\\s*]+anti-caking[\\s*]+agent,[\\s*]+such[\\s*]+as[\\s*]+E535,[\\s*]+E536[\\s*]+or[\\s*]+E538\\?[\\s*]+Then[\\s*]+buy[\\s*]+another[\\s*]+salt:[\\s*]+that[\\s*]+one[\\s*]+can[\\s*]+spoil[\\s*]+the[\\s*]+shapes\\."
+  },
+  {
+   "id": "place",
+   "when": "the day before",
+   "regex": "(?i)Place[\\s*]+for[\\s*]+the[\\s*]+week:[\\s*]+a[\\s*]+dry,[\\s*]+warm[\\s*]+room,[\\s*]+on[\\s*]+a[\\s*]+steady,[\\s*]+flat[\\s*]+surface,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+small[\\s*]+children[\\s*]+and[\\s*]+pets\\.[\\s*]+Not[\\s*]+in[\\s*]+the[\\s*]+bathroom,[\\s*]+not[\\s*]+on[\\s*]+a[\\s*]+radiator,[\\s*]+and[\\s*]+not[\\s*]+above[\\s*]+or[\\s*]+beside[\\s*]+anything[\\s*]+electrical\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+write[\\s*]+S,[\\s*]+E[\\s*]+and[\\s*]+B[\\s*]+on[\\s*]+the[\\s*]+three[\\s*]+pots\\.[\\s*]+Put[\\s*]+kitchen[\\s*]+paper[\\s*]+on[\\s*]+the[\\s*]+plate[\\s*]+and[\\s*]+the[\\s*]+tray[\\s*]+on[\\s*]+the[\\s*]+paper\\.[\\s*]+Fill[\\s*]+the[\\s*]+bowl[\\s*]+one[\\s*]+third[\\s*]+full[\\s*]+with[\\s*]+clean[\\s*]+tap[\\s*]+water,[\\s*]+for[\\s*]+rinsing\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+tray:[\\s*]+the[\\s*]+floor,[\\s*]+the[\\s*]+rim[\\s*]+and[\\s*]+the[\\s*]+walls[\\s*]+of[\\s*]+the[\\s*]+three[\\s*]+wells\\.[\\s*]+No[\\s*]+cracks,[\\s*]+no[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean-up[\\s*]+today:[\\s*]+pour[\\s*]+what[\\s*]+is[\\s*]+left[\\s*]+in[\\s*]+the[\\s*]+pots[\\s*]+and[\\s*]+the[\\s*]+bowl[\\s*]+down[\\s*]+the[\\s*]+sink[\\s*]+straight[\\s*]+away[\\s*]+and[\\s*]+rinse[\\s*]+it[\\s*]+with[\\s*]+plenty[\\s*]+of[\\s*]+water\\.[\\s*]+The[\\s*]+pots[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+recycling\\.[\\s*]+Wash[\\s*]+the[\\s*]+spoon[\\s*]+and[\\s*]+the[\\s*]+bowl[\\s*]+before[\\s*]+they[\\s*]+are[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+again\\.[\\s*]+Then[\\s*]+everybody[\\s*]+washes[\\s*]+hands[\\s*]+with[\\s*]+soap\\."
+  },
+  {
+   "id": "clean_up_end",
+   "when": "clean-up",
+   "regex": "(?i)Clean-up[\\s*]+after[\\s*]+the[\\s*]+week:[\\s*]+you[\\s*]+put[\\s*]+the[\\s*]+tray[\\s*]+in[\\s*]+warm[\\s*]+tap[\\s*]+water[\\s*]+until[\\s*]+the[\\s*]+crystals[\\s*]+are[\\s*]+gone,[\\s*]+pour[\\s*]+the[\\s*]+water[\\s*]+down[\\s*]+the[\\s*]+sink,[\\s*]+and[\\s*]+dry[\\s*]+the[\\s*]+tray\\.[\\s*]+Wash[\\s*]+the[\\s*]+plate[\\s*]+and[\\s*]+the[\\s*]+spoon[\\s*]+before[\\s*]+they[\\s*]+are[\\s*]+used[\\s*]+for[\\s*]+food[\\s*]+again\\."
+  },
+  {
+   "id": "storage",
+   "when": "clean-up",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+packets,[\\s*]+the[\\s*]+syringe[\\s*]+and[\\s*]+the[\\s*]+dry[\\s*]+tray[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "spread_out",
+   "text": "When you stir salt into water, it does not go away. It spreads out into pieces far too small to see.",
+   "true_for": [
+    "all three pots"
+   ],
+   "false_for": [
+    "the bit of baking soda that stays at the bottom"
+   ]
+  },
+  {
+   "id": "comes_back",
+   "text": "The water dries away into the air, but the salt cannot. Soon there is not enough water to hold all of it, and it comes out as crystals.",
+   "true_for": [
+    "all three wells"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "own_shape",
+   "text": "In a crystal, the tiny pieces line up in the same pattern again and again. Each kind of salt has its own pattern, and so its own shape.",
+   "true_for": [
+    "kitchen salt",
+    "Epsom salt",
+    "baking soda"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "crust",
+   "text": "The crust of baking soda is made of crystals too. They are just very small.",
+   "true_for": [
+    "baking soda"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "again_912",
+   "text": "Dissolve the crystals and let them grow again. The size can change, because it depends on how many crystals start and how fast the water dries. The shape comes back, because it belongs to the salt.",
+   "true_for": [
+    "9–12 second growth, the same salts, nothing added"
+   ],
+   "false_for": [
+    "salt with an anti-caking agent"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 5, carrying",
+   "part": "plate with the filled tray",
+   "load_off_by": "grown-up only, level, both hands; the wells spill above a tilt of about 15 degrees",
+   "hands_away": "none: nothing heavy",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "first crystals after about 2 days",
+   "model_output": "middle home: salt 1.8, Epsom salt 2.0, baking soda 0.2 days",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "all three wells show their own shape within a week in about 9 of 10 homes",
+   "model_output": "homes_three_shapes_in_a_week_pct = 89; the shapes themselves are taken from classroom practice, not computed",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "the salt well often needs the whole week to dry",
+   "model_output": "middle home: salt well dry after 7.0 days",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "in a damp room two weeks or more",
+   "model_output": "at 65 to 80 % humidity only 23 % see all three shapes in a week",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 salt label",
+   "text": "no salt with an anti-caking agent",
+   "model_output": "with it, three shapes in 27 % of homes (assumed: 7 of 10 such wells grow branches)",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 stirring",
+   "text": "a little baking soda may stay at the bottom",
+   "model_output": "soda_left_in_pot_pct = 58",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9–12",
+   "text": "5 ml of water more fits into every well",
+   "model_output": "a well holds 12.5 ml to the brim; at most 5 + 5 ml",
+   "result": "ok"
+  }
+ ]
+}

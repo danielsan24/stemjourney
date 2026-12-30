@@ -1,0 +1,24 @@
+{
+ "judge": "K",
+ "item": "LO+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Inputs: spec.md, cad/ (lo_plus_4.py, parts.json, features.json, check_mesh.json, assembly_checks.json, print_notes.md), GUIDANCE.md sections 5.3 and 5.4, all 6 pages of dist/pdf-a4/LO+4.pdf. No expected.md exists. The existing build was judged, not rebuilt: no source, template or CAD file is newer than its output. The rest of JUDGES.md 'Cards' and pass-rule text was seen; no verdict, log or earlier account was opened.",
+  "Images viewed: experiments/LO+4/cad/out/preview/frame.png, bead_1.png, bead_5.png; pages 1 to 6 of dist/pdf-a4/LO+4.pdf rendered as PNG at 110 dpi.",
+  "K5.1 met. The effect is a count, not a measurement: the child reads 9, 19 or 10 from the beads at the bar. Page 5 gives the reading rule, reference states (This is 4, 5, 9), the worth of a 1-bead on each rod and the target ('Not 10? Show 9 again. Then try another guess'); page 6 states what A, B and C each show. No timing or measuring by eye is needed.",
+  "K5.2 met for the main experiment. Fits in lo_plus_4.py: groove 1.0 mm wider than the rod in total, roof gap 0.6 mm, narrow place 1.0 mm longer than a bead; with opening -0.15 and rod +0.15 there is still 0.7 / 0.3 / 0.7 mm. No bought object. At rest a bead has at least 4.2 mm of wide rod under it and its groove mouth is 3 mm narrower than the rod, so it stays on. I recomputed the stacking: with three 1-beads pulled back (62.6 mm way, 12 mm beads) the narrow place is free for the fourth. No separate adjuster, but the clearance covers the stated variation and the fit is cleaned and tested on page 2.",
+  "K5.2 recoveries, all with a visible sign and an action: will not go on, sticks or scrapes, cracks or missing (page 4); slides by itself, not sure which beads count, 19 not 10, bead came off (page 6). The grown-up tests all 15 beads before the day, and single_parts holds a replacement (page 2).",
+  "K5.3 met. 25 or 40 min session, about 10 min cleaning and test fit before the day, 2 min clean-up, 1.6 h print on one plate. For 6-8 only 15 bead placements, 5 short handling steps and one guess.",
+  "No hidden skill in the build: the narrow place is shown enlarged in step 2 (page 4), the hands are described, and 'Tricky?' lets the grown-up place a bead. It would fail if the first-layer lip or a sagging groove roof used up the clearance; nothing has been printed (print_notes 'Needs a human'), but the test fit catches this before the session.",
+  "Not a 5: page 6 'Go further' for all ages starts at 9, a rod that page 5 already calls full, and says 'Add 3, one at a time. When the rod is full, swap!'. A child who swaps first and then adds 3 gets 13. The page has no sign or recovery for this; the answer 12 is only on page 3, with the grown-up, who is present. It is in the extension, not in the experiment, so polish and not a 3."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/LO+4/story.md, page 6, 'Go further', All ages: replace 'Add 3, one at a time. When the rod is full, swap!' with 'Add 3, one at a time. No room for the first one? Swap: that swap adds 1. Then add 2 more.'",
+  "content/LO+4/story.md, page 6, 'If it doesn't work': add 'You get 13, not 12? The swap from 9 to 10 already added 1. Add only 2 more.'",
+  "content/LO+4/story.md, page 2, 'Test the fit': add what to do when every bead sticks at the same spot: 'All beads stick at one spot? Clean the rod there. Still sticking? Print the frame again.' Today only a bead is named for reprinting."
+ ],
+ "judged_hash": "33488a86a5157294974b0737bec52c5a86d7aa3a73b3ee4ee0cc6842b39e941c",
+ "confidence": "med"
+}

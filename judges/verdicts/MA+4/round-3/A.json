@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MA+4",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check MA+4 run by this judge: assembly checks all passed; long_stick x6, cross_stick x3, deck x1 all ok=True, no problems. Independent trimesh read of cad/out/*.stl and *.3mf: all 6 files watertight, 1 body, same sizes (152x8x6, 88x8x6.83, 72x72x6.4 mm), inside 170 mm.",
+  "A5.1: editable source cad/ma_plus_4.py (sizes from model.py) plus STL and 3MF; cad/print_notes.md records orientation, 0.20 mm layer, stock infill, grams and hours per part, and says plainly that nothing has been printed.",
+  "Overhang: long_stick and deck have none above 45 deg. cross_stick has about 3.2 mm2 per stick above 45 deg (53.5 deg on the mesh faces, z 0.07-0.35 mm; about 56 deg at the edge by geometry), the 1.2 mm wide ring-mark floors beside the bed. print_notes.md 'Mesh checks' records it with the reason; the validator reports no overhang island. No bridges.",
+  "Walls: long stick 6.0 mm, cross stick p05 6.66 mm, deck 2.4 mm and 1.6 mm under the V grooves (asserted in assembly_checks), lip 2.4 mm: all >= 1.6 mm.",
+  "Caps: 54.4 g / 1.7 h by the volume model, 49.0 g / 1.72 h in release/slicer.json; under 72 g / 3.6 h, tier light, so no shrink-pass line is needed.",
+  "A5.2: notch fit is NOTCH_D = D_ROD + NOTCH_CLEAR (0.40, free class); at both parts 0.15 mm off, 0.10 mm play is left (asserted). Deck lip LIP_CLEAR 2.0 mm, a deliberate loose drop-on. Open notch and drop-on lip serve as the forgiving feature. No bought object enters a bore, so +0.15 mm does not apply; print_notes.md 'Fits' names the week 1 coupon and says why it is not needed. Booklet page 2 gives a fit test and what to do if it is tight.",
+  "Printers: print/compatibility.md has a bed and a stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; print_notes.md names each profile and says which were sliced (A1, P2S, A1 mini) and which are by specification only (CORE One+, K3).",
+  "A1 mini: native fit, 1 plate, tightest part long_stick with 14 mm per side, no brim. cad/out/bed_180mm/plate_1.3mf opened: 10 objects within 180 x 170 mm, detection corner free. Booklet page 2 (PDF text) names bed_180mm.",
+  "No LW-PLA part: A5.4 / A3.2 do not apply.",
+  "Images viewed: cad/out/preview/long_stick.png, cross_stick.png, deck_ring_side.png."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+4/cad/ma_plus_4.py, cross_stick(): stop the ring marks short of the bed (cut them only on the upper half, or taper the groove to zero depth near the flat), so the 45 deg limit holds with no exception; then drop the exception from print_notes.md 'Mesh checks'.",
+  "experiments/MA+4/cad/print_notes.md 'Printer compatibility': add that the CORE One+ and K3 plates still need one slicer run, in 'Needs a human'."
+ ],
+ "judged_hash": "3c19ee17ffb08ec31a2faad6ec110d9c3bc021add2f952909f662af0ff253adb",
+ "confidence": "high"
+}

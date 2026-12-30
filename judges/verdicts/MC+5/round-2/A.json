@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "MC+5",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "make cad / make cad-check run by me: frame x2, watertight, 1 body, 119.2 x 103.77 x 83.0 mm, wall p05 2.89 mm, no overhang island reported, ok=True; 31.8 g / 1.05 h by the volume model, print tier light, no shrink pass needed. frame.stl, frame.3mf and both 180 mm plates loaded separately: all watertight, one body.",
+  "Viewed as an image: experiments/MC+5/cad/out/preview/frame.png (star flat, arm up, open slits in three leg ends and in the arm tip).",
+  "A5.3 not met: the ceiling of the three knot hollows (cad/mc_plus_5.py frame(), `hol`, z = 5.3 mm) is cut through by the slit. Cross-sections of frame.stl just below and above z = 5.3: at the seat (y = 58) the walls stop at x = +/-3.5 while the layer above reaches x = +/-0.43; at y = 62.2 it reaches +/-0.95. So along the slit each half is a horizontal flap held on one side only, about 3.1 mm wide at the seat and 2.6 mm at y = 62.2. That is an unsupported 90 degree overhang, not a 7 mm bridge. The slit's own outline (about 10 mm long) starts over air on that layer.",
+  "check_mesh.json lists these faces as 7.0 mm bridges because tools/check_mesh.py classes every flat downward face as a bridge and takes the short side of its bounding rectangle; it does not test whether both ends are held. print_notes.md 'Mesh checks' repeats 'Bridges: 7.0 mm over each hollow'. design/GUIDANCE.md 5.3 asks for any overhang deviation to be justified in print_notes.md; none is.",
+  "Why it matters: the ceiling is a fit surface. The hollow is 5.3 mm high for a knot of up to 4.8 mm, so sag over 0.5 mm uses up the clearance with the thickest string, and it is the first layer of the slit. Mitigation counted: print_notes.md 'After printing' has the slits and hollows cleaned and every string test-fitted, and spec section 6 covers a rocking base. No print has been made, so the amount of sag is not known.",
+  "The leaning arm is sound: slope 1.05 up per 1 across (about 43.6 degrees from vertical); my layer-by-layer check found no other new overhang except the 6 mm dot, which is a true bridge held all round.",
+  "Fits: SLIT_END, SLIT_WIDE, SLIT_TAPER, HOLLOW_W, HOLLOW_H are named parameters; strings of 0.7, 1.0 and 1.2 mm jam inside the taper at -0.15 / 0 / +0.15 mm (assembly_checks.json); how far the string slides in is the adjustment; the week 1 coupon is named, with the reason it does not apply. SQUEEZE and KNOT_K are assumed, and said to be.",
+  "Printers: print/compatibility.md has bed and stock PLA profile for all target printers; print_notes.md names each profile and says which were sliced (A1, P2S, A1 mini) and which were not (CORE One+, K3). I did not re-run the slicer. A1 mini: native fit, 2 plates in cad/out/bed_180mm/ (the current name of the a1mini folder), 30.4 mm least margin per side. No LW-PLA: A5.4 does not apply."
+ ],
+ "blocking_fixes": [
+  "experiments/MC+5/cad/mc_plus_5.py, frame() (`hol`) with HOLLOW_H and T_PAD in experiments/MC+5/model.py: replace the flat ceiling of the three knot hollows by a roof that rises at 45 degrees or steeper from both side walls to the edges of the slit (for example from z = 2.9 mm at x = +/-3.5 to about z = 6.0 mm at the seat), and raise T_PAD so that at least 3 mm of slit stays above it. Keep room for the 4.8 mm knot at -0.15 mm, add an assembly check for it, recheck where the knot seats against the pen-mark length, then rebuild meshes, plates and figures.",
+  "experiments/MC+5/cad/print_notes.md, 'Mesh checks', line 'Bridges: 7.0 mm over each hollow for a knot': correct it to the new roof angle. If the flat ceiling is kept instead, state that it is a one-sided flap of about 3 mm split by the slit, give the reason for the deviation, and say how much sag the hollow can take and what the grown-up does about it."
+ ],
+ "non_blocking": [
+  "cad/print_notes.md, tables: the frame row gives 0.45 h each while check_mesh.json gives 0.55 h including the plate allowance, and the slicer gives 1.84 h for both; put the slicer total in the 'episode total' row so the first figure read is the realistic one.",
+  "cad/parts.json min_wall_mm says 3.2 while print_notes.md gives 1.2 mm at the rounded end face of a leg; record the smaller value."
+ ],
+ "judged_hash": "fc11c94d06e602c0c3e41c76d79fba8a570cf45ebb5afae0cbb4cfe1dbde2eb9",
+ "confidence": "med"
+}

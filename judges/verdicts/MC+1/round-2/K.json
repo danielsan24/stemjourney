@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "MC+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: all 6 pages of dist/pdf-a4/MC+1.pdf (rasterised at 130 dpi) and, in experiments/MC+1/cad/out/preview/, base.png, winder.png, pin.png, pin_S.png, pin_L.png, winder_loose.png, winder_snug.png. The PDF and previews already present were used, not rebuilt: their file times are later than those of story.md, the figures and mc_plus_1.py.",
+  "K5.1 met. Page 5 step 7 is a plain look-and-see test (let go, look, count slowly to 5). Page 6 states success: the bottle does not fall, sinks less than 1 cm, then hangs still, picture C. expected.md: sink 0.4 to 6.9 mm (p05-p95) with the arm on the teeth, against 160 mm or more with it off; stays up in 100 % of 4000 simulated homes inside assumed ranges. This is a model estimate; no part has been printed or bench-tested.",
+  "K5.2, fits: mc_plus_1.py and assembly_checks.json give winder on post 0.30/0.45/0.60 mm of air and pin 0.05/0.20/0.35 mm at -0.15/nominal/+0.15; tooth behind the arm tip 2.25 mm, 1.72 mm at worst. Page 2 has an observable test fit (12 clicks in one turn, stops the other way, stays on when pulled) and names pin_S, pin_L, winder_loose or winder_snug for each wrong fit.",
+  "K5.2, materials: string is limited to 1 to 1.5 mm on page 1, against a 2.4 mm hole and 3.0 mm groove; the knot is pull-tested on page 2. Water amount and bottle size are stated. The whole test is done by the grown-up the day before, with fresh tape reserved for the session.",
+  "K5.2, recovery: symptom and remedy are printed for handle stuck, winder not down, pin not snapping (page 4), base sliding or tipping, bottle staying on the floor (page 5), bottle going down, string out of the groove or in the teeth, bottle not coming down with the tab out (page 6). All eight failure rows of spec section 6 are there.",
+  "Unstated skill: none is decisive. Steps 3 to 6 each have a 'Tricky?' split between adult and child for ages 6-8. Turning direction is given by an arrow moulded in the base and drawn in every step; the CAD winding direction agrees with it. Step 8 needs two adult hands (handle and tab); the order is stated, tape holds the base, and it is rehearsed only as part of the adult's trial. print_notes.md lists its ease as still to be bench-checked.",
+  "Ages 9-12 checked separately: page 6 gives a two-person ruler measurement, subtraction and division by 12; the ruler's zero offset cancels, and about 7 mm per click agrees with the 'less than 1 cm' result.",
+  "K5.3 met: 25 min (6-8) and 35 min (9-12) sessions, about 20 min preparation the day before and 5 min clean-up are stated on pages 1-3, within the 45 and 60 min caps of GUIDANCE section 3.3.",
+  "Score 4, not 5: every 5-anchor criterion is met, with the small clarity gaps listed in non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+1/story.md, page 1 'Needed', table line: give a usable height, for example 'about 70 to 90 cm high'. A low coffee table leaves little room between the lifted bottle and the nose.",
+  "content/MC+1/story.md, page 4, row 'The winder will not go right down?': add 'or the string is under the winder: pull it out to the side'. The string is already tied on when the winder is lowered, and only the click arm is named as a cause.",
+  "content/MC+1/story.md, page 1 'Needed', tape line: say what kind serves, for example 'sticky tape or masking tape that holds well on your table'. The hold on the table depends on it (expected.md assumes 3 to 20 N per strip).",
+  "content/MC+1/story.md, page 6 '9-12: go further': say who steadies the ruler, for example 'the other holds the ruler upright and reads'."
+ ],
+ "judged_hash": "2531a859db49944710ba040f940056b236c94b59b41747cf1c9adfe113f67105",
+ "confidence": "med"
+}

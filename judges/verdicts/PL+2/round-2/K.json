@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "PL+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/PL+2/page-1.png to page-6.png (pages of the built dist/pdf-a4/PL+2.pdf) and experiments/PL+2/cad/out/preview/tower.png and tower_thick.png. Read GUIDANCE.md, spec.md, expected.md, pl_plus_2.py, parts.json, features.json (in part), check_mesh.json and print_notes.md. Nothing is bench-tested: all effect sizes below are the project's model estimates.",
+  "K5.1 met. Both towers get the same shake on one card, so the comparison does not depend on repeating a shake. expected.md: plain roof 51 to 151 mm, crossed roof 1 to 15 mm, difference clear in 99 % of simulated homes, against an assumed 4 mm error by eye. Success is stated for the first shake (page 3 'both roofs swing alike, about 5 to 15 cm'; page 4 step 4) and for the second (page 6 'Estimate: 2 cm or less. Plain: 5 to 15 cm').",
+  "K5.1, no special technique: 'Start slowly, then go faster and faster. Count to twelve' (page 4 step 4, page 5 step 7) sweeps through the tower's own rhythm, so the child need not find it. The books and a pencil-wide gap limit the stroke; 6 to 11.5 mm is inside the simulated range.",
+  "K5.2 met. One-piece towers have no fit to go wrong. Adjustable items are the pencil gap and re-taped strips. Wall thickness 0.74 to 0.88 mm, PLA stiffness, strip slack 0 to 2.5 mm and pencil width are varied in expected.md. Very loose strips (3 to 6 mm) still give a clear difference in 79 % of homes and have a recovery on page 6.",
+  "K5.2, visible symptoms with recoveries: page 4 box (hardly swing, not alike, card jams or climbs a book, gap widens, swing too fast, too wide or touching, wall gaps or breaks) and page 6 box (cross still swings, tape comes off). Page 2 has the 2 cm flick test after printing, the reprint rule for a light roof, thick towers as a fallback pair (clear in 90 % of homes) and a full trial the day before.",
+  "Conditions that would make it fail: roof left at stock 15 % infill (clear in 77 %), caught by the page 2 flick test; baggy strips; books that slide. Each has a stated recovery.",
+  "K5.3 met. 30 min (6-8) and 40 min (9-12) are under the 45 and 60 min caps; preparation about 20 min, set-up 3 min, clean-up 5 min, print about 2.1 h (pages 1 to 3).",
+  "Bands checked separately: 6-8 can point while the grown-up tapes, and a second grown-up can slide the card (page 3); 9-12 have the own-beat table (page 6), where the model gives the largest sway at the beat in 98 % of homes.",
+  "Not a 5 because of the small gaps in non_blocking; none stops the main effect or leaves a likely failure without a recovery."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+2/story.md, page 4 step 2: only one tower is held while the other stands untaped, and an untaped tower tips forward at about 4 degrees (print_notes.md, Assembly geometry). Add: 'The other tower can lie flat until its turn.'",
+  "content/PL+2/story.md, page 2 'Test each tower': 'about twice a second' is hard to judge by eye against the roughly three a second of a light roof. Add a count: 'Count 6 swings there and back: about 3 seconds.'",
+  "content/PL+2/story.md, page 4 box, 'Both towers hardly swing?': the tip of two times each second suits the normal towers only. Add: 'Thick towers: nearly three times.'",
+  "content/PL+2/story.md, page 6 '9-12: go further': it does not say who keeps the beat while the child slides the card. Add: 'Say the beat aloud, and keep saying it while you slide.'"
+ ],
+ "judged_hash": "d7342904ece38294f76a8943fd58c2e613dfb3b7d0317156a01f33498e352808",
+ "confidence": "med"
+}

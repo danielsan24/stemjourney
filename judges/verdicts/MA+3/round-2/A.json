@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "MA+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "A5.1: ma_plus_3.py (build123d) rebuilt with make cad; .stl and .3mf exist for all 4 parts. make cad-check: ok=True for each. My own trimesh check: watertight, one body, steepest downward face 42.5 deg (bases) and 45 deg (frame hole lead-ins); no bridges.",
+  "A5.1: cad/print_notes.md records orientation, 0.20 mm layer, stock 15 % infill, grams and hours per part, and separates the volume model (38.2 g, 1.21 h) from the slicer estimate it quotes (35.5 g, 1.42 h). It states nothing has been printed.",
+  "A5.2: the only fit is the frame wedge, named HOLE_D / PIN_D / TAPER. The taper is the adjustable feature. assembly_checks at +/-0.15 mm on both parts in opposite directions: film height 15.9 to 20.1 mm, pin tip 0.9 to 5.1 mm above the frame, so it always seats. print_notes.md 'Fits' names the week 1 coupon and says why it is not needed (no bought object in a hole); therefore no bore compensation applies.",
+  "A5.3: largest part 100 x 72 x 26.4 mm (envelope 170); walls 2.4 mm base, 2.8 mm beside the holes; light print tier, so no shrink-pass line is due.",
+  "A5.4: not applicable, plain PLA only.",
+  "Printers: print_notes.md 'Printer compatibility' names a stock profile for each of the five printers, matching print/compatibility.md where beds are verified; it says openly that CORE One+ and K3 were not sliced.",
+  "A1 mini: native fit in spec.md section 8; one 180 mm plate in cad/out/bed_180mm (the folder tools/a1mini.py uses for new episodes), extents 170 x 170 mm, no brim; tightest part margin 40 mm.",
+  "Images viewed: cad/out/preview/base_square.png, base_triangle.png, frame_square.png, frame_triangle.png. Pins stand on foot cones, holes and windows are open, ears are joined to the plate.",
+  "Why not 5: PIN_D = 6.0 is printed at stock 15 % infill, but assembly_checks() computes pin_break_push_N (23.6 N) for a fully solid round section. Counting only a shell of two walls of about 0.43 mm (assumed) gives about 18 N by the same formula, so the quoted 24 N is optimistic for the stated print settings. No fit, cap or instruction depends on it."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+3/cad/ma_plus_3.py, assembly_checks(), pin_break_push_N: compute it for the walls-only section of the stock profile (about 18 N with two walls), then carry the new figure into cad/print_notes.md 'What can break' and spec.md section 9 'Pins'. Alternatively keep 24 N and state in both places that it assumes a solid pin.",
+  "experiments/MA+3/cad/print_notes.md, 'Assembly geometry' item 4: 'it needs 26 mm of water' is the worst case without cling film (25.5 mm); with the up to 0.8 mm rise named under 'Fits' it is about 26.3 mm. Write 'about 27 mm'. The 40 mm mix depth covers it."
+ ],
+ "judged_hash": "18acf6837e32138c09eaa049fa4ac08b4e436470b8eaa956c9c3d4c6a179a949",
+ "confidence": "high"
+}

@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "LO+4",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/LO+4/cad/out/preview/frame.png, bead_1.png, bead_5.png; dist/preview/LO+4/page-1.png to page-6.png; also enlarged crops of pages 1, 2, 4, 5 and 6 from dist/pdf-a4/LO+4.pdf to read details.",
+  "Q5.1 counts: page-1.png parts picture shows 1 frame, 12 beads marked 1, 3 beads marked 5; this matches spec.md section 8 and cad/parts.json (1, 12, 3). Step badges on page-4.png: 1 frame, 1 + 11 1-beads, 3 5-beads.",
+  "Q5.1 shape: frame.png against page-1.png and page-4.png step 1: three rods, middle bar marked 100/10/1, two end bars, longer rods on the child's side, two narrow places per rod with slanted shoulders, all match. bead_1.png and bead_5.png against page-1.png and page-2.png (turned-over bead): 32 x 12 bar, bevelled long edges, mark on top, undercut groove across the short way, all match.",
+  "Q3.1 reached, page-4.png step 2 (step-2.svg) against bead_1.png: the step depends on 'groove down', but the groove is not visible. The top of the arrow and the ring of the close-up lie exactly over the groove opening in the bead's front face, so the held bead looks like a solid bar. The close-up shows only the bare rod, although the picture's alt text says it shows the narrow place 'under the groove of the bead'. No picture on the child's pages names the groove; it is labelled only on the grown-up's page 2. The same pose on page-2.png (adult-fit) leaves the corners of the groove visible. The step can still be done with the adult reading the text and the 1 facing up. For ages 6-8 the picture must carry the step, so this is blocking.",
+  "Q5.2 page-5.png step 9 (step-9.svg): the labels '1-bead: worth 10' and '1-bead: worth 1' end on blank places of the middle bar beside the digits 10 and 1. No bead is visible there (cards cover them), so the label names a part that is not at the end of its line.",
+  "Q5.2 other labels are right: page-1.png 5-bead, middle bar, rod, 1-bead; page-2.png groove and both narrow places; page-4.png narrow place in the close-up; page-6.png one ten (bead at the bar on the rod marked 10) and clear (empty rod end).",
+  "Q5.3 order is feasible: lo_plus_4.py window_y() puts one narrow place on each side of the bar, and assembly_checks.json confirms that a bead goes straight up and down there and is held at rest. 1-beads in front, then 5-beads behind, do not block each other (page-4.png steps 2 to 4).",
+  "Poses match positions(): page-5.png shows 4, 5, 9, guesses 9, 19, 10; page-6.png shows 10; page-1.png shows 9. Nothing is mirrored and the viewpoint stays the same through the steps.",
+  "Q5.5: assets.svg has no symbol for these parts; the figures are drawn directly from the CAD by make_figs.py, which meets the purpose of the criterion."
+ ],
+ "blocking_fixes": [
+  "content/LO+4/illustrations/make_figs.py step2() -> step-2.svg, page 4 step 2: make the groove of the held bead visible. Start the arrow below the bead or beside it, and move the ring so neither covers the groove opening in the front face; and put the bead with its groove just above the narrow place in the close-up (or add a small second view of the bead from the front), with a label 'groove' whose line ends on the groove. Make the alt text match the picture.",
+  "content/LO+4/illustrations/make_figs.py step9() -> step-9.svg, page 5 step 9: make each label name what its line touches: either 'rod 10: a 1-bead is worth 10' and 'rod 1: a 1-bead is worth 1' with the lines ending on the rods or their marks, or draw a 1-bead on each of these two rods and end the lines on the beads, without showing the answer."
+ ],
+ "non_blocking": [
+  "page 4 step 2: the held bead is drawn over the middle bar and hides its mark 1, so at a glance it seems to lie on the bar; a lower lift (LIFT) or a thin drop line to the narrow place would help.",
+  "page 4 step 4: the narrow place behind the bar is not pointed out; a small label there would support 'over the narrow place there'.",
+  "page 2 'Take it apart again': the arrow stands beside the counter, not at the lifted bead; put it closer to the bead."
+ ],
+ "judged_hash": "33488a86a5157294974b0737bec52c5a86d7aa3a73b3ee4ee0cc6842b39e941c",
+ "pages_viewed": [
+  "dist/preview/LO+4/page-1.png",
+  "dist/preview/LO+4/page-2.png",
+  "dist/preview/LO+4/page-3.png",
+  "dist/preview/LO+4/page-4.png",
+  "dist/preview/LO+4/page-5.png",
+  "dist/preview/LO+4/page-6.png"
+ ],
+ "confidence": "med"
+}

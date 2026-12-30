@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "MA+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/MA+5/page-1.png to page-6.png (page images of dist/pdf-a4/MA+5.pdf, whose text was also read) and experiments/MA+5/cad/out/preview/arm.png, cross.png, holder.png, slider.png.",
+  "K5.1 met: the child sees two ovals on one sheet. Page 5 asks for four numbers; page 6 states and draws the result (about 18 to 14 cm high, both about 24 cm wide, touching left and right). Page 2 gives the grown-up the expected first oval and says a miss of a few millimetres is normal. expected.md rates the 40 mm height change 'clear' (ratio 14.1) and estimates 99.5 % of simulated homes see it; this is a model with assumed values, not a bench test.",
+  "K5.2, variation: print_notes.md and ma_plus_5.py give 0.4 mm play on slider, peg and arm-over-holder fits, still 0.25 mm at -0.15 mm. The bore of 8.7 mm takes pencils of 7.0 to 8.5 mm, with a paper sleeve for thin ones (pages 2 and 6). Too-tight parts have a recovery (20 strokes, then a reprint at -0.1 mm, page 2). The holder fits the arm one way only, and page 4 gives the recovery.",
+  "K5.2, geometry: assembly_checks.json gives 2.3 mm least holder-to-cross gap with all play used, 3.1 mm least gap between sliders and no overlap over the turn; the holder's foot stays on A4 and Letter.",
+  "K5.2, failures: pages 4 to 6 give symptom and remedy for arm not dropping, pencil too thick, holder tipping, arm sticking, running off the paper, cross moving or line not closing, faint line and wobbly line. A trial turn without pencil the day before (page 2) finds a bad print early.",
+  "K5.2, weak point: step 3 (page 4) places slider A only 'on the right', so its peg will often not be under hole 1. The recovery says 'Wiggle each slider until its peg is under the hole', but with the arm to the right the 31 x 8 mm slider A lies wholly under the 22 mm wide arm, and step 5 says 'No finger under the arm!'. The remedy omits lifting the arm first. The same applies to step 8. It is minor because the parts lift straight up, the pencil is out, the picture shows the position and the grown-up may lower the arm.",
+  "K5.3 met: 40 min session plus 5 min clean-up is inside the 60 min cap for ages 9-12; about 10 min grown-up preparation and about 1.7 h printing (slicer estimate) are stated.",
+  "No rehearsal by the child is needed: slow pushing, stopping and changing hands are allowed (page 4). The condition most likely to spoil it is pushing high on the pencil, since the holder tips easily when nobody holds it (0.06 N at the top); fingertips on the tube is stated in step 6, drawn, and repeated as a recovery on page 5."
+ ],
+ "blocking_fixes": [
+  "content/MA+5/story.md (and its source if generated), page 4, help line under the steps: replace 'It will not drop onto the pegs? Wiggle each slider until its peg is under the hole; do not press.' with 'It will not drop onto the pegs? Do not press. Lift the arm off, move the slider a little, and lower the arm again.' This removes the conflict with 'No finger under the arm!' and also serves step 8."
+ ],
+ "non_blocking": [
+  "Page 6, 'The pencil runs off the paper?': add the second cause listed in spec.md section 6: 'Hole B sits on the slider in groove B.'",
+  "Page 4, step 3: say how far right slider A goes, for example 'its peg about 3 cm from the peg of slider B' (32 mm in the CAD), so that hole 1 meets the peg sooner.",
+  "Page 6, 'The arm sticks?': add the check in spec.md section 6, 'Run each slider along its groove', so the child can see that the cause is gone."
+ ],
+ "judged_hash": "9d51a4e8cfae7a83a8d4d77fa80094f1aee7f412ac6ad2b2e3bc2325a427bab9",
+ "confidence": "med"
+}

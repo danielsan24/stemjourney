@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "PL+1",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=PL+1 (run by me): star_box, cap and star_box_thick all ok=True; watertight, one body, no overhang islands, no bridges. I also loaded every .stl and .3mf in cad/out/ and the bed plates: all watertight, one body each, volumes agree.",
+  "Caps: 52.9 g / 1.63 h by the volume model, under the 72 g / 3.6 h design target, tier light, so no shrink-pass line is needed. Largest part 113.6 x 113.6 x 78 mm, inside the 170 mm envelope.",
+  "experiments/PL+1/cad/pl_plus_1.py: all dimensions that matter are named parameters (GAP, HOLE_D, CAP_HOLE_D, SKIN, RING_PITCH, FOOT_*). There is no joint between printed parts.",
+  "experiments/PL+1/cad/print_notes.md 'Fits': the phone gap (20 mm, 1.0 mm free over the thickest assumed phone, bump and cap) stays free at +/-0.15 mm (0.85 / 1.15 mm) and has an adjustment (case off, 1 mm card strips under the long walls). Light holes are open at 1.45 to 1.75 mm; a paper clip as the documented adjustment. The fit coupon is referenced and stated as not needed.",
+  "experiments/PL+1/cad/print_notes.md 'Mesh checks': walls go under 1.2 mm in three places (0.8 mm round the star holes, 0.8 mm at the cap's hole, 1.0 mm between ring holes). star_box passes only with --minwall 0.8. Each has a written reason, and star_box_thick is a real alternative for the two in the star box: it passes at 1.2 mm without an override. So A3.3 (no alternative) is not reached. The cap's lip is a local funnel edge in a 2 mm disc; the remedy there is a reprint.",
+  "experiments/PL+1/cad/print_notes.md 'Printer compatibility': the stock PLA profile is named for all five printers and matches print/compatibility.md. The notes state slicing on A1, P2S and A1 mini (48.2 g, 1.66 h) and say openly that Prusa and Creality were not sliced and nothing was printed. release/slicer.json is not among my inputs, so I did not verify the slicing claim.",
+  "A1 mini: native fit, tightest margin 33.2 mm; cad/out/bed_180mm/ (the current folder name per tools/a1mini.py) holds plate_1.3mf (star box, cap) and variants.3mf (thick star box), all within 0-180 mm.",
+  "Viewed as images: cad/out/preview/star_box.png, cap.png, star_box_thick.png: star plate down, open side and feet up, 14 open holes, funnel up, as the notes say. No LW-PLA, so A5.4 does not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/PL+1/cad/print_notes.md 'Printer compatibility': slice the plate with the Prusa CORE One+ and Creality K3 profiles and record the result; two of the four reference printers rest on a named profile only.",
+  "experiments/PL+1/cad/pl_plus_1.py star_box(): the star plate is the first layer and its holes have no first-layer chamfer; add one of about 0.3 mm at each hole's bed side so first-layer squash narrows them less (now handled with a paper clip).",
+  "experiments/PL+1/cad/print_notes.md 'Mesh checks' item 2: the 0.8 mm lip of the cap has only 'print it again' as a remedy; name a second remedy, or a cap variant with a 1.2 mm lip.",
+  "print/a1mini.md lines 493-494: the PL+1 rows still describe the prepared design (base ring stand, two caps 35 mm); replace them with the star box phone gap (20 mm) and the one 44 mm cap."
+ ],
+ "judged_hash": "e4a764062415a3581305c90cbd49d98e5b28d566683b65d961facad8762eb7cc",
+ "confidence": "high"
+}

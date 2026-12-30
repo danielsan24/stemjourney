@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "CH+2",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "L1/L2/L11: experiments/CH+2/spec.md §10 names one source, CAND-301 (Royal Society of Chemistry, 'Separation techniques', © RSC), cited by URL only as a redesign from concept. The URL is in research/url_ledger.csv line 408 (2026-10-26, HTTP 200, read). No file declares or shows adapted material, so no NOTICE.md row for CH+2 is needed.",
+  "L3/L7: the source is all-rights-reserved; the card's two-tower order question, printed stack, amounts and figures are presented as the project's own. No quotation or outside sheet, panel or diagram seen. The source page was not re-opened, so wording was not compared side by side.",
+  "L4: a text search of experiments/CH+2 and content/CH+2 found no reference to a quarantined file.",
+  "L5: story.md and the rendered pages carry one product name, 'A1 mini', in the Print part of the Grown-up check (page 2), a factual bed size. Printer and slicer names otherwise stand only in spec.md §7 Printing, cad/print_notes.md, cad/check_mesh.json and the pack's HOW_TO_PRINT.md. None in file names, illustrations or product names; no endorsement implied.",
+  "L6: all printer mentions are factual. spec.md §7 points to print/compatibility.md, which gives the vendor URLs; check_mesh.json carries the A1 mini URL.",
+  "L7: viewed as images dist/preview/CH+2/page-1.png to page-6.png: generic sieves, bowl, bottle cap, syringe and hands; no logo, mascot, character or commercial layout. The PDF embeds no raster image; the SVGs hold no <image>, base64 or font-face and are drawn by content/CH+2/illustrations/make_figs.py from the project's CAD.",
+  "L8: design/STORY_BIBLE.md §8 to 8.2 has the distinctiveness table with every row DISTINCT and dated provenance; the card shows no character.",
+  "L9: experiments/CH+2/cad/ch_plus_2.py is an editable parametric build123d source for all five parts (base, sieve_6, sieve_3, sieve_1, lid), headed 'Original design, Apache-2.0 ... no outside geometry'; it imports no outside mesh and uses the project's stroke font. print_notes.md 'Licence' covers all parts. Viewed cad/out/preview base.png, lid.png, sieve_1.png, sieve_3.png, sieve_6.png in one contact sheet: plain rings, crossed bars and numbers.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md exists; the repository-run parts of L4 and L10 were not run for this episode verdict.",
+  "Independence: a listing showed the names of earlier verdict folders, and experiments/CH+2/status.json (an episode input) says 'passed'; no other verdict was opened and neither was used."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "Repository-wide, not CH+2: NOTICE.md 'Open point: fonts' already records that the system font subsets embedded in the PDFs (here Avenir Next, Menlo, Arial) are not Apache-2.0 and have had no legal review."
+ ],
+ "judged_hash": "fe0e0b6f5ba333b62aed30daa12ce4846c643cd051ef6d8d5e3c556f7136a404",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

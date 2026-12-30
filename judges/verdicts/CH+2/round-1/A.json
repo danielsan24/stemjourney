@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "CH+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check ran clean. cad/ch_plus_2.py (build123d) plus .stl and .3mf for base, sieve_6, sieve_3, sieve_1, lid. My own trimesh check: all 10 files watertight, one body each. cad/print_notes.md records orientation, layer, infill, grams and hours per part.",
+  "A5.3: largest part 69.0 x 69.0 x 6.6 mm and tallest 24.2 mm (envelope 170). Foot cone 40.5 deg from vertical. Downward faces are only the crossed sieve bars (gaps of 6 mm at most, limit 20) and the undersides of the 0.6 mm raised digits (under 2 mm2 per sieve). Nominal walls 1.2 mm not load-bearing, floors 1.6 mm, thinnest bars 1.2 mm; the checker's p05 of 1.18 mm on the sieves is facet noise. Total 58.5 g / 1.79 h (volume model), 54.1 g / 1.81 h sliced for the A1: light tier, no shrink pass needed.",
+  "A5.2: both fits (sieve foot, lid ring) use NEST_CLEAR = 0.50 mm on the diameter, free class (0.35-0.50); 0.20 mm left tight and 0.80 mm loose with each part 0.15 mm off, asserted in assembly_checks(). The cone or flange seats on the rim, so the looseness does not matter. No slot, shim or wedge: print_notes.md 'Fits' says none needed and why. The coupon is referenced and correctly called not needed, as no bought object goes in a bore.",
+  "Sieve 1: 1.0 mm holes may close on the first layer. print_notes.md says so, takes 0.75-1.05 mm as the printed range, and gives a window check and a reprint rule.",
+  "Q3: print_notes.md 'Printer compatibility' names a stock PLA profile for all five printers, matching print/compatibility.md. It states A1, P2S and A1 mini were sliced, Prusa and Creality not, and that nothing was printed. release/slicer.json (opened to check the figures; not on my input list) records only the A1 run.",
+  "Q4: native A1 mini fit. cad/out/bed_180mm/ holds plate_1.3mf (lid, three sieves; 142.7 x 143.4 mm) and plate_2.3mf (base), detection corner free, no brim. The folder is named bed_180mm, not a1mini as in the rubric; same content (plates.json: printer A1 mini).",
+  "A5.4: not applicable, no LW-PLA.",
+  "Images viewed: cad/out/preview/base.png, lid.png, sieve_1.png, sieve_3.png, sieve_6.png, side by side in one contact sheet; open grids and solid floors as described.",
+  "Outside my input list I also saw release/slicer.json, dist/print/CH+2/HOW_TO_PRINT.md and print lines of contract.json; the score does not rest on them. No other verdict or judge log was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/CH+2/cad/print_notes.md, 'Fits': the adjustable-feature column says 'none needed'. Add one line on what to change if the foot binds (raise NEST_CLEAR in ch_plus_2.py and export again, or use the slicer's outer-contour compensation).",
+  "experiments/CH+2/cad/print_notes.md, 'Printer compatibility': the P2S and A1 mini slicing runs have no stored figures; add grams and hours for each, or point to the record.",
+  "experiments/CH+2/cad/print_notes.md, 'Printer compatibility': slice the plate with the Prusa CORE One+ and Creality K3 profiles too, mainly to confirm that the 1.0 mm holes of sieve 1 stay open."
+ ],
+ "judged_hash": "7988c8744139f48f690828fdd3a87fcf4a0a15a08c7671d22d4b590aac76da7b",
+ "confidence": "high"
+}

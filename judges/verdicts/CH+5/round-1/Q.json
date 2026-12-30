@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "CH+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed experiments/CH+5/cad/out/preview/tray.png (the only part preview) and dist/preview/CH+5/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png; also viewed enlarged crops of the figures of all six pages from dist/pdf-a4/CH+5.pdf to check details.",
+  "Q5.1: spec.md section 8 and parts.json list one printed part, tray x1. page-1.png says 'tray x1' under the parts picture and page-5.png step 4, the first step that uses it, carries '1 x tray'. No other printed part is drawn anywhere.",
+  "Q5.1: the parts picture on page-1.png against tray.png: same 160 x 71 mm outline with round corners, three separate round wells set towards the back, low rim, and in front of each well its letter on the left and the 10 mm bar with '10' on the right. The same tray, not mirrored, order S, E, B, is in the hero (page-1.png), leak test (page-2.png), table (page-3.png), steps 4, 6, 7 (page-5.png) and answer (page-6.png). The tray.png top view does not show the cut marks; its 3/4 view and ch_plus_5.py do.",
+  "Q5.2: '3 wells', 'letter', '10 mm bar', 'rim' (page-1.png) and 'tray floor: dry', '10 ml in each well' (page-2.png) end on the real features. The water level with 10 ml is visibly higher than with 5 ml, as in the CAD (a 40 mm wide well: about 4 mm deep for 5 ml, about 8 mm for 10 ml).",
+  "Q5.3: the order on page-4.png and page-5.png is possible: dry salts, water, stirring, 5 ml from pot S into the open well S while E and B are still empty, rinse, carry level, look from above. The syringe tip fits freely into the 40 mm well; the gauge insets put the front of the dark ring at 10 (step 2) and at 5 (step 4), as the text says.",
+  "Q5.4: judged on the page PNGs. In the 40 degree views the 4 mm front rim really hides the foot of the letters and half of the '10'; S, E and B stay readable in step 4 (page-5.png). In step 6 (30 degree view) E looks like F and B like R, but that step does not use the letters, and step 7 and page-6.png show them whole.",
+  "Q5.5: make_figs.py draws the tray from tray() in ch_plus_5.py, so the proportions follow the CAD. assets.svg holds no separate drawing of this tray.",
+  "page-6.png answer: crystals lie inside the wells, and cube and needle sizes agree with the 10 mm bar beside them and with spec.md section 3."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+5/illustrations/make_figs.py step6() (page 5, step 6): the front rim cuts the letters so that E reads as F and B as R. Raise the view from (30, 0) to about (45, 0).",
+  "content/CH+5/illustrations/make_figs.py VIEW (pages 1, 2 and 5): at 40 degrees the rim hides the lower half of each '10'. About 50 degrees, as in the parts picture, would show the marks whole.",
+  "content/CH+5/story.md 'What you need' (page 1) and set-up picture (page 3): the drawn plate is about 24 cm wide with a flat middle wider than the 160 mm tray; the list allows 20 cm, on which the tray may touch the sloping edge. Say that the flat middle must be wider than the tray (160 mm), or draw a 20 cm plate.",
+  "content/CH+5/illustrations/make_figs.py science() (page 6): the cut-open well is drawn much deeper and narrower than the real one (40 mm wide, 10 mm deep). A wider, flatter outline would match the tray."
+ ],
+ "judged_hash": "6662161e5c594ae506ce77320e0567423b096497d5e27ba99538e98f1901ecff",
+ "pages_viewed": [
+  "dist/preview/CH+5/page-1.png",
+  "dist/preview/CH+5/page-2.png",
+  "dist/preview/CH+5/page-3.png",
+  "dist/preview/CH+5/page-4.png",
+  "dist/preview/CH+5/page-5.png",
+  "dist/preview/CH+5/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "BI+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Built with make cad / make cad-check BI+2: windpipe, nut and handle each have .stl and .3mf in cad/out/; cad/check_mesh.json gives all three watertight, one body, no problems, no overhang islands, no bridges. My own mesh read agrees (volumes of .stl and .3mf equal; faces over 45 deg add up to about 12 mm2 per part, in slivers at the fork crotch, the 0.4 mm edge chamfers and one 3 mm2 internal step).",
+  "Envelope: longest part 74 mm (limit 170). Load walls by parameter: stem 2.3 mm, branch 1.7 mm. Lower ray readings (1.47 windpipe, 1.0 nut) are at thread crests and the lead-in edge or at the 1.6 mm band lip, not in a thin wall.",
+  "Caps: 21.4 g and 1.35 h (cad/print_notes.md, spec section 7), under 72 g / 3.6 h, so no shrink pass is needed.",
+  "I sliced both ready plates myself with OrcaSlicer, stock 0.20 mm profiles and a 5 mm brim: A1 21.4 g / 1.36 h, A1 mini 21.4 g / 1.33 h, no warnings, no support features. This matches the table in cad/print_notes.md. P2S not re-sliced by me.",
+  "Fits: all are named parameters in cad/bi_plus_2.py. Neck: a wedge cone 19 to 27 mm for bores 21 to 25 mm, with a nut that takes up the play (no bore holds a bought object, so +0.15 does not apply). Film: tied bands. Thread: THREAD_CLEAR 0.5 mm (free class), flank gap 0.20 mm, 0.05 mm left with both parts 0.15 mm off; assembly_checks.json: 0 mm3 overlap when turned to fit, 93 mm3 when pushed.",
+  "The fit coupon is named in cad/print_notes.md 'Fits' and correctly said not to be needed: no part holds a straw, marble or syringe.",
+  "Printers: print/compatibility.md has bed and stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; cad/print_notes.md names the same profiles and says the Prusa and Creality ones were not sliced and that nothing has been printed.",
+  "A1 mini: native fit, tightest margin 67.9 mm (windpipe with brim). The plate is in cad/out/bed_180mm/ (this repository's present folder name; there is no cad/out/a1mini/). The plate layout reserves brim room only for the windpipe: handle and nut start at x 0 / y 0, 6 mm apart. In my sliced files the brim is cut off at the bed edge (first brim line at 0.23, 0.23); the windpipe, which needs it, keeps its full brim.",
+  "No LW-PLA: A5.4 does not apply. Previews of windpipe and nut viewed: cad/out/preview/windpipe.png, nut.png.",
+  "4, not 5: A5.2 asks for an adjustable feature on each fit, and the nut has only 'turn it up and down a few times'; the brim request and the plate layout do not agree. Both are small, and the plate slices and the thread holds at +/-0.15 mm. Beyond the listed inputs I read dist/print/BI+2/HOW_TO_PRINT.md, print/settings.yaml, the BI+2 row of release/slicer.json and tools/slice_check.py, only to check the brim and slicing claims; no verdict or log was read."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/BI+2/cad/print_notes.md, 'Fits', nut row: give a real adjustment for a stiff thread, for example a second nut file with THREAD_CLEAR 0.7 mm and THREAD_AX 0.4 mm to print only if the first one binds (its overlap with the stem stays over 0.6 mm), or name the slicer's X-Y hole compensation (+0.1 mm) for a reprint of the nut.",
+  "experiments/BI+2/cad/print_notes.md line 'One change' and print/settings.yaml BI+2: either ask for the 5 mm brim on the windpipe only (the only part laid out with one), or lay out both plates with a brim round all three parts (tools/a1mini.py --brim windpipe,nut,handle), so that no brim is cut off at the bed edge or runs into the next part's brim.",
+  "experiments/BI+2/cad/print_notes.md, 'Mesh checks': 'no overhang over 45 deg' should read 'no overhang over 45 deg apart from slivers of a few mm2 where the two branches meet'."
+ ],
+ "judged_hash": "9c691e32beaac9c7dd353e8571ceaae47a41ba272d0de1149532ab40ce6b88a2",
+ "confidence": "med"
+}

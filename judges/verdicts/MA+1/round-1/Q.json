@@ -1,0 +1,37 @@
+{
+ "judge": "Q",
+ "item": "MA+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MA+1/cad/out/preview/square_box.png, round_box.png, pyramid.png, cone.png; dist/preview/MA+1/page-1.png to page-6.png (all six). Also viewed 200-250 dpi crops of the figures on pages 1-6, rendered from dist/pdf-a4/MA+1.pdf.",
+  "Q5.1 counts: spec.md section 8 lists square box, pyramid, round box, cone, 1 each. page-1.png lists all four x1 and draws all four with names; page-4.png tags 1 x square box, 1 x pyramid (step 1), 1 x round box (step 2); page-5.png tags 1 x cone (step 9). No extra printed part is drawn.",
+  "Q5.1 shape: page-1.png (parts figure) against the four previews: open square box with thin wall; pyramid with blunt square tip and flat rim with rounded corners; open cylinder; cone with blunt tip and round rim. All match in silhouette and proportion.",
+  "Orientation: page-2.png plate figure shows boxes open side up and cups tip up, as in print_notes.md. In use the cups are drawn tip down (page-2 test fit, page-4 steps 2-4, page-5 step 9), so print and use orientation are not confused.",
+  "Seat: page-2.png test fit and page-4.png step 2 inset show the pyramid's rim standing well above the round box and the cone's rim just above the square box, as in print_notes.md (17.8 mm and 3.1 mm).",
+  "Page-4.png step 1: the dashed lines join the equal outside heights and the inside mouth edges, not the wider rim of the pyramid. Correct for HEIGHT 49.2 and MOUTH 50 in ma_plus_1.py.",
+  "Q5.3: stand, seat, fill, scrape, lift out, pour, smooth, repeat, empty, swap pair. Every cup lifts straight out and each stand is free when needed. The order is feasible. Step 9 on page-5.png packs the whole second round into one picture.",
+  "Page-6.png: three pyramids to a square box and three cones to a round box, three equal layers each; the science figure shows the halfway layer of the pyramid half as wide, matching features.json 'halfway' (25 mm).",
+  "Not a 5: on page-3.png the square box is seen exactly from the front and reads as two stacked blue rectangles, unlike square_box.png; on page-5.png step 7 the label 'rim' covers the rim and half of its own pointer dot; on page-5.png step 8 the open mouth of the box is hidden, so it looks like a closed cube with salt leaving its edge. None of these gives a wrong count, part or order, so no 3 anchor is reached.",
+  "design/style/assets.svg has no MA+1 part drawings; the part pictures are in the card's own illustrations and match the CAD previews (Q5.5 judged on that match)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+1/illustrations/adult-table.svg, page 3 Set-up: turn the square box about 20-30 degrees (as in parts.svg) so its open top and two sides show.",
+  "content/MA+1/illustrations/step-7.svg, page 5 step 7: move the label 'rim' up or left so the top of the box wall and the whole pointer dot are visible.",
+  "content/MA+1/illustrations/step-8.svg, page 5 step 8: turn the tipped square box so its open mouth is visible and the salt leaves over the rim.",
+  "content/MA+1/illustrations/hero.svg, page 1: the salt stream has a grey break where it crosses the back edge of the square box; draw it unbroken in front of that edge.",
+  "content/MA+1/illustrations/step-9.svg, page 5 step 9: add a hand holding the cone's rim, as in steps 3 and 4.",
+  "content/MA+1/illustrations/scale.svg, page 6: '? g' runs over the frame of the display; fit it inside."
+ ],
+ "judged_hash": "54a8271f8a9a4f387fc74142435ed8ec1733c6cc8f43373ef35102ad9b714b50",
+ "pages_viewed": [
+  "dist/preview/MA+1/page-1.png",
+  "dist/preview/MA+1/page-2.png",
+  "dist/preview/MA+1/page-3.png",
+  "dist/preview/MA+1/page-4.png",
+  "dist/preview/MA+1/page-5.png",
+  "dist/preview/MA+1/page-6.png"
+ ],
+ "confidence": "high"
+}

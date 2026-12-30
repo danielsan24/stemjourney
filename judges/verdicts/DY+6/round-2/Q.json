@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "DY+6",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/DY+6/cad/out/preview/clip_light.png, experiments/DY+6/cad/out/preview/clip_middle.png, experiments/DY+6/cad/out/preview/clip_heavy.png, experiments/DY+6/cad/out/preview/post.png and dist/preview/DY+6/page-1.png to dist/preview/DY+6/page-6.png; enlarged crops of pages 1, 2, 4, 5 and 6 were a second look only.",
+  "Q5.1: dist/preview/DY+6/page-1.png, What you need, shows exactly the four parts of spec.md section 8 and parts.json, each x1. Compared with experiments/DY+6/cad/out/preview/clip_light.png, clip_middle.png and clip_heavy.png: same ball, flat side, two flared fingers and notch; big hole, small hole, no hole, told apart by shape and word as well as colour. The post (A shape, flat top edge, cross-bar) matches experiments/DY+6/cad/out/preview/post.png, drawn standing on its feet and not in its print position.",
+  "Q5.1: parts in their steps: dist/preview/DY+6/page-4.png step 4 '1 x clip' (any clip; the light one is drawn), dist/preview/DY+6/page-5.png step 8 all three clips, step 9 '1 x post'. Counts match the CAD.",
+  "Q5.2: dist/preview/DY+6/page-2.png test fit: 'notch', 'centre line' and 'strip of tape' point at those features; the balance picture sets 4 to 5.5 cm from the card's front edge to the post's top edge, drawn at about 4.8 cm. The cutting picture agrees with CARD_W 260, CARD_L 170, FOLD 30 and CORNER 100.",
+  "Q5.3: dist/preview/DY+6/page-4.png steps 1 to 4: sides up, T-shaped keel, card upside down with the keel 5 cm behind the front edge (KEEL_X 50) and two tape strips, right way up and clip on to the stop with the line in the notch. Nothing blocks a later step: 34 mm stay free between fingers and keel (FINGER_L 16).",
+  "Q5.3: dist/preview/DY+6/page-5.png step 6 pinches the keel near its front end, nose forwards; step 7 separates first touch from sliding; step 8 pulls the clip off forwards; step 9 has the glider upside down, sides hanging clear of the 46 mm post, the mark above its top edge and clear of the keel tape. The poses are possible in the geometry.",
+  "dist/preview/DY+6/page-6.png: balance points in the science picture scale to about 6.8, 5.3 and 3.3 cm, as in features.json; the bend picture shows the back edge going up. The science picture leaves out the folded-up sides and cuts the keel without saying so (polish; not a step).",
+  "dist/preview/DY+6/page-3.png: lane and 'Clear!' pictures show the glider level, nose down the lane, everyone behind the line.",
+  "Q5.5: design/style/assets.svg has no DY+6 symbol; make_figs.py poses the parts of dy_plus_6.py directly, so the pictures follow the CAD."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+6/illustrations/make_figs.py science() (page 6, Why it works): the folded-up sides are missing from the side view and the keel is cropped with an outline that looks like its real back end. Draw the far side faintly behind the plate, or add the words 'sides not drawn'.",
+  "content/DY+6/illustrations/make_figs.py step8() (page 5, step 8): the 'light' label covers the top of the clip and its own pointer dot. Move the label up and left, clear of the ball.",
+  "content/DY+6/illustrations/make_figs.py adult_cut() (page 2, Cut the card): the 10 x 7 cm strip and its three lines are only in the text. Add the small strip with '10 cm', '7 cm' and '1.5 cm' beside the big piece."
+ ],
+ "judged_hash": "98887e1dfff98521a0a40fdb211288ee2004d92c42b1d5cc67593f80164c533c",
+ "pages_viewed": [
+  "dist/preview/DY+6/page-1.png",
+  "dist/preview/DY+6/page-2.png",
+  "dist/preview/DY+6/page-3.png",
+  "dist/preview/DY+6/page-4.png",
+  "dist/preview/DY+6/page-5.png",
+  "dist/preview/DY+6/page-6.png"
+ ],
+ "confidence": "high"
+}

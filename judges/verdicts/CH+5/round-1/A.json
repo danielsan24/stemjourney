@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "CH+5",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "A5.1: `make cad` and `make cad-check` run clean. cad/ch_plus_5.py (build123d) exports out/tray.stl and out/tray.3mf; check_mesh reports watertight, 1 body, 160.0 x 71.0 x 12.0 mm, overhang area 0, no bridges, no problems. My own trimesh load agrees: watertight, one body, solid volume 42.1 g of PLA, no downward face above the bed, and a contiguous cross-section at every height I cut (one piece in the floor; rim plus three wells above it).",
+  "A5.1: print_notes.md records material (PLA), orientation (flat floor down, wells up), 0.20 mm layers, 3 wall loops, 6 top and 6 bottom shell layers, no supports, no brim, and 40.5 g / 1.15 h from OrcaSlicer as stated there and in spec section 7. The volume model printed by cad-check gives 42.1 g / 1.33 h, which is consistent.",
+  "Watertight function: FLOOR 2.0 mm is 10 layers at 0.2 mm, fewer than the 6+6 shell layers, so solid; 1.2 mm (6 layers) remains under the marks; the 2.0 mm well walls are filled by 3 loops from each side. The notes give an overnight leak test with a clear reject rule, and the rim holds 23.4 ml against 15 ml in the wells. The notes state that nobody has printed it.",
+  "A5.2: one part and no bought object in a bore, so there is no fit to adjust; WELL_D, WELL_DEPTH, WELL_T, FLOOR, STRIP, RIM_H and the marks are named parameters. The syringe tip enters an open 40 mm well, so +/-0.15 mm cannot matter. print_notes.md 'Fits' refers to the coupon and says why it is not needed.",
+  "A5.3: longest side 160 mm (limit 170), nominal walls 2.0 mm, thinnest 1.2 mm under the cut marks, not load-bearing (limit 1.2). check_mesh min 0.38 mm is a single extreme reading with p01 1.20 and p05 1.72, attributable to ray hits at the 0.4 mm edge chamfers. Tier light, inside 72 g / 3.6 h, so no shrink pass is needed.",
+  "Q3: print/compatibility.md has a bed size and named stock PLA profile for A1, P2S, Prusa CORE One+, Creality K3 and A1 mini, and print_notes.md repeats the same profile names. The notes report slicing on A1, P2S and A1 mini and say openly that the Prusa and Creality profiles were not sliced.",
+  "Q4 A1 mini: native fit, 10 mm margin in x, no brim. out/bed_180mm/plate_1.3mf (the folder this repository writes for the A1 mini plates) loads watertight, 160 x 71 x 12 mm at the origin, clear of the x 156-180, y 152-180 corner; plates.json lists the one tray.",
+  "A5.4 does not apply: no LW-PLA part. Card rules (judges/JUDGES.md 'Cards') applied.",
+  "Image viewed: experiments/CH+5/cad/out/preview/tray.png (three walled wells, low rim, cut letters and scale bars). release/slicer.json is not among judge A's inputs and was not opened: slicer figures are taken as stated in print_notes.md."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/CH+5/cad/print_notes.md, parts table, tray row: 'est. h (each)' says 1.06, while cad/check_mesh.json est_hours is 1.16. Use the tool's figure or say what it leaves out.",
+  "experiments/CH+5/cad/print_notes.md, 'Sliced for this card' table: the folder `bed_220mm` is not in cad/out after `make cad` and `make cad-check` (only `bed_180mm`). Say where that folder is found or which command makes it.",
+  "print/a1mini.md line 471 still lists a CH+5 thread-holder bar with slots, a part the card no longer has. Remove the row or mark it as superseded."
+ ],
+ "judged_hash": "6662161e5c594ae506ce77320e0567423b096497d5e27ba99538e98f1901ecff",
+ "confidence": "high"
+}

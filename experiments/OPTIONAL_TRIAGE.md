@@ -17,11 +17,11 @@ Nothing here has been sliced, printed or tested. Grams and hours in the specs ar
 | FL+3 | Beetle Boats | 1 | water | simplify | Coin pods (salt at a pause, 29.6 mm roof bridge) and V hull go; barge against bowl, loaded with level teaspoons of salt. | none |
 | AC+5 | The Copycat Comb | 1 | sound | simplify | Tip masses, towel stand and guard frame go; hang one plain comb from two strings. The copying effect needs a test print first. | none |
 | AC+1 | The Wave Ladder | 2 | sound | build | Good as written, but hang about 100 g, not 500 g: with 500 g the wave crosses in 0.3 s, too fast to follow. | none |
-| AC+2 | Three Sizes of Whistle | 1 | sound | simplify | Keep the 100 % and 75 % whistles with own straws; the middle whistle and the stand go. Loud: keep the ear rule. | none (straw ladder coupon) |
+| AC+2 | Two Sizes of Whistle | 1 | sound | simplify | Keep the 100 % and 75 % whistles with own straws; the middle whistle and the stand go. Loud: keep the ear rule. | none |
 | AC+3 | The String Telephone | 1 | sound | build | Clear, cheap and safe: three cups with different floors, a yoghurt-pot talking cup, and a string held at waist height. | none |
 | AC+4 | Tubes That Sing When You Blow | 2 | sound | hold | Needs 1.5 to 5.8 litres of air a second to climb the notes: dizziness risk, and nobody has shown that these short tubes sing. | none |
 | BI+1 | Light from Below | 1 | living things | merge | Merge into Core BI-1, which survives: its camera already looks up through the sample with the light behind it. | none |
-| BI+2 | The Bottle That Breathes | 1 | living things | simplify | Keep the bottle, two film lungs and the pull sheet; the side vent, its plug and the leaky-chest test go. Film warning stays whole. | none (straw ladder coupon) |
+| BI+2 | The Bottle That Breathes | 1 | living things | simplify | Keep the bottle, two film lungs and the pull sheet; the side vent, its plug and the leaky-chest test go. Film warning stays whole. | none |
 | BI+3 | Damp or Dry? A Minibeast Choice | 1 | living things | build | Safe with at most six woodlice for 20 minutes, a card scoop, hand washing and release where they were found. | none |
 | BI+4 | The Pulse Pointer | 1 | living things | merge | Merge into Core BI-4, which survives: same pulse count before and after exercise; the 0.4 mm pivot play may hide the pulse. | none |
 | BI+5 | The Window Bee Hotel | 2 | living things | hold | A 6 mm half-round groove under flat film is only 3 mm high; also stings, wall hanging and a year of care. | none |
@@ -38,7 +38,7 @@ Nothing here has been sliced, printed or tested. Grams and hours in the specs ar
 | DY+6 | The Card-Plate Glider | 1 | motion and forces | simplify | Keep three weighted nose clips and the balance post; the 165 mm template (34 g alone) and the fin clip go. Easy glider before DY-5. | none |
 | DY+7 | The Printed Dart Glider | 2 | motion and forces | merge | Merge into DY+6, which survives: test bent-up tips in card. The rigid print must fly at about 7 m/s, not a gentle push. | none |
 | EM+1 | How Far Does the Magnet Reach? | 2 | magnets and charge | build | Good stand and test; the carriage must hold the wand lying flat, not upright. Takes over the sheet test from EM+3. | yes: EM-1 wand, real CAD checked: differs |
-| EM+2 | Weighing an Invisible Pull | 3 | magnets and charge | simplify | Tower, lead screw and stop ring go; use the EM+1 ruler stand and 5 to 20 mm gaps. The claimed curve near contact is wrong. | yes: EM-1 wand and capsule R, real CAD checked: differs |
+| EM+2 | Weighing an Invisible Pull | 3 | magnets and charge | simplify | Tower, lead screw and stop ring go; use an own stand (EM+1 as built has no ruler stand) and 5 to 20 mm gaps. The claimed curve near contact is wrong. | yes: EM-1 wand and capsule R, real CAD checked: differs |
 | EM+3 | What Stops the Magnet's Pull? | 1 | magnets and charge | merge | Merge into EM+1, which survives: same floating clip and same sheets, but heavier (70 g) and with coins and caps to seal. | yes: EM-1 wand, real CAD checked: differs |
 | EM+4 | Leaves That Push Apart | 2 | magnets and charge | simplify | Clear plastic pot instead of the printed housing, and the scale holder goes; print only the lid. Dry day needed. | none |
 | EM+5 | Charge You Can Carry | 2 | magnets and charge | build | Works with a bottle panel, foil and one printed plate; no charge store; people with implants skip the knuckle test. | none |
@@ -63,7 +63,7 @@ Nothing here has been sliced, printed or tested. Grams and hours in the specs ar
 | MS+1 | The Swinging-Pointer Scale | 2 | measuring | merge | Merge into MS+3, which survives: both teach making a scale with known loads; with real 2 g blocks its uneven ticks almost vanish. | yes: MS-1 pan, rider, blocks, pin, real CAD checked: differs |
 | MS+2 | The Overflow Can Detective | 2 | measuring | simplify | Coins, washers, marbles and blocks go; use a stone, a big spoon and a cork. Half a millimetre of water skin is 1.1 ml. | yes: MS-1 blocks, real CAD checked: differs |
 | MS+4 | The Clicking Measuring Wheel | 1 | measuring | build | Circumference is right (500 mm); settle the fork width (70 mm crown, 40 mm pin) and tongue thickness (0.8 or 1.2 mm). | none (own pin, MC-1 sizes: ok) |
-| MS+5 | How Tall Is the Courtyard Tree? | 1 | measuring | build | Simple and useful; print the angle table on the card, not in plastic. The rule on never looking at the sun stays whole. | none (straw ladder coupon) |
+| MS+5 | How Tall Is the Courtyard Tree? | 1 | measuring | build | Simple and useful; print the angle table on the card, not in plastic. The rule on never looking at the sun stays whole. | none |
 | OP+1 | The Turn-Dark Window | 1 | light | build | Safe and quick with one 4 euro film sheet; add tape layers and clear lids from OP+2 as the 9-12 extra. | none: nothing from OP-1 is used |
 | OP+2 | Rainbows Inside Plastic | 2 | light | merge | Merge into OP+1, which survives: clear lids and tape layers need no print; the clamp and sharp bottle strips go. | OP+1 ring and frame (not built yet) |
 | OP+3 | The Lens Rail | 2 | light | hold | The card lens can start a fire on a sunny sill long after the session; a warning cannot design that out. | none |
@@ -102,7 +102,7 @@ Not on the list, but they reuse parts too:
 - **FL+1** (MC-1, MS-1): its 36 to 44 mm pins are not the MC-1 pin (30 mm, `mc_1.py:35`); six blocks are a 12 g cargo.
 - **DY+1** (DY-1, proposed here): the real launcher has 5, 45 and 80 degree holes only (`DY-1/cad/dy_1.py:52`), so a new block is needed. `DY-1/model.py` gives 2.32 m at 30, 2.49 m at 45 and 2.08 m at 60 degrees.
 - **OP+2** reuses OP+1, an extra that is not built.
-- AC+2, BI+2, LO+1, LO+2, LO+3 and MS+5 use only sizes read from the fit coupon. DY+3 and PL+3 print their own gears.
+- LO+1, LO+2 and LO+3 use only sizes read from the fit coupon. AC+2, BI+2 and MS+5 as built do not need it. DY+3 and PL+3 print their own gears.
 
 ## Suggested build order
 
@@ -118,7 +118,7 @@ Not on the list, but they reuse parts too:
 
 **Difficulty 2, simplify:** MA+4, DY+5, MA+3, EM+4, PL+1, DY+1, MA+5, MC+5, LO+5, MA+2, MS+2, PL+2, CH+4, DY+4, MC+1, MC+3, DY+2.
 
-**Later, difficulty 3, simplify:** EM+2 (after EM+1, whose stand it uses) and FL+2.
+**Later, difficulty 3, simplify:** EM+2 (after EM+1; as built it has its own stand) and FL+2.
 
 ## The first three in detail
 
@@ -137,3 +137,49 @@ Not on the list, but they reuse parts too:
 7. **FL+2** needs two equal 10 ml syringes and 50 cm of tube per line. The tube is the FL-4 purchase, so a family that skipped FL-4 must buy it.
 8. **EM+4** needs a plastic straw; paper ones do not charge. DY-1's pack is plastic or plant-based plastic.
 9. **The pull figures for EM+2** come from EM-1's coin model, which was made for sorting, not for a force curve.
+
+## Built
+
+Date: 2026-12-30. These 37 cards were built, with their final titles. 35 are passed and offered. MA+5 and MS+4 are held (`held_note` in their `status.json`). The sections above keep the triage as it was made, apart from the title of AC+2 and the lines on the fit coupon and the EM+1 ruler stand, corrected on this date; each card's own `spec.md` holds the final design. Nobody has printed or tried any of them yet.
+
+| id | final title |
+|---|---|
+| MC+1 | The Click-Click Crane |
+| MC+3 | The Screw That Turns a Wheel |
+| MC+5 | The Floating Tower |
+| MA+1 | How Many Pointy Cups Fill the Box? |
+| MA+2 | The Two-Arm Drawing Machine |
+| MA+3 | Soap Film Shortcuts |
+| MA+4 | The Bridge That Holds Itself Up |
+| MA+5 | The Oval-Drawing Machine |
+| MS+2 | The Overflow Can Detective |
+| MS+4 | The Clicking Measuring Wheel |
+| MS+5 | How Tall Is the Courtyard Tree? |
+| FL+2 | The Claw Game |
+| OP+1 | The Turn-Dark Window |
+| OP+4 | How Big Is the Pinhole Picture? |
+| OP+5 | The Spinning Picture Drum |
+| AC+1 | The Wave Ladder |
+| AC+2 | Two Sizes of Whistle |
+| AC+3 | The String Telephone |
+| EM+1 | How Far Does the Magnet Reach? |
+| EM+2 | Weighing an Invisible Pull |
+| EM+4 | Leaves That Push Apart |
+| EM+5 | Charge You Can Carry |
+| DY+1 | Two Paths to the Target |
+| DY+4 | The Windmill Lifter |
+| DY+5 | The Ice Cube Race |
+| DY+6 | The Card-Plate Glider |
+| CH+1 | The Goo That Fights Back |
+| CH+2 | The Sieve Tower |
+| CH+4 | Molecules You Can Hold |
+| CH+5 | The Crystal Garden Tray |
+| BI+2 | The Bottle That Breathes |
+| BI+3 | Damp or Dry? A Minibeast Choice |
+| PL+1 | Stars on the Ceiling |
+| PL+2 | The Shake Table Towers |
+| PL+5 | Count the Wind |
+| LO+4 | The Five-and-One Bead Counter |
+| LO+5 | Push-Stick Logic Gates |
+
+Not built: DY+2 (The Counterweight Thrower): a working counterweight catapult; left as a prepared spec.

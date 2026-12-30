@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "MC+5",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MC+5/cad/out/preview/frame.png (the only part preview) and pages 1 to 6 of dist/pdf-a4/MC+5.pdf, rendered to PNG at 110 dpi. Read spec.md, expected.md, print_notes.md, mc_plus_5.py, parts.json and features.json (first part), check_mesh.json (first part), GUIDANCE.md (in part, sections 1 to 6).",
+  "K5.1: p5 step 7 states success in child-visible words ('The top stands, and only strings hold it'); p2 trial adds a criterion ('stand by itself for one minute'); p6 states and draws the test result ('tipped right over, away from the dot. It hangs on the middle string'). expected.md, a model estimate and not a bench test: lean 0.7 to 6.2 deg with four strings, against tipping in 100 % of 400 simulated homes with the dot string off, far above the assumed 3 deg eye noise.",
+  "K5.2, sloppy build: expected.md varies marks and knots by 3 mm, middle-string slip up to 3 mm, pull 1 to 8 N, string stretch and table level at once; 100 % stand under 10 deg and 90 % look level. The order of building (three marked strings, then one string pulled tight) leaves one adjustment.",
+  "K5.2, material and fit: string 0.7 to 1.2 mm has a home check (p2, 10 turns are 7 to 12 mm wide). The tapered slit jams all three string sizes at -0.15, nominal and +0.15 mm (cad assembly checks, re-run today, all passed); the adjustment is how far the string is slid in.",
+  "Main sensitivity: 10 mm slip of the middle string makes 75.8 % tip over (expected.md). It has a visible sign and a cure on p5 (leans, outside string loose, falls when let go; string slips: further in, wind once round the arm, thicker string), and the grown-up's trial the day before (p2) finds it first. Friction of real string in the slits is not bench-tested (spec section 12).",
+  "Other failures with sign and recovery: base rocks (p5), string will not go in (p5), arms touch (p4), wrong string out (p6), marker too light or on the table (p6), outside strings loose before a repeat (p6).",
+  "Unstated skill: steps 4 to 6 (p4) need two people, and p2 tells the grown-up to have somebody hold the top in the trial. Steps 3, 5, 6 and 8 each give an easier way or a swap for ages 6-8; 9-12 has a separate hanging-marker task with its own check in the trial.",
+  "K5.3: 30 min (6-8) and 40 min (9-12) are under the 45 and 60 min caps; about 20 min preparation and 5 min clean-up are stated (p1, p3).",
+  "Independence: a file listing showed names of scratch and log folders for this item; none was opened and no other verdict was read."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+5/story.md, p6 '9-12: go further', 'It still tips?': add a check for loose strings before blaming the marker, for example 'Are the other outside strings loose? The grown-up lets the top rise; pull the middle string up again.' The middle string may slip when the top tips in step 9.",
+  "content/MC+5/story.md, p4 step 6: say 'Keep it tight and slide it into the slit' instead of 'Now slide it into the slit'; slack let in at this moment is the main cause of a leaning top.",
+  "content/MC+5/story.md, p2 'The trial': add 'It does not stand? See the help on page 5.', so that the grown-up building alone finds the cures.",
+  "content/MC+5/story.md, p6 '9-12: go further': 'It must hang free' could add 'and touch no frame or other string'; a long marker can turn inwards against an arm."
+ ],
+ "judged_hash": "2a9733bad790b24d0d7dce745bd84ea223a4b92193bfc08660b045ead4bdbcda",
+ "confidence": "med"
+}

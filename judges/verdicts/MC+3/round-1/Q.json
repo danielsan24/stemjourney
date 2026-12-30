@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "MC+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/MC+3/cad/out/preview/base.png, screw.png, wheel.png, wheel_E.png; dist/preview/MC+3/page-1.png to page-6.png (all six); pages 1, 4, 5 and 6 also as enlarged crops of the built PDF to check callout tips.",
+  "Q5.1 count: spec section 8 has base, screw, wheel (one each) and a spare E wheel (0 on the plate). page-1.png What you need: base x1, screw x1, wheel x1 with a picture of each; page-4.png step 1 badges '1 x base', '1 x screw', step 2 '1 x wheel'. All match parts and print_notes.md.",
+  "Q5.1 shape: page-1.png parts picture against base.png: plate with long window, small window and cut-out triangle, stepped tube with split post, two open slots with a tall back and a low front: all present, not mirrored. Against screw.png: disc, four visible ridges of thread, one off-centre blind hollow. Against wheel.png: 12 teeth, knob pointed at one end, half-round hub each side.",
+  "Q5.2 labels: page-1.png knob = arrow, 1 wheel, 1 screw, hollow, disc, 2 slots (two tips, one in each slot), post, triangle and 1 base all end on the named feature, which exists in the CAD (features.json). page-3.png 'can pinch' ring is where teeth and thread meet. page-2.png tape labels end on the two strips; the triangle stays free.",
+  "Q5.3 order: page-4.png step 1 lays the screw in with the post empty, step 2 lets the wheel down over the post; the CAD checks (rebuilt here, all passed) give a free way in for both. The step 1 close-up shows the thin end pushed to the closed side, away from the post, as in the CAD section. page-3.png clean-up takes the wheel off first, then the screw: the only order the geometry allows.",
+  "Directions: page-2.png test-fit picture shows disc clockwise from the child and wheel clockwise from above, as print_notes.md assembly step 5. page-4.png step 3 has the hollow at the top and the pointed end towards the triangle, the CAD start position. page-6.png round picture: same direction, 12 teeth.",
+  "page-5.png steps 6 and 7: knob held above the thread, disc untouched in step 6, fingertip in the hollow in step 7; same viewpoint and proportions as steps 3 and 4. page-6.png slope drawn to scale, 9 mm over about 82 mm, as the CAD pitch and pitch circle.",
+  "Q5.5: make_figs.py poses the CAD solids themselves, so pictures follow a CAD change; the thread is redrawn from the CAD's own flank lines and looks the same as screw.png.",
+  "Not a 5: small picture polish remains, listed in non_blocking; none changes what a child would build or do."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+3/illustrations/make_figs.py answer() (page 6): the two small wiggle arrows float left of the knob, away from it, and read as up and down. Draw them close round the pointed end, as in step 6 but shorter.",
+  "make_figs.py step1() (page 4): the top of the frame and the '1 x screw' badge hide the thin end of the screw, which goes in the far slot. Lower the screw or widen the crop so that the thin end is seen.",
+  "make_figs.py step2() (page 4): the frame cuts the hand and the top of the knob, and the hand hides the pointed end although the text says 'Point the knob at the triangle'. Widen the crop upwards and move the hand off the point.",
+  "make_figs.py guess() (page 5): the base is drawn without its tape and with the knob back at the triangle, while steps 4 and 6 show tape and the knob one tooth on. Use the same state.",
+  "make_figs.py hero() (page 1): the frame cuts off the front corner of the base; widen the crop.",
+  "content/MC+3/story.md page 2, Test fit: say that the E wheel has an E on its knob, so that the two wheels, which look alike, are not mixed up."
+ ],
+ "judged_hash": "2803a60ac6cbad9b27dbdb0d16f8e3e0dfdcea40800e78f2bff920650a6cd7d2",
+ "pages_viewed": [
+  "dist/preview/MC+3/page-1.png",
+  "dist/preview/MC+3/page-2.png",
+  "dist/preview/MC+3/page-3.png",
+  "dist/preview/MC+3/page-4.png",
+  "dist/preview/MC+3/page-5.png",
+  "dist/preview/MC+3/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,785 @@
+{
+ "item": "DY+4",
+ "title": "The Windmill Lifter",
+ "station": null,
+ "concept": "Wind pushes a slanted blade sideways, so a wheel of slanted blades turns and can lift a load.",
+ "variable": "how the four card blades sit in the wheel: flat to the wind, slanted, or edge-on",
+ "explorers_question": "Which way must the blades sit to lift the passenger: flat, slanted or edge-on?",
+ "answer": {
+  "statement": "Slanted. The wind pushes slanted blades round, the wheel winds up the string and the passenger rises. Flat blades are pushed straight back and edge-on blades are hardly pushed at all, so the wheel stays still.",
+  "tokens": [
+   "(?i)\\bslanted (blades|slots)\\b[^.?]{0,40}\\b(lifts?|lifted|win|won|work|turns?|best)\\b",
+   "(?i)\\b(flat|edge-on|edge) (blades|slots)\\b[^.?]{0,50}\\b(stays? still|stood still|do(es)? not (turn|lift)|don.t (turn|lift))\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bpush(es|ed)? [^.?]{0,30}\\b(sideways|round the circle|straight back)\\b",
+   "(?i)\\bslips? past\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the wheel with blades in any one kind of slot, still; the passenger at its starting place; never a turning arrow, a rising passenger or a wound-up drum for one kind of slot alone. The grown-up pages say that one kind works, never which"
+ },
+ "guesses": [
+  {
+   "guess": "Flat: it catches the most wind.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)flat[:,.\\s*\\\"“”]+it catches the most wind"
+  },
+  {
+   "guess": "Slanted: it looks like a real windmill.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)slanted[:,.\\s*\\\"“”]+it looks like a real windmill"
+  },
+  {
+   "guess": "Edge-on: it is the thinnest.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)edge-on[:,.\\s*\\\"“”]+it is the thinnest"
+  }
+ ],
+ "parts": [
+  {
+   "id": "wheel",
+   "name": "wheel",
+   "qty": 1,
+   "role": "holds four card blades flat, slanted or edge-on; its drum winds the string; turns on the skewer",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "slots and three rings",
+   "reused_from": null
+  },
+  {
+   "id": "stand",
+   "name": "stand",
+   "qty": 1,
+   "role": "holds the skewer still at the table edge; its fork keeps the wheel on",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "the fork",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "card",
+    "qty": "one large cereal box, or thin flat card, not wavy cardboard: 4 blades of 56 × 122 mm, 1 passenger of 60 × 80 mm, 1 fan about A4; 9–12: 4 more pieces of 80 × 120 mm; card 0.25 to 0.6 mm thick; ages 9–12: a second box may help"
+   },
+   {
+    "item": "skewer",
+    "qty": "1 wooden skewer, 3 to 4 mm thick, cut to 12 cm by the grown-up"
+   },
+   {
+    "item": "string",
+    "qty": "80 cm, thin and soft (sewing thread is fine), not stiff kitchen twine over 1.5 mm"
+   },
+   {
+    "item": "tape",
+    "qty": "about 2 m, 12 to 25 mm wide"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, kitchen scissors, grown-up only"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "table",
+    "qty": "1, at least 70 cm high, one free edge"
+   }
+  ],
+  "nice": [
+   {
+    "item": "coloured pencils",
+    "why": "to draw the passenger"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "lift_lo_s",
+   "what": "seconds of fanning to the flag, slanted slots, 1 of 10 homes below",
+   "unit": "s",
+   "planned": 6,
+   "tolerance": 1,
+   "booklet_regex": "(?i)in about (\\d+) to \\d+ seconds",
+   "page": 3
+  },
+  {
+   "id": "lift_hi_s",
+   "what": "the same, 1 of 10 homes above",
+   "unit": "s",
+   "planned": 17,
+   "tolerance": 2,
+   "booklet_regex": "(?i)in about \\d+ to (\\d+) seconds",
+   "page": 3
+  },
+  {
+   "id": "flag_cm",
+   "what": "drum to tape flag",
+   "unit": "cm",
+   "planned": 40,
+   "tolerance": 0,
+   "booklet_regex": "(?i)flag[^.]{0,60}?(\\d+) cm",
+   "page": 4
+  },
+  {
+   "id": "passenger_cm",
+   "what": "drum to passenger",
+   "unit": "cm",
+   "planned": 60,
+   "tolerance": 0,
+   "booklet_regex": "(?i)passenger[^.]{0,60}?(\\d+) cm",
+   "page": 4
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "stiff",
+   "page": 4,
+   "symptom": "the wheel will not turn when you tap it",
+   "recovery": "see that it does not touch the stand and that the string hangs free; pull the skewer out and push it in again, up to the closed end",
+   "fix_regex": "(?i)will not turn when you tap[\\s\\S]{0,220}up to the closed end"
+  },
+  {
+   "id": "nothing_lifts",
+   "page": 5,
+   "symptom": "nothing lifts with any of the three kinds of slot",
+   "recovery": "tap the wheel: it must turn freely; then fan with bigger strokes, or let a second person fan beside you, also behind the fan line; then both try all three kinds again",
+   "fix_regex": "(?i)nothing lifts with any of the three kinds of slot[\\s\\S]{0,200}bigger strokes[\\s\\S]{0,80}second person[\\s\\S]{0,80}all three kinds again"
+  },
+  {
+   "id": "all_lift",
+   "page": 5,
+   "symptom": "more than one kind of slot lifts the passenger",
+   "recovery": "make the blades flat with your fingers, push them in to the end, and fan more softly",
+   "fix_regex": "(?i)more than one kind of slot[\\s\\S]{0,200}more softly"
+  },
+  {
+   "id": "stays_up",
+   "page": 5,
+   "symptom": "the passenger stays up after you stop",
+   "recovery": "that is fine: the wheel rubs on the skewer; wait until the wheel stands still, then turn it back by hand until the passenger is down",
+   "fix_regex": "(?i)passenger stays up after you stop[\\s\\S]{0,120}stands still[\\s\\S]{0,60}back by hand until the passenger is down"
+  },
+  {
+   "id": "blade_loose",
+   "page": 5,
+   "symptom": "a blade slides out",
+   "recovery": "wrap one layer of tape round its tongue",
+   "fix_regex": "(?i)blade slides out[\\s\\S]{0,120}tape round its tongue"
+  },
+  {
+   "id": "string_slips",
+   "page": 5,
+   "symptom": "the wheel turns but the string does not wind",
+   "recovery": "wait until the wheel stands still; tape the string's end to the drum again and wind one turn by hand, the way the wheel turns",
+   "fix_regex": "(?i)string does not wind[\\s\\S]{0,160}one turn by hand, the way the wheel turns"
+  },
+  {
+   "id": "stand_moves",
+   "page": 4,
+   "symptom": "the stand tips or slides",
+   "recovery": "grown-up: wipe the table dry and press down two new, longer strips of tape",
+   "fix_regex": "(?i)stand tips or slides[\\s\\S]{0,160}longer strips of tape"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:** one large cereal box, or thin flat card, not wavy cardboard (ages 9–12: a second box may help); 1 wooden skewer, 3 to 4 mm thick; thin, soft string or sewing thread, 80 cm; tape, about 2 m; kitchen scissors, a ruler and a pencil; a table at least 70 cm high with a free edge.",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:** coloured pencils, to draw the passenger.",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm,[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: peel off strings and any sharp first-layer lip with your fingers, never with a blade. Bits go in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+peel[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+with[\\s*]+your[\\s*]+fingers,[\\s*]+never[\\s*]+with[\\s*]+a[\\s*]+blade\\.[\\s*]+Bits[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "skewer_cut",
+   "page": 2,
+   "text": "Cut the skewer yourself: 12 cm long, measured from its blunt end. The pointed piece goes in the bin straight away. Both ends of your 12 cm piece must be blunt. The child never gets a pointed skewer. Use the kitchen scissors. Trim off any crushed or splintered rim: it can stick in the wheel. Bits go in the bin straight away.",
+   "regex": "(?i)Cut[\\s*]+the[\\s*]+skewer[\\s*]+yourself:[\\s*]+12[\\s*]+cm[\\s*]+long,[\\s*]+measured[\\s*]+from[\\s*]+its[\\s*]+blunt[\\s*]+end\\.[\\s*]+The[\\s*]+pointed[\\s*]+piece[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+Both[\\s*]+ends[\\s*]+of[\\s*]+your[\\s*]+12[\\s*]+cm[\\s*]+piece[\\s*]+must[\\s*]+be[\\s*]+blunt\\.[\\s*]+The[\\s*]+child[\\s*]+never[\\s*]+gets[\\s*]+a[\\s*]+pointed[\\s*]+skewer\\.[\\s*]+Use[\\s*]+the[\\s*]+kitchen[\\s*]+scissors\\.[\\s*]+Trim[\\s*]+off[\\s*]+any[\\s*]+crushed[\\s*]+or[\\s*]+splintered[\\s*]+rim:[\\s*]+it[\\s*]+can[\\s*]+stick[\\s*]+in[\\s*]+the[\\s*]+wheel\\.[\\s*]+Bits[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F14"
+  },
+  {
+   "id": "test_wheel",
+   "page": 2,
+   "text": "Test fit, right after printing: slide the wheel onto the skewer, up to the closed end. Hold the skewer level and tap the wheel: it must turn freely. Too tight? Pull out any strings of plastic, or take a thinner skewer.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+slide[\\s*]+the[\\s*]+wheel[\\s*]+onto[\\s*]+the[\\s*]+skewer,[\\s*]+up[\\s*]+to[\\s*]+the[\\s*]+closed[\\s*]+end\\.[\\s*]+Hold[\\s*]+the[\\s*]+skewer[\\s*]+level[\\s*]+and[\\s*]+tap[\\s*]+the[\\s*]+wheel:[\\s*]+it[\\s*]+must[\\s*]+turn[\\s*]+freely\\.[\\s*]+Too[\\s*]+tight\\?[\\s*]+Pull[\\s*]+out[\\s*]+any[\\s*]+strings[\\s*]+of[\\s*]+plastic,[\\s*]+or[\\s*]+take[\\s*]+a[\\s*]+thinner[\\s*]+skewer\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "card_cut",
+   "page": 2,
+   "text": "Cut from the cereal box: four blades, all the same size, 56 × 122 mm; from two corners at one short end of each blade, cut away a piece 21 mm wide and 12 mm long. A tongue 14 mm wide is left. The small corners go in the bin straight away. Cut one passenger, 60 × 80 mm. Keep one big side of the box, about A4, as the fan.",
+   "regex": "(?i)Cut[\\s*]+from[\\s*]+the[\\s*]+cereal[\\s*]+box:[\\s*]+four[\\s*]+blades,[\\s*]+all[\\s*]+the[\\s*]+same[\\s*]+size,[\\s*]+56[\\s*]+×[\\s*]+122[\\s*]+mm;[\\s*]+from[\\s*]+two[\\s*]+corners[\\s*]+at[\\s*]+one[\\s*]+short[\\s*]+end[\\s*]+of[\\s*]+each[\\s*]+blade,[\\s*]+cut[\\s*]+away[\\s*]+a[\\s*]+piece[\\s*]+21[\\s*]+mm[\\s*]+wide[\\s*]+and[\\s*]+12[\\s*]+mm[\\s*]+long\\.[\\s*]+A[\\s*]+tongue[\\s*]+14[\\s*]+mm[\\s*]+wide[\\s*]+is[\\s*]+left\\.[\\s*]+The[\\s*]+small[\\s*]+corners[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+Cut[\\s*]+one[\\s*]+passenger,[\\s*]+60[\\s*]+×[\\s*]+80[\\s*]+mm\\.[\\s*]+Keep[\\s*]+one[\\s*]+big[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+box,[\\s*]+about[\\s*]+A4,[\\s*]+as[\\s*]+the[\\s*]+fan\\.",
+   "why": "K"
+  },
+  {
+   "id": "scissors",
+   "page": 2,
+   "text": "The scissors stay with you, never with the child.",
+   "regex": "(?i)The[\\s*]+scissors[\\s*]+stay[\\s*]+with[\\s*]+you,[\\s*]+never[\\s*]+with[\\s*]+the[\\s*]+child\\.",
+   "why": "F14"
+  },
+  {
+   "id": "test_blade",
+   "page": 2,
+   "text": "Push the tongue of a blade into one slot of each kind. It must go in to the end and stay in when you turn the wheel upside down. Too loose? Wrap one layer of tape round the tongue. Too tight? Take thinner card. Two blades touch? Trim their sides a little.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+tongue[\\s*]+of[\\s*]+a[\\s*]+blade[\\s*]+into[\\s*]+one[\\s*]+slot[\\s*]+of[\\s*]+each[\\s*]+kind\\.[\\s*]+It[\\s*]+must[\\s*]+go[\\s*]+in[\\s*]+to[\\s*]+the[\\s*]+end[\\s*]+and[\\s*]+stay[\\s*]+in[\\s*]+when[\\s*]+you[\\s*]+turn[\\s*]+the[\\s*]+wheel[\\s*]+upside[\\s*]+down\\.[\\s*]+Too[\\s*]+loose\\?[\\s*]+Wrap[\\s*]+one[\\s*]+layer[\\s*]+of[\\s*]+tape[\\s*]+round[\\s*]+the[\\s*]+tongue\\.[\\s*]+Too[\\s*]+tight\\?[\\s*]+Take[\\s*]+thinner[\\s*]+card\\.[\\s*]+Two[\\s*]+blades[\\s*]+touch\\?[\\s*]+Trim[\\s*]+their[\\s*]+sides[\\s*]+a[\\s*]+little\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "Try it once yourself, the day before: build it as in the steps, and fan with each kind of slot while you count to 30. Fan gently, as your child would. With one kind the flag must reach the drum. If it does with none, fan with bigger strokes, or find a second person to fan beside the child. Do not tell the child which slots work.",
+   "regex": "(?i)Try[\\s*]+it[\\s*]+once[\\s*]+yourself,[\\s*]+the[\\s*]+day[\\s*]+before:[\\s*]+build[\\s*]+it[\\s*]+as[\\s*]+in[\\s*]+the[\\s*]+steps,[\\s*]+and[\\s*]+fan[\\s*]+with[\\s*]+each[\\s*]+kind[\\s*]+of[\\s*]+slot[\\s*]+while[\\s*]+you[\\s*]+count[\\s*]+to[\\s*]+30\\.[\\s*]+Fan[\\s*]+gently,[\\s*]+as[\\s*]+your[\\s*]+child[\\s*]+would\\.[\\s*]+With[\\s*]+one[\\s*]+kind[\\s*]+the[\\s*]+flag[\\s*]+must[\\s*]+reach[\\s*]+the[\\s*]+drum\\.[\\s*]+If[\\s*]+it[\\s*]+does[\\s*]+with[\\s*]+none,[\\s*]+fan[\\s*]+with[\\s*]+bigger[\\s*]+strokes,[\\s*]+or[\\s*]+find[\\s*]+a[\\s*]+second[\\s*]+person[\\s*]+to[\\s*]+fan[\\s*]+beside[\\s*]+the[\\s*]+child\\.[\\s*]+Do[\\s*]+not[\\s*]+tell[\\s*]+the[\\s*]+child[\\s*]+which[\\s*]+slots[\\s*]+work\\.",
+   "why": "K: nobody has built this design; the wind of a hand-held card is assumed"
+  },
+  {
+   "id": "trial_reset",
+   "page": 2,
+   "text": "Before each new kind of slot, wait until the wheel stands still. Passenger still up? Turn the wheel back by hand until the passenger hangs low again.",
+   "regex": "(?i)Before[\\s*]+each[\\s*]+new[\\s*]+kind[\\s*]+of[\\s*]+slot,[\\s*]+wait[\\s*]+until[\\s*]+the[\\s*]+wheel[\\s*]+stands[\\s*]+still\\.[\\s*]+Passenger[\\s*]+still[\\s*]+up\\?[\\s*]+Turn[\\s*]+the[\\s*]+wheel[\\s*]+back[\\s*]+by[\\s*]+hand[\\s*]+until[\\s*]+the[\\s*]+passenger[\\s*]+hangs[\\s*]+low[\\s*]+again\\.",
+   "why": "K"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: clear the table edge and the floor in front of it. Tape a line on the floor 50 cm in front of the wheel: the fan line. Keep one big step free all round the child who fans.",
+   "regex": "(?i)Set-up:[\\s*]+clear[\\s*]+the[\\s*]+table[\\s*]+edge[\\s*]+and[\\s*]+the[\\s*]+floor[\\s*]+in[\\s*]+front[\\s*]+of[\\s*]+it\\.[\\s*]+Tape[\\s*]+a[\\s*]+line[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+50[\\s*]+cm[\\s*]+in[\\s*]+front[\\s*]+of[\\s*]+the[\\s*]+wheel:[\\s*]+the[\\s*]+fan[\\s*]+line\\.[\\s*]+Keep[\\s*]+one[\\s*]+big[\\s*]+step[\\s*]+free[\\s*]+all[\\s*]+round[\\s*]+the[\\s*]+child[\\s*]+who[\\s*]+fans\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: print, cut the card and the skewer, tape the stand to the table, put the wheel in. The child does: tapes on the string and the passenger, moves the blades, fans, counts and says what they see.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+cut[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+the[\\s*]+skewer,[\\s*]+tape[\\s*]+the[\\s*]+stand[\\s*]+to[\\s*]+the[\\s*]+table,[\\s*]+put[\\s*]+the[\\s*]+wheel[\\s*]+in\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+tapes[\\s*]+on[\\s*]+the[\\s*]+string[\\s*]+and[\\s*]+the[\\s*]+passenger,[\\s*]+moves[\\s*]+the[\\s*]+blades,[\\s*]+fans,[\\s*]+counts[\\s*]+and[\\s*]+says[\\s*]+what[\\s*]+they[\\s*]+see\\.",
+   "why": "F17"
+  },
+  {
+   "id": "spinning",
+   "page": 3,
+   "text": "The wheel spins. Keep faces, fingers and hair away from it: fan from behind the fan line, tie long hair back, and touch the wheel only when it stands still.",
+   "regex": "(?i)The[\\s*]+wheel[\\s*]+spins\\.[\\s*]+Keep[\\s*]+faces,[\\s*]+fingers[\\s*]+and[\\s*]+hair[\\s*]+away[\\s*]+from[\\s*]+it:[\\s*]+fan[\\s*]+from[\\s*]+behind[\\s*]+the[\\s*]+fan[\\s*]+line,[\\s*]+tie[\\s*]+long[\\s*]+hair[\\s*]+back,[\\s*]+and[\\s*]+touch[\\s*]+the[\\s*]+wheel[\\s*]+only[\\s*]+when[\\s*]+it[\\s*]+stands[\\s*]+still\\.",
+   "why": "F15"
+  },
+  {
+   "id": "hand_wind",
+   "page": 3,
+   "text": "Make the wind only by hand, with the card. Never use an electric fan or a hair-dryer.",
+   "regex": "(?i)Make[\\s*]+the[\\s*]+wind[\\s*]+only[\\s*]+by[\\s*]+hand,[\\s*]+with[\\s*]+the[\\s*]+card\\.[\\s*]+Never[\\s*]+use[\\s*]+an[\\s*]+electric[\\s*]+fan[\\s*]+or[\\s*]+a[\\s*]+hair-dryer\\.",
+   "why": "F2, F3, F15"
+  },
+  {
+   "id": "card_only",
+   "page": 3,
+   "text": "The blades are card and nothing else: never wood, plastic or metal.",
+   "regex": "(?i)The[\\s*]+blades[\\s*]+are[\\s*]+card[\\s*]+and[\\s*]+nothing[\\s*]+else:[\\s*]+never[\\s*]+wood,[\\s*]+plastic[\\s*]+or[\\s*]+metal\\.",
+   "why": "F15"
+  },
+  {
+   "id": "feet_floor",
+   "page": 3,
+   "text": "Feet stay on the floor: nobody climbs on a chair or on the table.",
+   "regex": "(?i)Feet[\\s*]+stay[\\s*]+on[\\s*]+the[\\s*]+floor:[\\s*]+nobody[\\s*]+climbs[\\s*]+on[\\s*]+a[\\s*]+chair[\\s*]+or[\\s*]+on[\\s*]+the[\\s*]+table\\.",
+   "why": "F: height"
+  },
+  {
+   "id": "string_rule",
+   "page": 3,
+   "text": "The string is for the wheel only, never round a neck, a finger or a wrist.",
+   "regex": "(?i)The[\\s*]+string[\\s*]+is[\\s*]+for[\\s*]+the[\\s*]+wheel[\\s*]+only,[\\s*]+never[\\s*]+round[\\s*]+a[\\s*]+neck,[\\s*]+a[\\s*]+finger[\\s*]+or[\\s*]+a[\\s*]+wrist\\.",
+   "why": "F"
+  },
+  {
+   "id": "no_pull",
+   "page": 3,
+   "text": "Nobody pulls on the string or leans on the wheel: the stand could come off the table.",
+   "regex": "(?i)Nobody[\\s*]+pulls[\\s*]+on[\\s*]+the[\\s*]+string[\\s*]+or[\\s*]+leans[\\s*]+on[\\s*]+the[\\s*]+wheel:[\\s*]+the[\\s*]+stand[\\s*]+could[\\s*]+come[\\s*]+off[\\s*]+the[\\s*]+table\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "indoors",
+   "page": 3,
+   "text": "Indoors only: never use the windmill in the wind outdoors.",
+   "regex": "(?i)Indoors[\\s*]+only:[\\s*]+never[\\s*]+use[\\s*]+the[\\s*]+windmill[\\s*]+in[\\s*]+the[\\s*]+wind[\\s*]+outdoors\\.",
+   "why": "F: natural wind is not covered by the modelled blade speed"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "text": "Nothing the child handles is smaller than 3 cm: no coins, beads or clips as a load, only card.",
+   "regex": "(?i)Nothing[\\s*]+the[\\s*]+child[\\s*]+handles[\\s*]+is[\\s*]+smaller[\\s*]+than[\\s*]+3[\\s*]+cm:[\\s*]+no[\\s*]+coins,[\\s*]+beads[\\s*]+or[\\s*]+clips[\\s*]+as[\\s*]+a[\\s*]+load,[\\s*]+only[\\s*]+card\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the wheel's slots and rings, the stand's fork and the skewer for cracks, splinters and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+wheel['’]s[\\s*]+slots[\\s*]+and[\\s*]+rings,[\\s*]+the[\\s*]+stand['’]s[\\s*]+fork[\\s*]+and[\\s*]+the[\\s*]+skewer[\\s*]+for[\\s*]+cracks,[\\s*]+splinters[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F13"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the wheel, the stand or the skewer cracks, if a blade flies off, if the tape or the string comes loose, or if an arm gets tired.",
+   "regex": "(?i)stop if(?=[^.]*wheel)(?=[^.]*stand)(?=[^.]*skewer)(?=[^.]*blade)(?=[^.]*tape)(?=[^.]*string)",
+   "why": "F17"
+  },
+  {
+   "id": "cracked",
+   "page": 3,
+   "text": "A cracked part goes in the bin straight away; print a new one before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+cracked[\\s*]+part[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away;[\\s*]+print[\\s*]+a[\\s*]+new[\\s*]+one[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "F"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the string, the tape, the skewer, the card pieces and any broken bits out of reach, during and after the session: small bits can choke.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+string,[\\s*]+the[\\s*]+tape,[\\s*]+the[\\s*]+skewer,[\\s*]+the[\\s*]+card[\\s*]+pieces[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session:[\\s*]+small[\\s*]+bits[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "expect",
+   "page": 3,
+   "text": "What to expect: with one kind of slot the flag reaches the drum in about 6 to 17 seconds of steady fanning. With the other two the passenger stays where it is, or nearly. These numbers are worked out, not measured.",
+   "regex": "(?i)the flag reaches the drum in about \\d+ to \\d+ seconds",
+   "why": "K, N"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: take off the string, the blades and the tape. Used tape goes in the bin, spoilt card in the paper recycling. Keep the wheel, the stand, the skewer and the string in a closed box, out of reach of children under 3.",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+take[\\s*]+off[\\s*]+the[\\s*]+string,[\\s*]+the[\\s*]+blades[\\s*]+and[\\s*]+the[\\s*]+tape\\.[\\s*]+Used[\\s*]+tape[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin,[\\s*]+spoilt[\\s*]+card[\\s*]+in[\\s*]+the[\\s*]+paper[\\s*]+recycling\\.[\\s*]+Keep[\\s*]+the[\\s*]+wheel,[\\s*]+the[\\s*]+stand,[\\s*]+the[\\s*]+skewer[\\s*]+and[\\s*]+the[\\s*]+string[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Where does the wind push this blade?\" \"What changed when you moved the blades?\"",
+   "regex": "(?i)Ask,[\\s*]+don['’]t[\\s*]+tell:[\\s*]+[\"“”]Where[\\s*]+does[\\s*]+the[\\s*]+wind[\\s*]+push[\\s*]+this[\\s*]+blade\\?[\"“”][\\s*]+[\"“”]What[\\s*]+changed[\\s*]+when[\\s*]+you[\\s*]+moved[\\s*]+the[\\s*]+blades\\?[\"“”]",
+   "why": "N"
+  },
+  {
+   "id": "step_supervision",
+   "page": 4,
+   "text": "A grown-up stays with you the whole time.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+with[\\s*]+you[\\s*]+the[\\s*]+whole[\\s*]+time\\.",
+   "why": "F"
+  },
+  {
+   "id": "step_tape",
+   "page": 4,
+   "text": "Grown-up: tape the stand down before the wheel goes in.",
+   "regex": "(?i)Grown-up:[\\s*]+tape[\\s*]+the[\\s*]+stand[\\s*]+down[\\s*]+before[\\s*]+the[\\s*]+wheel[\\s*]+goes[\\s*]+in\\.",
+   "why": "K, F: without tape the wheel tips the stand (model)"
+  },
+  {
+   "id": "step_tape_2",
+   "page": 4,
+   "text": "Grown-up: a second strip of tape goes over the skewer and across the stand, onto the table.",
+   "regex": "(?i)Grown-up:[\\s*]+a[\\s*]+second[\\s*]+strip[\\s*]+of[\\s*]+tape[\\s*]+goes[\\s*]+over[\\s*]+the[\\s*]+skewer[\\s*]+and[\\s*]+across[\\s*]+the[\\s*]+stand,[\\s*]+onto[\\s*]+the[\\s*]+table\\.",
+   "why": "K: keeps the wheel in"
+  },
+  {
+   "id": "step_no_pull",
+   "page": 4,
+   "text": "Nobody pulls on the string or leans on the wheel: the stand could come off the table.",
+   "regex": "(?i)Nobody[\\s*]+pulls[\\s*]+on[\\s*]+the[\\s*]+string[\\s*]+or[\\s*]+leans[\\s*]+on[\\s*]+the[\\s*]+wheel:[\\s*]+the[\\s*]+stand[\\s*]+could[\\s*]+come[\\s*]+off[\\s*]+the[\\s*]+table\\.",
+   "why": "F"
+  },
+  {
+   "id": "step_string",
+   "page": 4,
+   "text": "The string is for the wheel only, never round a neck, a finger or a wrist.",
+   "regex": "(?i)The[\\s*]+string[\\s*]+is[\\s*]+for[\\s*]+the[\\s*]+wheel[\\s*]+only,[\\s*]+never[\\s*]+round[\\s*]+a[\\s*]+neck,[\\s*]+a[\\s*]+finger[\\s*]+or[\\s*]+a[\\s*]+wrist\\.",
+   "why": "F"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first: which slots will lift the passenger?",
+   "regex": "(?i)Guess[\\s*]+first:[\\s*]+which[\\s*]+slots[\\s*]+will[\\s*]+lift[\\s*]+the[\\s*]+passenger\\?",
+   "why": "G"
+  },
+  {
+   "id": "try_spinning",
+   "page": 5,
+   "text": "The wheel spins. Keep faces, fingers and hair away from it: fan from behind the fan line, tie long hair back, and touch the wheel only when it stands still.",
+   "regex": "(?i)The[\\s*]+wheel[\\s*]+spins\\.[\\s*]+Keep[\\s*]+faces,[\\s*]+fingers[\\s*]+and[\\s*]+hair[\\s*]+away[\\s*]+from[\\s*]+it:[\\s*]+fan[\\s*]+from[\\s*]+behind[\\s*]+the[\\s*]+fan[\\s*]+line,[\\s*]+tie[\\s*]+long[\\s*]+hair[\\s*]+back,[\\s*]+and[\\s*]+touch[\\s*]+the[\\s*]+wheel[\\s*]+only[\\s*]+when[\\s*]+it[\\s*]+stands[\\s*]+still\\.",
+   "why": "F15"
+  },
+  {
+   "id": "try_hand_wind",
+   "page": 5,
+   "text": "Make the wind only by hand, with the card. Never use an electric fan or a hair-dryer.",
+   "regex": "(?i)Make[\\s*]+the[\\s*]+wind[\\s*]+only[\\s*]+by[\\s*]+hand,[\\s*]+with[\\s*]+the[\\s*]+card\\.[\\s*]+Never[\\s*]+use[\\s*]+an[\\s*]+electric[\\s*]+fan[\\s*]+or[\\s*]+a[\\s*]+hair-dryer\\.",
+   "why": "F2, F3"
+  },
+  {
+   "id": "try_feet",
+   "page": 5,
+   "text": "Feet stay on the floor: nobody climbs on a chair or on the table.",
+   "regex": "(?i)Feet[\\s*]+stay[\\s*]+on[\\s*]+the[\\s*]+floor:[\\s*]+nobody[\\s*]+climbs[\\s*]+on[\\s*]+a[\\s*]+chair[\\s*]+or[\\s*]+on[\\s*]+the[\\s*]+table\\.",
+   "why": "F"
+  },
+  {
+   "id": "try_same",
+   "page": 5,
+   "text": "Fan the same way every time: same person, same card, same line, count to 30.",
+   "regex": "(?i)Fan[\\s*]+the[\\s*]+same[\\s*]+way[\\s*]+every[\\s*]+time:[\\s*]+same[\\s*]+person,[\\s*]+same[\\s*]+card,[\\s*]+same[\\s*]+line,[\\s*]+count[\\s*]+to[\\s*]+30\\.",
+   "why": "K: fair test"
+  },
+  {
+   "id": "try_stop",
+   "page": 5,
+   "text": "Stop fanning when the flag reaches the drum. Then hands off until the wheel stands still. The passenger may come down by itself or stay up.",
+   "regex": "(?i)Stop[\\s*]+fanning[\\s*]+when[\\s*]+the[\\s*]+flag[\\s*]+reaches[\\s*]+the[\\s*]+drum\\.[\\s*]+Then[\\s*]+hands[\\s*]+off[\\s*]+until[\\s*]+the[\\s*]+wheel[\\s*]+stands[\\s*]+still\\.[\\s*]+The[\\s*]+passenger[\\s*]+may[\\s*]+come[\\s*]+down[\\s*]+by[\\s*]+itself[\\s*]+or[\\s*]+stay[\\s*]+up\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "try_reset",
+   "page": 5,
+   "text": "Before every new try: Passenger still up? When the wheel stands still, turn it back slowly by hand until the passenger hangs low again.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+new[\\s*]+try:[\\s*]+Passenger[\\s*]+still[\\s*]+up\\?[\\s*]+When[\\s*]+the[\\s*]+wheel[\\s*]+stands[\\s*]+still,[\\s*]+turn[\\s*]+it[\\s*]+back[\\s*]+slowly[\\s*]+by[\\s*]+hand[\\s*]+until[\\s*]+the[\\s*]+passenger[\\s*]+hangs[\\s*]+low[\\s*]+again\\.",
+   "why": "K, M: the wheel rubs on the skewer, so the passenger often stays up (model.py, down())"
+  },
+  {
+   "id": "try_flag",
+   "page": 5,
+   "text": "Flag catches on a blade or the table? It is high enough: stop fanning.",
+   "regex": "(?i)Flag[\\s*]+catches[\\s*]+on[\\s*]+a[\\s*]+blade[\\s*]+or[\\s*]+the[\\s*]+table\\?[\\s*]+It[\\s*]+is[\\s*]+high[\\s*]+enough:[\\s*]+stop[\\s*]+fanning\\.",
+   "why": "K"
+  },
+  {
+   "id": "try_tired",
+   "page": 5,
+   "text": "Arm tired? Rest before the next turn.",
+   "regex": "(?i)Arm[\\s*]+tired\\?[\\s*]+Rest[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+turn\\.",
+   "why": "R, F"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 5,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn['’]t[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "further_safety",
+   "page": 6,
+   "text": "The wheel spins. Keep faces, fingers and hair away from it: fan from behind the fan line, tie long hair back, and touch the wheel only when it stands still.",
+   "regex": "(?i)The[\\s*]+wheel[\\s*]+spins\\.[\\s*]+Keep[\\s*]+faces,[\\s*]+fingers[\\s*]+and[\\s*]+hair[\\s*]+away[\\s*]+from[\\s*]+it:[\\s*]+fan[\\s*]+from[\\s*]+behind[\\s*]+the[\\s*]+fan[\\s*]+line,[\\s*]+tie[\\s*]+long[\\s*]+hair[\\s*]+back,[\\s*]+and[\\s*]+touch[\\s*]+the[\\s*]+wheel[\\s*]+only[\\s*]+when[\\s*]+it[\\s*]+stands[\\s*]+still\\.",
+   "why": "F15: page 6 asks for more fanning"
+  },
+  {
+   "id": "further_hand",
+   "page": 6,
+   "text": "Make the wind only by hand, with the card. Never use an electric fan or a hair-dryer.",
+   "regex": "(?i)Make[\\s*]+the[\\s*]+wind[\\s*]+only[\\s*]+by[\\s*]+hand,[\\s*]+with[\\s*]+the[\\s*]+card\\.[\\s*]+Never[\\s*]+use[\\s*]+an[\\s*]+electric[\\s*]+fan[\\s*]+or[\\s*]+a[\\s*]+hair-dryer\\.",
+   "why": "F2, F3"
+  },
+  {
+   "id": "further_stop",
+   "page": 6,
+   "text": "Stop fanning when the flag reaches the drum. Then hands off until the wheel stands still. The passenger may come down by itself or stay up.",
+   "regex": "(?i)Stop[\\s*]+fanning[\\s*]+when[\\s*]+the[\\s*]+flag[\\s*]+reaches[\\s*]+the[\\s*]+drum\\.[\\s*]+Then[\\s*]+hands[\\s*]+off[\\s*]+until[\\s*]+the[\\s*]+wheel[\\s*]+stands[\\s*]+still\\.[\\s*]+The[\\s*]+passenger[\\s*]+may[\\s*]+come[\\s*]+down[\\s*]+by[\\s*]+itself[\\s*]+or[\\s*]+stay[\\s*]+up\\.",
+   "why": "F, K, M"
+  },
+  {
+   "id": "further_reset",
+   "page": 6,
+   "text": "Before every new try: Passenger still up? When the wheel stands still, turn it back slowly by hand until the passenger hangs low again.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+new[\\s*]+try:[\\s*]+Passenger[\\s*]+still[\\s*]+up\\?[\\s*]+When[\\s*]+the[\\s*]+wheel[\\s*]+stands[\\s*]+still,[\\s*]+turn[\\s*]+it[\\s*]+back[\\s*]+slowly[\\s*]+by[\\s*]+hand[\\s*]+until[\\s*]+the[\\s*]+passenger[\\s*]+hangs[\\s*]+low[\\s*]+again\\.",
+   "why": "K, M"
+  },
+  {
+   "id": "strips_912",
+   "page": 3,
+   "text": "For ages 9–12, cut four more short strips.",
+   "regex": "(?i)For[\\s*]+ages[\\s*]+9–12,[\\s*]+cut[\\s*]+four[\\s*]+more[\\s*]+short[\\s*]+strips\\.",
+   "why": "F: the child has no reason to reach for the scissors"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "wheel": [
+   "rotor",
+   "propeller",
+   "hub"
+  ],
+  "blade": [
+   "sail",
+   "vane"
+  ],
+  "passenger": [
+   "cargo"
+  ],
+  "slanted": [
+   "tilted",
+   "angled"
+  ],
+  "edge-on": [
+   "sideways blades"
+  ],
+  "drum": [
+   "spool",
+   "reel"
+  ],
+  "fan line": [
+   "start line"
+  ],
+  "flag": [
+   "marker"
+  ],
+  "skewer": [
+   "axle",
+   "rod"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "settings",
+   "when": "printing",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm,[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\."
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+peel[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+with[\\s*]+your[\\s*]+fingers,[\\s*]+never[\\s*]+with[\\s*]+a[\\s*]+blade\\.[\\s*]+Bits[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "skewer_cut",
+   "when": "right after printing",
+   "regex": "(?i)Cut[\\s*]+the[\\s*]+skewer[\\s*]+yourself:[\\s*]+12[\\s*]+cm[\\s*]+long,[\\s*]+measured[\\s*]+from[\\s*]+its[\\s*]+blunt[\\s*]+end\\.[\\s*]+The[\\s*]+pointed[\\s*]+piece[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+Both[\\s*]+ends[\\s*]+of[\\s*]+your[\\s*]+12[\\s*]+cm[\\s*]+piece[\\s*]+must[\\s*]+be[\\s*]+blunt\\.[\\s*]+The[\\s*]+child[\\s*]+never[\\s*]+gets[\\s*]+a[\\s*]+pointed[\\s*]+skewer\\.[\\s*]+Use[\\s*]+the[\\s*]+kitchen[\\s*]+scissors\\.[\\s*]+Trim[\\s*]+off[\\s*]+any[\\s*]+crushed[\\s*]+or[\\s*]+splintered[\\s*]+rim:[\\s*]+it[\\s*]+can[\\s*]+stick[\\s*]+in[\\s*]+the[\\s*]+wheel\\.[\\s*]+Bits[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_wheel",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+slide[\\s*]+the[\\s*]+wheel[\\s*]+onto[\\s*]+the[\\s*]+skewer,[\\s*]+up[\\s*]+to[\\s*]+the[\\s*]+closed[\\s*]+end\\.[\\s*]+Hold[\\s*]+the[\\s*]+skewer[\\s*]+level[\\s*]+and[\\s*]+tap[\\s*]+the[\\s*]+wheel:[\\s*]+it[\\s*]+must[\\s*]+turn[\\s*]+freely\\.[\\s*]+Too[\\s*]+tight\\?[\\s*]+Pull[\\s*]+out[\\s*]+any[\\s*]+strings[\\s*]+of[\\s*]+plastic,[\\s*]+or[\\s*]+take[\\s*]+a[\\s*]+thinner[\\s*]+skewer\\."
+  },
+  {
+   "id": "card_cut",
+   "when": "the day before",
+   "regex": "(?i)Cut[\\s*]+from[\\s*]+the[\\s*]+cereal[\\s*]+box:[\\s*]+four[\\s*]+blades,[\\s*]+all[\\s*]+the[\\s*]+same[\\s*]+size,[\\s*]+56[\\s*]+×[\\s*]+122[\\s*]+mm;[\\s*]+from[\\s*]+two[\\s*]+corners[\\s*]+at[\\s*]+one[\\s*]+short[\\s*]+end[\\s*]+of[\\s*]+each[\\s*]+blade,[\\s*]+cut[\\s*]+away[\\s*]+a[\\s*]+piece[\\s*]+21[\\s*]+mm[\\s*]+wide[\\s*]+and[\\s*]+12[\\s*]+mm[\\s*]+long\\.[\\s*]+A[\\s*]+tongue[\\s*]+14[\\s*]+mm[\\s*]+wide[\\s*]+is[\\s*]+left\\.[\\s*]+The[\\s*]+small[\\s*]+corners[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+Cut[\\s*]+one[\\s*]+passenger,[\\s*]+60[\\s*]+×[\\s*]+80[\\s*]+mm\\.[\\s*]+Keep[\\s*]+one[\\s*]+big[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+box,[\\s*]+about[\\s*]+A4,[\\s*]+as[\\s*]+the[\\s*]+fan\\."
+  },
+  {
+   "id": "test_blade",
+   "when": "the day before",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+tongue[\\s*]+of[\\s*]+a[\\s*]+blade[\\s*]+into[\\s*]+one[\\s*]+slot[\\s*]+of[\\s*]+each[\\s*]+kind\\.[\\s*]+It[\\s*]+must[\\s*]+go[\\s*]+in[\\s*]+to[\\s*]+the[\\s*]+end[\\s*]+and[\\s*]+stay[\\s*]+in[\\s*]+when[\\s*]+you[\\s*]+turn[\\s*]+the[\\s*]+wheel[\\s*]+upside[\\s*]+down\\.[\\s*]+Too[\\s*]+loose\\?[\\s*]+Wrap[\\s*]+one[\\s*]+layer[\\s*]+of[\\s*]+tape[\\s*]+round[\\s*]+the[\\s*]+tongue\\.[\\s*]+Too[\\s*]+tight\\?[\\s*]+Take[\\s*]+thinner[\\s*]+card\\.[\\s*]+Two[\\s*]+blades[\\s*]+touch\\?[\\s*]+Trim[\\s*]+their[\\s*]+sides[\\s*]+a[\\s*]+little\\."
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)Try[\\s*]+it[\\s*]+once[\\s*]+yourself,[\\s*]+the[\\s*]+day[\\s*]+before:[\\s*]+build[\\s*]+it[\\s*]+as[\\s*]+in[\\s*]+the[\\s*]+steps,[\\s*]+and[\\s*]+fan[\\s*]+with[\\s*]+each[\\s*]+kind[\\s*]+of[\\s*]+slot[\\s*]+while[\\s*]+you[\\s*]+count[\\s*]+to[\\s*]+30\\.[\\s*]+Fan[\\s*]+gently,[\\s*]+as[\\s*]+your[\\s*]+child[\\s*]+would\\.[\\s*]+With[\\s*]+one[\\s*]+kind[\\s*]+the[\\s*]+flag[\\s*]+must[\\s*]+reach[\\s*]+the[\\s*]+drum\\.[\\s*]+If[\\s*]+it[\\s*]+does[\\s*]+with[\\s*]+none,[\\s*]+fan[\\s*]+with[\\s*]+bigger[\\s*]+strokes,[\\s*]+or[\\s*]+find[\\s*]+a[\\s*]+second[\\s*]+person[\\s*]+to[\\s*]+fan[\\s*]+beside[\\s*]+the[\\s*]+child\\.[\\s*]+Do[\\s*]+not[\\s*]+tell[\\s*]+the[\\s*]+child[\\s*]+which[\\s*]+slots[\\s*]+work\\."
+  },
+  {
+   "id": "set_up",
+   "when": "before the child joins",
+   "regex": "(?i)Set-up:[\\s*]+clear[\\s*]+the[\\s*]+table[\\s*]+edge[\\s*]+and[\\s*]+the[\\s*]+floor[\\s*]+in[\\s*]+front[\\s*]+of[\\s*]+it\\.[\\s*]+Tape[\\s*]+a[\\s*]+line[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+50[\\s*]+cm[\\s*]+in[\\s*]+front[\\s*]+of[\\s*]+the[\\s*]+wheel:[\\s*]+the[\\s*]+fan[\\s*]+line\\.[\\s*]+Keep[\\s*]+one[\\s*]+big[\\s*]+step[\\s*]+free[\\s*]+all[\\s*]+round[\\s*]+the[\\s*]+child[\\s*]+who[\\s*]+fans\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+take[\\s*]+off[\\s*]+the[\\s*]+string,[\\s*]+the[\\s*]+blades[\\s*]+and[\\s*]+the[\\s*]+tape\\.[\\s*]+Used[\\s*]+tape[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin,[\\s*]+spoilt[\\s*]+card[\\s*]+in[\\s*]+the[\\s*]+paper[\\s*]+recycling\\.[\\s*]+Keep[\\s*]+the[\\s*]+wheel,[\\s*]+the[\\s*]+stand,[\\s*]+the[\\s*]+skewer[\\s*]+and[\\s*]+the[\\s*]+string[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "slanted",
+   "text": "The wind hits a slanted blade and is turned aside. Part of its push moves the blade the other way, round the circle. All four blades push round the same way, so the wheel turns.",
+   "true_for": [
+    "slanted"
+   ],
+   "false_for": [
+    "flat",
+    "edge-on"
+   ]
+  },
+  {
+   "id": "flat",
+   "text": "The wind pushes a flat blade hard, but straight back, not round.",
+   "true_for": [
+    "flat"
+   ],
+   "false_for": [
+    "slanted",
+    "edge-on"
+   ]
+  },
+  {
+   "id": "edge",
+   "text": "The wind slips past an edge-on blade and hardly pushes it.",
+   "true_for": [
+    "edge-on"
+   ],
+   "false_for": [
+    "flat",
+    "slanted"
+   ]
+  },
+  {
+   "id": "energy",
+   "text": "The turning wheel winds up the string: moving air lifts the passenger.",
+   "true_for": [
+    "slanted"
+   ],
+   "false_for": [
+    "flat",
+    "edge-on"
+   ]
+  },
+  {
+   "id": "further_912",
+   "text": "9–12, go further: use the slanted slots. Fold a piece of card 80 × 120 mm in half and tape it to the passenger. Can the wheel still lift it before you count to 30? Bring the passenger down before each try. Add one card each time, up to four. Then take out two blades that face each other and start again. Each slanted blade adds its own push round, so two blades usually lift less than four.",
+   "true_for": [
+    "slanted"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, wheel into the stand",
+   "part": "wheel and blades, about 30 g; without tape the wheel tips the stand (cad/assembly_checks.json, tipping)",
+   "load_off_by": "grown-up holds the wheel up, lowers the neck into the fork, then tapes over the skewer",
+   "hands_away": "no hands need to stay away: nothing is stored",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 5, moving the blades",
+   "part": "wheel",
+   "load_off_by": "no load: the wheel stands still",
+   "hands_away": "nobody fans",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "note": "one hand holds the wheel, one moves a blade"
+  },
+  {
+   "where": "page 5, fanning",
+   "part": "passenger, 2 to 3 g, on the string",
+   "load_off_by": "the child stops fanning; when the wheel stands still, somebody turns it back by hand until the passenger hangs low (it may also come down by itself)",
+   "hands_away": "all hands stay away until the wheel stands still",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 5 test, page 6 answer",
+   "text": "slanted blades reach the flag; flat and edge-on blades do not",
+   "model_output": "slanted within a count of 30: 92.9 % of 4000 simulated homes; flat 0.2 %, edge-on 0.0 %",
+   "result": "clear"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "about 6 to 17 seconds",
+   "model_output": "[6, 9, 17] s (1 of 10 below, middle home, 1 of 10 above)",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "the passenger stays where it is, or nearly",
+   "model_output": "rises over 5 cm: flat 0.2 %, edge-on 1.9 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "pages 5 and 6, before every new try",
+   "text": "the passenger may come down by itself or stay up",
+   "model_output": "stays up when the fanning stops in 99.9 % of homes; its pull is 0.45 of the rubbing in the middle home; rubbing is assumed",
+   "result": "ok with 'may'"
+  },
+  {
+   "where": "page 6, 9–12",
+   "text": "two blades usually lift less than four",
+   "model_output": "four lift more extra cards in 83.2 % of homes, the same in 15.6 %; middle home 3 against 1",
+   "result": "ok with 'usually'"
+  },
+  {
+   "where": "page 2 table height",
+   "text": "at least 70 cm",
+   "model_output": "passenger's lower edge 35.0 mm above the floor at the start",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 spinning",
+   "text": "card blades only",
+   "model_output": "blade tips at most 3.2 m/s in the strongest fanning, no load, no rubbing",
+   "result": "ok"
+  }
+ ]
+}

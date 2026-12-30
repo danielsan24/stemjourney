@@ -1,0 +1,21 @@
+{
+ "judge": "M",
+ "item": "MC+3",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+3/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus an enlargement of the page 6 'go further' picture.",
+  "M5.1 page 6 Why it works: the thread as a gentle slope wound round a rod, the tooth pushing almost straight along the screw, a small turning part of the push, and friction being stronger is the correct reason why this worm cannot be back-driven. 'Nothing locks' and 'a steep or slippery thread can let the wheel turn the screw' prevent the 'worms always lock' misconception.",
+  "M5.1 page 6 slope diagram: 9 mm rise over about 82 mm gives atan(9/81.7) = 6.3 degrees, as in spec section 2, and it is drawn close to that proportion. The push arrow points along the screw's axis, which is right for a twisted wheel.",
+  "Direction of the arrows, pages 2, 4, 5 and 6: disc clockwise as the child sees it, wheel clockwise from above. The thread is right-handed (screw() and wheel_angle() in experiments/MC+3/cad/mc_plus_3.py, opened only to check this), and with the screw to the right of the wheel that pairing is correct.",
+  "M5.2: no intention is given to matter or forces; the explanation is mechanical. M5.3: the card has no separate 6-8 explanation; the block marked 9-12 keeps the causal structure in short sentences.",
+  "M5.4 page 6 'What did you see?': wheel wiggles, disc does not turn, may slide a tiny bit. This agrees with experiments/MC+3/expected.md (wiggle 3.9 to 6.7 degrees against 30 for a tooth, end play 0.6 mm, no back-driving in 2000 simulated homes, friction threshold about 0.10). Page 2 calls its expectation an estimate, and page 6 'If it doesn't work' treats a slipping smooth print as something to record. These are model estimates; no bench test exists.",
+  "M5.5: one thread and 12 teeth give one tooth (30 degrees) per turn and 12 turns per round, pages 4 and 6. Units are mm, cm, g, h and min. The guitar tuning peg link on page 6 is true of geared tuners and is limited by 'many'."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+3/story.md, page 6 Why it works: 'Nothing locks: rubbing holds the wheel' could read 'Nothing locks: rubbing holds the screw still, and the screw holds the wheel', to match the sentence before it. The present wording is true."
+ ],
+ "judged_hash": "c914402f3f8afb61259a85a801f202d4191206d21e6d0f5b6a6a724db0de353e",
+ "confidence": "high"
+}

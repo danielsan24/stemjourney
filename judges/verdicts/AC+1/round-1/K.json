@@ -1,0 +1,30 @@
+{
+ "judge": "K",
+ "item": "AC+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/AC+1/cad/out/preview/bar.png, handle.png, rack.png and pages 1 to 6 of dist/pdf-a4/AC+1.pdf (rendered at 110 dpi). The PDF, meshes and previews were already built and no episode source was newer than the PDF, so they were not rebuilt. No bench test exists: everything below is read against the model estimates.",
+  "K5.1 met: pages 5 and 6 define success visibly (the coloured dot of bar 6 swings towards the child, then once more; same side with the bottom free, other side with it held). expected.md: swings of about 42 and 31 degrees, about 1 s apart, against 3 degrees of eye noise.",
+  "K5.2, fit: well covered. One tapered slit (1.9 to 0.3 mm) jams strings of 0.7 to 1.5 mm even at +/-0.15 mm; racks have 0.5 mm clearance and set the 24 mm spacing; page 2 has a test fit with a thicker/thinner string choice and a weighed roll; page 4 has rows for hole, slit and sliding bar.",
+  "K5.2 not met, the hand movement: expected.md gives 99 % only for turns of 30 to 60 degrees taking 0.35 to 0.8 s. A hasty turn (0.2 to 0.35 s) works in 60 % of homes, with the right side seen in only 74 % with the bottom free; small turns (15 to 30 degrees) work in 73 %. spec.md section 2 says the card therefore tells the child to turn about 45 degrees, there and back while saying the words. Page 5 step 6 gives no size in words (only the from-above picture shows it) and does not say that the hands move at the pace of the words.",
+  "K5.2 not met, recovery for a hasty turn: no row on page 6 says to turn more slowly, and there is no row for 'bottom free, but the wave comes back on the other side'. The child then sees the opposite of the answer on page 6 with no route to the cause. Only the held-bottom case has a wrong-side row.",
+  "K5.2 not met, slack string: if one string is less snug than the other between two bars, the bars hang tilted (strings are 12 mm apart, so 1 mm of difference is about 5 degrees: my own geometry). Page 4's row 'slides down or hangs crooked' only says to pull the string down harder at that bar; that does not take out slack already locked between two jammed slits. Page 2 gives the same advice.",
+  "Page 6 blur row says only 'turn once, then hold quite still'; the lighter-roll recovery of spec.md section 9 is on page 2 only.",
+  "K5.3 met: session 45 min against the 60 min cap for 9-12; the grown-up's 15 min, 10 min plus about 25 min of building, 3 min set-up and 3 min clean-up are stated. These are estimates.",
+  "Band 9-12: instruction-following is within reach (grown-up ties the knots, a fallback for tricky threading). The observation is one dot, repeated three times per condition, with filming as a fallback.",
+  "K3.1 reached: a novice can get the effect, but it is sensitive to the pace and size of the turn, and the recovery for pace and for a slack string is not supplied. No K1.1 criterion: the grown-up's trial and most diagnostic rows are present."
+ ],
+ "blocking_fixes": [
+  "content/AC+1/story.md, page 5, step 6: state the size and the pace of the turn in words, e.g. 'Turn the handle about half of a quarter turn, as in the picture. Move as you say it, not faster: \"there\", \"back\".' Keep 'Now hold quite still'.",
+  "content/AC+1/story.md, page 6, 'If it doesn't work': add a row 'Bottom free, but the wave comes back on the other side? You turned too fast, or your hands did not stop. Wait until all bars rest. Turn more slowly, as you say \"there, back\", then hold quite still.' (add the same row to experiments/AC+1/spec.md section 9).",
+  "content/AC+1/story.md, page 4, 'If something goes wrong', row 'A bar slides down or hangs crooked': add the slack-string recovery, e.g. 'One string is loose between two bars? Lay the ladder in the racks. Push that string up out of the slit, pull it snug towards the top handle, and press it down again. Do the same at each bar up to the top handle.' (The grown-up unties the top knot first if the slack has to come out there.) Point to this row from the 'A bar hangs crooked?' sentence on page 2."
+ ],
+ "non_blocking": [
+  "Page 6, row 'Everything turns at once, or the bars blur?': add 'Still a blur? Hang a lighter roll, 50 to 120 g', as in spec.md section 9.",
+  "Page 2, 'The day before': say what happens to a ladder that the grown-up threaded alone (leave it built and start the session at step 5, or untie it so that the child can build).",
+  "Page 2, 'What to expect': the 99 in 100 holds only for turns of 30 to 60 degrees at the speed of the spoken words and a roll of 50 to 120 g; say so in a few words."
+ ],
+ "judged_hash": "e1e06aacb43e3d793547109a4a1b534260b2fc624af53d0db2d3c59df78b7c06",
+ "confidence": "med"
+}

@@ -1,0 +1,26 @@
+{
+ "judge": "M",
+ "item": "BI+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/BI+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png. Read: design/GUIDANCE.md (sections 1 to 8; the end of section 8 was cut off in my view), content/BI+2/story.md, content/BI+2/premise.md, experiments/BI+2/spec.md, experiments/BI+2/expected.md.",
+  "M5.1: page 6 'Why it works' gives the right chain: sheet down, more room, the air inside presses less, the air outside pushes air into the lungs. No 'suction' explanation anywhere. Guess A and C (page 5) are offered as guesses only and the result on page 6 contradicts them.",
+  "M5.2: no intention is given to air, lungs or film. The explanation is mechanistic.",
+  "M5.3: the 6-8 text keeps the causal order and stays true when the 9-12 lines add 'pressure' and the model's limits (spongy lungs that fill almost the whole chest, ribs that move out, bottle sides that stay still). All limits are true.",
+  "M5.4: page 3 labels the success rates 'model estimate' and adds that stiff or sticky film works less often; 'nearly every home' and 'about 9 of 10' match expected.md (99 %, 88 %). Page 6 has an 'If it doesn't work' box. Nobody has bench-tested the build, and the card does not claim it.",
+  "M5.4, my own check: a 65 mm wide bottle with the sheet moving from 32 mm in to 32 mm out gives about 2 x (1/3) x pi x 32.5^2 x 32 = 71 ml, less the slack, in line with the model's 67 ml: enough to fill two film corners visibly.",
+  "M5.5: units are cm, mm, g, h, litre. The film cuts fit the stated bag: 9 + 9 cm is under 22 cm, 9 + 20 cm is under 32 cm. 1.35 h is given as about 1.4 h, 21.4 g as about 21 g.",
+  "Thumb test, page 6: correct. With the hole closed no air can enter the lungs, and the sheet is hard to pull or creeps down as air leaks in. 'Hard to push up? Too much air has leaked in' (page 5) is also correct.",
+  "Pictures: page 6 shows the sheet arrow down with the air arrow down into the windpipe and fat lungs; the body picture shows a domed diaphragm with a downward arrow. Page 5 guess arrows match their captions. No arrow is wrong.",
+  "Not a 5: three small gaps in wording, listed in non_blocking. None makes a statement of the mechanism false."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/BI+2/story.md, page 2 'Try it once': the trial is done with 'no tape on the sheet', an arrangement for which spec section 3 estimates only 75 % (one lung), not the 99 % of the taped card. 'No change?' then blames the nut, the bands and the bag, never the untaped edge. Change it to: '**No change?** Air may leak in at the sheet's edge: tape it down and pull again. Still not? Turn the nut tighter and wind the lungs' bands tighter. Still not? Use another, thinner bag.'",
+  "content/BI+2/story.md, page 5 step 10 and page 6 'You do it too': 'What moves?' with a hand on the belly is never answered, which leaves room for the common idea that air goes into the belly. After 'It moves down.' add: 'It pushes your belly out. The air goes into your lungs, not your belly.'",
+  "content/BI+2/story.md, page 6 'Only one lung changes? That often happens' does not agree with page 3 'both lungs in about 9 of 10 homes'. Change to 'That can happen: the softer one goes first.'"
+ ],
+ "judged_hash": "9c691e32beaac9c7dd353e8571ceaae47a41ba272d0de1149532ab40ce6b88a2",
+ "confidence": "med"
+}

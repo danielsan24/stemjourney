@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "AC+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed experiments/AC+2/cad/out/preview/whistle_big.png and whistle_small.png, and dist/preview/AC+2/page-1.png to page-6.png; then enlarged crops of the figures on pages 1, 2, 4, 5 and 6 from the PDF. The previews show the printed orientation and hide the window (it is on the far side), so window, slot, edge and ramp were checked against cad/ac_plus_2.py and cad/features.json.",
+  "Q5.1: spec section 5 has 2 parts, each x1. page-1.png 'What you need' shows big whistle x1 and small whistle x1 with the right numbers 100 and 75, the straw hole in the left end and the window on top. Lengths in the picture are about 0.80 to 1 (CAD 119.8 / 150.4 = 0.80); the 200 mm straw is about 1.31 times the big whistle (CAD 1.33). Same bar silhouette as whistle_big.png and whistle_small.png. page-4.png step 1 names 1 x big whistle and 1 x straw; page-5.png step 5 names 1 x small whistle. No invented or missing part.",
+  "Orientation: in every use picture (page-1.png hero, page-4.png steps 2 and 3, page-5.png step 6, page-6.png phone figure) the window looks up, the straw is in the left end and the number is on the side facing the reader. This agrees with place() in the CAD: not mirrored, not the print-bed orientation.",
+  "page-2.png 'straw hole' close-up: teardrop with its peak to the side and the small square limiter behind it, as the CAD hole turned to its position in use. 'window' close-up: rectangular opening with the ramp on the closed-end side; the 'edge' callout touches the foot of the ramp, which is the real edge.",
+  "page-4.png step 1 and page-5.png step 5 cut-open insets: tapered hole, 6 mm straw wedged about two thirds in, limiter beyond it; the CAD gives 19.4 of 28 mm. 'it holds here' points at the contact of straw end and taper.",
+  "Q5.3: order is feasible: straw in the big whistle, hold and blow, put down, straw into the small whistle, blow, alternate. The straw is a pull-out taper fit, so nothing is blocked. The hand is on the closed half, clear of the window. page-2.png test fit shows the whistle hanging from the straw, as the text asks.",
+  "page-6.png section: straw hole, limiter, room, slot, window, ramp and tube are in the CAD order; the small tube is about 0.75 of the big one and the straw hole is the same size on both.",
+  "page-3.png shows only two whole straws with initials; no printed part. Q5.5: design/style/assets.svg has no whistle drawing; the figures are generated from the CAD by content/AC+2/illustrations/make_figs.py.",
+  "4 and not 5 because of the minor polish in non_blocking; none of it misstates a part or stops a step."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+2/illustrations/make_figs.py parts() and hero(), page 1: the callout dot covers the big whistle's window; end the leader at the rim of the window so that its shape stays visible.",
+  "content/AC+2/illustrations/make_figs.py adult_look(), page 2: the text sends the grown-up to 'the slot (the thin gap on the straw side of the window)', but the close-up neither shows nor labels it; add a 'slot' callout at the straw side of the window.",
+  "content/AC+2/illustrations/make_figs.py step 2, page 4: the label 'window up' leads into the inset with the red cross (finger on the window); point it at the window on the whistle in the main picture, so that the cross belongs only to the finger."
+ ],
+ "judged_hash": "1f91099981f7665557bd54dea45cd65cce016816c7c8098a397d21cced0ec288",
+ "pages_viewed": [
+  "dist/preview/AC+2/page-1.png",
+  "dist/preview/AC+2/page-2.png",
+  "dist/preview/AC+2/page-3.png",
+  "dist/preview/AC+2/page-4.png",
+  "dist/preview/AC+2/page-5.png",
+  "dist/preview/AC+2/page-6.png"
+ ],
+ "confidence": "high"
+}

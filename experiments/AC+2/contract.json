@@ -1,0 +1,677 @@
+{
+ "item": "AC+2",
+ "title": "Two Sizes of Whistle",
+ "station": null,
+ "concept": "The air inside a whistle swings at its own rate, set by the size of the air space: the same whistle made smaller swings more often and plays a higher note.",
+ "variable": "the size of the whistle: every inside length 100 % or 75 %, with the same straw and the same gentle breath",
+ "explorers_question": "One whistle, two sizes. Which note will the small one play?",
+ "answer": {
+  "statement": "The small whistle plays higher: about four thirds of the big whistle's number of swings in a second.",
+  "tokens": [
+   "(?i)\\bsmall whistle played the higher note\\b",
+   "(?i)\\bswings to and fro more often\\b",
+   "(?i)\\bfaster swings\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bswings to and fro more often\\b",
+   "(?i)\\bshorter column of air\\b",
+   "(?i)\\bfour thirds\\b"
+  ],
+  "symbols": [
+   "answer",
+   "result",
+   "higher"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "page 1: both whistles side by side with a straw in the big one; steps 1 to 4: the big whistle, blown, one wave; the guess: the small whistle with a question mark; steps 5 to 7: the straw in the small whistle, an ear and a question mark. Never two waves or two notes side by side, and no hertz numbers, before page 6. The Grown-up check gives the answer and the numbers to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "A: a lower note",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)A:\\W*a lower note"
+  },
+  {
+   "guess": "B: the same note",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)B:\\W*the same note"
+  },
+  {
+   "guess": "C: a higher note",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)C:\\W*a higher note"
+  }
+ ],
+ "parts": [
+  {
+   "id": "whistle_big",
+   "name": "big whistle",
+   "qty": 1,
+   "role": "sound",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "inspect_what": "edge in the window, rim of the straw hole",
+   "note": "marked 100"
+  },
+  {
+   "id": "whistle_small",
+   "name": "small whistle",
+   "qty": 1,
+   "role": "sound",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "inspect_what": "edge in the window, rim of the straw hole",
+   "note": "marked 75"
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "straws",
+    "qty": "1 new drinking straw for each person, 5 to 8 mm wide, about 20 cm long, whole, paper or plastic; the grown-up's trial needs one too"
+   },
+   {
+    "item": "paper clip",
+    "qty": "1, grown-up only, to pull strings of plastic out of the whistles; put away before the child comes"
+   },
+   {
+    "item": "dish soap",
+    "qty": "1 drop, and lukewarm water, to wash the whistles"
+   }
+  ],
+  "nice": [
+   {
+    "item": "tape",
+    "why": "one turn round a loose straw; initials"
+   },
+   {
+    "item": "pencil",
+    "why": "initials, guess and numbers"
+   },
+   {
+    "item": "smartphone",
+    "why": "9-12: a free sound app that shows hertz, installed by the grown-up"
+   },
+   {
+    "item": "closed bag or box",
+    "why": "keeps the whistles"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "big_hz",
+   "what": "note of the big whistle, gentle blow",
+   "unit": "Hz",
+   "planned": 750,
+   "tolerance": 30,
+   "booklet_regex": "(?i)big whistle shows about (\\d+) Hz",
+   "page": 2
+  },
+  {
+   "id": "small_hz",
+   "what": "note of the small whistle, gentle blow",
+   "unit": "Hz",
+   "planned": 1000,
+   "tolerance": 40,
+   "booklet_regex": "(?i)small one about (\\d+) Hz",
+   "page": 2
+  },
+  {
+   "id": "ratio",
+   "what": "small whistle's number over the big one's",
+   "unit": "times",
+   "planned": 1.33,
+   "tolerance": 0.07,
+   "booklet_regex": "(?i)about (\\d\\.\\d+) times as much",
+   "page": 2
+  },
+  {
+   "id": "db_gentle",
+   "what": "loudness of a gentle note at the blower's own ear, 30 cm",
+   "unit": "dB",
+   "planned": 85,
+   "tolerance": 7,
+   "booklet_regex": "(?i)about (\\d+) dB at the blower.s own ear",
+   "page": 3
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "air",
+   "symptom": "Only air, no note",
+   "cause": "the breath is too soft, a finger is on the window, or the straw leaks",
+   "recovery": "Blow a little harder. Fingers off the window. Push the straw in deeper with a small turn.",
+   "fix_regex": "(?i)Only\\ air,\\ no\\ note\\?[\\s\\S]{0,20}Blow\\s+a\\s+little\\s+harder\\.\\s+Fingers\\s+off"
+  },
+  {
+   "id": "squeak",
+   "symptom": "A squeak, or the note jumps up",
+   "cause": "the breath is too hard",
+   "recovery": "Blow softer and steadily.",
+   "fix_regex": "(?i)A\\ squeak,\\ or\\ the\\ note\\ jumps\\ up\\?[\\s\\S]{0,20}Blow\\s+softer\\s+and\\s+steadily\\."
+  },
+  {
+   "id": "loose",
+   "symptom": "The straw falls out or leaks",
+   "cause": "a straw at the edge of the allowed sizes",
+   "recovery": "A grown-up puts one turn of tape round the end that goes into the whistle, or takes another straw, 5 to 8 mm wide.",
+   "fix_regex": "(?i)The\\ straw\\ falls\\ out\\ or\\ leaks\\?[\\s\\S]{0,20}A\\s+grown\\-up\\s+puts\\s+one\\s+turn\\s+of"
+  },
+  {
+   "id": "wet",
+   "symptom": "The note goes weak after some puffs",
+   "cause": "drops from the breath sit in the slot",
+   "recovery": "Straw out, window down, shake the whistle over a cloth. Wait 2 minutes.",
+   "fix_regex": "(?i)The\\ note\\ goes\\ weak\\ after\\ some\\ puffs\\?[\\s\\S]{0,20}Straw\\s+out,\\s+window\\s+down,\\s+shake\\s+the"
+  },
+  {
+   "id": "same",
+   "symptom": "Both notes sound alike, or the big one sounds higher",
+   "cause": "the big whistle is squeaking, the breath changed, or there was a long pause",
+   "recovery": "The big whistle may be squeaking. Blow it softer until its low note comes back. Then blow big, small, big, small, just as gently.",
+   "fix_regex": "(?i)Both\\s+notes\\s+sound\\s+alike,\\s+or\\s+the\\s+big\\s+one\\s+sounds\\s+higher\\?[\\s\\S]{0,20}The\\s+big\\s+whistle\\s+may\\s+be\\s+squeaking\\.\\s+Blow\\s+it\\s+softer"
+  },
+  {
+   "id": "silent",
+   "symptom": "One whistle stays silent",
+   "cause": "the breath is too soft, the straw leaks, a string of plastic in the window or in the straw hole, or a rough edge",
+   "recovery": "Straw out of your mouth first. Push it in deeper with a small turn. Blow a little harder. Still silent? Straw out. A grown-up pulls any string out of the window with the paper clip and puts the clip away again. No better? That whistle is printed again before the next session.",
+   "fix_regex": "(?i)One\\s+whistle\\s+stays\\s+silent\\?[\\s\\S]{0,20}Straw\\s+out\\s+of\\s+your\\s+mouth\\s+first\\.\\s+Push\\s+it\\s+in\\s+deeper"
+  },
+  {
+   "id": "app",
+   "symptom": "The number keeps changing",
+   "cause": "noise, or the phone moves",
+   "recovery": "Close the door, leave the phone on the table. Hold the note for 2 counts.",
+   "fix_regex": "(?i)The\\ number\\ keeps\\ changing\\?[\\s\\S]{0,20}Close\\s+the\\s+door,\\s+leave\\s+the\\s+phone"
+  },
+  {
+   "id": "high",
+   "symptom": "Far above 780 Hz on the big whistle",
+   "cause": "the breath is too hard: the whistle squeaks",
+   "recovery": "It is squeaking. Blow softer.",
+   "fix_regex": "(?i)Far\\s+above\\s+780\\s+Hz\\s+on\\s+the\\s+big\\s+whistle\\?[\\s\\S]{0,20}It\\s+is\\s+squeaking\\.\\s+Blow\\s+softer\\."
+  },
+  {
+   "id": "crack",
+   "symptom": "Something cracks, a straw splits, an ear hurts, or somebody feels dizzy",
+   "cause": "wear, or too much blowing",
+   "recovery": "stop, straw out of the mouth, whistle down, tell the grown-up",
+   "fix_regex": "(?i)feel\\s+dizzy\\?\\s+Stop:\\s+straw\\s+out\\s+of\\s+your\\s+mouth"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "straw_p1",
+   "page": 1,
+   "regex": "(?i)5\\s+to\\s+8\\s+mm\\s+wide",
+   "why": "K: the straw hole takes this range"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)Print\\s+in\\s+a\\s+ventilated\\s+room;\\s+children\\s+stay\\s+away\\s+from\\s+the\\s+running\\s+printer\\.",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "regex": "(?i)AC-plus-2-print[\\s\\S]{0,60}220 mm[\\s\\S]{0,60}A1 mini[\\s\\S]{0,120}no brim, no supports",
+   "why": "A"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)Peel\\s+off\\s+loose\\s+strings\\s+and\\s+any\\s+first\\-layer\\s+lip\\s+with\\s+your\\s+fingers\\.\\s+Look\\s+into\\s+the\\s+window\\s+and\\s+the\\s+straw\\s+hole\\s+of\\s+both\\s+whistles\\.\\s+A\\s+string\\s+inside\\?\\s+Pull\\s+it\\s+out\\s+with\\s+the\\s+end\\s+of\\s+a\\s+straightened\\s+paper\\s+clip,\\s+without\\s+scratching\\s+the\\s+edge,\\s+then\\s+shake\\s+the\\s+whistle\\s+and\\s+tap\\s+it\\s+on\\s+the\\s+table\\.\\s+Put\\s+the\\s+paper\\s+clip\\s+away\\s+before\\s+the\\s+child\\s+comes\\.",
+   "why": "F, K: strings silence a whistle or come out with the breath"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)test fit, right after printing\\W*push a clean straw into each straw hole",
+   "why": "K/N"
+  },
+  {
+   "id": "straw_fix",
+   "page": 2,
+   "regex": "(?i)Too\\s+loose\\?\\s+One\\s+turn\\s+of\\s+tape\\s+round\\s+the\\s+straw.s\\s+end\\s+that\\s+goes\\s+into\\s+the\\s+whistle,\\s+never\\s+at\\s+the\\s+mouth\\s+end\\.\\s+Not\\s+between\\s+5\\s+and\\s+8\\s+mm\\s+wide\\?\\s+Use\\s+another\\s+straw\\.",
+   "why": "K"
+  },
+  {
+   "id": "dry_run",
+   "page": 2,
+   "regex": "(?i)once yourself,\\W*with your own straw\\.\\s+Both\\s+whistles\\s+must\\s+give\\s+a\\s+clear,\\s+steady\\s+note",
+   "why": "K: the whistles have never been blown"
+  },
+  {
+   "id": "dry_fix",
+   "page": 2,
+   "regex": "(?i)Only\\s+air\\?\\s+Blow\\s+a\\s+little\\s+harder,\\s+look\\s+for\\s+a\\s+string\\s+in\\s+the\\s+window,\\s+push\\s+the\\s+straw\\s+in\\s+deeper\\.\\s+Still\\s+silent\\?\\s+Look\\s+for\\s+a\\s+blob\\s+or\\s+a\\s+string\\s+in\\s+the\\s+slot\\s+\\(the\\s+thin\\s+gap\\s+on\\s+the\\s+straw\\s+side\\s+of\\s+the\\s+window\\)\\s+and\\s+on\\s+the\\s+edge,\\s+and\\s+clear\\s+it\\s+as\\s+above\\.\\s+No\\s+better\\?\\s+Print\\s+that\\s+whistle\\s+again\\s+before\\s+the\\s+session,\\s+with\\s+another\\s+spool\\s+if\\s+this\\s+one\\s+makes\\s+strings\\.\\s+Then\\s+throw\\s+your\\s+straw\\s+away\\.",
+   "why": "K"
+  },
+  {
+   "id": "expect",
+   "page": 2,
+   "regex": "(?i)what to expect \\(model estimates\\)",
+   "why": "K"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "regex": "(?i)A\\s+quiet\\s+room\\s+with\\s+a\\s+table\\s+and\\s+chairs\\.\\s+One\\s+new\\s+straw\\s+for\\s+each\\s+child,\\s+whole,\\s+about\\s+20\\s+cm\\s+long,\\s+with\\s+the\\s+child.s\\s+initial\\s+on\\s+it\\s+in\\s+pencil\\s+or\\s+on\\s+a\\s+bit\\s+of\\s+tape\\s+in\\s+the\\s+middle\\.\\s+Never\\s+cut\\s+the\\s+straw:\\s+its\\s+length\\s+keeps\\s+the\\s+window\\s+away\\s+from\\s+the\\s+face\\.",
+   "why": "F, hygiene and distance"
+  },
+  {
+   "id": "app",
+   "page": 2,
+   "regex": "(?i)For\\s+\"go\\s+further\",\\s+put\\s+a\\s+free\\s+sound\\s+app\\s+that\\s+shows\\s+hertz\\s+\\(Hz\\)\\s+on\\s+your\\s+phone\\s+the\\s+day\\s+before;\\s+it\\s+needs\\s+no\\s+account\\.",
+   "why": "9-12, optional"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[\\s\\S]{0,200}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "ears",
+   "page": 3,
+   "regex": "(?i)Blow\\s+gently,\\s+for\\s+2\\s+slow\\s+counts\\s+at\\s+a\\s+time,\\s+never\\s+as\\s+hard\\s+as\\s+you\\s+can\\.\\s+Never\\s+blow\\s+a\\s+whistle\\s+near\\s+anybody.s\\s+ear\\.\\s+Everybody\\s+else\\s+stays\\s+at\\s+least\\s+1\\s+m\\s+away\\s+\\(a\\s+big\\s+step\\),\\s+and\\s+nobody\\s+leans\\s+over\\s+the\\s+window\\.",
+   "why": "F: noise"
+  },
+  {
+   "id": "loud_why",
+   "page": 3,
+   "regex": "(?i)A\\s+gentle\\s+note\\s+is\\s+about\\s+85\\s+dB\\s+at\\s+the\\s+blower.s\\s+own\\s+ear\\.\\s+Blown\\s+hard\\s+right\\s+beside\\s+an\\s+ear\\s+it\\s+is\\s+over\\s+100\\s+dB:\\s+that\\s+can\\s+hurt\\s+hearing\\s+\\(model\\s+estimates\\)\\.",
+   "why": "F: noise"
+  },
+  {
+   "id": "one_whistle",
+   "page": 3,
+   "regex": "(?i)Only\\s+one\\s+whistle\\s+sounds\\s+at\\s+a\\s+time\\.\\s+About\\s+15\\s+short\\s+puffs\\s+for\\s+each\\s+child\\s+are\\s+enough\\s+for\\s+one\\s+day\\.",
+   "why": "F: noise, dizziness"
+  },
+  {
+   "id": "breath",
+   "page": 3,
+   "regex": "(?i)take\\s+one\\s+calm\\s+breath\\s+between\\s+two\\s+puffs\\.\\s+Blow\\s+out\\s+only:\\s+never\\s+suck\\s+air\\s+through\\s+the\\s+whistle,\\s+because\\s+a\\s+loose\\s+bit\\s+of\\s+plastic\\s+could\\s+come\\s+with\\s+it\\.",
+   "why": "F: dizziness, small bits"
+  },
+  {
+   "id": "mouths",
+   "page": 3,
+   "regex": "(?i)only\\s+the\\s+straw\\s+goes\\s+into\\s+the\\s+mouth,\\s+never\\s+the\\s+whistle\\.\\s+Each\\s+child\\s+has\\s+their\\s+own\\s+straw:\\s+never\\s+share\\s+one\\.\\s+Has\\s+somebody\\s+a\\s+cold\\?\\s+Do\\s+it\\s+another\\s+day\\.",
+   "why": "F18"
+  },
+  {
+   "id": "sit",
+   "page": 3,
+   "regex": "(?i)sit\\s+down\\s+while\\s+the\\s+straw\\s+is\\s+in\\s+your\\s+mouth\\.\\s+Never\\s+walk\\s+or\\s+run\\s+with\\s+it\\.\\s+Take\\s+it\\s+out\\s+of\\s+your\\s+mouth\\s+before\\s+you\\s+stand\\s+up\\s+or\\s+change\\s+whistles\\.",
+   "why": "F: straw in the mouth"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "regex": "(?i)the\\s+whistles\\s+are\\s+120\\s+mm\\s+and\\s+150\\s+mm\\s+long\\.\\s+Only\\s+the\\s+straw\\s+goes\\s+into\\s+a\\s+whistle:\\s+no\\s+beads,\\s+no\\s+beans,\\s+no\\s+paper,\\s+no\\s+pencil\\.",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*whistles)(?=[^.]*edge)(?=[^.]*rim)(?=[^.]*straws)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)If\\s+a\\s+piece\\s+has\\s+cracked\\s+or\\s+snapped\\s+off,\\s+bin\\s+the\\s+small\\s+piece\\s+straight\\s+away\\s+and\\s+reprint\\s+the\\s+part\\.",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*whistle cracks)(?=[^.]*edge)(?=[^.]*rim)(?=[^.]*straw splits)(?=[^.]*ear hurts)(?=[^.]*dizzy)(?=[^.]*out of reach)",
+   "why": "F17"
+  },
+  {
+   "id": "dizzy",
+   "page": 3,
+   "regex": "(?i)Dizzy\\?\\s+Sit\\s+still\\s+and\\s+breathe\\s+calmly;\\s+no\\s+more\\s+blowing\\s+today\\.",
+   "why": "F"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "regex": "(?i)A\\s+new\\s+whistle\\s+is\\s+printed\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)under 3\\)(?=[^\\n]*whistles)(?=[^\\n]*straws)(?=[^\\n]*broken bits)(?=[^\\n]*out of their reach)(?=[^\\n]*stay away from the table)",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)Straws\\s+and\\s+broken\\s+bits\\s+go\\s+in\\s+the\\s+bin\\.\\s+The\\s+grown\\-up\\s+washes\\s+both\\s+whistles\\s+at\\s+the\\s+sink,\\s+in\\s+lukewarm\\s+water\\s+with\\s+a\\s+drop\\s+of\\s+dish\\s+soap,\\s+rinses\\s+them,\\s+shakes\\s+the\\s+water\\s+out,\\s+empties\\s+the\\s+sink\\s+or\\s+bowl\\s+straight\\s+away\\s+and\\s+wipes\\s+up\\s+drips\\s+at\\s+once\\.\\s+Let\\s+them\\s+dry\\s+overnight\\s+with\\s+the\\s+straw\\s+hole\\s+down\\.\\s+Then\\s+keep\\s+them\\s+in\\s+a\\s+closed\\s+bag\\s+or\\s+box,\\s+out\\s+of\\s+reach:\\s+whistles\\s+come\\s+out\\s+only\\s+with\\s+a\\s+grown\\-up\\.\\s+Spilt\\s+water\\s+on\\s+the\\s+floor\\?\\s+Wipe\\s+it\\s+up\\s+at\\s+once:\\s+a\\s+wet\\s+floor\\s+is\\s+slippery\\.",
+   "why": "GUIDANCE 7.3, F16"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don.t tell",
+   "why": "G/N"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)Stay\\s+with\\s+the\\s+child\\s+for\\s+the\\s+whole\\s+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "safe_p4",
+   "page": 4,
+   "regex": "(?i)A\\s+grown\\-up\\s+stays\\s+with\\s+you\\.\\s+Sit\\s+down\\s+while\\s+the\\s+straw\\s+is\\s+in\\s+your\\s+mouth\\.\\s+Blow\\s+gently,\\s+for\\s+2\\s+slow\\s+counts,\\s+then\\s+take\\s+one\\s+calm\\s+breath\\.\\s+Never\\s+blow\\s+a\\s+whistle\\s+near\\s+anybody.s\\s+ear\\.\\s+Everybody\\s+else\\s+stays\\s+at\\s+least\\s+1\\s+m\\s+away\\.\\s+Blow\\s+out\\s+only,\\s+never\\s+suck\\.\\s+Only\\s+your\\s+own\\s+straw\\s+goes\\s+into\\s+your\\s+mouth,\\s+never\\s+the\\s+whistle\\.",
+   "why": "F: repeat, in full, at the steps"
+  },
+  {
+   "id": "safe_p5",
+   "page": 5,
+   "regex": "(?i)A\\s+grown\\-up\\s+stays\\s+with\\s+you\\.\\s+Sit\\s+down\\s+while\\s+the\\s+straw\\s+is\\s+in\\s+your\\s+mouth\\.\\s+Blow\\s+gently,\\s+for\\s+2\\s+slow\\s+counts,\\s+then\\s+take\\s+one\\s+calm\\s+breath\\.\\s+Never\\s+blow\\s+a\\s+whistle\\s+near\\s+anybody.s\\s+ear\\.\\s+Everybody\\s+else\\s+stays\\s+at\\s+least\\s+1\\s+m\\s+away\\.\\s+Blow\\s+out\\s+only,\\s+never\\s+suck\\.\\s+Only\\s+your\\s+own\\s+straw\\s+goes\\s+into\\s+your\\s+mouth,\\s+never\\s+the\\s+whistle\\.",
+   "why": "F: repeat, in full, at the steps"
+  },
+  {
+   "id": "safe_p6",
+   "page": 6,
+   "regex": "(?i)A\\s+grown\\-up\\s+stays\\s+with\\s+you\\.\\s+Sit\\s+down\\s+while\\s+the\\s+straw\\s+is\\s+in\\s+your\\s+mouth\\.\\s+Blow\\s+gently,\\s+for\\s+2\\s+slow\\s+counts,\\s+then\\s+take\\s+one\\s+calm\\s+breath\\.\\s+Never\\s+blow\\s+a\\s+whistle\\s+near\\s+anybody.s\\s+ear\\.\\s+Everybody\\s+else\\s+stays\\s+at\\s+least\\s+1\\s+m\\s+away\\.\\s+Blow\\s+out\\s+only,\\s+never\\s+suck\\.\\s+Only\\s+your\\s+own\\s+straw\\s+goes\\s+into\\s+your\\s+mouth,\\s+never\\s+the\\s+whistle\\.",
+   "why": "F: repeat, in full, at the steps"
+  },
+  {
+   "id": "stop_p4",
+   "page": 4,
+   "regex": "(?i)Something\\s+cracks,\\s+your\\s+straw\\s+splits,\\s+an\\s+ear\\s+hurts,\\s+or\\s+you\\s+feel\\s+dizzy\\?\\s+Stop:\\s+straw\\s+out\\s+of\\s+your\\s+mouth,\\s+whistle\\s+down\\.\\s+Tell\\s+your\\s+grown\\-up\\.\\s+The\\s+grown\\-up\\s+puts\\s+the\\s+broken\\s+part\\s+away,\\s+out\\s+of\\s+reach\\.\\s+A\\s+new\\s+whistle\\s+is\\s+printed\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "F17: repeat"
+  },
+  {
+   "id": "stop_p5",
+   "page": 5,
+   "regex": "(?i)Something\\s+cracks,\\s+your\\s+straw\\s+splits,\\s+an\\s+ear\\s+hurts,\\s+or\\s+you\\s+feel\\s+dizzy\\?\\s+Stop:\\s+straw\\s+out\\s+of\\s+your\\s+mouth,\\s+whistle\\s+down\\.\\s+Tell\\s+your\\s+grown\\-up\\.\\s+The\\s+grown\\-up\\s+puts\\s+the\\s+broken\\s+part\\s+away,\\s+out\\s+of\\s+reach\\.\\s+A\\s+new\\s+whistle\\s+is\\s+printed\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "F17: repeat"
+  },
+  {
+   "id": "stop_p6",
+   "page": 6,
+   "regex": "(?i)Something\\s+cracks,\\s+your\\s+straw\\s+splits,\\s+an\\s+ear\\s+hurts,\\s+or\\s+you\\s+feel\\s+dizzy\\?\\s+Stop:\\s+straw\\s+out\\s+of\\s+your\\s+mouth,\\s+whistle\\s+down\\.\\s+Tell\\s+your\\s+grown\\-up\\.\\s+The\\s+grown\\-up\\s+puts\\s+the\\s+broken\\s+part\\s+away,\\s+out\\s+of\\s+reach\\.\\s+A\\s+new\\s+whistle\\s+is\\s+printed\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "F17: repeat"
+  },
+  {
+   "id": "gentle_p4",
+   "page": 4,
+   "regex": "(?i)Only air\\?\\s+A little harder\\.\\s+A squeak\\?\\s+Softer",
+   "why": "K: finding the note"
+  },
+  {
+   "id": "window_free",
+   "page": 4,
+   "regex": "(?i)No\\s+finger\\s+on\\s+the\\s+window",
+   "why": "K"
+  },
+  {
+   "id": "straw_out",
+   "page": 5,
+   "regex": "(?i)Straw\\s+out\\s+of\\s+your\\s+mouth\\s+first",
+   "why": "F: straw in the mouth"
+  },
+  {
+   "id": "same_end",
+   "page": 5,
+   "regex": "(?i)The\\s+same\\s+end\\s+always\\s+goes\\s+into\\s+the\\s+whistle,\\s+never\\s+into\\s+your\\s+mouth\\.",
+   "why": "F: hygiene, small bits (round 1)"
+  },
+  {
+   "id": "clip_away",
+   "page": 5,
+   "regex": "(?i)with\\s+the\\s+paper\\s+clip\\s+and\\s+puts\\s+the\\s+clip\\s+away\\s+again\\.",
+   "why": "F: tool (round 1)"
+  },
+  {
+   "id": "same_breath",
+   "page": 5,
+   "regex": "(?i)Blow\\s+just\\s+as\\s+gently",
+   "why": "G: fair test"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "regex": "(?i)guess first",
+   "why": "G"
+  },
+  {
+   "id": "compare_guess",
+   "page": 6,
+   "regex": "(?i)my guess was:",
+   "why": "G"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "go_further",
+   "page": 6,
+   "regex": "(?i)9–12: go further",
+   "why": "G/P"
+  },
+  {
+   "id": "straw_hole_same",
+   "page": 6,
+   "regex": "(?i)Only\\s+the\\s+straw\\s+hole\\s+is\\s+the\\s+same",
+   "why": "M: honest limit of the scaling"
+  },
+  {
+   "id": "short_air",
+   "page": 6,
+   "regex": "(?i)The\\s+small\\s+whistle\\s+has\\s+a\\s+shorter\\s+column\\s+of\\s+air\\.\\s+Shorter\\s+air\\s+swings\\s+to\\s+and\\s+fro\\s+more\\s+often\\.",
+   "why": "M: round 1"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "whistle": [
+   "flute",
+   "pipe whistle"
+  ],
+  "window": [
+   "mouth hole",
+   "opening"
+  ],
+  "edge": [
+   "blade",
+   "labium"
+  ],
+  "straw hole": [
+   "socket",
+   "inlet"
+  ],
+  "closed end": [
+   "tail"
+  ],
+  "slot": [
+   "windway",
+   "slit"
+  ],
+  "note": [
+   "pitch",
+   "tone"
+  ],
+  "swing": [
+   "vibrate",
+   "vibration",
+   "oscillate"
+  ],
+  "gently": [
+   "quietly"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Look\\s+into\\s+the\\s+window\\s+and\\s+the\\s+straw\\s+hole\\s+of\\s+both\\s+whistles"
+  },
+  {
+   "id": "test_fit_straw",
+   "when": "right after printing",
+   "regex": "(?i)Push\\s+a\\s+clean\\s+straw\\s+into\\s+each\\s+straw\\s+hole"
+  },
+  {
+   "id": "dry_run",
+   "when": "the day before",
+   "regex": "(?i)Both\\s+whistles\\s+must\\s+give\\s+a\\s+clear,\\s+steady\\s+note\\s+with\\s+a\\s+gentle\\s+breath"
+  },
+  {
+   "id": "if_not",
+   "when": "the day before",
+   "regex": "(?i)Print\\s+that\\s+whistle\\s+again\\s+before\\s+the\\s+session"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)set-up \\(2 min\\)"
+  },
+  {
+   "id": "app",
+   "when": "the day before, only for go further",
+   "regex": "(?i)put\\s+a\\s+free\\s+sound\\s+app\\s+that\\s+shows\\s+hertz"
+  },
+  {
+   "id": "straw_each",
+   "when": "the day itself",
+   "regex": "(?i)One\\s+new\\s+straw\\s+for\\s+each\\s+child"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)washes\\s+both\\s+whistles\\s+at\\s+the\\s+sink,\\s+in\\s+lukewarm\\s+water"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "air",
+   "text": "The note comes from the air inside. Your breath makes it swing to and fro, very fast.",
+   "true_for": [
+    "big whistle",
+    "small whistle"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "short",
+   "text": "The small whistle has a shorter column of air. Shorter air swings to and fro more often. Faster swings make a higher note.",
+   "true_for": [
+    "small whistle"
+   ],
+   "false_for": [
+    "big whistle"
+   ]
+  },
+  {
+   "id": "thirds",
+   "text": "Three quarters of the length: about four thirds as many swings each second.",
+   "true_for": [
+    "small whistle against big whistle, both blown gently"
+   ],
+   "false_for": [
+    "a whistle blown so hard that it squeaks"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4 steps 2 and 3, page 5 steps 6 and 7",
+   "part": "whistle on its straw",
+   "load_off_by": "the child holds the whistle by its closed end",
+   "hands_away": "no finger on the window",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2, page 6",
+   "text": "the small whistle plays higher, a clear step up",
+   "model_output": "ratio = 1.33 (five semitones); both real notes at least 2 of 3 times and two semitones or more apart in 93 % of 1000 simulated homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 2",
+   "text": "about 750 Hz (730 to 780) and about 1000 Hz (970 to 1030)",
+   "model_output": "big_hz = 748 (p05 728, p95 776), small_hz = 999 (p05 972, p95 1035)",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 step 3",
+   "text": "only air: a little harder; a squeak: softer",
+   "model_output": "big whistle: note from 0.6 to 6.3 kPa of breath; first gentle puff right in 82 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 step 6",
+   "text": "the same gentle breath works on both",
+   "model_output": "small whistle: note from 0.6 to 5.9 kPa",
+   "result": "ok"
+  },
+  {
+   "where": "page 3",
+   "text": "about 85 dB at the blower's own ear; over 100 dB blown hard beside an ear",
+   "model_output": "db_gentle = 85 at 30 cm (75 at 1 m); db_hard = 96 at 30 cm (99 in the loudest homes), 86 at 1 m, 112 at 5 cm",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "divide by 3, multiply by 4: about four thirds",
+   "model_output": "measured ratio within 5 % of 4/3 in 93 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 6",
+   "text": "every length inside is three quarters; only the straw hole is the same",
+   "model_output": "assembly_checks: 0.75 for slot, window, edge, tube, limiter, room; the outside height is also the same (14.4 mm)",
+   "result": "ok"
+  }
+ ]
+}

@@ -8,106 +8,103 @@ arc: 4
 branches_from: DY-1
 row: R06
 bands: [6-8, 9-12]
-difficulty: 2
-session_minutes: {6-8: 40, 9-12: 55}
-print_hours: 2.2
-filament_grams: 71
-mass_model: corrected
+difficulty: 1
+session_minutes: {6-8: 45, 9-12: 50}
+print_hours: 1.82
+filament_grams: 57.9
 source_candidates: [CAND-076]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# DY+5 — The Ice Cube Race
+# DY+5: The Ice Cube Race (activity card)
 
-## 1. Concept
-Heat flows from the warm room into the ice, and walls that trap still air slow that flow down, so the ice in an air-walled box melts slowest; a box does not "make cold", it slows the warmth getting in.
-- **6–8:** the room's warmth sneaks in and melts the ice; a box with thick, air-filled walls keeps the warmth out longest, so its ice wins the race.
-- **9–12:** heat moves from warmer to colder things. Plastic and still air conduct heat poorly; air trapped in small pockets (the printed infill) can't move around and carry heat, so a thick wall full of small air pockets is a good insulator. We measure the meltwater after 30 minutes to compare walls fairly. Wrapping the ice in a "warm" paper-towel blanket also slows melting, which shows insulation works both ways.
+## 1. What the card does
+Water is frozen in two equal yoghurt pots: two big round ice cubes. One pot stands bare on a tray. The other gets a printed coat: a wide cover that stands over the pot and touches it nowhere. After 30 minutes the child pours off the water from each pot and reads it on a syringe.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+- **Question:** Ice puts on a coat. Will it melt faster or slower?
+- **Idea:** ice melts because warmth from the room gets into it. The coat keeps a layer of still air round the pot, and warmth crosses still air slowly.
+- **One thing to change:** coat or no coat. Same pots, same water, same freezer, same tray, same time.
+- **The surprise:** many children say faster, because coats are warm. A coat makes no warmth. It slows warmth down: out of you, or into the ice.
+- **9–12, go further:** what share of the 60 ml melted in each pot? Another day, race the printed coat against a dry towel wrapped round and over the second pot.
+
+## 2. Steps (pages 4 and 5)
+The evening before, on the Grown-up check: three full 20 ml syringes of tap water into each pot, both pots level in the freezer overnight.
+1. The grown-up takes both pots out of the freezer by the rim, with dry hands, and stands them on the tray, a hand's width apart.
+2. Put the coat over one pot. The hem lies flat on the tray.
+3. Guess first: faster, slower or the same?
+4. Set the clock to 30 minutes. Do not lift the coat. Do something else; the grown-up stays with the pots.
+5. Time's up. The coat stays on while the bare pot is measured. Bare pot: wipe the outside dry. Tip the water slowly into the jug. If the ice slides out, lift it out.
+6. Tilt the jug and pull the water up with the syringe. Read the ml and write it down. Empty the jug.
+7. Lift the coat straight up with both hands and put it down next to its pot.
+8. The pot from under the coat: the same again.
+
+The ice stays in the pots until the two numbers are compared. Then the grown-up tips the ice into the sink and wipes up.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`; model estimates)
+| | bare pot | pot under the coat |
 |---|---|---|
-| child's role | puts one ice cube in each box with a spoon, closes the lids, checks every 10 minutes, pours meltwater into the syringes and lines them up | weighs each cube first (kitchen scale); runs pot A, 3 boxes and an open control; measures meltwater in ml at 30 min; plans the blanket test |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | thin pot A, air-pocket box C, open control + the "blanket" cube | thin pot A + 3 boxes (solid-ish dense, air-pocket, double-wall) + control + blanket; ml table |
-| prediction form | pick a picture: which cube is biggest at the end; and "will the paper-towel blanket melt it faster?" | ranking with a reason; a sentence on the blanket |
-| why-it-works | contrast picture: thin wall (warmth arrows pour in) vs air-pocket wall (arrows stopped) + ≤ 2 sentences | Claim–Evidence–Reasoning with their ml table |
+| water after 30 minutes, middle of the simulated homes | about 10 ml | about 2 ml |
+| 5 % to 95 % of the homes | 5 to 18 ml | 0 to 5 ml |
+| after 45 minutes (help row) | about 18 ml | about 6 ml |
 
-## 3. Pedagogical devices used
-- **POE:** rank the boxes and predict the blanket → wait → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the meltwater table.
-- **Productive failure:** Teo wraps one cube in a paper-towel "blanket" expecting it to melt faster, "because blankets are warm". It melts more slowly. The failure fixes the misconception that insulation makes heat (introduced MS-1).
-- **Dialogic prompts:** "Where does the warmth come from?", "What is inside the thick wall?", "Does your coat make heat, or keep it?"
-- **Guided-discovery fading:** the 9–12 fair-test plan (same cube size, same place, same time) is written by the child.
+**Proof over 4000 simulated homes.** Room 17 to 29 °C and damp or dry, freezer −22 to −12 °C, pots 44 to 72 mm wide at the base, plastic to metal under them, draughts, uneven filling, water left behind, and a reading error of 0.8 ml on each pot, all drawn at once. "Seen" means at least 3 ml more and at least 1.4 times as much water from the bare pot.
 
-## 4. Builds on
-- **Earlier episodes:** DY-1 (fair test: change one thing, keep the rest the same); MS-2 (measuring water volume with a syringe, if done); MS-1 (weighing).
-- **Prerequisites for an optional entry:** DY-1 done. Skills: reading a syringe scale (recapped in one box), "change one thing".
+| arrangement | seen |
+|---|---|
+| prepared spec, one ice cube in a yoghurt pot and one in a 40 mm double-wall box, 30 min | 6 % |
+| **this card, 30 min** | **98 %** |
+| this card with 40 ml of water | 93 % |
+| this card, 20 min only | 74 % |
+| this card, 45 min | over 99 % |
 
-## 5. Episode premise
-On a hot afternoon, the courtyard picnic's ice melts in minutes, and Pia wants to print the best "cold box". Teo is sure a blanket would melt the ice faster. The children race identical ice cubes in printed boxes whose walls differ only inside. Side-quest off Straw Rocket Range (fair testing in the courtyard). Full premise: `content/DY+5/premise.md`.
+In 99.9 % of the homes the bare pot gives at least 1 ml more. The nominal difference is 5.6 times a child's reading error on a difference: "clear". Every range is assumed, not measured. **The grown-up tries nothing with ice the day before**; the one check is that the coat stands over the pots. A dry towel does about as well as the coat in the model, usually a little better: the card asks and does not promise a winner.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** after 30 minutes at room temperature, the open control melts most, the thin-walled pot next; the boxes with thick walls full of small air pockets (the gyroid-infill box and the double-wall box) melt least; the dense box (thick wall, more plastic) usually sits between, since plastic conducts heat better than still air. The paper-towel "blanket" cube melts less than a bare cube. Exact ml depend on the room.
-- **Designed expected failure (productive failure):** the blanket prediction ("melts faster") fails.
-- **Failure modes:**
+## 4. If it doesn't work
+The rows are in `contract.json` (`failure_rows`): hardly any water in either pot, nearly the same water, the coat does not stand flat, a pot leaks, the ice slides out, more water than the syringe holds.
 
-| symptom | cause | recovery |
-|---|---|---|
-| all boxes give nearly the same meltwater | cubes of different sizes; too short a wait | weigh cubes and pick matched ones (within 2 g); wait the full 30 min |
-| one box always wins wherever it is | boxes in sun or near a radiator | line them up on one shelf, out of the sun, same distance from heaters |
-| meltwater spills out | lid not seated; box tipped | close lids by the moulded tab; carry the tray, not the boxes |
-| water left in the box when pouring | droplets cling to the walls | tip into the jug and suck up with the syringe, then read |
-| control melts on the table edge | water runs off | use a saucer for the control cube |
+## 5. Time
+Print 1.82 h (slicer estimate). The evening before: 10 minutes. Session: 5 minutes of set-up and guess, 30 of waiting, 8 of measuring, 2 of clean-up: 45 min (6–8); 5 more for the sums (9–12). About 15 of these minutes are busy.
 
-## 7. Time
-- **Printing:** ≈ 2.2 h, 71 g on the corrected mass model (Q-009), one plate. The pre-Q-009 plan (66 g, 3.2 h) was costed at 82.5 g, 3.9 h with the generic 20 % infill; with each box's real infill (35 %, 10 %, 0 %) the four 46 mm boxes come to about 125 g. Two changes: the thin box A becomes a yoghurt pot with a cling-film lid (the thin-wall reference); the three thick boxes shrink to a 30 × 30 × 28 cavity (one cube up to 28 mm) with 5 mm walls, floor and lid. B, C and D keep the same outside size and differ only inside the wall, so the fair comparison is unchanged. Per part (corrected model: shell = min(volume, area × 0.85 mm), PLA 1.24 g/cm³, 8 mm³/s, with the box's own infill):
-  - box B "dense" + lid (×1): 40 × 40 × 33 box, 40 × 40 × 5 plug lid, 35 % grid; volume ≈ 36.3 cm³, area ≈ 177 cm² → 27.9 g, 0.78 h
-  - box C "air pockets" + lid (×1): the same at 10 % gyroid → 21.3 g, 0.60 h
-  - box D "double wall" + lid (×1): two 1.2 mm skins with a closed 2.6 mm gap (0 % infill; skins counted as 48 % of the wall) → 21.6 g, 0.61 h
-  - plate overhead (1 plate) 0.15 h. Total 70.8 g, 2.13 h (rounded to 71 g, 2.2 h).
-- **Shrink pass:** 82.5 g, 3.9 h → 71 g, 2.2 h (target met, close to the line). Tried: yoghurt pot for the thin box, smaller cavity, 5 mm walls instead of 6, lids kept. Not lower: B, C and D must stay three printed boxes with thick walls and lids of the same wall type (the walls are the experiment), and B's 35 % infill is what makes it "dense"; thinner walls would shrink the differences the child measures.
-- **Family session:** 6–8: 40 min (30-minute wait used for drawing the predicted picture and a story read); 9–12: 55 min.
-- **Adult prep:** freeze one tray of ice cubes the night before (cubes must fit a 30 mm cavity, 28 mm or less); 5 min to write "A" on a yoghurt pot, set out the tray, cling film and syringes.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built (the model's 20 % infill does not apply to these boxes: check with each box's own infill), then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 6. Reuse
+No Core part is reused. The card needs nothing from station DY-1. No interface was taken from other CAD, so nothing had to be compared.
+
+## 7. Printing
+One plate on both bed sizes. OrcaSlicer, Bambu Lab A1 profile, stock settings: **57.9 g, 1.82 h**; all plates load and slice cleanly for the A1, P2S and A1 mini profiles. A1 mini: native fit. Ordinary PLA, 0.20 mm layers, no supports, no brim, nothing to change.
 
 ## 8. Bill of materials
-**Printed parts**
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| coat | 1 | Ø 110.5 at the hem, 83.8 high; inside Ø 102 × 82; two 4 mm air holes | keeps still air round one pot |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| box B "dense" | 5 mm walls printed at 35 % grid infill (more plastic, less trapped air); cavity 30 × 30 × 28 | 40 × 40 × 33 + lid | PLA | — |
-| box C "air pockets" | 5 mm walls at 10 % gyroid infill (mostly trapped air in closed cells) | 40 × 40 × 33 + lid | PLA | — |
-| box D "double wall" | 5 mm walls made of two 1.2 mm skins with a closed air gap (0 % infill) | 40 × 40 × 33 + lid | PLA | — |
+**Needed:** two equal small plastic yoghurt pots, empty and washed, at most 95 mm across the rim and 78 mm tall; tap water, 60 ml for each pot; a needle-free 20 ml syringe; a measuring jug; a tray; a towel; a clock or timer; a pencil and paper; room in the freezer overnight. **Nice to have:** a second dry towel (9–12, another day). **Top-up:** none.
 
-Each box has a snap lid of the same wall type and an embossed letter (B–D) and a wall-pattern icon, so boxes are told apart without colour. All print upright, open side up; lids print flat; the double-wall gap is closed at the top by a 2.6 mm bridge. Walls ≥ 1.2 mm (not load-bearing). Infill and wall settings are recorded in `print_notes.md` because they are the experiment. Not a food container: labelled "experiment only". Pot A (thin wall) is a yoghurt pot with cling film held by a rubber band as its lid.
+## 9. Safety
+| hazard | rule |
+|---|---|
+| ice straight from the freezer | it can stick to wet skin or a tongue: the grown-up takes the pots out with dry hands, by the rim; nobody licks the ice; the child touches it only after the 30 minutes, when it is wet |
+| eating | nobody eats the ice or drinks the water |
+| ice and small children | a piece of ice can choke: out of reach of children under 3, into the sink straight after the session |
+| water | at most 120 ml, on a tray; wipe spills at once, a wet floor is slippery |
+| syringe | never had a needle; its small cap goes in the bin before the session; never in the mouth, never pointed at anyone |
+| pots | plastic only, never glass: glass can crack in the freezer; a cracked pot is not used |
+| coat over a face | designed out: two air holes go right through its closed end, so it can never seal; it is still not for faces |
+| small parts, broken bits | the coat is 110 mm wide, one piece; check before every session, bin broken bits |
 
-Episode total: **≈ 71 g, ≈ 2.2 h** (corrected-model plan, not yet confirmed by CAD).
+No magnets, batteries, heat, pressure, chemicals or sharp tools. No warm water, lamp or hair-dryer to speed it up. All lines, word for word: `contract.json` `required_lines`.
 
-**Home kit:** 5–6 ice cubes (same tray, 28 mm or less); a yoghurt pot with cling film and a rubber band (pot A); a 20 ml needle-free syringe; measuring jug; a saucer; paper towel (blanket); kitchen scale (9–12); tray; clock or timer; teaspoon.
+## 10. Licence provenance
+CAND-076: a kit-family title from the seed catalogue ("Heat Transfer"). `research/candidates.jsonl` records no URL for it (`"urls": []`) and the licence as "title only, no source page". It is a commercial kit, not an allowed licence; nothing was read beyond the title. **Redesign from concept: no geometry, text or images copied.**
 
-**Top-up:** none (no heater, no thermometer: the source's heat sources are replaced by the room's own warmth melting ice).
+## 11. Not yet known
+Nothing has been made or bench-run. A bench run must confirm the two amounts of water, that common yoghurt pots fit under the coat, and that they do not crack with 60 ml of ice (`cad/print_notes.md`, "Needs a human").
 
-## 9. Safety notes (feeds the Grown-up check)
-- **Heat (rule 17, F3):** none; only room-temperature air and ice. No hot water, no heater, no hair-dryer.
-- **Water (F16):** small amounts of meltwater on a tray; the adult supervises; spills wiped; all water poured away at the end.
-- **Ice:** cubes are handled with a teaspoon; no ice is eaten or put in the mouth (it has been in experiment boxes).
-- **Food contact (F18):** boxes are never used for food; the ice is not eaten.
-- **Small parts (rule 21, F13):** every printed part ≥ 40 mm. Younger children in the house: ice cubes are a choking hazard for toddlers; keep them out of reach.
-- **Magnets, chemicals, pressure, batteries, tools, launched or rotating parts:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** freezes ice; sets the place out of the sun; asks "where does the warmth come from?"
-- **What the child does:** matches cubes, fills and closes boxes, times, measures meltwater, records.
-- **Clean-up:** empty and dry all boxes; pour water away.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — heat and temperature, states of matter, materials as insulators; mathematics — measure volumes, compare data.
-- **NGSS (K–6 practices):** planning and carrying out investigations (fair test); analysing data; constructing explanations. Content pointer: 4-PS3-2 (energy transferred by heat); 3–5-ETS1 (design and compare solutions).
-
-## 11. Licence provenance
-- Source candidate CAND-076 (seed): "Physics kit family: Heat Transfer", from the seed catalogue (`research/seeds.jsonl`, SEED-076; kit-family title only, no URL or per-activity content). Licence: commercial kit, not allowed; nothing was read beyond the title.
-- **Redesign from concept: no geometry, text or images copied.** The box set with infill as the variable is an original design; ice-melt insulation races are a common public classroom activity.
+## 12. Changes from the prepared spec
+- **The ice is frozen in the pots.** One loose cube gives 1 to 2 ml in 30 minutes and hides behind the drops left in the box: the pot and the double-wall box could be told apart in 6 % of simulated homes. Ice that touches its pot takes up the room's warmth faster, and both pots hold the same ice.
+- **The double-wall box became a coat over one of the pots.** Pot, still air, coat: that is the double wall. Now only the wall differs. In the prepared spec pot and box also differed in size and shape. No printed part has to hold water.
+- **The open cube is gone** (the triage line kept it). The bare pot is the comparison; a third contestant would change a second thing.
+- **Dense and air-pocket boxes are gone**, as the triage says. One printed part instead of six: 71 g → 57.9 g.
+- **The blanket idea is the question itself** and no longer a side test.
+- **No teaspoon, scale, cling film or rubber band.** No matching of ice cubes.
+- **Waiting 30 minutes**, not 40: 45 minutes is the cap for ages 6 to 8.
+- **Out:** story sections. Difficulty 2 → 1: no fits, no assembly.

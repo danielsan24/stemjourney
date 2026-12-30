@@ -1,0 +1,30 @@
+{
+ "judge": "K",
+ "item": "EM+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: experiments/EM+2/cad/out/preview/nut.png, screw.png, stand.png; the booklet as dist/preview/EM+2/page-1.png to page-6.png (rendered from dist/pdf-a4/EM+2.pdf), with the PDF's text read in full.",
+  "K5.1 met on the estimate: expected.md gives 68-202 g at turn 0, 19-55 g after one turn and 7-16 g after two, against 1 g scale noise; the four pattern checks hold in 100 % of 4000 simulated homes. This is a model with assumed ranges, not a bench run. Page 6 'What did you see?' states success as a pattern the child can check in the table on page 5.",
+  "Fits and height range are robust: em_plus_2.py CLEAR_R 0.35, CLEAR_AX 0.30, SLOT_PLAY 0.4 stay free at +/-0.15 mm. My check of slot heights 26 / 38.8 / 51.6 mm against the 49 mm jack: the page 2 rule (lowest slot with a gap of at least 17 mm) gives under 30 mm of gap for platforms 15-50 mm high, within the 30 mm of screw travel.",
+  "K5.2 not met, pointer (page 4 step 5b): the screw has one pointer, and its direction at the paper gap depends on the height of the scale and on how the nut was taped in step 4, so it can face any way, including the stand or the back. The step and its picture assume it faces the child ('Look from the front'). In the other cases the child must put tape on and sight a line on the hidden side of a taped-down nut, under the wand. No step or 'If it doesn't work' row says what to do.",
+  "K5.2 not met, symptom (page 6 'The number drops suddenly?'): the wanted result is itself a sudden drop (117 g to 36 g on the first turn, same page). The row does not say it means while turning UP at the start. A child who applies it to the normal first turn turns the screw down a little and loses the count of turns.",
+  "K5.2 not met, turn 0 (page 5 step 9; page 6 rows 2 and 7): the strip is checked before each round, but if it jams or is loose the screw must be turned off the line, and nothing says to draw a new line. The next 'one full turn, pointer over the line' is then not a full turn from the new turn 0.",
+  "These three gaps meet K3.1 ('recovery relies on troubleshooting knowledge that is not supplied'). The apparatus itself is not the problem. I was between 3 and 4 and took the lower anchor, because a family would notice the pointer case in use.",
+  "Other foreseeable failures have a visible symptom and a usable recovery on page 6: capsule the wrong way round, no return to 0, scale switching off, nut lifting, rim down too early. The grown-up also tries steps 3 to 8 the day before (page 2).",
+  "K5.3 met: 10 + 3 + 15 + 10 + 7 = 45 min (page 3), under the 60 min cap for 9-12; about 15 min of preparation is stated on page 1.",
+  "Independence: no other verdict, log or account of a round was read."
+ ],
+ "blocking_fixes": [
+  "content/EM+2/story.md, page 4 step 5b (text and picture; same words in experiments/EM+2/contract.json): make the mark work wherever the pointer ends up. For example: 'Pointer not at the front? Stick a small bit of tape on the front of the rim and use that as your pointer.' Then the strip of tape and the line on the nut go under it, at the front. Steps 8 and 9 and the 1 1/2-turn test on page 6 keep working with that mark.",
+  "content/EM+2/story.md, page 6 'If it doesn't work', row 2 (and its failure_rows entry in experiments/EM+2/contract.json): replace 'The number drops suddenly?' with a symptom that cannot be the normal result, for example 'The number drops while you turn the screw UP?', and end the row with 'Draw a new line under the pointer: this is turn 0.'",
+  "content/EM+2/story.md, page 5 step 9 (and page 6 row 'Three numbers far apart?'): after 'check with the paper strip: it only just slides' add what to do if it does not: 'If not, turn the rim until it does, and draw a new line under the pointer.'"
+ ],
+ "non_blocking": [
+  "Page 6 'All numbers small, or 0?': say how small, for example 'under about 50 g at turn 0'; the expected range is only on page 2.",
+  "Page 6 'go further': spec section 5 allows about 10 minutes more for the graph; the time line on page 3 does not say so.",
+  "Page 4 step 1: say 'Set the stand on the scale' before the bottle; now only the picture and the parts label show it."
+ ],
+ "judged_hash": "160a26b422136fdac64a2b97ac1ddb99b9b0d9d41253205c5302438aa8c9ad28",
+ "confidence": "med"
+}

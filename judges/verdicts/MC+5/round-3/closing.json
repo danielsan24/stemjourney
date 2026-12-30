@@ -1,0 +1,57 @@
+{
+ "judge": "closing",
+ "item": "MC+5",
+ "round": 3,
+ "result": "PASS",
+ "judged_hash": "2a9733bad790b24d0d7dce745bd84ea223a4b92193bfc08660b045ead4bdbcda",
+ "rows": [
+  {
+   "row": "A blocking 1 (roof of the knot hollows)",
+   "page": "mc_plus_5.py, model.py, mesh",
+   "result": "closed",
+   "evidence": "Own section of out/frame.stl at all three leg ends: side walls upright at 2.7 mm, half width 2.85 at z 3.5, 1.9 at 4.5, 0.95 at 5.5, then the slit; no downward face flatter than about 44 degrees from the bed except the 6 mm dot (z 0.8). ROOF 1.05 = 46.4 degrees, ridge 6.475, T_PAD 9.5, so 3.0 mm of slit above the ridge. assembly_checks.json: 4.8 mm knot has 0.37 / 0.59 / 0.82 mm of air under it at -0.15 / 0 / +0.15; knot top 5.69 and pen mark 6.03 recomputed, height 111.7. Plates (180 and 220 mm) and single part have the same volume and size per frame as the new mesh."
+  },
+  {
+   "row": "A blocking 2 (print_notes 'Mesh checks', Bridges line)",
+   "page": "cad/print_notes.md",
+   "result": "closed",
+   "evidence": "Now: 'Hollows for the knots: no bridge. The side walls are upright up to 2.8 mm, then the roof rises at 46.4° ... its ridge is at 6.5 mm'; 'Bridges: only 6 mm over the dot'. Agrees with check_mesh.json and the section."
+  },
+  {
+   "row": "Changed page 1",
+   "page": "page 1",
+   "result": "closed",
+   "evidence": "Read whole: 1.9 h and 30 g agree with release/slicer.json (1.86 h, 30.1 g); the hollow pointer ends in the hollow; no line lost."
+  },
+  {
+   "row": "Changed page 2",
+   "page": "page 2",
+   "result": "closed",
+   "evidence": "Read whole: break mark on the string; printing, scissors, test fit, table and trial lines present; 11 cm and 3 cm agree with 111.7 and 26.3 mm."
+  },
+  {
+   "row": "Changed page 4",
+   "page": "page 4",
+   "result": "closed",
+   "evidence": "Read whole: string, table-edge and arm lines before step 1; stop line at step 5; 'Tricky?' at steps 3, 5 and 6 agrees with page 3; pictures match the steps."
+  },
+  {
+   "row": "Changed page 5",
+   "page": "page 5",
+   "result": "closed",
+   "evidence": "Read whole: string and arm lines on top; 'Faces away' in step 7, 'Hands and faces away' in step 9; stop line present; step 9 shows the loose upper end at the dot."
+  },
+  {
+   "row": "Changed page 6",
+   "page": "page 6",
+   "result": "closed",
+   "evidence": "Read whole: 'Hands and faces away' in the help row, the 9-12 test and 'Once more?'; cap and under-3 lines present; pictures match; no pointer to an earlier page."
+  },
+  {
+   "row": "Old numbers, renamed parts",
+   "page": "spec, contract, print_notes, content",
+   "result": "closed",
+   "evidence": "Fixer: renamed none. Grep for the old 5.3, 8.3, 110.6, 27.4, 29 g, 1.8 h: no stale hit."
+  }
+ ]
+}

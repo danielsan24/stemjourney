@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "DY+4",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/DY+4/page-1.png, dist/preview/DY+4/page-2.png, dist/preview/DY+4/page-3.png, dist/preview/DY+4/page-4.png, dist/preview/DY+4/page-5.png, dist/preview/DY+4/page-6.png, experiments/DY+4/cad/out/preview/wheel.png and stand.png.",
+  "experiments/DY+4/spec.md section 11 and front matter: the only source candidate is CAND-044, a commercial kit known by title only; 'redesign-from-concept: no geometry, text or images copied'. Nothing is adapted, so no attribution line or NOTICE.md row is due.",
+  "experiments/DY+4/cad/dy_plus_4.py docstring: 'Original design, Apache-2.0 ... No outside geometry, no outside number'; it imports only build123d and the project's cadlib and builds the wheel and stand from primitives. cad/print_notes.md section Licence repeats this for the parts. The editable parametric source is in the repository next to the exported meshes.",
+  "content/DY+4/illustrations/make_figs.py draws the figures from the project's CAD with tools/cadfig.py; a search of the SVGs found no <image>, embedded base64 data or remote link other than the SVG namespace. NOTICE.md 'Images and figures' covers them.",
+  "Pages 1-6 and story.md: no company or product name in title, text or figures; the only printer mention is the model name 'A1 mini' in the print instructions on page 2. Company names appear in cad/print_notes.md (printer compatibility), spec.md section 7 (printing) and dist/print/DY+4/HOW_TO_PRINT.md, all factual. No trademark in a file name.",
+  "The A1 mini bed figures in cad/check_mesh.json and plates.json carry the tech-specs URL, which is in NOTICE.md and research/url_ledger.csv line 1136 (HTTP 200, read).",
+  "experiments/DY+4/model.py: the flat-plate normal-force formula is declared general knowledge with no source consulted; a formula used as a fact, no expression copied.",
+  "No quotation, reproduced panel, mascot or third-party layout seen on pages 1-6. The card prints no characters; design/STORY_BIBLE.md section 8 still has every row DISTINCT, with dated provenance in 8.1.",
+  "No file of the episode refers to a quarantined file. LICENSE is Apache-2.0; NOTICE.md exists. The repository-run parts of L4 and L10 were not run as an episode judgement."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+4/spec.md section 11: the kit is named without a URL because none is recorded; the file says so. If a public URL is ever fetched and logged, add it."
+ ],
+ "judged_hash": "e35b902b14e3a4e2582378bb397110d2ad004291babc0f3ada6b09c14b366b45",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

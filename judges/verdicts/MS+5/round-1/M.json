@@ -1,0 +1,26 @@
+{"judge": "M", "item": "MS+5", "round": 1, "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/MS+5/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus an enlargement of the page 6 'Why it works' figure. Read story.md, premise.md, spec.md, expected.md, the first part of design/GUIDANCE.md; searched model.py for a crown term (none).",
+  "Mechanism correct (M5.1-M5.3 met): page 6 'The weight pulls the string straight down, however you tip the gauge. So it shows how steeply you look up' and the diagonal-of-a-square reasoning are true and free of intention.",
+  "Wall result correct: at 45 degrees, level distance = height above the eyes, so tape B. Tapes A and C read 63 and 27 degrees, clearly separated in expected.md. The 0 check, the direction rules in step 7 (less than 45: closer; more: back) and eye height added are right.",
+  "Arithmetic checked: 24 x 24 = 576, + 130 = 706 cm. tan 30 = 0.577 (0.6), tan 45 = 1, tan 60 = 1.732 (1.7).",
+  "Pictures checked: string vertical in every gauge view, 45 inset on pages 5 and 6 correct, page 4 step 5 behind C reads between 15 and 30 as it should, shadows on pages 3 and 5 point away from the sun, shoe drawn as 24 cm.",
+  "M3.1, number without its unit: the PDF text and story.md contain no 'degree', 'angle' or degree sign on any page. 'reads 45' (pages 1, 4, 5), 'Each line is 5 more. The longest is 45' (page 3) and 'At 30 / 45 / 60' (page 6) never say what is counted.",
+  "M3.2, tree accuracy stated more firmly than the method delivers: page 3 'a tree of 4 to 10 m comes out right to within about 1 m'. The model (expected.md) treats the top as a visible point, with only a 0.5 m lean; it has no crown width. For a round crown the line of sight touches the near edge, not the top. My geometry for a spherical crown of radius r gives an excess of 0.41 r at 45 degrees and 1.0 r at 60: r = 2 m gives +0.8 m and +2 m, before other errors. It is always too tall, so two people agreeing does not reveal it.",
+  "The page 6 'Why it works' figure draws the 45 line through the leaves of a broad round crown to the top above the trunk: that line of sight would be blocked. No text says that the real top must be visible, and the fallback 'use the table for 60' makes this error larger."
+ ],
+ "blocking_fixes": [
+  "content/MS+5/story.md, page 3 'Where you stand': change 'Each line is 5 more. The longest is 45.' to 'The numbers are degrees. Each line is 5 degrees more. The longest is 45.'; and page 6 'Why it works', 9-12 line: change 'At 45 your line goes' to 'At 45 degrees your line goes'; and the page 6 table heads: 'At 30°: × 0.6', 'At 45°: × 1', 'At 60°: × 1.7'.",
+  "content/MS+5/story.md, page 2 'Choose the tree' (step 5): add 'Best is a tree with a narrow or pointed top: you must see its real top from as far away as the tree is tall. A wide, round tree hides its top and comes out too tall.'",
+  "content/MS+5/story.md, page 3 'What to expect (estimate)': change to 'a tree of 4 to 10 m whose real top you can see comes out right to within about 1 m. A wide, round tree can come out more than 1 m too tall.'",
+  "content/MS+5/story.md, page 6 'If it doesn't work': add 'The tree comes out too tall? From close by you see the edge of a wide tree, not its top. Choose a narrower tree.'; and in the 'wall or a fence' line change 'or use the table for 60' to 'or, for a narrow tree, use the table for 60'.",
+  "content/MS+5/illustrations/science.svg (page 6): redraw the tree with a narrow, pointed crown so that the 45 line reaches the top without crossing leaves."
+ ],
+ "non_blocking": [
+  "Page 6 'You stood nearest to tape B' is stated as certain (model: 99.9 %). Add a help line for a child nearest to A or C: check 0 at the eye mark and the length of the string, then try again.",
+  "Page 6 table: say 'about' for the rounded factors 0.6 and 1.7 (0.58 and 1.73).",
+  "Page 6 '9-12: go further': 'Multiply' does not say what; write 'Multiply your distance to the trunk'.",
+  "experiments/MS+5/model.py and expected.md: add crown width as an assumption, so the tree error is not underestimated."
+ ],
+ "judged_hash": "5584c97ba5dcc22dc155194592a9d0720fc239dd6898b32a01b4edccb5629038",
+ "confidence": "high"}

@@ -1,0 +1,124 @@
+{
+ "judge": "F",
+ "item": "PL+1",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/PL+1/page-1.png, dist/preview/PL+1/page-2.png, dist/preview/PL+1/page-3.png, dist/preview/PL+1/page-4.png, dist/preview/PL+1/page-5.png, dist/preview/PL+1/page-6.png",
+  "F1: No flame in any step (pages 1-6).",
+  "F2: Phone unplugged from its charger (page 3); printing is a separate grown-up job, new parts never printed during the session (page 2).",
+  "F3: No heat source. The phone torch's warmth is limited: 5 min at most, 5 min off, stop if hot (page 3; limit repeated pages 4, 5).",
+  "F4: No chemicals; nothing eaten or drunk.",
+  "F5: No laser; phone torch only, lit only by the grown-up while it points at the table; no looking into torch, box or holes (pages 3-6).",
+  "F6: No mirror.",
+  "F7: No culturing.",
+  "F8: No balloons.",
+  "F9: Page 2: grown-up job, ventilated room, children away from the printer; plain PLA, no LW-PLA; clearing and hole opening by the grown-up beforehand.",
+  "F10: No magnets.",
+  "F11: No loose batteries or cells; light is the phone torch.",
+  "F12: No sealed or pressurised container.",
+  "F13: Box 113.6 x 113.6 x 78 mm, cap 44 mm (check_mesh.json); child handles nothing under 3 cm; tape and paper clip with the grown-up; crack check, bin and under-3 line on page 3.",
+  "F14: No cutting; the paper clip is used by the grown-up only (pages 1, 2, 3, 6).",
+  "F15: No rotating or launched part. Static box tips only at 22.6 degrees; the grown-up holds it while the phone slides.",
+  "F16: No water used.",
+  "F17: Pages 2-3: hazards, You do / The child does, under-3 note, stop condition, clean-up and disposal all present.",
+  "F18: No food or mouth contact with printed parts.",
+  "F19: Spec, CAD sizes, print notes, story and pages were enough to check F1-F18.",
+  "The card states that nobody has built it yet (page 3); torch warmth is not bench-tested, and is controlled by the time limit and the stop line."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+1/story.md, page 6 '9-12: go further': the torch is lit again here; repeat 'The torch stays on for 5 minutes at most.' and 'Everyone else sits still while it is dark.' as on pages 4 and 5.",
+  "content/PL+1/story.md, page 4 'You see no stars, only a glow?' and page 6 second 'If it doesn't work' row: say 'The grown-up holds white paper flat' and add 'Keep the paper between your eyes and the box', as in 'go further' (the torch has no cap here).",
+  "content/PL+1/story.md, page 3 'Stop if', page 4 'The box wobbles or tips?': write 'lamp on, torch off' in place of 'torch off, lamp on', so that the phone is not handled in the dark; add 'Lamp on' before 'Torch off' in the two rows at the foot of page 5 and the two rows on page 6.",
+  "content/PL+1/story.md, page 5 step 6: repeat 'Cover it with your hand' and 'The child's hands are off the box' from step 2."
+ ],
+ "judged_hash": "61723ffcfc23e0d8861cc10d1cff64664b05d366f7e324dc195776e1b5b65e79",
+ "pages_viewed": [
+  "dist/preview/PL+1/page-1.png",
+  "dist/preview/PL+1/page-2.png",
+  "dist/preview/PL+1/page-3.png",
+  "dist/preview/PL+1/page-4.png",
+  "dist/preview/PL+1/page-5.png",
+  "dist/preview/PL+1/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

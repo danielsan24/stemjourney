@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "PL+1",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/PL+1/cad/out/preview/star_box.png, cap.png, star_box_thick.png; dist/preview/PL+1/page-1.png to page-6.png (all six). Fine details were checked on enlarged crops of the built PDF; the score rests on the A4 page images. make cad and make build were run first; the hash did not change.",
+  "Count (Q5.1): page-1.png 'What you need' shows star box x1 and cap x1, as in spec.md section 8 and parts.json (qty 1, 1). Chips '1 x star box' in step 1 (page-4.png) and '1 x cap' in step 4 (page-5.png). The optional thick star box (qty 0) is named only as a reprint in the text of page-2.png; no picture shows a part that does not exist.",
+  "star_box.png against page-1.png (hero, parts) and page-4.png step 1: same square box, open corner between the two short walls, two pointed feet that run on from the two long walls, seven star holes and a ring of 1 + 6 holes. The preview shows the print pose (star plate down); the card shows the pose of use (plate up). Hole positions compared with features.json and plough(): ring at the back left, bowl at the right, handle at the front left for this viewpoint; not mirrored.",
+  "cap.png against page-1.png (parts) and page-5.png step 4: flat round disc with a small hole in a funnel, drawn at the same scale as the box on page 1. The section on page-2.png shows flat side down, funnel up, narrow lip at the torch, as in cap() (CAP_HOLE_D 1.6, 45 degree funnel, 0.8 mm lip).",
+  "Ceiling pictures, page-4.png step 3 and page-6.png answer: seen from below, so left and right are swapped against the plate; bowl right, handle left, ring below the middle of the Plough at the CAD distance. Correct for a viewer looking up.",
+  "Order and feasibility (Q5.3): page-4.png steps 1 and 2a-c, page-5.png steps 4, 6, 7. Phone turned end over end, slid under a short wall (20 mm gap) with the free corner over it, its wide side toward the other short wall as the text says; hand on a long wall. The cap goes on with the phone out, comes out on the phone in step 7. All possible with the geometry; assembly_checks poses the same phones.",
+  "page-2.png fit picture: two long walls solid, two short walls dashed, feet on the right sides; the phone that stops at the long wall and the same phone turned and slid under the other short wall agree with print_notes.md 'Geometry for the card' 3.",
+  "Labels (Q5.2): star plate, ring, 2 short walls, foot, tiny hole (page-1.png); foot, foot, paper (page-4.png); tape, pale window (page-5.png); middle, long wall, short wall, torch, cap, funnel up (page-2.png); holes (page-6.png) each end at the real feature.",
+  "Q5.5: make_figs.py draws the parts from the CAD solids of pl_plus_1.py, so a CAD change changes the pictures.",
+  "4 and not 5: three small drawing flaws remain (non_blocking); none changes a part, a count or a step."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+1/illustrations/further.svg (page 6): the tape and cap under the box show only as dark specks below the short wall; leave cap and tape out of this small scene in make_figs.py further(), they are listed as omitted already.",
+  "content/PL+1/illustrations/step-7.svg (page 5): a cut-off fingertip shows as a dark arc at the lower edge beside the phone's corner; move the pulling hand or the crop so that the whole pinch shows.",
+  "content/PL+1/illustrations/step-4.svg (page 5): the round close-up has the cap's own shape and colour, so it can look like a second cap with a much bigger hole; draw its rim white like the ring round the hole, or add a small 'close-up' label."
+ ],
+ "judged_hash": "e4a764062415a3581305c90cbd49d98e5b28d566683b65d961facad8762eb7cc",
+ "pages_viewed": [
+  "dist/preview/PL+1/page-1.png",
+  "dist/preview/PL+1/page-2.png",
+  "dist/preview/PL+1/page-3.png",
+  "dist/preview/PL+1/page-4.png",
+  "dist/preview/PL+1/page-5.png",
+  "dist/preview/PL+1/page-6.png"
+ ],
+ "confidence": "high"
+}

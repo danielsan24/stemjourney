@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "AC+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/AC+1/cad/out/preview/bar.png, handle.png, rack.png; dist/preview/AC+1/page-1.png to page-6.png. Every figure was judged at page scale, then also viewed enlarged from the built PDF to check detail.",
+  "Q5.1, page-1.png parts box: 2 handles, 12 bars, 2 racks drawn and counted; text says bar x12, handle x2, rack x2, the same as spec.md section 5 and cad/parts.json. Bar matches bar.png (two wide ends, two separate keyhole towers, dot on the right end only); handle matches handle.png (one middle block, two keyholes, middle hole below them, no dot); rack matches rack.png (frame, middle tie, 7 fin pairs per rail). Page-4.png step 1 chips repeat 2 rack, 2 handle, 12 bar.",
+  "Page-1.png cover against bar.png and handle.png: 12 bars between two handles, dots up and on the right, flat edge towards the viewer, bar 6 is the sixth from the top and its dot is ringed. This is the orientation of hang() in cad/ac_plus_1.py.",
+  "Page-2.png slit figure against bar.png: string in the round hole, then jammed part way down the narrowing slit, above its end; agrees with jam_y in the CAD.",
+  "Page-4.png step 1 against rack.png: racks end to end, handles at both outer ends, 12 bars, flat edge down, dots facing the reader on the right; the 'bar 1' and 'bar 6' labels and the ring are on the first and sixth bars. Close-up: 'wide slot' points into the first, wider slot. The right-hand arrow ends at narrow slot 1 (it belongs to the bar behind) but is drawn across the blue handle, so it can be read as the handle's second arrow.",
+  "Page-4.png steps 2 to 4: arrow 1 goes in on the right, 2 comes back on the left; the strings sit in the holes in step 2 and low in the slits in step 3; 'start here' is on the far handle; step 4 shows the knot at the near (top) handle and the roll's string through the middle hole and round the flat edge of the far handle, seen from behind. The order is possible: closed holes are threaded first, then jammed, then tied; the rack is open under the handle, so the loop fits.",
+  "Page-5.png steps 5 to 8 and guesses A to C: near handle becomes the top handle, dots up on the right; from above, the right hand comes towards the child by about 45 degrees with the block on the far side, as in the CAD; bar 6 is ringed correctly; step 7 fingers are in front of and behind the bottom handle, clear of the roll's string. The bars stay unmirrored in all pictures.",
+  "Page-3.png: roll on one strand from the bottom handle's middle hole, two knots, 10 cm; people picture agrees with the standing child and sitting helper. Page-6.png: same side (dot low, towards the viewer) and other side (dot high, away) are drawn consistently with the cover; the twisted strings label is on the string between two bars.",
+  "Q5.5: the figures are projected from the CAD solids by content/AC+1/illustrations/make_figs.py (tools/cadfig.py), so proportions follow the CAD; design/style/assets.svg holds no redrawn copy of these parts."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+1/illustrations/make_figs.py, step1() close-up (page 4, step 1): the right arrow for the bar crosses the blue handle and ends at a narrow slot. Make both arrows end in the two wide slots under the handle (x = -14.5 and +14.5, i = 0), or show the bar already standing in its narrow slot with no arrow. The overview and the text already show the right result, so the step can be done.",
+  "content/AC+1/illustrations/make_figs.py, step4() (page 4, step 4): the labels 'bottom handle' and 'from behind' cover the left end of the near handle and the ends of the first bars; move them clear of the ladder.",
+  "content/AC+1/illustrations/make_figs.py, step6() left picture (page 5): the handle seen from above has no strings or knot, although it is tied by then; add the knot."
+ ],
+ "judged_hash": "f1485a8ad0dbbf06a64a397520ed95d1d68d539d853a50a9d2f6b820df4b73e2",
+ "pages_viewed": [
+  "dist/preview/AC+1/page-1.png",
+  "dist/preview/AC+1/page-2.png",
+  "dist/preview/AC+1/page-3.png",
+  "dist/preview/AC+1/page-4.png",
+  "dist/preview/AC+1/page-5.png",
+  "dist/preview/AC+1/page-6.png"
+ ],
+ "confidence": "high"
+}

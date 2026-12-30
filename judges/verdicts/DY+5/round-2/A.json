@@ -1,0 +1,23 @@
+{
+ "judge": "A",
+ "item": "DY+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "A5.1: make cad EP=DY+5 rebuilt the part from cad/dy_plus_5.py; cad/out/coat.stl and coat.3mf both load watertight, 1 body, 51342 mm3, 110.43 x 110.47 x 83.8 mm, closed end on z = 0 as print_notes.md states.",
+  "make cad-check EP=DY+5: coat ok=True, no problems; no overhang islands; wall p05 1.25 mm, minimum 1.2 mm; 63.7 g and 1.93 h by the volume model; print tier light, below the 72 g / 3.6 h target, so no shrink pass is needed.",
+  "A5.3 bridges: the checker reports 16.1 mm for each snowflake arm, under the 20 mm cap; the source (MARK_W = 1.6, ARM_IN = 7) shows 1.6 mm wide strokes whose six arms do not meet, so the real free span is far shorter, as print_notes.md 'Mesh checks' explains. The hem underside is a 45 degree cone (HEM_W 3 mm over 3 mm).",
+  "A5.3 walls: WALL 1.25 mm, closed end 1.8 mm and 1.2 mm under the snowflake; the part carries no load, so the 1.2 mm limit applies and is met.",
+  "A5.2: one part, no mating fit and no bought object in a tight bore. The loose cover is parametric (POT_MAX_W, POT_MAX_H, GAP_SIDE, GAP_TOP): 3.5 mm air each side and 4 mm on top, still 3.42 and 3.85 mm with the coat 0.15 mm too small (assembly_checks.json, print_notes.md 'Fits'). The notes give the adjustment (smaller pots, or raise the parameters) and refer to the fit coupon, correctly as not needed.",
+  "Q3: print/compatibility.md records a bed size and a named stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; print_notes.md names the same five. The notes state that A1, P2S and A1 mini were sliced (57.9 g, 1.82 h), that Prusa and Creality were not, and that nothing was printed. I did not re-run the slicer (not installed in /Applications) and release/slicer.json is outside judge A's inputs, so the slicer figures are the author's statement; my cap check rests on the volume model.",
+  "Q4: A1 mini native fit, 34.77 mm spare per side, no brim; cad/out/bed_180mm/plate_1.3mf (the current name of the a1mini folder in tools/a1mini.py) loads watertight with the same volume and bounds as the fresh mesh, at 0-110.5 mm, clear of the detection corner.",
+  "A5.4 does not apply: ordinary PLA only, no LW-PLA part.",
+  "Viewed as an image: experiments/DY+5/cad/out/preview/coat.png (open round cover, hem at the top, two through holes in the closed end). It agrees with print_notes.md."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+5/cad/print_notes.md 'Printer compatibility': when a slicer run is next made, slice the coat for the Prusa CORE One+ and Creality K3 profiles too and record it; today they are named but, as the notes say, not sliced."
+ ],
+ "judged_hash": "e355b55bdf3913e4b68bbae1cff331a0001d35551b066682e6535b4b412c4032",
+ "confidence": "high"
+}

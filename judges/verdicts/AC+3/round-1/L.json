@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "AC+3",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/AC+3/page-1.png to page-6.png (rendered from dist/pdf-a4/AC+3.pdf) and experiments/AC+3/cad/out/preview/cup_thin.png, cup_thick.png. Only plain figures, the project's cups and string; no logo, mascot, brand mark, photo or third-party panel seen.",
+  "L1/L2: spec.md front matter says licence_provenance redesign-from-concept; no adapted element found in story.md, model.py, ac_plus_3.py or make_figs.py, so no attribution line or NOTICE.md row is due.",
+  "L3/L11: spec.md section 10 names CAND-261: Scientific American and Little Bins for Little Hands, both marked (c), 'cited only', with URLs. Both URLs are in research/url_ledger.csv (lines 301 and 1016, HTTP 200, read) and in research/candidates.jsonl. The source texts are not among my inputs, so no side-by-side comparison was made; the card's design (whisper set first, printed keyhole cups, five-word lists, two floor thicknesses) is project-specific and no text reads as lifted.",
+  "L4: a search of experiments/AC+3 and content/AC+3 finds no reference to quarantine.",
+  "L5/L6: printer names only in cad/print_notes.md (compatibility), dist/print/AC+3/HOW_TO_PRINT.md and the check_mesh.json source URL; the booklet has one bare 'A1 mini' in the Print section of page 2. None in the title, steps, figures or file names; no endorsement implied.",
+  "L7: no quotation from an outside source on the six pages. 'String telephone' is a generic name; the page layout is the project's card format.",
+  "L8: a card has no cast. The two children and the grown-up are unnamed plain figures. design/STORY_BIBLE.md section 8 has the table with every row DISTINCT and dated provenance in 8.1. content/AC+3/premise.md uses only the project's own cast.",
+  "L9: cad/ac_plus_3.py is the editable build123d source of both cups, built from circles, rectangles and extrusions with named parameters; no imported mesh. print_notes.md 'Licence' states original design, Apache-2.0.",
+  "Illustrations: make_figs.py draws from the CAD solids and own paths; no <image> element or embedded data in content/AC+3/illustrations/*.svg.",
+  "L10 and the repository part of L4 belong to the repository run; within this episode's inputs LICENSE is Apache-2.0 and NOTICE.md exists with third-party items and their licence scope."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "research/candidates.jsonl, row CAND-261: the licence field records only 'SciAm (c)'; add 'Little Bins for Little Hands (c)', as spec.md section 10 already says."
+ ],
+ "judged_hash": "ce5984c5300b94dcf5e073394ddce402a5818ffb4897742789466a1d4dc70f91",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

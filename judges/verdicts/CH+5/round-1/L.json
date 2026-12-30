@@ -1,0 +1,80 @@
+{
+ "judge": "L",
+ "item": "CH+5",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/CH+5/page-1.png to page-6.png (joined three to a sheet) and experiments/CH+5/cad/out/preview/tray.png. No characters, logos, brands or third-party pictures; salt packets on page 2 are generic ('SALT').",
+  "experiments/CH+5/spec.md section 10: CAND-297, URL, 'licence not stated: treated as not allowed, cited by URL only', redesign from concept. research/url_ledger.csv line 402: fetched 200, read.",
+  "Fetched the CAND-297 page (automated page summary): copyright notice, no open licence; it describes jars and hot saturated solutions, with no printed tray, three wells or syringe. Nothing of it is reproduced in content/CH+5/story.md.",
+  "Fetched the SERC activity cited in spec section 10 (automated page summary): CC BY-NC-SA 4.0. The card shares only the facts (thin layer dries; salt cubes, Epsom needles); its amounts, steps, wording and tray are its own.",
+  "experiments/CH+5/cad/ch_plus_5.py: 'Original design, Apache-2.0', built from primitives, letters by the project's stroke_text; print_notes.md 'Licence' repeats it. Source sits beside the STL/3MF.",
+  "content/CH+5/illustrations/make_figs.py draws every figure from the CAD and plain solids; no embedded raster, font or remote link in the SVGs. Covered by NOTICE.md 'Images and figures'.",
+  "Trademark search over experiments/CH+5 and content/CH+5: story.md only 'The A1 mini has a 180 mm bed' in the Print box (page 2); others in spec section 7, print_notes.md and the plate files. No brand in a file name.",
+  "design/STORY_BIBLE.md sections 8, 8.1 and 8.2 and design/comparison_set.md read: all rows DISTINCT, dated provenance kept."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "research/url_ledger.csv: add rows for the two fact-only sources cited in experiments/CH+5/spec.md section 10 (https://en.wikipedia.org/wiki/Solubility_table and https://serc.carleton.edu/sp/mnstep/activities/38027.html); neither is recorded. No asset is adapted from them, so L11 passes.",
+  "experiments/CH+5/spec.md section 10, 'Read only, for facts': add each source's licence (the SERC page states CC BY-NC-SA 4.0; check Wikipedia's at its page) and 'nothing copied'."
+ ],
+ "judged_hash": "6662161e5c594ae506ce77320e0567423b096497d5e27ba99538e98f1901ecff",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "Nothing adapted from outside; spec section 10 redesign-from-concept"
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapting file, so no attribution row is due; CAND-297 is named in spec, print_notes and CAD header"
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "Source page and SERC activity compared: only facts shared, no text, picture or geometry"
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No reference to a quarantined file in the episode (repository-run part not applicable)"
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Printer names only in print notes, spec print section, print files and the booklet Print box"
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "Factual mentions only; URLs in the spec and in check_mesh.json"
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation, reproduced sheet, panel, name or layout"
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "STORY_BIBLE sections 8, 8.1, 8.2 present, all rows DISTINCT; the card draws no character"
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "One original part; parametric build123d source ch_plus_5.py next to the mesh"
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "LICENSE is Apache-2.0 and NOTICE.md exists (full repository run not applicable)"
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "No adapted asset; CAND-297 resolves in url_ledger.csv line 402"
+  }
+ ]
+}

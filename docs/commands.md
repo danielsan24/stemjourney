@@ -73,7 +73,7 @@ Building a whole locale takes some minutes per episode.
 | `make unchanged [BASE=origin/main] [FULL=1]` | the unchanged-proof (`tools/unchanged.py`): a base worktree in `scratch/unchanged/` (removed at the end), snapshots of both trees, compare. Fast mode by default (about 3 s); `FULL=1` builds every English booklet in both trees (about 1 min per tree on macOS). |
 | `make codeowners` | `tools/gate.py codeowners --check`: `.github/CODEOWNERS` lists exactly the paths of `.github/protected.yaml` |
 | `make skills` | `tools/build_skills.py` |
-| `make site` | `tools/site/build_site.py` |
+| `make site` | `tools/site/build_site.py`. The extras page shows the cards' pictures from `site/app/`: after a new card run `.venv/bin/python tools/site/collect.py`, `make assets`, `make app`, then `make site`. |
 | `make app` | `tools/app/build_app.py`: the tablet and phone app into `site/app/` from the booklet sources and `site-src/app/` (macOS and Chrome, as for the booklets; [app.md](app.md)) |
 | `make app-check` | `tools/app/build_app.py --check`, then `tools/app/check_app.py` (files, links, strings in six languages, no outside address, sizes; no browser). Part of `make site-check`. |
 | `make qr` | `tools/qr/make_qr.py` and `tools/qr/check_qr.py` |

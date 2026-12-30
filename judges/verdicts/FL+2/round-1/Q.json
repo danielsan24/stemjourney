@@ -1,0 +1,25 @@
+{"judge": "Q", "item": "FL+2", "round": 1, "score": 3,
+ "evidence": [
+  "Images viewed: experiments/FL+2/cad/out/preview/frame.png, experiments/FL+2/cad/out/preview/slider.png, dist/preview/FL+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png; every figure on those pages was also viewed as an enlarged crop of dist/pdf-a4/FL+2.pdf. The score rests on the A4 page images.",
+  "Q5.1 met for the printed parts: frame.png and slider.png against page-1.png (What you need) and page-4.png step 1. frame x1 and slider x1 match parts.json, spec section 8 and the BOM text. Handle, two seats, two band posts, window, ribs, fixed jaw with turned-in tip, dovetail rail, thumb slot, moving jaw and slider ribs are all drawn, same silhouette, not mirrored. Syringe x2 and the tube are shown.",
+  "Q5.2 met for text labels: page-2.png test fit 2 (wing slot, thumb slot, two seats), test fit 1 (slider, rail), page-4.png step 1 (thumb slot, rail), steps 2, 4 and 5 (line 10, 6, 2), page-5.png steps 7 and 8 (wing slot, thumb slot, rubber band, moving jaw), page-6.png (line 5) all land on the real feature.",
+  "Q5.3 order is feasible: slider onto the open rail end, thumb slot first (page-4.png step 1), then syringe from above into open U-seats, then band under the post heads (page-5.png step 7); this agrees with the CAD sources and print_notes.md 'Assembly geometry'. The open gap (steps 8, 9) and the grip gap (page-6.png answer) agree with the features.json assembly rows.",
+  "Q3.1 reached, page-5.png step 9: the only motion arrow is meant for the hand plunger, but it lies directly under the jaw tips, from the fixed jaw to the moving jaw, and points right. It reads as 'the moving jaw goes right', the opposite of what happens, and it matches the arrow of guess C ('It opens even more') just above. The arrow is near its referent, not at it.",
+  "Q3.1 reached, page-5.png step 8: the same misplaced arrow runs under the ball from the moving jaw to the fixed jaw, pointing left, while the caption says 'the jaws open'. No arrow shows the real opening movement to the right. The text still lets the step be done, so this is not a 1.",
+  "page-5.png step 7: the thick 'lay the syringe down' arrow starts at the lower edge of the 'wing slot' label and ends at the rubber band, so it reads as a second wing-slot pointer to the wrong place.",
+  "Q5.5: design/style/assets.svg holds no drawing of these parts; make_figs.py draws frame and slider directly from fl_plus_2.py, so a CAD change carries over when the figures are regenerated."
+ ],
+ "blocking_fixes": [
+  "content/FL+2/illustrations/make_figs.py step9() (step-9.svg, page 5 step 9): move the pull arrow off the jaws to the hand plunger, e.g. below or to the right of the thumb rest and starting at it, clear of the space under the jaw tips, and label it 'pull'. Keep the question mark at the moving jaw.",
+  "content/FL+2/illustrations/make_figs.py step8() (step-8.svg, page 5 step 8): move the push arrow to the hand plunger's thumb rest in the same way and label it 'push'; add a separate arrow at the moving jaw pointing right, away from the fixed jaw, to show the jaws opening.",
+  "content/FL+2/illustrations/make_figs.py step7() (step-7.svg, page 5 step 7): separate the down arrow from the 'wing slot' label (move the label right or the arrow left, with a visible gap) so that the arrow reads as the syringe going down into the seats.",
+  "content/FL+2/illustrations/make_figs.py answer() (answer.svg, page 6): place the pull arrow at the hand plunger as in step 9, not under the jaw tips, so that only the left-pointing arrow belongs to the moving jaw."
+ ],
+ "non_blocking": [
+  "adult-setup.svg, page 3: only one of the two syringes is on the tray, and the tube and rubber band are missing; draw them or keep to the jug, towel and claw.",
+  "step-5.svg, page 4 step 5: the picture shows '2 times' and 'line 2' but not the pull to line 4; add 'first: to line 4' and 'then: line 2'.",
+  "step-8.svg, page 5: the caption has a grown-up holding the handle; the picture shows no such hand."
+ ],
+ "judged_hash": "e0c912ccb1636d0d6ee77cb68ef81ecfcebc8b0de49338272d5c905001e7ce99",
+ "pages_viewed": ["dist/preview/FL+2/page-1.png", "dist/preview/FL+2/page-2.png", "dist/preview/FL+2/page-3.png", "dist/preview/FL+2/page-4.png", "dist/preview/FL+2/page-5.png", "dist/preview/FL+2/page-6.png"],
+ "confidence": "high"}

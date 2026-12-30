@@ -1,0 +1,127 @@
+{
+ "judge": "F",
+ "item": "CH+2",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Viewed as images: dist/preview/CH+2/page-1.png, dist/preview/CH+2/page-2.png, dist/preview/CH+2/page-3.png, dist/preview/CH+2/page-4.png, dist/preview/CH+2/page-5.png, dist/preview/CH+2/page-6.png",
+  "F1: No flame in any step or preparation (pages 1-6).",
+  "F2: No mains in the session; printing is separate adult work under 'before the day', and a new part is 'printed before the next session, never during it' (page 2).",
+  "F3: No heat; only tap water, lukewarm for an eye rinse (pages 1, 3).",
+  "F4: Only fine table salt (1 level drink-bottle cap; half a cap in 30 ml tap water) and dried beans/seeds; nothing eaten or drunk; no cleaning product mixed (pages 1, 3, 6).",
+  "F5: FAIL. No laser is used, but the item also requires that light comes from the phone torch; page 1 lists 'a torch' and page 6 says 'Shine a torch from the side', without 'phone'.",
+  "F6: No mirror.",
+  "F7: Nothing is cultured; dry mix is binned, salt water is poured away straight after, only salt drops dry (pages 3, 6).",
+  "F8: No balloons.",
+  "F9: Ventilated room, children away from the running printer, ordinary PLA, strings and lips removed by the adult before the day (page 2).",
+  "F10: No magnets (spec section 9, parts.json).",
+  "F11: FAIL. The item bars button and coin cells 'including in \"optional\" lights'. The optional light is an unspecified 'a torch' (page 1 Nice to have, page 6 help row, spec.md section 8), which allows a small coin-cell torch; the Grown-up check does not exclude it. GUIDANCE 7.1: 'Light comes from the phone torch.' Conservative reading applied.",
+  "F12: Open syringe, loose lift-off lid, nothing sealed or pressurised (pages 5, 6).",
+  "F13: Smallest part 67.8 mm wide; beans, lentils, chia and cap handled by the grown-up only; bar fragments covered by check before every session, no pushing in holes, stop and bin rule; under-3 note (pages 3-5).",
+  "F14: No cutting or sharp tool; clearing first-layer lips is the adult's work (page 2).",
+  "F15: Nothing rotates or is launched; tower stays on the tray with a hand on lid and base; syringe pointed down, pushed slowly (pages 3-6).",
+  "F16: 30 ml: grown-up stays beside it, on the tray, spills wiped at once, base and mug emptied straight after (pages 3, 6).",
+  "F17: Hazards, You do, The child does, Children under 3, and clean-up/disposal are all present (page 3).",
+  "F18: Nobody tastes anything; parts, cap and syringe never used for food, drink or medicine afterwards (page 3).",
+  "F19: Every item could be checked from the inputs; unbuilt and unmeasured points are stated as such (spec section 11, print_notes.md).",
+  "experiments/CH+2/cad/check_mesh.json: all parts pass; parts.json bounding boxes 67.8 to 69 mm. print_notes.md: about 7 N on a fingertip loads the bars to 30 MPa (model estimate, each bar alone, not bench-tested), so breakage is possible under a hard push and the page 3, 4 and 5 lines are needed."
+ ],
+ "blocking_fixes": [
+  "content/CH+2/story.md, page 1 'What you need', Nice to have: change 'a torch' to 'a phone with a torch' (F5, F11).",
+  "content/CH+2/story.md, page 6 'If it doesn't work (9-12)', first row: change 'Shine a torch from the side.' to 'Shine the phone torch from the side.' (F5, F11).",
+  "experiments/CH+2/spec.md, section 8 'Nice to have': change 'a torch' to 'a phone with a torch', so the BOM matches the booklet (F5, F11)."
+ ],
+ "non_blocking": [
+  "content/CH+2/story.md, page 3 'Together': 'The child does' does not list the 9-12 water actions; add 'and, for 9-12, fills the syringe, pours and drips the salt water'.",
+  "content/CH+2/story.md, page 6: 'The grown-up rinses sieve 1 and the base' should add 'and checks that no seed is left', as spec.md section 2 says.",
+  "content/CH+2/story.md, page 2 'Try it the day before': after 'Keep the good ones for the session' add 'out of the child's reach'."
+ ],
+ "judged_hash": "7988c8744139f48f690828fdd3a87fcf4a0a15a08c7671d22d4b590aac76da7b",
+ "pages_viewed": [
+  "dist/preview/CH+2/page-1.png",
+  "dist/preview/CH+2/page-2.png",
+  "dist/preview/CH+2/page-3.png",
+  "dist/preview/CH+2/page-4.png",
+  "dist/preview/CH+2/page-5.png",
+  "dist/preview/CH+2/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "FAIL"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "FAIL"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

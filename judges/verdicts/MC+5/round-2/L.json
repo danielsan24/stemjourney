@@ -1,0 +1,67 @@
+{
+ "judge": "L",
+ "item": "MC+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1/L2/L11: no adapted element found. experiments/MC+5/spec.md front matter says licence_provenance: redesign-from-concept; section 11 names CAND-144 'Triangle Tensegrity Structure', title only, nothing read beyond the title, no geometry, text, picture or CAD number taken. No attribution line or NOTICE.md row is therefore due; NOTICE.md and research/url_ledger.csv hold no MC+5 or tensegrity source, which agrees with that statement. This rests on the author's provenance statement; no contrary sign was found in the files.",
+  "L3/L7: content/MC+5/story.md read in full: original instructions, no quotation, no third-party text. Viewed dist/preview/MC+5/page-1.png to page-6.png: all pictures are renderings of the card's own frame plus simple hands, heads, tape, ruler and marker; no third-party artwork, character, logo or panel seen. content/MC+5/illustrations/make_figs.py draws them from the project's CAD with tools/cadfig.py; no image or font is embedded in the SVGs, and the PDF holds no raster image.",
+  "L4: a search of experiments/MC+5 and content/MC+5 finds no reference to quarantine/.",
+  "L5/L6: company names occur only in experiments/MC+5/cad/print_notes.md (Printer compatibility: Bambu Lab, Prusa, Creality), in the generated print guide and, as the source URL https://bambulab.com/en/a1-mini/tech-specs, in cad/check_mesh.json. The booklet has only 'A1 mini' in the print text of the Grown-up check (page 2), a factual bed-size mention. None in the title, steps, pictures or file names; no endorsement implied.",
+  "L8: design/STORY_BIBLE.md section 8 has the table with every cast member DISTINCT and a reason, 8.1 has dated provenance, 8.2 the check against the example booklet. The card itself shows no cast; the plain child heads on pages 3 and 5 are unnamed.",
+  "L9: one printed part, the frame. experiments/MC+5/cad/mc_plus_5.py is the editable parametric build123d source, with sizes in experiments/MC+5/model.py; its header and print_notes.md 'Licence' state original design, Apache-2.0, no outside geometry. Viewed experiments/MC+5/cad/out/preview/frame.png: a three-legged star with a leaning arm and four slits, built from primitives in the source. The slit taper is reused from the project's own AC+1.",
+  "L10 (repository-run item, only what the inputs show): LICENSE is the Apache-2.0 text, NOTICE.md exists, lists third-party items with their licences and states the scope limits (fonts, tools). The full repository run was not done here."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+5/premise.md still describes the older version (block loads, pins, street sculpture story). It is no licence matter, but it does not match the card."
+ ],
+ "judged_hash": "fc11c94d06e602c0c3e41c76d79fba8a570cf45ebb5afae0cbb4cfe1dbde2eb9",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "judge": "F",
+ "item": "CH+5",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Viewed as images: dist/preview/CH+5/page-1.png to page-6.png and experiments/CH+5/cad/out/preview/tray.png.",
+  "F14/F13/F19 FAIL, page 6 (content/CH+5/story.md, '9-12: go further'): 'Stir gently with a clean piece of the drinking straw until the crystals are gone. Use a clean straw end or a new straw for every well.' Page 1 lists only 'a drinking straw (9-12)'. A 'piece' of a straw has to be cut, but no text says who cuts it, with what, when, or how long it is. That is cutting hidden inside a child-led step (F14), and a loose piece that may be under 30 mm (F13). Neither the 'You do' line nor the under-3 lines on pages 2-3 mention it. Conservative reading applied.",
+  "Page 2: printing is a grown-up job, ventilated room, children away; overnight leak test; 'You do / The child does' split; amounts of the three salts; place for the week not above or beside anything electrical.",
+  "Page 3: no tasting with the reason, doctor or poison centre line, eyes and cuts, syringe without needle, warm tap water only, spills, sharp crystals not picked out, mould bagged unopened, Stop if, under-3 line, clean-up today and after the week.",
+  "Pages 4-5: tasting and syringe rules repeated at the steps, spills on page 5; step 6 shows and says only the grown-up carries the plate.",
+  "CAD (parts.json, check_mesh.json, assembly_checks.json, tray.png): one body 160 x 71 x 12 mm, no small part, magnet or closed cavity; the rim holds 23.4 ml against 15 ml in the wells.",
+  "experiments/CH+5/bom.md does not exist; the BOM was read in spec.md section 8 and on page 1."
+ ],
+ "blocking_fixes": [
+  "content/CH+5/story.md, '9-12: go further' (page 6): remove the cut straw. Replace 'Stir gently with a clean piece of the drinking straw until the crystals are gone. Use a clean straw end or a new straw for every well.' with 'Stir gently with the clean handle of the spoon until the crystals are gone. Rinse and dry it before the next well.' and delete 'a drinking straw (9-12)' from 'Nice to have' on page 1 (and from spec.md section 8). If the straw stays instead: write 'a whole, uncut drinking straw, a new one for every well', list 3 whole drinking straws on page 1, and name the straws in the page 3 'Children under 3 in the house' line."
+ ],
+ "non_blocking": [
+  "story.md page 3 'Clean-up today': add that the spoon, bowl and plate are washed before they are used for food again.",
+  "story.md page 3, syringe line: if the syringe came with a small tip cap, the grown-up puts it in the bin before the session (small part).",
+  "story.md page 1: write 'baking soda (sodium bicarbonate)', as spec.md does, so it is not confused with washing soda."
+ ],
+ "judged_hash": "6662161e5c594ae506ce77320e0567423b096497d5e27ba99538e98f1901ecff",
+ "pages_viewed": [
+  "dist/preview/CH+5/page-1.png",
+  "dist/preview/CH+5/page-2.png",
+  "dist/preview/CH+5/page-3.png",
+  "dist/preview/CH+5/page-4.png",
+  "dist/preview/CH+5/page-5.png",
+  "dist/preview/CH+5/page-6.png"
+ ],
+ "confidence": "med",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS",
+   "note": "no flame"
+  },
+  {
+   "item": "F2",
+   "result": "PASS",
+   "note": "no mains; printing is separate adult work before the day; place not above or beside anything electrical"
+  },
+  {
+   "item": "F3",
+   "result": "PASS",
+   "note": "warm tap water only, adult checks it"
+  },
+  {
+   "item": "F4",
+   "result": "PASS",
+   "note": "three named salts from the kitchen list, about 3 g / 7 g / 1 g, 10 ml water each; no cleaning product; nothing tasted"
+  },
+  {
+   "item": "F5",
+   "result": "PASS",
+   "note": "no light source"
+  },
+  {
+   "item": "F6",
+   "result": "PASS",
+   "note": "no mirror"
+  },
+  {
+   "item": "F7",
+   "result": "PASS",
+   "note": "no culturing; fuzzy tray goes unopened into a closed bag and the bin"
+  },
+  {
+   "item": "F8",
+   "result": "PASS",
+   "note": "no balloons"
+  },
+  {
+   "item": "F9",
+   "result": "PASS",
+   "note": "grown-up job, ventilated, children away, ordinary PLA, strings pulled off by the adult"
+  },
+  {
+   "item": "F10",
+   "result": "PASS",
+   "note": "no magnets"
+  },
+  {
+   "item": "F11",
+   "result": "PASS",
+   "note": "no batteries"
+  },
+  {
+   "item": "F12",
+   "result": "PASS",
+   "note": "open wells and pots, open syringe"
+  },
+  {
+   "item": "F13",
+   "result": "FAIL",
+   "note": "straw piece of unstated length, no owner, not in the under-3 lines"
+  },
+  {
+   "item": "F14",
+   "result": "FAIL",
+   "note": "cutting the straw is implied in the child-led 9-12 activity, with no tool, no adult assigned"
+  },
+  {
+   "item": "F15",
+   "result": "PASS",
+   "note": "nothing turns or flies"
+  },
+  {
+   "item": "F16",
+   "result": "PASS",
+   "note": "adult stays, spills wiped at once, pots and bowl emptied the same day, wells after the week"
+  },
+  {
+   "item": "F17",
+   "result": "PASS",
+   "note": "hazards, you do / child does, under-3 line, stop line, clean-up all present on pages 2-3"
+  },
+  {
+   "item": "F18",
+   "result": "PASS",
+   "note": "no tasting; tray, pots and syringe never used for food, drink or medicine"
+  },
+  {
+   "item": "F19",
+   "result": "FAIL",
+   "note": "length of the straw piece and who cuts it cannot be checked"
+  }
+ ]
+}

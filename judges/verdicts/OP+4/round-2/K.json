@@ -1,0 +1,25 @@
+{
+ "judge": "K",
+ "item": "OP+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/OP+4/page-1.png to page-6.png (all six pages of the built dist/pdf-a4/OP+4.pdf) and experiments/OP+4/cad/out/preview/arrow_plate.png, phone_stand.png, cradle.png, stripe_plate.png.",
+  "K5.1 met: p.6 shows success as pictures and numbers (about 6, 3 and 2 light stripes; half as long at twice the distance); p.2 and p.3 give the grown-up the same expected look (pale arrow, fuzzy, pointing the other way). p.5 step 8 defines how to count, with the part-stripe rule drawn.",
+  "expected.md (model estimate, not a bench test): 20 against 40 cm is 5.1 times the counting noise, 'clear'; 40 against 60 cm is 1.7, 'marginal', and 'half' against 'a little shorter' is 2.5, 'marginal'. The booklet rests its answer on 20 and 40 cm, accepts one stripe more or less and says to count again at 20 and 40 cm if it is not about half (p.6).",
+  "Conditions that would make it fail: a lamp in the corridor (model 9.6 % of homes work) or no shield (0 %). Both are declared, not hidden: p.2 gives a usable darkness test (with the phone covered, you cannot read this page), step 5 fits the shield, p.2 has a try-out the evening before with 'No picture? Make the room darker first', and p.6 repeats the recovery.",
+  "K5.2, failures with symptom and recovery: p.4 plate slips, viewer stops early, bars on their side, phone slides or stands too straight; p.5 nothing seen yet, stripes blurred; p.6 no picture, grey paper, one end missing, big blob, number one off, crack or hot phone. The screen going dim or off is prevented on p.2 (automatic brightness off, screen stays on).",
+  "K5.2, variation: phone size limits are stated with the case (p.1) and the 20 mm trough takes 7 to 14 mm phones, leaning 14.5 to 6.0 degrees; cradle play 0.65 to 0.95 mm and stripe plate play 0.40 to 0.70 mm over +/-0.15 mm (print_notes.md Fits). The distance error of the set-up (-1.9 to +3.9 mm, up to 3.4 mm more) moves the 20 cm count by under 0.2 stripe (expected.md).",
+  "No unstated skill: the grown-up does the cutting with dimensions drawn (p.2), the tape line, the phone and the sliding; the 6-8 child assembles, looks, guesses and says numbers aloud; numbers are written with the lamp on. The 9-12 extra is separate, with the expected count at 30 cm and the honest range 90 to 180 at 60 cm (p.6).",
+  "K5.3 met: 25 min (6-8) and 40 min (9-12), under the 45 and 60 min limits; about 20 min of preparation the day before and 5 min of clean-up are stated (p.1 to p.3).",
+  "Why 4 and not 5: three small recovery or wording gaps remain, listed in non_blocking; none stops the effect."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/OP+4/story.md, p.3 'Before you start': the take-apart list ends at 'stripe plate out' and does not mention the paper square, which was folded in the try-out. Add: 'Keep the paper square and smooth it flat, or cut a new one.'",
+  "content/OP+4/story.md, p.2 shield or p.6 'If it doesn't work': a hand-cut slot that comes out too wide shows bright gaps beside the tube (the lid overlaps the 5.2 cm slot by only 0.43 mm a side, assembly check of op_plus_4.py), and no line covers this. Add: 'Bright gaps beside the tube? The grown-up covers them with tape or a strip of card.'",
+  "content/OP+4/story.md, p.2 'Test fit': it says how the camera should fit but not what to do when it is loose; print_notes.md has the remedy. Add: 'Loose? Stick one strip of tape along the tube.'"
+ ],
+ "judged_hash": "ca0e536de48b60d35f35b0064c6151338fa8aa2dead74e3662abf75536a88b27",
+ "confidence": "med"
+}

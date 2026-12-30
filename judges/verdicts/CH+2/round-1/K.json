@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "CH+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/CH+2/cad/out/preview/base.png, lid.png, sieve_1.png, sieve_3.png, sieve_6.png; all 6 pages of dist/pdf-a4/CH+2.pdf rendered to images.",
+  "K5.1 met: success is child-visible and countable. Page 5 step 9 asks 'How many levels hold just one thing?' with a box per level; page 6 pictures the expected content of every level of both towers. expected.md rates the difference (99.999 % against 50 % of the mix on its own level) 'clear', 6.2 times the assumed eye error. This is a model estimate, not a bench result; nothing has been printed.",
+  "K5.2, fit: NEST_CLEAR 0.50 mm on the diameter keeps 0.20 to 0.80 mm at +/-0.15 mm per part (print_notes.md 'Fits'); the cone rests on the rim, so a loose fit still sits flat, and the sieves stack in any order. Page 2 has a test fit and a window check for closed holes.",
+  "K5.2, materials: page 1 states beans wider than a pencil, small red split lentils, a drink bottle cap and fine salt; page 2 has a trial of each food the day before with a remedy (buy bigger ones). spec.md section 3 shows why it matters: small white beans 58.0 %, poppy seeds 74.0 %, milk bottle cap 87.8 %.",
+  "K5.2, recovery: pages 5 and 6 cover still mixed, a level too low, stuck bits, damp salt, a crooked part, a crack, no salt on the lid and torn paper. Each has a visible symptom and an action. Three wordings are less exact than they should be (non_blocking 1 to 3), but page 2 'What to expect' gives the grown-up the information to use them.",
+  "Unstated skill: none found. Stroke count, stroke length, speed and hand positions are on page 4, repeated for tower B on page 5; both bands do the same simple motion, and the grown-up does the measuring, filling and opening. The model says 5 slides would fail (1.7 %), and the card asks for 50 explicitly.",
+  "K5.3 met: 30 min (6-8) and 45 min (9-12) on page 1, with set-up 3 and clean-up 3 inside (spec.md section 5), under the 45 and 60 min caps; 5 + 5 min of adult preparation is stated on page 2.",
+  "What would make it fail: foods narrower than the holes, too few or too slow slides, damp salt, a heavily closed sieve 1. All four are addressed in the booklet."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+2/story.md, page 5 'If something goes wrong', row 1: 'Still mixed' also describes the correct result of tower A (beans, lentils and chia together on sieve 1). Change the symptom to 'Tower B still mixed, or salt still on sieve 1 in either tower?'.",
+  "Same row (and contract.json failure_rows): steps 5 and 9 leave the tower taken apart on the tray, so 'Lid on' is not enough. Write 'The grown-up stacks the tower again in the same order and puts the lid on. Slide it 50 times more, quickly.' Keep the safety sentences unchanged.",
+  "content/CH+2/story.md, page 2 'Try it the day before': the sieve floor starts at the very bottom of the foot (ch_plus_2.py shell() and layer(), z = 0), so on the tray, as pictured, bits that are too small sit in the holes until the sieve is lifted. Add 'Then lift the sieve: are many bits left on the tray?' or do the trial with the sieve on the base.",
+  "content/CH+2/story.md, page 5 row 1: the upper bars run front to back when the number faces the child (sieve(): the upper layer is turned 90 degrees; sieve_6.png), so left-right slides push bits against 1.4 to 2.0 mm high bars, while expected.md assumes a free slip of 6 to 25 mm per stroke. Add 'turn the whole tower a quarter turn on the tray first' to the extra 50 slides, and check this in the bench run.",
+  "content/CH+2/story.md, page 1 'Needed': say 'not a wide milk bottle cap' after the drink bottle cap (87.8 % against 97.0 % in expected.md)."
+ ],
+ "judged_hash": "7988c8744139f48f690828fdd3a87fcf4a0a15a08c7671d22d4b590aac76da7b",
+ "confidence": "med"
+}

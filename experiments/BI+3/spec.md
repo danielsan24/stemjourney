@@ -9,108 +9,117 @@ branches_from: BI-1
 row: R08
 bands: [6-8, 9-12]
 difficulty: 1
-session_minutes: {6-8: 40, 9-12: 50}
-print_hours: 1.2
-filament_grams: 35
-mass_model: corrected
+session_minutes: {6-8: 35, 9-12: 60}
+print_hours: 1.55
+filament_grams: 50.1
 source_candidates: [CAND-289]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# BI+3 — Damp or Dry? A Minibeast Choice
+# BI+3: Damp or Dry? A Minibeast Choice (activity card)
 
-## 1. Concept
-Small animals move towards the conditions their bodies need: woodlice, which dry out easily, gather on the damp, dark side of a two-room pod.
-- **6–8:** woodlice live under stones where it's dark and damp; in the pod they walk to the damp, dark room and stay there.
-- **9–12:** woodlice lose water through their shells quickly, so they survive best where it's damp and shaded. Given a choice, more of them settle on the damp, dark side; counting every minute shows them moving there over time. A fair test changes one thing (damp vs dry), keeps the rest the same, and uses several animals and repeats, because one animal can wander by chance.
+## 1. What the card does
+A small pod with two equal rooms. One has damp kitchen paper on the floor, the other dry. The child lets six woodlice in over the middle bar, closes the lid and counts three times how many are in each room. Then the woodlice go home.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+- **Question:** Six woodlice, one damp room, one dry room. Where will most of them be?
+- **Idea:** woodlice lose water easily. They walk more where it is dry and stop more where it is damp, so more of them end up in the damp room.
+- **One thing to change:** the paper, damp or dry. Size, dark, air slots and paper are the same in both rooms.
+- **9–12, go further:** let the six go, catch six others, take new paper, and put the damp square in room B. Add up both runs. Was it the room, or the damp?
+- **Season:** mild and dry, about 10 to 25 °C, outdoors in the shade.
+
+## 2. Steps (both ages)
+1. Set the base on flat ground in the shade. Lay the dry square in room B.
+2. Wet the other square, squeeze it until it stops dripping, lay it flat in room A.
+3. Set the wall on: it holds every paper edge down. Keep the lid beside it.
+4. Guess first: damp room, dry room, or three in each? (Before the first woodlouse is caught: the 20 minutes hold only catching 5, test 12, letting go 3.)
+5. The grown-up lifts the flowerpot and looks first. The child guides six woodlice with the card into the yoghurt pot. The grown-up puts the flowerpot back.
+6. Hold the pot low and tip the woodlice out over the middle bar. Lid on. Start the clock.
+7. After 4, 8 and 12 minutes: lid straight up, count both rooms, write, lid back when no woodlouse sits on the top edge.
+8. Let them go beside their flowerpot: lid off, wall straight up. They walk out over the open ends. Look under both papers.
+9. Wash hands. Add up the three counts for each room, out of 18 with six woodlice (15 with five, 12 with four).
+
+**Who holds what:** the grown-up alone lifts the flowerpot, stone or log, with two hands; the child stays clear. All else takes one or two hands of one person. The pod stays on the ground and is not carried with woodlice in it; to let them go it is slid, or carried level by both hand tabs with the lid on.
+
+**The time limit:** at most 20 minutes from the first woodlouse caught until they are back: catching 5 (then stop looking; four or five will do), test 12, letting go 3.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`; model estimates)
+- At the last count 4, 5 or 6 of the six are in the damp room in **about 8 of 10 homes** (80 %); three and three in 12 %, fewer in 9 %.
+- The three counts added up show more on the damp side in 87 % of homes; two runs added up in 93 %.
+- After one minute only 46 % show it: that is why the card counts three times.
+- A typical home: 3.4, then 4.4, 4.9 and 5.1 of six in the damp room after 1, 4, 8 and 12 minutes.
+
+**6000 simulated homes for each arrangement** (walking speed, how long they walk and rest, pull of the damp, crowding, startle, humidity outdoors, where they land: all varied at once):
+
+| arrangement | 4 or more of 6 at the last count | three counts added |
 |---|---|---|
-| child's role | finds woodlice under a stone with the adult, coaxes 6 into the pod with the card scoop, counts how many are on each side at 1, 5 and 10 minutes, then releases them where they were found | runs two tests: damp vs dry (both dark), then dark vs light (both damp); counts every minute for 10 minutes; swaps sides halfway to check it isn't "the left side"; releases |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | 1 test, 3 counts | 2 tests × 10 counts + side swap; tally chart |
-| prediction form | pick a picture: which room will the woodlice choose | sentence + reason for each test |
-| why-it-works | contrast picture: woodlouse on dry card (drying, arrows out) vs on damp towel (comfortable) + ≤ 2 sentences | Claim–Evidence–Reasoning from their tally |
+| **paper held down, air slots, lid on (this card)** | **80 %** | **87 %** |
+| the same without air slots: the dry room's air gets damp too | 75 % | 81 % |
+| no lid, both rooms bright | 59 % | 72 % |
+| paper lying loose: the dry one is a hiding place | 30 % | 34 % |
 
-## 3. Pedagogical devices used
-- **POE:** predict the room → count → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the tally chart.
-- **Productive failure:** the first count at 1 minute is a muddle: the woodlice are spread everywhere and Teo announces "they don't care". Waiting and repeated counts show the pattern (introduced MS-1). The side-swap check guards against a "they like the left" mistake.
-- **Dialogic prompts:** "Where did you find them? What was it like there?", "Why count many times, not once?"
-- **Guided-discovery fading:** the 9–12 second test (dark vs light) is designed by the child.
+So the paper must be held down all round. A result of three and three, or fewer, is a real result: the card says so, and offers the second run.
 
-## 4. Builds on
-- **Earlier episodes:** BI-1 (looking closely with a magnifier); BI-2 (living things need water, if done); DY-1 (fair test, if done).
-- **Prerequisites for an optional entry:** BI-1 done. Skills: careful looking; counting and tallying. Ethics box recapped: look, count, return.
+**How far to trust this:** the behaviour of the animals is assumed, not measured. The one published result found (read only: https://www.weirdscience.eu/The%20Common%20Rough%20Woodlouse%20in%20a%20Choice%20Chamber:%20Animal%20Experiments.html) gives about 93 % of the animals on the damp side, mean of 50 trials with 10 to 20 animals and 15 to 45 minutes. The model stays below that on purpose. A bench run decides.
 
-## 5. Episode premise
-Under the courtyard's flowerpots, Teo finds a crowd of woodlice, but never any on the sunny paving. Do they choose, or is it chance? The children print a two-room observation pod with a release door and give the woodlice a choice. Side-quest off A Drop that Magnifies. Full premise: `content/BI+3/premise.md`.
+**Paper:** four squares of 6.5 cm, up to 2 mm smaller (two for the test, two spares); six for 9–12 with the second run. All go outdoors. Out of three sheets, with one sheet left to wipe the base.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** at first the woodlice wander everywhere; over 5–10 minutes most of them (often 4–6 of 6) settle on the damp side. In the 9–12 dark vs light test, most settle in the dark. After the side swap, they move to the damp side again.
-- **Designed expected failure (productive failure):** one early count shows no pattern.
-- **Failure modes:**
+**No garden, or no way to be outdoors:** a park, a schoolyard or a neighbour's garden, where looking is allowed. The woodlice are never taken home, because they must be back within 20 minutes: the pod and the guess can be done indoors, the test waits for a day outdoors.
 
-| symptom | cause | recovery |
-|---|---|---|
-| woodlice don't move at all | cold, or stressed by handling | do it on a mild day in the shade; let them settle 2 minutes before the first count |
-| all on one side from the start | they were tipped in on that side | let them in through the door, which opens onto the divider line |
-| woodlice climb the walls | walls rough | normal; count each one by the side of the divider rib it is on (the rib runs up the walls and across the lid) |
-| damp side gets puddly | too much water | one squeeze of the syringe (5 ml) on the paper towel only |
-| can't find woodlice | dry weather | look under logs, stones or pots in the shade; or try another day: no animals = no session, which is fine |
+**The day before, the grown-up tries once:** the pod with both paper squares (does the wall hold every edge?), and whether there are woodlice.
 
-## 7. Time
-- **Season:** outdoor-warm. Do this one when it is mild and woodlice are easy to find under stones and logs (spring to autumn), in a buffer week.
-- **Printing:** ≈ 1.2 h, 35 g on the corrected mass model (Q-009); the pre-Q-009 plan (64 g, 3.0 h) re-estimates to 80 g, 3.66 h. Re-planned in the shrink pass (§8). Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s; all parts are thin walls, so shell = volume):
-  - pod base (×1): 140 × 70 × 15 tray, 1.2 mm floor and walls, divider 12 mm high with a 20 mm gap, door grooves; volume ≈ 19.9 cm³ → 24.6 g, 0.69 h
-  - lid frame (×1): 6 mm rim, centre crossbar, 3 mm locating lip, two vent-grille bars; volume ≈ 6.2 cm³ → 7.7 g, 0.22 h
-  - door (×1): 40 × 24 × 1.6 slide with a grip; volume ≈ 1.7 cm³ → 2.2 g, 0.06 h
-  - one plate 0.15 h. Total 34.5 g, 1.12 h (rounded to 35 g, 1.2 h); walls 1.2 mm (nothing is load-bearing), door 1.6 mm.
-- **Family session:** 6–8: 40 min (search 10, test 15, release 5, draw 10); 9–12: 50 min.
-- **Adult prep:** 5 min: cut two 68 × 68 paper-towel squares (one per room), two card shades and the card scoop strip; find a shady spot to work.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm it when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 4. If it doesn't work
+The rows are in `contract.json` (`failure_rows`): they do not move; three and three or more in the dry room; one under the paper; water in the dry room; one on the wall or lid; fewer than six; a part does not sit flat.
+
+## 5. Time
+Print 1.55 h (slicer estimate). Grown-up: 10 minutes the day before (test fit, paper, look for woodlice). Session 35 min: build 5, guess and get set 3, catch 5, counts 12, let go 3, wash and add up 7. The second run (9–12) adds 25 min and can wait for another day: paper 3, catch 5, counts 12, let go 3, add up 2. Estimates.
+
+## 6. Reuse
+No Core part is reused. The card needs nothing from station BI-1.
+
+## 7. Printing
+One plate (220 mm bed), two plates (180 mm bed). OrcaSlicer, Bambu Lab A1, stock profile: **50.1 g, 1.55 h**; the plates load and slice cleanly for the A1, P2S and A1 mini (printers and profiles: `print/compatibility.md`). A1 mini: native fit. Ordinary PLA, 0.20 mm layers, no supports, no brim, nothing to change in the slicer.
 
 ## 8. Bill of materials
-**Printed parts**
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| base | 1 | 167.2 × 69.2 × 5.2 | floor, rib between the papers, hand tabs A and B, open ends as the way out |
+| wall | 1 | 131 × 63 × 18 | walls, middle bar, 19 air slots for each room; holds the paper down |
+| lid | 1 | 134.4 × 66.4 × 5.2 | keeps both rooms equally dark |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| pod base | 140 × 70 tray split into two rooms (70 × 70 each) by a low divider with a 20 mm gap; a raised divider rib runs up both long walls; door grooves in one long wall, centred on the divider | 140 × 70 × 15 | PLA | — |
-| lid frame | rim frame with a crossbar over the divider (continues the rib) and a cling-film window over each room; one vent-grille bar (1 mm slots) over each room, the same on both sides so neither side dries faster | 140 × 70 × 5 | PLA | locating lip; tape tabs hold it down (adjustable) |
-| door | sliding door in the long wall at the divider: animals go in onto the divider line and walk out by themselves, no tipping | 40 × 24 × 1.6 | PLA | — |
+**Needed:** three sheets of white kitchen paper; a bowl with a little tap water; a clean, empty yoghurt pot, at least 6 cm wide; stiff card, about 10 × 8 cm; a clock or timer; pencil and paper; scissors (grown-up only); a shady place where woodlice live. **Nice to have:** a phone with a camera (count from a photo); gloves. **Top-up:** none. The animals are borrowed, never bought.
 
-All parts print flat without supports; vent slots are 1 mm wide (smaller than a woodlouse). Walls ≥ 1.2 mm.
+## 9. Safety
+| hazard | rule |
+|---|---|
+| lifting a flowerpot, stone or log | only the grown-up; the child's hands and feet stay clear |
+| animals that sting or bite, dirt, broken glass | the grown-up looks first; only woodlice go in; where scorpions, venomous snakes or dangerous spiders live, the card is not done |
+| dirt and germs | card instead of fingers; hands away from mouth and eyes, no eating; soap at the end; paper in the bin the same day, so nothing grows |
+| allergy (shellfish, insects, mould), cuts | that child only looks; cover cuts or wear gloves |
+| water | a little in a bowl; wipe spills at once; empty the bowl straight after wetting the paper |
+| place | shade, flat ground, away from roads, ponds and wasps; never in hot sun |
+| small things | nothing a child handles is under 30 mm; no small stones, seeds or beads in the pod |
+| scissors | grown-up only, the day before |
+| broken bits | check before every session, bin them; stop if the base, the wall or the lid cracks |
+| under 3 | woodlice, pot, bowl, parts and broken bits out of reach |
+| **the woodlice** | at most six, at most 20 minutes, in the shade; no squeezing; the flowerpot goes back before the test, so nothing is set down on them later; they walk out by themselves where they were found |
 
-Episode total: **≈ 35 g, ≈ 1.2 h** (corrected-model plan, not yet confirmed by CAD).
+No magnets, heat, pressure, light, noise, launched or turning parts. All lines, word for word: `contract.json` `required_lines`.
 
-- **Shrink pass:** 80 g, 3.66 h → 35 g, 1.2 h (target met). Tried and kept: tray 150 × 80 × 30 → 140 × 70 × 15 (6 woodlice need no more; the lid closes it), the solid grille lid → a rim frame with cling-film windows and two small grille bars, the printed scoop → a folded card scoop, the end door and the middle hatch merged into one door at the divider, the floor dots dropped. Design fixes from the fresh look: the dots sat under the paper towels and could not be seen, so the divider rib on the walls and lid now marks the sides; one grille over one room would dry that room, so each room gets the same grille. Tried and rejected: no printed floor (woodlice squeeze under a ring standing on card).
+## 10. Licence provenance
+CAND-289: Earth Rangers "Bug observation pod" (https://earthrangers.com/EN/CA/creative-corner/bug-observation-pod, https://earthrangers.com/EN/US/?p=599109) and Teach Beside Me (https://teachbesideme.com/?p=20915). Licence not stated: treated as not allowed, cited by URL only. **Redesign from concept: no geometry, text or images copied.** Giving woodlice a damp and a dry side is a long-standing classroom investigation.
 
-**Home kit:** paper towel (one damp half, one dry half); card (two shade covers, one per room, so both rooms can be dark; and a 80 × 40 strip folded into a scoop with a lip); cling film (windows); tap water in a 5 ml syringe; tape; clock or timer; pencil and paper.
+## 11. Not yet known
+Nobody has made this pod or run it with woodlice. A bench run must confirm the counts, that no woodlouse gets under the paper, and that they leave by themselves (`cad/print_notes.md`, "Needs a human").
 
-**Top-up:** none. Animals are borrowed, never bought.
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Animal care and ethics:** only woodlice (or similar small, harmless, slow minibeasts); never bees, wasps, ants, spiders or anything that stings or bites. At most 6 animals, for at most 20 minutes, in the shade; they are released by the door at the exact spot they were found. Children don't pick them up with fingers; they use the card scoop.
-- **Hygiene (F7):** hands washed after; the pod is rinsed and dried; nothing is kept, so nothing can grow.
-- **Water (F16):** 5 ml on a paper towel only.
-- **Small parts (rule 21, F13):** all printed parts ≥ 40 mm (the door is 40 × 24 and slides in its grooves); no loose small parts. Younger children in the house: supervise near the pod (animals are not to be squeezed).
-- **Outdoors:** stay in the courtyard or garden; the adult lifts heavy stones and logs and puts them back as they were.
-- **Allergies:** anyone with a soil or insect allergy wears gloves.
-- **Magnets, heat, chemicals, pressure, batteries, tools, launched or rotating parts:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** lifts stones; checks the animals are harmless; keeps time; asks "where did you find them?"
-- **What the child does:** coaxes animals in, counts, records, releases.
-- **Clean-up:** release, rinse, dry; stones back in place.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — living things and their environment; respect for living beings; observe and record over time.
-- **NGSS (K–6 practices):** planning and carrying out investigations; analysing data; arguing from evidence. Content pointer: 3-LS4-3 (some organisms survive well, less well or not at all in a habitat), K-ESS3-1.
-
-## 11. Licence provenance
-- Source candidate CAND-289: Earth Rangers "Bug observation pod" (https://earthrangers.com/EN/CA/creative-corner/bug-observation-pod, https://earthrangers.com/EN/US/?p=599109), licence not stated; Teach Beside Me (https://teachbesideme.com/?p=20915), licence not stated.
-- **Redesign from concept: no geometry, text or images copied.** The two-room choice pod with grille-bar lid, divider door and card scoop is an original design; the woodlouse choice chamber is a long-standing public classroom investigation. The box-cutter step of the source is removed.
+## 12. Changes from the prepared spec
+- **The wall is a part of its own and stands on the paper.** In the plan the paper lay loose in a tray. A dry sheet lifts at the edges, woodlice hide under it, and in the model only 30 % of homes then see the damp side win.
+- **No door.** Without the wall, the base is open at both ends and the woodlice walk out. They are let in over the middle bar.
+- **A printed lid instead of a frame with cling film, tape and two card shades.** Fewer things to make; both rooms are equally dark; nothing blows away.
+- **Air slots in both rooms** instead of two grille bars: they keep the dry room's air drier.
+- **A rib between the papers**, so the damp cannot creep across.
+- **Squeezed paper instead of 5 ml from a syringe:** no syringe, no puddle.
+- **One test for both ages**, with three counts instead of ten. Dark against light is out: it was a second thing to change. The second run swaps the ends with six other woodlice, because the first six have had their 20 minutes.
+- **A yoghurt pot and a piece of card** instead of a folded scoop.
+- **Stronger rules:** the grown-up looks first, regions with dangerous animals, allergies, hands and mouth, the 20 minutes counted from the first catch.
+- **Out:** story sections. Grams and hours are now the slicer's: 35 g, 1.2 h → 50.1 g, 1.55 h.

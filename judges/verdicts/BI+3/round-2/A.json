@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "BI+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=BI+3 run on the current files: base, wall and lid ok=True. cad/out/check_mesh.json: all watertight, 1 body, overhang area 0, only bridge 3.6 mm (limit 20), 5th-percentile wall 1.2 / 1.6 / 1.2 mm, no load-path part. I also loaded every .stl, .3mf and 180 mm plate .3mf: watertight, STL and 3MF volumes and sizes agree.",
+  "Caps: longest part 167.2 mm (envelope 170); 53.5 g / 1.64 h by the volume model, 50.1 g / 1.55 h by OrcaSlicer as recorded in cad/print_notes.md 'Estimates'. Print tier light, under 72 g / 3.6 h, so no shrink pass is due.",
+  "A1 mini: spec section 7 and print_notes.md state native fit; cad/out/bed_180mm/plates.json holds 2 plates, no brim, tightest margin 6.4 mm (base), scale 1.0. The layouts are in bed_180mm/, not a folder named a1mini/: a naming difference only.",
+  "Fits are named parameters in cad/bi_plus_3.py: WALL_GAP 3.0 mm in all (2.7 worst), LID_GAP 1.0 (0.7), GROOVE_W over RIB_W 1.2 (0.9); assembly_checks() asserts them with both parts 0.15 mm off. No bought object goes in a bore. The paper edge stays at least 1.4 mm under the wall in the worst place with a 63 mm square; I recomputed the 2.7 (end) and 1.4 (bar) values from the source.",
+  "print_notes.md 'Fits' says no joint has an adjustable feature (only the paper can be cut again), refers to print/fit_coupon as optional and gives a binding remedy (clean the first-layer lip, then +0.3 mm on LID_GAP or GROOVE_W). Parts are set down and lifted off, so this is minor; the wall and groove gaps are deliberately looser than the free class, with the reason given for the wall.",
+  "print_notes.md 'Printer compatibility': stock PLA profiles named for all five printers and matching print/compatibility.md, where beds and profiles are verified. It records slicing for A1, P2S and A1 mini and says plainly that Prusa and Creality were not sliced and that nothing has been printed.",
+  "No LW-PLA parts: A5.4 does not apply.",
+  "Images viewed: cad/out/preview/base.png, wall.png, lid.png. Declared orientations (floor down, foot down, flat top down) need no supports.",
+  "Mesh thickness check on base.stl: the 0.37 mm minimum is the tip of the small island inside the engraved letter A (x about -76, z 1.2 to 2.0), cosmetic only.",
+  "Scored 4, not 5: no adjustable feature on the printed joints and two of the listed printers' profiles were not sliced; neither would be noticed in use."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/BI+3/cad/print_notes.md, 'Printer compatibility': slice the plates with the Prusa CORE One+ and Creality K3 profiles and add the two rows to the table.",
+  "experiments/BI+3/cad/bi_plus_3.py, base(), letter A: the island inside the letter narrows to under 0.4 mm and may not print; use a larger LETTER_H or a thinner LETTER_STROKE.",
+  "experiments/BI+3/cad/print_notes.md, 'Fits', row 'groove of the bar over the rib': say why 1.2 mm in all is wider than the free class, as the wall row does."
+ ],
+ "judged_hash": "b7a93280342c554f9fd1660e65d9e7482e303503a248a68feaf00bae33b19a75",
+ "confidence": "high"
+}

@@ -1,0 +1,66 @@
+{
+ "judge": "L",
+ "item": "MC+3",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+3/page-1.png to page-6.png, and experiments/MC+3/cad/out/preview/base.png, screw.png, wheel.png, wheel_E.png (the four part previews side by side in one combined image). No logo, brand mark, mascot, character or outside artwork is visible; pictures show the project's own three parts, hands and arrows.",
+  "L1/L2/L3/L11: nothing is adapted. spec.md section 11 names the idea source CAND-130 with its URL, licence 'not verified; treated as not allowed', redesign from concept. research/url_ledger.csv line 1134 records that page as 'not fetched - seed, cited only', consistent with nothing being copied. No NOTICE.md row is therefore needed.",
+  "L4: a text search of experiments/MC+3 and content/MC+3 (md, py, json, svg) finds no reference to quarantine.",
+  "L5/L6: the only product name in the card is 'A1 mini' in the Print box, page 2 (permitted, bare name). Printer makers are named in cad/print_notes.md (compatibility, estimates) and dist/print/MC+3/HOW_TO_PRINT.md only as factual compatibility. No brand in the title, child text, pictures or file names; no brand words in the 3MF contents.",
+  "L7: no quotation from any source in story.md or spec.md beyond the source's title; layout is the project's own card format.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table, all rows DISTINCT with reasons, and section 8.1 dated provenance. The card itself has no characters.",
+  "L9: cad/mc_plus_3.py is a parametric build123d source with an Apache-2.0 'Original design' header; thread and tooth outlines are computed from named parameters in model.py; print_notes.md 'Licence' covers all parts. The illustrations are generated from this CAD by content/MC+3/illustrations/make_figs.py; no SVG embeds an image.",
+  "L10: a repository-run item; checked as far as the inputs allow: LICENSE is Apache-2.0 and NOTICE.md exists with third-party rows."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "2803a60ac6cbad9b27dbdb0d16f8e3e0dfdcea40800e78f2bff920650a6cd7d2",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

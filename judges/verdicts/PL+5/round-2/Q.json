@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "PL+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images opened: experiments/PL+5/cad/out/preview/rotor.png, experiments/PL+5/cad/out/preview/handle.png and dist/preview/PL+5/page-1.png, dist/preview/PL+5/page-2.png, dist/preview/PL+5/page-3.png, dist/preview/PL+5/page-4.png, dist/preview/PL+5/page-5.png, dist/preview/PL+5/page-6.png. Figures judged first on the page PNGs (Q5.4), then small details on enlarged crops of pages 1, 2, 4, 5 and 6 of the same PDF.",
+  "Q5.1 counts: spec section 8, parts.json and page 1 all give rotor x1, handle x1; page-4.png step 1 chip '1 x rotor' (plus '1 x paper strip'), step 2 chip '1 x handle'. No extra or missing printed part in any picture.",
+  "Q5.1 shape: rotor.png against page-1.png (cover and parts picture), page-3.png and page-4.png step 1: tapered closed hub, flat cross, four four-sided pointed cups on edge with cut corners and blunt backs, all facing the same way round, not mirrored. handle.png against page-1.png: foot with cone, grip, disc on a cone, thin neck, tip; same proportions, drawn to the same scale as the rotor.",
+  "page-2.png test-fit inset: the end of the handle has the sloping shoulder and small round nib of the CAD (NIB_R1, TIP_R); the label 'round tip' points at it.",
+  "Q5.2 labels on page-1.png: '4 cups', 'hub', 'open side' (inside a mouth), 'pointed back' (at the blunt end), 'tip', 'wide disc', 'grip' all land on the real feature in features.json. page-3.png 'wide disc' and 'hand here' are right: the hand is on the grip, under the disc.",
+  "Q5.3 page-4.png step 1: strip over the roof edge, tape on both sides in the close-up, as in the text; possible before the rotor is hung. Step 2: rotor lowered hub top up on to the tip; the 'look inside' section shows the blind, wide conical hole and the nib at its seat, as in pl_plus_5.py. No step is blocked by an earlier one.",
+  "page-5.png steps 3 to 7: device in the hand, rotor above the disc, marked cup in every close-up; wind on the face in step 3 and on the back in step 4; the order open, turned round, wall, count, open matches spec section 2.",
+  "page-6.png: both turn arrows run anticlockwise from above with the pointed backs leading; the section from above has the same handedness as the top view in rotor.png, wind enters the open cup on the right and meets the pointed back on the left. Correct.",
+  "Q5.5: the figures are drawn by content/PL+5/illustrations/make_figs.py directly from the CAD solids, so a CAD change changes them.",
+  "Score 4, not 5: all 5-anchor criteria are met, with the small drawing polish listed in non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+5/illustrations/science.svg (page 6, Why it works): the right-hand 'wind slips past' arrow ends on the edge of the hub. Bend it less, or end it lower, so its head stays in the gap between the cup and the hub.",
+  "content/PL+5/illustrations/step-4.svg (page 5, step 4): the leader line of the close-up crosses the child's body and arm. Route it above the shoulder, or put the close-up on the side of the rotor."
+ ],
+ "judged_hash": "927a10b088ee65feb8fc0c97a16748f2a86ec946071128c51e31c6eba504d730",
+ "pages_viewed": [
+  "dist/preview/PL+5/page-1.png",
+  "dist/preview/PL+5/page-2.png",
+  "dist/preview/PL+5/page-3.png",
+  "dist/preview/PL+5/page-4.png",
+  "dist/preview/PL+5/page-5.png",
+  "dist/preview/PL+5/page-6.png"
+ ],
+ "confidence": "high"
+}

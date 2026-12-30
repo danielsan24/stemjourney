@@ -1,0 +1,111 @@
+{
+ "judge": "F",
+ "item": "AC+3",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/AC+3/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus an enlarged crop of the step-5 picture on page 5.",
+  "F1-F8, F10-F12, F16 (pages 1, 4, 5, 6; spec.md sections 4, 5, 8): the needs list is string, scissors (grown-up only), tape measure, paper, pencil and a free floor. No flame, mains, heat, chemical, laser, mirror, culture, balloon, magnet, battery, pressure or water is used. A phone or loudspeaker in a cup is forbidden (page 3, Ears).",
+  "F2, F9 (page 2, Print): 'Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.' It sits under 'before the day'; the grown-up clears the prints then. PLA only, no LW-PLA. Pages 3-6 say a new part is printed before the next session, never during it.",
+  "F13 (cad/parts.json, cad/ac_plus_3.py, STL sizes measured): cups are 60 x 60 x 30 mm and 62.4 x 60 x 30 mm, each one watertight body, no loose part. The knot is part of the string. Breakage of the 0.8 mm floor is covered: modelled 7.7 MPa at 4 N and 28.9 MPa at 15 N against an assumed 45 MPa; page 3 has a check before every session, binning of small pieces straight away, a stop rule, and broken bits out of reach of under-3s.",
+  "F14 (page 2): only the grown-up cuts string, the day before and without the children; scissors go out of reach before the child comes. No cutting in steps 1-8 or in the 9-12 part.",
+  "F15 (pages 2, 3, 4, 5, 6): nothing is launched on purpose. Recoil of a released cup is controlled by the 2 cm per metre stretch check, 'Pull only until the string is straight, never harder', 'Never let go of a cup while the string is tight', and scooting nearer before putting cups down. cad/assembly_checks.json gives an upper estimate of 1.0 m of flight at the strongest pull in use and 3.4 m after a firm tug, against 4 m between the children.",
+  "Long string (page 3, repeated on pages 4, 5 and 6): everyone sits, a grown-up sits beside the middle, never tied to a door, chair or person, never round a neck, wrist or finger, cups down before anybody stands, wound up straight after the test. Loud sound: never shout, blow, whistle or knock into a cup; stop if an ear hurts.",
+  "F17 (pages 2-3): hazards named, 'You do' and 'The child does' lists, a 'Younger children in the house (under 3)' note, clean-up and disposal are all present. The one-child case is covered: the grown-up is the other end and nobody else may walk through the room.",
+  "F18 (pages 3, 5): lips a finger-width away from the cup, each child keeps their own cup for talking, cups never for drinks or food; each cup has a hole in its floor.",
+  "F19: every item could be checked from the inputs. bom.md does not exist for this card; the needs list on page 1 and spec.md section 8 give the materials. Strength, recoil and loudness are model estimates and are labelled so in the spec and print notes; nothing was printed or tested."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+3/illustrations/step-5.svg (page 5): the gap between the talker's lips and the cup is drawn very small; widen it to a visible finger-width so that the picture matches the words.",
+  "experiments/AC+3/cad/ac_plus_3.py, check 7: the recoil distance is computed for the 4 m string only; add the 3 m small-room case that page 1 and page 3 allow."
+ ],
+ "judged_hash": "ce5984c5300b94dcf5e073394ddce402a5818ffb4897742789466a1d4dc70f91",
+ "pages_viewed": [
+  "dist/preview/AC+3/page-1.png",
+  "dist/preview/AC+3/page-2.png",
+  "dist/preview/AC+3/page-3.png",
+  "dist/preview/AC+3/page-4.png",
+  "dist/preview/AC+3/page-5.png",
+  "dist/preview/AC+3/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

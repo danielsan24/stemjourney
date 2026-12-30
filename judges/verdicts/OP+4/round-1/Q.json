@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "OP+4",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/OP+4/cad/out/preview/arrow_plate.png, cradle.png, phone_stand.png, stripe_plate.png; dist/preview/OP+4/page-1.png to page-6.png, all at page size, then enlarged crops of the PDF figures to read details.",
+  "Q3.1, page-1.png 'What you need' against cad/out/preview/phone_stand.png: the phone stand is drawn without the top face of its base. The render shows a closed frame 120 mm wide with a 12 mm back strip, two side rails and three windows. The booklet shows only the sunken 84 mm middle of the trough, the two front feet, the two posts and one thin loose bar behind them; side rails, back strip and the floor behind the lips are blank paper. I drew out/phone_stand.stl again from the figure's own view (46 degrees, front) with an independent z-buffer: the frame must be visible there. illustrations/parts.svg has no filled face for it. The silhouette is wrong, though posts, lips, feet and notch keep the part recognisable.",
+  "Same fault in page-1.png hero, right of the arrow plate: two separate thin purple bars with table colour between them, where the mesh has a solid back corner with a window. The stand looks like loose sticks.",
+  "Counts: arrow plate, phone stand, cradle and stripe plate x1 each on page-1.png and in the step chips on page-4.png (steps 2, 4, 6) match spec.md section 8 and print_notes.md. Lid 1, tube and viewer from station 13 are shown on page 1 and in step 1.",
+  "Arrow plate (168 x 80, 90 mm arrow), cradle (walls, two wings, ribs with V notches, fork) and stripe plate (9 bars, 2 cross bars) match their renders on page-1.png and page-4.png.",
+  "Order and orientation, page-4.png steps 1-6 against op_plus_4.py assembly_checks and print_notes.md: feasible. Lid 1 down, paper, stripe plate, viewer; camera in from above with lid 1 to the marks and bars upright; shield between lid 1 and cradle; stand with front edge on the 20 cm mark and notch on the tape.",
+  "Page-2.png: shield slot in proportion, cradle back edge at the table edge, marks measured from the cradle's front edge. Page-3.png side view: plate in front, phone behind, both leaning on the post, as lean() gives. Page-5.png step 7: viewer rim past the table edge, eye level with the hole. Page-6.png: 9 bars and 2 cross bars, pictures to scale and pointing the other way.",
+  "Callouts (card shield, camera, cradle, phone stand, arrow plate, lid 1, 20 cm mark, post, light stripe, dark bar) end on the right features."
+ ],
+ "blocking_fixes": [
+  "content/OP+4/illustrations/parts.svg (make_figs.py parts(), page 1 'What you need'): draw the phone stand with the whole top face of its base: two side rails, the 12 mm back strip, the trough floor beside the sunken middle, and the three windows, as in experiments/OP+4/cad/out/preview/phone_stand.png. The face is lost when the figure is drawn; correct that and regenerate.",
+  "content/OP+4/illustrations/hero.svg (make_figs.py hero(), page 1): the back right corner of the phone stand's base must be a solid purple frame with its window, not two loose bars. Regenerate after the same correction, and regenerate and view every other figure with the phone stand (adult-phone.svg, step-6.svg, step-7.svg, step-9.svg)."
+ ],
+ "non_blocking": [
+  "content/OP+4/illustrations/step-9.svg, page 5: the hand's fingers lie over the lower corner of the arrow plate, and no base is seen under them. Put the hand clearly on the stand's base, as the text says. The alt text says 'hands', one is drawn.",
+  "content/OP+4/illustrations/step-6.svg, page 4: the phone is seen only as white through the arrow. A label 'phone behind' would show it (page 3 does show it from the side).",
+  "content/OP+4/illustrations/step-1.svg, page 4: the lower end of the viewer is cut off by the frame."
+ ],
+ "judged_hash": "4eea7fceab604900ed50af80533cd5754a1dbe5e90d94200eeb079e6b1980448",
+ "pages_viewed": [
+  "dist/preview/OP+4/page-1.png",
+  "dist/preview/OP+4/page-2.png",
+  "dist/preview/OP+4/page-3.png",
+  "dist/preview/OP+4/page-4.png",
+  "dist/preview/OP+4/page-5.png",
+  "dist/preview/OP+4/page-6.png"
+ ],
+ "confidence": "high"
+}

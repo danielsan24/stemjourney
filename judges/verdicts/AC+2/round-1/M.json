@@ -1,0 +1,26 @@
+{
+ "judge": "M",
+ "item": "AC+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/AC+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus an enlarged crop of the Why it works picture from page 6 of dist/pdf-a4/AC+2.pdf.",
+  "M3.1, page 6 Why it works: 'In the small whistle the air has a shorter way to go', beside a double-headed arrow running almost from the window to the closed end in both cut-open tubes. Read together, they say the air itself travels the whole tube and back. In a closed tube each bit of air moves only a tiny way, and at the closed end it does not move along the tube at all; what crosses the tube is the push (the pressure wave). This can seed the common misconception that air travels with the sound. The dependence on length and the result are right, and a one-line fix corrects the wording.",
+  "The rest of the mechanism is right: the tube's air sets the note, breath keeps it swinging, a shorter air column swings more often, more swings per second is a higher note. No intention is given to air or breath in the explanation (M5.2 met).",
+  "Pitch checked by hand: closed tube 100 mm plus about 15 mm end correction, c about 344 m/s, gives f = c/(4 x 0.115) = about 750 Hz; every inside length x 0.75 gives about 1000 Hz, ratio 4/3. Agrees with page 2 and experiments/AC+2/expected.md (728-776 and 972-1035 Hz).",
+  "Page 6 forecast 'divide by 3, then multiply by 4' is the correct arithmetic for a length ratio of 3/4; 'about four thirds' is stated as approximate; hertz as 'swings in a second' is correct.",
+  "Page 6 picture: 3 full waves above 4 full waves in the same marked time, correct ratio and direction. Page 5 guess pictures place lower, same and higher notes correctly. Breath arrows on pages 4 and 5 (steps 3 and 6) point from mouth to whistle, correct.",
+  "Page 2 numbers and page 3 sound levels are labelled model estimates; 85 dB at about 30 cm and over 100 dB beside an ear are consistent with expected.md and distance scaling. Nothing has been measured on a printed part. Pages 4 to 6 give recovery rows for no note, a squeak, a silent whistle and notes that sound alike, so M3.2 is not reached.",
+  "Page 6 organ link (long pipes low, short pipes high) is true."
+ ],
+ "blocking_fixes": [
+  "content/AC+2/story.md, '::: why Why it works' (page 6), second paragraph: replace 'In the small whistle the air has a shorter way to go. It swings faster.' with 'The small whistle has a shorter column of air. Shorter air swings to and fro more often.' and then 'Faster swings make a higher note.' Keep experiments/AC+2/spec.md sections 1 and 9 in step.",
+  "content/AC+2/illustrations/answer.svg (page 6): replace the double-headed arrow that spans each tube with a length mark that cannot be read as moving air: a dimension line with end ticks, labelled 'long air' in the big tube and 'short air' in the small tube. If motion is shown, use a small to-and-fro arrow at the window end only, the same size in both tubes."
+ ],
+ "non_blocking": [
+  "content/AC+2/story.md, page 6 '9-12: go further', 'Why 3 and 4?': 'four thirds as fast' would be clearer as 'four thirds as many times each second'.",
+  "content/AC+2/premise.md still describes three whistles and 2400/2700/3200 Hz; none of it is on the card, but it disagrees with the spec."
+ ],
+ "judged_hash": "be0235a98b03f87ed6466077ff2321319dd2b144b8306191a5d30d5dadfb65e9",
+ "confidence": "med"
+}

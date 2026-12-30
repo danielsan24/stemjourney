@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "MS+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MS+2/cad/out/preview/can.png and all 6 rendered pages of dist/pdf-a4/MS+2.pdf.",
+  "K5.1 met: success is a number the child works out. Pages 4-5 give the table, steps 1-10 and a worked division; page 6 states the result (spoons about 6 to 10 times, stone about 2 to 3 times).",
+  "K5.1, model only: expected.md rates the difference 'clear' (4.7 against a spread of 1.05, ratio 4.5); the spoons' number is at least 1.5 times the stone's in 100 % of simulated homes and in 90.6 % even with no waiting for the last drop. Its inputs (dripping level spread 0.1 to 0.5 mm, late drops, splash) are assumed, not measured; page 2 says nobody has tried the can.",
+  "K5.2 fit: ms_plus_2.py has BORE_D 48 for a stone up to 42 mm and 151.7 mm depth for spoons up to 140 mm; print_notes.md shows both work at +/-0.15 mm. Page 1 gives the size limits of stone, spoons, pots and tray; page 2 'Fit' has a dry trial with 'Choose another'. No printed part fits another.",
+  "K5.2 checks before the child comes: one-hour leak test and the 20 g spout test with an 18 to 22 g window and an ordered recovery (page 2).",
+  "K5.2 recovery: pages 4-6 give a visible sign and an action for 0 on the scale, endless drops, a hanging drop, spoons sticking out, water down the outside, spoons' number under 5 or over 11, repeat readings 4 g apart, stone under 2, slipping bands, and how to do one again.",
+  "Technique is stated, not assumed: count to five while lowering, keep hold of the string, fingers out of the water, 10 seconds without a drop, dry the pot, refill to the last drop (page 5, steps 6 to 9). Sensitive point: dropped in within 1 s the water stays inside in only 11.3 % of simulated homes; steps 6 and 9 and the first row on page 6 cover it.",
+  "K5.3 met: session 45 min and clean-up 5 min (pages 1 and 3) are within the 60 min cap for ages 9-12 (design/GUIDANCE.md 3.3); about 20 min of preparation the day before and the one-hour leak test are declared on page 1.",
+  "Why not 5: the polish items in non_blocking, above all that a can which passed the spout test only with dish soap is emptied and then refilled for the session with no word about soap. It stays a 4 because the model keeps the stone/spoons contrast clear with much larger water errors, and page 6 leads back to the soap."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+2/story.md, page 2 'Try the spout once' and page 3 'Set-up': add 'Did the spout need dish soap in the test? Stir one small drop into the full can again on the day, before the first weighing.' The test ends by emptying the can, so the correction is lost.",
+  "content/MS+2/story.md, page 2 'Tie' or 'Fit': add a sign and a recovery for spoons that hang crooked or tip over on the string, for example 'Do they hang crooked? Move the band a little towards the bowls and guide the handles into the can.' A small spoon balances only a little below its neck (my estimate), so the bundle can hang at a slant.",
+  "content/MS+2/story.md, page 6 'If it doesn't work': add a row for a stone's number well over 3 (for example over 4): water missed the pot or the can was not full; do the stone again. Only 'under 2' is covered.",
+  "content/MS+2/story.md, page 2 'Print': add the recovery from print_notes.md for poor grip of this 169 mm tall part (clean the plate, or a 5 mm brim peeled off with care). The page says only 'no brim'."
+ ],
+ "judged_hash": "acb4d9ba2cb812edf87610bca3266648c936bfd1829594a4686d096989a7db80",
+ "confidence": "med"
+}

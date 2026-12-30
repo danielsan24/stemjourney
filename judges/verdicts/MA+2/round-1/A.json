@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MA+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check run clean. cad/out/ has .stl and .3mf of stand, long_arm, short_arm and handle; own trimesh check of all 8 files: watertight, 1 body, bed at z = 0, sizes as in cad/parts.json. Parametric source cad/ma_plus_2.py; cad/print_notes.md records orientation, layer, infill, grams and hours.",
+  "A5.3: largest part 149.4 mm (envelope 170). Validator reports no overhang island; its only bridges are 0.2 mm wide steps of the sloped band groove, at most 10.2 mm long. Structural walls 3.6 mm or more by the source. 26.8 g / 0.9 h by volume model, 23.5 g / 1.39 h by slicer estimate (print_notes.md, spec section 7): under 72 g / 3.6 h, light tier, so no Shrink pass line is due.",
+  "A5.2: every fit is a named parameter (PEG_D, BORE/M.BORE_FREE, KEY_W/M.KEY_FREE, V_DEEP, MARKER_D). assembly checks at -0.15 / 0 / +0.15 mm: thin pegs 0.15/0.30/0.45, long arm on handle and thick peg 0.30/0.45/0.60, key 0.25/0.40/0.55; all stay free. The one home object, the marker (8 to 14 mm), sits in a V with a rubber band, which is the adjustable feature. A tight-fit remedy is written in print_notes.md 'Fits'.",
+  "A5.2, small gap: print_notes.md, spec.md and contract.json never mention the Week 1 fit-gauge coupon. Judged minor because the coupon's marble, straw and syringe ladders measure none of this card's fits.",
+  "Peg check: the thin peg of the short arm has the root fillet; the thin peg of the handle has none in handle() (cad/ma_plus_2.py). The handle prints lying, so layers run along the peg; 33 MPa at 20 N on the grip is a model estimate without a corner effect.",
+  "Handle mesh: about 6 mm2 lies steeper than 45 degrees at z 0.1 to 0.5 mm (the round thin peg beside its flat). The validator accepts it, but print_notes.md says 'no overhang above 45'.",
+  "Q3: print/compatibility.md records bed and stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; print_notes.md names them, and says honestly that CORE One+ and K3 were not sliced and nothing was printed. I did not re-run the slicer. No LW-PLA part, so A5.4 does not apply.",
+  "Q4: A1 mini native fit, 15.3 mm margin per side on the longest part; cad/out/bed_180mm/plate_1.3mf (the current name of the a1mini folder per tools/a1mini.py) holds all four parts, watertight, same volumes and sizes as the single files, within 169.4 x 86 x 62 mm.",
+  "Images viewed: cad/out/preview/stand.png, long_arm.png, short_arm.png, handle.png: shapes match the source and the stated print orientation."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+2/cad/print_notes.md, 'Fits': add one line on the Week 1 fit-gauge coupon, e.g. 'The Week 1 coupon (print/fit_coupon/) has no ladder for these fits; if its holes came out tight on your printer, use the tight-fit remedy in this table.' (needed for a 5)",
+  "experiments/MA+2/cad/ma_plus_2.py handle(): add a root fillet of PEG_FILLET where the thin peg meets the collar, as on the short arm, and let it ride on the crank hole's edge (lower the collar height by G.crank_seat() to keep the long arm at 33 mm); or state in print_notes.md 'Loads' why the root is sharp.",
+  "experiments/MA+2/cad/print_notes.md, 'Mesh checks': change 'No bridge and no overhang above 45°' to name the two small exceptions: the first 0.5 mm of the handle's thin peg beside its flat, and the 0.2 mm steps in the band groove."
+ ],
+ "judged_hash": "087c710b7feb99639bcd776db6f43dce06f370b7cd567e0ec6d3a873bf6ee1a9",
+ "confidence": "high"
+}

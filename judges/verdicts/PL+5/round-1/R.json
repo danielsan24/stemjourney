@@ -1,0 +1,36 @@
+{
+ "judge": "R",
+ "item": "PL+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/PL+5/page-1.png, dist/preview/PL+5/page-2.png, dist/preview/PL+5/page-3.png, dist/preview/PL+5/page-4.png, dist/preview/PL+5/page-5.png, dist/preview/PL+5/page-6.png; also desaturated copies of all six pages.",
+  "R5.1 met: tools/check_pdf.py reports min_text_pt 11.0; the only 9 pt text is the page number. templates/booklet-a4.css page margins are 14 mm. Card body is 11 to 11.5 pt (templates/booklet-card.css).",
+  "R5.2 met: in greyscale the marked cup keeps a dark strip with pale tape (pages 4, 5, 6), parts are named in words (pages 1, 4), the day picture uses cross/tick shapes plus captions (page 2), guesses use arrows and letters A/B/C (page 4). The marker advice is light against dark, not hue (page 2).",
+  "R5.3 met: left-aligned ragged-right sans-serif text, line-height 1.4, no italic or all-caps paragraphs, no body text over pictures, strong contrast.",
+  "R5.4 not met, R3.1 reached: page 4 step 1 has a 6-8 child fold a 2 cm x 6 cm strip over a cup's roof edge and tape it on both sides, a small two-handed job on a thin-walled cup close to the hub. The only 'Is it tricky?' line on page 4 covers step 2 (hanging the rotor), and page 3 'Easier for small hands' covers holding the handle. Page 3 gives 'marks a cup' to the child. No alternative is offered for step 1, though the adult could reasonably step in.",
+  "R5.4 otherwise good: large grip, adult cuts the strip, adult may hold the handle (pages 3, 4), 'Say or write each number' (page 5).",
+  "R5.5 not met, R3.2 reached: the whole test is outdoors and needs a wall or thick hedge beside an open spot. The no-wind fallback (page 3 'No wind that day?', page 6 'It does not turn in the open?') is a quick walk on 'a clear, flat path'; no indoor place is named for a family that cannot get to a suitable outdoor spot. spec.md section 3 estimates 2 to 10 turns on a quick walk without wind, so an indoor version is possible. No garden, car, appliance or purchase is assumed.",
+  "R5.6 met as far as a card allows: varied skin tones in hands and figures (pages 1, 2, 3, 5), ordinary participants, no family form assumed. The card has no cast.",
+  "Plain English: short literal sentences, no idioms or back-references that the build depends on."
+ ],
+ "blocking_fixes": [
+  "content/PL+5/story.md, page 4 'Build it', the 'safe' box under steps 1 and 2: give step 1 its own alternative, e.g. add 'Is the strip tricky? A grown-up holds the rotor still and sticks the tape. You choose the cup and fold the strip.' Keep the existing step 2 line and the wide-disc line unchanged. Match it on page 3, 'Easier for small hands': 'you tape the strip, or you hold the handle while the child counts.'",
+  "content/PL+5/story.md, page 3 'Wind and words', after 'No wind that day?': name an indoor alternative, e.g. 'No good place outdoors? Do the same quick walk indoors, in a long, clear corridor or hall with a flat floor, away from stairs. It shows which side goes first, but not the two places.' Keep every existing walking safety line, and point to it from page 6 'It does not turn in the open?'."
+ ],
+ "non_blocking": [
+  "content/PL+5/story.md, page 5, near steps 5 to 7: repeat 'Arm tired? The grown-up holds the handle and you count.' The help is only on pages 3 and 4, and step 6 asks for about 30 seconds with the arm out.",
+  "content/PL+5/story.md, page 6 'High or low?': 'Then kneel' could be 'Then kneel or sit', so a child who cannot kneel can take part.",
+  "content/PL+5/story.md, page 6 'Why it works': 'It pushes hard' and 'It pushes less' have an unclear 'it' for non-native readers; 'The wind pushes hard there' is plainer."
+ ],
+ "judged_hash": "a0c0d24cd68a422b7d1114e4f59cd48c8471d1d15f94b0ac81aae19420c6a935",
+ "pages_viewed": [
+  "dist/preview/PL+5/page-1.png",
+  "dist/preview/PL+5/page-2.png",
+  "dist/preview/PL+5/page-3.png",
+  "dist/preview/PL+5/page-4.png",
+  "dist/preview/PL+5/page-5.png",
+  "dist/preview/PL+5/page-6.png"
+ ],
+ "confidence": "med"
+}

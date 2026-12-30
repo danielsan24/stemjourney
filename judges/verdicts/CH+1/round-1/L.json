@@ -1,0 +1,71 @@
+{
+ "judge": "L",
+ "item": "CH+1",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/CH+1/page-1.png to page-6.png and experiments/CH+1/cad/out/preview/pull_disc.png. All pictures share one flat style and show the project's own CAD part with generic household items; no logo, mascot, brand or recognisable third-party panel or layout.",
+  "L1/L2/L3: experiments/CH+1/spec.md section 10 declares redesign-from-concept for CAND-280 and lists its three URLs as (c), (c) and licence not stated. No adapted element was found, so no attribution line or NOTICE.md row is due. The card text reads as original (own tap test, own pull-disc test, own help rows). The source pages were not re-fetched for a text comparison.",
+  "L3: experiments/CH+1/model.py takes constants and a fullness relation from two papers (arXiv 1711.02196, 1603.02247), marked 'numbers only', with title, authors and URL in the file. These are facts, not copied text, figures or code.",
+  "L4: a search of experiments/CH+1, content/CH+1 and dist/print/CH+1 finds no reference to quarantine.",
+  "L5/L6: Bambu Lab, Prusa and Creality occur only in spec.md section 7, cad/print_notes.md and HOW_TO_PRINT.md as factual printer and profile names; the booklet has only 'The A1 mini has a 180 mm bed' in the print part of the Grown-up check (page 2). No brand in the title, steps, figure labels or file names; no endorsement implied.",
+  "L7: no quotation from any source in story.md or on the pages. The spec keeps the book character's name linked with this goo out of the title and child-facing text; the pages confirm it. 'Take chances, make mistakes' does not occur.",
+  "L8: the card has no characters. design/STORY_BIBLE.md section 8 has the table, all rows DISTINCT with reasons, and dated provenance in 8.1; premise.md uses only that cast.",
+  "L9: the one printed part is built from cylinders, cones and boxes in experiments/CH+1/cad/ch_plus_1.py, header 'Original design, Apache-2.0 ... no outside geometry'; licence note in cad/print_notes.md 'Licence'. The parametric source is in the repository next to the meshes; no outside mesh is imported.",
+  "L10: repository-run item; LICENSE is Apache-2.0 and NOTICE.md exists and lists third-party items.",
+  "L11: the three CAND-280 URLs are in research/url_ledger.csv (lines 359, 875, 1041, status 200, read). content/CH+1/illustrations/make_figs.py draws every figure from the CAD and simple solids; no SVG has an <image>, data: or @font-face element. No adapted asset lacks provenance."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "research/url_ledger.csv: no row for https://arxiv.org/pdf/1711.02196, https://arxiv.org/abs/1603.02247 or https://beam.ucla.edu/files/oobleck.pdf, which spec.md section 10 says were read. Add one row each with the real fetch date, status and read/skimmed. Not a FAIL of L11, because only facts are used and nothing is adapted from them.",
+  "experiments/CH+1/spec.md section 10: state the licence as found (or 'licence not stated') for the two arXiv papers and the UCLA lesson plan, as is done for CAND-280."
+ ],
+ "judged_hash": "e28084542581f5814d1518f208f60676a639e2bea6d17e4186643ca8a3777f51",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

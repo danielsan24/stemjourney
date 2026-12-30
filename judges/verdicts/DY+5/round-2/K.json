@@ -1,0 +1,23 @@
+{
+ "judge": "K",
+ "item": "DY+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Built with make cad and make build. Viewed as images: experiments/DY+5/cad/out/preview/coat.png; dist/preview/DY+5/page-1.png to page-6.png (the page images rendered from dist/pdf-a4/DY+5.pdf; the PDF text was also read).",
+  "K5.1 met: expected.md rates the nominal difference (6.3 ml against 1.1 ml reading error on a difference, ratio 5.6) clear; 97.5 % of simulated homes show at least 3 ml more and 1.4 times as much from the bare pot, 99.9 % at least 1 ml more. This is a model estimate with assumed ranges, not a bench test, and spec section 11 says so. Success is stated on page 6: two syringes at about 10 ml and about 2 ml, and 'Less water under the coat. Its ice melted slower!'; page 3 gives the ranges 5 to 18 and 0 to 5 ml.",
+  "K5.2, fit: nothing mates. The coat is 102 x 82 mm inside for pots up to 95 x 78 mm (print_notes.md 'Fits'); 3.4 mm of side air remains if it prints 0.15 mm small. Page 2 gives the limits, a section picture, a test fit right after printing and the recovery 'find smaller pots'; page 4 repeats it for the day.",
+  "K5.2, failures with a visible symptom and a recovery: coat not flat or touching (p4), leaking pot (p4), ice slides out (p5 step 5), more water than the syringe holds (p5), tricky pouring or pulling (p5), hardly any water in either pot, nearly the same water, no water under the coat, other amounts (p6). None blames the family.",
+  "No unstated skill: page 5 pictures wiping off condensation, the tilted jug with the tip in the lowest corner, and reading the top of the water at eye level with the syringe tip down, so an air bubble does not spoil the reading. The bare pot is measured while the coat stays on the other, so the delay does not favour the coat.",
+  "K5.3 met: 45 min (6-8) and 50 min (9-12), 30 of them waiting, plus 10 min the evening before; within the 45 and 60 min caps. The 15-minute extension on page 6 says that it goes past the session time.",
+  "What would make it fail: a pot not frozen through at the start (liquid water poured off counts as melt), unequal filling, or a strong local heat source. Pages 2, 3 and 6 cover the last two; the first has no check or row, hence 4 and not 5."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+5/story.md, page 3 'Before you start': add a check that both pots are frozen hard, for example 'Tilt each pot: no water moves. Water still moves? Put both back in the freezer and start later.' Unfrozen water would be counted as melted.",
+  "content/DY+5/story.md, page 6 'Hardly any water in either pot?': give a number the child can check, for example 'less than 3 ml from the bare pot'.",
+  "content/DY+5/story.md, page 5 step 9: 'do steps 4 to 7 again' sends the reader back to step 4, which says 'Leave the coat on. Bare pot first'. Write 'wipe, tip, pull up and read, as in pictures 4 to 7'."
+ ],
+ "judged_hash": "e355b55bdf3913e4b68bbae1cff331a0001d35551b066682e6535b4b412c4032",
+ "confidence": "med"
+}

@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "MS+4",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "L1/L2/L11: nothing in the card is adapted from outside. experiments/MS+4/spec.md section 11 names one source, CAND-474 (a commercial trundle wheel page, with URL), read for understanding only; the URL is in research/url_ledger.csv line 795 (status 200, read). So no attribution line in the files and no NOTICE.md row is due.",
+  "L3/L9: experiments/MS+4/cad/ms_plus_4.py is an original parametric build123d source with named sizes. Its header says 'Original design, Apache-2.0 ... No outside geometry'; the pin follows the project's own MC-1 pin. cad/print_notes.md 'Licence' says the same for all three parts (wheel, fork, pin). The meshes in cad/out and dist/print/MS+4 have this editable source beside them in the repository.",
+  "L3/L7: content/MS+4/illustrations/make_figs.py draws every picture from the CAD and from flat shapes in code; a text search of the SVGs found no <image> element, base64 data or remote link, and the PDF holds no raster image.",
+  "Viewed as images: dist/preview/MS+4/page-1.png to page-6.png and experiments/MS+4/cad/out/preview/wheel.png, fork.png, pin.png. No logo, mascot, commercial panel or product look seen; the two people are generic flat figures.",
+  "L4: a text search of experiments/MS+4 and content/MS+4 found no reference to quarantine. Repository-run parts of L4 and L10 were not judged as a repository run.",
+  "L5/L6: the only product name in the booklet is 'A1 mini' in the print section of the Grown-up check (page 2), a factual printer reference. Printer makers' names are in cad/print_notes.md (compatibility) and check_mesh.json (with URL). None in the title, steps, pictures or file names; no endorsement implied.",
+  "L7: no quotation from outside in story.md, premise.md or the pages.",
+  "L8: the card has no characters. design/STORY_BIBLE.md section 8 (with 8.1 provenance and 8.2) exists, compares the cast including Coil, and every row is DISTINCT; premise.md uses only that cast (plus unnamed caretaker and grandpa).",
+  "L10: LICENSE is the Apache License 2.0; NOTICE.md exists and states the scope of third-party items."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+4/spec.md section 11: CAND-474 is called a 'commercial product page' but its licence status is not stated in words; add 'licence: none stated, treated as all rights reserved' once checked at the source.",
+  "dist/pdf-a4/MS+4.pdf embeds subsets of Avenir Next, Arial and Menlo. NOTICE.md 'Open point: fonts' discloses this for the project as unreviewed; it is a project-wide point, not one of this card."
+ ],
+ "judged_hash": "3b45cd811f14e4f0c7e84d2a8157d81f5df9f3535660807472c787621b90d633",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

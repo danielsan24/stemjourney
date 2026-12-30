@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "MS+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=MS+5 both ran through: assembly checks all passed; gauge and weight ok=True, no problems, no overhang islands, no bridges.",
+  "Own reload of cad/out: gauge.stl/.3mf (45.58 cm3) and weight.stl/.3mf (21.44 cm3) are each watertight, one body; plate_1.3mf holds both current volumes (67.02 cm3). No downward face steeper than 45 degrees above the bed on the gauge.",
+  "Envelope: 124 x 159 x 18.86 and 32 x 32 x 38 mm, inside 170 mm. Walls (cad/ms_plus_5.py, check_mesh.json): plate 3.2 mm, 2.4 under the marks, window side walls about 3.3, wall round the string's hole 4.2; about 3 mm above the weight's hole. All over 1.6 mm.",
+  "Caps: print_notes.md records 64.1 g by the model with the weight solid; its slicer figure is 61.9 g / 2.21 h. A solid weight at the model's 8 mm3/s takes about 0.74 h, so the total stays under 72 g / 3.6 h either way: light tier, no shrink pass needed.",
+  "Fits (cad/ms_plus_5.py, print_notes.md 'Fits'): no printed part meets another. String's hole 2.6 mm = STRING_D 2.0 + HOLE_CLEAR 0.6 (0.45 free + 0.15 bore), 2.45/2.75 at -/+0.15; weight hole TIE_D 4.0, deliberately loose. Named parameters, assert at machine variation, adjustable by extra knots. The coupon is addressed: no size from it is needed, correct since it has no string ladder.",
+  "Printers: print_notes.md names the stock PLA profile for all four targets and the A1 mini; all match print/compatibility.md, with beds. It states honestly that CORE One+ and K3 were not sliced and nothing was printed. I did not open release/slicer.json (not a judge A input), so the slicing statements are taken from the notes.",
+  "A1 mini: native fit, one plate in cad/out/bed_180mm/ (gauge at 0,0; weight at 130,0), 10.5 mm margin per side, detection corner free, no brim. No LW-PLA, so A5.4 does not apply.",
+  "Viewed as images: cad/out/preview/gauge.png and cad/out/preview/weight.png: flat plate with two blocks and stub upright; weight standing on its flat base, neck up.",
+  "4, not 5: the notes' hours for the solid weight are knowingly too low in the main table, and the 100 % infill must be set by hand; both are disclosed next to the table, so use is not affected."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+5/cad/print_notes.md, first table: weight row 0.25 h and total 1.45 h are the stock-infill model beside a 100 % infill mass; put the solid-weight hours (or the slicer's 2.21 h total) in the table.",
+  "experiments/MS+5/cad/out/bed_180mm/plate_1.3mf: does not carry the weight's 100 % infill; if the tools allow, store it per object, so that a family who misses the note does not print a weight of about 9 g.",
+  "experiments/MS+5/cad/ms_plus_5.py: split HOLE_CLEAR = 0.6 into two named parameters (free fit 0.45 and bore compensation 0.15), as the notes explain it.",
+  "experiments/MS+5/cad/parts.json (WALLS in ms_plus_5.py) and print_notes.md 'Mesh checks': give the true thinnest walls: gauge 2.4 mm under the marks (listed 3.2), weight about 3 mm above the string's hole (listed 4.0)."
+ ],
+ "judged_hash": "1827fc683348bb276d7f093d61817594f79f3bf002d9bbd1ca265d83ba32a2c4",
+ "confidence": "high"
+}

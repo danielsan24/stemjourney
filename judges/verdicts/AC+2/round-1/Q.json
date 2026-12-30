@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "AC+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Previews viewed: experiments/AC+2/cad/out/preview/whistle_big.png and whistle_small.png (plain bar, straw hole in the left end, 100 / 75 on the side that faces up in print). Both views hide the window, so I also rendered out/whistle_big.stl and whistle_small.stl window up, from the booklet's angle, and viewed that second view: window, ramp, number and straw hole match the figures.",
+  "Pages viewed: dist/preview/AC+2/page-1.png to page-6.png, one by one, plus enlarged crops of the figures on pages 1, 2, 4, 5 and 6 from the PDF, to check details only.",
+  "Q5.1, page-1.png 'What you need': big whistle x1, small whistle x1 and a straw, the count in spec.md section 5 and parts.json (qty 1 each). Same silhouettes as whistle_big.png / whistle_small.png, small one shorter (119.8 against 150.4 mm), marks 100 and 75 on the right side. Parts are told apart by size and number as well as colour.",
+  "Q5.1, page-4.png step 1 (1 x big whistle, 1 x straw) and page-5.png step 5 (1 x small whistle): each part is announced in the step that first uses it.",
+  "Orientation: in use the window looks up and the number is on the side (CAD place()); so drawn on page-1.png hero, page-4.png steps 1 to 4, page-5.png steps 5 to 7. No mirrored part. The difference from the print position (number up, print_notes.md) is correct.",
+  "Q5.2, labels: page-1.png 'straw hole', 'closed end', 'big whistle', 'small whistle', 'your own straw' touch their referents; page-4.png step 2 'window up' touches the window recess; 'it holds here' in steps 1 and 5 touches the place where a 6 mm straw meets the taper (19.4 mm deep, before the limiter).",
+  "Q5.3, page-4.png and page-5.png: straw in, hold, blow, put down, straw to the small whistle, blow, alternate. Feasible: the straw only wedges and pulls out, nothing blocks it. The hand sits on the closed half, clear of the window.",
+  "page-2.png: straw hole close-up shows the real teardrop outline with its peak to the side and the square limiter at the bottom; the hanging whistle in 'Test fit' is the big one, straw in the right end.",
+  "page-6.png cut view: tapered straw hole, limiter, room, slot, window and closed tube are all there in both whistles, at the CAD's proportions; the straw hole is equally long in both. page-3.png shows only two straws, no printed part.",
+  "Q5.5: assets.svg has no whistle; make_figs.py draws the parts straight from ac_plus_2.py, so a CAD change reaches the figures.",
+  "Why not 5: two small placement details, listed in non_blocking. Neither changes what a reader does."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+2/illustrations/make_figs.py adult_look(), page 2 'Clear the prints': the hook of the paper clip is drawn on the edge itself, while the text says 'without scratching the edge'. Move string and hook to the slot side of the opening (left), and add a label 'edge' with a leader to the edge line: pages 2 and 3 name the edge but no picture shows which line it is.",
+  "content/AC+2/illustrations/make_figs.py win(), page 1 hero and 'What you need': the 'window' leader ends on the ramp just behind the opening. End it on the dark opening (x between 0 and the edge)."
+ ],
+ "judged_hash": "be0235a98b03f87ed6466077ff2321319dd2b144b8306191a5d30d5dadfb65e9",
+ "pages_viewed": [
+  "dist/preview/AC+2/page-1.png",
+  "dist/preview/AC+2/page-2.png",
+  "dist/preview/AC+2/page-3.png",
+  "dist/preview/AC+2/page-4.png",
+  "dist/preview/AC+2/page-5.png",
+  "dist/preview/AC+2/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,111 @@
+{
+ "judge": "F",
+ "item": "MA+2",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MA+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png (all 6 pages).",
+  "F1-F8, F10-F12: pages 1-6, spec.md §8-§9 and parts.json contain no flame, mains, heat, chemical, laser, mirror, culture, balloon, magnet, battery or pressurised container. Consumables on page 1: paper, washable felt-tip 8-14 mm, rubber band, tape. The machine is turned only by hand.",
+  "F9 (and the printer scope of F2): page 2 'Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer', under 'before the day'; lip and string removal is in the adult section; plain PLA, no LW-PLA; page 3 'A new part is printed before the next session, never during it'.",
+  "F13: cad/check_mesh.json and parts.json: smallest new part is the handle, 39.0 x 14.0 x 9.6 mm; short arm pegs are integral. The reused pin is 30.0 mm (PIN_LEN in experiments/MC-1/cad/mc_1.py, imported by ma_plus_2.py), so not under 30 mm. Breakage fragments: print_notes.md gives 33 MPa in the handle peg at 20 N and a filleted root; page 3 has inspection before every session, nobody forces the handle, stop if a part cracks, broken bits in the bin straight away. Marker cap goes on the marker's other end at once or the adult keeps it (pages 3 and 5, step 8). Under-3 note on page 3.",
+  "F14: no cutting, drilling or trimming in the session; the grown-up tears the tape (page 4, step 4).",
+  "F15: slow hand-turned gears and arms, nothing launched. Pinch points are drawn and named on page 3 and repeated on page 5 before step 10 and in step 11: hold only the handle, other hand, long hair and loose sleeves away. print_notes.md: short arm stays 29 mm or more from the handle. The adult winds and removes the rubber band; nobody lets it fly. Upright marker: nobody bends over it, and step 10 directs the look from the side.",
+  "F16: no water used; cups and glasses are cleared away (page 2).",
+  "F17: pages 2-3 name the hazards (pinch, marker, band, cap, snapped peg), 'You do' / 'The child does', adult stays for the whole session, children under 3, clean-up count of all parts and disposal of broken bits.",
+  "F18: no food or mouth contact with printed parts; the cap does not go in the mouth (page 3).",
+  "F19: sizes, clearances, loads and roles are in the inputs. bom.md does not exist; the bill of materials is in spec.md §8 and page 1. No part has been printed (print_notes.md), and the card requires a fit test and a full adult trial the day before (page 2)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+2/story.md, page 3, 'Before every session': add the board to the list of parts to look at; the 'Stop if' line already names it.",
+  "content/MA+2/story.md, page 3 'Afterwards' and page 6 'Finished?': 'rubber band off, marker out first' reads as two firsts; 'rubber band off, then marker out, cap on' is clearer."
+ ],
+ "judged_hash": "fe795242e56d714cf796f9dfd5343ba5653245e058565f8bf3ce6ec28420b57d",
+ "pages_viewed": [
+  "dist/preview/MA+2/page-1.png",
+  "dist/preview/MA+2/page-2.png",
+  "dist/preview/MA+2/page-3.png",
+  "dist/preview/MA+2/page-4.png",
+  "dist/preview/MA+2/page-5.png",
+  "dist/preview/MA+2/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

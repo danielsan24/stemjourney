@@ -10,7 +10,7 @@
 
 **Expected failure and retry.** Teo pours his first pyramid heaped up like a mountain, and the box is full after two and a bit. Coil's antennae: "?". Mira: "That's not fair, it's piled up." Pia scrapes each pour flat with a card. Count again, levelled: one, two, three. Full, just. Then the cones and the cylinder: three again.
 
-**Story Return.** The kitchen scale agrees: 48 g of salt fills the pyramid, 144 g fills the box. A pointy cup holds one third of the straight cup with the same base and height. Mira's first guess, 3, was right; her "safer" 2.5 wasn't, and she decides next time to keep her first guess. The stall's cone holds only a third of the tub: Teo changes his order.
+**Story Return.** The kitchen scale agrees: about 50 g of salt fills the pyramid, about 150 g fills the box. A pointy cup holds one third of the straight cup with the same base and height. Mira's first guess, 3, was right; her "safer" 2.5 wasn't, and she decides next time to keep her first guess. The stall's cone holds only a third of the tub: Teo changes his order.
 
 **Stamp Moment.** The child draws three little pyramids next to one box, with an "=" between them (may add "3 = 1 box").
 

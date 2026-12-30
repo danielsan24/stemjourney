@@ -1,0 +1,718 @@
+{
+ "item": "MA+4",
+ "title": "The Bridge That Holds Itself Up",
+ "station": null,
+ "concept": "Sticks woven over and under each other make a bridge with no glue and no string: each long stick is held up by cross sticks and pressed down by another. Take one stick out of that circle and the others lose their hold.",
+ "variable": "the middle cross stick: in or out",
+ "explorers_question": "The bridge carries a pot of water. What if the middle cross stick goes?",
+ "answer": {
+  "statement": "The whole bridge comes down: the other eight sticks drop into a flat pile, about 2 cm high instead of 8.",
+  "tokens": [
+   "(?i)\\bflat pile\\b",
+   "(?i)\\bwhole bridge (falls|fell|comes|came|drops)\\b",
+   "(?i)\\ball eight (sticks )?(fall|fell|drop|come|came)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\blos(e|es|t) (its|their) hold\\b",
+   "(?i)\\bpressed down by\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "pages 4 and 5 may show every state up to the whole bridge with the pot, the three guess pictures, and the grown-up holding the bridge while the middle cross stick slides out; never the bridge after the hands let go. The height without the middle cross stick is never given before page 6"
+ },
+ "guesses": [
+  {
+   "guess": "It stays up. The other eight sticks still hold.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)stays up\\. the other eight sticks still hold"
+  },
+  {
+   "guess": "One side drops, the other side stays up.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)one side drops, the other side stays up"
+  },
+  {
+   "guess": "All the other sticks drop down.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)all the other sticks drop down"
+  }
+ ],
+ "parts": [
+  {
+   "id": "long_stick",
+   "name": "long stick",
+   "qty": 6,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "long sticks, above all their notches",
+   "reused_from": null
+  },
+  {
+   "id": "cross_stick",
+   "name": "cross stick",
+   "qty": 3,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "cross sticks",
+   "reused_from": null
+  },
+  {
+   "id": "deck",
+   "name": "deck",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "deck",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "yoghurt pot",
+    "qty": "1, 250 to 500 ml, low and wide, bottom 5 to 7 cm across"
+   },
+   {
+    "item": "water",
+    "qty": "200 ml"
+   },
+   {
+    "item": "measuring jug",
+    "qty": "1"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "paper",
+    "qty": "1 sheet"
+   },
+   {
+    "item": "towel",
+    "qty": "2: one for spills, one to lay under the bridge if its feet slide"
+   },
+   {
+    "item": "table",
+    "qty": "firm and level, 60 cm free"
+   }
+  ],
+  "nice": [
+   {
+    "item": "smartphone",
+    "why": "film the test in slow motion, once the pot is off the table"
+   },
+   {
+    "item": "kitchen paper",
+    "why": "dry the sticks"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "max_water_ml",
+   "what": "most water in the pot",
+   "unit": "ml",
+   "planned": 200,
+   "tolerance": 0,
+   "booklet_regex": "(?i)never more than (\\d+) ml",
+   "page": 3
+  },
+  {
+   "id": "bridge_height_cm",
+   "what": "highest point of the whole bridge",
+   "unit": "cm",
+   "planned": 8,
+   "tolerance": 0,
+   "booklet_regex": "(?i)about (\\d+) cm high and",
+   "page": 2
+  },
+  {
+   "id": "pile_height_cm",
+   "what": "highest point without the middle cross stick",
+   "unit": "cm",
+   "planned": 2,
+   "tolerance": 0,
+   "booklet_regex": "(?i)flat pile[^.]{0,40}about (\\d+) cm",
+   "page": 6
+  },
+  {
+   "id": "small_height_cm",
+   "what": "9-12: highest point of the smaller bridge, without the left cross stick",
+   "unit": "cm",
+   "planned": 4,
+   "tolerance": 0,
+   "booklet_regex": "(?i)smaller bridge[^.]{0,60}about (\\d+) cm",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "order",
+   "symptom": "a stick will not go in, or pops out",
+   "recovery": "check over and under: under the outer cross stick, over the middle one",
+   "fix_regex": "(?i)pops out[\\s\\S]{0,160}under the outer cross stick, over the middle one"
+  },
+  {
+   "id": "upside_down",
+   "symptom": "the sticks slide about and the cross sticks roll away",
+   "recovery": "turn the long sticks over: the single middle notch faces up",
+   "fix_regex": "(?i)roll away[\\s\\S]{0,160}middle notch faces up"
+  },
+  {
+   "id": "half_falls",
+   "symptom": "the first half or the whole bridge falls or slips when you let go",
+   "recovery": "a stick sits beside its notch: the grown-up lifts the cross stick again and holds it up; slide both long sticks until the cross sticks sit in their notches",
+   "fix_regex": "(?i)falls or slips when you let go[\\s\\S]{0,160}both long sticks[\\s\\S]{0,60}notches"
+  },
+  {
+   "id": "wobble",
+   "symptom": "the bridge rocks",
+   "recovery": "a stick may sit beside its notch: the grown-up takes the pot off first, then lifts the cross stick; slide the long stick until the cross stick sits in its notch",
+   "fix_regex": "(?i)bridge rocks[\\s\\S]{0,160}beside its notch"
+  },
+  {
+   "id": "feet_slide",
+   "symptom": "the feet slide on a shiny table",
+   "recovery": "take the pot off first, then the deck; take the bridge apart, lay a flat towel on the table and build it again on the towel",
+   "fix_regex": "(?i)feet slide[\\s\\S]{0,120}pot off first, then the deck[\\s\\S]{0,120}again on the towel"
+  },
+  {
+   "id": "deck_tilts",
+   "symptom": "the deck leans",
+   "recovery": "take the pot off first; all four top stick ends must be inside the lip",
+   "fix_regex": "(?i)deck leans[\\s\\S]{0,120}inside the lip"
+  },
+  {
+   "id": "stuck_middle",
+   "symptom": "the middle cross stick will not slide out",
+   "recovery": "the grown-up lifts the outer sticks a little more; do not pull hard",
+   "fix_regex": "(?i)will not slide out[\\s\\S]{0,120}do not pull hard"
+  },
+  {
+   "id": "drops_early",
+   "symptom": "the bridge drops while the cross stick is pulled, before the count",
+   "recovery": "build it again; the grown-up holds on until the cross stick is right out",
+   "fix_regex": "(?i)drops before you count[\\s\\S]{0,120}hold on until the cross stick is right out"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print these ten.",
+   "regex": "(?i)no part from another station is needed",
+   "why": "P"
+  },
+  {
+   "id": "pot_size",
+   "page": 1,
+   "text": "Yoghurt pot: 250 to 500 ml, low and wide, its bottom 5 to 7 cm across. No glass.",
+   "regex": "(?i)250 to 500 ml[\\s\\S]{0,60}5 to 7 cm across\\. no glass",
+   "why": "F, K: the pot stands steady"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. One plate: 6 long sticks, 3 cross sticks, 1 deck.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,120}no supports[\\s\\S]{0,60}6 long sticks, 3 cross sticks, 1 deck",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any sharp first-layer lip, above all in the notches and round the stick ends.",
+   "regex": "(?i)peel off loose strings and any sharp first-layer lip[\\s\\S]{0,40}notches",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: a cross stick drops into every notch by its own weight and slides out sideways without force.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,80}every notch[\\s\\S]{0,80}without force",
+   "why": "K, N"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "Build the bridge once yourself the day before, with the deck and the full pot. It must stand by itself for one minute. Then take it apart: the child builds it.",
+   "regex": "(?i)build the bridge once yourself the day before, with the deck and the full pot[\\s\\S]{0,60}one minute",
+   "why": "K, N: bench check in each home"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Use a firm, level table. Build in its middle, at least 20 cm from every edge. Keep phones and plugs away from the water. A towel lies ready.",
+   "regex": "(?i)at least 20 cm from every edge[\\s\\S]{0,60}plugs away from the water[\\s\\S]{0,30}towel lies ready",
+   "why": "F: falls, water"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)stay with the child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, lifting and holding the cross sticks, pouring the water, putting the pot on and taking it off, holding the bridge before the test. The child does: laying and pushing in the sticks, pressing, measuring, guessing, pulling out the cross stick.",
+   "regex": "(?i)you do:[\\s\\S]{0,240}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "max_load",
+   "page": 3,
+   "text": "Never more than 200 ml of water, and nothing else on the deck: no glass, no books, no coins or marbles.",
+   "regex": "(?i)never more than 200 ml of water, and nothing else on the deck: no glass, no books, no coins or marbles",
+   "why": "F: load limit, small objects"
+  },
+  {
+   "id": "press",
+   "page": 3,
+   "text": "Press with two fingers only, straight down. Nobody leans, sits or stands on the bridge: a stick can snap and leave a sharp edge.",
+   "regex": "(?i)press with two fingers only, straight down\\. nobody leans, sits or stands on the bridge: a stick can snap",
+   "why": "F: overload"
+  },
+  {
+   "id": "hands_out",
+   "page": 3,
+   "text": "No hands or faces under the bridge while the pot is on it, or when you let go of the sticks.",
+   "regex": "(?i)no hands or faces under the bridge while the pot is on it, or when you let go",
+   "why": "F: falling load, fingers"
+  },
+  {
+   "id": "eyes",
+   "page": 3,
+   "text": "The sticks are long and thin. Nobody runs with them, points them at a face or puts them in the mouth.",
+   "regex": "(?i)nobody runs with them, points them at a face or puts them in the mouth",
+   "why": "F: eyes"
+  },
+  {
+   "id": "water",
+   "page": 3,
+   "text": "Water: wipe up spills at once: a wet floor is slippery. Nobody drinks this water.",
+   "regex": "(?i)wipe up spills at once: a wet floor is slippery\\. nobody drinks this water",
+   "why": "F16, F18"
+  },
+  {
+   "id": "size",
+   "page": 3,
+   "text": "Every printed part is at least 7 cm long, and nothing you use from home is smaller than 30 mm.",
+   "regex": "(?i)at least 7 cm long, and nothing you use from home is smaller than 30 mm",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at all the long sticks (above all at their notches), the cross sticks, the deck and the pot.",
+   "regex": "(?i)before every session(?=[^.]*long sticks)(?=[^.]*notches)(?=[^.]*cross sticks)(?=[^.]*deck)(?=[^.]*pot)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a long stick, a cross stick or the deck cracks, the pot leaks or leans, or the feet start to slide. Take the pot off first.",
+   "regex": "(?i)stop if(?=[^.]*long stick)(?=[^.]*cross stick)(?=[^.]*deck)(?=[^.]*pot)(?=[^.]*feet)[^.]*\\.\\s*take the pot off first",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)broken bits in the bin straight away",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the sticks and any broken bits out of reach: small children can choke on bits and poke themselves with the sticks.",
+   "regex": "(?i)under 3 in the house: keep the sticks and any broken bits out of reach",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (estimate): the bridge is about 8 cm high and about 22 cm from foot to foot. It hardly sinks under the pot.",
+   "regex": "(?i)about 8 cm high and about 22 cm from foot to foot",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: pot off first, empty it, dry the sticks, the table and the floor. Count 6 long sticks, 3 cross sticks and 1 deck into a bag, out of reach of children under 3.",
+   "regex": "(?i)clean up:[\\s\\S]{0,80}dry the sticks[\\s\\S]{0,120}out of reach",
+   "why": "F16, F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What is this stick lying on?\" \"What presses it down?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_eyes",
+   "page": 4,
+   "text": "The sticks are long and thin. Nobody runs with them, points them at a face or puts them in the mouth.",
+   "regex": "(?i)nobody runs with them, points them at a face or puts them in the mouth",
+   "why": "F, before step 1"
+  },
+  {
+   "id": "step_place",
+   "page": 4,
+   "text": "Build in the middle of a firm, level table, at least 20 cm from every edge.",
+   "regex": "(?i)at least 20 cm from every edge",
+   "why": "F, before step 1"
+  },
+  {
+   "id": "step_press",
+   "page": 4,
+   "text": "Press with two fingers only, straight down. Nobody leans, sits or stands on the bridge: a stick can snap and leave a sharp edge.",
+   "regex": "(?i)press with two fingers only, straight down\\. nobody leans, sits or stands on the bridge: a stick can snap",
+   "why": "F, at step 5"
+  },
+  {
+   "id": "step_load",
+   "page": 5,
+   "text": "Grown-up: pour 200 ml of water into the pot away from the bridge, then set the pot on the rings. Never more than 200 ml of water, and nothing else on the deck: no glass, no books, no coins or marbles.",
+   "regex": "(?i)away from the bridge[\\s\\S]{0,60}never more than 200 ml of water, and nothing else on the deck: no glass, no books, no coins or marbles",
+   "why": "F, at step 7"
+  },
+  {
+   "id": "step_hands_out",
+   "page": 5,
+   "text": "No hands or faces under the bridge while the pot is on it, or when the grown-up lets go of the sticks.",
+   "regex": "(?i)no hands or faces under the bridge while the pot is on it, or when the grown-up lets go",
+   "why": "F, at steps 7 and 9"
+  },
+  {
+   "id": "step_water",
+   "page": 5,
+   "text": "Wipe up spills at once: a wet floor is slippery. Nobody drinks this water.",
+   "regex": "(?i)wipe up spills at once: a wet floor is slippery\\. nobody drinks this water",
+   "why": "F16, at step 7"
+  },
+  {
+   "id": "step_pot_off",
+   "page": 5,
+   "text": "Grown-up: take the pot off first, then the deck. The test is done with nothing on the bridge.",
+   "regex": "(?i)take the pot off first, then the deck\\. the test is done with nothing on the bridge",
+   "why": "F, at step 8: no water falls"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: what will the other eight sticks do?",
+   "regex": "(?i)guess[\\s\\S]{0,60}other eight sticks do",
+   "why": "G"
+  },
+  {
+   "id": "step_hold",
+   "page": 5,
+   "text": "Grown-up: hold the outer long sticks at the top: the front two in one hand, the back two in the other. Lift them a very little. Child: slide the middle cross stick out sideways.",
+   "regex": "(?i)the front two in one hand, the back two in the other\\. lift them a very little[\\s\\S]{0,60}slide the middle cross stick out sideways",
+   "why": "K: no knock, a fair test"
+  },
+  {
+   "id": "easier_pull",
+   "page": 5,
+   "text": "Too hard to grip? The child pushes the far end with one finger, up to the long sticks, never under the bridge. Then pull with the whole hand. Or a second helper slides it out.",
+   "regex": "(?i)pushes the far end with one finger, up to the long sticks, never under the bridge[\\s\\S]{0,120}second helper slides it out",
+   "why": "R"
+  },
+  {
+   "id": "step_notches_2",
+   "page": 4,
+   "text": "Middle notch up. Stop with the middle notch under the left cross stick; end notches on the middle one.",
+   "regex": "(?i)middle notch up![\\s\\S]{0,160}middle notch under the left one[\\s\\S]{0,400}end notches on the middle one",
+   "why": "K, before the cross stick is lowered"
+  },
+  {
+   "id": "step_notches_4",
+   "page": 4,
+   "text": "Right side: middle notch up, end notches over the middle one, lower it into the notches.",
+   "regex": "(?i)outermost\\. middle notch up![\\s\\S]{0,120}end notches[\\s\\S]{0,120}into the notches",
+   "why": "K"
+  },
+  {
+   "id": "step_deck_actor",
+   "page": 5,
+   "text": "Child: lower the deck, lip down, rings up. All four top ends go inside the lip. Tricky? The grown-up does it.",
+   "regex": "(?i)child: lower the deck[\\s\\S]{0,120}tricky\\? the grown-up does it",
+   "why": "R"
+  },
+  {
+   "id": "pot_away",
+   "page": 5,
+   "text": "Put the pot off the table, well away from the bridge.",
+   "regex": "(?i)put the pot off the table, well away from the bridge",
+   "why": "F, at step 8"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "further_no_pot",
+   "page": 6,
+   "text": "9-12: do this with nothing on the bridge.",
+   "regex": "(?i)with nothing on the bridge",
+   "why": "F, 9-12 step"
+  },
+  {
+   "id": "further_hands",
+   "page": 6,
+   "text": "Hands and faces out from under the bridge before the grown-up lowers it.",
+   "regex": "(?i)hands and faces out from under the bridge\\**\\s*before the grown-up lowers it",
+   "why": "F, 9-12 step"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? Empty the pot. Dry the sticks, the table and the floor. Count 6 long sticks, 3 cross sticks and 1 deck into the bag, out of reach of children under 3.",
+   "regex": "(?i)empty the pot\\.[\\s\\S]{0,60}count 6 long sticks, 3 cross sticks and 1 deck into the bag, out of reach",
+   "why": "F16, F13"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "long stick": [
+   "beam",
+   "plank"
+  ],
+  "cross stick": [
+   "rod",
+   "dowel",
+   "crossbar"
+  ],
+  "notch": [
+   "groove",
+   "slot"
+  ],
+  "deck": [
+   "tray",
+   "platform"
+  ],
+  "pair": [
+   "couple"
+  ],
+  "level pair": [
+   "flat pair"
+  ],
+  "ring": [
+   "circle line"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any sharp first-layer lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)build the bridge once yourself the day before"
+  },
+  {
+   "id": "place",
+   "when": "before the child joins",
+   "regex": "(?i)at least 20 cm from every edge"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:[\\s\\S]{0,80}dry the sticks"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "why",
+   "text": "Every long stick lies on a cross stick and is pressed down by another cross stick. That one lies on the next long stick, and so on, all the way round.",
+   "true_for": [
+    "the whole bridge"
+   ],
+   "false_for": [
+    "a cross stick on its own: it lies on one pair and is pressed down by another pair"
+   ]
+  },
+  {
+   "id": "tighter",
+   "text": "Weight on top presses the sticks harder into their notches. It does not push them apart.",
+   "true_for": [
+    "up to 200 ml of water in the middle of the deck",
+    "a press with two fingers"
+   ],
+   "false_for": [
+    "a load over the edge of the deck, a hard push from the side"
+   ]
+  },
+  {
+   "id": "middle_out",
+   "text": "The outer pairs lean on the middle cross stick. Without it nothing holds up their top ends, so all the others lose their hold.",
+   "true_for": [
+    "the middle cross stick is out"
+   ],
+   "false_for": [
+    "an end cross stick is out"
+   ]
+  },
+  {
+   "id": "notches",
+   "text": "The notches stop the cross sticks from rolling and sliding. The weave and the notches work together.",
+   "true_for": [
+    "round cross sticks"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "further",
+   "text": "Without the left cross stick, the level pair and the right pair still lie over and under each other: a smaller bridge stands. The two left sticks only lean on the middle cross stick.",
+   "true_for": [
+    "9-12: left or right cross stick out, middle one in"
+   ],
+   "false_for": [
+    "the middle cross stick is out"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4 steps 2 to 4",
+   "part": "left, then right cross stick with the level pair on it",
+   "load_off_by": "grown-up holds both ends of the cross stick up",
+   "hands_away": "the child's hands are off before the grown-up lowers it",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 5 step 7",
+   "part": "full pot on the deck",
+   "load_off_by": "grown-up sets the pot down and takes it off",
+   "hands_away": "all hands off, none under the bridge",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 5 step 9",
+   "part": "outer long sticks, held at the top",
+   "load_off_by": "grown-up holds two in each hand and lifts them a very little; pot and deck are already off",
+   "hands_away": "the child's hands are out before the grown-up lets go",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 6, 9-12",
+   "part": "left ends of the level pair",
+   "load_off_by": "grown-up lifts them a little, the child slides the left cross stick out, the grown-up lowers them to the table",
+   "hands_away": "fingers are out before lowering",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 6 answer",
+   "text": "the other eight drop into a flat pile, about 2 cm high",
+   "model_output": "no balance without the middle cross stick in any of 2000 simulated homes; pile 20 mm, bridge 77 mm; a child reads 17 to 23 against 73 to 81 mm",
+   "result": "clear, 20 times the reading noise"
+  },
+  {
+   "where": "page 5 step 7",
+   "text": "the bridge carries 200 ml",
+   "model_output": "stands in 99 % of simulated homes; the rest: a very slippery table and a firm sideways touch together, the feet slide",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why",
+   "text": "the weave and the notches work together; notches stop the rolling",
+   "model_output": "stands with no friction at all; with smooth round cross sticks and no notches it stands in 0 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "a smaller bridge stands, about 4 cm high",
+   "model_output": "stands in every simulated home, 44 mm; a child reads 40 to 47 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 what to expect",
+   "text": "about 8 cm high, about 22 cm from foot to foot",
+   "model_output": "77 mm and 219 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 step 5",
+   "text": "two fingers",
+   "model_output": "23 MPa in a long stick at 50 N; PLA breaks at more than twice that (typical value, assumed)",
+   "result": "ok"
+  }
+ ]
+}

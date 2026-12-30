@@ -1,0 +1,68 @@
+{
+ "judge": "L",
+ "item": "DY+4",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "dist/pdf-a4/DY+4.pdf built with make build (6 pages); viewed as images: dist/preview/DY+4/page-1.png to page-6.png, experiments/DY+4/cad/out/preview/stand.png and wheel.png. No logo, mascot, brand name or outside character on any page; the only figure is a plain stick-figure passenger (pages 1, 4, 5, 6).",
+  "L1/L2/L11: no adapted material found. spec.md section 11 names CAND-044, a commercial 'Wind Generator' kit, title only, nothing read beyond the title, redesign from concept. With nothing adapted, no attribution line or NOTICE.md row is due; NOTICE.md has no DY+4 row.",
+  "L3/L7: figures are drawn by content/DY+4/illustrations/make_figs.py from the project's own CAD with tools/cadfig.py; no <image>, base64 or @font-face in the SVGs, and the PDF holds 0 embedded raster images. No quotation or reproduced instruction sheet in story.md.",
+  "L4: a search of experiments/DY+4 and content/DY+4 finds no reference to a quarantined file; .gitignore was read (quarantine folder is a repository-run check).",
+  "L5/L6: story.md names a printer once, 'The A1 mini uses bed_180mm', in the grown-up print box (page 2), a permitted place. Bambu Lab, Prusa and Creality appear only in spec.md section 7, cad/print_notes.md 'Printer compatibility' and the print pack's HOW_TO_PRINT.md, as factual compatibility. The A1 mini source URL in check_mesh.json is in research/url_ledger.csv line 1136 (status 200, read). No brand in file names or part names.",
+  "L8: cards have no characters. design/STORY_BIBLE.md section 8 has the distinctiveness table, all rows DISTINCT with reasons, and dated provenance in 8.1; design/comparison_set.md read.",
+  "L9: wheel and stand are built from primitives in experiments/DY+4/cad/dy_plus_4.py (parametric build123d source next to the meshes), header 'Original design, Apache-2.0 ... No outside geometry'; print_notes.md 'Licence' repeats it for the parts. The skewer range comes from the project's own AC-3.",
+  "L10 (as far as it applies to an episode run): LICENSE is Apache License 2.0; NOTICE.md exists, lists third-party items with their licences and states the open font question for PDFs."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+4/model.py, ASSUMPTIONS 'cn': the flat-plate formula 1/(0.222 + 0.283/sin a) is given without its origin. It is a formula, not adapted text or code, so no item fails; name the published source if one was consulted."
+ ],
+ "judged_hash": "d1e33bb2f0f9642bef69bb38bcc1ca2201b9b350c0cd30091a551f3c8631f175",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

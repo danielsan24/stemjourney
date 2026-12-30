@@ -1,0 +1,25 @@
+{
+ "judge": "M",
+ "item": "EM+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+1/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png (all 6), plus enlarged crops of page-5.png (steps 5-8) and page-6.png (Why it works). Read story.md, premise.md (the old story plan; the card does not use its 18 mm or steel-lid claims), spec.md, expected.md, design/GUIDANCE.md. model.py was not opened.",
+  "M5.1/M5.2 met: page 6 Why it works gives the correct mechanism: magnet pulls up without contact, weight pulls down, the string holds the clip back, the pull weakens very fast with the gap, and the clip falls when pull is less than weight. No intention is attributed to the magnet or the clip.",
+  "Foil, page 6: 'Foil is a metal, but it is aluminium. The magnet does not pull it the way it pulls steel' is true and corrects the 'all metals are magnetic' misconception. Paper, card and foil leaving a static magnetic pull practically unchanged is correct (answer panels, page 6; What to expect, page 2). The card makes no claim that steel blocks the pull.",
+  "Arrows, page 6 science picture: pull up, weight down, both correct. Measured on the page image: pull about 82 px and weight about 13 px at 15 mm (ratio about 6, as the text says); about equal at 25 mm. The string's downward pull is not drawn, but the text beside it says 'The string holds it back'.",
+  "Numbers: I made a rough independent estimate (field of a 25 x 5 mm disc of 1.28 T, clip as a slender steel body, assumed steel permeability and effective wire spread varied; not a measurement). Reach about 24 to 37 mm; twice the weight costs about 3.5 to 5.5 mm; pull at 15 mm about 6 to 16 times the weight. This supports 'about two fingers', 'about 4 mm less, not half' and the fast fade. The printed 22 to 28 mm and 'about 6 times' lie at the low end of my range, so a stronger result at home is possible.",
+  "M5.4 met by approximate wording ('about', 'often', 'We expect (estimate)', page 2 'model estimate'). spec.md section 11 says nobody has made the design yet. Page 6 gives the model's range in the answer line without the word 'estimate': see non_blocking.",
+  "Procedure, page 5: reading the clip's top with the string held still after the fall does recover the gap at which it fell; the zero is defined as the stand's underside; the example 12 and the 15 setting are drawn at the right place on the scale. Page 6 go-further: reading the upper clip's top is the correct comparison.",
+  "M5.5 met: mm, cm, g, h used correctly; magnet, aluminium foil and steel clip are named exactly. M5.3 and the 6-8 items do not apply (band 9-12).",
+  "tools/gate.py hash was the same before and after judging."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+1/story.md, 'What did you see?' (page 6): replace 'Often 22 to 28 mm. Then it fell.' with 'We expect (estimate) about 22 to 28 mm. Then it fell. Another number? Yours is the real result: clips and magnets differ.' It is a model estimate, not an observed frequency (GUIDANCE 5.6).",
+  "content/EM+1/story.md, 'Why it works' (page 6): change 'At 15 mm it is about 6 times the clip's weight.' to 'At 15 mm we estimate it is about 6 times the clip's weight.' The model's own spread is 4 to 8 times.",
+  "content/EM+1/illustrations, science figure, left panel (page 6): add a small downward arrow at the string labelled 'string', so that the still clip does not appear to have a large unbalanced upward force."
+ ],
+ "judged_hash": "f68980e04058f6ca84f4378cefaf7efec9891b0f96a4fd31871ce415bf0d23ab",
+ "confidence": "med"
+}

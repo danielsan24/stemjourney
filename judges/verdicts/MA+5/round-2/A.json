@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MA+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad / make cad-check MA+5: arm, cross, holder, slider all ok=True, no problems; own trimesh check: every .stl and .3mf watertight, 1 body, same size and volume in both formats; largest part 147 mm (envelope 170), overhang area 0 mm2, one bridge 14.4 mm (arm, z 0.4).",
+  "cad/check_mesh.json: 41.8 g, 1.32 h, light tier, 1 plate; release figure quoted in cad/print_notes.md 'Estimates': 39.5 g, 1.71 h (sliced, not printed). Under 72 g / 3.6 h, so no shrink pass is needed.",
+  "cad/ma_plus_5.py and model.py: every fit is a named parameter (GROOVE_FREE, PEG_FREE, KEY_FREE 0.40 mm; PENCIL_FREE 0.35 + 0.15 on a bought object). Section cuts of the exported meshes confirm groove 8.4, peg holes 6.4 on pegs 6.0, holder hole 13.6 on 13.2, pencil bore 8.7. Printed-to-printed play stays 0.25 to 0.55 mm at +/-0.15 mm.",
+  "cad/print_notes.md 'Fits': three printed-to-printed fits have no slot, shim or wedge; they stay free over the whole variation and each has a documented remedy (lip removal, contour or hole compensation reprint). The pencil fit has the paper sleeve. The Week 1 coupon is mentioned, with the correct statement that it does not measure pencils.",
+  "Pencil bore: 8.7 mm is class-conforming for the 8.2 mm nominal, but the accepted range goes to 8.5 mm: 0.20 mm play nominal, 0.05 mm at -0.15. Still positive, and disclosed with a remedy (thinner pencil or reprint).",
+  "Walls: section of holder.stl shows the inner leg of the foot is about 1.2 mm wide on the bed (1.6 mm less the 0.4 mm bevel) and widens above 1.6 mm by z 0.4 as the gable closes; cross webs 1.6, arm lands 3.6, bore wall 2.25 mm.",
+  "print/compatibility.md: verified bed and named stock PLA profile for all four target printers and the A1 mini; print_notes.md says plainly that CORE One+ and K3 were not sliced and nothing was printed. No LW-PLA part, so A5.4 does not apply.",
+  "A1 mini: native fit; cad/out/bed_180mm/plate_1.3mf holds all 5 pieces in 172.6 x 148 mm, 44 mm high, outside the detection corner; no brim asked for.",
+  "Images viewed: experiments/MA+5/cad/out/preview/holder.png, cross.png."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MA+5/cad/print_notes.md 'Fits' (A5.2): slider, peg and holder fits have no physical adjustable feature, only a reprint with compensation; name a simple shim where useful or keep the stated reason.",
+  "experiments/MA+5/model.py PENCIL_NOM and print_notes.md 'Fits': the bore leaves only 0.05 mm for an 8.5 mm pencil on a tight printer; either set the bore for 8.5 mm (9.0 mm) or give the accepted range as 7.0 to 8.2 mm.",
+  "experiments/MA+5/cad/print_notes.md 'Mesh checks': say that the holder's inner foot leg is 1.2 mm wide on the first layer because of the 0.4 mm bevel, or widen FOOT_IN by 0.4 mm if the drop-on fit allows; add 'check that this strip has stuck to the bed'."
+ ],
+ "judged_hash": "35402971bfce80b0b3544d7e7fea13a7f01f3875ced85cf7b3b28d098b9ee0b2",
+ "confidence": "high"
+}

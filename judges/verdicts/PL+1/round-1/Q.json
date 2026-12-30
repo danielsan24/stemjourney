@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "PL+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/PL+1/cad/out/preview/star_box.png and cap.png, and dist/preview/PL+1/page-1.png to page-6.png; also enlarged crops of the figures on pages 1, 2, 4, 5 and 6 of dist/pdf-a4/PL+1.pdf.",
+  "Q5.1: spec.md section 8 and cad/parts.json list star box x1 and cap x1. page-1.png (What you need) shows both with x1; page-4.png step 1 has the chip '1 x star box', page-5.png step 4 '1 x cap'. No invented part, none missing.",
+  "star_box.png against page-1.png and page-4.png step 1: same square box, two raised short walls meeting at a corner without a leg, two long walls running out as sloping feet, 14 holes. The preview is in print orientation (plate down); every booklet view has the plate up, which is the use orientation of print_notes.md.",
+  "Hole pattern checked against assembly_checks.json (plough_stars_mm) and the preview: page-2.png hole figure is the view from outside (Alkaid right, Dubhe/Merak left, ring below); page-4.png step 3 and page-6.png answer are mirrored, which is right for looking up at the ceiling. The ring is one hole with six round it everywhere.",
+  "cap.png against page-1.png, page-2.png (cut view) and page-5.png step 4: flat disc, small hole at the bottom of a funnel, funnel up, flat side down. The cut view has the CAD proportions (1.6 mm hole, about 4 mm funnel mouth, 2 mm thick).",
+  "page-2.png test-fit section: one long wall down to the table, one short wall ending above it, foot behind, phone under the short wall, cap over the torch on the middle line, free of the wall; agrees with GAP = 20 mm and the 32 posed phones.",
+  "Q5.2: labels ring, star plate, 2 short walls, foot, tiny hole (page-1.png), short wall, phone, cap, torch, funnel up (page-2.png), foot, foot, paper (page-4.png), tape, pale window (page-5.png), holes (page-6.png) end on or beside the real feature.",
+  "Q5.3: page-4.png step 2 a-b-c and page-5.png steps 4, 6, 7 are possible: the phone enters under the two short walls by the corner without a leg, clears the feet, and the hand holds a long wall as features.json says. The cap goes on with the phone out of the box.",
+  "Q5.5: make_figs.py draws the printed parts from the CAD functions (M.star_box, M.cap), so a CAD change reaches the figures. design/style/assets.svg holds no drawing of these two parts.",
+  "Why 4 and not 5: the cap in the parts picture is about 1.8 times too large beside the box, and panel 2c does not show the torch as lit; neither stops a step."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+1/illustrations/make_figs.py, parts() (page 1, What you need): the 44 mm cap is drawn about 1.8 times larger than the 86 mm box beside it (about 250 px against an expected 140 px in the same crop), while steps 4 and 7 show it at true scale. Draw both at one scale, or add the label 'cap drawn larger'.",
+  "content/PL+1/illustrations/make_figs.py, step 2 panel c (page 4): the torch is on, but the bump in front of the short wall is drawn dark and uncovered. Show a pale glow at the torch, or move the phone in until the torch is under the wall, to match 'That hand comes off as the torch goes under the wall'."
+ ],
+ "judged_hash": "61723ffcfc23e0d8861cc10d1cff64664b05d366f7e324dc195776e1b5b65e79",
+ "pages_viewed": [
+  "dist/preview/PL+1/page-1.png",
+  "dist/preview/PL+1/page-2.png",
+  "dist/preview/PL+1/page-3.png",
+  "dist/preview/PL+1/page-4.png",
+  "dist/preview/PL+1/page-5.png",
+  "dist/preview/PL+1/page-6.png"
+ ],
+ "confidence": "high"
+}

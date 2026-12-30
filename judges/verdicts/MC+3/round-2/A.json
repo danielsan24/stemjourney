@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MC+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=MC+3 run: assembly_checks() all passed; base, screw, wheel and wheel_E each ok=True, watertight, one body, .stl and .3mf present; largest part 81.5 x 77.8 x 45.5 mm (envelope 170). Own trimesh check of the exported .stl and .3mf confirms watertight and same sizes (A5.1).",
+  "Caps (cad-check output; print_notes.md 'Estimates'): volume model 59.4 g / 1.81 h, slicer estimate 54.3 g / 2.3 h, light tier, 0 points; no shrink pass needed (A5.3).",
+  "Walls (assembly_checks.json): 1.77 mm at the wheel's knob foot, 1.8 mm in the bearing by the disc, asserted >= 1.6; 5th percentile 3.0 / 2.44 / 1.77 / 1.77 mm; tips of thread and teeth 1.2 mm. Bridges 8.6 mm (screw hollow) and 4.0 mm (wheel), limit 20.",
+  "Overhang, designed: thread down-flank rises at 47 deg (43 deg from upright), slots lean 42 deg (mc_plus_3.py UP, TILT; model.py A_DOWN). Exported out/screw.stl, own measurement: about 990 mm2 of small thread facets lean more than 45 deg (cad-check reports 995 mm2), but the area-weighted mean of the down flank is 42.4 deg and the 5th to 95th percentile deviation from the designed flank is 0.001 to 0.059 mm; sliced in 0.2 mm steps, a layer reaches at most 0.30 mm past the one below. It prints without supports; print_notes.md discloses the ripples.",
+  "Fits (print_notes.md 'Fits', model.py, mc_plus_3.py): FREE 0.45 mm on the diameter is in the +0.35/+0.50 class and leaves 0.30 / 0.60 at -/+0.15 mm; LASH, CLICK, NECK_FREE, PLAY_IN, PLAY_OUT are named; click strain 0.15 to 0.34 %, pull-off 9 to 21 N. Open slots and the separate E wheel (EASY 0.35, play 3.8 instead of 2.6 deg) are the adjustments. The model finds no jam in its simulated homes. No bought object, so no bore compensation; the week 1 coupon is named and its omission explained (A5.2).",
+  "Printers: print_notes.md 'Printer compatibility' names the stock PLA profile of all five printers, matching print/compatibility.md; it states plates sliced without a warning on A1, P2S and A1 mini, and says openly that CORE One+ and K3 were not sliced and that no part has been made.",
+  "A1 mini: native fit, one plate plus a variants plate in cad/out/bed_180mm/ (plates.json), no brim, tightest margin 49.25 mm. The plate folder is bed_180mm, not a1mini; same content. A5.4 / A3.2 (LW-PLA) not applicable: PLA only.",
+  "No image is on judge A's input list; none was opened. No other verdict, log or history was read."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MC+3/cad/mc_plus_3.py, screw(): export the thread with a smoother mesh (finer flank sampling or a direct helical mesh) so that no down-flank facet on out/screw.stl leans more than 45 deg; then drop the 'Ripples on the thread' line in print_notes.md.",
+  "experiments/MC+3/cad/mc_plus_3.py, base() 'zl = ... + 0.5' and 'Y_B = Z_THREAD + 0.5 - Z_MID': give the two 0.5 mm axial gaps (lift of the wheel under the click; thread end to thin-end bearing) names in the parameter block, use the first one in the check 'the wheel can lift by' instead of a second literal, and add it to the Fits table. Neither is a tight fit, so nothing changes in use.",
+  "experiments/MC+3/cad/print_notes.md 'Fits', wheel on its tube: the only remedy for a tight bore is cleaning or reprinting the same wheel. Give the E wheel's bore a little more air (for example +0.15 mm) so that the spare also cures this fit.",
+  "experiments/MC+3/cad/print_notes.md 'Printer compatibility': slice the plate for the CORE One+ and K3 profiles too, when those profiles are available."
+ ],
+ "judged_hash": "c914402f3f8afb61259a85a801f202d4191206d21e6d0f5b6a6a724db0de353e",
+ "confidence": "high"
+}

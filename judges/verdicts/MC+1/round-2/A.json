@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "MC+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run clean. cad/out holds .stl and .3mf (unit millimetre) for base, winder, pin and the four variants; I reloaded all 14 files: each watertight, one body, bounding boxes match print_notes.md.",
+  "cad_check: base 151.0 x 84.87 x 25.3, winder 59 x 49 x 63.03, pin 30.1 x 17.6 x 11.4 mm, all inside 170 mm; no overhang islands; longest bridge 1.6 mm; load-bearing walls 1.6 mm (click arm) or more. One first-layer island per part.",
+  "Totals: volume model 46.3 g / 1.44 h, print_notes.md slicer figure 43.0 g / 1.94 h; light tier, under the 72 g / 3.6 h target, so no shrink pass is needed.",
+  "Fits, cad/mc_plus_1.py: named parameters POST_FREE 0.45 (free class), PIN_LOC 0.20 (location class), DETENT 0.35, ARM_GAP, STRING_HOLE, GROOVE_W. At +/-0.15 mm: winder 0.30 / 0.60 mm of air, pin 0.05 / 0.35 mm, pin catch 0.32 / 0.17 mm each side, tooth behind the tip 1.72 mm at worst. No bought object goes in a bore.",
+  "Adjustable: split tail of the pin, springy click arm, and pin_S, pin_L, winder_loose, winder_snug at quantity 0. print_notes.md 'Fits' says which to print for which symptom and links the Week 1 coupon result to them.",
+  "print_notes.md 'Printer compatibility': the profile names match print/compatibility.md for all five printers. It states slicing on A1, P2S and A1 mini profiles and says openly that CORE One+ and K3 were not sliced and that no part was made. I did not re-run the slicer.",
+  "A1 mini: native fit, tightest margin 14.5 mm per side; cad/out/bed_180mm holds plate_1 and variants, no overlaps, detection corner free. No brim asked for.",
+  "Images viewed: cad/out/preview/base.png, winder.png, pin.png, pin_S.png, pin_L.png; plate_1.svg and variants.svg of cad/out/bed_180mm, rendered to PNG. No LW-PLA parts, so A5.4 does not apply.",
+  "4 and not 5: all 5-anchor criteria are met except the small documentation and marking points in non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "cad/mc_plus_1.py winder(), variants(): winder_loose and winder_snug look the same, carry no mark and share one variants plate; their bores differ by only 0.20 mm. Add a debossed L / S on the flat top of the flange or the end of the handle, as on pin_S and pin_L, and update parts.json 'marks'.",
+  "cad/print_notes.md 'Mesh checks', Walls: the winder's flange rim (R_FLANGE 17, z 20.25 to 20.5) tapers to 0.25 mm, thinner than the 0.7 mm named there, and is not listed. Add it to the sentence, or raise the flat rim in winder() from 0.25 to 1.2 mm.",
+  "cad/print_notes.md 'Mesh checks', Bridges: the two 1.6 mm bridges that check_mesh.json reports at z = 15 match the small flat corners under the slanted arm beside the drum (about x 11 to 12, y +/-3 to 6), not the string hole. Correct the sentence."
+ ],
+ "judged_hash": "2531a859db49944710ba040f940056b236c94b59b41747cf1c9adfe113f67105",
+ "confidence": "high"
+}

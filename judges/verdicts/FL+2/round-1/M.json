@@ -1,0 +1,25 @@
+{
+ "judge": "M",
+ "item": "FL+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/FL+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png.",
+  "M3.1 (sets the score): page-6.png, 'What did you see?': the bold headline result is 'The claw closes and holds the ball. Water can pull!', and page-5.png guess A, 'Nothing. Water can only push.', is thereby marked wrong because of its reason. In this apparatus the water never pulls the claw plunger: its pressure stays above zero and only falls below the room's pressure, and the room's air pushes the plunger in. The Why it works box beside it says exactly that, so the headline contradicts the card's own mechanism and could leave the 'suction pulls' misconception as the take-away. The mechanism is given next to it, so this is a wording fault, not a wrong explanation (not M1.1).",
+  "M5.2, M5.3 met: page-6.png Why it works (You pull / the water's pressure drops / the room's air presses as hard as ever, so it pushes the claw plunger in) is correct, causal and without intention. 'Water hardly squashes, so it opens the claw' is correct for the push.",
+  "Arrows correct: page-5.png step 8 (hand plunger in), step 9 (hand plunger out), the three guess pictures; page-6.png answer (moving jaw towards the fixed jaw, hand plunger out) and science figure (1 outwards on the hand plunger, 3 inwards on the back of the claw plunger).",
+  "M5.4 met: numbers agree with experiments/FL+2/expected.md and are labelled model estimates or 'about': jaws 58 mm (51 to 65), line 5 (4 to 6; model 3.5 to 6.3), claw plunger 3.5 lines (3 to 4; model 2.9 to 3.8). Help rows cover a failed result.",
+  "Own check: room pressure 101 kPa on a 15.2 mm bore gives about 18 N, less about 5 N of seal friction and the rail friction; the 3 to 7 N squeeze ('300 to 700 g') and its ceiling on a harder pull are credible. Tube 50 cm x 4 mm bore holds 6.3 ml, so one push from line 10 fills it (step 4).",
+  "M5.5 met: ml, mm, cm, g used correctly; the lost half line is rightly put down to rubbing seals and air that expands."
+ ],
+ "blocking_fixes": [
+  "content/FL+2/story.md, '## What did you see?' (page 6): replace '**The claw closes and holds the ball. Water can pull!**' with '**The claw closes and holds the ball. Your pull works through the water!**' (or an equal line that does not say the water itself pulls). Change the answer token 'water can pull' in experiments/FL+2/contract.json to match.",
+  "content/FL+2/story.md, 'Guess first!' (page 5), guess A: replace 'Nothing. Water can only push.' with 'Nothing. A pull can't travel through water.', so that the guess is wrong for the right reason. Change the guess text and regex in experiments/FL+2/contract.json to match."
+ ],
+ "non_blocking": [
+  "content/FL+2/story.md, '9-12: go further' (page 6): 'a little air in the line stretches' is clearer as 'a little air in the line spreads out (expands)'.",
+  "content/FL+2/story.md, Grown-up check: on the day (page 3): 'The jaw tips stop 11 mm apart': expected.md gives 16.7 mm less two 2.5 mm lips = 11.7 mm; 'about 12 mm' or 'about 11 mm' is more exact."
+ ],
+ "judged_hash": "e0c912ccb1636d0d6ee77cb68ef81ecfcebc8b0de49338272d5c905001e7ce99",
+ "confidence": "med"
+}

@@ -1,0 +1,889 @@
+{
+ "item": "DY+1",
+ "title": "Two Paths to the Target",
+ "station": null,
+ "concept": "With the same puff, a paper rocket can reach the same place by two paths: a low, fast one and a high, slow one.",
+ "variable": "the hole the straw lies in: 30, 60 or 80 degrees above the ground",
+ "explorers_question": "Hole 30 sets the target. Which higher hole lands nearer to it: 60 or 80?",
+ "answer": {
+  "statement": "Hole 60. Its rocket flies about twice as high as the one from hole 30, yet it comes down near the same place. The rocket from hole 80 flies highest and lands far short of the target.",
+  "tokens": [
+   "(?i)\\bhole 60\\b[^.?]{0,40}\\b(lands?|landed|wins|won|nearer|near the target|same place)\\b",
+   "(?i)\\bhole 80\\b[^.?]{0,40}\\b(short|farther away|lands? near the launcher)\\b",
+   "(?i)\\b(near|at|to) (about )?the same place\\b",
+   "(?i)\\btwice as high\\b",
+   "(?i)\\bpartners?\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bstays? up (longer|longest)\\b",
+   "(?i)\\bin the air longer\\b",
+   "(?i)\\badd up to 90\\b",
+   "(?i)\\bup and forward\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the launcher, the straw in any one hole, one rocket on it, one or three markers of ONE hole and the target marker alone; never the middle markers of two holes together, never two flight paths, never an arrow that shows how far a rocket flies"
+ },
+ "guesses": [
+  {
+   "guess": "Hole 60: it is the next one up.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)hole 60[:,.\\s*\\\"“”]+it is the next one up"
+  },
+  {
+   "guess": "Hole 80: the higher it points, the farther it goes.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)hole 80[:,.\\s*\\\"“”]+the higher it points"
+  },
+  {
+   "guess": "Both the same: it is the same puff.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)both the same[:,.\\s*\\\"“”]+it is the same puff"
+  }
+ ],
+ "parts": [
+  {
+   "id": "launcher",
+   "name": "launcher",
+   "qty": 1,
+   "role": "frame: holds the straw at 30, 60 or 80 degrees; numbers and an arrow cut in the foot",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "three holes, thin walls",
+   "reused_from": null
+  },
+  {
+   "id": "former",
+   "name": "former",
+   "qty": 1,
+   "role": "the paper is rolled round it (the station 19 former does the same job)",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "the rod",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "straws",
+    "qty": "1 bendy drinking straw for each child who blows, their own, never shared, 1 for the grown-up's check and 1 spare; best 6 to 7 mm across (5 mm also fits, with tape round it), long end 13 cm or more, plastic or PLA, not paper. The straw pack of station 19 is the one to buy if there is none at home"
+   },
+   {
+    "item": "paper",
+    "qty": "printer paper, 7 sheets: 3 strips of 100 × 60 mm and 9 half sheets for markers; a second child needs 2 more strips (same 7 sheets) and uses the same markers"
+   },
+   {
+    "item": "tape",
+    "qty": "about 4 m, 12 to 25 mm wide"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, grown-up only, the day before"
+   },
+   {
+    "item": "ruler",
+    "qty": "1, grown-up, the day before"
+   },
+   {
+    "item": "free lane",
+    "qty": "10 m × 3 m, hard, level ground outdoors, or a large hall"
+   }
+  ],
+  "nice": [
+   {
+    "item": "coloured pencils",
+    "why": "to decorate the rocket"
+   },
+   {
+    "item": "yoghurt pot",
+    "why": "to keep the parts in"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "target_lo_m",
+   "what": "hole 30, middle marker, near end (1 of 10 homes below)",
+   "unit": "m",
+   "planned": 1.5,
+   "tolerance": 0.1,
+   "booklet_regex": "(?i)target is about (\\d+(?:\\.\\d+)?) to",
+   "page": 3
+  },
+  {
+   "id": "target_hi_m",
+   "what": "hole 30, middle marker, far end (1 of 10 above)",
+   "unit": "m",
+   "planned": 4,
+   "tolerance": 0.2,
+   "booklet_regex": "(?i)target is about \\d+(?:\\.\\d+)? to (\\d+(?:\\.\\d+)?) m",
+   "page": 3
+  },
+  {
+   "id": "lane_m",
+   "what": "length of the lane (farthest landing at the most powerful corner 8.9 m)",
+   "unit": "m",
+   "planned": 10,
+   "tolerance": 0,
+   "booklet_regex": "(?i)lane (\\d+) m long",
+   "page": 2
+  },
+  {
+   "id": "strip_mm",
+   "what": "long side of the paper strip",
+   "unit": "mm",
+   "planned": 100,
+   "tolerance": 0,
+   "booklet_regex": "(?i)printer paper, (\\d+) × 60 mm",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "drops",
+   "page": 5,
+   "symptom": "the rocket drops by the launcher",
+   "recovery": "air leaks out: tape the nose closed; roll the tube a little tighter; blow short and hard; still short: a new, fatter straw, 6 to 7 mm, and start again with hole 30",
+   "fix_regex": "(?i)drops by the launcher[\\s\\S]{0,160}nose closed[\\s\\S]{0,160}fatter straw"
+  },
+  {
+   "id": "loose_straw",
+   "page": 5,
+   "symptom": "the straw slips or wobbles in its hole",
+   "recovery": "wrap tape round the straw where it sits in the hole, turn after turn, until it is snug",
+   "fix_regex": "(?i)(slips|wobbles)[\\s\\S]{0,160}tape round the straw"
+  },
+  {
+   "id": "tight",
+   "page": 4,
+   "symptom": "the rocket won't slide onto the straw",
+   "recovery": "roll a new one round the former, a little looser",
+   "fix_regex": "(?i)won.t slide onto the straw[\\s\\S]{0,120}looser"
+  },
+  {
+   "id": "tumbles",
+   "page": 5,
+   "symptom": "the rocket tumbles or flies off sideways",
+   "recovery": "press the two fins flat, one on each side, straight along the rocket",
+   "fix_regex": "(?i)tumbles[\\s\\S]{0,160}fins flat"
+  },
+  {
+   "id": "spread",
+   "page": 6,
+   "symptom": "the three markers of one hole are far apart",
+   "recovery": "puffs differ: next time let the same person blow, the same short, hard puff, with a calm rest between puffs",
+   "fix_regex": "(?i)far apart[\\s\\S]{0,160}same person blow"
+  },
+  {
+   "id": "eighty_wins",
+   "page": 6,
+   "symptom": "hole 80 is as near the target as hole 60, or nearer",
+   "recovery": "wind or uneven puffs can do that: next time choose a calmer day, with a snug straw and rests between the puffs",
+   "fix_regex": "(?i)hole 80[\\s\\S]{0,60}as hole 60[\\s\\S]{0,200}calmer day"
+  },
+  {
+   "id": "crumpled",
+   "page": 5,
+   "symptom": "the nose or the tube is crumpled",
+   "recovery": "roll a new rocket from a spare strip; do that hole again, and hole 30, because the target came from the old rocket",
+   "fix_regex": "(?i)crumpled[\\s\\S]{0,120}spare strip[\\s\\S]{0,60}hole 30"
+  },
+  {
+   "id": "marker_moved",
+   "page": 5,
+   "symptom": "a marker blows over or away",
+   "recovery": "tape its spot before going on; spot lost: do that hole again",
+   "fix_regex": "(?i)marker blows[\\s\\S]{0,120}tape its spot[\\s\\S]{0,80}hole again"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:** a new, clean bendy drinking straw for each child who blows, one for the grown-up's check and one spare: plastic or PLA, not paper, best 6 to 7 mm across (5 mm also fits, with tape round it), with a long end of 13 cm or more; printer paper, 7 sheets; tape, about 4 m; a pencil; scissors and a ruler (grown-up only); a flat, empty lane, 10 m long and 3 m wide, on hard ground outdoors (a paved area in a park will do) or in a large hall.",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:** coloured pencils for the rocket; a yoghurt pot to keep the parts in.",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "straw_kind",
+   "page": 1,
+   "text": "A straight straw does not work.",
+   "regex": "(?i)A[\\s*]+straight[\\s*]+straw[\\s*]+does[\\s*]+not[\\s*]+work\\.",
+   "why": "K, B: a straight straw puts the mouth under the launch path (DY-1 spec)"
+  },
+  {
+   "id": "reuse_note",
+   "page": 1,
+   "text": "From station 19 you can use the former again. Its launcher has other holes: print this one.",
+   "regex": "(?i)From[\\s*]+station[\\s*]+19[\\s*]+you[\\s*]+can[\\s*]+use[\\s*]+the[\\s*]+former[\\s*]+again\\.[\\s*]+Its[\\s*]+launcher[\\s*]+has[\\s*]+other[\\s*]+holes:[\\s*]+print[\\s*]+this[\\s*]+one\\.",
+   "why": "P, B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm,[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: peel off strings and any sharp first-layer lip with your fingers, never with a blade. The inside of each hole must be smooth. Bits go in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+peel[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+with[\\s*]+your[\\s*]+fingers,[\\s*]+never[\\s*]+with[\\s*]+a[\\s*]+blade\\.[\\s*]+The[\\s*]+inside[\\s*]+of[\\s*]+each[\\s*]+hole[\\s*]+must[\\s*]+be[\\s*]+smooth\\.[\\s*]+Bits[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: hold the launcher's foot, bend a straw like an L and push its long end into each hole from behind, up to the bend. It slides in and stays at its angle. Loose? Wrap tape round the straw where it sits in the hole, one layer at a time, until it is snug. Too fat? Take a thinner straw; never force it.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+hold[\\s*]+the[\\s*]+launcher['’]s[\\s*]+foot,[\\s*]+bend[\\s*]+a[\\s*]+straw[\\s*]+like[\\s*]+an[\\s*]+L[\\s*]+and[\\s*]+push[\\s*]+its[\\s*]+long[\\s*]+end[\\s*]+into[\\s*]+each[\\s*]+hole[\\s*]+from[\\s*]+behind,[\\s*]+up[\\s*]+to[\\s*]+the[\\s*]+bend\\.[\\s*]+It[\\s*]+slides[\\s*]+in[\\s*]+and[\\s*]+stays[\\s*]+at[\\s*]+its[\\s*]+angle\\.[\\s*]+Loose\\?[\\s*]+Wrap[\\s*]+tape[\\s*]+round[\\s*]+the[\\s*]+straw[\\s*]+where[\\s*]+it[\\s*]+sits[\\s*]+in[\\s*]+the[\\s*]+hole,[\\s*]+one[\\s*]+layer[\\s*]+at[\\s*]+a[\\s*]+time,[\\s*]+until[\\s*]+it[\\s*]+is[\\s*]+snug\\.[\\s*]+Too[\\s*]+fat\\?[\\s*]+Take[\\s*]+a[\\s*]+thinner[\\s*]+straw;[\\s*]+never[\\s*]+force[\\s*]+it\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "test_rocket",
+   "page": 2,
+   "text": "Roll one strip of paper round the former and tape it: the tube must slide on and off the straw freely. Too tight? Roll it again, a little looser.",
+   "regex": "(?i)Roll[\\s*]+one[\\s*]+strip[\\s*]+of[\\s*]+paper[\\s*]+round[\\s*]+the[\\s*]+former[\\s*]+and[\\s*]+tape[\\s*]+it:[\\s*]+the[\\s*]+tube[\\s*]+must[\\s*]+slide[\\s*]+on[\\s*]+and[\\s*]+off[\\s*]+the[\\s*]+straw[\\s*]+freely\\.[\\s*]+Too[\\s*]+tight\\?[\\s*]+Roll[\\s*]+it[\\s*]+again,[\\s*]+a[\\s*]+little[\\s*]+looser\\.",
+   "why": "K"
+  },
+  {
+   "id": "paper_prep",
+   "page": 2,
+   "text": "The day before: cut 3 strips of printer paper, 100 × 60 mm (one rocket, two spares; two more for a second child). Cut 5 more sheets in half and fold 9 halves into tents: the markers. The scissors stay with you, never with the child.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before:[\\s*]+cut[\\s*]+3[\\s*]+strips[\\s*]+of[\\s*]+printer[\\s*]+paper,[\\s*]+100[\\s*]+×[\\s*]+60[\\s*]+mm[\\s*]+\\(one[\\s*]+rocket,[\\s*]+two[\\s*]+spares;[\\s*]+two[\\s*]+more[\\s*]+for[\\s*]+a[\\s*]+second[\\s*]+child\\)\\.[\\s*]+Cut[\\s*]+5[\\s*]+more[\\s*]+sheets[\\s*]+in[\\s*]+half[\\s*]+and[\\s*]+fold[\\s*]+9[\\s*]+halves[\\s*]+into[\\s*]+tents:[\\s*]+the[\\s*]+markers\\.[\\s*]+The[\\s*]+scissors[\\s*]+stay[\\s*]+with[\\s*]+you,[\\s*]+never[\\s*]+with[\\s*]+the[\\s*]+child\\.",
+   "why": "F14, K"
+  },
+  {
+   "id": "marker_tape",
+   "page": 2,
+   "text": "Outdoors, tape one edge of each marker to the ground as the child sets it.",
+   "why": "K r1: the wind moves a paper tent",
+   "regex": "(?i)Outdoors,[\\s*]+tape[\\s*]+one[\\s*]+edge[\\s*]+of[\\s*]+each[\\s*]+marker[\\s*]+to[\\s*]+the[\\s*]+ground[\\s*]+as[\\s*]+the[\\s*]+child[\\s*]+sets[\\s*]+it\\."
+  },
+  {
+   "id": "one_puff_check",
+   "page": 2,
+   "text": "The day before, try hole 60 once yourself, with your own straw and a rocket, outdoors. It must fly at least 1 m. If not, tape the nose closed and roll the tube a little tighter. Still short? Take a fatter straw, 6 to 7 mm.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+hole[\\s*]+60[\\s*]+once[\\s*]+yourself,[\\s*]+with[\\s*]+your[\\s*]+own[\\s*]+straw[\\s*]+and[\\s*]+a[\\s*]+rocket,[\\s*]+outdoors\\.[\\s*]+It[\\s*]+must[\\s*]+fly[\\s*]+at[\\s*]+least[\\s*]+1[\\s*]+m\\.[\\s*]+If[\\s*]+not,[\\s*]+tape[\\s*]+the[\\s*]+nose[\\s*]+closed[\\s*]+and[\\s*]+roll[\\s*]+the[\\s*]+tube[\\s*]+a[\\s*]+little[\\s*]+tighter\\.[\\s*]+Still[\\s*]+short\\?[\\s*]+Take[\\s*]+a[\\s*]+fatter[\\s*]+straw,[\\s*]+6[\\s*]+to[\\s*]+7[\\s*]+mm\\.",
+   "why": "K: nobody has built this design; the check catches a leaking rocket"
+  },
+  {
+   "id": "outdoors",
+   "page": 2,
+   "text": "Do it outdoors, on a dry day with little wind, away from roads, or in a large hall with a ceiling at least 3 m high and nothing breakable.",
+   "regex": "(?i)Do[\\s*]+it[\\s*]+outdoors,[\\s*]+on[\\s*]+a[\\s*]+dry[\\s*]+day[\\s*]+with[\\s*]+little[\\s*]+wind,[\\s*]+away[\\s*]+from[\\s*]+roads,[\\s*]+or[\\s*]+in[\\s*]+a[\\s*]+large[\\s*]+hall[\\s*]+with[\\s*]+a[\\s*]+ceiling[\\s*]+at[\\s*]+least[\\s*]+3[\\s*]+m[\\s*]+high[\\s*]+and[\\s*]+nothing[\\s*]+breakable\\.",
+   "why": "F, K, R"
+  },
+  {
+   "id": "free_places",
+   "page": 2,
+   "text": "Free places: a paved area in a park, or a school or sports hall.",
+   "why": "R r1",
+   "regex": "(?i)Free[\\s*]+places:[\\s*]+a[\\s*]+paved[\\s*]+area[\\s*]+in[\\s*]+a[\\s*]+park,[\\s*]+or[\\s*]+a[\\s*]+school[\\s*]+or[\\s*]+sports[\\s*]+hall\\."
+  },
+  {
+   "id": "lane",
+   "page": 2,
+   "text": "Find a flat lane 10 m long and 3 m wide, with nobody in it and no tree or roof beside it. Choose hard, level ground, such as paving or a hall floor, not grass. Tape a line about 1 m long across the middle of the start: the launch line. It counts across the whole lane.",
+   "regex": "(?i)Find[\\s*]+a[\\s*]+flat[\\s*]+lane[\\s*]+10[\\s*]+m[\\s*]+long[\\s*]+and[\\s*]+3[\\s*]+m[\\s*]+wide,[\\s*]+with[\\s*]+nobody[\\s*]+in[\\s*]+it[\\s*]+and[\\s*]+no[\\s*]+tree[\\s*]+or[\\s*]+roof[\\s*]+beside[\\s*]+it\\.[\\s*]+Choose[\\s*]+hard,[\\s*]+level[\\s*]+ground,[\\s*]+such[\\s*]+as[\\s*]+paving[\\s*]+or[\\s*]+a[\\s*]+hall[\\s*]+floor,[\\s*]+not[\\s*]+grass\\.[\\s*]+Tape[\\s*]+a[\\s*]+line[\\s*]+about[\\s*]+1[\\s*]+m[\\s*]+long[\\s*]+across[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+start:[\\s*]+the[\\s*]+launch[\\s*]+line\\.[\\s*]+It[\\s*]+counts[\\s*]+across[\\s*]+the[\\s*]+whole[\\s*]+lane\\.",
+   "why": "F15, K"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session, beside them, behind the launch line.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: print, cut the paper and the tape, test the fits, choose the lane, check the nose and call \"Clear!\". The child does: rolls and tapes the rocket, moves the straw, asks \"Lane clear?\", blows, sets the markers and says what they see.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+cut[\\s*]+the[\\s*]+paper[\\s*]+and[\\s*]+the[\\s*]+tape,[\\s*]+test[\\s*]+the[\\s*]+fits,[\\s*]+choose[\\s*]+the[\\s*]+lane,[\\s*]+check[\\s*]+the[\\s*]+nose[\\s*]+and[\\s*]+call[\\s*]+\"Clear!\"\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+rolls[\\s*]+and[\\s*]+tapes[\\s*]+the[\\s*]+rocket,[\\s*]+moves[\\s*]+the[\\s*]+straw,[\\s*]+asks[\\s*]+\"Lane[\\s*]+clear\\?\",[\\s*]+blows,[\\s*]+sets[\\s*]+the[\\s*]+markers[\\s*]+and[\\s*]+says[\\s*]+what[\\s*]+they[\\s*]+see\\.",
+   "why": "F17, N"
+  },
+  {
+   "id": "never_aimed",
+   "page": 3,
+   "text": "Anything that spins or flies is guarded and never aimed at a person.",
+   "regex": "(?i)Anything[\\s*]+that[\\s*]+spins[\\s*]+or[\\s*]+flies[\\s*]+is[\\s*]+guarded[\\s*]+and[\\s*]+never[\\s*]+aimed[\\s*]+at[\\s*]+a[\\s*]+person\\.",
+   "why": "GUIDANCE 7.1, word for word; F15"
+  },
+  {
+   "id": "lane_clear",
+   "page": 3,
+   "text": "The straw points down the empty lane, never at a person, an animal or a window. One launcher at a time. Before every puff the child asks \"Lane clear?\" and blows only after the grown-up says \"Clear!\".",
+   "regex": "(?i)The[\\s*]+straw[\\s*]+points[\\s*]+down[\\s*]+the[\\s*]+empty[\\s*]+lane,[\\s*]+never[\\s*]+at[\\s*]+a[\\s*]+person,[\\s*]+an[\\s*]+animal[\\s*]+or[\\s*]+a[\\s*]+window\\.[\\s*]+One[\\s*]+launcher[\\s*]+at[\\s*]+a[\\s*]+time\\.[\\s*]+Before[\\s*]+every[\\s*]+puff[\\s*]+the[\\s*]+child[\\s*]+asks[\\s*]+[\"“”]Lane[\\s*]+clear\\?[\"“”][\\s*]+and[\\s*]+blows[\\s*]+only[\\s*]+after[\\s*]+the[\\s*]+grown-up[\\s*]+says[\\s*]+[\"“”]Clear![\"“”]\\.",
+   "why": "F15"
+  },
+  {
+   "id": "behind_line",
+   "page": 3,
+   "text": "Everyone else stays behind the launch line, a big step to one side of the launcher. Nobody goes into the lane until the child's mouth is off the straw.",
+   "regex": "(?i)Everyone[\\s*]+else[\\s*]+stays[\\s*]+behind[\\s*]+the[\\s*]+launch[\\s*]+line,[\\s*]+a[\\s*]+big[\\s*]+step[\\s*]+to[\\s*]+one[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+launcher\\.[\\s*]+Nobody[\\s*]+goes[\\s*]+into[\\s*]+the[\\s*]+lane[\\s*]+until[\\s*]+the[\\s*]+child['’]s[\\s*]+mouth[\\s*]+is[\\s*]+off[\\s*]+the[\\s*]+straw\\.",
+   "why": "F15"
+  },
+  {
+   "id": "face_behind",
+   "page": 3,
+   "text": "The child lies behind the launcher, face behind the holes, and never looks down the front of a straw.",
+   "regex": "(?i)The[\\s*]+child[\\s*]+lies[\\s*]+behind[\\s*]+the[\\s*]+launcher,[\\s*]+face[\\s*]+behind[\\s*]+the[\\s*]+holes,[\\s*]+and[\\s*]+never[\\s*]+looks[\\s*]+down[\\s*]+the[\\s*]+front[\\s*]+of[\\s*]+a[\\s*]+straw\\.",
+   "why": "F15: eyes"
+  },
+  {
+   "id": "falls_back",
+   "page": 3,
+   "text": "From the steep holes a rocket can fall back close to you: watch it, and turn your face away if it comes near.",
+   "regex": "(?i)From[\\s*]+the[\\s*]+steep[\\s*]+holes[\\s*]+a[\\s*]+rocket[\\s*]+can[\\s*]+fall[\\s*]+back[\\s*]+close[\\s*]+to[\\s*]+you:[\\s*]+watch[\\s*]+it,[\\s*]+and[\\s*]+turn[\\s*]+your[\\s*]+face[\\s*]+away[\\s*]+if[\\s*]+it[\\s*]+comes[\\s*]+near\\.",
+   "why": "F15: eyes, holes 60 and 80"
+  },
+  {
+   "id": "nose_blunt",
+   "page": 3,
+   "text": "The rocket's nose is folded over twice and taped closed, soft and blunt. Never add a point, a pin, clay or coins.",
+   "regex": "(?i)The[\\s*]+rocket['’]s[\\s*]+nose[\\s*]+is[\\s*]+folded[\\s*]+over[\\s*]+twice[\\s*]+and[\\s*]+taped[\\s*]+closed,[\\s*]+soft[\\s*]+and[\\s*]+blunt\\.[\\s*]+Never[\\s*]+add[\\s*]+a[\\s*]+point,[\\s*]+a[\\s*]+pin,[\\s*]+clay[\\s*]+or[\\s*]+coins\\.",
+   "why": "F15"
+  },
+  {
+   "id": "blow_out",
+   "page": 3,
+   "text": "Blow out, never suck in. Feeling dizzy? Stop and breathe normally. Take a few calm breaths between puffs.",
+   "regex": "(?i)Blow[\\s*]+out,[\\s*]+never[\\s*]+suck[\\s*]+in\\.[\\s*]+Feeling[\\s*]+dizzy\\?[\\s*]+Stop[\\s*]+and[\\s*]+breathe[\\s*]+normally\\.[\\s*]+Take[\\s*]+a[\\s*]+few[\\s*]+calm[\\s*]+breaths[\\s*]+between[\\s*]+puffs\\.",
+   "why": "F: repeated hard puffs"
+  },
+  {
+   "id": "own_straw",
+   "page": 3,
+   "text": "Straws: one for each child, never shared, marked with a name tape. Nothing printed goes in a mouth.",
+   "regex": "(?i)Straws:[\\s*]+one[\\s*]+for[\\s*]+each[\\s*]+child,[\\s*]+never[\\s*]+shared,[\\s*]+marked[\\s*]+with[\\s*]+a[\\s*]+name[\\s*]+tape\\.[\\s*]+Nothing[\\s*]+printed[\\s*]+goes[\\s*]+in[\\s*]+a[\\s*]+mouth\\.",
+   "why": "F: hygiene"
+  },
+  {
+   "id": "never_climb",
+   "page": 3,
+   "text": "A rocket on a roof or in a tree stays there. Never climb for it: roll a new one.",
+   "regex": "(?i)A[\\s*]+rocket[\\s*]+on[\\s*]+a[\\s*]+roof[\\s*]+or[\\s*]+in[\\s*]+a[\\s*]+tree[\\s*]+stays[\\s*]+there\\.[\\s*]+Never[\\s*]+climb[\\s*]+for[\\s*]+it:[\\s*]+roll[\\s*]+a[\\s*]+new[\\s*]+one\\.",
+   "why": "F: height"
+  },
+  {
+   "id": "easier",
+   "page": 3,
+   "text": "Can't lie down? Kneel, with your face behind the holes. Can't blow hard? Someone else blows all nine puffs, through their own straw; the child asks \"Lane clear?\" and sets the markers. Can't hold the foot and push the straw? You do one of them, each time.",
+   "regex": "(?i)Can['’]t[\\s*]+lie[\\s*]+down\\?[\\s*]+Kneel,[\\s*]+with[\\s*]+your[\\s*]+face[\\s*]+behind[\\s*]+the[\\s*]+holes\\.[\\s*]+Can['’]t[\\s*]+blow[\\s*]+hard\\?[\\s*]+Someone[\\s*]+else[\\s*]+blows[\\s*]+all[\\s*]+nine[\\s*]+puffs,[\\s*]+through[\\s*]+their[\\s*]+own[\\s*]+straw;[\\s*]+the[\\s*]+child[\\s*]+asks[\\s*]+\"Lane[\\s*]+clear\\?\"[\\s*]+and[\\s*]+sets[\\s*]+the[\\s*]+markers\\.[\\s*]+Can['’]t[\\s*]+hold[\\s*]+the[\\s*]+foot[\\s*]+and[\\s*]+push[\\s*]+the[\\s*]+straw\\?[\\s*]+You[\\s*]+do[\\s*]+one[\\s*]+of[\\s*]+them,[\\s*]+each[\\s*]+time\\.",
+   "why": "R"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "text": "Everything the child handles is longer than 30 mm. Use nothing smaller, such as coins, beads or marbles, in or on the rocket.",
+   "regex": "(?i)Everything[\\s*]+the[\\s*]+child[\\s*]+handles[\\s*]+is[\\s*]+longer[\\s*]+than[\\s*]+30[\\s*]+mm\\.[\\s*]+Use[\\s*]+nothing[\\s*]+smaller,[\\s*]+such[\\s*]+as[\\s*]+coins,[\\s*]+beads[\\s*]+or[\\s*]+marbles,[\\s*]+in[\\s*]+or[\\s*]+on[\\s*]+the[\\s*]+rocket\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Check before every session: the launcher's three holes and thin walls, the former, the straws and the rocket's nose.",
+   "regex": "(?i)Check[\\s*]+before[\\s*]+every[\\s*]+session:[\\s*]+the[\\s*]+launcher['’]s[\\s*]+three[\\s*]+holes[\\s*]+and[\\s*]+thin[\\s*]+walls,[\\s*]+the[\\s*]+former,[\\s*]+the[\\s*]+straws[\\s*]+and[\\s*]+the[\\s*]+rocket['’]s[\\s*]+nose\\.",
+   "why": "F13"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the launcher or the former cracks, a straw splits, the rocket's nose opens, a child feels dizzy, or anyone walks into the lane.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+launcher[\\s*]+or[\\s*]+the[\\s*]+former[\\s*]+cracks,[\\s*]+a[\\s*]+straw[\\s*]+splits,[\\s*]+the[\\s*]+rocket['’]s[\\s*]+nose[\\s*]+opens,[\\s*]+a[\\s*]+child[\\s*]+feels[\\s*]+dizzy,[\\s*]+or[\\s*]+anyone[\\s*]+walks[\\s*]+into[\\s*]+the[\\s*]+lane\\.",
+   "why": "F17"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the parts, straws, tape and any broken bits out of reach. Small bits can choke.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+parts,[\\s*]+straws,[\\s*]+tape[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach\\.[\\s*]+Small[\\s*]+bits[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (model estimate): the target is about 1.5 to 4 m from the launch line. One of the two higher holes lands much nearer to it than the other. Puffs differ, and so do landings: that is why each hole gets three.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+the[\\s*]+target[\\s*]+is[\\s*]+about[\\s*]+1\\.5[\\s*]+to[\\s*]+4[\\s*]+m[\\s*]+from[\\s*]+the[\\s*]+launch[\\s*]+line\\.[\\s*]+One[\\s*]+of[\\s*]+the[\\s*]+two[\\s*]+higher[\\s*]+holes[\\s*]+lands[\\s*]+much[\\s*]+nearer[\\s*]+to[\\s*]+it[\\s*]+than[\\s*]+the[\\s*]+other\\.[\\s*]+Puffs[\\s*]+differ,[\\s*]+and[\\s*]+so[\\s*]+do[\\s*]+landings:[\\s*]+that[\\s*]+is[\\s*]+why[\\s*]+each[\\s*]+hole[\\s*]+gets[\\s*]+three\\.",
+   "why": "K, N; does not say which hole"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: pick up every rocket, marker and piece of tape. Each child's straw goes in the bin, or is washed and kept for that child only. Keep the launcher and the former in a closed box, out of reach of children under 3.",
+   "regex": "(?i)Clean-up:[\\s*]+pick[\\s*]+up[\\s*]+every[\\s*]+rocket,[\\s*]+marker[\\s*]+and[\\s*]+piece[\\s*]+of[\\s*]+tape\\.[\\s*]+Each[\\s*]+child['’]s[\\s*]+straw[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin,[\\s*]+or[\\s*]+is[\\s*]+washed[\\s*]+and[\\s*]+kept[\\s*]+for[\\s*]+that[\\s*]+child[\\s*]+only\\.[\\s*]+Keep[\\s*]+the[\\s*]+launcher[\\s*]+and[\\s*]+the[\\s*]+former[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Which rocket flew higher?\" \"Was that puff like the last one?\" Let the child compare the markers first.",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_supervision",
+   "page": 4,
+   "text": "A grown-up stays with you.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+with[\\s*]+you\\.",
+   "why": "F"
+  },
+  {
+   "id": "step_own_straw",
+   "page": 4,
+   "text": "Never point a straw at anyone. Your straw is only yours: never share it.",
+   "regex": "(?i)Never[\\s*]+point[\\s*]+a[\\s*]+straw[\\s*]+at[\\s*]+anyone\\.[\\s*]+Your[\\s*]+straw[\\s*]+is[\\s*]+only[\\s*]+yours:[\\s*]+never[\\s*]+share[\\s*]+it\\.",
+   "why": "F: hygiene, F15"
+  },
+  {
+   "id": "step_nose",
+   "page": 4,
+   "text": "The rocket's nose is folded over twice and taped closed, soft and blunt. Never add a point, a pin, clay or coins.",
+   "regex": "(?i)The[\\s*]+rocket['’]s[\\s*]+nose[\\s*]+is[\\s*]+folded[\\s*]+over[\\s*]+twice[\\s*]+and[\\s*]+taped[\\s*]+closed,[\\s*]+soft[\\s*]+and[\\s*]+blunt\\.[\\s*]+Never[\\s*]+add[\\s*]+a[\\s*]+point,[\\s*]+a[\\s*]+pin,[\\s*]+clay[\\s*]+or[\\s*]+coins\\.",
+   "why": "F15, at the nose step"
+  },
+  {
+   "id": "step_nose_check",
+   "page": 4,
+   "text": "A grown-up checks the nose before the first puff.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+checks[\\s*]+the[\\s*]+nose[\\s*]+before[\\s*]+the[\\s*]+first[\\s*]+puff\\.",
+   "why": "F15"
+  },
+  {
+   "id": "step_hold_foot",
+   "page": 4,
+   "text": "Hold the launcher's foot with one hand: it tips easily.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+launcher['’]s[\\s*]+foot[\\s*]+with[\\s*]+one[\\s*]+hand:[\\s*]+it[\\s*]+tips[\\s*]+easily\\.",
+   "why": "K, F: model 0.15 N at the hole"
+  },
+  {
+   "id": "step_never_force",
+   "page": 4,
+   "text": "Up to the bend, never with force. Loose? Wrap tape round the straw where it sits in the hole.",
+   "regex": "(?i)Up[\\s*]+to[\\s*]+the[\\s*]+bend,[\\s*]+never[\\s*]+with[\\s*]+force\\.[\\s*]+Loose\\?[\\s*]+Wrap[\\s*]+tape[\\s*]+round[\\s*]+the[\\s*]+straw[\\s*]+where[\\s*]+it[\\s*]+sits[\\s*]+in[\\s*]+the[\\s*]+hole\\.",
+   "why": "K, F"
+  },
+  {
+   "id": "step_easier_foot",
+   "page": 4,
+   "text": "Tricky? A grown-up holds the foot. You push the straw.",
+   "why": "R r1",
+   "regex": "(?i)Tricky\\?[\\s*]+A[\\s*]+grown\\-up[\\s*]+holds[\\s*]+the[\\s*]+foot\\.[\\s*]+You[\\s*]+push[\\s*]+the[\\s*]+straw\\."
+  },
+  {
+   "id": "step_former_flat",
+   "page": 4,
+   "text": "Lay the former flat.",
+   "why": "F r1: no upright rod beside a child who lies down",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+former[\\s*]+flat\\."
+  },
+  {
+   "id": "step_crack",
+   "page": 5,
+   "text": "A part cracks? Stop and put the parts away. A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+part[\\s*]+cracks\\?[\\s*]+Stop[\\s*]+and[\\s*]+put[\\s*]+the[\\s*]+parts[\\s*]+away\\.[\\s*]+A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "F17, at the test"
+  },
+  {
+   "id": "try_never_aimed",
+   "page": 5,
+   "text": "Anything that spins or flies is guarded and never aimed at a person.",
+   "regex": "(?i)Anything[\\s*]+that[\\s*]+spins[\\s*]+or[\\s*]+flies[\\s*]+is[\\s*]+guarded[\\s*]+and[\\s*]+never[\\s*]+aimed[\\s*]+at[\\s*]+a[\\s*]+person\\.",
+   "why": "repeated in full at the launch"
+  },
+  {
+   "id": "try_lane_clear",
+   "page": 5,
+   "text": "The straw points down the empty lane, never at a person, an animal or a window. One launcher at a time. Before every puff the child asks \"Lane clear?\" and blows only after the grown-up says \"Clear!\".",
+   "regex": "(?i)The[\\s*]+straw[\\s*]+points[\\s*]+down[\\s*]+the[\\s*]+empty[\\s*]+lane,[\\s*]+never[\\s*]+at[\\s*]+a[\\s*]+person,[\\s*]+an[\\s*]+animal[\\s*]+or[\\s*]+a[\\s*]+window\\.[\\s*]+One[\\s*]+launcher[\\s*]+at[\\s*]+a[\\s*]+time\\.[\\s*]+Before[\\s*]+every[\\s*]+puff[\\s*]+the[\\s*]+child[\\s*]+asks[\\s*]+[\"“”]Lane[\\s*]+clear\\?[\"“”][\\s*]+and[\\s*]+blows[\\s*]+only[\\s*]+after[\\s*]+the[\\s*]+grown-up[\\s*]+says[\\s*]+[\"“”]Clear![\"“”]\\.",
+   "why": "repeated in full at the launch"
+  },
+  {
+   "id": "try_behind_line",
+   "page": 5,
+   "text": "Everyone else stays behind the launch line, a big step to one side of the launcher. Nobody goes into the lane until the child's mouth is off the straw.",
+   "regex": "(?i)Everyone[\\s*]+else[\\s*]+stays[\\s*]+behind[\\s*]+the[\\s*]+launch[\\s*]+line,[\\s*]+a[\\s*]+big[\\s*]+step[\\s*]+to[\\s*]+one[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+launcher\\.[\\s*]+Nobody[\\s*]+goes[\\s*]+into[\\s*]+the[\\s*]+lane[\\s*]+until[\\s*]+the[\\s*]+child['’]s[\\s*]+mouth[\\s*]+is[\\s*]+off[\\s*]+the[\\s*]+straw\\.",
+   "why": "repeated in full at the launch"
+  },
+  {
+   "id": "try_face_behind",
+   "page": 5,
+   "text": "The child lies behind the launcher, face behind the holes, and never looks down the front of a straw.",
+   "regex": "(?i)The[\\s*]+child[\\s*]+lies[\\s*]+behind[\\s*]+the[\\s*]+launcher,[\\s*]+face[\\s*]+behind[\\s*]+the[\\s*]+holes,[\\s*]+and[\\s*]+never[\\s*]+looks[\\s*]+down[\\s*]+the[\\s*]+front[\\s*]+of[\\s*]+a[\\s*]+straw\\.",
+   "why": "repeated in full at the launch"
+  },
+  {
+   "id": "try_falls_back",
+   "page": 5,
+   "text": "From the steep holes a rocket can fall back close to you. Watch it, and turn your face away if it comes near.",
+   "regex": "(?i)From[\\s*]+the[\\s*]+steep[\\s*]+holes[\\s*]+a[\\s*]+rocket[\\s*]+can[\\s*]+fall[\\s*]+back[\\s*]+close[\\s*]+to[\\s*]+you\\.[\\s*]+watch[\\s*]+it,[\\s*]+and[\\s*]+turn[\\s*]+your[\\s*]+face[\\s*]+away[\\s*]+if[\\s*]+it[\\s*]+comes[\\s*]+near\\.",
+   "why": "repeated in full at the launch"
+  },
+  {
+   "id": "try_blow_out",
+   "page": 5,
+   "text": "Blow out, never suck in. Feeling dizzy? Stop and breathe normally. Take a few calm breaths between puffs.",
+   "regex": "(?i)Blow[\\s*]+out,[\\s*]+never[\\s*]+suck[\\s*]+in\\.[\\s*]+Feeling[\\s*]+dizzy\\?[\\s*]+Stop[\\s*]+and[\\s*]+breathe[\\s*]+normally\\.[\\s*]+Take[\\s*]+a[\\s*]+few[\\s*]+calm[\\s*]+breaths[\\s*]+between[\\s*]+puffs\\.",
+   "why": "repeated in full at the launch"
+  },
+  {
+   "id": "try_supervision",
+   "page": 5,
+   "text": "A grown-up stays beside you, behind the launch line.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+beside[\\s*]+you,[\\s*]+behind[\\s*]+the[\\s*]+launch[\\s*]+line\\.",
+   "why": "F"
+  },
+  {
+   "id": "try_same_puff",
+   "page": 5,
+   "text": "Same rocket, same person, one short, hard puff every time. Only the hole changes.",
+   "regex": "(?i)Same[\\s*]+rocket,[\\s*]+same[\\s*]+person,[\\s*]+one[\\s*]+short,[\\s*]+hard[\\s*]+puff[\\s*]+every[\\s*]+time\\.[\\s*]+Only[\\s*]+the[\\s*]+hole[\\s*]+changes\\.",
+   "why": "K, M: fair test"
+  },
+  {
+   "id": "try_kneel",
+   "page": 5,
+   "text": "Can't lie down? Kneel, face behind the holes.",
+   "why": "R r1",
+   "regex": "(?i)Can['’]t[\\s*]+lie[\\s*]+down\\?[\\s*]+Kneel,[\\s*]+face[\\s*]+behind[\\s*]+the[\\s*]+holes\\."
+  },
+  {
+   "id": "try_easier_foot",
+   "page": 5,
+   "text": "Hold the foot, or a grown-up holds it: straw into hole 60.",
+   "why": "R r1",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+foot,[\\s*]+or[\\s*]+a[\\s*]+grown\\-up[\\s*]+holds[\\s*]+it:[\\s*]+straw[\\s*]+into[\\s*]+hole[\\s*]+60\\."
+  },
+  {
+   "id": "try_nose_marker",
+   "page": 5,
+   "text": "Put the marker at the rocket's nose, where it stopped.",
+   "regex": "(?i)Put[\\s*]+the[\\s*]+marker[\\s*]+at[\\s*]+the[\\s*]+rocket['’]s[\\s*]+nose,[\\s*]+where[\\s*]+it[\\s*]+stopped\\.",
+   "why": "K: the zero and the reading"
+  },
+  {
+   "id": "try_middle",
+   "page": 5,
+   "text": "Take away the nearest and the farthest marker. Leave the middle one.",
+   "regex": "(?i)Take[\\s*]+away[\\s*]+the[\\s*]+nearest[\\s*]+and[\\s*]+the[\\s*]+farthest[\\s*]+marker\\.[\\s*]+Leave[\\s*]+the[\\s*]+middle[\\s*]+one\\.",
+   "why": "K"
+  },
+  {
+   "id": "try_climb",
+   "page": 5,
+   "text": "A rocket on a roof or in a tree stays there. Never climb for it: roll a new one.",
+   "regex": "(?i)A[\\s*]+rocket[\\s*]+on[\\s*]+a[\\s*]+roof[\\s*]+or[\\s*]+in[\\s*]+a[\\s*]+tree[\\s*]+stays[\\s*]+there\\.[\\s*]+Never[\\s*]+climb[\\s*]+for[\\s*]+it:[\\s*]+roll[\\s*]+a[\\s*]+new[\\s*]+one\\.",
+   "why": "F: height, at the launch"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first! Which higher hole lands nearer to the target: 60 or 80?",
+   "regex": "(?i)guess first",
+   "why": "G"
+  },
+  {
+   "id": "try_leave_three",
+   "page": 5,
+   "text": "Leave the three middle markers standing.",
+   "regex": "(?i)Leave[\\s*]+the[\\s*]+three[\\s*]+middle[\\s*]+markers[\\s*]+standing\\.",
+   "why": "K: page 6 reads them"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 5,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "steps_no_launch",
+   "page": 6,
+   "text": "The three middle markers still stand. Nobody launches now: another day, do the whole card again.",
+   "regex": "(?i)The[\\s*]+three[\\s*]+middle[\\s*]+markers[\\s*]+still[\\s*]+stand\\.[\\s*]+Nobody[\\s*]+launches[\\s*]+now:[\\s*]+another[\\s*]+day,[\\s*]+do[\\s*]+the[\\s*]+whole[\\s*]+card[\\s*]+again\\.",
+   "why": "F15: the page has no launch, so it needs no launch rules"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "rocket": [
+   "missile",
+   "projectile",
+   "dart"
+  ],
+  "launcher": [
+   "cannon",
+   "shooter"
+  ],
+  "hole": [
+   "slot",
+   "socket"
+  ],
+  "former": [
+   "mandrel"
+  ],
+  "marker": [
+   "flag"
+  ],
+  "target": [
+   "bullseye"
+  ],
+  "launch line": [
+   "start line",
+   "starting line"
+  ],
+  "farthest": [
+   "furthest"
+  ],
+  "puff": [
+   "blast",
+   "huff"
+  ],
+  "path": [
+   "trajectory",
+   "arc"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "settings",
+   "when": "printing",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm,[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\."
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+peel[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+with[\\s*]+your[\\s*]+fingers,[\\s*]+never[\\s*]+with[\\s*]+a[\\s*]+blade\\.[\\s*]+The[\\s*]+inside[\\s*]+of[\\s*]+each[\\s*]+hole[\\s*]+must[\\s*]+be[\\s*]+smooth\\.[\\s*]+Bits[\\s*]+go[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+hold[\\s*]+the[\\s*]+launcher['’]s[\\s*]+foot,[\\s*]+bend[\\s*]+a[\\s*]+straw[\\s*]+like[\\s*]+an[\\s*]+L[\\s*]+and[\\s*]+push[\\s*]+its[\\s*]+long[\\s*]+end[\\s*]+into[\\s*]+each[\\s*]+hole[\\s*]+from[\\s*]+behind,[\\s*]+up[\\s*]+to[\\s*]+the[\\s*]+bend\\.[\\s*]+It[\\s*]+slides[\\s*]+in[\\s*]+and[\\s*]+stays[\\s*]+at[\\s*]+its[\\s*]+angle\\.[\\s*]+Loose\\?[\\s*]+Wrap[\\s*]+tape[\\s*]+round[\\s*]+the[\\s*]+straw[\\s*]+where[\\s*]+it[\\s*]+sits[\\s*]+in[\\s*]+the[\\s*]+hole,[\\s*]+one[\\s*]+layer[\\s*]+at[\\s*]+a[\\s*]+time,[\\s*]+until[\\s*]+it[\\s*]+is[\\s*]+snug\\.[\\s*]+Too[\\s*]+fat\\?[\\s*]+Take[\\s*]+a[\\s*]+thinner[\\s*]+straw;[\\s*]+never[\\s*]+force[\\s*]+it\\."
+  },
+  {
+   "id": "test_rocket",
+   "when": "right after printing",
+   "regex": "(?i)Roll[\\s*]+one[\\s*]+strip[\\s*]+of[\\s*]+paper[\\s*]+round[\\s*]+the[\\s*]+former[\\s*]+and[\\s*]+tape[\\s*]+it:[\\s*]+the[\\s*]+tube[\\s*]+must[\\s*]+slide[\\s*]+on[\\s*]+and[\\s*]+off[\\s*]+the[\\s*]+straw[\\s*]+freely\\.[\\s*]+Too[\\s*]+tight\\?[\\s*]+Roll[\\s*]+it[\\s*]+again,[\\s*]+a[\\s*]+little[\\s*]+looser\\."
+  },
+  {
+   "id": "paper_prep",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before:[\\s*]+cut[\\s*]+3[\\s*]+strips[\\s*]+of[\\s*]+printer[\\s*]+paper,[\\s*]+100[\\s*]+×[\\s*]+60[\\s*]+mm[\\s*]+\\(one[\\s*]+rocket,[\\s*]+two[\\s*]+spares;[\\s*]+two[\\s*]+more[\\s*]+for[\\s*]+a[\\s*]+second[\\s*]+child\\)\\.[\\s*]+Cut[\\s*]+5[\\s*]+more[\\s*]+sheets[\\s*]+in[\\s*]+half[\\s*]+and[\\s*]+fold[\\s*]+9[\\s*]+halves[\\s*]+into[\\s*]+tents:[\\s*]+the[\\s*]+markers\\.[\\s*]+The[\\s*]+scissors[\\s*]+stay[\\s*]+with[\\s*]+you,[\\s*]+never[\\s*]+with[\\s*]+the[\\s*]+child\\."
+  },
+  {
+   "id": "one_puff_check",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+hole[\\s*]+60[\\s*]+once[\\s*]+yourself,[\\s*]+with[\\s*]+your[\\s*]+own[\\s*]+straw[\\s*]+and[\\s*]+a[\\s*]+rocket,[\\s*]+outdoors\\.[\\s*]+It[\\s*]+must[\\s*]+fly[\\s*]+at[\\s*]+least[\\s*]+1[\\s*]+m\\.[\\s*]+If[\\s*]+not,[\\s*]+tape[\\s*]+the[\\s*]+nose[\\s*]+closed[\\s*]+and[\\s*]+roll[\\s*]+the[\\s*]+tube[\\s*]+a[\\s*]+little[\\s*]+tighter\\.[\\s*]+Still[\\s*]+short\\?[\\s*]+Take[\\s*]+a[\\s*]+fatter[\\s*]+straw,[\\s*]+6[\\s*]+to[\\s*]+7[\\s*]+mm\\."
+  },
+  {
+   "id": "lane",
+   "when": "before the child joins",
+   "regex": "(?i)Find[\\s*]+a[\\s*]+flat[\\s*]+lane[\\s*]+10[\\s*]+m[\\s*]+long[\\s*]+and[\\s*]+3[\\s*]+m[\\s*]+wide,[\\s*]+with[\\s*]+nobody[\\s*]+in[\\s*]+it[\\s*]+and[\\s*]+no[\\s*]+tree[\\s*]+or[\\s*]+roof[\\s*]+beside[\\s*]+it\\.[\\s*]+Choose[\\s*]+hard,[\\s*]+level[\\s*]+ground,[\\s*]+such[\\s*]+as[\\s*]+paving[\\s*]+or[\\s*]+a[\\s*]+hall[\\s*]+floor,[\\s*]+not[\\s*]+grass\\.[\\s*]+Tape[\\s*]+a[\\s*]+line[\\s*]+about[\\s*]+1[\\s*]+m[\\s*]+long[\\s*]+across[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+start:[\\s*]+the[\\s*]+launch[\\s*]+line\\.[\\s*]+It[\\s*]+counts[\\s*]+across[\\s*]+the[\\s*]+whole[\\s*]+lane\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean-up:[\\s*]+pick[\\s*]+up[\\s*]+every[\\s*]+rocket,[\\s*]+marker[\\s*]+and[\\s*]+piece[\\s*]+of[\\s*]+tape\\.[\\s*]+Each[\\s*]+child['’]s[\\s*]+straw[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin,[\\s*]+or[\\s*]+is[\\s*]+washed[\\s*]+and[\\s*]+kept[\\s*]+for[\\s*]+that[\\s*]+child[\\s*]+only\\.[\\s*]+Keep[\\s*]+the[\\s*]+launcher[\\s*]+and[\\s*]+the[\\s*]+former[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "share",
+   "text": "A puff pushes the rocket up and forward at the same time. The hole decides how much goes up and how much goes forward.",
+   "true_for": [
+    "hole 30",
+    "hole 60",
+    "hole 80"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "low",
+   "text": "From hole 30 the rocket flies forward fast, but it is soon down.",
+   "true_for": [
+    "hole 30"
+   ],
+   "false_for": [
+    "hole 60",
+    "hole 80"
+   ]
+  },
+  {
+   "id": "high",
+   "text": "From hole 60 it moves forward more slowly, but it stays up longer. So it comes down near the same place.",
+   "true_for": [
+    "hole 60"
+   ],
+   "false_for": [
+    "hole 80"
+   ]
+  },
+  {
+   "id": "steep",
+   "text": "From hole 80 almost all of the push goes up. The rocket stays up longest, but hardly moves forward.",
+   "true_for": [
+    "hole 80"
+   ],
+   "false_for": [
+    "hole 30",
+    "hole 60"
+   ]
+  },
+  {
+   "id": "ninety",
+   "text": "30 and 60 add up to 90. From flat ground and without air, two angles that add up to 90 land at exactly the same place. Your straw starts above the ground and the air slows the rocket, so hole 60 often lands a little short.",
+   "true_for": [
+    "hole 30 and hole 60"
+   ],
+   "false_for": [
+    "hole 30 and hole 80"
+   ]
+  },
+  {
+   "id": "further_912",
+   "text": "9–12, go further: heels on the launch line, count heel-to-toe steps to each middle marker and write them down. Which two holes have nearly the same number? Add their two hole numbers.",
+   "true_for": [
+    "hole 30 and hole 60"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, straw into hole 30; page 5, straw into holes 60 and 80",
+   "part": "launcher (it tips under about 0.15 N at the hole, model)",
+   "load_off_by": "no load: the child lets go and nothing springs back",
+   "hands_away": "no hands need to stay away",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "note": "one hand on the foot, one on the straw"
+  },
+  {
+   "where": "page 5, every puff",
+   "part": "the child's puff; the rocket flies",
+   "load_off_by": "the child stops blowing and takes the mouth off the straw; nothing is stored",
+   "hands_away": "nobody in the lane, no hand at the rocket",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   },
+   "note": "one hand on the foot, one on the straw's short end; the grown-up is beside the child and calls \"Clear!\""
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 5 test, page 6 answer",
+   "text": "hole 60 lands nearer the target than hole 80",
+   "model_output": "98.6 % of 4000 simulated homes; nearer by more than 0.5 m in 90.4 %",
+   "result": "clear"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "the target is about 1.5 to 4 m from the launch line",
+   "model_output": "hole 30, middle marker: 1.44 / 2.49 / 3.84 m (1 of 10 below / middle home / 1 of 10 above)",
+   "result": "ok, rounded"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "hole 60 usually lands within about 1 m of the target, often a little short",
+   "model_output": "within 1 m in 87.6 % of homes, 0.42 m in the middle home; short of the target in 72.9 %",
+   "result": "ok; the card never says 'exactly the same place'"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "about twice as high",
+   "model_output": "highest point 1.12 m against 0.48 m; 1.76 / 2.3 / 3.04 times",
+   "result": "ok, rounded"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "hole 80 lands at about a third of the way to the target",
+   "model_output": "0.19 / 0.32 / 0.48 of the target's distance",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why",
+   "text": "fast forward and soon down; slower and up longer; up longest and hardly forward",
+   "model_output": "one middle puff: forward speed 4.1 / 2.3 / 0.8 m/s, time in the air 0.54 / 0.86 / 0.97 s (holes 30 / 60 / 80)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why, 9–12",
+   "text": "from flat ground and without air 30 and 60 land at the same place",
+   "model_output": "2.00 and 2.00 m with no air, start on the ground, no lift along the straw, no slide; 2.25 and 1.97 m as built",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9–12",
+   "text": "two holes with nearly the same number of steps: 30 + 60 = 90",
+   "model_output": "hole 60 is nearer to hole 30 than hole 80 is in 98.6 % of homes; the middle home: 2.49, 2.19 and 0.78 m",
+   "result": "clear"
+  },
+  {
+   "where": "page 2 lane",
+   "text": "10 m",
+   "model_output": "farthest landing at the most powerful corner 8.9 m",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 hall ceiling",
+   "text": "at least 3 m",
+   "model_output": "highest point from hole 80: 2.15 m in 9 of 10 homes, 4.3 m at the most powerful corner (a soft paper rocket then touches the ceiling)",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 one-puff check",
+   "text": "hole 60 flies at least 1 m",
+   "model_output": "hole 60, middle marker 1.22 m or more in 9 of 10 homes",
+   "result": "ok"
+  }
+ ]
+}

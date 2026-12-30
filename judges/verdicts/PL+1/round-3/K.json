@@ -1,0 +1,27 @@
+{
+ "judge": "K",
+ "item": "PL+1",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/PL+1/page-1.png to page-6.png (page images of dist/pdf-a4/PL+1.pdf); experiments/PL+1/cad/out/preview/star_box.png, cap.png, star_box_thick.png.",
+  "K5.1 met: booklet p.6 shows success side by side (smudge against 7 dots, star about 12 cm against about 5 cm) and says it in words; p.4 step 3 and p.5 step 6 direct the child to count dots in the ring, so success is a count, not a judgement of 'sharper'.",
+  "K5.1, conditions declared: p.1 needs a really dark room with a pale ceiling and a phone at most 1.3 cm thick; p.2 gives a usable test of dark ('you cannot read this page').",
+  "expected.md (estimate, not a measurement): dip in the ring 0 % without and 89 % with the cap, rated clear, 12.6 times the assumed eye step; the change is seen in 91 % of simulated homes. Conditions that make it fail: a half-dark room (26 %) and a very small torch (7 %). Both have a recovery in the booklet, p.2 and p.4 (white paper at 30 cm: 78 %; paper scrap on the torch plus white paper: 99 %).",
+  "K5.2 met: failure rows have child-visible symptoms and actions: phone does not fit, box wobbles, only a glow, single dots without the cap (p.4); stars missing with the cap, still a smudge (p.5); stars missing without the cap (p.6). The adult's rehearsal and test fit (p.2) find these before the child is present, with stated checks.",
+  "K5.2, alignment: the torch may lie 0 to 10 mm off the middle in the simulated homes; pencil marks (p.2, p.4) make the position repeatable, and the 'pale window' check (p.2, p.5) makes the cap's position visible with the torch off.",
+  "Fit: pl_plus_1.py GAP 20 mm leaves 1.0 mm over a 13 mm phone with a 4 mm bump and the 2 mm cap (print_notes.md: 0.85 mm at -0.15 mm). The mirrored torch position is handled by the other short wall (p.2 picture and text). Holes that print closed are opened with a paper clip; star_box_thick is the way out for torn thin spots.",
+  "K5.3 met on the stated estimates: 25 min (6-8) and 40 min (9-12) are under the 45 and 60 min caps; preparation of 10 + 10 min and 5 min of clean-up are stated on p.2-3.",
+  "Bands: for 6-8 the grown-up reads and does every phone, torch and tape step; the 9-12 paper test (p.6) has its own set-up and an easier way (books, or swap roles).",
+  "Not a 5: a few foreseeable small failures are handled only in print_notes.md or without a cue at the step (see non_blocking). No bench run exists; the booklet says so on p.3."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+1/story.md, booklet p.2 'Right after printing', after 'Look through the cap's hole too.': say what to do if it is not clean: 'Its edge is torn or ragged? Print the cap again.' (print_notes.md has this, the booklet does not).",
+  "content/PL+1/story.md, booklet p.4 step 3 and p.6 'Some stars missing or dark without the cap?': where the grown-up slides the phone a little, add 'one hand holds the box by a long wall'. The box tips at about 0.12 N on its top edge (assembly_checks.json) and this nudge is made in the dark.",
+  "content/PL+1/story.md, booklet p.2 'Test fit', after 'Take it out of its case.': add what to do if the bare phone still touches (the 1 mm card strip under both long walls, or another phone, from print_notes.md 'Fits').",
+  "content/PL+1/story.md, booklet p.2 'The evening before', after 'it must look clearly different': add 'It does not? See the help on page 5.' The help rows are spread over p.4, p.5 and p.6, and the rehearsal does not point to them."
+ ],
+ "judged_hash": "e4a764062415a3581305c90cbd49d98e5b28d566683b65d961facad8762eb7cc",
+ "confidence": "med"
+}

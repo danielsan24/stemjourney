@@ -1,0 +1,28 @@
+{
+ "judge": "K",
+ "item": "EM+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/EM+5/cad/out/preview/plate.png, experiments/EM+5/cad/out/preview/pad_frame.png, and pages 1-6 of dist/pdf-a4/EM+5.pdf rendered to PNG.",
+  "K5.1 met on the declared conditions. Page 5 defines the record (tick = swings over, dash = hangs still); page 6 pictures and states the result. expected.md: voltage needed 1.4 kV against 5.6 kV after a touch and 0.13 kV without one. Clear on the first go in 85 % of simulated homes, 99 % after the help rows, 32 % on a damp day. Pages 1 and 2 ask for a dry day and the grown-up does both tests the day before. All of this is a model, not a bench test; page 2 says 'model estimate'.",
+  "K5.2 largely met: no press fits; 0.85 mm room to the tape remains at +/-0.15 mm (assembly_checks.json, print_notes.md 'Fits'); the bottle has a stated smooth-wall check on page 1; low charge, damp, soap, draught, rocking plate, un-emptied plate and torn strip all have a child-visible symptom and a recovery.",
+  "K5.2 gap 1, page 6 row 'It swings over for one try, then no more?': the only recovery is the touch technique and holding the knob. The other foreseeable cause, a pad that has lost its charge, is missing. expected.md gives 6 or fewer charged lifts in 1 home in 4 and 0 in 10 %, so some homes run out within the three rounds. Page 5 says 'Do not rub the pad again', and the rub-more advice sits only under 'never swings over', which is not this child's symptom. A child who touches correctly follows the row and still sees nothing.",
+  "K5.2 gap 2, page 6 rows 3 and 4: the card calls it fine when the strip sticks to the plate, but only the plate is emptied afterwards. By my own reasoning (not in expected.md, not tested) paper that touched the charged foil, or was just peeled from its other layer, can keep charge for a while in the dry air the card asks for (paper_rs is 'high in dry air'). It can then swing away from the plate, or move without a touch. No row names a charged strip; 'swings over without a touch too' blames only the plate and the distance.",
+  "These two gaps leave recovery partly to troubleshooting knowledge that is not supplied (K3.1), so the lowest criterion reached sets 3. K1.1 is not present: there is a diagnostic route and no rehearsed technique.",
+  "K5.3 met: page 1 states 45 min, spec section 5 adds up to 45 min including tidying, under the 60 min cap for 9-12; preparation (20 + 10 min) and the 2.4 h print are declared on page 1.",
+  "Band check: 9-12 only; one action per picture, two hands are enough, and the grown-up may do the touch or a tricky step."
+ ],
+ "blocking_fixes": [
+  "content/EM+5/story.md, page 6 'If it doesn't work', row 'It swings over for one try, then no more?' (and the same row in experiments/EM+5/contract.json failure_rows): after 'Hold only the knob.' add 'Still no more? The pad has lost its charge. Rub it again, 30 strokes, and go on.'",
+  "content/EM+5/story.md, page 6 'If it doesn't work', row 'The strip sticks to the plate?' (and the same row in experiments/EM+5/contract.json): after 'Pull the plate away gently and empty it.' add 'Then stroke the strip once with a finger, from top to bottom, to empty it too.' In the row 'It swings over without a touch too?' name the strip as a third cause ('or the strip itself is charged') with the same recovery, and extend the symptom to a strip that swings away from the plate."
+ ],
+ "non_blocking": [
+  "content/EM+5/story.md, page 6, first help row: rinsing the finished pad can trap water under the taped sheet and loosen the tape. Say to wipe the sheet with a damp paper towel and dry it, or to let the pad dry fully and check the tape before rubbing.",
+  "content/EM+5/story.md, page 4 step 1: the corners of the 14 cm foil square reach the stem (print_notes.md, Geometry 3). Add 'fold the corners down flat, off the stem'.",
+  "content/EM+5/story.md, page 4 step 3: some toilet paper has three or more layers. 'Pull the layers of the paper apart' would cover every brand.",
+  "content/EM+5/story.md, page 1: 15 mm tape leaves only 1.5 mm to fold under the frame (assembly_checks.json). Recommend a wider tape if the family has it."
+ ],
+ "judged_hash": "df85bda2b626aef3a90d78a3ff9b8940d5374a79799c7c8390162c56413c77c0",
+ "confidence": "med"
+}

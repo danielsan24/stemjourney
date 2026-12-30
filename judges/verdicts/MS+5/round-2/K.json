@@ -1,0 +1,23 @@
+{
+ "judge": "K",
+ "item": "MS+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/pdf-a4/MS+5.pdf pages 1 to 6 (each page rendered), experiments/MS+5/cad/out/preview/gauge.png and weight.png. Read: GUIDANCE.md, spec.md, expected.md, CAD source, parts/features/check_mesh JSON, print_notes.md.",
+  "K5.1 met: p4 steps 3-5 give a visible, number-light result (which of tapes A, B, C is nearest the foot at 45); p6 'You stood nearest to tape B: one string along' states success with a picture. expected.md rates the two wrong tapes 5.6 and 11.2 times the noise ('clear'); 99.9 % of simulated homes nearest B, 99.1 % for a tall child. These are model estimates with assumed noise, not a bench test.",
+  "K5.2 met: no printed-to-printed fit; hole 2.6 mm for 1 to 2 mm string (2.45/2.75 at +/-0.15), knots built up until they cannot slip (p2 step 1). String stands 7 mm clear, so the gauge may lean about 3.5 degrees. Adult test fit on p2 step 2, zero check on p4 step 2 with a tolerance ('touching the 0 line is good enough').",
+  "K5.2 recoveries checked against spec section 6: no zero, string sticking, overshoot past 45 (p4); treetop not found, string not still, no tree or bad weather (p5); nearest A or C, too short, too tall, wall in the way, two heights, crack or slipped knot (p6). Every row starts from a sign the child or grown-up can see and gives an action.",
+  "p2 step 4 covers a measuring string too short for the high tape; 3 m of floor covers tape C at 2 strings with a string of up to 1.2 m (2.4 m). p2 step 5 and p3 limit the tree and state the about 1 m error and the wide-crown error.",
+  "K5.3 met: session 50 min (cap 60 for 9-12), grown-up 20 min before, 5 min clearing up in the spec; about 2.2 h of printing.",
+  "No unstated skill found: the grown-up reads the scale while the child sights; p3 shows where to stand; alternatives for sitting and for a child who cannot hold the gauge are on p4.",
+  "Why not 5: near tape B one step changes the reading a lot. With one string = 0.75 m (nominal), a 20 cm step near B moves the reading by about 7 to 9 degrees, so 'one small step' can jump over the 45 line and the only recovery is to go back behind C, where the same can happen again. The child still ends nearest to B, so the effect is not at risk.",
+  "Conditions that would make it fail: a breeze (about 4 degrees at 5 m/s, model), a hidden real treetop, string over 2 mm. The first two are warned about on the card, the third is excluded in the What-you-need list."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+5/story.md, page 4 step 5: say how small the step is near the line, for example add after 'one small step closer, stop, look again.': 'Close to 45? Move only half a shoe.' This avoids repeated overshoots and restarts behind C."
+ ],
+ "judged_hash": "1827fc683348bb276d7f093d61817594f79f3bf002d9bbd1ca265d83ba32a2c4",
+ "confidence": "med"
+}

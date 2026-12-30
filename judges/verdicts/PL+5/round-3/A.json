@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "PL+5",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "make cad + make cad-check EP=PL+5 rebuilt and re-checked: both parts ok=True, no problems; rotor 162.4 x 162.4 x 56.4 mm, handle 49.97 x 49.98 x 160.99 mm (envelope 170 mm). cad/check_mesh.json is identical to the fresh cad/out/check_mesh.json.",
+  "Own trimesh read of cad/out/rotor and handle, .stl and .3mf: watertight, one body, same size and volume in both formats, lowest point at z = 0.",
+  "Overhang and bridges (A5.3): own face-angle check finds nothing over 45 degrees except the flat 4 mm hub seat (z 41.0), the 4 mm cut cup corners (z 55.2) and the 45.7-degree facets of the nominal 45-degree cone at z 37-41, which is mesh rounding. Bridges 4.0 mm (cap 20). No supports.",
+  "Walls (A5.3): cups 1.212 mm (lower sides) and 1.429 mm (roof) straight through, asserted in pl_plus_5.py assembly_checks(); cad_check p05 1.21, p01 1.20. My ray samples under 1.15 mm (1.4 %) lie at mouth edges and corners, as print_notes 'Mesh checks' says. Handle p05 3.0 mm.",
+  "Fits (A5.2): one joint, the rotor hanging loosely on the nib. All its sizes are named parameters (HOLE_R0, SEAT_R, SEAT_CONE, NECK_R0/R1, NIB_R1, TIP_R). Checked at hole and neck +/-0.15 mm: free lean 10.6 / 11.1 / 11.5 degrees, asserted >= 8. Holding the handle more upright is the adjustment. No bought object enters a bore, so no +0.15 mm bore rule applies; print_notes 'Fits' names the coupon and says why it is not needed.",
+  "Mass and time (A5.3): volume model 61.4 g / 1.87 h, tier light. print_notes and spec section 7 quote a slicer run of 55.7 g / 3.0 h; release/slicer.json (opened only because print_notes cites it) reads 55.7 g / 2.98 h, OrcaSlicer, A1 0.4 nozzle, 0.20mm Standard. Under 72 g / 3.6 h, so no shrink pass is due.",
+  "Printers (Q3): print/compatibility.md records bed and stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; print_notes names the same five profiles. It states openly that A1, P2S and A1 mini were sliced, the other two were not, and nothing has been printed.",
+  "A1 mini (Q4): native fit, rotor margin 8.8 mm per side, handle headroom 19 mm, no brim. The two plates are in cad/out/bed_180mm/ (plate_1 rotor, plate_2 handle; the folder cad/out/a1mini/ of the rubric does not exist under that name); both 3mf plates open and hold the current part volumes, within 180 mm.",
+  "Print orientation and settings recorded in print_notes for both parts, with a remedy if the tall handle comes loose (44 mm foot). Ordinary PLA only: A5.4 (LW-PLA) does not apply.",
+  "Viewed as images: cad/out/preview/rotor.png, cad/out/preview/handle.png."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "print/a1mini.md, last three PL+5 rows of the bought-object table: they still describe the prepared design (skewer bore, skewer socket, ballast-bottle ring). Delete them; the current card has no bought object in a fit.",
+  "cad/print_notes.md 'Printer compatibility': slice the plate with the Prusa CORE One+ and Creality K3 profiles too when they are available."
+ ],
+ "judged_hash": "91e1854ba950963fdccbd9a340bdd82662ae03aa678692717aeee1d07b8d94cf",
+ "confidence": "high"
+}

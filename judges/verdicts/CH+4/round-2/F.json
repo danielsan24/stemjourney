@@ -1,0 +1,126 @@
+{
+ "judge": "F",
+ "item": "CH+4",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images, all six: dist/preview/CH+4/page-1.png, dist/preview/CH+4/page-2.png, dist/preview/CH+4/page-3.png, dist/preview/CH+4/page-4.png, dist/preview/CH+4/page-5.png, dist/preview/CH+4/page-6.png",
+  "page-3.png: 'Stay with the child for the whole session'; stiff peg is a grown-up job; fingers out from between two balls; ball on the floor picked up at once; Stop if a part cracks or a bit snaps off or stays stuck",
+  "page-4.png and page-5.png: the pinch rule and 'the grown-up pushes' are in the box above the steps; page 4 ends with the stop line; page 5 step 8 says and shows pull straight, never sideways; page 5 ends with 15 pieces counted and the box kept from under-3s",
+  "page-6.png: 'A peg snaps. Stop.' with bin and a new peg before the next session",
+  "experiments/CH+4/cad/parts.json and ch_plus_4.py: smallest part 32 mm across, an assertion keeps every part at 30 mm or more; peg halves 2.05 mm thick, link bars 3.2 mm",
+  "experiments/CH+4/cad/print_notes.md: push and pull forces and spring strain are model estimates, not bench-tested; the card tells the grown-up to try every molecule the day before"
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+4/story.md page 5: repeat the page 4 line 'Something cracks, or a bit stays stuck in a hole? Stop. Tell your grown-up. The grown-up puts the broken bits in the bin.' under the steps, since the pulling in step 8 loads the pegs most.",
+  "content/CH+4/story.md page 6, row 'A link will not go in': add 'Stiff? The grown-up pushes it straight down on the table.', as the peg row has it."
+ ],
+ "judged_hash": "b3817c68b824b2cddf6d5b3fda9d6e937aba33ee1a6d2e1e6f13e277f892ff7d",
+ "pages_viewed": [
+  "dist/preview/CH+4/page-1.png",
+  "dist/preview/CH+4/page-2.png",
+  "dist/preview/CH+4/page-3.png",
+  "dist/preview/CH+4/page-4.png",
+  "dist/preview/CH+4/page-5.png",
+  "dist/preview/CH+4/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS",
+   "note": "no flame in any step or in the preparation"
+  },
+  {
+   "item": "F2",
+   "result": "PASS",
+   "note": "no mains use in the experiment; printing is a separate grown-up job on page 2, 'before the day'"
+  },
+  {
+   "item": "F3",
+   "result": "PASS",
+   "note": "no heat source or warm water"
+  },
+  {
+   "item": "F4",
+   "result": "PASS",
+   "note": "no chemicals; page 1 says 'This card uses no chemicals: only paper and the printed pieces'; fizzy water is only mentioned"
+  },
+  {
+   "item": "F5",
+   "result": "PASS",
+   "note": "no laser or light source"
+  },
+  {
+   "item": "F6",
+   "result": "PASS",
+   "note": "no mirror"
+  },
+  {
+   "item": "F7",
+   "result": "PASS",
+   "note": "nothing that can grow"
+  },
+  {
+   "item": "F8",
+   "result": "PASS",
+   "note": "no balloons"
+  },
+  {
+   "item": "F9",
+   "result": "PASS",
+   "note": "page 2: grown-up job, ventilated room, children away from the running printer; ordinary PLA only; strings and first-layer lip cleared by the grown-up by hand before the session"
+  },
+  {
+   "item": "F10",
+   "result": "PASS",
+   "note": "no magnets"
+  },
+  {
+   "item": "F11",
+   "result": "PASS",
+   "note": "no batteries"
+  },
+  {
+   "item": "F12",
+   "result": "PASS",
+   "note": "no pressure"
+  },
+  {
+   "item": "F13",
+   "result": "PASS",
+   "note": "parts.json: every part is 32 mm or longer in one dimension (hydrogen ball 32, peg and link 36). Fragment about 12 mm named in spec section 9; page 3 has a look-over before every session, broken bits in the bin, under-3s line naming snapped ends and whole parts, count of 15 pieces"
+  },
+  {
+   "item": "F14",
+   "result": "PASS",
+   "note": "no blade, scissors or trimming in any step"
+  },
+  {
+   "item": "F15",
+   "result": "PASS",
+   "note": "nothing rotates or is launched; throwing the balls is forbidden on pages 3 and 4"
+  },
+  {
+   "item": "F16",
+   "result": "PASS",
+   "note": "no water used"
+  },
+  {
+   "item": "F17",
+   "result": "PASS",
+   "note": "pages 2-3: hazards, You do / The child does, under-3s note, Stop if, clean-up and disposal are all there"
+  },
+  {
+   "item": "F18",
+   "result": "PASS",
+   "note": "page 3 and page 4: no piece goes in the mouth; no food use"
+  },
+  {
+   "item": "F19",
+   "result": "PASS",
+   "note": "spec, CAD, parts.json, check_mesh.json, print_notes.md and all 6 pages were readable; no bom.md, the need list is in spec section 8 and on page 1"
+  }
+ ]
+}

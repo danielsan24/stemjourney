@@ -1,0 +1,26 @@
+{
+ "judge": "M",
+ "item": "DY+4",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/DY+4/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus enlargements of the upper halves of pages 4, 5 and 6 rendered from dist/pdf-a4/DY+4.pdf.",
+  "M3.2 met. story.md 'Try it' (page 5) and 'Grown-up reads aloud, before more fanning' (page 6) state without a hedge: 'Then the passenger comes down by itself'. The project's own model does not support this. loads() in experiments/DY+4/model.py (cited by spec.md section 3), at nominal values, gives a passenger torque on the drum of 9.5e-5 N m (2.2 g at 4.4 mm) against a rubbing torque of 20.4e-5 N m (31 g wheel and load, mu 0.3, 2.2 mm bore): ratio 0.47. Drawing every assumption over its stated range (20000 draws, my run), the weight beats the rubbing in 0.1 % of homes, and never from rest with the model's own 1.3 stiction factor. Even with mu at only 0.1 to 0.2 it is about 48 % once moving and 18 % from rest. So the likely outcome is that the passenger stays up when fanning stops. expected.md gives no result for the descent.",
+  "Consequence: after step 7 the string is probably still wound at step 8, so the edge-on trial would start with the passenger already at the top. Neither the steps nor 'If it doesn't work' (page 5) says what to do then. With one extra 9-12 card the nominal ratio is only 1.03, so the descent is doubtful there too; from two cards on (1.5 and more) it is likely.",
+  "Not scored as M1.2: the experiment's predicted result (slanted lifts, flat and edge-on hardly) is right, and the friction is assumed, not measured. The descent is over-firm and unlikely rather than proven impossible.",
+  "M5.1, M5.2, M5.3 met: page 6 'Why it works' is mechanistic and true. The flat blade is pushed back only, the slanted blade turns the wind aside and part of the push goes round the circle, the edge-on blade is hardly pushed. No intention is attributed to the wind, and there is no claim that 45 degrees is best.",
+  "Arrows checked: page 6 slanted diagram deflects the air down and pushes the blade up and back, which is correct action and reaction. The slot slant drawn on page 2 gives anticlockwise turning seen from the front, matching the turn arrow in the page 6 answer picture. Wind arrows on page 5 step 6 point from the card to the wheel.",
+  "Main prediction: 'about 6 to 17 seconds' (page 3) matches expected.md (1 of 10 homes 6 s, 9 of 10 homes 17 s) and is labelled 'worked out, not measured'; 'hardly lift it' matches flat 0.2 % and edge-on 0 %. The trial the day before and the 'Nothing lifts' row cover weak fanning. '9-12: two blades usually lift less than four' matches 83.2 %.",
+  "Units and arithmetic: mm, cm, g, h and min are given with units; blade 56 mm = 21 + 14 + 21 mm; 40 cm lift is 14.5 turns at 2.8 cm per turn (8.8 mm effective drum); 33.7 g and 1.87 h are rounded correctly."
+ ],
+ "blocking_fixes": [
+  "content/DY+4/story.md, 'Try it' (page 5), second read-aloud paragraph: replace 'Then the passenger comes down by itself: hands off until the wheel stands still.' with 'Then hands off until the wheel stands still. The passenger may come down by itself. Still up? Turn the wheel back by hand until the string hangs down.' Keep the hands-off rule in full.",
+  "content/DY+4/story.md, 'Grown-up reads aloud, before more fanning' (page 6): make the same replacement of 'Then the passenger comes down by itself: hands off until the wheel stands still.'"
+ ],
+ "non_blocking": [
+  "content/DY+4/story.md, step 8 (page 5): add 'Is the passenger down?' beside 'Is the wheel still?', so the edge-on trial starts from the same place.",
+  "experiments/DY+4/spec.md section 13, first bullet: 'it comes down by itself when the fanning stops' contradicts loads() in model.py; correct it, and add the descent as a result in the model."
+ ],
+ "judged_hash": "fc364510a1bc6828796a438dacee14706c48c7df79a57491aba102c7038db576",
+ "confidence": "med"
+}

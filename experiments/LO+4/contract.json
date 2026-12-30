@@ -1,0 +1,532 @@
+{
+ "item": "LO+4",
+ "title": "The Five-and-One Bead Counter",
+ "station": null,
+ "concept": "Each rod of a bead counter is one place: ones, tens, hundreds. A rod holds at most 9. For ten, swap the ten ones for one bead on the next rod.",
+ "variable": "the number you show on the counter",
+ "explorers_question": "The rod marked 1 is full at 9. How can you show 10?",
+ "answer": {
+  "statement": "Swap ten ones for one ten: clear the rod marked 1 and push one bead to the bar on the rod marked 10.",
+  "tokens": [
+   "(?i)\\bten ones (make|makes|are|for|become|into) (one|a) ten\\b",
+   "(?i)\\bguess c (is|was) right\\b",
+   "(?i)\\bit is c\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bswap(s|ped|ping)?\\b",
+   "(?i)\\bcarr(y|ies|ied|ying)\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "pages 4 and 5 may show 0, 4, 5 and 9 on the counter, and the three guesses side by side as equals; never one guess marked as right, never the counter showing 10 on its own"
+ },
+ "guesses": [
+  {
+   "guess": "A: Push more beads to the bar on the rod marked 1.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)push more beads to the bar on the rod marked 1\\b"
+  },
+  {
+   "guess": "B: Keep the 9, and push up one bead on the rod marked 10.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)keep the 9, and push up one bead on the rod marked 10"
+  },
+  {
+   "guess": "C: Clear the rod marked 1, and push up one bead on the rod marked 10.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)clear the rod marked 1, and push up one bead on the rod marked 10"
+  }
+ ],
+ "parts": [
+  {
+   "id": "frame",
+   "name": "frame",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "rods and bars",
+   "reused_from": null
+  },
+  {
+   "id": "bead_1",
+   "name": "1-bead",
+   "qty": 12,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "both sides of the groove",
+   "reused_from": null
+  },
+  {
+   "id": "bead_5",
+   "name": "5-bead",
+   "qty": 3,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "both sides of the groove",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "hard, flat table",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencil and paper",
+    "why": "9-12: check the sums"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "most_on_one_rod",
+   "what": "largest number one rod can show",
+   "unit": "",
+   "planned": 9,
+   "tolerance": 0,
+   "booklet_regex": "(?i)full at (\\d+)",
+   "page": 5
+  },
+  {
+   "id": "sum_47_38",
+   "what": "47 + 38 on the counter",
+   "unit": "",
+   "planned": 85,
+   "tolerance": 0,
+   "booklet_regex": "47 \\+ 38 = (\\d+)",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "will_not_go_on",
+   "symptom": "a bead will not go on",
+   "recovery": "hold it over the narrow place of the rod, groove down; do not force it",
+   "fix_regex": "(?i)will not go on[\\s\\S]{0,160}over the narrow place"
+  },
+  {
+   "id": "sticks",
+   "symptom": "a bead sticks or scrapes",
+   "recovery": "the grown-up takes it off and peels strings and sharp lips from its groove and the rod",
+   "fix_regex": "(?i)(sticks|scrapes)[\\s\\S]{0,180}peels"
+  },
+  {
+   "id": "slides_away",
+   "symptom": "beads slide by themselves",
+   "recovery": "lay the counter flat on a hard table, not on a lap or a cloth",
+   "fix_regex": "(?i)slide by themselves[\\s\\S]{0,140}flat on a hard table"
+  },
+  {
+   "id": "which_count",
+   "symptom": "you are not sure which beads count",
+   "recovery": "beads pushed to the middle bar count; slide the others away",
+   "fix_regex": "(?i)which beads count[\\s\\S]{0,140}pushed to the middle bar"
+  },
+  {
+   "id": "nineteen",
+   "symptom": "you count 19, not 10",
+   "recovery": "nine beads' worth is still on the rod marked 1: clear that rod",
+   "fix_regex": "(?i)19[\\s\\S]{0,160}clear"
+  },
+  {
+   "id": "thirteen",
+   "symptom": "9 + 3 gives 13, not 12",
+   "recovery": "the swap from 9 to 10 already added 1: add only 2 more",
+   "fix_regex": "(?i)13, not 12[\\s\\S]{0,120}add only 2 more"
+  },
+  {
+   "id": "came_off",
+   "symptom": "a bead came off",
+   "recovery": "it was at the narrow place when the counter was lifted: put it back there, straight down",
+   "fix_regex": "(?i)came off[\\s\\S]{0,160}put it back"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "nothing_to_buy",
+   "page": 1,
+   "text": "Nothing to buy: no rods, no string, no glue.",
+   "regex": "(?i)nothing to buy",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)printing is a grown-up job\\.\\**\\s*print in a ventilated room; children stay away from the running printer",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,120}no supports",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Let the parts cool. A grown-up peels off loose strings and any sharp first-layer lip, above all in the beads' grooves and along the rods. The strings and lips go in the bin straight away.",
+   "regex": "(?i)a grown-up peels off loose strings and any sharp first-layer lip[\\s\\S]{0,80}grooves[\\s\\S]{0,40}strings and lips go in the bin straight away",
+   "why": "K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: set each of the 15 beads over a narrow place of a rod, press it straight down and slide it to both ends. It must run freely. A bead that still sticks after cleaning is printed again.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,200}run freely[\\s\\S]{0,100}printed again",
+   "why": "K, N"
+  },
+  {
+   "id": "one_spot",
+   "page": 2,
+   "text": "Every bead sticks at one spot? Clean the rod there. Still sticking? Print the frame again.",
+   "regex": "(?i)every bead sticks at one spot[\\s\\S]{0,60}clean the rod there[\\s\\S]{0,40}print the frame again",
+   "why": "K"
+  },
+  {
+   "id": "setup",
+   "page": 2,
+   "text": "Set-up: take the beads off again at the narrow places and count them: 12 marked 1 and 3 marked 5. The child builds the counter.",
+   "regex": "(?i)count them: 12 marked 1 and 3 marked 5",
+   "why": "K, F13: no bead gets lost"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)stay with the child for the whole session",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, the cleaning, the test fit, the check before every session. The child does: putting the beads on, showing numbers, guessing, trying.",
+   "regex": "(?i)you do:[\\s\\S]{0,200}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "smallest",
+   "page": 3,
+   "text": "The smallest part is a bead, 32 mm long. Do not make the parts smaller in the slicer. Nothing goes in a mouth.",
+   "regex": "(?i)32 mm long[\\s\\S]{0,40}do not make the parts smaller in the slicer[\\s\\S]{0,20}nothing goes in a mouth",
+   "why": "F13, F18"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the beads, the counter and broken bits out of reach: small children can choke on them.",
+   "regex": "(?i)under 3 in the house: keep the beads, the counter and broken bits out of reach: small children can choke on them",
+   "why": "F13"
+  },
+  {
+   "id": "floor",
+   "page": 3,
+   "text": "Pick up a bead that falls on the floor at once: someone can slip on it, and a small child can find it.",
+   "regex": "(?i)pick up a bead that falls on the floor at once",
+   "why": "F13, slip"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, count the 15 beads and look at the frame, its rods and bars, and the beads' grooves on both sides for cracks.",
+   "regex": "(?i)before every session, count the 15 beads(?=[^.]*frame)(?=[^.]*rods)(?=[^.]*grooves)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the frame, a rod or a bead cracks or shows a sharp edge, or if a bead is missing.",
+   "regex": "(?i)stop if(?=[^.]*frame)(?=[^.]*rod)(?=[^.]*bead)[^.]*sharp edge[^.]*missing",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)broken bits in the bin straight away",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)a new part is printed before the next session, never during it",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect: three rods, five beads on each. A bead slides about 14 mm. One rod shows 0 to 9, the whole counter 0 to 999.",
+   "regex": "(?i)a bead slides about 14 mm[\\s\\S]{0,60}0 to 9[\\s\\S]{0,60}0 to 999",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: count the 15 beads. Leave them on the counter and keep it flat in a box or bag, out of reach of children under 3.",
+   "regex": "(?i)clean up: count the 15 beads[\\s\\S]{0,140}out of reach of children under 3",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Which beads count?\" \"How much is one bead on this rod?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_flat",
+   "page": 4,
+   "text": "Lay the frame flat on a hard table. Have 100, 10 and 1 the right way up for you.",
+   "regex": "(?i)flat on a hard table",
+   "why": "K, step 1"
+  },
+  {
+   "id": "step_narrow",
+   "page": 4,
+   "text": "Hold the bead over the narrow place of the rod, groove down. Press it straight down. Do not force it.",
+   "regex": "(?i)narrow place[\\s\\S]{0,120}straight down[\\s\\S]{0,40}do not force it",
+   "why": "K, steps 2 to 4"
+  },
+  {
+   "id": "one_hand_build",
+   "page": 4,
+   "text": "Hands: one hand holds the frame still. The other presses or slides. A grown-up can hold it too.",
+   "regex": "(?i)hands:\\**\\s*one hand holds the frame still[\\s\\S]{0,60}a grown-up can hold it too",
+   "why": "R"
+  },
+  {
+   "id": "step_mouth",
+   "page": 4,
+   "text": "Nothing goes in a mouth. Pick up a bead that falls on the floor at once.",
+   "regex": "(?i)nothing goes in a mouth[\\s\\S]{0,20}pick up a bead that falls on the floor at once",
+   "why": "F13, before step 2"
+  },
+  {
+   "id": "mouth_p5",
+   "page": 5,
+   "text": "Nothing goes in a mouth. Pick up a bead that falls on the floor at once.",
+   "regex": "(?i)nothing goes in a mouth[\\s\\S]{0,20}pick up a bead that falls on the floor at once",
+   "why": "F13, while the beads are in use"
+  },
+  {
+   "id": "rule_count",
+   "page": 5,
+   "text": "Beads pushed to the middle bar count. Others do not.",
+   "regex": "(?i)pushed to the middle bar count[\\s\\S]{0,60}do not",
+   "why": "K"
+  },
+  {
+   "id": "easier_way_slide",
+   "page": 5,
+   "text": "Tricky? A bead goes crooked? Straighten it and push near the 1. Hold back the other beads with one finger. Or say which bead, and a grown-up slides it.",
+   "regex": "(?i)straighten it and push near the 1[\\s\\S]{0,20}hold back the other beads with one finger[\\s\\S]{0,60}a grown-up slides it",
+   "why": "R"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: A, B or C?",
+   "regex": "(?i)guess first",
+   "why": "G"
+  },
+  {
+   "id": "check_guess",
+   "page": 5,
+   "text": "Make your guess on the counter, then count what it shows. A 1-bead is worth 1 on the rod marked 1 and 10 on the rod marked 10.",
+   "regex": "(?i)count what it shows",
+   "why": "K: the child can check without being told"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? Count the 15 beads. Put the counter away, out of reach of children under 3.",
+   "regex": "(?i)count the 15 beads[\\s\\S]{0,80}out of reach of children under 3",
+   "why": "F13, after the last activity"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "bead": [
+   "slider",
+   "counter bead",
+   "button"
+  ],
+  "rod": [
+   "wire",
+   "column",
+   "stick"
+  ],
+  "middle bar": [
+   "beam",
+   "divider"
+  ],
+  "narrow place": [
+   "gap in the rod",
+   "window",
+   "notch"
+  ],
+  "swap": [
+   "exchange",
+   "trade",
+   "regroup"
+  ],
+  "clear": [
+   "reset",
+   "zero the rod"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)a grown-up peels off loose strings and any sharp first-layer lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "setup",
+   "when": "before the child joins",
+   "regex": "(?i)count them: 12 marked 1 and 3 marked 5"
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)before every session, count the 15 beads"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up: count the 15 beads"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "full",
+   "text": "One rod shows 9 at most.",
+   "true_for": [
+    "every rod"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "swap",
+   "text": "One more makes ten ones. Ten ones make one ten. Swap them. Clear the rod marked 1. Push up one bead on the rod marked 10.",
+   "true_for": [
+    "9 + 1"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "places",
+   "text": "Every rod is worth ten times the rod on its right.",
+   "true_for": [
+    "rods marked 10 and 100"
+   ],
+   "false_for": [
+    "rod marked 1: no rod on its right"
+   ]
+  },
+  {
+   "id": "carry_912",
+   "text": "When you add on paper you do the same: you carry 1 to the next place.",
+   "true_for": [
+    "written addition"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "sum_912",
+   "text": "47 + 38. Ones first: there is no room for 8 more on the rod marked 1. So add one ten and take 2 away from the ones: 10 less 2 is 8. On the rod marked 10 four 1-beads are up already. Push them back and bring the 5-bead to the bar. Then the tens: add the 3 tens.",
+   "true_for": [
+    "47 + 38 = 85, one swap"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [],
+ "model_checks": [
+  {
+   "where": "page 5, guess A",
+   "text": "no bead is left on the rod marked 1",
+   "model_output": "most_on_one_rod = 9; the counter still shows 9",
+   "result": "ok"
+  },
+  {
+   "where": "page 5, guess B",
+   "text": "shows 19",
+   "model_output": "guess_values = 19",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, guess C",
+   "text": "shows 10",
+   "model_output": "guess_values = 10",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "47 + 38 = 85 (one swap); 58 + 67 = 125 (two swaps); 99 + 1 = 100 (two swaps)",
+   "model_output": "counting() in model.py",
+   "result": "ok"
+  },
+  {
+   "where": "page 3, what to expect",
+   "text": "0 to 999, a bead slides about 14 mm",
+   "model_output": "1000 states, each number once; travel 14 mm (14.6 mm with the spare for long beads)",
+   "result": "ok"
+  },
+  {
+   "where": "pages 4 to 6, handling",
+   "text": "beads go on, stay on, stay put, can be told apart",
+   "model_output": "all five conditions hold in 99.5 % of simulated homes (assumed ranges)",
+   "result": "ok"
+  }
+ ]
+}

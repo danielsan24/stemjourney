@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "AC+3",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "A3.3 sets the score. cad/ac_plus_3.py FLOOR_THIN = 0.8; cad/parts.json marks cup_thin load_path true with min_wall_mm 0.8; make cad-check passes it only with --minwall cup_thin=0.8. The caps are 1.6 mm (load-bearing) and 1.2 mm (otherwise), and design/GUIDANCE.md allows thinner walls only for flight skins. cad/print_notes.md 'Wall deviation' gives a good written reason (the floor must shake; 92 % against 78 % of modelled homes; 2.0 mm middle; about 8 / 29 MPa against an assumed 45 MPa), but offers no alternative: no thicker-floor cup is exported, plated or named for a family whose 4-layer floor tears or prints with gaps. Whether a reason with a quantified 1.2 mm comparison already counts as an alternative is arguable; the lower anchor applies when unsure.",
+  "A5.1 met: build123d source, .stl and .3mf for both parts. make cad and make cad-check ran: both watertight, one body, bbox 60 x 60 x 30 and 62.4 x 60 x 30 mm, no overhang islands, no bridges, problems []. My own load of the .stl and .3mf agrees (one body, equal volumes, one closed section at every height).",
+  "Caps met: 44.7 g / 1.39 h in the volume model, 42.4 g / 1.37 h in release/slicer.json (OrcaSlicer, sliced, not printed); light tier, no shrink pass needed (spec section 8).",
+  "A5.2 met: SLOT_W, HOLE_D, DENT_R and DENT_DEEP are named parameters, tabled in print_notes 'Fits' at nominal and +-0.15 mm. String clearance in the slot is +0.35 / +0.50 / +0.65; the knot stays 0.85 mm or more wider than the slot; the largest knot clears the hole by 1.10 mm or more. The adjustable feature is a larger or smaller knot. The Week 1 coupon is referenced, with the reason it has no ladder for a knot.",
+  "Printers: print/compatibility.md records bed and stock PLA profile for all four reference printers and the A1 mini; print_notes names the same profiles. Nothing has been printed, and the notes and spec say so.",
+  "A1 mini: native fit; cad/out/bed_180mm/plate_1.3mf and plates.json hold all three cups on one plate, no brim, detection corner free.",
+  "A5.4 does not apply (no LW-PLA).",
+  "Images viewed: cad/out/preview/cup_thin.png, cad/out/preview/cup_thick.png, cad/out/bed_180mm/plate_1.svg (converted to PNG)."
+ ],
+ "blocking_fixes": [
+  "experiments/AC+3/cad/ac_plus_3.py (FLOOR_THIN, PARTS) + cad/print_notes.md 'Wall deviation' and 'Print quantities per file' + spec.md sections 5 and 6 (Grown-up check, 'Test fit'): offer an alternative to the 0.8 mm floor. Export a spare version of the thin cup with a 1.2 mm floor from the same parameters (for example cup_thin_strong, .stl and .3mf, same keyhole and dent, printed only if needed, not counted in the plate), run it through cad-check without --minwall below 1.2, and add to the notes and the card: if a 0.8 mm floor tears or shows gaps, print two of these instead; the model expects a clear result in 78 % of homes instead of 92 %."
+ ],
+ "non_blocking": [
+  "cad/print_notes.md part table: est. h (each) is 0.37 / 0.50, while cad-check prints 0.47 / 0.60 h per part; say in the table that the per-part start-up time is left out.",
+  "cad/print_notes.md 'Fits', knot in the dent: +0.05 mm nominal is -0.10 mm at -0.15 mm variation. It is harmless with a soft knot, but DENT_R 3.5 would keep it clear over the whole range.",
+  "cad/print_notes.md 'Slicer settings': ask the grown-up to hold a printed thin cup to the light and reprint it if light shows through gaps between the floor lines, since the floor is only four layers."
+ ],
+ "judged_hash": "ce5984c5300b94dcf5e073394ddce402a5818ffb4897742789466a1d4dc70f91",
+ "confidence": "med"
+}

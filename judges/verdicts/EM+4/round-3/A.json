@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "EM+4",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=EM+4 run on these files: lid ok=True, 26.9 g, 0.85 h (0.9 h with the plate), light tier, no problems, 'nothing missing in the spec'. Far below 72 g / 3.6 h, so no shrink pass is needed.",
+  "cad/out/lid.stl and lid.3mf reloaded independently with trimesh: both watertight, one body, 119.93 x 119.96 x 3.2 mm, 27.85 cm3; the 3MF is in millimetres. Inside the 170 mm envelope.",
+  "cad/check_mesh.json: overhang area 0; bridges only over the underside arcs, 1.6 to 1.8 mm span (cap 20). Walls: 2.0 mm lid, 3.2 mm raised square, 1.4 mm over arcs and under LOOK (load_path false, minimum 1.2 mm); p05 1.4 mm. My sections at z 0.1 to 3.1 mm agree; the 0.09 mm minimum is a ray artefact at chamfers and marks.",
+  "Viewed as an image: cad/out/preview/lid.png. Flat disc, raised square up, groove and through slot, LOOK and arrow cut in; the stated orientation needs no support.",
+  "cad/em_plus_4.py: editable build123d source; every joint is a named parameter (SLOT_X/Y, GROOVE_W/D, LID_D, RINGS, WIRE_D, CLIP_W, HOOK_W, POT_D). The bought clip has clearance, not a tight bore: at 0.15 mm worst case 3.65 / 3.85 mm spare in the slot, 1.85 mm in the groove, wire still 0.25 mm proud. The lid covers 80 to 110 mm pots by 5 to 20 mm. assembly_checks() passes.",
+  "cad/print_notes.md 'Fits': adjustable feature for each joint (bend the clip, tape, press the foil); says with a reason that the fit coupon is not needed. No sanding or drilling.",
+  "cad/print_notes.md 'Printer compatibility': stock PLA profile named for all printers and matching print/compatibility.md, where each bed is verified; records OrcaSlicer results for A1, P2S and A1 mini without warnings (25.5 to 25.6 g, 0.79 to 0.84 h) and says plainly that Prusa and Creality were not sliced and nothing was printed. I did not repeat the slicing.",
+  "A1 mini: native fit, 30.02 mm spare on the tightest side, no brim; plate at cad/out/bed_180mm/plate_1.3mf (watertight, one body, starts at 0,0), clear of the reserved corner.",
+  "No LW-PLA: A5.4 and A3.2 do not apply.",
+  "Why 4 and not 5: all applicable 5-criteria are met apart from the small documentation points in non_blocking. Folder names judges/verdicts/EM+4/round-1..3 were seen in a listing; no verdict was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "cad/print_notes.md, 'Printer compatibility' table: bed_220mm/plate_1.3mf is not in cad/out/; add that tools/print_pack.py writes it to dist/print/EM+4/.",
+  "cad/print_notes.md, 'Printer compatibility': slice the plate for the Prusa CORE One+ and Creality K3 profiles too and add both rows, so that all four reference printers have a slicer record.",
+  "cad/print_notes.md, 'Fits': the clip sizes (WIRE_D 0.8 to 1.2, CLIP_W 5 to 10, HOOK_W 3.5 to 8 mm) and POT_D are assumed ranges; say so beside the table (spec.md section 8 already says real clips and bottles were not measured)."
+ ],
+ "judged_hash": "47fc3b942a38f4a4cc30b9e07d0b7c3a44135aaabd74c78d241423009efc3859",
+ "confidence": "high"
+}

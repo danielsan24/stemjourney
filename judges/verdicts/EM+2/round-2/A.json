@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "EM+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=EM+2 both exit 0. cad/out/ holds .stl and .3mf for stand, nut, screw and nut_L. I re-loaded all eight files: watertight, one body, same volumes and sizes in both formats; largest part 112.5 x 70 x 64.4 mm (envelope 170).",
+  "check_mesh output: no overhang area over 45 degrees on any part; my own face-normal check found only flat bridges: stand shelves 16.8 mm at z 24.4/37.2/50.0/62.8 (limit 20) and 1.3 mm dashes in the screw's lid. Thread flanks 42.7 degrees. Walls: p05 1.6 mm on every part, 1.65 mm behind the nut's groove; the small minimum readings (nut 0.39, screw 0.98 mm) are not explained by any nominal wall in em_plus_2.py, whose thinnest is 1.6 mm.",
+  "Weight and time: 69.8 g / 2.1 h (volume model), 66.7 g / 2.28 h in release/slicer.json. Under the 72 g / 3.6 h target, tier light, so no shrink-pass line is needed (spec section 7, print_notes 'Estimates').",
+  "Fits: every joint has a named parameter in cad/em_plus_2.py (CLEAR_R 0.35, CLEAR_AX 0.30, CAP_PLAY 0.35, SLOT_PLAY 0.40, SLOT_OVER 0.60, END_PLAY 0.50) and a row with the -0.15/+0.15 values and an adjustment (tape shim or nut_L) in print_notes 'Fits'. I ran thread_gap over the travel: least radial room 0.28 mm nominal, 0.13 mm on a printer 0.15 mm tight; nut_L 0.37 / 0.22 mm. The thread stays free.",
+  "Two of those values are outside the free class of 0.35 to 0.50 mm: CLEAR_AX 0.30 and SLOT_OVER 0.60. Both reasons are written in print_notes 'Fits' and an alternative exists (nut_L at 0.40 mm; tape above the handle). This keeps A5.3 from being met to the letter; it does not stop the parts from working at +/-0.15 mm.",
+  "No bought object goes into a new printed bore, so the +0.15 mm bore rule does not arise; print_notes names the fit coupon and says it is not needed.",
+  "print_notes 'Printer compatibility' names the stock PLA profile for all five printers; names match print/compatibility.md, which records beds, sources and how each was verified. It states honestly that only A1, P2S and A1 mini profiles were sliced, and that nothing has been printed.",
+  "A1 mini: native fit. cad/out/bed_180mm/plate_1.3mf holds stand, nut and screw within 178.5 x 128 x 64.4 mm, detection corner free, no brim; variants.3mf holds nut_L. Meshes on the plates have the same volumes as the single files.",
+  "Images viewed: cad/out/preview/stand.png, screw.png, nut.png. Broad flat faces on the bed, orientations as in print_notes. No LW-PLA, so A5.4 does not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/EM+2/cad/em_plus_2.py CLEAR_AX (0.30 mm) and SLOT_OVER (0.60 mm), and print_notes.md 'Fits': both sit just outside the free class (0.35 to 0.50 mm). Either bring them to 0.35 and 0.50 mm and re-run the model with the new play, or keep them; the reasons are already recorded.",
+  "experiments/EM+2/cad/print_notes.md 'Printer compatibility': the Prusa CORE One+ and Creality K3 profiles were not sliced for this card; slice the plate with them when those profiles are available and record it."
+ ],
+ "judged_hash": "0abe6887b762ac0f3670b90603be937945853ccbe07ab73fa4069dbe04b41a8b",
+ "confidence": "high"
+}

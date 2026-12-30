@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "MA+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/MA+2/cad/out/preview/stand.png, experiments/MA+2/cad/out/preview/long_arm.png, experiments/MA+2/cad/out/preview/short_arm.png, experiments/MA+2/cad/out/preview/handle.png; dist/preview/MA+2/page-1.png to page-6.png; plus enlarged crops of every picture from dist/pdf-a4/MA+2.pdf, except the three guess pictures, which were viewed on page-5.png.",
+  "Q5.1 met. page-1.png parts picture and list against the four previews: pen stand x1 (foot with two rails, shelf with oblong key, column with V and band groove), long arm x1 (round hole, holes 1 and 2 with their numbers outside, oblong hole), short arm x1 (long foot with thin peg, thick peg), handle x1 (collar, grip, flat side; the thin peg shows on page-2.png). Same silhouettes and proportions; counts match spec.md section 8 and parts.json. Board x1, big gear, small gear and 2 pins of station 2 are shown and counted.",
+  "FAIL, Q3.1: page-3.png, last picture (adult-tail.svg), 'A pin comes out when you squeeze its two split tips'. The end of the tail shows the slit running left to right; its two halves lie above and below the slit in the picture. The two squeeze arrows also point left and right, along the slit, so the drawn squeeze cannot close it. Checked on the CAD: experiments/MC-1/cad/mc_1.py pin() cuts the split so the tines flex only in Y; sections of the pin in its use pose (rz=0, as posed in the figure) at 1.5 to 14 mm from the tip show the 0.8 mm slit along world x and the halves at +y and -y. The view (-38, 160) puts world x nearly horizontal on the page. The arrows are about a quarter turn wrong. The text is right, so an adult can still do it: 3, not lower.",
+  "Q5.3 met. page-4.png steps 1 to 7: gear with pin into hole 45, then T30, tape, paper, handle and pen stand, long arm over grip and key, short arm on top. This order is possible with the real parts: ma_plus_2.py gives 33 mm for the long arm and 37.2 mm for the short arm, and the built assembly_checks report 0 mm3 overlap in all poses. Handle hole at the right of the arrow and hole 1 nearest the handle are correct; no part is mirrored.",
+  "page-5.png steps 8 to 11: marker in the V on the side away from the board, cap at the top, band in the groove, hand only on the handle, stop position with arrow at triangle 45, thick peg to hole 2: all match the CAD.",
+  "page-2.png fit test: thick peg over hole 1, oblong hole over the key, round hole over the grip: right. Table picture: three tape strips at the two near corners and the right-hand edge, as the text says.",
+  "page-3.png pinch picture: ring 1 is on the gear mesh, ring 2 on the crossing of the two arms: right. page-6.png: the small gear's arrow points down after 1 turn and up after 2, right for 45 and 30 teeth.",
+  "Q5.5: design/style/assets.svg has no part symbols of this card; the figures are generated from the CAD solids by make_figs.py, so the proportions follow the CAD."
+ ],
+ "blocking_fixes": [
+  "content/MA+2/illustrations/make_figs.py, adult_tail() (adult-tail.svg, page 3 last picture): make the two squeeze arrows press on the two halves, at right angles to the slit (world +y and -y at the tail tip). Best: turn the view by about 90 degrees so that the slit is seen as an upright gap between a left and a right half, and keep the left and right arrows pointing at those halves. Then regenerate the figure and check on the page image that the slit lies between the two arrow tips."
+ ],
+ "non_blocking": [
+  "page 5, step 11 (step-11.svg): the arrow covers most of the number 2 on the long arm, and the 'hole 2' label hides the short arm's thin peg. Move both so that the number and the peg can be seen.",
+  "page 5, step 9 (step-9.svg): the turning arrow sits below the groove, beside the key of the pen stand. Raise it to the height of the rubber band.",
+  "page 4, step 2 (step-2.svg): the part chips cover the top of the lifted small gear and the tip of its arrow. Lower the gear or move the chips.",
+  "page 4, step 5 (step-5.svg): the 'marker's side' line runs behind the 'pen stand' chip. Route it clear of the chip.",
+  "page 2, table picture (adult-table.svg): the right 'tape' label covers part of the corner strip. Move it to the right."
+ ],
+ "judged_hash": "087c710b7feb99639bcd776db6f43dce06f370b7cd567e0ec6d3a873bf6ee1a9",
+ "pages_viewed": [
+  "dist/preview/MA+2/page-1.png",
+  "dist/preview/MA+2/page-2.png",
+  "dist/preview/MA+2/page-3.png",
+  "dist/preview/MA+2/page-4.png",
+  "dist/preview/MA+2/page-5.png",
+  "dist/preview/MA+2/page-6.png"
+ ],
+ "confidence": "high"
+}

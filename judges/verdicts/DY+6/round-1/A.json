@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "DY+6",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check run here: clip_light, clip_middle, clip_heavy and post are all ok=True, watertight, one body, 0 overhang area, no bridges (cad/check_mesh.json, identical to the fresh cad/out/check_mesh.json). My own mesh read of every .stl and .3mf agrees: one watertight body each, no downward face flatter than 45 degrees above the bed. The parametric source is cad/dy_plus_6.py.",
+  "Viewed as images: cad/out/preview/clip_light.png, clip_middle.png, clip_heavy.png, post.png. The clips lie on a flat side with the finger profile vertical, so the slot needs no bridge; the post lies on its side as a plain extrusion.",
+  "A5.3 caps: largest part 54 x 46 x 36 mm against the 170 mm envelope; volume model 30.9 g / 1.01 h; print_notes.md 'Estimates' records a slicer estimate of 44.9 g / 1.79 h with solid clips. Both are under 72 g / 3.6 h, light tier, no shrink pass needed.",
+  "Walls: WALL 1.6, FINGER_T 1.6, POST_T 1.8 mm by parameter. The measured 1.54 mm on clip_light is within mesh faceting of the 1.6 mm ball wall; 1.26 mm on the post appears only at 1st percentile (p05 is 1.8 mm), consistent with its acute foot corners. The validator reports no problem.",
+  "A5.2 fits: GRIP_GAP 0.35, SLOT 1.2, CARD_T 0.35-0.60, TAPE_T are named parameters; print_notes.md 'Fits' gives -0.15/+0.15 values (0.20/0.50 and 1.05/1.35) and the adjustable feature (strips of tape round the card's front edge). assembly_checks: worst finger strain 0.38 %, grip 0.9-3.1 N nominal, 4.48 N in the tightest case. Thin card in a loose print has 0 N with one strip and 1.34 N with three; this is documented openly with a test fit. No bought object goes into a bore, so the +0.15 mm rule does not apply.",
+  "The Week 1 coupon is named only in spec.md section 4 ('no size from the week 1 coupon'); print_notes.md does not mention it or say why its ladders do not measure this fit. A small gap against A5.2.",
+  "Compatibility: print_notes.md names the stock PLA profile of all five printers, matching print/compatibility.md. It states slicing on the A1, P2S and A1 mini profiles, not on CORE One+ and K3, and that nothing was printed. I took the slicing claim from the notes and did not repeat it.",
+  "A1 mini: native fit; cad/out/bed_180mm/plate_1.3mf holds all four parts within 165.9 x 73.9 x 36 mm, and the detection corner is free.",
+  "A5.4 does not apply: no LW-PLA part.",
+  "Besides the listed inputs I saw the DY+6 lines of print/settings.yaml, which print_notes.md cites for the 100 % infill, and the 'Cards' lines of judges/JUDGES.md. No verdict, judge log or history was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+6/cad/print_notes.md, 'Fits': add one line: 'The Week 1 fit-gauge coupon has no ladder for card; the test fit with tape takes its place.'",
+  "experiments/DY+6/cad/print_notes.md, first table: the middle and heavy clip rows say 100 % infill beside 6.7 g and 8.0 g, and the bold total says 30.9 g / 1.01 h. Put the solid masses (10.0 and 20.5 g) and the slicer total (44.9 g, 1.79 h) in the table, and move the volume-model figures to the note below.",
+  "experiments/DY+6/cad/print_notes.md, 'Print settings': the plate file does not store the 100 % infill, and a stock-infill heavy clip would be about 8 g instead of 20.5 g. Add a check after printing, for example 'on a kitchen scale the clips weigh about 5, 10 and 20 g'.",
+  "experiments/DY+6/cad/dy_plus_6.py, finger(): the 0.35 mm ridge gap starts on the first layer, where a squashed layer can bridge it. A 0.4 mm chamfer on the bed-side edge of the ridges would remove the clean-up now asked for in 'After printing'."
+ ],
+ "judged_hash": "65e7974beb275852cbd7bd63a9ef7be297af75f0ce5dd58d42bb630f4b16df65",
+ "confidence": "high"
+}

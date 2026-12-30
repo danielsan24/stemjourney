@@ -1,0 +1,117 @@
+{
+ "judge": "F",
+ "item": "LO+5",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/LO+5/page-1.png, dist/preview/LO+5/page-2.png, dist/preview/LO+5/page-3.png, dist/preview/LO+5/page-4.png, dist/preview/LO+5/page-5.png, dist/preview/LO+5/page-6.png; also enlarged crops of the step pictures on pages 4 and 5.",
+  "spec.md sections 8-9 and page 1: six printed PLA parts, a pencil, paper and a table; nothing bought. No flame, mains, heat, chemicals, laser, mirror, culture, balloon, magnet, battery, pressure or water (F1-F8, F10-F12, F16).",
+  "cad/parts.json, check_mesh.json: smallest part is the window slide, 22 x 43 x 4 mm; push stick 69 mm, bar 72 mm, U-piece 75.5 mm, tray 152 mm. 'At least 4 cm long' on page 3 is true.",
+  "cad/lo_plus_5.py: peg 6 mm wide, about 2 mm long, on the bar, no load beyond a light push (bending 1.7 MPa at 30 N, assembly_checks.json, model estimate); stick shoulders end 1.6 mm thick. Breakage fragments are covered on page 3 (Stop if; bin straight away; children under 3, 'such as a snapped peg') and in the help box on page 5.",
+  "Page 2: 'Printing is a grown-up job', ventilated room, children away from the running printer; cleaning of strings and sharp first-layer lip is in the grown-up's part before the day, bits in the bin.",
+  "Page 3: pinch points 1 and 2 shown and named, 'Stay with the child for the whole session', You do / The child does, no part in the mouth, clean-up count into a bag out of reach of under-3s.",
+  "Pages 4, 5 and 6: the pinch line stands before the first push (between steps 3 and 4), before the bar tries and again before 'pushing again'. The pictures show fingers behind the stick heads, not in the pinch gap.",
+  "No bom.md exists; the printed and needed lists are on page 1 and in spec.md section 8. Nothing is printed or bench-tested yet; the documents say so, and page 2 asks for a grown-up test fit and eight tries before the day."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/LO+5/story.md, page 5, help row 'A piece sticks?': name the actor and the bin, as on page 2: 'Do not force it. The grown-up lifts it out, picks strings of plastic out of its path and puts them in the bin.' Main cleaning is already adult work before the day, so this is polish."
+ ],
+ "judged_hash": "92ab62d9094e37cf3916f6a2dc864457d894da914e26481b167ae1d8047d01f1",
+ "pages_viewed": [
+  "dist/preview/LO+5/page-1.png",
+  "dist/preview/LO+5/page-2.png",
+  "dist/preview/LO+5/page-3.png",
+  "dist/preview/LO+5/page-4.png",
+  "dist/preview/LO+5/page-5.png",
+  "dist/preview/LO+5/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS",
+   "note": "No electricity in the experiment; printing is on page 2 under \"before the day\"."
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS",
+   "note": "Page 2: grown-up job, ventilated room, children away; plain PLA, no LW-PLA; \"Clean the parts\" and the test fit are in the Grown-up check before the day."
+  },
+  {
+   "item": "F10",
+   "result": "PASS",
+   "note": "No magnets."
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS",
+   "note": "Smallest part 22 x 43 x 4 mm; 6 mm peg on the bar as a breakable fragment is named, binned at once and kept from under-3s."
+  },
+  {
+   "item": "F14",
+   "result": "PASS",
+   "note": "No sharp tool anywhere."
+  },
+  {
+   "item": "F15",
+   "result": "PASS",
+   "note": "Nothing spins or is launched; a fast-pushed bar or slide stays between the tray walls and stops; help row on page 5."
+  },
+  {
+   "item": "F16",
+   "result": "PASS",
+   "note": "No water."
+  },
+  {
+   "item": "F17",
+   "result": "PASS",
+   "note": "Pages 2-3: hazards, adult role, child role, under-3 note, clean-up and disposal all present."
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS",
+   "note": "All items could be checked."
+  }
+ ]
+}

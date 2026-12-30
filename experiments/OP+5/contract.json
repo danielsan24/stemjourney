@@ -1,0 +1,698 @@
+{
+ "item": "OP+5",
+ "title": "The Spinning Picture Drum",
+ "station": null,
+ "concept": "Short looks at drawings that change a little each time, one after another and fast enough, are joined by the brain into one moving picture.",
+ "variable": "where you look: over the rim, or through the slits; the drum, the strip and the speed stay the same",
+ "explorers_question": "Twelve still balls turn in a drum. What will you see through the slits?",
+ "answer": {
+  "statement": "Over the rim the balls run into a smear. Through the slits they stand in a row, sharp, and each one goes up and down on its spot: they bounce.",
+  "tokens": [
+   "(?i)\\bbounc\\w*",
+   "(?i)\\bballs? (goes|go|moves?|jumps?) up and down\\b",
+   "(?i)\\bcome(s)? (alive|to life)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bbrain\\b",
+   "(?i)\\bshort looks?\\b",
+   "(?i)\\bjoins? (them|the drawings|the pictures)\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the strip with its 12 drawings, the build, the eye's place, an arrow for the turning drum. Never what is seen through the slits of the turning drum before page 6"
+ },
+ "guesses": [
+  {
+   "guess": "A grey smear. The drum is too fast to see anything.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)The[\\s*]+drum[\\s*]+is[\\s*]+too[\\s*]+fast[\\s*]+to[\\s*]+see[\\s*]+anything\\."
+  },
+  {
+   "guess": "The balls race round and round, one behind the other.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)The[\\s*]+balls[\\s*]+race[\\s*]+round[\\s*]+and[\\s*]+round"
+  },
+  {
+   "guess": "Every ball hops on its own spot.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)Every[\\s*]+ball[\\s*]+hops[\\s*]+on[\\s*]+its[\\s*]+own[\\s*]+spot\\."
+  }
+ ],
+ "parts": [
+  {
+   "id": "drum",
+   "name": "drum",
+   "qty": 1,
+   "role": "carries the strip; 12 slits in its wall",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "base",
+   "name": "base",
+   "qty": 1,
+   "role": "the pin the drum turns on, and the tab to hold",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [
+  {
+   "id": "base_easy",
+   "name": "easy base",
+   "for": "drum still stiff on the pin after clearing the hole and rubbing the tip with a soft pencil (fit_variants.3mf)",
+   "fix_regex": "(?i)easy[\\s*]+base"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "plain white paper, for the picture strip",
+    "qty": "2 sheets (one for the grown-up's trial), and 1 more for ages 9 to 12"
+   },
+   {
+    "item": "sticky tape",
+    "qty": "1 roll"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, child-safe for ages 9 to 12, grown-up only for ages 6 to 8"
+   },
+   {
+    "item": "marker or coloured pencil, dark",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "soft pencil",
+    "why": "rubbed on the pin's tip it makes the drum turn more easily; also for drawing your own strip"
+   },
+   {
+    "item": "black felt pen that writes on plastic",
+    "why": "only if the drum is printed in a light colour"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "strip_half_with_tab_mm",
+   "what": "length of one half strip with its tab, in cm on the card",
+   "unit": "mm",
+   "planned": 144.0,
+   "tolerance": 0,
+   "booklet_regex": "(?i)14\\.4[\\s*]+cm[\\s*]+long",
+   "page": 2
+  },
+  {
+   "id": "homes_works_pct",
+   "what": "simulated homes in which the result shows clearly",
+   "unit": "%",
+   "planned": 92,
+   "tolerance": 3,
+   "booklet_regex": "(?i)about[\\s*]+9[\\s*]+of[\\s*]+10[\\s*]+simulated[\\s*]+homes",
+   "page": 3
+  },
+  {
+   "id": "pictures_per_turn",
+   "what": "pictures seen in one turn",
+   "unit": "",
+   "planned": 12,
+   "tolerance": 0,
+   "booklet_regex": "(?i)12[\\s*]+pictures",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "You see only a smear.",
+   "recovery": "You look over the rim. Go lower and look through a slit to the far wall. Or the drum turns too fast: let it slow down to one or two turns a second.",
+   "fix_regex": "(?i)look[\\s*]+through[\\s*]+a[\\s*]+slit[\\s*]+to[\\s*]+the[\\s*]+far[\\s*]+wall"
+  },
+  {
+   "symptom": "Over the rim you see no paper strip.",
+   "recovery": "Go higher and look down into the drum, 30 cm away.",
+   "fix_regex": "(?i)Go[\\s*]+higher[\\s*]+and[\\s*]+look[\\s*]+down[\\s*]+into[\\s*]+the[\\s*]+drum"
+  },
+  {
+   "symptom": "You see only part of the balls.",
+   "recovery": "Stop the drum. Find the height where you see a box from bottom to top. Then turn it again.",
+   "fix_regex": "(?i)Find[\\s*]+the[\\s*]+height[\\s*]+where[\\s*]+you[\\s*]+see[\\s*]+a[\\s*]+box[\\s*]+from[\\s*]+bottom[\\s*]+to[\\s*]+top\\."
+  },
+  {
+   "symptom": "It jerks, or the drum stops soon.",
+   "recovery": "Give the rim a small new push every second. The grown-up rubs the pin's tip with a soft pencil.",
+   "fix_regex": "(?i)small[\\s*]+new[\\s*]+push[\\s*]+every[\\s*]+second"
+  },
+  {
+   "symptom": "The pictures are grey and faint.",
+   "recovery": "More light into the drum from above: under the ceiling lamp or next to a window. Next time the grown-up colours its outside black, in a ventilated room.",
+   "fix_regex": "(?i)More[\\s*]+light[\\s*]+into[\\s*]+the[\\s*]+drum[\\s*]+from[\\s*]+above"
+  },
+  {
+   "symptom": "You see everything twice.",
+   "recovery": "Shut one eye, or cover it with your hand.",
+   "fix_regex": "(?i)Shut[\\s*]+one[\\s*]+eye,[\\s*]+or[\\s*]+cover[\\s*]+it[\\s*]+with[\\s*]+your[\\s*]+hand\\."
+  },
+  {
+   "symptom": "The strip climbs or falls in.",
+   "recovery": "Stop the drum. Push the strip down. Slide tab B behind the other end.",
+   "fix_regex": "(?i)Slide[\\s*]+tab[\\s*]+B[\\s*]+behind[\\s*]+the[\\s*]+other[\\s*]+end\\."
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print these two.",
+   "regex": "(?i)No[\\s*]+part[\\s*]+from[\\s*]+another[\\s*]+station[\\s*]+is[\\s*]+needed:[\\s*]+print[\\s*]+these[\\s*]+two\\.",
+   "why": "P"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm,[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer[\\s*]+such[\\s*]+as[\\s*]+the[\\s*]+A1[\\s*]+mini\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.",
+   "why": "K"
+  },
+  {
+   "id": "dark_filament",
+   "page": 2,
+   "text": "Use a dark filament: black, dark blue or dark brown. In a light drum the pictures look grey. Only a light colour? The day before, colour the drum's whole outside black with a felt pen that writes on plastic, and let it dry. That is a grown-up job, in a ventilated room.",
+   "regex": "(?i)Use[\\s*]+a[\\s*]+dark[\\s*]+filament:[\\s*]+black,[\\s*]+dark[\\s*]+blue[\\s*]+or[\\s*]+dark[\\s*]+brown\\.[\\s*]+In[\\s*]+a[\\s*]+light[\\s*]+drum[\\s*]+the[\\s*]+pictures[\\s*]+look[\\s*]+grey\\.[\\s*]+Only[\\s*]+a[\\s*]+light[\\s*]+colour\\?[\\s*]+The[\\s*]+day[\\s*]+before,[\\s*]+colour[\\s*]+the[\\s*]+drum['’]s[\\s*]+whole[\\s*]+outside[\\s*]+black[\\s*]+with[\\s*]+a[\\s*]+felt[\\s*]+pen[\\s*]+that[\\s*]+writes[\\s*]+on[\\s*]+plastic,[\\s*]+and[\\s*]+let[\\s*]+it[\\s*]+dry\\.[\\s*]+That[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job,[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room\\.",
+   "why": "K: 92 % of homes against 62 % in any colour and 29 % in white"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand, above all in the slits, on the pin and in the hole under the drum. Put the bits in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+above[\\s*]+all[\\s*]+in[\\s*]+the[\\s*]+slits,[\\s*]+on[\\s*]+the[\\s*]+pin[\\s*]+and[\\s*]+in[\\s*]+the[\\s*]+hole[\\s*]+under[\\s*]+the[\\s*]+drum\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: hang the empty drum on the base's pin. Hold the tab, push the rim once, briskly. The drum must keep turning by itself for about 3 seconds and must not touch the base. Stops sooner? Clear the hole again and rub the pin's tip all over with a soft pencil. Still stiff? Print the easy base before the next session: it is in fit_variants.3mf, in the same folder. Its pin is 0.3 mm thinner, and a round dent marks its tab. Use it instead of the first base.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+hang[\\s*]+the[\\s*]+empty[\\s*]+drum[\\s*]+on[\\s*]+the[\\s*]+base['’]s[\\s*]+pin\\.[\\s*]+Hold[\\s*]+the[\\s*]+tab,[\\s*]+push[\\s*]+the[\\s*]+rim[\\s*]+once,[\\s*]+briskly\\.[\\s*]+The[\\s*]+drum[\\s*]+must[\\s*]+keep[\\s*]+turning[\\s*]+by[\\s*]+itself[\\s*]+for[\\s*]+about[\\s*]+3[\\s*]+seconds[\\s*]+and[\\s*]+must[\\s*]+not[\\s*]+touch[\\s*]+the[\\s*]+base\\.[\\s*]+Stops[\\s*]+sooner\\?[\\s*]+Clear[\\s*]+the[\\s*]+hole[\\s*]+again[\\s*]+and[\\s*]+rub[\\s*]+the[\\s*]+pin['’]s[\\s*]+tip[\\s*]+all[\\s*]+over[\\s*]+with[\\s*]+a[\\s*]+soft[\\s*]+pencil\\.[\\s*]+Still[\\s*]+stiff\\?[\\s*]+Print[\\s*]+the[\\s*]+easy[\\s*]+base[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session:[\\s*]+it[\\s*]+is[\\s*]+in[\\s*]+fit_variants\\.3mf,[\\s*]+in[\\s*]+the[\\s*]+same[\\s*]+folder\\.[\\s*]+Its[\\s*]+pin[\\s*]+is[\\s*]+0\\.3[\\s*]+mm[\\s*]+thinner,[\\s*]+and[\\s*]+a[\\s*]+round[\\s*]+dent[\\s*]+marks[\\s*]+its[\\s*]+tab\\.[\\s*]+Use[\\s*]+it[\\s*]+instead[\\s*]+of[\\s*]+the[\\s*]+first[\\s*]+base\\.",
+   "why": "K, A"
+  },
+  {
+   "id": "print_strip",
+   "page": 2,
+   "text": "The day before, make two copies of the picture strip: print its page twice at 100 %, not \"fit to page\". Each half must be 14.4 cm long. No paper printer? Trace both halves onto plain white paper, twice. One copy is for your trial. Keep the other one for the child, not coloured and not cut.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+make[\\s*]+two[\\s*]+copies[\\s*]+of[\\s*]+the[\\s*]+picture[\\s*]+strip:[\\s*]+print[\\s*]+its[\\s*]+page[\\s*]+twice[\\s*]+at[\\s*]+100[\\s*]+%,[\\s*]+not[\\s*]+[\"“”]fit[\\s*]+to[\\s*]+page[\"“”]\\.[\\s*]+Each[\\s*]+half[\\s*]+must[\\s*]+be[\\s*]+14\\.4[\\s*]+cm[\\s*]+long\\.[\\s*]+No[\\s*]+paper[\\s*]+printer\\?[\\s*]+Trace[\\s*]+both[\\s*]+halves[\\s*]+onto[\\s*]+plain[\\s*]+white[\\s*]+paper,[\\s*]+twice\\.[\\s*]+One[\\s*]+copy[\\s*]+is[\\s*]+for[\\s*]+your[\\s*]+trial\\.[\\s*]+Keep[\\s*]+the[\\s*]+other[\\s*]+one[\\s*]+for[\\s*]+the[\\s*]+child,[\\s*]+not[\\s*]+coloured[\\s*]+and[\\s*]+not[\\s*]+cut\\.",
+   "why": "K"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "Try it once yourself the day before, with a strip in the drum, in the place and light you will use. Too dark inside? Move under the ceiling lamp or next to a window, so that light falls into the drum from above.",
+   "regex": "(?i)Try[\\s*]+it[\\s*]+once[\\s*]+yourself[\\s*]+the[\\s*]+day[\\s*]+before,[\\s*]+with[\\s*]+a[\\s*]+strip[\\s*]+in[\\s*]+the[\\s*]+drum,[\\s*]+in[\\s*]+the[\\s*]+place[\\s*]+and[\\s*]+light[\\s*]+you[\\s*]+will[\\s*]+use\\.[\\s*]+Too[\\s*]+dark[\\s*]+inside\\?[\\s*]+Move[\\s*]+under[\\s*]+the[\\s*]+ceiling[\\s*]+lamp[\\s*]+or[\\s*]+next[\\s*]+to[\\s*]+a[\\s*]+window,[\\s*]+so[\\s*]+that[\\s*]+light[\\s*]+falls[\\s*]+into[\\s*]+the[\\s*]+drum[\\s*]+from[\\s*]+above\\.",
+   "why": "K: untested design"
+  },
+  {
+   "id": "flicker",
+   "page": 2,
+   "text": "The pictures flicker. Anyone who has ever had a seizure, or who feels unwell from flashing light, must not look through the turning slits: leave this card out. Not sure? Ask your doctor first.",
+   "regex": "(?i)The[\\s*]+pictures[\\s*]+flicker\\.[\\s*]+Anyone[\\s*]+who[\\s*]+has[\\s*]+ever[\\s*]+had[\\s*]+a[\\s*]+seizure,[\\s*]+or[\\s*]+who[\\s*]+feels[\\s*]+unwell[\\s*]+from[\\s*]+flashing[\\s*]+light,[\\s*]+must[\\s*]+not[\\s*]+look[\\s*]+through[\\s*]+the[\\s*]+turning[\\s*]+slits:[\\s*]+leave[\\s*]+this[\\s*]+card[\\s*]+out\\.[\\s*]+Not[\\s*]+sure\\?[\\s*]+Ask[\\s*]+your[\\s*]+doctor[\\s*]+first\\.",
+   "why": "F: light; about 10 to 33 pictures a second"
+  },
+  {
+   "id": "flicker_short",
+   "page": 3,
+   "text": "Look for about 10 seconds, then look away and rest. Use steady room light or daylight: never a torch, a flashing lamp or a dark room.",
+   "regex": "(?i)Look[\\s*]+for[\\s*]+about[\\s*]+10[\\s*]+seconds,[\\s*]+then[\\s*]+look[\\s*]+away[\\s*]+and[\\s*]+rest\\.[\\s*]+Use[\\s*]+steady[\\s*]+room[\\s*]+light[\\s*]+or[\\s*]+daylight:[\\s*]+never[\\s*]+a[\\s*]+torch,[\\s*]+a[\\s*]+flashing[\\s*]+lamp[\\s*]+or[\\s*]+a[\\s*]+dark[\\s*]+room\\.",
+   "why": "F: light"
+  },
+  {
+   "id": "scissors",
+   "page": 3,
+   "text": "Ages 6 to 8: the grown-up cuts out the strip. Ages 9 to 12: child-safe scissors, with the grown-up beside. Put the scissors away before the drum turns.",
+   "regex": "(?i)Ages[\\s*]+6[\\s*]+to[\\s*]+8:[\\s*]+the[\\s*]+grown-up[\\s*]+cuts[\\s*]+out[\\s*]+the[\\s*]+strip\\.[\\s*]+Ages[\\s*]+9[\\s*]+to[\\s*]+12:[\\s*]+child-safe[\\s*]+scissors,[\\s*]+with[\\s*]+the[\\s*]+grown-up[\\s*]+beside\\.[\\s*]+Put[\\s*]+the[\\s*]+scissors[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+drum[\\s*]+turns\\.",
+   "why": "F: sharp tools"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, the test fit, the trial, holding the tab, turning the drum. The child does: colouring, taping, putting the strip in, finding the right height, guessing, looking. Then swap: the child turns, you look.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+the[\\s*]+printing,[\\s*]+the[\\s*]+test[\\s*]+fit,[\\s*]+the[\\s*]+trial,[\\s*]+holding[\\s*]+the[\\s*]+tab,[\\s*]+turning[\\s*]+the[\\s*]+drum\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+colouring,[\\s*]+taping,[\\s*]+putting[\\s*]+the[\\s*]+strip[\\s*]+in,[\\s*]+finding[\\s*]+the[\\s*]+right[\\s*]+height,[\\s*]+guessing,[\\s*]+looking\\.[\\s*]+Then[\\s*]+swap:[\\s*]+the[\\s*]+child[\\s*]+turns,[\\s*]+you[\\s*]+look\\.",
+   "why": "F17"
+  },
+  {
+   "id": "turning",
+   "page": 3,
+   "text": "Push the drum gently, with one finger along the rim: about one or two turns a second, never as fast as you can. Tie long hair back. Keep faces about 30 cm away and fingers out of the slits.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+drum[\\s*]+gently,[\\s*]+with[\\s*]+one[\\s*]+finger[\\s*]+along[\\s*]+the[\\s*]+rim:[\\s*]+about[\\s*]+one[\\s*]+or[\\s*]+two[\\s*]+turns[\\s*]+a[\\s*]+second,[\\s*]+never[\\s*]+as[\\s*]+fast[\\s*]+as[\\s*]+you[\\s*]+can\\.[\\s*]+Tie[\\s*]+long[\\s*]+hair[\\s*]+back\\.[\\s*]+Keep[\\s*]+faces[\\s*]+about[\\s*]+30[\\s*]+cm[\\s*]+away[\\s*]+and[\\s*]+fingers[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+slits\\.",
+   "why": "F15: turning part"
+  },
+  {
+   "id": "strip_only",
+   "page": 3,
+   "text": "Only the paper strip goes into the drum: nothing else, because it could fly out.",
+   "regex": "(?i)Only[\\s*]+the[\\s*]+paper[\\s*]+strip[\\s*]+goes[\\s*]+into[\\s*]+the[\\s*]+drum:[\\s*]+nothing[\\s*]+else,[\\s*]+because[\\s*]+it[\\s*]+could[\\s*]+fly[\\s*]+out\\.",
+   "why": "F15"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the drum's wall between the slits, its rim, and the base's pin.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+drum['’]s[\\s*]+wall[\\s*]+between[\\s*]+the[\\s*]+slits,[\\s*]+its[\\s*]+rim,[\\s*]+and[\\s*]+the[\\s*]+base['’]s[\\s*]+pin\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the drum or its rim cracks, the pin cracks or bends, the drum rubs or jumps off the pin, or the strip climbs out. Stop at once if anyone feels dizzy, sick or strange, or gets a headache or sore eyes: look away and rest, and do not start again that day.",
+   "regex": "(?i)Stop if(?=[^.]*drum)(?=[^.]*rim)(?=[^.]*pin)(?=[^.]*strip)[^.]*\\.\\s*Stop at once if(?=[^.]*dizzy)(?=[^.]*headache)[^.]*do not start again that day\\.",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the drum, the base, the tape, paper scraps and broken bits out of reach: small bits can choke.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+drum,[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+tape,[\\s*]+paper[\\s*]+scraps[\\s*]+and[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach:[\\s*]+small[\\s*]+bits[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (estimate, nobody has built it yet): the first look, over the rim, is a disappointment. That is planned. Through the slits something quite different shows, in about 9 of 10 simulated homes, when somebody keeps the drum turning.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(estimate,[\\s*]+nobody[\\s*]+has[\\s*]+built[\\s*]+it[\\s*]+yet\\):[\\s*]+the[\\s*]+first[\\s*]+look,[\\s*]+over[\\s*]+the[\\s*]+rim,[\\s*]+is[\\s*]+a[\\s*]+disappointment\\.[\\s*]+That[\\s*]+is[\\s*]+planned\\.[\\s*]+Through[\\s*]+the[\\s*]+slits[\\s*]+something[\\s*]+quite[\\s*]+different[\\s*]+shows,[\\s*]+in[\\s*]+about[\\s*]+9[\\s*]+of[\\s*]+10[\\s*]+simulated[\\s*]+homes,[\\s*]+when[\\s*]+somebody[\\s*]+keeps[\\s*]+the[\\s*]+drum[\\s*]+turning\\.",
+   "why": "K, N: no answer before the last page"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: recycle the paper scraps. Leave the strip in the drum and keep the drum and the base in a closed box, out of reach of children under 3.",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+recycle[\\s*]+the[\\s*]+paper[\\s*]+scraps\\.[\\s*]+Leave[\\s*]+the[\\s*]+strip[\\s*]+in[\\s*]+the[\\s*]+drum[\\s*]+and[\\s*]+keep[\\s*]+the[\\s*]+drum[\\s*]+and[\\s*]+the[\\s*]+base[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F, N"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What do you see over the rim?\" \"What changes when you look through a slit?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_dark",
+   "page": 4,
+   "text": "Colour every ball in the same dark colour. Leave the paper round it white.",
+   "regex": "(?i)Colour[\\s*]+every[\\s*]+ball[\\s*]+in[\\s*]+the[\\s*]+same[\\s*]+dark[\\s*]+colour\\.[\\s*]+Leave[\\s*]+the[\\s*]+paper[\\s*]+round[\\s*]+it[\\s*]+white\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_scissors",
+   "page": 4,
+   "text": "Ages 6 to 8: the grown-up cuts out the strip. Ages 9 to 12: child-safe scissors, with the grown-up beside. Put the scissors away before the drum turns.",
+   "regex": "(?i)Ages[\\s*]+6[\\s*]+to[\\s*]+8:[\\s*]+the[\\s*]+grown-up[\\s*]+cuts[\\s*]+out[\\s*]+the[\\s*]+strip\\.[\\s*]+Ages[\\s*]+9[\\s*]+to[\\s*]+12:[\\s*]+child-safe[\\s*]+scissors,[\\s*]+with[\\s*]+the[\\s*]+grown-up[\\s*]+beside\\.[\\s*]+Put[\\s*]+the[\\s*]+scissors[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+drum[\\s*]+turns\\.",
+   "why": "F, at the cutting step"
+  },
+  {
+   "id": "step_join",
+   "page": 4,
+   "text": "Slide tab A behind the first box of the half with tab B. The boxes touch. Tape them together at the back.",
+   "regex": "(?i)Slide[\\s*]+tab[\\s*]+A[\\s*]+behind[\\s*]+the[\\s*]+first[\\s*]+box[\\s*]+of[\\s*]+the[\\s*]+half[\\s*]+with[\\s*]+tab[\\s*]+B\\.[\\s*]+The[\\s*]+boxes[\\s*]+touch\\.[\\s*]+Tape[\\s*]+them[\\s*]+together[\\s*]+at[\\s*]+the[\\s*]+back\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_curl",
+   "page": 4,
+   "text": "Curl the strip, pictures inwards, and stand it on the drum's floor, under the slits. Slide tab B behind the strip's other end and press the strip against the wall all round.",
+   "regex": "(?i)Curl[\\s*]+the[\\s*]+strip,[\\s*]+pictures[\\s*]+inwards,[\\s*]+and[\\s*]+stand[\\s*]+it[\\s*]+on[\\s*]+the[\\s*]+drum['’]s[\\s*]+floor,[\\s*]+under[\\s*]+the[\\s*]+slits\\.[\\s*]+Slide[\\s*]+tab[\\s*]+B[\\s*]+behind[\\s*]+the[\\s*]+strip['’]s[\\s*]+other[\\s*]+end[\\s*]+and[\\s*]+press[\\s*]+the[\\s*]+strip[\\s*]+against[\\s*]+the[\\s*]+wall[\\s*]+all[\\s*]+round\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_height",
+   "page": 5,
+   "text": "The drum stands still. Shut or cover one eye. Go about 30 cm away. Your eye is about 10 cm above the rim. Look down through a near slit to the far wall. Move your head up or down. Stop when you see a box from bottom to top. Stay there.",
+   "regex": "(?i)The[\\s*]+drum[\\s*]+stands[\\s*]+still\\.[\\s*]+Shut[\\s*]+or[\\s*]+cover[\\s*]+one[\\s*]+eye\\.[\\s*]+Go[\\s*]+about[\\s*]+30[\\s*]+cm[\\s*]+away\\.[\\s*]+Your[\\s*]+eye[\\s*]+is[\\s*]+about[\\s*]+10[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+rim\\.[\\s*]+Look[\\s*]+down[\\s*]+through[\\s*]+a[\\s*]+near[\\s*]+slit[\\s*]+to[\\s*]+the[\\s*]+far[\\s*]+wall\\.[\\s*]+Move[\\s*]+your[\\s*]+head[\\s*]+up[\\s*]+or[\\s*]+down\\.[\\s*]+Stop[\\s*]+when[\\s*]+you[\\s*]+see[\\s*]+a[\\s*]+box[\\s*]+from[\\s*]+bottom[\\s*]+to[\\s*]+top\\.[\\s*]+Stay[\\s*]+there\\.",
+   "why": "K: 92 % of homes against 68 % without this step"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: what will the balls do? The drum turns. You look through the slits.",
+   "regex": "(?i)Guess[\\s*]+first:[\\s*]+what[\\s*]+will[\\s*]+the[\\s*]+balls[\\s*]+do\\?[\\s*]+The[\\s*]+drum[\\s*]+turns\\.[\\s*]+You[\\s*]+look[\\s*]+through[\\s*]+the[\\s*]+slits\\.",
+   "why": "G"
+  },
+  {
+   "id": "step_flicker",
+   "page": 5,
+   "text": "The pictures flicker. Anyone who has ever had a seizure, or who feels unwell from flashing light, must not look through the turning slits: leave this card out.",
+   "regex": "(?i)The[\\s*]+pictures[\\s*]+flicker\\.[\\s*]+Anyone[\\s*]+who[\\s*]+has[\\s*]+ever[\\s*]+had[\\s*]+a[\\s*]+seizure,[\\s*]+or[\\s*]+who[\\s*]+feels[\\s*]+unwell[\\s*]+from[\\s*]+flashing[\\s*]+light,[\\s*]+must[\\s*]+not[\\s*]+look[\\s*]+through[\\s*]+the[\\s*]+turning[\\s*]+slits:[\\s*]+leave[\\s*]+this[\\s*]+card[\\s*]+out\\.",
+   "why": "F, at the look"
+  },
+  {
+   "id": "step_flicker_short",
+   "page": 5,
+   "text": "Look for about 10 seconds, then look away and rest. Use steady room light or daylight: never a torch, a flashing lamp or a dark room.",
+   "regex": "(?i)Look[\\s*]+for[\\s*]+about[\\s*]+10[\\s*]+seconds,[\\s*]+then[\\s*]+look[\\s*]+away[\\s*]+and[\\s*]+rest\\.[\\s*]+Use[\\s*]+steady[\\s*]+room[\\s*]+light[\\s*]+or[\\s*]+daylight:[\\s*]+never[\\s*]+a[\\s*]+torch,[\\s*]+a[\\s*]+flashing[\\s*]+lamp[\\s*]+or[\\s*]+a[\\s*]+dark[\\s*]+room\\.",
+   "why": "F, at the look"
+  },
+  {
+   "id": "step_stop",
+   "page": 5,
+   "text": "Stop at once if anyone feels dizzy, sick or strange, or gets a headache or sore eyes: look away and rest, and do not start again that day.",
+   "regex": "(?i)Stop[\\s*]+at[\\s*]+once[\\s*]+if[\\s*]+anyone[\\s*]+feels[\\s*]+dizzy,[\\s*]+sick[\\s*]+or[\\s*]+strange,[\\s*]+or[\\s*]+gets[\\s*]+a[\\s*]+headache[\\s*]+or[\\s*]+sore[\\s*]+eyes:[\\s*]+look[\\s*]+away[\\s*]+and[\\s*]+rest,[\\s*]+and[\\s*]+do[\\s*]+not[\\s*]+start[\\s*]+again[\\s*]+that[\\s*]+day\\.",
+   "why": "F, at the look"
+  },
+  {
+   "id": "step_turning",
+   "page": 5,
+   "text": "Push the drum gently, with one finger along the rim. Make about one or two turns a second. Never push as fast as you can. Tie long hair back. Keep faces about 30 cm away and fingers out of the slits.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+drum[\\s*]+gently,[\\s*]+with[\\s*]+one[\\s*]+finger[\\s*]+along[\\s*]+the[\\s*]+rim\\.[\\s*]+Make[\\s*]+about[\\s*]+one[\\s*]+or[\\s*]+two[\\s*]+turns[\\s*]+a[\\s*]+second\\.[\\s*]+Never[\\s*]+push[\\s*]+as[\\s*]+fast[\\s*]+as[\\s*]+you[\\s*]+can\\.[\\s*]+Tie[\\s*]+long[\\s*]+hair[\\s*]+back\\.[\\s*]+Keep[\\s*]+faces[\\s*]+about[\\s*]+30[\\s*]+cm[\\s*]+away[\\s*]+and[\\s*]+fingers[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+slits\\.",
+   "why": "F15, at the turning step"
+  },
+  {
+   "id": "step_keep_going",
+   "page": 5,
+   "text": "The grown-up holds the tab flat on the table and gives the rim a new push about every second, from the side, so that the hand is not in the way.",
+   "regex": "(?i)The[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+tab[\\s*]+flat[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+gives[\\s*]+the[\\s*]+rim[\\s*]+a[\\s*]+new[\\s*]+push[\\s*]+about[\\s*]+every[\\s*]+second,[\\s*]+from[\\s*]+the[\\s*]+side,[\\s*]+so[\\s*]+that[\\s*]+the[\\s*]+hand[\\s*]+is[\\s*]+not[\\s*]+in[\\s*]+the[\\s*]+way\\.",
+   "why": "K: 92 % of homes against 70 % with one push"
+  },
+  {
+   "id": "easier_height",
+   "page": 5,
+   "text": "Hard to get your eyes so low? Sit or kneel, or the grown-up puts the base on a wide, firm pile of books, away from the table's edge, and holds the tab all the time.",
+   "regex": "(?i)Hard[\\s*]+to[\\s*]+get[\\s*]+your[\\s*]+eyes[\\s*]+so[\\s*]+low\\?[\\s*]+Sit[\\s*]+or[\\s*]+kneel,[\\s*]+or[\\s*]+the[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+base[\\s*]+on[\\s*]+a[\\s*]+wide,[\\s*]+firm[\\s*]+pile[\\s*]+of[\\s*]+books,[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+table['’]s[\\s*]+edge,[\\s*]+and[\\s*]+holds[\\s*]+the[\\s*]+tab[\\s*]+all[\\s*]+the[\\s*]+time\\.",
+   "why": "R"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "row_flicker",
+   "page": 6,
+   "text": "Look for about 10 seconds, then look away and rest. Stop at once if anyone feels dizzy, sick or strange, or gets a headache or sore eyes: look away and rest, and do not start again that day.",
+   "regex": "(?i)Look[\\s*]+for[\\s*]+about[\\s*]+10[\\s*]+seconds,[\\s*]+then[\\s*]+look[\\s*]+away[\\s*]+and[\\s*]+rest\\.[\\s*]+Stop[\\s*]+at[\\s*]+once[\\s*]+if[\\s*]+anyone[\\s*]+feels[\\s*]+dizzy,[\\s*]+sick[\\s*]+or[\\s*]+strange,[\\s*]+or[\\s*]+gets[\\s*]+a[\\s*]+headache[\\s*]+or[\\s*]+sore[\\s*]+eyes:[\\s*]+look[\\s*]+away[\\s*]+and[\\s*]+rest,[\\s*]+and[\\s*]+do[\\s*]+not[\\s*]+start[\\s*]+again[\\s*]+that[\\s*]+day\\.",
+   "why": "F: page 6 sends the family to look again"
+  },
+  {
+   "id": "step_cut",
+   "page": 4,
+   "text": "Ages 6 to 8: the grown-up cuts out both halves. Ages 9 to 12: you cut, with the grown-up beside. Tabs A and B stay on.",
+   "regex": "(?i)Ages[\\s*]+6[\\s*]+to[\\s*]+8:[\\s*]+the[\\s*]+grown-up[\\s*]+cuts[\\s*]+out[\\s*]+both[\\s*]+halves\\.[\\s*]+Ages[\\s*]+9[\\s*]+to[\\s*]+12:[\\s*]+you[\\s*]+cut,[\\s*]+with[\\s*]+the[\\s*]+grown-up[\\s*]+beside\\.[\\s*]+Tabs[\\s*]+A[\\s*]+and[\\s*]+B[\\s*]+stay[\\s*]+on\\.",
+   "why": "F, in the step itself"
+  },
+  {
+   "id": "stop_before_lift",
+   "page": 4,
+   "text": "Stop the drum. Lift it off.",
+   "regex": "(?i)Stop[\\s*]+the[\\s*]+drum\\.[\\s*]+Lift[\\s*]+it[\\s*]+off\\.",
+   "why": "F"
+  },
+  {
+   "id": "step_rim_height",
+   "page": 5,
+   "text": "Go higher than in step 6: about 20 cm above the rim. Look over the rim at the paper strip.",
+   "regex": "(?i)Go[\\s*]+higher[\\s*]+than[\\s*]+in[\\s*]+step[\\s*]+6:[\\s*]+about[\\s*]+20[\\s*]+cm[\\s*]+above[\\s*]+the[\\s*]+rim\\.[\\s*]+Look[\\s*]+over[\\s*]+the[\\s*]+rim[\\s*]+at[\\s*]+the[\\s*]+paper[\\s*]+strip\\.",
+   "why": "K, M, Q round 1: the paper is hidden from the step 6 height"
+  },
+  {
+   "id": "step_cover_eye",
+   "page": 5,
+   "text": "Shut or cover one eye.",
+   "regex": "(?i)Shut[\\s*]+or[\\s*]+cover[\\s*]+one[\\s*]+eye\\.",
+   "why": "K, R round 1"
+  },
+  {
+   "id": "row_too_fast",
+   "page": 6,
+   "text": "Or the drum turns too fast: let it slow down to one or two turns a second.",
+   "regex": "(?i)Or[\\s*]+the[\\s*]+drum[\\s*]+turns[\\s*]+too[\\s*]+fast:[\\s*]+let[\\s*]+it[\\s*]+slow[\\s*]+down[\\s*]+to[\\s*]+one[\\s*]+or[\\s*]+two[\\s*]+turns[\\s*]+a[\\s*]+second\\.",
+   "why": "K round 1"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "slits": [
+   "windows",
+   "gaps",
+   "slots"
+  ],
+  "strip": [
+   "ribbon",
+   "film"
+  ],
+  "rim": [
+   "lip of the drum"
+  ],
+  "tab": [
+   "handle"
+  ],
+  "box": [
+   "frame"
+  ],
+  "ball": [
+   "dot",
+   "oval"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+above[\\s*]+all[\\s*]+in[\\s*]+the[\\s*]+slits,[\\s*]+on[\\s*]+the[\\s*]+pin[\\s*]+and[\\s*]+in[\\s*]+the[\\s*]+hole[\\s*]+under[\\s*]+the[\\s*]+drum\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+hang[\\s*]+the[\\s*]+empty[\\s*]+drum[\\s*]+on[\\s*]+the[\\s*]+base['’]s[\\s*]+pin\\.[\\s*]+Hold[\\s*]+the[\\s*]+tab,[\\s*]+push[\\s*]+the[\\s*]+rim[\\s*]+once,[\\s*]+briskly\\.[\\s*]+The[\\s*]+drum[\\s*]+must[\\s*]+keep[\\s*]+turning[\\s*]+by[\\s*]+itself[\\s*]+for[\\s*]+about[\\s*]+3[\\s*]+seconds[\\s*]+and[\\s*]+must[\\s*]+not[\\s*]+touch[\\s*]+the[\\s*]+base\\.[\\s*]+Stops[\\s*]+sooner\\?[\\s*]+Clear[\\s*]+the[\\s*]+hole[\\s*]+again[\\s*]+and[\\s*]+rub[\\s*]+the[\\s*]+pin['’]s[\\s*]+tip[\\s*]+all[\\s*]+over[\\s*]+with[\\s*]+a[\\s*]+soft[\\s*]+pencil\\.[\\s*]+Still[\\s*]+stiff\\?[\\s*]+Print[\\s*]+the[\\s*]+easy[\\s*]+base[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session:[\\s*]+it[\\s*]+is[\\s*]+in[\\s*]+fit_variants\\.3mf,[\\s*]+in[\\s*]+the[\\s*]+same[\\s*]+folder\\.[\\s*]+Its[\\s*]+pin[\\s*]+is[\\s*]+0\\.3[\\s*]+mm[\\s*]+thinner,[\\s*]+and[\\s*]+a[\\s*]+round[\\s*]+dent[\\s*]+marks[\\s*]+its[\\s*]+tab\\.[\\s*]+Use[\\s*]+it[\\s*]+instead[\\s*]+of[\\s*]+the[\\s*]+first[\\s*]+base\\."
+  },
+  {
+   "id": "dark_filament",
+   "when": "before printing, or the day before",
+   "regex": "(?i)Use[\\s*]+a[\\s*]+dark[\\s*]+filament:[\\s*]+black,[\\s*]+dark[\\s*]+blue[\\s*]+or[\\s*]+dark[\\s*]+brown\\.[\\s*]+In[\\s*]+a[\\s*]+light[\\s*]+drum[\\s*]+the[\\s*]+pictures[\\s*]+look[\\s*]+grey\\.[\\s*]+Only[\\s*]+a[\\s*]+light[\\s*]+colour\\?[\\s*]+The[\\s*]+day[\\s*]+before,[\\s*]+colour[\\s*]+the[\\s*]+drum['’]s[\\s*]+whole[\\s*]+outside[\\s*]+black[\\s*]+with[\\s*]+a[\\s*]+felt[\\s*]+pen[\\s*]+that[\\s*]+writes[\\s*]+on[\\s*]+plastic,[\\s*]+and[\\s*]+let[\\s*]+it[\\s*]+dry\\.[\\s*]+That[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job,[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room\\."
+  },
+  {
+   "id": "print_strip",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+make[\\s*]+two[\\s*]+copies[\\s*]+of[\\s*]+the[\\s*]+picture[\\s*]+strip:[\\s*]+print[\\s*]+its[\\s*]+page[\\s*]+twice[\\s*]+at[\\s*]+100[\\s*]+%,[\\s*]+not[\\s*]+[\"“”]fit[\\s*]+to[\\s*]+page[\"“”]\\.[\\s*]+Each[\\s*]+half[\\s*]+must[\\s*]+be[\\s*]+14\\.4[\\s*]+cm[\\s*]+long\\.[\\s*]+No[\\s*]+paper[\\s*]+printer\\?[\\s*]+Trace[\\s*]+both[\\s*]+halves[\\s*]+onto[\\s*]+plain[\\s*]+white[\\s*]+paper,[\\s*]+twice\\.[\\s*]+One[\\s*]+copy[\\s*]+is[\\s*]+for[\\s*]+your[\\s*]+trial\\.[\\s*]+Keep[\\s*]+the[\\s*]+other[\\s*]+one[\\s*]+for[\\s*]+the[\\s*]+child,[\\s*]+not[\\s*]+coloured[\\s*]+and[\\s*]+not[\\s*]+cut\\."
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)Try[\\s*]+it[\\s*]+once[\\s*]+yourself[\\s*]+the[\\s*]+day[\\s*]+before,[\\s*]+with[\\s*]+a[\\s*]+strip[\\s*]+in[\\s*]+the[\\s*]+drum,[\\s*]+in[\\s*]+the[\\s*]+place[\\s*]+and[\\s*]+light[\\s*]+you[\\s*]+will[\\s*]+use\\.[\\s*]+Too[\\s*]+dark[\\s*]+inside\\?[\\s*]+Move[\\s*]+under[\\s*]+the[\\s*]+ceiling[\\s*]+lamp[\\s*]+or[\\s*]+next[\\s*]+to[\\s*]+a[\\s*]+window,[\\s*]+so[\\s*]+that[\\s*]+light[\\s*]+falls[\\s*]+into[\\s*]+the[\\s*]+drum[\\s*]+from[\\s*]+above\\."
+  },
+  {
+   "id": "flicker",
+   "when": "before the child joins",
+   "regex": "(?i)The[\\s*]+pictures[\\s*]+flicker\\.[\\s*]+Anyone[\\s*]+who[\\s*]+has[\\s*]+ever[\\s*]+had[\\s*]+a[\\s*]+seizure,[\\s*]+or[\\s*]+who[\\s*]+feels[\\s*]+unwell[\\s*]+from[\\s*]+flashing[\\s*]+light,[\\s*]+must[\\s*]+not[\\s*]+look[\\s*]+through[\\s*]+the[\\s*]+turning[\\s*]+slits:[\\s*]+leave[\\s*]+this[\\s*]+card[\\s*]+out\\.[\\s*]+Not[\\s*]+sure\\?[\\s*]+Ask[\\s*]+your[\\s*]+doctor[\\s*]+first\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "after the session",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+recycle[\\s*]+the[\\s*]+paper[\\s*]+scraps\\.[\\s*]+Leave[\\s*]+the[\\s*]+strip[\\s*]+in[\\s*]+the[\\s*]+drum[\\s*]+and[\\s*]+keep[\\s*]+the[\\s*]+drum[\\s*]+and[\\s*]+the[\\s*]+base[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "slit",
+   "text": "A slit gives you a very short look, so each drawing looks sharp. The next slit shows the next drawing, a little higher or lower.",
+   "true_for": [
+    "looking through the slits, drum turning"
+   ],
+   "false_for": [
+    "looking over the rim"
+   ]
+  },
+  {
+   "id": "brain",
+   "text": "Your brain joins drawings that come quickly one after another into one moving ball.",
+   "true_for": [
+    "about 8 or more pictures a second"
+   ],
+   "false_for": [
+    "drum turning slowly"
+   ]
+  },
+  {
+   "id": "rim",
+   "text": "Over the rim there is no short look. The drawings slide past without a break and run into each other.",
+   "true_for": [
+    "looking over the rim, drum turning"
+   ],
+   "false_for": [
+    "drum still"
+   ]
+  },
+  {
+   "id": "still_spot",
+   "text": "There are as many slits as drawings, 12 and 12. So the next ball always turns up in the same spot.",
+   "true_for": [
+    "12 slits and 12 boxes"
+   ],
+   "false_for": [
+    "a strip with 11 or 13 boxes"
+   ]
+  },
+  {
+   "id": "narrow",
+   "text": "The balls are drawn wide on purpose. Slit and drawing move opposite ways, so everything looks a little over half as wide.",
+   "true_for": [
+    "looking through the slits, drum turning"
+   ],
+   "false_for": [
+    "drum still"
+   ]
+  },
+  {
+   "id": "rate_912",
+   "text": "One turn shows 12 pictures. One turn a second is 12 pictures a second.",
+   "true_for": [
+    "always"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 5, finding the height",
+   "part": "drum",
+   "load_off_by": "nothing loaded; the drum hangs still on the pin",
+   "hands_away": "none",
+   "hands": {
+    "grown-up": 1,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 5, turning and looking",
+   "part": "drum",
+   "load_off_by": "a finger on the rim stops the drum",
+   "hands_away": "child's fingers stay out of the slits; the grown-up's fingers stay behind the ridge on the tab",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "about 9 of 10 simulated homes",
+   "model_output": "homes_works_pct = 92",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 filament",
+   "text": "in a light drum the pictures look grey",
+   "model_output": "any colour 62 %, white 29 %, white coloured black 91 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 test fit",
+   "text": "turns by itself for about 3 seconds after one brisk push",
+   "model_output": "brisk_push_until_still_s_5_50_95 = [2.9, 5.9, 14.8]; 93 % of homes reach 3 s",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 height",
+   "text": "30 cm away, about 10 cm above the rim",
+   "model_output": "eye_above_rim_mm = [74, 99, 124] at 300 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 keep going",
+   "text": "a new push about every second",
+   "model_output": "92 % of homes against 70 % with one push",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 speed",
+   "text": "one or two turns a second",
+   "model_output": "12 to 24 pictures a second; simulated pushes give [9.5, 19.0, 32.6]",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 rim",
+   "text": "over the rim the drawings run into each other",
+   "model_output": "smear_over_the_top_mm_5_50_95 = [7.0, 18.5, 42.2] against a 23 mm box; through a slit 3.9 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 narrow",
+   "text": "a little over half as wide",
+   "model_output": "looks_narrower_share = 0.57",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 row",
+   "text": "several balls side by side",
+   "model_output": "balls_side_by_side = 6.1 (three or four well seen in the middle is a fair picture)",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 step 7",
+   "text": "about 20 cm above the rim, 30 cm away, the paper strip is in view",
+   "model_output": "sight line over the near rim meets the far wall 10.4 mm above the drum's underside at 200 mm (25.0 mm at 150, 40.0 mm at 99); the strip stands from 1.6 to 25.6 mm",
+   "result": "ok"
+  }
+ ]
+}

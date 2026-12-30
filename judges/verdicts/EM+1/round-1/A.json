@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "EM+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run by this judge: experiments/EM+1/cad/out/stand.stl and stand.3mf are built; stand ok=True, no problems; 102.0 x 122.33 x 46.0 mm (envelope 170). A separate trimesh load of the STL, the 3MF and the 180 mm plate gives watertight, 1 body and the same volume (57.19 cm3) for all three.",
+  "cad/out/check_mesh.json: no overhang islands; 3.1 mm2 of overhang area, which my own face check places only at the crown of the small string hole. One bridge of 19.9 mm at z 11.4 mm (cap 20 mm), the back of the scale face; print_notes.md 'Mesh checks' and 'Needs a human' both name it.",
+  "cad/em_plus_1.py: walls COL_T, STOP_T, FLOOR_T 2.0, ROOF_T 1.6, BASE_T and FOOT_T 2.4, SCALE_WALL 1.8, 1.8 mm left behind the 0.8 mm marks: all at or over 1.6 mm. The checker's low wall values (p05 1.41) are explained in print_notes.md as loops of the cut numbers on solid plastic.",
+  "Print weight: 58.0 g and 1.78 h by the volume model, 58.7 g and 1.8 h by the slicer according to print_notes.md; tier light, under the 72 g / 3.6 h target, so no shrink pass is due.",
+  "Fits: PLAY 0.40, OVER 0.60, RIDGE and HOLE_D are named parameters; the wand sizes come from the EM-1 source. assembly_checks() ran in the build and asserts the real wand fits with 0.15 mm offsets and slides in over the ridge. The print_notes.md 'Fits' table gives nominal and -0.15/+0.15 values, and tape as the shim for a loose drawer. OVER at 0.60 is called 'free' but the free class ends at +0.50, and three of the four rows have 'none needed' as adjustable feature. The joint is a gravity-held drawer, so neither harms use.",
+  "Printers: print_notes.md names a stock PLA profile for A1, P2S, A1 mini, CORE One+ and K3; every name and bed matches print/compatibility.md. It states slicing for A1, P2S and A1 mini and says openly that the Prusa and Creality profiles were not sliced. I did not re-run the slicer; release/slicer.json is not among my inputs.",
+  "A1 mini: native fit, 28.8 mm margin at the tightest side; cad/out/bed_180mm/plate_1.3mf and plates.json exist (tools/a1mini.py uses this folder name for new episodes); no brim, version native, scale 1.0.",
+  "Image viewed: experiments/EM+1/cad/out/preview/stand.png. The stand lies on its back with the open front up; walls rise straight from the bed, the scale and its numbers face up. Agrees with the orientation in print_notes.md.",
+  "No LW-PLA part, so A5.4 and A3.2 do not apply. The fit coupon is referenced with the reason it is not needed (no press, clip or bought bore)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/EM+1/cad/em_plus_1.py, parameter OVER, and cad/print_notes.md 'Fits' row 3: set OVER = 0.5 to stay in the free class (+0.35/+0.50), or change the row's class from 'free' to 'loose'.",
+  "experiments/EM+1/cad/print_notes.md 'Fits' rows 1 and 2: replace 'none needed' with the same shim as row 3 (a strip of tape on the stop or the shoulder block if the wand rattles), so each wand fit has an adjustable feature.",
+  "experiments/EM+1/cad/em_plus_1.py, SCALE_L / SCALE_R: the 19.9 mm bridge is only 0.1 mm under the cap; a post about 1 mm narrower, or side walls (SCALE_WALL) 0.5 mm thicker, would give margin on the face that carries the scale."
+ ],
+ "judged_hash": "f68980e04058f6ca84f4378cefaf7efec9891b0f96a4fd31871ce415bf0d23ab",
+ "confidence": "high"
+}

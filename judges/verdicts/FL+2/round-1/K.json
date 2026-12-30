@@ -1,0 +1,24 @@
+{"judge": "K", "item": "FL+2", "round": 1, "score": 3,
+ "evidence": [
+  "Images viewed: dist/preview/FL+2/page-1.png to page-6.png (rendered from dist/pdf-a4/FL+2.pdf) and experiments/FL+2/cad/out/preview/frame.png, slider.png.",
+  "K5.1 met: p5 steps 8-9 and p6 'What did you see?' define success as something the child sees: the push opens the jaws, the pull closes them on the ball, hand syringe at about line 5. expected.md rates the pull 'clear' (claw plunger goes back 3.7 ml, 13 times the reading error). Model estimate only; nothing has been made or bench-run (spec.md section 11).",
+  "Robust to most variation: fl_plus_2.py takes barrels 15.96 to 17.20 mm, wings up to 3.0 mm and thumb rests up to 4.0 mm in loose slots, and the rubber band takes up the rest. expected.md: 99.7 % of simulated homes work, still 97 % with 3 ml of air in the line. Two test fits and a dry plunger check on p2 catch a stiff rail, a wrong syringe body and a stiff seal before the session.",
+  "K5.2 not met, K3.1 reached on one point: the pull works only if the tube is airtight on both syringe tips. spec.md section 11 and print_notes.md 'Needs a human' both list a tight tube on a pull as unconfirmed, and model.py's inputs and assumptions contain no tip size or loose-join case, so the 99.7 % does not cover it. The booklet names the tube (4 mm inside) but no tip type or size (p1), and neither the test fits nor 'The day before' on p2 tries the tube on the tips.",
+  "The recovery for that failure is incomplete: p5 'Bubbles run into the tube when you pull?' only says cut 1 cm off and push on again. That helps a stretched or badly seated end, not a tip too thin for the tube. If it is still loose, the family has no next step and learns this mid-session.",
+  "p5 air row: 'Fill the tube and the claw syringe again under water' leaves out the hand syringe and gives no step number. The tube holds 6.3 ml (oracle.json tube_holds_ml), so a hand syringe left at line 6 cannot flush it; it must go back to line 10 as in step 2.",
+  "Other failures have a visible symptom and a usable recovery on p6: jaws not wide enough, slider does not move, ball slips out, hard to push or pull, jaws stay shut.",
+  "Skills: joining under water, winding the band and holding the claw are given to the grown-up and pictured (p4 steps 3, 4 and 6, p5 step 7). No rehearsal is needed.",
+  "K5.3 met: 50 min session (spec.md section 5: 5+15+5+15+10, clean-up included) is under the 60 min cap for 9-12, plus 10 min the day before."
+ ],
+ "blocking_fixes": [
+  "content/FL+2/story.md, p2 'The day before (10 min)', in or after 'Try both dry syringes the day before': add a tube test, e.g. 'Push one end of the dry tube onto each syringe's tip in turn, as far as it goes, and tug gently. It must stay on. Does it slip off? Use another make of syringe.' Take the tube off again afterwards.",
+  "content/FL+2/story.md, p5 'If it doesn't work', row 'Bubbles run into the tube when you pull?' (and its failure row in experiments/FL+2/contract.json): add the next step after the 1 cm cut, e.g. 'Still bubbles? The tip is too thin for this tube: stop, and use another make of syringe next time.'",
+  "content/FL+2/story.md, p5 'If it doesn't work', row 'You pull, the plunger springs back, and the claw hardly moves?' (and its failure row in experiments/FL+2/contract.json): replace 'Fill the tube and the claw syringe again under water.' with 'Take the claw syringe out of the frame and do steps 2 to 7 again.', so that the hand syringe is refilled to line 10 and can flush the whole tube."
+ ],
+ "non_blocking": [
+  "p5 step 7: say 'numbers facing up'. The slots accept the syringe turned either way, and the 'go further' task on p6 needs the claw syringe's lines to be readable.",
+  "p6 row 'The slider does not move?': only one cause is given. Add 'Is the rail clear? Slide it to and fro with the syringe out.'",
+  "p1 'Needed': give a usable size for the rubber band; the band must go over the barrel and under both posts, and only 'a rubber band' is named."
+ ],
+ "judged_hash": "e0c912ccb1636d0d6ee77cb68ef81ecfcebc8b0de49338272d5c905001e7ce99",
+ "confidence": "med"}

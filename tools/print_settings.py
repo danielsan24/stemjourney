@@ -69,6 +69,11 @@ def off_plates(ep):
     return list((load().get(ep) or {}).get("off_plates") or [])
 
 
+def variant_set(ep):
+    """what to do with the fit_variants files when they are one whole set to print, or None (a choice of tighter and looser versions)"""
+    return (load().get(ep) or {}).get("variant_set")
+
+
 def numbers(texts):
     """the numbers of a text, without part names such as M8 or cap_1, decimal comma or point alike"""
     t = re.sub(r"\bM8\b|\w*_\w*", " ", " ".join(texts))
@@ -109,6 +114,8 @@ def check():
             bad.append(f"{ep}: no such episode")
         for l in LANGS:
             v = d.get(l)
+            if v is None and l != "en" and "+" in ep:
+                continue          # an activity card is in English only, and so is its read-me (HUMAN_DIRECTIVES 33)
             if not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v):
                 bad.append(f"{ep}: no text for {l}")
             elif len(v) != len(d["en"]) or numbers(v) != numbers(d["en"]):

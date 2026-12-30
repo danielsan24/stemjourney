@@ -1,0 +1,785 @@
+{
+ "item": "DY+6",
+ "title": "The Card-Plate Glider",
+ "station": null,
+ "concept": "A flat card glides only when it balances at the right place. A little weight on its nose moves the balance point: too far back and the nose tips up, too far forward and it dives.",
+ "variable": "the weight of the clip on the nose",
+ "explorers_question": "Which clip makes the glider fly farthest: light, middle or heavy?",
+ "answer": {
+  "statement": "The middle clip. With it the glider balances where the air can hold its nose steady, so it glides. The light clip lets the nose tip up: the glider slows down and flutters. The heavy clip pulls the nose down: it dives.",
+  "tokens": [
+   "(?i)\\bmiddle clip (flies|flew|goes|went|glides|wins|won)\\b",
+   "(?i)\\bmiddle clip[^.]{0,30}\\bfarthest\\b",
+   "(?i)\\b(flutters?|fluttered)\\b",
+   "(?i)\\bdiv(es|ed|ing)\\b",
+   "(?i)\\btoo (light|heavy)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bbalance point\\b",
+   "(?i)\\bnose (tips|goes|points) (up|down)\\b",
+   "(?i)\\bair pushes\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the glider with any one clip, a launch with a level arrow, blank paper slips; never three slips at their distances, never a flight path that dives, flutters or glides"
+ },
+ "guesses": [
+  {
+   "guess": "The light clip: light things float.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)light clip[:,. *\"“”]+light things float"
+  },
+  {
+   "guess": "The middle clip: not too much, not too little.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)middle clip[:,. *\"“”]+not too much, not too little"
+  },
+  {
+   "guess": "The heavy clip: heavy things fly far when you throw them.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)heavy clip[:,. *\"“”]+heavy things fly far"
+  }
+ ],
+ "parts": [
+  {
+   "id": "clip_light",
+   "name": "light clip",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "round nose and both fingers",
+   "reused_from": null
+  },
+  {
+   "id": "clip_middle",
+   "name": "middle clip",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "round nose and both fingers",
+   "reused_from": null
+  },
+  {
+   "id": "clip_heavy",
+   "name": "heavy clip",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "round nose and both fingers",
+   "reused_from": null
+  },
+  {
+   "id": "post",
+   "name": "post",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "legs and top edge",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "cereal box",
+    "qty": "1 big one, 0.35 to 0.6 mm thick card, with a flat front of at least 26 × 17 cm; the strip comes from the back"
+   },
+   {
+    "item": "tape",
+    "qty": "about 50 cm"
+   },
+   {
+    "item": "ruler",
+    "qty": "1, 30 cm"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "paper",
+    "qty": "9 slips as big as a hand"
+   },
+   {
+    "item": "empty ballpoint pen",
+    "qty": "1, to score the folds"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, grown-up only"
+   },
+   {
+    "item": "free floor",
+    "qty": "6 m × 2 m, no wind"
+   }
+  ],
+  "nice": [
+   {
+    "item": "markers",
+    "why": "to decorate the glider"
+   },
+   {
+    "item": "heavy books",
+    "why": "to press the card flat"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "middle_near_m",
+   "what": "middle clip, shortest usual flight (1 of 10 simulated homes is below)",
+   "unit": "m",
+   "planned": 2,
+   "tolerance": 0,
+   "booklet_regex": "(?i)middle clip[^.]{0,60}?(\\d+) to \\d+ m\\b",
+   "page": 6
+  },
+  {
+   "id": "middle_far_m",
+   "what": "middle clip, longest usual flight (1 of 10 is above)",
+   "unit": "m",
+   "planned": 4,
+   "tolerance": 0,
+   "booklet_regex": "(?i)middle clip[^.]{0,60}?\\d+ to (\\d+) m\\b",
+   "page": 6
+  },
+  {
+   "id": "shorter_m",
+   "what": "how much shorter the light and the heavy clip fly, middle home",
+   "unit": "m",
+   "planned": 1,
+   "tolerance": 0,
+   "booklet_regex": "(?i)about (\\d+) m shorter",
+   "page": 6
+  },
+  {
+   "id": "lane_m",
+   "what": "free lane",
+   "unit": "m",
+   "planned": 6,
+   "tolerance": 0,
+   "booklet_regex": "(?i)lane (\\d+) m long",
+   "page": 3
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "clip_loose",
+   "symptom": "a clip slides off or sits loose",
+   "recovery": "one more strip of tape on top of the first, round the front edge",
+   "fix_regex": "(?i)(slides off|loose)[\\s\\S]{0,140}strip of tape"
+  },
+  {
+   "id": "turns",
+   "symptom": "it always turns to one side",
+   "recovery": "both sides straight up; press the card flat under books; the centre line in the notch",
+   "fix_regex": "(?i)turns to one side[\\s\\S]{0,160}sides straight up"
+  },
+  {
+   "id": "all_flutter",
+   "symptom": "it flutters down with every clip",
+   "recovery": "push a little harder, level, not upwards; check that each clip is pushed on until the card stops",
+   "fix_regex": "(?i)with every clip[\\s\\S]{0,160}not upwards"
+  },
+  {
+   "id": "all_same",
+   "symptom": "all three land at the same place",
+   "recovery": "push a little harder and from shoulder height; look at how it comes down; three more flights each",
+   "fix_regex": "(?i)land at the same place[\\s\\S]{0,160}shoulder height"
+  },
+  {
+   "id": "light_wins",
+   "symptom": "the light clip flies farthest",
+   "recovery": "the card is thin: check the balance again, or take thicker card",
+   "fix_regex": "(?i)light clip flies farthest[\\s\\S]{0,120}thicker card"
+  },
+  {
+   "id": "heavy_wins",
+   "symptom": "the heavy clip flies farthest",
+   "recovery": "flatten the back edge: it must not bend up; or take thinner card; clips not printed at 100 % infill: print them again before the next session",
+   "fix_regex": "(?i)heavy clip flies farthest[\\s\\S]{0,120}back edge[\\s\\S]{0,160}100 % infill"
+  },
+  {
+   "id": "no_balance",
+   "symptom": "it will not balance on the post",
+   "recovery": "turn it upside down, with the sides hanging down; hold your breath; slide it a little at a time",
+   "fix_regex": "(?i)not balance[\\s\\S]{0,120}upside down"
+  },
+  {
+   "id": "bent",
+   "symptom": "the card is bent or soft after a crash",
+   "recovery": "press it flat, or cut a new one from the same box",
+   "fix_regex": "(?i)bent or soft[\\s\\S]{0,120}new one"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from station 19 is needed: print these four.",
+   "regex": "(?i)No[\\s*]+part[\\s*]+from[\\s*]+station[\\s*]+19[\\s*]+is[\\s*]+needed:[\\s*]+print[\\s*]+these[\\s*]+four\\.",
+   "why": "P: families without DY-1"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. Set the three clips to 100 % infill: their weight makes the experiment work.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm,[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer[\\s*]+such[\\s*]+as[\\s*]+the[\\s*]+A1[\\s*]+mini\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Set[\\s*]+the[\\s*]+three[\\s*]+clips[\\s*]+to[\\s*]+100[\\s*]+%[\\s*]+infill:[\\s*]+their[\\s*]+weight[\\s*]+makes[\\s*]+the[\\s*]+experiment[\\s*]+work\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings and any sharp first-layer lip, above all on the noses, between the fingers of the clips and round the holes.",
+   "regex": "(?i)Peel[\\s*]+off[\\s*]+loose[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip,[\\s*]+above[\\s*]+all[\\s*]+on[\\s*]+the[\\s*]+noses,[\\s*]+between[\\s*]+the[\\s*]+fingers[\\s*]+of[\\s*]+the[\\s*]+clips[\\s*]+and[\\s*]+round[\\s*]+the[\\s*]+holes\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "weigh_clips",
+   "page": 2,
+   "text": "Weigh the clips: about 5, 10 and 20 g. No scale? Lay the middle of a ruler on the post. Heavy clip on one end, the other two on the other end: the heavy clip must go down. Too light? It was not printed at 100 % infill: print the three clips again.",
+   "regex": "(?i)Weigh[\\s*]+the[\\s*]+clips:[\\s*]+about[\\s*]+5,[\\s*]+10[\\s*]+and[\\s*]+20[\\s*]+g\\.[\\s*]+No[\\s*]+scale\\?[\\s*]+Lay[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+a[\\s*]+ruler[\\s*]+on[\\s*]+the[\\s*]+post\\.[\\s*]+Heavy[\\s*]+clip[\\s*]+on[\\s*]+one[\\s*]+end,[\\s*]+the[\\s*]+other[\\s*]+two[\\s*]+on[\\s*]+the[\\s*]+other[\\s*]+end:[\\s*]+the[\\s*]+heavy[\\s*]+clip[\\s*]+must[\\s*]+go[\\s*]+down\\.[\\s*]+Too[\\s*]+light\\?[\\s*]+It[\\s*]+was[\\s*]+not[\\s*]+printed[\\s*]+at[\\s*]+100[\\s*]+%[\\s*]+infill:[\\s*]+print[\\s*]+the[\\s*]+three[\\s*]+clips[\\s*]+again\\.",
+   "why": "K: clips not at 100 % infill turn the result round"
+  },
+  {
+   "id": "choose_card",
+   "page": 2,
+   "text": "Take the big flat front or back of a cereal box, with no fold in it.",
+   "regex": "(?i)Take[\\s*]+the[\\s*]+big[\\s*]+flat[\\s*]+front[\\s*]+or[\\s*]+back[\\s*]+of[\\s*]+a[\\s*]+cereal[\\s*]+box,[\\s*]+with[\\s*]+no[\\s*]+fold[\\s*]+in[\\s*]+it\\.",
+   "why": "K"
+  },
+  {
+   "id": "cut_card",
+   "page": 2,
+   "text": "Cut one piece 26 cm wide and 17 cm long, and one strip 10 cm by 7 cm. Only the grown-up cuts; put the scissors away before the child joins.",
+   "regex": "(?i)Cut[\\s*]+one[\\s*]+piece[\\s*]+26[\\s*]+cm[\\s*]+wide[\\s*]+and[\\s*]+17[\\s*]+cm[\\s*]+long,[\\s*]+and[\\s*]+one[\\s*]+strip[\\s*]+10[\\s*]+cm[\\s*]+by[\\s*]+7[\\s*]+cm\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+cuts;[\\s*]+put[\\s*]+the[\\s*]+scissors[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+joins\\.",
+   "why": "F14, K"
+  },
+  {
+   "id": "draw_card",
+   "page": 2,
+   "text": "On the big piece draw a centre line from front to back, and a fold line 3 cm in from each short side. Cut off both front corners: from the front end of the fold line to a point on the side 10 cm back. On the strip draw a line along the middle and one 1.5 cm in from each long edge.",
+   "regex": "(?i)On[\\s*]+the[\\s*]+big[\\s*]+piece[\\s*]+draw[\\s*]+a[\\s*]+centre[\\s*]+line[\\s*]+from[\\s*]+front[\\s*]+to[\\s*]+back,[\\s*]+and[\\s*]+a[\\s*]+fold[\\s*]+line[\\s*]+3[\\s*]+cm[\\s*]+in[\\s*]+from[\\s*]+each[\\s*]+short[\\s*]+side\\.[\\s*]+Cut[\\s*]+off[\\s*]+both[\\s*]+front[\\s*]+corners:[\\s*]+from[\\s*]+the[\\s*]+front[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+fold[\\s*]+line[\\s*]+to[\\s*]+a[\\s*]+point[\\s*]+on[\\s*]+the[\\s*]+side[\\s*]+10[\\s*]+cm[\\s*]+back\\.[\\s*]+On[\\s*]+the[\\s*]+strip[\\s*]+draw[\\s*]+a[\\s*]+line[\\s*]+along[\\s*]+the[\\s*]+middle[\\s*]+and[\\s*]+one[\\s*]+1\\.5[\\s*]+cm[\\s*]+in[\\s*]+from[\\s*]+each[\\s*]+long[\\s*]+edge\\.",
+   "why": "K"
+  },
+  {
+   "id": "round_corners",
+   "page": 2,
+   "text": "Round off every corner of the card, so that nothing on the glider is pointed.",
+   "regex": "(?i)Round[\\s*]+off[\\s*]+every[\\s*]+corner[\\s*]+of[\\s*]+the[\\s*]+card,[\\s*]+so[\\s*]+that[\\s*]+nothing[\\s*]+on[\\s*]+the[\\s*]+glider[\\s*]+is[\\s*]+pointed\\.",
+   "why": "F15: designed out"
+  },
+  {
+   "id": "score",
+   "page": 3,
+   "text": "Run an empty ballpoint pen along the fold lines with a ruler, so that they fold straight. Then press the card flat under heavy books overnight.",
+   "regex": "(?i)Run[\\s*]+an[\\s*]+empty[\\s*]+ballpoint[\\s*]+pen[\\s*]+along[\\s*]+the[\\s*]+fold[\\s*]+lines[\\s*]+with[\\s*]+a[\\s*]+ruler,[\\s*]+so[\\s*]+that[\\s*]+they[\\s*]+fold[\\s*]+straight\\.[\\s*]+Then[\\s*]+press[\\s*]+the[\\s*]+card[\\s*]+flat[\\s*]+under[\\s*]+heavy[\\s*]+books[\\s*]+overnight\\.",
+   "why": "K: a bent card steers itself"
+  },
+  {
+   "id": "nose_tape",
+   "page": 2,
+   "text": "Fold one strip of tape round the middle of the front edge, half above and half below.",
+   "regex": "(?i)Fold[\\s*]+one[\\s*]+strip[\\s*]+of[\\s*]+tape[\\s*]+round[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+front[\\s*]+edge,[\\s*]+half[\\s*]+above[\\s*]+and[\\s*]+half[\\s*]+below\\.",
+   "why": "K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: slide each clip on at the centre line until the card stops, then point the card's front edge at the floor and shake it gently. The clip stays on, and comes off with a pull. Loose? Add a strip of tape on top of the first. Too tight? Take the tape off.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+slide[\\s*]+each[\\s*]+clip[\\s*]+on[\\s*]+at[\\s*]+the[\\s*]+centre[\\s*]+line[\\s*]+until[\\s*]+the[\\s*]+card[\\s*]+stops,[\\s*]+then[\\s*]+point[\\s*]+the[\\s*]+card['’]s[\\s*]+front[\\s*]+edge[\\s*]+at[\\s*]+the[\\s*]+floor[\\s*]+and[\\s*]+shake[\\s*]+it[\\s*]+gently\\.[\\s*]+The[\\s*]+clip[\\s*]+stays[\\s*]+on,[\\s*]+and[\\s*]+comes[\\s*]+off[\\s*]+with[\\s*]+a[\\s*]+pull\\.[\\s*]+Loose\\?[\\s*]+Add[\\s*]+a[\\s*]+strip[\\s*]+of[\\s*]+tape[\\s*]+on[\\s*]+top[\\s*]+of[\\s*]+the[\\s*]+first\\.[\\s*]+Too[\\s*]+tight\\?[\\s*]+Take[\\s*]+the[\\s*]+tape[\\s*]+off\\.",
+   "why": "K, N, F: a clip that flies off"
+  },
+  {
+   "id": "balance_check",
+   "page": 2,
+   "text": "Check the card, the day before: put the middle clip on the flat card and lay it across the top edge of the post. It must balance between 4 and 5.5 cm behind the front edge. Nearer the front? The card is too thin: cut another one. Further back? First check that the clips were printed at 100 % infill. If so, the card is too thick: cut another one.",
+   "regex": "(?i)Check[\\s*]+the[\\s*]+card,[\\s*]+the[\\s*]+day[\\s*]+before:[\\s*]+put[\\s*]+the[\\s*]+middle[\\s*]+clip[\\s*]+on[\\s*]+the[\\s*]+flat[\\s*]+card[\\s*]+and[\\s*]+lay[\\s*]+it[\\s*]+across[\\s*]+the[\\s*]+top[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+post\\.[\\s*]+It[\\s*]+must[\\s*]+balance[\\s*]+between[\\s*]+4[\\s*]+and[\\s*]+5\\.5[\\s*]+cm[\\s*]+behind[\\s*]+the[\\s*]+front[\\s*]+edge\\.[\\s*]+Nearer[\\s*]+the[\\s*]+front\\?[\\s*]+The[\\s*]+card[\\s*]+is[\\s*]+too[\\s*]+thin:[\\s*]+cut[\\s*]+another[\\s*]+one\\.[\\s*]+Further[\\s*]+back\\?[\\s*]+First[\\s*]+check[\\s*]+that[\\s*]+the[\\s*]+clips[\\s*]+were[\\s*]+printed[\\s*]+at[\\s*]+100[\\s*]+%[\\s*]+infill\\.[\\s*]+If[\\s*]+so,[\\s*]+the[\\s*]+card[\\s*]+is[\\s*]+too[\\s*]+thick:[\\s*]+cut[\\s*]+another[\\s*]+one\\.",
+   "why": "K: the one check that rules out card that will not work"
+  },
+  {
+   "id": "lane",
+   "page": 3,
+   "text": "Clear a lane 6 m long and 2 m wide, indoors, away from stairs, lamps and glass; close the doors. Outdoors only when no leaf moves, away from roads, cycle paths and water.",
+   "regex": "(?i)Clear[\\s*]+a[\\s*]+lane[\\s*]+6[\\s*]+m[\\s*]+long[\\s*]+and[\\s*]+2[\\s*]+m[\\s*]+wide,[\\s*]+indoors,[\\s*]+away[\\s*]+from[\\s*]+stairs,[\\s*]+lamps[\\s*]+and[\\s*]+glass;[\\s*]+close[\\s*]+the[\\s*]+doors\\.[\\s*]+Outdoors[\\s*]+only[\\s*]+when[\\s*]+no[\\s*]+leaf[\\s*]+moves,[\\s*]+away[\\s*]+from[\\s*]+roads,[\\s*]+cycle[\\s*]+paths[\\s*]+and[\\s*]+water\\.",
+   "why": "F15, F: falls, traffic; K"
+  },
+  {
+   "id": "lane_elsewhere",
+   "page": 3,
+   "text": "No room that big at home? Ask to use a school hall, a gym or a community room.",
+   "regex": "(?i)No[\\s*]+room[\\s*]+that[\\s*]+big[\\s*]+at[\\s*]+home\\?[\\s*]+Ask[\\s*]+to[\\s*]+use[\\s*]+a[\\s*]+school[\\s*]+hall,[\\s*]+a[\\s*]+gym[\\s*]+or[\\s*]+a[\\s*]+community[\\s*]+room\\.",
+   "why": "R"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, the cutting, the test fit, the check of the lane, calling \"clear\", looking at the clip after every hard landing. The child does: folding, taping, guessing, changing clips, launching, marking where it lands, balancing.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+the[\\s*]+printing,[\\s*]+the[\\s*]+cutting,[\\s*]+the[\\s*]+test[\\s*]+fit,[\\s*]+the[\\s*]+check[\\s*]+of[\\s*]+the[\\s*]+lane,[\\s*]+calling[\\s*]+[\"“”]clear[\"“”],[\\s*]+looking[\\s*]+at[\\s*]+the[\\s*]+clip[\\s*]+after[\\s*]+every[\\s*]+hard[\\s*]+landing\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+folding,[\\s*]+taping,[\\s*]+guessing,[\\s*]+changing[\\s*]+clips,[\\s*]+launching,[\\s*]+marking[\\s*]+where[\\s*]+it[\\s*]+lands,[\\s*]+balancing\\.",
+   "why": "F17"
+  },
+  {
+   "id": "nobody_in_front",
+   "page": 3,
+   "text": "Everyone stands behind the launcher. Never launch towards a person, an animal or a face.",
+   "regex": "(?i)Everyone[\\s*]+stands[\\s*]+behind[\\s*]+the[\\s*]+launcher\\.[\\s*]+Never[\\s*]+launch[\\s*]+towards[\\s*]+a[\\s*]+person,[\\s*]+an[\\s*]+animal[\\s*]+or[\\s*]+a[\\s*]+face\\.",
+   "why": "F15"
+  },
+  {
+   "id": "clear_call",
+   "page": 3,
+   "text": "Before every launch the grown-up looks down the lane and says \"clear\". Nobody walks into the lane until the glider lies still.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+launch[\\s*]+the[\\s*]+grown-up[\\s*]+looks[\\s*]+down[\\s*]+the[\\s*]+lane[\\s*]+and[\\s*]+says[\\s*]+[\"“”]clear[\"“”]\\.[\\s*]+Nobody[\\s*]+walks[\\s*]+into[\\s*]+the[\\s*]+lane[\\s*]+until[\\s*]+the[\\s*]+glider[\\s*]+lies[\\s*]+still\\.",
+   "why": "F15"
+  },
+  {
+   "id": "gentle",
+   "page": 3,
+   "text": "Push gently and let go, as if you slide it off a table. Never throw it hard.",
+   "regex": "(?i)Push[\\s*]+gently[\\s*]+and[\\s*]+let[\\s*]+go,[\\s*]+as[\\s*]+if[\\s*]+you[\\s*]+slide[\\s*]+it[\\s*]+off[\\s*]+a[\\s*]+table\\.[\\s*]+Never[\\s*]+throw[\\s*]+it[\\s*]+hard\\.",
+   "why": "F15, K"
+  },
+  {
+   "id": "clip_always",
+   "page": 3,
+   "text": "Never launch the glider without a clip: the clip is its blunt, round nose.",
+   "regex": "(?i)Never[\\s*]+launch[\\s*]+the[\\s*]+glider[\\s*]+without[\\s*]+a[\\s*]+clip:[\\s*]+the[\\s*]+clip[\\s*]+is[\\s*]+its[\\s*]+blunt,[\\s*]+round[\\s*]+nose\\.",
+   "why": "F15: bare card edge"
+  },
+  {
+   "id": "clips_not_thrown",
+   "page": 3,
+   "text": "The clips are only for the glider: nobody throws a clip by itself.",
+   "regex": "(?i)The[\\s*]+clips[\\s*]+are[\\s*]+only[\\s*]+for[\\s*]+the[\\s*]+glider:[\\s*]+nobody[\\s*]+throws[\\s*]+a[\\s*]+clip[\\s*]+by[\\s*]+itself\\.",
+   "why": "F15"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the round nose and the fingers of all three clips, the corners of the card and the keel.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+round[\\s*]+nose[\\s*]+and[\\s*]+the[\\s*]+fingers[\\s*]+of[\\s*]+all[\\s*]+three[\\s*]+clips,[\\s*]+the[\\s*]+corners[\\s*]+of[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+the[\\s*]+keel\\.",
+   "why": "F13, F15"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a clip cracks or slips off, a corner of the card gets torn or pointed, the keel comes loose, or someone steps into the lane.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+clip[\\s*]+cracks[\\s*]+or[\\s*]+slips[\\s*]+off,[\\s*]+a[\\s*]+corner[\\s*]+of[\\s*]+the[\\s*]+card[\\s*]+gets[\\s*]+torn[\\s*]+or[\\s*]+pointed,[\\s*]+the[\\s*]+keel[\\s*]+comes[\\s*]+loose,[\\s*]+or[\\s*]+someone[\\s*]+steps[\\s*]+into[\\s*]+the[\\s*]+lane\\.",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the clips, the tape, card scraps and broken bits out of reach: small bits can choke.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+clips,[\\s*]+the[\\s*]+tape,[\\s*]+card[\\s*]+scraps[\\s*]+and[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach:[\\s*]+small[\\s*]+bits[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (estimate): flights of about 1.5 to 4 m. One clip lands about 1 m beyond the other two, and each comes down in its own way. One flight can go wrong: that is why each clip gets three.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(estimate\\):[\\s*]+flights[\\s*]+of[\\s*]+about[\\s*]+1\\.5[\\s*]+to[\\s*]+4[\\s*]+m\\.[\\s*]+One[\\s*]+clip[\\s*]+lands[\\s*]+about[\\s*]+1[\\s*]+m[\\s*]+beyond[\\s*]+the[\\s*]+other[\\s*]+two,[\\s*]+and[\\s*]+each[\\s*]+comes[\\s*]+down[\\s*]+in[\\s*]+its[\\s*]+own[\\s*]+way\\.[\\s*]+One[\\s*]+flight[\\s*]+can[\\s*]+go[\\s*]+wrong:[\\s*]+that[\\s*]+is[\\s*]+why[\\s*]+each[\\s*]+clip[\\s*]+gets[\\s*]+three\\.",
+   "why": "K, N; does not say which clip wins"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: take the paper slips off the floor so that nobody slips on them. Recycle the card scraps. Keep the clips and the post in a closed box, out of reach of children under 3; keep the glider flat on a high shelf.",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+take[\\s*]+the[\\s*]+paper[\\s*]+slips[\\s*]+off[\\s*]+the[\\s*]+floor[\\s*]+so[\\s*]+that[\\s*]+nobody[\\s*]+slips[\\s*]+on[\\s*]+them\\.[\\s*]+Recycle[\\s*]+the[\\s*]+card[\\s*]+scraps\\.[\\s*]+Keep[\\s*]+the[\\s*]+clips[\\s*]+and[\\s*]+the[\\s*]+post[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3;[\\s*]+keep[\\s*]+the[\\s*]+glider[\\s*]+flat[\\s*]+on[\\s*]+a[\\s*]+high[\\s*]+shelf\\.",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What does the nose do first?\" \"Was that push the same as the last one?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_flat_back",
+   "page": 4,
+   "text": "Leave the back edge flat.",
+   "regex": "(?i)Leave[\\s*]+the[\\s*]+back[\\s*]+edge[\\s*]+flat\\.",
+   "why": "K: a bent back edge turns the result round"
+  },
+  {
+   "id": "step_corners",
+   "page": 4,
+   "text": "Is a corner pointed or torn? The grown-up rounds it off first.",
+   "regex": "(?i)Is[\\s*]+a[\\s*]+corner[\\s*]+pointed[\\s*]+or[\\s*]+torn\\?[\\s*]+The[\\s*]+grown-up[\\s*]+rounds[\\s*]+it[\\s*]+off[\\s*]+first\\.",
+   "why": "F15, at the build"
+  },
+  {
+   "id": "step_stop_line",
+   "page": 4,
+   "text": "Push the clip on until the card stops, with the centre line in the notch.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+clip[\\s*]+on[\\s*]+until[\\s*]+the[\\s*]+card[\\s*]+stops,[\\s*]+with[\\s*]+the[\\s*]+centre[\\s*]+line[\\s*]+in[\\s*]+the[\\s*]+notch\\.",
+   "why": "K"
+  },
+  {
+   "id": "easier_clip",
+   "page": 4,
+   "text": "Point and say where. The grown-up folds, tapes, or pushes the clip on and pulls it off.",
+   "regex": "(?i)Point[\\s*]+and[\\s*]+say[\\s*]+where\\.[\\s*]+The[\\s*]+grown-up[\\s*]+folds,[\\s*]+tapes,[\\s*]+or[\\s*]+pushes[\\s*]+the[\\s*]+clip[\\s*]+on[\\s*]+and[\\s*]+pulls[\\s*]+it[\\s*]+off\\.",
+   "why": "R"
+  },
+  {
+   "id": "step_clip_always",
+   "page": 4,
+   "text": "Never launch the glider without a clip: the clip is its blunt, round nose.",
+   "regex": "(?i)Never[\\s*]+launch[\\s*]+the[\\s*]+glider[\\s*]+without[\\s*]+a[\\s*]+clip:[\\s*]+the[\\s*]+clip[\\s*]+is[\\s*]+its[\\s*]+blunt,[\\s*]+round[\\s*]+nose\\.",
+   "why": "F15, at the clip step"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess: with which clip will the glider fly farthest: light, middle or heavy?",
+   "regex": "(?i)Guess:[\\s*]+with[\\s*]+which[\\s*]+clip[\\s*]+will[\\s*]+the[\\s*]+glider[\\s*]+fly[\\s*]+farthest:[\\s*]+light,[\\s*]+middle[\\s*]+or[\\s*]+heavy\\?",
+   "why": "G"
+  },
+  {
+   "id": "step_nobody_in_front",
+   "page": 5,
+   "text": "Everyone stands behind the launcher. Never launch towards a person, an animal or a face.",
+   "regex": "(?i)Everyone[\\s*]+stands[\\s*]+behind[\\s*]+the[\\s*]+launcher\\.[\\s*]+Never[\\s*]+launch[\\s*]+towards[\\s*]+a[\\s*]+person,[\\s*]+an[\\s*]+animal[\\s*]+or[\\s*]+a[\\s*]+face\\.",
+   "why": "F15, at the launch"
+  },
+  {
+   "id": "step_clear_call",
+   "page": 5,
+   "text": "Before every launch the grown-up looks down the lane and says \"clear\". Nobody walks into the lane until the glider lies still.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+launch[\\s*]+the[\\s*]+grown-up[\\s*]+looks[\\s*]+down[\\s*]+the[\\s*]+lane[\\s*]+and[\\s*]+says[\\s*]+[\"“”]clear[\"“”]\\.[\\s*]+Nobody[\\s*]+walks[\\s*]+into[\\s*]+the[\\s*]+lane[\\s*]+until[\\s*]+the[\\s*]+glider[\\s*]+lies[\\s*]+still\\.",
+   "why": "F15, at the launch"
+  },
+  {
+   "id": "step_gentle",
+   "page": 5,
+   "text": "Push gently and let go, as if you slide it off a table. Never throw it hard.",
+   "regex": "(?i)Push[\\s*]+gently[\\s*]+and[\\s*]+let[\\s*]+go,[\\s*]+as[\\s*]+if[\\s*]+you[\\s*]+slide[\\s*]+it[\\s*]+off[\\s*]+a[\\s*]+table\\.[\\s*]+Never[\\s*]+throw[\\s*]+it[\\s*]+hard\\.",
+   "why": "F15, K, at the launch"
+  },
+  {
+   "id": "step_same_push",
+   "page": 5,
+   "text": "The same gentle push every time, from the same line.",
+   "regex": "(?i)The[\\s*]+same[\\s*]+gentle[\\s*]+push[\\s*]+every[\\s*]+time,[\\s*]+from[\\s*]+the[\\s*]+same[\\s*]+line\\.",
+   "why": "K, M: one thing changes"
+  },
+  {
+   "id": "step_first_touch",
+   "page": 5,
+   "text": "Put a slip of paper where the glider first touched the floor, not where it slid to.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+slip[\\s*]+of[\\s*]+paper[\\s*]+where[\\s*]+the[\\s*]+glider[\\s*]+first[\\s*]+touched[\\s*]+the[\\s*]+floor,[\\s*]+not[\\s*]+where[\\s*]+it[\\s*]+slid[\\s*]+to\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_look_clip",
+   "page": 5,
+   "text": "After every hard landing the grown-up looks at the clip: a cracked clip goes in the bin.",
+   "regex": "(?i)After[\\s*]+every[\\s*]+hard[\\s*]+landing[\\s*]+the[\\s*]+grown-up[\\s*]+looks[\\s*]+at[\\s*]+the[\\s*]+clip:[\\s*]+a[\\s*]+cracked[\\s*]+clip[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F13, F15, at the test"
+  },
+  {
+   "id": "step_slips_up",
+   "page": 5,
+   "text": "Pick up the slips before you go on: paper on a floor is slippery.",
+   "regex": "(?i)Pick[\\s*]+up[\\s*]+the[\\s*]+slips[\\s*]+before[\\s*]+you[\\s*]+go[\\s*]+on:[\\s*]+paper[\\s*]+on[\\s*]+a[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F: slips"
+  },
+  {
+   "id": "easier_hold",
+   "page": 5,
+   "text": "Hard to push it level? Sit or kneel, or launch together: the grown-up's hand round yours.",
+   "regex": "(?i)Hard[\\s*]+to[\\s*]+push[\\s*]+it[\\s*]+level\\?[\\s*]+Sit[\\s*]+or[\\s*]+kneel,[\\s*]+or[\\s*]+launch[\\s*]+together:[\\s*]+the[\\s*]+grown-up['’]s[\\s*]+hand[\\s*]+round[\\s*]+yours\\.",
+   "why": "R"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "row_nobody_in_front",
+   "page": 6,
+   "text": "Everyone stands behind the launcher. Never launch towards a person, an animal or a face. Before every launch the grown-up looks down the lane and says \"clear\".",
+   "regex": "(?i)Everyone[\\s*]+stands[\\s*]+behind[\\s*]+the[\\s*]+launcher\\.[\\s*]+Never[\\s*]+launch[\\s*]+towards[\\s*]+a[\\s*]+person,[\\s*]+an[\\s*]+animal[\\s*]+or[\\s*]+a[\\s*]+face\\.[\\s*]+Before[\\s*]+every[\\s*]+launch[\\s*]+the[\\s*]+grown-up[\\s*]+looks[\\s*]+down[\\s*]+the[\\s*]+lane[\\s*]+and[\\s*]+says[\\s*]+[\"“”]clear[\"“”]\\.",
+   "why": "F15: page 6 sends the family to launch again"
+  },
+  {
+   "id": "row_gentle",
+   "page": 6,
+   "text": "Push gently and let go. Never throw it hard.",
+   "regex": "(?i)Push[\\s*]+gently[\\s*]+and[\\s*]+let[\\s*]+go\\.[\\s*]+Never[\\s*]+throw[\\s*]+it[\\s*]+hard\\.",
+   "why": "F15: page 6 sends the family to launch again"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "clip": [
+   "ballast",
+   "bumper",
+   "nose cap"
+  ],
+  "keel": [
+   "handle",
+   "fin"
+  ],
+  "side": [
+   "winglet",
+   "flap"
+  ],
+  "balance point": [
+   "centre of gravity",
+   "centre of mass"
+  ],
+  "post": [
+   "fulcrum"
+  ],
+  "back edge": [
+   "trailing edge",
+   "elevon"
+  ],
+  "launch": [
+   "toss"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "settings",
+   "when": "printing",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm,[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer[\\s*]+such[\\s*]+as[\\s*]+the[\\s*]+A1[\\s*]+mini\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Set[\\s*]+the[\\s*]+three[\\s*]+clips[\\s*]+to[\\s*]+100[\\s*]+%[\\s*]+infill:[\\s*]+their[\\s*]+weight[\\s*]+makes[\\s*]+the[\\s*]+experiment[\\s*]+work\\."
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Peel[\\s*]+off[\\s*]+loose[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip,[\\s*]+above[\\s*]+all[\\s*]+on[\\s*]+the[\\s*]+noses,[\\s*]+between[\\s*]+the[\\s*]+fingers[\\s*]+of[\\s*]+the[\\s*]+clips[\\s*]+and[\\s*]+round[\\s*]+the[\\s*]+holes\\."
+  },
+  {
+   "id": "weigh_clips",
+   "when": "right after printing",
+   "regex": "(?i)Weigh[\\s*]+the[\\s*]+clips:[\\s*]+about[\\s*]+5,[\\s*]+10[\\s*]+and[\\s*]+20[\\s*]+g\\.[\\s*]+No[\\s*]+scale\\?[\\s*]+Lay[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+a[\\s*]+ruler[\\s*]+on[\\s*]+the[\\s*]+post\\.[\\s*]+Heavy[\\s*]+clip[\\s*]+on[\\s*]+one[\\s*]+end,[\\s*]+the[\\s*]+other[\\s*]+two[\\s*]+on[\\s*]+the[\\s*]+other[\\s*]+end:[\\s*]+the[\\s*]+heavy[\\s*]+clip[\\s*]+must[\\s*]+go[\\s*]+down\\.[\\s*]+Too[\\s*]+light\\?[\\s*]+It[\\s*]+was[\\s*]+not[\\s*]+printed[\\s*]+at[\\s*]+100[\\s*]+%[\\s*]+infill:[\\s*]+print[\\s*]+the[\\s*]+three[\\s*]+clips[\\s*]+again\\."
+  },
+  {
+   "id": "cut_card",
+   "when": "the day before",
+   "regex": "(?i)Cut[\\s*]+one[\\s*]+piece[\\s*]+26[\\s*]+cm[\\s*]+wide[\\s*]+and[\\s*]+17[\\s*]+cm[\\s*]+long,[\\s*]+and[\\s*]+one[\\s*]+strip[\\s*]+10[\\s*]+cm[\\s*]+by[\\s*]+7[\\s*]+cm\\.[\\s*]+Only[\\s*]+the[\\s*]+grown-up[\\s*]+cuts;[\\s*]+put[\\s*]+the[\\s*]+scissors[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+child[\\s*]+joins\\."
+  },
+  {
+   "id": "draw_card",
+   "when": "the day before",
+   "regex": "(?i)On[\\s*]+the[\\s*]+big[\\s*]+piece[\\s*]+draw[\\s*]+a[\\s*]+centre[\\s*]+line[\\s*]+from[\\s*]+front[\\s*]+to[\\s*]+back,[\\s*]+and[\\s*]+a[\\s*]+fold[\\s*]+line[\\s*]+3[\\s*]+cm[\\s*]+in[\\s*]+from[\\s*]+each[\\s*]+short[\\s*]+side\\.[\\s*]+Cut[\\s*]+off[\\s*]+both[\\s*]+front[\\s*]+corners:[\\s*]+from[\\s*]+the[\\s*]+front[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+fold[\\s*]+line[\\s*]+to[\\s*]+a[\\s*]+point[\\s*]+on[\\s*]+the[\\s*]+side[\\s*]+10[\\s*]+cm[\\s*]+back\\.[\\s*]+On[\\s*]+the[\\s*]+strip[\\s*]+draw[\\s*]+a[\\s*]+line[\\s*]+along[\\s*]+the[\\s*]+middle[\\s*]+and[\\s*]+one[\\s*]+1\\.5[\\s*]+cm[\\s*]+in[\\s*]+from[\\s*]+each[\\s*]+long[\\s*]+edge\\."
+  },
+  {
+   "id": "round_corners",
+   "when": "the day before",
+   "regex": "(?i)Round[\\s*]+off[\\s*]+every[\\s*]+corner[\\s*]+of[\\s*]+the[\\s*]+card,[\\s*]+so[\\s*]+that[\\s*]+nothing[\\s*]+on[\\s*]+the[\\s*]+glider[\\s*]+is[\\s*]+pointed\\."
+  },
+  {
+   "id": "score",
+   "when": "the day before",
+   "regex": "(?i)Run[\\s*]+an[\\s*]+empty[\\s*]+ballpoint[\\s*]+pen[\\s*]+along[\\s*]+the[\\s*]+fold[\\s*]+lines[\\s*]+with[\\s*]+a[\\s*]+ruler,[\\s*]+so[\\s*]+that[\\s*]+they[\\s*]+fold[\\s*]+straight\\.[\\s*]+Then[\\s*]+press[\\s*]+the[\\s*]+card[\\s*]+flat[\\s*]+under[\\s*]+heavy[\\s*]+books[\\s*]+overnight\\."
+  },
+  {
+   "id": "nose_tape",
+   "when": "right after printing",
+   "regex": "(?i)Fold[\\s*]+one[\\s*]+strip[\\s*]+of[\\s*]+tape[\\s*]+round[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+front[\\s*]+edge,[\\s*]+half[\\s*]+above[\\s*]+and[\\s*]+half[\\s*]+below\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+slide[\\s*]+each[\\s*]+clip[\\s*]+on[\\s*]+at[\\s*]+the[\\s*]+centre[\\s*]+line[\\s*]+until[\\s*]+the[\\s*]+card[\\s*]+stops,[\\s*]+then[\\s*]+point[\\s*]+the[\\s*]+card['’]s[\\s*]+front[\\s*]+edge[\\s*]+at[\\s*]+the[\\s*]+floor[\\s*]+and[\\s*]+shake[\\s*]+it[\\s*]+gently\\.[\\s*]+The[\\s*]+clip[\\s*]+stays[\\s*]+on,[\\s*]+and[\\s*]+comes[\\s*]+off[\\s*]+with[\\s*]+a[\\s*]+pull\\.[\\s*]+Loose\\?[\\s*]+Add[\\s*]+a[\\s*]+strip[\\s*]+of[\\s*]+tape[\\s*]+on[\\s*]+top[\\s*]+of[\\s*]+the[\\s*]+first\\.[\\s*]+Too[\\s*]+tight\\?[\\s*]+Take[\\s*]+the[\\s*]+tape[\\s*]+off\\."
+  },
+  {
+   "id": "balance_check",
+   "when": "the day before",
+   "regex": "(?i)Check[\\s*]+the[\\s*]+card,[\\s*]+the[\\s*]+day[\\s*]+before:[\\s*]+put[\\s*]+the[\\s*]+middle[\\s*]+clip[\\s*]+on[\\s*]+the[\\s*]+flat[\\s*]+card[\\s*]+and[\\s*]+lay[\\s*]+it[\\s*]+across[\\s*]+the[\\s*]+top[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+post\\.[\\s*]+It[\\s*]+must[\\s*]+balance[\\s*]+between[\\s*]+4[\\s*]+and[\\s*]+5\\.5[\\s*]+cm[\\s*]+behind[\\s*]+the[\\s*]+front[\\s*]+edge\\.[\\s*]+Nearer[\\s*]+the[\\s*]+front\\?[\\s*]+The[\\s*]+card[\\s*]+is[\\s*]+too[\\s*]+thin:[\\s*]+cut[\\s*]+another[\\s*]+one\\.[\\s*]+Further[\\s*]+back\\?[\\s*]+First[\\s*]+check[\\s*]+that[\\s*]+the[\\s*]+clips[\\s*]+were[\\s*]+printed[\\s*]+at[\\s*]+100[\\s*]+%[\\s*]+infill\\.[\\s*]+If[\\s*]+so,[\\s*]+the[\\s*]+card[\\s*]+is[\\s*]+too[\\s*]+thick:[\\s*]+cut[\\s*]+another[\\s*]+one\\."
+  },
+  {
+   "id": "lane",
+   "when": "before the child joins",
+   "regex": "(?i)Clear[\\s*]+a[\\s*]+lane[\\s*]+6[\\s*]+m[\\s*]+long[\\s*]+and[\\s*]+2[\\s*]+m[\\s*]+wide,[\\s*]+indoors,[\\s*]+away[\\s*]+from[\\s*]+stairs,[\\s*]+lamps[\\s*]+and[\\s*]+glass;[\\s*]+close[\\s*]+the[\\s*]+doors\\.[\\s*]+Outdoors[\\s*]+only[\\s*]+when[\\s*]+no[\\s*]+leaf[\\s*]+moves,[\\s*]+away[\\s*]+from[\\s*]+roads,[\\s*]+cycle[\\s*]+paths[\\s*]+and[\\s*]+water\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+take[\\s*]+the[\\s*]+paper[\\s*]+slips[\\s*]+off[\\s*]+the[\\s*]+floor[\\s*]+so[\\s*]+that[\\s*]+nobody[\\s*]+slips[\\s*]+on[\\s*]+them\\.[\\s*]+Recycle[\\s*]+the[\\s*]+card[\\s*]+scraps\\.[\\s*]+Keep[\\s*]+the[\\s*]+clips[\\s*]+and[\\s*]+the[\\s*]+post[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3;[\\s*]+keep[\\s*]+the[\\s*]+glider[\\s*]+flat[\\s*]+on[\\s*]+a[\\s*]+high[\\s*]+shelf\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "where",
+   "text": "Air pushes up on a flat card. When the card flies almost level, the push acts near the front.",
+   "true_for": [
+    "all clips"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "steady",
+   "text": "With the middle clip the glider balances just behind that place. When the nose tips up, the push moves back and tips it down again. So it stays steady.",
+   "true_for": [
+    "middle"
+   ],
+   "false_for": [
+    "light",
+    "heavy"
+   ]
+  },
+  {
+   "id": "light",
+   "text": "With the light clip it balances too far back. The nose tips up, the glider slows down and flutters to the floor.",
+   "true_for": [
+    "light"
+   ],
+   "false_for": [
+    "middle",
+    "heavy"
+   ]
+  },
+  {
+   "id": "heavy",
+   "text": "With the heavy clip it balances too far forward. The nose is pulled down and it dives.",
+   "true_for": [
+    "heavy"
+   ],
+   "false_for": [
+    "light",
+    "middle"
+   ]
+  },
+  {
+   "id": "marks",
+   "text": "The heavier the clip, the nearer the balance point is to the nose: about 7, 5 and 3 cm behind the front edge.",
+   "true_for": [
+    "all clips"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "further_912",
+   "text": "Bend the whole back edge up a little, about 5 mm. Now the air pushes the tail down and the nose up: the heavy clip flies farther than before.",
+   "true_for": [
+    "heavy"
+   ],
+   "false_for": [
+    "middle"
+   ]
+  }
+ ],
+ "load_steps": [],
+ "model_checks": [
+  {
+   "where": "page 5 test, page 6 answer",
+   "text": "the middle clip flies farthest",
+   "model_output": "93.1 % of 4000 simulated homes; by more than 20 cm in 85.0 %",
+   "result": "clear"
+  },
+  {
+   "where": "page 3 what to expect",
+   "text": "flights of about 1.5 to 4 m, one clip lands about 1 m beyond the other two",
+   "model_output": "8 of 10 homes: light [1.6, 2.0, 2.5], middle [2.2, 2.9, 4.0], heavy [1.7, 2.1, 2.7] m (1 of 10, middle, 9 of 10); middle farther by 0.94 and 0.76 m",
+   "result": "ok, rounded"
+  },
+  {
+   "where": "page 6 why",
+   "text": "flutters / glides / dives",
+   "model_output": "path at the floor [65, 34, 47] degrees below level; steepest angle to the air [94, 22, 13] degrees",
+   "result": "clear"
+  },
+  {
+   "where": "page 6 marks",
+   "text": "about 7, 5 and 3 cm",
+   "model_output": "light 6.8, middle 5.3, heavy 3.3 cm; 5th to 95th [[6.3, 6.7, 7.1], [4.7, 5.3, 5.7], [2.7, 3.3, 3.8]]",
+   "result": "ok, rounded"
+  },
+  {
+   "where": "page 2 balance check",
+   "text": "between 4 and 5.5 cm",
+   "model_output": "flat card without keel, middle clip: 4.1 cm for card of 0.28 kg/m², 5.3 cm for 0.45",
+   "result": "ok, with room for reading error"
+  },
+  {
+   "where": "page 3 lane",
+   "text": "6 m",
+   "model_output": "99 of 100 homes: every flight under 5.4 m",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "back edge bent up: the heavy clip flies farther than before",
+   "model_output": "true in 99 % of simulated homes; the middle clip gets shorter in 84 %",
+   "result": "clear"
+  },
+  {
+   "where": "page 2 weigh the clips, page 6 help",
+   "text": "clips not printed at 100 % infill: the heavy clip flies farthest",
+   "model_output": "clips of 5.1, 6.7 and 8.0 g (volume model at stock infill): middle clip farthest in 14.8 % of homes, against 93.1 % for 5.1, 10.0 and 20.5 g; ruler check: the heavy clip outweighs the other two when solid (20.5 against 15.1 g), not at stock infill (8.0 against 11.8 g)",
+   "result": "clear"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "judge": "R",
+ "item": "DY+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed one by one, in colour and as desaturated copies: dist/preview/DY+5/page-1.png, dist/preview/DY+5/page-2.png, dist/preview/DY+5/page-3.png, dist/preview/DY+5/page-4.png, dist/preview/DY+5/page-5.png, dist/preview/DY+5/page-6.png.",
+  "R5.1 met: tools/check_pdf.py on dist/pdf-a4/DY+5.pdf reports min_text_pt 11.0 and no small text; templates/booklet-card.css sets 11.5 pt body and 11 pt in help rows; templates/booklet-a4.css margins are 14 to 16 mm. Only the page number is 9 pt.",
+  "R5.2 met: in greyscale every cue keeps a label or shape. Page 2 level/leaning has tick, cross and words; page 5 step 7 has an eye line and 'read here'; page 6 syringes have scale numbers, pot names and ml; page 6 warmth arrows differ by thickness and have white outlines on the dark coat; child and grown-up hands also differ in tone.",
+  "R5.3 met: left-aligned ragged-right sans-serif, line-height 1.4 (templates/booklet-card.css), no italic or all-caps paragraphs, capitals only in short tags such as 'GROWN-UP READS', dark text on white or pale boxes.",
+  "R5.4 met: the grown-up handles the frozen pots (page 4 step 1) and tilts the jug (page 5 step 6). Page 3 'Easier for small hands' gives shared holding for tipping and pulling; page 5 'Pouring or pulling is tricky?' lets the child point while the grown-up does the step. The coat is one large part, 110 mm wide, with no fits.",
+  "R5.5 met: indoors, on a table; no garden, car or lamp. Yoghurt pots, tap water, jug, tray, towel and overnight freezer room are all declared on page 1; spec section 8 states no top-up.",
+  "R5.6 met as far as it applies to a card without characters: hands of different skin tones share the work on pages 2 to 5, and no family type is assumed. Comic and cast criteria not applied.",
+  "Plain English: short literal sentences and no back-reference needed. Two small wording and writing-space points are in non_blocking.",
+  "Independence: no other verdict, log or earlier-round text was opened."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+5/story.md, page 5 step 6: 'Put the tip in the lowest corner' never names the syringe. Write 'Put the syringe tip in the lowest corner.' It helps non-native readers and translation.",
+  "content/DY+5/story.md, page 5 steps 7 and 9: the ml blanks are only about 8 mm wide, tight for a 6-8 child's handwriting. Widen them to about 15 mm, or say 'say it or write it on page 6', where the table has more room.",
+  "content/DY+5/story.md, page 5 help text: 'Pouring or pulling is tricky?' leaves out wiping, reading the marks and the two-handed coat lift. Write 'Any step is tricky?' and keep the rest."
+ ],
+ "judged_hash": "e355b55bdf3913e4b68bbae1cff331a0001d35551b066682e6535b4b412c4032",
+ "pages_viewed": [
+  "dist/preview/DY+5/page-1.png",
+  "dist/preview/DY+5/page-2.png",
+  "dist/preview/DY+5/page-3.png",
+  "dist/preview/DY+5/page-4.png",
+  "dist/preview/DY+5/page-5.png",
+  "dist/preview/DY+5/page-6.png"
+ ],
+ "confidence": "high"
+}

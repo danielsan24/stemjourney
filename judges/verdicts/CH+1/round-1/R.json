@@ -1,0 +1,19 @@
+{"judge": "R", "item": "CH+1", "round": 1, "score": 4,
+ "evidence": [
+  "R5.1: dist/pdf-a4/CH+1.pdf has no body text under 11 pt (tools/check_pdf.py reports min_text_pt 11.0; only the page number is 9 pt). templates/booklet-card.css sets 11 to 11.5 pt body text; figure labels in content/CH+1/illustrations/*.svg are 3.9 mm (about 11 pt) or more at full print width. Page margins are 14 mm (templates/booklet-a4.css).",
+  "R5.2: viewed greyscale copies of all six pages. Every label, arrow, tick and cross stays readable. page-3.png and page-4.png: right/wrong is a tick or cross shape plus words or position. page-5.png: guesses A, B, C differ by pot position, arrows and letters; the record table uses position and the words stays / comes up. page-6.png: jammed grains differ by touching chains and the heading 'they jam', not only by their orange fill.",
+  "R5.3: page-1.png to page-6.png: left-aligned ragged-right sans-serif text, line height 1.4, short paragraphs with bold lead-ins, no italic or all-caps paragraphs, dark text on plain pale boxes, labels on white plates.",
+  "R5.4: the 34 mm knob is a large grip with fingers hooked under it, and no precise assembly is needed. Alternatives stand at the point of use: page-3.png 'Easier for small hands: you stir when the goo gets stiff, or the child counts and you pull'; page-4.png 'the grown-up stirs'; page-5.png 'Count aloud: the grown-up pulls'. The record is by ticks. The tap test corrects an uneven spoon, but no alternative is named for spooning and levelling 14 or more spoons.",
+  "R5.5: page-1.png and spec.md section 8: tabletop, indoors, no garden, car, appliance or top-up; all items are kitchen items plus one 17 g print. The slippery floor and drain are handled.",
+  "R5.6: a card has no cast. The adult hands on page-2.png have dark brown skin; the hands on pages 1, 4, 5 and 6 and the head on page-3.png have a lighter tone. Text says 'grown-up' and 'family', with no particular family assumed. No disability is used as a problem.",
+  "page-3.png, set-up picture: the 'paper towel' label has no leader and sits directly over the water glass; the roll behind it is cropped and pale, so a reader relying on the picture can take the glass for the paper towel.",
+  "Images viewed: dist/preview/CH+1/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, and a greyscale render of each page."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+1/illustrations/adult-table.svg (page 3): move the 'paper towel' label off the glass and give it a leader ending on the roll; show more of the roll.",
+  "content/CH+1/story.md, page 3, 'Easier for small hands': add that the grown-up can fill and level the spoon and the child tips it in, since steps 1 to 3 need 14 or more level spoons."
+ ],
+ "judged_hash": "e28084542581f5814d1518f208f60676a639e2bea6d17e4186643ca8a3777f51",
+ "pages_viewed": ["dist/preview/CH+1/page-1.png", "dist/preview/CH+1/page-2.png", "dist/preview/CH+1/page-3.png", "dist/preview/CH+1/page-4.png", "dist/preview/CH+1/page-5.png", "dist/preview/CH+1/page-6.png"],
+ "confidence": "high"}

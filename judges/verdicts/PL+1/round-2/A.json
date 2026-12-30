@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "PL+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check run cleanly. Parametric source cad/pl_plus_1.py (build123d); .stl and .3mf exist for star_box, cap and star_box_thick. An independent trimesh check found every .stl, .3mf and plate watertight, one body, no face beyond 45 degrees above the bed (box 42.3, funnel 45.0); cad-check lists no bridges.",
+  "A5.1: cad/print_notes.md records filament, 0.20 mm stock profile, orientation, no supports or brim, and grams and hours: 48.2 g / 1.66 h sliced, 52.9 g / 1.63 h by the volume model. Light tier, under the 72 g / 3.6 h target, so no shrink-pass line is needed.",
+  "A5.2: GAP, PHONE_T, BUMP, CAP_T, HOLE_D and CAP_HOLE_D are named parameters. print_notes.md 'Fits' gives the phone 1.0 mm free (0.85 / 1.15 mm at -/+0.15 mm), and holes of 1.45 to 1.75 mm that a paper clip can open. No press or slip joint between printed parts. The coupon is named, with the statement that this card does not need it.",
+  "A5.3: largest part 113.6 x 113.6 x 78 mm, inside 170 mm. General walls 1.2 mm, feet 2.4 mm. Below 1.2 mm in three places at light holes, each with a written reason in print_notes.md 'Mesh checks': 0.8 mm star-plate skin (--minwall star_box=0.8), 0.8 mm cap lip, 1.0 mm web between ring holes.",
+  "A3.3 considered and not applied: the wall cap is exceeded with a reason AND an alternative, star_box_thick (1.2 mm skin, passes with no override, its cost stated: furthest star in 83 % instead of 88 % of simulated homes). The two places it does not cover are small edges inside a solid plate or disc, unloaded, and are listed as polish.",
+  "A3.1 considered and not applied: print_notes.md 'Printer compatibility' names the stock PLA profile of all five printers, matching print/compatibility.md; three profiles (A1, P2S, A1 mini) are recorded as sliced, and the Prusa and Creality ones are openly stated as not sliced. The notes state that nothing has been printed.",
+  "A5.4 does not apply: no LW-PLA.",
+  "A1 mini: native fit, one plate, tightest margin 33.2 mm, clumping corner left free; layouts in cad/out/bed_180mm/ (plate_1, variants).",
+  "Images viewed: cad/out/preview/star_box.png, cap.png, star_box_thick.png; cad/out/bed_180mm/plate_1.svg and variants.svg (rendered to PNG).",
+  "Disclosure: I also read the PL+1 row of release/slicer.json, which is not on judge A's input list but is cited by print_notes.md, to confirm 48.2 g / 1.66 h."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/PL+1/cad/pl_plus_1.py, star_box_thick: the 1.0 mm web between ring holes stays under 1.2 mm in the reprint too. Give the thick variant RING_PITCH 2.8 mm (web 1.2 mm), rerun model.py for it and state the result in print_notes.md 'Mesh checks'.",
+  "experiments/PL+1/cad/print_notes.md 'Mesh checks' item 2: the 0.8 mm cap lip has no way out. Add one sentence on what to do if the lip is torn or ragged (reprint the cap, about 3.5 g).",
+  "experiments/PL+1/cad/print_notes.md 'Fits', phone row: the only adjustment is taking the phone out of its case. Add what to do if a bare phone still touches (for example, the same strip of card under both long walls and feet), after checking stability and light leak.",
+  "experiments/PL+1/cad/print_notes.md 'Needs a human': slice the plate with the Prusa CORE One+ and Creality K3 profiles and record the result."
+ ],
+ "judged_hash": "81883f17c1c2afa509a52e39e5740ee031f2066bc9e081c332046e3ce58b22eb",
+ "confidence": "med"
+}

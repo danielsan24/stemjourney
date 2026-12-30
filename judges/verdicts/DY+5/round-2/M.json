@@ -1,0 +1,24 @@
+{
+ "judge": "M",
+ "item": "DY+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/DY+5/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png. Read story.md, premise.md, spec.md, expected.md, model.py, GUIDANCE.md.",
+  "M5.1 page 6 'Why it works': room warmth melts the ice; still air under the coat lets it cross slowly. This is the mechanism of this apparatus (pot, air gap, coat), and it directly answers the 'coats are warm' misconception: 'A coat makes no warmth. It slows warmth: out of you, or into the ice.'",
+  "M5.1 page-6.png science picture: all heat arrows point from the room towards the ice, thick for the bare pot and thin under the coat; the small arrow from the table is the same for both pots, as the coat does not insulate the foot. No cold flows out in any picture.",
+  "M5.2 page 6: the explanation is mechanistic, with no intention. 'The ice can hide in there' (page 4) is only a child's guess.",
+  "M5.3 page 6: the short explanation keeps the causal chain (warmer room, slow path through still air, less melting) and stays true for ages 9-12.",
+  "M5.4 pages 3 and 6: 10 ml (5 to 18) and 2 ml (0 to 5) match the simulated homes in expected.md (5.0/10.4/17.7 and 0.0/2.0/5.4) and are called a model estimate. My own hand check: about 0.010 m2 x 21 K x 14 W/m2K gives about 3 W, or 5.4 kJ in 30 min; warming 60 g of ice from -18 C takes about 2.3 kJ and the rest melts about 9 g. Not bench-tested. Page 6 has rows for hardly any water, equal water, 0 ml and other amounts.",
+  "M5.5: 3 x 20 ml = 60 ml; share = ml / 60 x 100 is right (1 ml of melt is 1 g). Page 6 syringes show 10 ml and 2 ml on the scale. Page 5 step 7 reads the water surface at eye level with the tip down, which is correct with air above the water.",
+  "Page 5: 'The drops there come from the air, not from the ice' is true (condensation), and wiping them off protects the measurement. Page 6 towel race is left open, matching the model, where towel and coat are close."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+5/story.md page 6, answer picture: 'about 10 ml' and 'about 2 ml' are called a model estimate only in the help box below; add 'model estimate' beside the picture.",
+  "content/DY+5/story.md page 4, guess 2: the right answer carries a non-causal reason ('The ice can hide in there'); 'The coat keeps the warm room out' would be closer to the mechanism.",
+  "content/DY+5/story.md page 4, leak row: 'The ice has cracked it' is stated as certain; 'The ice may have cracked it' is safer."
+ ],
+ "judged_hash": "e355b55bdf3913e4b68bbae1cff331a0001d35551b066682e6535b4b412c4032",
+ "confidence": "high"
+}

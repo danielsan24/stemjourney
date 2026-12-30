@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "CH+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Opened as images: experiments/CH+4/cad/out/preview/hydrogen.png, experiments/CH+4/cad/out/preview/oxygen_water.png, experiments/CH+4/cad/out/preview/oxygen_double.png, experiments/CH+4/cad/out/preview/carbon_four.png, experiments/CH+4/cad/out/preview/carbon_double.png, experiments/CH+4/cad/out/preview/peg.png, experiments/CH+4/cad/out/preview/link.png; and dist/preview/CH+4/page-1.png, dist/preview/CH+4/page-2.png, dist/preview/CH+4/page-3.png, dist/preview/CH+4/page-4.png, dist/preview/CH+4/page-5.png, dist/preview/CH+4/page-6.png. Details of pages 1, 2, 4, 5 and 6 were also enlarged from dist/pdf-a4/CH+4.pdf. Existing builds were used, not rebuilt: the previews are newer than the CAD script and the pages newer than the figures and story.md.",
+  "Q5.1 counts: page-1.png What you need shows hydrogen ball x4, water oxygen x1, slot oxygen x2, slot carbon x1, four-hole carbon x1, peg x4, link x2 = 15, equal to spec section 8 and the CAD quantities.",
+  "Q5.1 shapes: hydrogen.png (square hole on its corner, H on a small flat, large flat opposite), oxygen_double.png (flat slot), carbon_four.png (square holes, C on the sides), peg.png (slit and bumps at both ends) and link.png (two bars, one web) match pages 1, 3, 4 and 5 in silhouette and features. The turned C with the slot up on page-1.png is right: in carbon_double.png the slots are left and right of the C.",
+  "Q5.2 page-2.png fit picture and page-4.png step 1 close-up: 'last bit of slit' points at the round end of the slit just above the ball. CAD: slit 12 mm, hole 11 mm deep, so about 1 mm shows. page-3.png: 'two halves' and 'bars' land on the peg halves and the link bars.",
+  "Q5.3 page-4.png steps 1 to 4: pegs go in from above with the hole up, the water oxygen goes down onto the first peg, then the molecule lies letters up on its flat sides. The turning arrow in step 3 brings the H to the top. The order is possible with these parts.",
+  "Q5.3 page-5.png steps 5 to 10: link upright in the slot, slot carbon onto the link, straight pull along the peg, four-hole carbon with two balls on and its third hole facing down onto the waiting peg; the empty fourth hole is drawn. All possible; assembly_checks.json has the holes 109.47 degrees apart.",
+  "page-6.png answer: water bent slightly past the paper corner (104.5 degrees, 11.8 mm, label 'about 1 cm'), carbon dioxide straight with links, methane on three balls. All agree with the CAD poses.",
+  "Q5.4: judged on the page PNGs; parts and callouts are legible at that scale. Q5.5: make_figs.py draws every part from the CAD solids, so proportions follow the CAD.",
+  "Not a 5: the small points under non_blocking. The question-mark clouds and hidden second holes are deliberate (they keep the answer back) and the captions name the hidden hole."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+4/illustrations/make_figs.py step9 (page 5, step 9): the chip names only 1 x four-hole carbon, but all 4 hydrogen balls and 4 pegs are used here, two of each for the first time. Add '4 x hydrogen ball' and '4 x peg'.",
+  "make_figs.py step9 (page 5, step 9): the hand covers the peg of the upper right hydrogen ball, which seems to float. Move the hand right or lower so that a bit of that peg shows.",
+  "make_figs.py parts (page 1, What you need): water oxygen and slot carbon each show one of their two openings, and the four-hole carbon one clear hole and two slivers. Turn the four-hole carbon so that a second hole is plainly seen.",
+  "make_figs.py answer (page 6, methane): the third ball on the table is mostly behind the carbon and its peg is hidden. Turn the model a little so that all three touching balls can be counted."
+ ],
+ "judged_hash": "fc4f3c6abc24824ccf94541f6644c2fb25ed8740307b3ade37142e4a25d32ddb",
+ "pages_viewed": [
+  "dist/preview/CH+4/page-1.png",
+  "dist/preview/CH+4/page-2.png",
+  "dist/preview/CH+4/page-3.png",
+  "dist/preview/CH+4/page-4.png",
+  "dist/preview/CH+4/page-5.png",
+  "dist/preview/CH+4/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "AC+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/AC+1/cad/out/preview/bar.png, handle.png, rack.png; dist/preview/AC+1/page-1.png to page-6.png; also enlarged crops of the PDF for pages 1, 3, 4, 5 and 6.",
+  "Q5.1 counts: page-1.png parts picture shows 12 bars, 2 handles, 2 racks; 'bar x12, handle x2, rack x2' and the step 1 tags on page-4.png match spec.md section 5 and parts.json. The bar (wide pads, two keyhole towers, dot on the right pad), the handle (block, two keyholes, middle hole) and the rack (rails, three ties, seven slot pairs) match bar.png, handle.png and rack.png in outline and proportion.",
+  "Q5.2 fails on one named feature: page-4.png step 1 says 'Lay the racks end to end, plain ends together'. In rack.png both ends look the same: a tie bar with a pair of fins the same distance from the end (slots at y = 12 and y = 156 of 168 mm in ac_plus_1.py). The only difference is the slot width, 4.9 mm at one end and 2.9 mm at the other. No end is plain. The step 1 picture does not mark the wide slot, the joint or a 'plain end'; the bars and the inset hide the joint. The step can still be worked out, because the handles stand at the two outer ends and the text names wide slots (Q3.1).",
+  "Q5.1 fails on the hanging weight: page-5.png step 6 (right) and step 8 show the whole ladder down to the bottom handle with empty space under it, but no string and no roll. page-6.png shows the same in all three answer ladders. The roll must hang there: it is drawn on page-1.png, page-3.png, step 4 and step 5 (left), and step 7, just before step 8, labels its string 'to the roll'. make_figs.py confirms wave_ladder() draws with roll=False.",
+  "Q5.3 order is feasible: parts drop into open slots; the string passes the aligned holes, goes down into the slits, and the knots come last. Step 4's two close-ups agree with the geometry (long string through the two keyholes, roll string at the middle hole). The rack is open under the handle, so the string can go round it.",
+  "Orientation checked: standing in the racks the dots face the child on the right; lifted by the near handle the dots face up, still on the right, flat edges towards the child. Pages 1, 5 and 6 draw this without mirroring. The turn in step 6 (right hand towards you, left away) agrees with the swing drawn on the ladder.",
+  "Other labels sit on real features: dot, bar 1, bar 6, top and bottom handle, tape tip, 'start here' on the far handle, 'behind' and 'in front' fingers in step 7, and the hole and slit close-ups on page-2.png.",
+  "Q5.5: design/style/assets.svg holds no drawing named for AC+1; make_figs.py draws the parts directly from the CAD solids, so a CAD change carries into the figures when they are regenerated."
+ ],
+ "blocking_fixes": [
+  "content/AC+1/story.md, page 4, step 1: replace 'plain ends together' with words for a feature that exists, for example 'Lay the racks end to end, wide slots at the two outer ends.' In content/AC+1/illustrations/step-1.svg (make_figs.py step1) add a label 'wide slot' pointing at the near slot in the close-up. Use the same words in experiments/AC+1/spec.md section 4, step 1.",
+  "content/AC+1/illustrations/step-6.svg and step-8.svg (page 5), and answer.svg (page 6): draw the roll's string from the middle hole of the bottom handle, either with the roll or running down out of the panel as in step 7 (make_figs.py wave_ladder)."
+ ],
+ "non_blocking": [
+  "page 5, step 5 (right): the ladder is cut after bar 8 and the string ends stop in open space; let them run to the panel edge or add a break mark.",
+  "page 4, step 4, 'bottom handle from behind': the loop round the flat edge is hidden; page 3 shows it more clearly. A slightly lower view would show it here too."
+ ],
+ "judged_hash": "e1e06aacb43e3d793547109a4a1b534260b2fc624af53d0db2d3c59df78b7c06",
+ "pages_viewed": [
+  "dist/preview/AC+1/page-1.png",
+  "dist/preview/AC+1/page-2.png",
+  "dist/preview/AC+1/page-3.png",
+  "dist/preview/AC+1/page-4.png",
+  "dist/preview/AC+1/page-5.png",
+  "dist/preview/AC+1/page-6.png"
+ ],
+ "confidence": "med"
+}

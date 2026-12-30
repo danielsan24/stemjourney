@@ -1,0 +1,20 @@
+{"judge": "A", "item": "OP+5", "round": 3, "score": 4,
+ "evidence": [
+  "make cad and make cad-check run: base, base_easy and drum all ok=True, problems [], watertight, one body, overhang area 0. Independent trimesh load of the .stl and .3mf of every part: same bounds and volume, watertight, 1 body.",
+  "cad/check_mesh.json: walls 1.6 mm (drum), 3.0 mm (base), 2.2 mm (base_easy under the dent); longest bridge 10.4 mm (closed hub top, z 14.4), slit tops 4 mm wide in the source; pin tip and foot are 45 degree cones. Longest part 144 mm, inside the 170 mm envelope.",
+  "Caps: volume model 66.1 g / 2.0 h, print tier light, 'nothing missing in the spec'; print_notes.md and spec section 7 quote 62.9 g / 2.07 h from a slicer. Below 72 g / 3.6 h, so no shrink pass is needed. release/slicer.json is not one of my inputs and was not opened.",
+  "Fit: op_plus_5.py TURN_CLEAR 0.40 mm (free class 0.35 to 0.50), PIN_EASY 0.30, both named parameters. Sections of the exported meshes give pin 10.0, easy pin 9.7, bore 10.4 mm. With both parts 0.15 mm off: 0.10 to 0.70 mm, still free, rim dip 3.08 mm against a 4 mm gap (assembly_checks.json); zero overlap in the posed assembly.",
+  "Adjustment is documented in print_notes.md 'Fits' and 'After printing': clear the hole, rub the tip with a soft pencil, then print the looser base_easy, marked with a dent. The Week 1 coupon is referenced. No bought object goes into a bore, so the +0.15 mm rule does not arise; the paper strip has 1.34 mm room (0.87 mm in a small drum), taken up by the tab.",
+  "print/compatibility.md: verified bed and named stock PLA profile for all four reference printers and the A1 mini. print_notes.md 'Printer compatibility' says the plate was sliced for the A1, P2S and A1 mini and says openly that the Prusa and Creality profiles were not sliced for this card.",
+  "A1 mini: native fit, tightest margin 18.02 mm per side. cad/out/bed_180mm/plate_1.3mf (tools/a1mini.py: the current folder name for the A1 mini plates) holds base and drum within 144 x 161.6 mm, no overlap; variants.3mf holds base_easy. No brim asked for.",
+  "Viewed as images: cad/out/preview/drum.png, cad/out/preview/base.png, cad/out/preview/base_easy.png: open drum with 12 slits, flat base with pin, ridge and tab, dent on the easy base; the stated print orientations are support-free.",
+  "No LW-PLA, so A5.4 and A3.2 do not apply. 4 and not 5 because of the coupon sentence under non_blocking: the coupon alone cannot support the choice it is used for; the test fit covers it in use."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/OP+5/cad/print_notes.md, 'Fits', Week 1 coupon paragraph: the coupon's holes are read with a marble, straw or syringe of unknown exact size, so a ladder number does not show by itself whether the printer makes holes tight. Replace 'it shows whether this printer makes holes tight. If it does, start with base_easy' with 'it can hint that this printer makes holes tight; the test fit of the drum on the normal base decides, and only a drum that is still stiff needs base_easy'.",
+  "experiments/OP+5/cad/print_notes.md, 'Fits': add for the loose side that a drum that wobbles but does not touch the base is fine to use (0.70 mm clearance, 3.1 mm dip, 4 mm gap).",
+  "experiments/OP+5/cad/print_notes.md, 'Printer compatibility': slice the plate with the Prusa CORE One+ and Creality K3 profiles and record the result (already listed under 'Needs a human')."
+ ],
+ "judged_hash": "b82301992ea2f3a0dfb23d95094673998e2fa925b8bc1f3c4ce6686fee73d8b8",
+ "confidence": "high"}

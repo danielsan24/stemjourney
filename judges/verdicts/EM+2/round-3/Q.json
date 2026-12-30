@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "EM+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/EM+2/cad/out/preview/stand.png, experiments/EM+2/cad/out/preview/nut.png, experiments/EM+2/cad/out/preview/screw.png, experiments/EM+2/cad/out/preview/nut_L.png and dist/preview/EM+2/page-1.png to page-6.png; every part figure also as an enlarged crop of the same PDF. Verdict is on the A4 page images.",
+  "Q5.1 counts: page-1.png parts figure and text show stand x1, nut x1, screw x1, plus wand x1 and capsule R x1 from station 21; same as spec.md section 8 and parts.json. The spare nut_L (qty 0) is named only in the page 2 test fit; nut_L.png looks the same as nut.png, so no picture is missing.",
+  "Q5.1 stand: stand.png against page-1.png (hero, parts) and page-4.png steps 1-4: tower with three open slots, the narrow crack below the lowest slot, stepped base and windowed bottle frame all match in shape and proportion.",
+  "Q5.1 nut and screw: nut.png and screw.png against page-1.png, page-2.png, page-4.png step 4: round foot with two opposite tabs, inside thread at the top, waved rim, one pointer, outside thread, open end and closed lid match. The dashed lid ring is not visible in screw.png (lid on the bed) but is in em_plus_2.py (RING_R 17, 12 dashes).",
+  "Q5.1 wand and capsule R: round head, narrow handle, three dots on the magnet face, tiny vent, raised R with vent below it agree with wand() and capsule() in experiments/EM-1/cad/em_1.py, which the EM+2 CAD imports.",
+  "Q5.3 capsule: page-2.png shows the screw lid down, the capsule going into the open end with R up, then two crossed strips over it. This matches feature capsule_place; the page 6 section shows the same stack turned over for use, with the coin up against the capsule floor.",
+  "Q5.3 order: page-4.png bottle on the frame, wand into the slot, tare, jack right down under the head and taped, screw up to the paper, line drawn. Nothing blocks a later part. In use the screw is lid up, unlike its print pose, as it should be.",
+  "Q5.3 turning: right-handed thread. page-2.png test fit and page-5.png step 8 arrows move the front of the rim to the left (clockwise from above, down); page-4.png step 5a arrow moves it to the right (up). All agree with the CAD.",
+  "Q5.2 labels: '3 slots' bracket spans the three slots and not the crack; 'front level with the edge', 'at least 17 mm', 'rim on the nut', 'tape on both feet', 'ring all round', 'pointer', 'tape pointer', 'line', 'three dots down' all end on the real feature (page-2.png to page-5.png).",
+  "Page-6.png section: magnet above a 1 mm skin, closed lid, capsule floor, coin, thread and nut are in the CAD order; the gap grows from 0 turns to 1 turn.",
+  "Why not 5: small drawing polish in steps 5a and 8, listed as non-blocking; neither changes a part, an order or a turning direction."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+2/illustrations/step-5a.svg (page 4, step 5a): the turning arrow is short and almost straight and sits beside the paper strip, so it can be read as 'push the paper this way'. Curve it round the front of the rim, like the arrow in adult-fit.svg.",
+  "content/EM+2/illustrations/step-8.svg (page 5, step 8): the turning hand's upper outline touches the lid's top edge at the left, while the text says to hold the rim from below the lid. Lower the hand by about 2 mm so that it is clearly on the side of the rim."
+ ],
+ "judged_hash": "288cd001ff82570275ef1f0e438456cf04da4d752119ac1b847bf36057532467",
+ "pages_viewed": [
+  "dist/preview/EM+2/page-1.png",
+  "dist/preview/EM+2/page-2.png",
+  "dist/preview/EM+2/page-3.png",
+  "dist/preview/EM+2/page-4.png",
+  "dist/preview/EM+2/page-5.png",
+  "dist/preview/EM+2/page-6.png"
+ ],
+ "confidence": "high"
+}

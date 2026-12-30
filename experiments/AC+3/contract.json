@@ -1,0 +1,745 @@
+{
+ "item": "AC+3",
+ "title": "The String Telephone",
+ "station": null,
+ "concept": "A whisper shakes the thin floor of a cup; the floor tugs a straight string to and fro, and the tugs shake the floor of the other cup and the air at the ear. A floppy string has no pull and lies on the floor, so the tugs die out in it.",
+ "variable": "the string: straight or floppy, with the same cups and the same whisper; 9-12 also the floor of the listening cup, thin or thick",
+ "explorers_question": "You whisper into a cup. What will your friend hear when the string goes floppy?",
+ "answer": {
+  "statement": "With a straight string 4 or 5 of 5 whispered words come through; with the string floppy on the floor hardly a word does.",
+  "tokens": [
+   "(?i)\\bhardly a word came through\\b",
+   "(?i)\\btugs die out\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bdie out\\b",
+   "(?i)\\bshakes the air\\b",
+   "(?i)\\bpasses the tugs\\b"
+  ],
+  "symbols": [
+   "answer",
+   "result",
+   "lost"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "page 1: the two thin cups with a straight string between them; steps 1 to 5: string straight, words arrive (that is how the whisper is set); steps 6 and 7: the string on the floor, a question mark at the listening ear; step 8: string straight, an empty score box. Never a crossed-out ear, a lost word or a score for the floppy string before page 6. The Grown-up check gives the numbers to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "A: every word, just as before",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)A:\\W*every word"
+  },
+  {
+   "guess": "B: about half of the words",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)B:\\W*about half"
+  },
+  {
+   "guess": "C: hardly any words",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)C:\\W*hardly any"
+  }
+ ],
+ "parts": [
+  {
+   "id": "cup_thin",
+   "name": "thin cup",
+   "qty": 2,
+   "role": "sound",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "inspect_what": "floor, wall, rim, slot",
+   "note": "floor 0.8 mm, smooth outside; one for each child"
+  },
+  {
+   "id": "cup_thick",
+   "name": "thick cup",
+   "qty": 1,
+   "role": "sound",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null,
+   "inspect_what": "floor, wall, rim, slot",
+   "note": "floor 3 mm, six ribs outside; only for 9-12 go further"
+  }
+ ],
+ "variants": [
+  {
+   "id": "cup_thin_strong",
+   "name": "strong thin cup",
+   "for": "a 0.8 mm floor that shows gaps again or tears: two of them (fit_variants.3mf) replace both thin cups",
+   "fix_regex": "(?i)strong thin cups?\\b"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "string",
+    "qty": "about 5.5 m of kitchen string, cotton, 1 to 1.5 mm thick, not stretchy (4.3 m for the telephone, 1 m for the stretch check)"
+   },
+   {
+    "item": "scissors",
+    "qty": "1 pair, grown-up only, for the string; put away before the child comes"
+   },
+   {
+    "item": "tape measure or ruler",
+    "qty": "1, grown-up, to measure the string"
+   },
+   {
+    "item": "paper and pencil",
+    "qty": "eight lists of 5 short words, and the scores"
+   },
+   {
+    "item": "quiet room",
+    "qty": "5 m of free floor (3 m of string works in a small room)"
+   }
+  ],
+  "nice": [
+   {
+    "item": "cushions",
+    "why": "to sit on"
+   },
+   {
+    "item": "closed bag or box",
+    "why": "keeps the cups and the string"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "string_m",
+   "what": "string between the two knots",
+   "unit": "m",
+   "planned": 4,
+   "tolerance": 0.3,
+   "booklet_regex": "(?i)about (\\d+) m stay between the knots",
+   "page": 2
+  },
+  {
+   "id": "words_tight",
+   "what": "words heard of 5, string straight",
+   "unit": "words",
+   "planned": 5,
+   "tolerance": 1,
+   "booklet_regex": "(?i)String straight: (\\d) or 5 of the 5 words",
+   "page": 3
+  },
+  {
+   "id": "words_floppy",
+   "what": "words heard of 5, string on the floor, the same whisper",
+   "unit": "words",
+   "planned": 0,
+   "tolerance": 1,
+   "booklet_regex": "(?i)String on the floor: (\\d) or 1",
+   "page": 3
+  },
+  {
+   "id": "words_thick",
+   "what": "words heard of 5 with the thick cup, string straight",
+   "unit": "words",
+   "planned": 1,
+   "tolerance": 2,
+   "booklet_regex": "(?i)Thick cup at the ear, string straight: (\\d) to 3",
+   "page": 3
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "nothing",
+   "symptom": "String straight, but too few words",
+   "cause": "the string touches something or is not quite straight, a finger is on a cup's floor, or the whisper is too soft",
+   "recovery": "same session: hold the cup by its wall, scoot back until the string is straight, clear the line, then whisper a little louder; after any change of whisper steps 6 to 8 again with new words",
+   "fix_regex": "(?i)too few words\\?[\\s\\S]{0,160}by its wall[\\s\\S]{0,160}a little louder[\\s\\S]{0,80}Do steps 6 to 8 again, with new words"
+  },
+  {
+   "id": "through_air",
+   "symptom": "String on the floor, but you still hear the words",
+   "cause": "the whisper comes through the air, or the string is not on the floor",
+   "recovery": "whisper more softly, a hand over the other ear, scoot nearer until the string lies on the floor; then test both strings with this whisper, new words each time",
+   "fix_regex": "(?i)still hear the words\\?[\\s\\S]{0,60}more softly[\\s\\S]{0,100}other ear[\\s\\S]{0,140}new words each time"
+  },
+  {
+   "id": "knot_out",
+   "symptom": "The knot comes out of the cup",
+   "cause": "it slid back to the round hole while the string was loose",
+   "recovery": "put it back through the round hole, slide it to the middle, hold the cup with the round hole at the top",
+   "fix_regex": "(?i)knot comes out\\?[\\s\\S]{0,120}round hole at the top"
+  },
+  {
+   "id": "knot_slips",
+   "symptom": "The knot slips through the slot",
+   "cause": "the knot is too small",
+   "recovery": "stop; a grown-up ties one more knot on top before the next session",
+   "fix_regex": "(?i)slips through the slot\\?[\\s\\S]{0,40}stop[\\s\\S]{0,80}one more knot"
+  },
+  {
+   "id": "scores",
+   "symptom": "The numbers keep changing",
+   "cause": "the whisper changed, or a word was too hard",
+   "recovery": "short words, the same whisper; test both strings again, new words each time",
+   "fix_regex": "(?i)keep changing\\?[\\s\\S]{0,60}same whisper[\\s\\S]{0,80}new words each time"
+  },
+  {
+   "id": "noise",
+   "symptom": "The room is noisy",
+   "cause": "fans, music, other people",
+   "recovery": "close the door, switch the music off",
+   "fix_regex": "(?i)noisy\\?[\\s\\S]{0,60}close the door"
+  },
+  {
+   "id": "crack",
+   "symptom": "Something cracks, the string frays, or an ear hurts",
+   "cause": "wear, or a shout",
+   "recovery": "stop, scoot nearer, cups down, tell the grown-up",
+   "fix_regex": "(?i)ear hurts\\?[\\s\\S]{0,40}cups down"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "string_p1",
+   "page": 1,
+   "regex": "(?i)cotton, 1 to 1\\.5 mm thick",
+   "why": "K, F: the right string, not stretchy"
+  },
+  {
+   "id": "floor_p1",
+   "page": 1,
+   "regex": "(?i)5 m of free floor",
+   "why": "K: room for the string"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "regex": "(?i)Print\\s+in\\s+a\\s+ventilated\\s+room;\\s+children\\s+stay\\s+away\\s+from\\s+the\\s+running\\s+printer\\.",
+   "why": "F9, GUIDANCE 7.1"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "regex": "(?i)AC-plus-3-print[\\s\\S]{0,60}220 mm[\\s\\S]{0,60}A1 mini[\\s\\S]{0,120}no brim, no supports",
+   "why": "A"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "regex": "(?i)peel\\s+off\\s+loose\\s+strings\\s+and\\s+any\\s+first-layer\\s+lip\\s+with\\s+your\\s+fingers,\\s+above\\s+all\\s+in\\s+the\\s+slot,\\s+the\\s+round\\s+hole\\s+and\\s+on\\s+the\\s+rim\\.\\s+The\\s+rim\\s+must\\s+feel\\s+smooth\\.",
+   "why": "F: the rim touches skin"
+  },
+  {
+   "id": "string_kind",
+   "page": 2,
+   "regex": "(?i)No\\s+wool,\\s+no\\s+elastic,\\s+no\\s+ribbon\\.",
+   "why": "K, F"
+  },
+  {
+   "id": "string_check",
+   "page": 2,
+   "regex": "(?i)pull\\s+a\\s+1\\s+m\\s+piece\\s+firmly\\s+between\\s+your\\s+hands\\.\\s+It\\s+may\\s+get\\s+at\\s+most\\s+2\\s+cm\\s+longer\\.\\s+Stretchy\\s+string\\s+pulls\\s+the\\s+cup\\s+away\\s+like\\s+a\\s+catapult:\\s+use\\s+another\\s+one\\.",
+   "why": "F15: energy in the string"
+  },
+  {
+   "id": "adult_cuts",
+   "page": 2,
+   "regex": "(?i)Only\\s+the\\s+grown-up\\s+cuts\\s+string\\.\\s+Offcuts\\s+go\\s+in\\s+the\\s+bin\\s+at\\s+once\\.\\s+Put\\s+the\\s+scissors\\s+away,\\s+out\\s+of\\s+reach,\\s+before\\s+the\\s+child\\s+comes\\.",
+   "why": "F14"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "regex": "(?i)it\\s+goes\\s+in\\s+through\\s+the\\s+round\\s+hole,\\s+slides\\s+along\\s+the\\s+slot\\s+and\\s+drops\\s+into\\s+the\\s+dent\\s+in\\s+the\\s+middle\\.\\s+Pull\\s+gently:\\s+it\\s+stays\\.",
+   "why": "K: the only fit"
+  },
+  {
+   "id": "dry_run",
+   "page": 2,
+   "regex": "(?i)With\\s+the\\s+string\\s+straight,\\s+at\\s+least\\s+4\\s+of\\s+5\\s+whispered\\s+words\\s+must\\s+come\\s+through\\.",
+   "why": "K: the effect has never been seen in a print"
+  },
+  {
+   "id": "expect",
+   "page": 3,
+   "regex": "(?i)what to expect \\(model estimates\\)",
+   "why": "K"
+  },
+  {
+   "id": "clear_floor",
+   "page": 3,
+   "regex": "(?i)Clear\\s+the\\s+floor\\s+along\\s+the\\s+line\\s+and\\s+close\\s+the\\s+doors\\.",
+   "why": "F: trips"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "regex": "(?i)Stay\\s+with\\s+the\\s+child\\s+for\\s+the\\s+whole\\s+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "guard",
+   "page": 3,
+   "regex": "(?i)Sit\\s+on\\s+the\\s+floor\\s+beside\\s+the\\s+middle\\s+of\\s+the\\s+string\\s+and\\s+keep\\s+people\\s+and\\s+pets\\s+away\\s+from\\s+it\\.",
+   "why": "F: string at neck height of a small child"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "regex": "(?i)you do:[\\s\\S]{0,200}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "one_child",
+   "page": 3,
+   "regex": "(?i)Only\\s+one\\s+child\\?\\s+You\\s+are\\s+the\\s+other\\s+end;\\s+then\\s+nobody\\s+else\\s+may\\s+walk\\s+through\\s+the\\s+room\\.",
+   "why": "F"
+  },
+  {
+   "id": "sit",
+   "page": 3,
+   "regex": "(?i)everyone\\s+sits\\s+on\\s+the\\s+floor\\s+while\\s+the\\s+string\\s+is\\s+out\\.",
+   "why": "F: string height"
+  },
+  {
+   "id": "string_rules",
+   "page": 3,
+   "regex": "(?i)Nobody\\s+walks,\\s+runs\\s+or\\s+jumps\\s+over\\s+it\\.\\s+Never\\s+tie\\s+it\\s+to\\s+a\\s+door,\\s+a\\s+chair\\s+or\\s+a\\s+person:\\s+a\\s+cup\\s+in\\s+a\\s+hand\\s+comes\\s+free\\s+if\\s+someone\\s+falls\\s+over\\s+the\\s+string\\.\\s+String\\s+never\\s+goes\\s+round\\s+a\\s+neck,\\s+a\\s+wrist\\s+or\\s+a\\s+finger\\.\\s+Cups\\s+down\\s+on\\s+the\\s+floor\\s+before\\s+anybody\\s+stands\\s+up\\.\\s+Wind\\s+the\\s+string\\s+up\\s+straight\\s+after\\s+the\\s+test\\.",
+   "why": "F: strangling, trips"
+  },
+  {
+   "id": "pull_rule",
+   "page": 3,
+   "regex": "(?i)Pull\\s+only\\s+until\\s+the\\s+string\\s+is\\s+straight,\\s+never\\s+harder\\.\\s+Never\\s+let\\s+go\\s+of\\s+a\\s+cup\\s+while\\s+the\\s+string\\s+is\\s+tight:\\s+first\\s+scoot\\s+nearer,\\s+then\\s+put\\s+the\\s+cup\\s+down\\.",
+   "why": "F15: a cup can fly about 1 m"
+  },
+  {
+   "id": "ears",
+   "page": 3,
+   "regex": "(?i)whisper\\s+or\\s+talk\\s+quietly\\.\\s+Never\\s+shout,\\s+blow,\\s+whistle\\s+or\\s+knock\\s+into\\s+a\\s+cup:\\s+at\\s+the\\s+other\\s+ear\\s+a\\s+shout\\s+is\\s+very\\s+loud\\.\\s+No\\s+phone\\s+or\\s+loudspeaker\\s+in\\s+a\\s+cup\\.\\s+Hold\\s+the\\s+cup\\s+against\\s+the\\s+ear,\\s+do\\s+not\\s+press\\.\\s+Nothing\\s+goes\\s+into\\s+the\\s+ear\\.",
+   "why": "F: noise, about 95 dB in the model"
+  },
+  {
+   "id": "mouths",
+   "page": 3,
+   "regex": "(?i)keep\\s+your\\s+lips\\s+a\\s+finger-width\\s+away\\s+from\\s+the\\s+cup\\.\\s+Each\\s+child\\s+keeps\\s+their\\s+own\\s+cup\\s+for\\s+talking\\.\\s+The\\s+cups\\s+are\\s+never\\s+for\\s+drinks\\s+or\\s+food\\.",
+   "why": "F18"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "regex": "(?i)every\\s+printed\\s+part\\s+is\\s+at\\s+least\\s+60\\s+mm\\s+wide\\.\\s+Only\\s+the\\s+string.s\\s+knot\\s+goes\\s+into\\s+a\\s+cup:\\s+no\\s+beads,\\s+no\\s+buttons,\\s+no\\s+paper\\s+clips\\.\\s+No\\s+finger\\s+goes\\s+into\\s+the\\s+round\\s+hole\\.",
+   "why": "F13, GUIDANCE 7.1"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "regex": "(?i)check before every session(?=[^.]*rim)(?=[^.]*wall)(?=[^.]*floor)(?=[^.]*string)(?=[^.]*knots)",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "regex": "(?i)bin\\s+the\\s+small\\s+piece\\s+straight\\s+away\\s+and\\s+reprint\\s+the\\s+part",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "regex": "(?i)stop if(?=[^.]*floor)(?=[^.]*wall)(?=[^.]*rim)(?=[^.]*string frays)(?=[^.]*knot slips)(?=[^.]*ear hurts)(?=[^.]*out of reach)",
+   "why": "F17"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "regex": "(?i)A\\s+new\\s+part\\s+is\\s+printed,\\s+and\\s+a\\s+new\\s+string\\s+is\\s+knotted,\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "small_parts",
+   "page": 3,
+   "regex": "(?i)under 3\\)(?=[^\\n]*string)(?=[^\\n]*cups)(?=[^\\n]*broken bits)[^\\n]*",
+   "why": "F13"
+  },
+  {
+   "id": "under3_reach",
+   "page": 3,
+   "regex": "(?i)out\\s+of\\s+their\\s+reach;\\s+they\\s+stay\\s+out\\s+of\\s+the\\s+room\\s+while\\s+the\\s+string\\s+is\\s+out\\.",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "regex": "(?i)clean-up[\\s\\S]{0,260}offcuts go in the bin",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "regex": "(?i)ask, don.t tell",
+   "why": "G/N"
+  },
+  {
+   "id": "safe_p4",
+   "page": 4,
+   "regex": "(?i)A\\s+grown-up\\s+stays\\s+with\\s+you\\.\\s+Sit\\s+on\\s+the\\s+floor\\s+while\\s+the\\s+string\\s+is\\s+out\\.\\s+String\\s+never\\s+goes\\s+round\\s+a\\s+neck,\\s+a\\s+wrist\\s+or\\s+a\\s+finger\\.\\s+Pull\\s+only\\s+until\\s+the\\s+string\\s+is\\s+straight,\\s+never\\s+harder\\.\\s+Never\\s+let\\s+go\\s+of\\s+a\\s+cup\\s+while\\s+the\\s+string\\s+is\\s+tight\\.\\s+Whisper\\s+or\\s+talk\\s+quietly:\\s+never\\s+shout\\s+into\\s+a\\s+cup\\.\\s+Cups\\s+down\\s+on\\s+the\\s+floor\\s+before\\s+anybody\\s+stands\\s+up\\.",
+   "why": "F repeat, in full, at the steps"
+  },
+  {
+   "id": "safe_p5",
+   "page": 5,
+   "regex": "(?i)A\\s+grown-up\\s+stays\\s+with\\s+you\\.\\s+Sit\\s+on\\s+the\\s+floor\\s+while\\s+the\\s+string\\s+is\\s+out\\.\\s+String\\s+never\\s+goes\\s+round\\s+a\\s+neck,\\s+a\\s+wrist\\s+or\\s+a\\s+finger\\.\\s+Pull\\s+only\\s+until\\s+the\\s+string\\s+is\\s+straight,\\s+never\\s+harder\\.\\s+Never\\s+let\\s+go\\s+of\\s+a\\s+cup\\s+while\\s+the\\s+string\\s+is\\s+tight\\.\\s+Whisper\\s+or\\s+talk\\s+quietly:\\s+never\\s+shout\\s+into\\s+a\\s+cup\\.\\s+Cups\\s+down\\s+on\\s+the\\s+floor\\s+before\\s+anybody\\s+stands\\s+up\\.",
+   "why": "F repeat, in full, at the steps"
+  },
+  {
+   "id": "safe_p6",
+   "page": 6,
+   "regex": "(?i)A\\s+grown-up\\s+stays\\s+with\\s+you\\.\\s+Sit\\s+on\\s+the\\s+floor\\s+while\\s+the\\s+string\\s+is\\s+out\\.\\s+String\\s+never\\s+goes\\s+round\\s+a\\s+neck,\\s+a\\s+wrist\\s+or\\s+a\\s+finger\\.\\s+Pull\\s+only\\s+until\\s+the\\s+string\\s+is\\s+straight,\\s+never\\s+harder\\.\\s+Never\\s+let\\s+go\\s+of\\s+a\\s+cup\\s+while\\s+the\\s+string\\s+is\\s+tight\\.\\s+Whisper\\s+or\\s+talk\\s+quietly:\\s+never\\s+shout\\s+into\\s+a\\s+cup\\.\\s+Cups\\s+down\\s+on\\s+the\\s+floor\\s+before\\s+anybody\\s+stands\\s+up\\.",
+   "why": "F repeat, in full, at the steps"
+  },
+  {
+   "id": "crack_p5",
+   "page": 5,
+   "regex": "(?i)Something\\s+cracks,\\s+the\\s+string\\s+frays,\\s+or\\s+an\\s+ear\\s+hurts\\?\\s+Stop:\\s+scoot\\s+nearer,\\s+cups\\s+down\\.\\s+Tell\\s+your\\s+grown-up\\.\\s+The\\s+grown-up\\s+puts\\s+the\\s+part\\s+away,\\s+out\\s+of\\s+reach\\.\\s+A\\s+new\\s+part\\s+is\\s+printed,\\s+and\\s+a\\s+new\\s+string\\s+is\\s+knotted,\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "F17 repeat"
+  },
+  {
+   "id": "crack_p6",
+   "page": 6,
+   "regex": "(?i)Something\\s+cracks,\\s+the\\s+string\\s+frays,\\s+or\\s+an\\s+ear\\s+hurts\\?\\s+Stop:\\s+scoot\\s+nearer,\\s+cups\\s+down\\.\\s+Tell\\s+your\\s+grown-up\\.\\s+The\\s+grown-up\\s+puts\\s+the\\s+part\\s+away,\\s+out\\s+of\\s+reach\\.\\s+A\\s+new\\s+part\\s+is\\s+printed,\\s+and\\s+a\\s+new\\s+string\\s+is\\s+knotted,\\s+before\\s+the\\s+next\\s+session,\\s+never\\s+during\\s+it\\.",
+   "why": "F17 repeat"
+  },
+  {
+   "id": "lips_p5",
+   "page": 5,
+   "regex": "(?i)lips\\s+a\\s+finger-width\\s+away\\s+from\\s+the\\s+cup",
+   "why": "F18 at the step"
+  },
+  {
+   "id": "no_finger_p4",
+   "page": 4,
+   "regex": "(?i)no\\s+finger\\s+goes\\s+into\\s+the\\s+round\\s+hole",
+   "why": "F at the step"
+  },
+  {
+   "id": "nearer_p5",
+   "page": 5,
+   "regex": "(?i)first\\s+scoot\\s+nearer,\\s+then\\s+put\\s+the\\s+cup\\s+down",
+   "why": "F15 at the last step"
+  },
+  {
+   "id": "same_whisper",
+   "page": 5,
+   "regex": "(?i)same\\s+whisper",
+   "why": "K, G: one thing changes"
+  },
+  {
+   "id": "on_floor_p5",
+   "page": 5,
+   "regex": "(?i)until\\s+the\\s+string\\s+lies\\s+on\\s+the\\s+floor",
+   "why": "K: a string that only sags may still carry sound (model)"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "regex": "(?i)guess first",
+   "why": "G"
+  },
+  {
+   "id": "compare_guess",
+   "page": 6,
+   "regex": "(?i)my guess was:",
+   "why": "G"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "go_further",
+   "page": 6,
+   "regex": "(?i)9–12: go further",
+   "why": "format"
+  },
+  {
+   "id": "softest_first",
+   "page": 5,
+   "regex": "(?i)Start\\s+with\\s+your\\s+softest\\s+whisper",
+   "why": "K r1: the whisper goes up from the softest"
+  },
+  {
+   "id": "small_steps",
+   "page": 5,
+   "regex": "(?i)Whisper\\s+the\\s+next\\s+word\\s+a\\s+little\\s+louder",
+   "why": "K r1: small steps"
+  },
+  {
+   "id": "new_lists_p5",
+   "page": 5,
+   "regex": "(?i)list\\s+1,[\\s\\S]*list\\s+2,?[\\s\\S]*list\\s+3\\.[\\s\\S]*list\\s+4\\.[\\s\\S]*list\\s+5\\.",
+   "why": "K r1: no list is used twice"
+  },
+  {
+   "id": "eight_lists",
+   "page": 2,
+   "regex": "(?i)Write\\s+eight\\s+lists\\s+of\\s+5\\s+short\\s+words[\\s\\S]*No\\s+word\\s+twice",
+   "why": "K r1: enough unheard words"
+  },
+  {
+   "id": "floppy_again",
+   "page": 5,
+   "regex": "(?i)Changed\\s+your\\s+whisper\\?\\s+Do\\s+steps\\s+6\\s+to\\s+8\\s+again,\\s+with\\s+new\\s+words",
+   "why": "K r1: the floppy test again after a change of whisper"
+  },
+  {
+   "id": "strong_cups",
+   "page": 2,
+   "regex": "(?i)Print\\s+the\\s+two\\s+strong\\s+thin\\s+cups",
+   "why": "A r1: the way out when a 0.8 mm floor prints badly"
+  },
+  {
+   "id": "small_room_string",
+   "page": 2,
+   "regex": "(?i)Small\\s+room\\?\\s+Cut\\s+3\\.3\\s+m",
+   "why": "K, R r1: the string is cut the day before"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "thin cup": [
+   "can",
+   "pot",
+   "beaker"
+  ],
+  "floor": [
+   "bottom",
+   "base",
+   "diaphragm",
+   "membrane"
+  ],
+  "straight": [
+   "taut",
+   "tense"
+  ],
+  "floppy": [
+   "slack",
+   "loose"
+  ],
+  "tug": [
+   "vibration",
+   "pulse",
+   "wave"
+  ],
+  "dent": [
+   "pocket",
+   "recess"
+  ],
+  "round hole": [
+   "keyhole"
+  ],
+  "slot": [
+   "slit",
+   "groove"
+  ],
+  "knot": [
+   "bead"
+  ],
+  "scoot": [
+   "shuffle",
+   "slide"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings and any first-layer lip"
+  },
+  {
+   "id": "test_fit_knot",
+   "when": "right after printing; again when the string is knotted",
+   "regex": "(?i)try each knot in all three cups"
+  },
+  {
+   "id": "string_check",
+   "when": "the day before",
+   "regex": "(?i)at most 2 cm longer"
+  },
+  {
+   "id": "string",
+   "when": "the day before",
+   "regex": "(?i)cut 4\\.3 m"
+  },
+  {
+   "id": "dry_run",
+   "when": "the day before",
+   "regex": "(?i)steps 1 to 7 on pages 4 and 5 once with another grown-up"
+  },
+  {
+   "id": "if_not",
+   "when": "the day before",
+   "regex": "(?i)whisper a little louder, up to quiet talking"
+  },
+  {
+   "id": "lists",
+   "when": "the day before",
+   "regex": "(?i)write eight lists of 5 short words"
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)set-up \\(3 min\\)"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)wind the string round a thin cup"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "floor",
+   "text": "Your whisper shakes the cup's floor. The floor tugs the string to and fro.",
+   "true_for": [
+    "thin cup",
+    "thick cup (much less)"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "straight",
+   "text": "A straight string passes the tugs on to the other cup, and its floor shakes the air at your friend's ear.",
+   "true_for": [
+    "string straight and touching nothing"
+   ],
+   "false_for": [
+    "string on the floor"
+   ]
+  },
+  {
+   "id": "floppy",
+   "text": "A floppy string has no pull, so the tugs die out: its threads sit loosely, and the floor holds it.",
+   "true_for": [
+    "string on the floor"
+   ],
+   "false_for": [
+    "string straight"
+   ]
+  },
+  {
+   "id": "thick",
+   "text": "A thick floor is stiff and heavy. The same tugs move it far less, so it shakes the air less.",
+   "true_for": [
+    "thick cup at the ear"
+   ],
+   "false_for": [
+    "thin cup"
+   ]
+  },
+  {
+   "id": "not",
+   "text": "The string does not carry air or words: it carries tiny tugs.",
+   "true_for": [
+    "always"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4 step 4 to page 5 step 8",
+   "part": "thin cups on the straight string, pull 0.7 to 4 N",
+   "load_off_by": "a child scoots nearer",
+   "hands_away": "no fingers on the floor of a cup or on the string",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 6, 9-12",
+   "part": "thick cup in place of the listener's thin cup",
+   "load_off_by": "scoot nearer, cups down, then change the cup",
+   "hands_away": "no fingers on the floor of a cup",
+   "hands": {
+    "grown-up": 0,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3",
+   "text": "string straight: 4 or 5 of the 5 words",
+   "model_output": "words_tight 5; 4 or 5 in 94 % of 400 simulated homes; found word by word: 4 or 5 in 81 %, 3 or more in 93 %",
+   "result": "ok"
+  },
+  {
+   "where": "page 3",
+   "text": "string on the floor: 0 or 1",
+   "model_output": "words_floppy 0; 0 or 1 in 90 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 3",
+   "text": "about 9 homes in 10 see at least 3 words of difference",
+   "model_output": "92 % of homes; 2 % see none; 88 % when the whisper is found word by word (steps 5 to 8)",
+   "result": "ok"
+  },
+  {
+   "where": "page 2",
+   "text": "strong thin cups: about 8 homes in 10 see a clear difference",
+   "model_output": "78 % of homes (floor 1.2 mm) against 92 % (floor 0.8 mm)",
+   "result": "ok"
+  },
+  {
+   "where": "page 5",
+   "text": "three lists find the whisper: list 1 word by word, then lists 2 and 3",
+   "model_output": "93 % of homes (one step louder = 3 dB), 98 % (5 dB)",
+   "result": "ok"
+  },
+  {
+   "where": "page 3, page 6",
+   "text": "thick cup: 0 to 3 words",
+   "model_output": "words_thick 1; at least 2 fewer in 90 % of homes; about 27 dB softer",
+   "result": "ok"
+  },
+  {
+   "where": "page 3",
+   "text": "a shout is very loud at the other ear",
+   "model_output": "about 95 dB",
+   "result": "ok"
+  },
+  {
+   "where": "page 3",
+   "text": "a tight string can pull a cup away",
+   "model_output": "a cup let go, speed m/s and flight m: 4 m string: {'strongest pull in use 4 N': [2.9, 1.0], 'firm tug 15 N': [11.0, 3.4]}; 3 m string: {'strongest pull in use 4 N': [2.6, 0.9], 'firm tug 15 N': [9.6, 3.0]}",
+   "result": "ok"
+  }
+ ]
+}

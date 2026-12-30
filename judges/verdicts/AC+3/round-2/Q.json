@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "AC+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/AC+3/cad/out/preview/cup_thin.png, experiments/AC+3/cad/out/preview/cup_thick.png, experiments/AC+3/cad/out/preview/cup_thin_strong.png and all six pages (dist/preview/AC+3/page-1.png, dist/preview/AC+3/page-2.png, dist/preview/AC+3/page-3.png, dist/preview/AC+3/page-4.png, dist/preview/AC+3/page-5.png, dist/preview/AC+3/page-6.png); the figures were also viewed as enlarged crops of the PDF. The score rests on the A4 page images.",
+  "Q5.1, count: page-1.png 'What you need' shows 2 yellow thin cups, 1 purple thick cup and a string with 2 knots; text 'thin cup x2, thick cup x1' = parts.json qty 2 and 1 = spec section 5. Step 1 (page-4.png) carries '2 x thin cup', the 9-12 figure (page-6.png) '1 x thick cup'. The spare strong thin cup (qty 0, variant) is named in the text of page-2.png; its render looks the same as cup_thin.png.",
+  "Q5.1, shape: the low 60 x 30 cup, rounded rim, raised middle and slot end on page-1.png match cup_thin.png; the thick cup has its ribs outside, short of the rim, as in cup_thick.png. The keyhole (8 mm round hole, 2 mm slot ending at the centre) on page-1.png close-up, page-2.png test fit and page-4.png steps 1 and 2 has the proportions of the top view in cup_thin.png.",
+  "Q5.2: 'round hole', 'slot', 'string' (page-1.png), '1 round hole', '2 slot', '3 middle' (page-2.png), 'round hole', 'knot', 'dent' (page-4.png), 'thin floor', 'thick floor' (page-6.png) all end on the feature, and each feature exists in ac_plus_3.py (HOLE_D, SLOT_W, DENT_R, FLOOR_THIN, FLOOR_THICK).",
+  "Q5.3: knot from outside through the round hole (step 1), down the slot to the centre, knot in the dent inside (step 2 section), sit with the string on the floor (3), scoot apart (4), whisper (5), nearer (6), same whisper (7), back (8). The order is possible: slot 2.0 mm holds a knot of 3 mm or more, the hole of 8.0 mm passes it. The round hole is on top in every held pose, as in place_cup(); rims face mouth and ear, floors face each other; no cup is mirrored wrongly.",
+  "Page-3.png room figure: 4 m of string, grown-up beside the middle, as spec section 6. Page-6.png answer and science figures: the string leaves the middle of each floor, knots inside, sections true to the CAD.",
+  "Q5.5: the cups in the figures are posed CAD solids (content/AC+3/illustrations/make_figs.py imports ac_plus_3.py); assets.svg holds no separate drawing of these parts that could drift.",
+  "Why 4 and not 5: page-6.png, 9-12: the text says 'the thick cup, the one with ribs', but the section view beside it shows no rib. The section itself is correct, the thick floor and the label identify the cup, and page-1.png shows the ribs clearly, so the step can be done without a wrong choice."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+3/illustrations/make_figs.py thick() (page 6, 9-12): make the ribs visible on the thick cup, for example a small uncut thick cup beside the section with a label 'ribs'. The alt text already says 'ribs outside', which the picture does not show; correct one of the two.",
+  "content/AC+3/illustrations/make_figs.py parts() (page 1): the front wall hides the round hole; only the slot's end is seen. A steeper view would show the whole keyhole. The close-up above it already does."
+ ],
+ "judged_hash": "62f5fc227770678c721d391af0052cd3259f51fe4b82bb349f3e61c574a89e0e",
+ "pages_viewed": [
+  "dist/preview/AC+3/page-1.png",
+  "dist/preview/AC+3/page-2.png",
+  "dist/preview/AC+3/page-3.png",
+  "dist/preview/AC+3/page-4.png",
+  "dist/preview/AC+3/page-5.png",
+  "dist/preview/AC+3/page-6.png"
+ ],
+ "confidence": "high"
+}

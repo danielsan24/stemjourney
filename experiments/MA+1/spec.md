@@ -10,102 +10,109 @@ row: R10
 bands: [9-12]
 difficulty: 1
 session_minutes: {6-8: null, 9-12: 35}
-print_hours: 1.9
-filament_grams: 60
-mass_model: corrected
+print_hours: 2.0
+filament_grams: 59.6
 source_candidates: [CAND-321]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# MA+1 — How Many Pointy Cups Fill the Box?
+# MA+1: How Many Pointy Cups Fill the Box? (activity card)
 
-## 1. Concept
-A pyramid holds one third of the box (prism) with the same base and height, and a cone holds one third of the cylinder with the same base and height.
-- **6–8:** Not a target band. A younger sibling can scoop and pour and count "one, two, three" pointy cups into the box with the 9–12 child.
-- **9–12:** Volume of a pyramid or cone = ⅓ × base area × height. With a 50 × 50 mm base and 48 mm height, the box holds 120 ml and the pyramid 40 ml; the cylinder (Ø 50, height 48) holds about 94 ml and the cone about 31 ml. So three pointy cups fill the matching straight cup, whatever the base shape.
+## 1. What the card does
+Two pairs of open printed parts: a square box with a pyramid, and a round box with a cone. In each pair the mouth is equally wide and the inside equally deep. The child fills the pointy cup with fine salt, scrapes it flat, pours it into its box and counts how many cups fill the box.
 
-Science note (judge M): filling with a dry pourable fill gives "about 3", not exactly 3, because the fill packs a little differently in a narrow tip than in a wide box and levelling is never perfect. After SET round 4 (judge F) the fill is fine table salt, not dried seeds, so no child handles a seed-sized small part; its grains are far smaller than the tip, so it packs more evenly than seeds; the kitchen-scale check (mass of seeds that fills each) is more accurate, and the error is discussed, not hidden. The inside dimensions are what count; the printed walls are on the outside, and the booklet gives inside sizes.
+- **Question:** Same width, same height. How many pointy cups of salt fill the box?
+- **Idea:** a pointy cup holds one third of the box with the same mouth and the same height.
+- **One thing to change:** the shape of the mouth, square or round. The number stays 3.
+- **The surprise:** many children say 2, because the pointy cup looks like half a box.
+- **9–12, go further:** the same by weight. Put the empty square box on a kitchen scale and press zero. Pour in one level pyramid of salt and read the grams. Fill the box, scrape it flat and read again. Divide: about 3.
+- **Band:** 9–12, as in the selection record. A younger sibling can fill, pour and count with help.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 2. Steps (pages 4 and 5)
+1. Compare: stand the pyramid, tip up, beside the square box. The same height. Hold the mouths together. The same width.
+2. Guess first: 2, 3 or 4 cups?
+3. Set the pyramid tip down in the round box. The round box is only the stand now.
+4. Spoon in salt until there is a hill. One hand holds the rim. Scrape the salt flat with the card.
+5. Lift the pyramid out by its rim. Pour over a corner into the square box, low and slowly, over the tray. Smooth the salt with the back of the spoon. Make a pencil mark for each cup.
+6. Again and again, until the gap to the rim is thinner than the pencil. Pour the last cup in two halves and smooth in between. Count the last cup, even if a little salt is left in it. Write the number.
+7. Tip all the salt back into the bowl, from both boxes and the tray.
+8. Round pair: guess again. The cone sits tip down in the square box; fill the round box. Count and write.
+
+Then the grown-up puts the salt away and sweeps the floor; everybody washes hands.
+
+**Who holds what:** one hand holds the rim, the other fills or scrapes. Pouring takes one or two hands; the box stands on the tray and nobody holds it. How it comes apart: every cup lifts straight out.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`; model estimates)
+| | square pair | round pair |
 |---|---|---|
-| child's role | not a target band; a younger sibling scoops, levels with a card and counts pours aloud | predicts, fills, counts, weighs, compares square and round pairs, writes the rule |
-| reading | read-aloud by the adult (sibling part only) | reads alone |
-| steps the child does | fill the pointy cup, level it with the card, tip it into the box; count | 1 set the pyramid and cone tip-down in a yoghurt pot; 2 predict pours; 3 fill the pyramid level (scrape with card), pour into the box; count until full; 4 the same for cone → cylinder; 5 weigh the salt that fills each of the four on the kitchen scale and divide; 6 Try This Too: the "tall-thin" pyramid with the same volume but a different base |
-| prediction form | (sibling) pick: "2 / 3 / 4 cups" picture | sentence + reason: "It will take __ pyramids to fill the box, because…" |
-| why-it-works | (sibling) picture: three pointy cups pouring into one box | Claim–Evidence–Reasoning using pour counts and masses |
+| box holds, filled level | 120 ml (5 × 5 × 4.8 cm) | about 94 ml |
+| pointy cup holds | 40 ml | about 31 ml |
+| cups that fill the box | 3 | 3 |
+| salt in the full box | about 150 g (132 to 172 g) | about 118 g (103 to 135 g) |
+| salt in one cup | about 50 g (44 to 58 g) | about 39 g (34 to 45 g) |
 
-## 3. Pedagogical devices used
-- **POE:** Prediction Moment (pours), Try It (pour, weigh), Why It Works. Introduced in MS-1.
-- **CER (9–12):** introduced in MC-1.
-- **Productive failure:** most children predict 2 ("it's half a box, pointy") — the pyramid looks bigger than it is because it is as tall as the box. The first pour count comes out "about 3", and the scale shows exactly why.
-- **Dialogic prompts:** "Where does the pyramid lose its space?", "Why might we get 2.9 and not 3?", "Would a round base change the rule?"
-- **Guess-then-Go:** from MS-1.
-- **Guided discovery:** pictured filling; the round pair is open ("does the rule work for round ones too?").
+One cup is 16 mm of salt in the box. After 2 cups the gap to the rim is about 16 mm, so nobody takes 2 for full; a fourth cup has no room. By weight, box divided by cup gives 2.9 to 3.3 in 9 of 10 homes.
 
-## 4. Builds on
-- **Earlier episodes:** MA-1: comparing shapes that share one measurement (there: same width; here: same base and height) and a measured surprise about shape. MS-1: the kitchen scale and estimate-then-measure.
-- **Prerequisites for an optional entry:** MA-1 done (the same-measurement idea); the child can read the kitchen scale (MS-1). Recap in the booklet: "Remember the rollers that were all 40 mm wide but different shapes? These cups are all the same height and base, but different shapes."
+**20000 simulated homes** (salt, how tightly it lies in cup and box, scraping, spilling, print size and the child's eye, all varied at once):
 
-## 5. Episode premise
-Teo's family's ice-cream cones and the shop's square tubs are "the same size" on the label of the summer stall in the courtyard, but Mira doesn't believe it. The children print a box, a pyramid, a cylinder and a cone, all as tall and as wide as each other, and fill them with salt to find out. Full premise: `content/MA+1/premise.md`.
-
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** about 3 pyramids fill the box, and about 3 cones fill the cylinder. Masses: fine table salt weighs roughly 1.2 g per ml loose, so e.g. box ≈ 145 g, pyramid ≈ 48 g (find your own): ratio 3.0 within ±0.2.
-- **Designed expected failure (productive failure):** the "2 pyramids" prediction fails.
-
-| symptom | cause | recovery |
+| way of filling | both pairs count 3 | gap after 3 cups, 9 of 10 homes (minus: salt left over) |
 |---|---|---|
-| Count comes out 2½ or 3½ | heaped or under-filled pours | scrape each pour level with the card edge; tap the cup once to settle; repeat |
-| Salt spills everywhere | pouring from high up | pour over the tray, low and slowly; tray catches spills; tip the tray's salt back into the bowl with the card |
-| Masses don't give 3 | scale tare not set to zero with the empty shape on it | put the empty shape on, press tare (zero), then fill |
-| Pyramid wobbles and tips | not seated in its pot | sit it tip-down in the yoghurt pot, rim level; the pot holds it while you fill |
-| A printed shape leaks salt at a seam | gap from under-extrusion | adult reprints with 3 walls; tape over the gap from outside |
+| **scrape flat, pour, smooth with a spoon (this card)** | **99.6 %** | −2.6 to +3.5 mm |
+| the box is shaken to flatten the salt | 92.0 % | −0.1 to +6.0 mm |
+| cups heaped, not scraped | 81.5 % | −14.2 to −3.6 mm |
 
-## 7. Time
-- **Printing:** ≈ 1.9 h, 60 g on the corrected mass model (Q-009); the pre-Q-009 plan (62 g, 3.0 h) re-estimates to 77.5 g, 3.66 h. Re-planned in the shrink pass (§8). Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s; all walls 1.2 mm, so shell = volume):
-  - box (×1): inside 50 × 50 × 48, open top; volume ≈ 15.1 cm³ → 18.7 g, 0.52 h
-  - pyramid (×1): inside base 50 × 50, height 48, 3 mm rim; volume ≈ 7.3 cm³ → 9.0 g, 0.25 h
-  - cylinder (×1): inside Ø 50 × 48, open top; volume ≈ 11.9 cm³ → 14.7 g, 0.41 h
-  - cone (×1): inside Ø 50, height 48, 3 mm rim; volume ≈ 5.7 cm³ → 7.1 g, 0.20 h
-  - tall-thin pyramid (×1): inside base 40 × 40, height 75, 3 mm rim; volume ≈ 8.1 cm³ → 10.0 g, 0.28 h
-  - one plate 0.15 h. Total 59.5 g, 1.82 h (rounded to 60 g, 1.9 h).
-- **Family session:** 9–12: 35 min (≤ 60). Younger sibling joins for 15 min.
-- **Adult prep:** 5 min: set out the tray, about 300 g of fine table salt in a bowl, a piece of card, the kitchen scale.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm it when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+So the card scrapes every cup, smooths with a spoon and never shakes the box. The rule "a gap thinner than a pencil is full" makes the count certain. The effect is modelled, not bench-tested; every assumption is listed in `expected.md` as "assumed, not measured".
+
+## 4. If it doesn't work
+The rows are in `contract.json` (`failure_rows`): full too early, not full, cup tips over, salt runs over the side, lumpy salt, salt trickles out.
+
+## 5. Time
+Print 2.0 h (slicer estimate). Grown-up: 5 minutes for the test fit and the window check, 5 minutes for one trial cup the day before. Session 35 min: set-up 3, compare and guess 4, square pair 8, round pair 8, by weight 7, clean-up 5. Estimates.
+
+## 6. Reuse
+No Core part is reused. The card needs nothing from station MA-1.
+
+## 7. Printing
+One plate (220 mm bed), one plate (180 mm bed). OrcaSlicer, Bambu Lab A1, stock profile: **59.6 g, 2.0 h**; the plates load and slice cleanly for the A1, P2S and A1 mini (printers and profiles: `print/compatibility.md`). A1 mini: native fit. Ordinary PLA, 0.20 mm layers, no supports, no brim, nothing to change in the slicer.
 
 ## 8. Bill of materials
-**Printed parts**
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| square box | 1 | 52.6 × 52.6 × 49.2 | is filled; stand for the cone |
+| pyramid | 1 | 61 × 61 × 49.2 | pointy cup, square mouth |
+| round box | 1 | Ø 52.6 × 49.2 | is filled; stand for the pyramid |
+| cone | 1 | Ø 61 × 49.2 | pointy cup, round mouth |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Square box (prism) | open-top box, inside 50 × 50 × 48 mm; inside-size label raised on the side (a debossed label would thin the 1.2 mm wall) | 53 × 53 × 49 | PLA (walls 1.2) | — |
-| Square pyramid | open-base pyramid, inside base 50 × 50, inside height 48, 3 mm rim to hold and to rest on a pot; printed base-down (walls lean 28°, no supports); filled tip-down in a yoghurt pot | 56 × 56 × 50 | PLA | — |
-| Cylinder | open-top, inside Ø 50 × 48 | Ø 53 × 49 | PLA | — |
-| Cone | open-base cone, inside Ø 50, height 48, 3 mm rim; printed base-down | Ø 56 × 50 | PLA | — |
-| Tall-thin pyramid (Try This Too) | inside base 40 × 40, height 75 (same volume as the main pyramid, 40 ml), 3 mm rim | 46 × 46 × 77 | PLA | — |
+**Needed:** fine table salt, about 300 g (a mug full); a baking tray with a rim; a bowl; a dessert spoon; a piece of stiff card with one straight side, about 10 cm long, such as an old postcard (if it must be cut, a grown-up cuts it); a pencil. **Nice to have:** a kitchen scale that shows single grams (9–12). **Top-up:** none. The fullest box takes at most 172 g, so at least 128 g is left to spoon from.
 
-Episode total: **≈ 60 g, ≈ 1.9 h** (corrected-model plan, not yet confirmed by CAD).
+## 9. Safety
+| hazard | rule |
+|---|---|
+| eating salt | nobody tastes or eats it: a few spoonfuls can make a child very ill; parts never for food or drink; afterwards in a labelled jar with a lid, or in the bin; swallowed salt: a doctor or poison centre at once |
+| salt in eyes | salty fingers away from eyes; rinse with clean, lukewarm tap water; wash hands at the end |
+| salt on the floor | pour low over the tray; sweep up at once, it is slippery |
+| small things | only fine salt goes in, never beans, seeds, beads or rice; every printed part is 49 mm or more on every side |
+| points and edges | cup tips are blunt (flat 4.4 mm wide), corners rounded; the grown-up clears strings and first-layer lips |
+| tipping | about 0.3 N at the rim tips a full cup and its stand, so one hand holds the rim; it would only spill salt on the tray |
+| broken bits | check before every session, bin them; stop if a box, the pyramid or the cone cracks or chips |
+| under 3 | salt, parts and broken bits out of reach, during and after the session |
+| kitchen scale (9–12) | the grown-up sets it out and puts it away; its battery door stays shut, a small battery can badly hurt a child who swallows it; out of reach of children under 3 |
 
-- **Shrink pass:** 77.5 g, 3.66 h → 60 g, 1.9 h (target met). Tried and kept: height 60 → 48 mm with the 50 mm base unchanged (box 120 ml, pyramid 40 ml: rounder numbers, and the tip angle gets wider, so seeds pack better in the tip); the stand dropped (a yoghurt pot holds each pointy cup tip-down); the tall-thin pyramid 94 → 75 mm. Design fix from the fresh look: the debossed size label would have left a 0.6 mm wall that can split and leak; it is now raised. Tried and rejected: a smaller base (40 mm: the narrow tip packs seeds worse and the ratio drifts further from 3), 1.0 mm walls (below the 1.2 mm floor), and a card tall-thin pyramid (seams bulge and leak, which would fake the result).
+No water, magnets, heat, pressure, sharp tools, light or noise. All lines, word for word: `contract.json` `required_lines`.
 
-**Home kit:** fine table salt ≈ 300 g (from the kitchen, kept afterwards in a labelled "experiments only" jar); yoghurt pot ×1 (holds a pointy cup tip-down while it is filled); a baking tray or large plate (spill tray); a piece of card (leveller); kitchen scale; pencil and paper.
+## 10. Licence provenance
+CAND-321: "Tetra volume / tetra measures", https://www.arvindguptatoys.com/toys/Tetravolume.html. Licence not stated: treated as not allowed, cited by URL only. **Redesign from concept: no geometry, text or images copied.** The one-third rule is classical mathematics.
 
-**Top-up:** none.
+## 11. Not yet known
+Nothing has been printed. A bench run must confirm the counts, how much salt misses the box when pouring (the model takes at most 5 %), and that the thin walls have no holes (`cad/print_notes.md`, "Needs a human").
 
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** no listed hazards. The salt is a kitchen-kit food but is not eaten after use (it has been in printed parts; F18): it goes back in a labelled jar for experiments only, or in the bin. Hands are washed after; no rubbing eyes with salty fingers. Printing is adult-only, ventilated, children away from the printer.
-- **Rule 18 (magnets):** none. **Rule 19 (batteries):** none. **Rule 20 (pressure):** none. **Water:** none (dry salt only; the source's water variant is not used because prints may seep).
-- **Rule 21 (small parts, tools):** no small parts: the fill is fine table salt, not dried seeds or beans (which are a choking and nose/ear hazard), so the child pours and levels freely. The session stays on the tray and the adult sweeps up after; younger children in the house are kept away from the bowl. All printed parts ≥ 46 mm. No tools.
-- **Rule 22 (Grown-up check):** hazards: salt in eyes, spilled salt on the floor. Adult: sets out and tidies the salt, sweeps the floor. Child: pours, levels, counts, weighs, records; younger sibling scoops with the adult beside them. Clean-up: salt into a labelled "experiments only" jar; wipe the tray; wash hands.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Matematica: spazio e figure (solidi: prisma, piramide, cilindro, cono), misure di capacità; "riconoscere, denominare e descrivere figure geometriche".
-- **NGSS:** using mathematics and computational thinking (ratio of volumes); planning and carrying out investigations (two measures: pour count and mass); analysing data (spread around 3); constructing explanations (CER).
-
-## 11. Licence provenance
-- CAND-321: "Tetra volume / tetra measures", https://www.arvindguptatoys.com/toys/Tetravolume.html — licence not stated on the fetched page; treated as not allowed.
-- **Redesign from concept: no geometry, text or images copied.** The ⅓ volume relation is classical mathematics; the shapes and the tall-thin variant are original.
+## 12. Changes from the prepared spec
+- **The boxes are the stands, no yoghurt pot.** A pot is often wider than the cup's rim, so the cup would fall in or lean. Now each cup sits in the box of the other pair, at a height set by the CAD.
+- **Four parts, not five.** The tall, thin pyramid is out: it had no box of its own to fill, and it was a second thing to change.
+- **Blunt tips.** The planned cups ended in a sharp point. The outside now ends in a flat tip; the inside still runs to a point, so the volumes hold.
+- **All four parts are equally tall outside too**, so the child can see "same height" by standing them side by side. No raised size labels.
+- **Scrape, smooth, do not shake**, and a clear rule for "full": from the simulated homes.
+- **By weight in one box**, instead of weighing four parts. The planned 145 g and 48 g are now about 150 g and 50 g.
+- **Stronger salt rules:** the plan named only salt in eyes and on the floor.
+- **Out:** story sections and stamp. Grams and hours are now the slicer's: 60 g, 1.9 h → 59.6 g, 2.0 h.

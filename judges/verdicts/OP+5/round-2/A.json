@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "OP+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "A5.1: `make cad EP=OP+5` rebuilt drum, base and base_easy as .stl and .3mf from the parametric source experiments/OP+5/cad/op_plus_5.py. `make cad-check`: all three ok, watertight, one body, zero overhang area; my own trimesh check of the STLs agrees.",
+  "Images viewed: experiments/OP+5/cad/out/preview/drum.png, base.png, base_easy.png. Drum is open side up with 12 slits; base is flat with pin up. Both declared orientations are self-supporting.",
+  "A5.3 geometry: largest part 143.96 x 63.98 x 21.4 mm (envelope 170). Walls 1.59-1.6 mm drum, 3.0 mm base, 2.2 mm under the dent of base_easy. Bridges 10.4 mm (hub ceiling, z 14.4) and 4 mm (slit tops, seen in source).",
+  "A5.3 caps: volume model 66.1 g / 2.0 h, print tier light, 0 points; print_notes.md 'Estimates' states 62.9 g / 2.07 h from the slicer. Under the 72 g / 3.6 h design target, so no shrink pass is needed.",
+  "A5.2 fit: PIN_D 10.0, TURN_CLEAR 0.40 and PIN_EASY 0.30 are named parameters. Sections of the exported meshes measure pin 10.0, bore 10.4, easy pin 9.7 mm. 0.40 mm is in the free class (+0.35/+0.50); with both parts 0.15 mm off it is 0.10 to 0.70 mm, still free, and the rim dips 3.08 mm at most against a 4 mm gap (assembly_checks.json).",
+  "A5.2 adjustment: print_notes.md 'Fits' and 'After printing' give a test fit with a time criterion, then clear the hole, pencil on the tip, then the marked spare base_easy. The Week 1 coupon is referenced. No bought object enters a bore, so the +0.15 mm bore rule has no case here.",
+  "Compatibility: print/compatibility.md records bed and stock PLA profile for the four target printers and the A1 mini; print_notes.md names the same profiles. It says openly that the Prusa and Creality profiles were not sliced and nothing was printed. I did not re-run the slicer.",
+  "A1 mini: native fit, no brim, plates in experiments/OP+5/cad/out/bed_180mm/ (the current name of out/a1mini). plate_1.3mf holds base + drum in 143.96 x 161.57 mm, clear of the detection corner; variants.3mf holds base_easy.",
+  "A5.4: no LW-PLA part, does not apply.",
+  "Why not 5: small gaps in the documented verification and in the fit table, listed in non_blocking; none changes what a family prints or does."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/OP+5/cad/print_notes.md 'Printer compatibility': slice plate_1 with the Prusa CORE One+ and Creality K3 profiles and record the result; today only the A1, P2S and A1 mini are stated as sliced.",
+  "experiments/OP+5/cad/print_notes.md 'Fits', row 'drum on the easy base's pin': say that 0.70 mm is deliberately above the free class (+0.35 to +0.50 mm) because this base is only for holes that come out tight.",
+  "experiments/OP+5/cad/print_notes.md 'Fits', 'Week 1 fit-gauge coupon': say what result on the coupon means 'this printer makes holes tight' (the ladders test bought objects), or rely on the drum test fit alone."
+ ],
+ "judged_hash": "91576972fcc42f030f4abf6a73cf1f9118e173a284e71531d3f0452df44b1349",
+ "confidence": "high"
+}

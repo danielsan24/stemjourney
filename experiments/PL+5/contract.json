@@ -1,0 +1,717 @@
+{
+ "item": "PL+5",
+ "title": "Count the Wind",
+ "station": null,
+ "concept": "Wind pushes harder on the open side of a cup than on its pointed back, so a ring of cups turns with the pointed backs first; the stronger the wind, the more turns in 10 seconds.",
+ "variable": "the place, and with it the strength of the wind: close behind a wall, or out in the open; the same rotor, the same 10 seconds",
+ "explorers_question": "The wind blows on all four cups. Which way will they go round?",
+ "answer": {
+  "statement": "The pointed backs always go first, wherever the wind comes from, and in the open the rotor makes more turns in 10 seconds than behind a wall.",
+  "tokens": [
+   "(?i)\\b(pointed )?(backs?|points?|pointed sides?) (always )?(go|goes|went|move|moves|lead|leads) first\\b",
+   "(?i)\\balways the same way round\\b",
+   "(?i)\\bmore turns in the open\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bpush(es)? harder\\b",
+   "(?i)\\bslips? (past|round|around)\\b",
+   "(?i)\\bcaught in the (open )?cup\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the rotor at rest, hanging on the handle; the places; a cup marked with paper. Never an arrow for the way it turns, never motion lines, never a number of turns. The Grown-up check gives the numbers to the adult, not the way round"
+ },
+ "guesses": [
+  {
+   "guess": "Open side first. The cups scoop up the air.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)the cups scoop up the air"
+  },
+  {
+   "guess": "Pointed side first, like an arrow.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)first, like an arrow"
+  },
+  {
+   "guess": "It changes. It depends on where the wind comes from.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)depends on where the wind comes from"
+  }
+ ],
+ "parts": [
+  {
+   "id": "rotor",
+   "name": "rotor",
+   "qty": 1,
+   "role": "turns in the wind: four cups on a cross, with a hub",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "handle",
+   "name": "handle",
+   "qty": 1,
+   "role": "held in one hand; the rotor hangs on its blunt tip",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "paper",
+    "qty": "a strip 2 x 6 cm, and a sheet to write on"
+   },
+   {
+    "item": "tape",
+    "qty": "a little"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   },
+   {
+    "item": "clock or timer",
+    "qty": "1, or the phone"
+   }
+  ],
+  "nice": [
+   {
+    "item": "marker",
+    "why": "colours the paper strip, so the marked cup is easy to see"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "open_low",
+   "what": "fewest turns in 10 s in the open, 9 of 10 homes",
+   "unit": "turns",
+   "tolerance": 1,
+   "booklet_regex": "(?i)about (\\d+) to \\d+ turns in 10 seconds in the open",
+   "page": 2
+  },
+  {
+   "id": "open_high",
+   "what": "most turns in 10 s in the open, 9 of 10 homes",
+   "unit": "turns",
+   "tolerance": 1,
+   "booklet_regex": "(?i)about \\d+ to (\\d+) turns in 10 seconds in the open",
+   "page": 2
+  },
+  {
+   "id": "wall_high",
+   "what": "most turns in 10 s close behind a wall, 9 of 10 homes",
+   "unit": "turns",
+   "tolerance": 1,
+   "booklet_regex": "(?i)0 to (\\d+) turns close behind a wall",
+   "page": 2
+  },
+  {
+   "id": "spin_check_s",
+   "what": "seconds the rotor runs on after a gentle push, at least",
+   "unit": "s",
+   "tolerance": 0,
+   "booklet_regex": "(?i)turn on by itself for (\\d+) seconds or more",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "The rotor does not turn in the open.",
+   "recovery": "Hold the handle upright. Rub pencil lead on the tip again. Still nothing? There is too little wind. Walk quickly on a clear, flat path with the handle held upright. Look ahead. The grown-up walks beside you and watches the rotor. Never run. Then stop and look: which side goes first while it slows down? No good place outdoors? Do the same quick walk in a long, clear corridor or hall with a flat floor, away from stairs.",
+   "fix_regex": "(?i)There[\\s*]+is[\\s*]+too[\\s*]+little[\\s*]+wind\\."
+  },
+  {
+   "symptom": "The rotor rubs or ticks on the handle.",
+   "recovery": "The handle leans. Hold it upright. A grown-up pulls any string out of the rotor's hole.",
+   "fix_regex": "(?i)The[\\s*]+handle[\\s*]+leans\\."
+  },
+  {
+   "symptom": "It turns too fast to count.",
+   "recovery": "Write \"too fast to count\". That is a result too: a lot of wind. Count in a calmer spot.",
+   "fix_regex": "(?i)That[\\s*]+is[\\s*]+a[\\s*]+result[\\s*]+too"
+  },
+  {
+   "symptom": "Every count is different.",
+   "recovery": "The wind comes in puffs. Count three times and take the middle number.",
+   "fix_regex": "(?i)take[\\s*]+the[\\s*]+middle[\\s*]+number"
+  },
+  {
+   "symptom": "Both places give the same number.",
+   "recovery": "Go closer to the wall. Find the spot where you feel no wind on your face. Or is the open spot sheltered too? Go further from the wall. Stop where you feel the wind on your face.",
+   "fix_regex": "(?i)is[\\s*]+the[\\s*]+open[\\s*]+spot[\\s*]+sheltered[\\s*]+too\\?[\\s*]+Go[\\s*]+further[\\s*]+from[\\s*]+the[\\s*]+wall"
+  },
+  {
+   "symptom": "You lose sight of the marked cup.",
+   "recovery": "Colour the paper strip darker, or use a white strip on a dark rotor. Or the grown-up holds the handle and you only count.",
+   "fix_regex": "(?i)the[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+handle[\\s*]+and[\\s*]+you[\\s*]+only[\\s*]+count"
+  },
+  {
+   "symptom": "A part cracks, or the rotor falls.",
+   "recovery": "Stop. The grown-up looks for cracks. A cracked part goes in the bin and a new one is printed before the next session. No cracks? Hang it on again.",
+   "fix_regex": "(?i)No[\\s*]+cracks\\?[\\s*]+Hang[\\s*]+it[\\s*]+on[\\s*]+again\\."
+  },
+  {
+   "symptom": "The wind lifts the rotor off.",
+   "recovery": "Stop. Lower the handle and take the rotor inside.",
+   "fix_regex": "(?i)Stop\\.[\\s*]+Lower[\\s*]+the[\\s*]+handle[\\s*]+and[\\s*]+take[\\s*]+the[\\s*]+rotor[\\s*]+inside\\."
+  },
+  {
+   "symptom": "The paper strip comes loose.",
+   "recovery": "Lower the rotor out of the wind and let it slow down by itself. Then hold it still. Tape the strip down again on both sides.",
+   "fix_regex": "(?i)let[\\s*]+it[\\s*]+slow[\\s*]+down[\\s*]+by[\\s*]+itself\\.[\\s*]+Then[\\s*]+hold[\\s*]+it[\\s*]+still\\."
+  },
+  {
+   "symptom": "The rotor stands still behind the wall.",
+   "recovery": "Write 0. That is a result too: very little wind.",
+   "fix_regex": "(?i)Write[\\s*]+0\\.[\\s*]+That[\\s*]+is[\\s*]+a[\\s*]+result[\\s*]+too:[\\s*]+very[\\s*]+little[\\s*]+wind\\."
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: a strip of paper, about 2 cm wide and 6 cm long; sticky tape; a pencil and paper to write on; a clock or timer that shows seconds.",
+   "regex": "(?i)Needed:[\\s*]+a[\\s*]+strip[\\s*]+of[\\s*]+paper,[\\s*]+about[\\s*]+2[\\s*]+cm[\\s*]+wide[\\s*]+and[\\s*]+6[\\s*]+cm[\\s*]+long;[\\s*]+sticky[\\s*]+tape;[\\s*]+a[\\s*]+pencil[\\s*]+and[\\s*]+paper[\\s*]+to[\\s*]+write[\\s*]+on;[\\s*]+a[\\s*]+clock[\\s*]+or[\\s*]+timer[\\s*]+that[\\s*]+shows[\\s*]+seconds\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a dark marker, to colour the paper strip.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+dark[\\s*]+marker,[\\s*]+to[\\s*]+colour[\\s*]+the[\\s*]+paper[\\s*]+strip\\.",
+   "why": "B"
+  },
+  {
+   "id": "place_row",
+   "page": 1,
+   "text": "Needed outdoors: a wall or a thick hedge, and an open spot near it, away from traffic, water and steep drops. Choose a dry day when leaves and small twigs keep moving.",
+   "regex": "(?i)Needed[\\s*]+outdoors:[\\s*]+a[\\s*]+wall[\\s*]+or[\\s*]+a[\\s*]+thick[\\s*]+hedge,[\\s*]+and[\\s*]+an[\\s*]+open[\\s*]+spot[\\s*]+near[\\s*]+it,[\\s*]+away[\\s*]+from[\\s*]+traffic,[\\s*]+water[\\s*]+and[\\s*]+steep[\\s*]+drops\\.[\\s*]+Choose[\\s*]+a[\\s*]+dry[\\s*]+day[\\s*]+when[\\s*]+leaves[\\s*]+and[\\s*]+small[\\s*]+twigs[\\s*]+keep[\\s*]+moving\\.",
+   "why": "B, K, F"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download PL-plus-5-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (two plates).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+PL-plus-5-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(two[\\s*]+plates\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, your slicer's standard 0.20 mm profile, no supports, no brim. Leave the parts as they lie on the plate: the rotor with its cross down, the handle with its foot down.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+parts[\\s*]+as[\\s*]+they[\\s*]+lie[\\s*]+on[\\s*]+the[\\s*]+plate:[\\s*]+the[\\s*]+rotor[\\s*]+with[\\s*]+its[\\s*]+cross[\\s*]+down,[\\s*]+the[\\s*]+handle[\\s*]+with[\\s*]+its[\\s*]+foot[\\s*]+down\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand, also inside the rotor's hole. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+inside[\\s*]+the[\\s*]+rotor's[\\s*]+hole\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: rub pencil lead on the small round tip of the handle. Hold the handle upright and hang the rotor on it. Push a cup gently. The rotor should turn on by itself for 5 seconds or more, without rubbing on the handle.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+rub[\\s*]+pencil[\\s*]+lead[\\s*]+on[\\s*]+the[\\s*]+small[\\s*]+round[\\s*]+tip[\\s*]+of[\\s*]+the[\\s*]+handle\\.[\\s*]+Hold[\\s*]+the[\\s*]+handle[\\s*]+upright[\\s*]+and[\\s*]+hang[\\s*]+the[\\s*]+rotor[\\s*]+on[\\s*]+it\\.[\\s*]+Push[\\s*]+a[\\s*]+cup[\\s*]+gently\\.[\\s*]+The[\\s*]+rotor[\\s*]+should[\\s*]+turn[\\s*]+on[\\s*]+by[\\s*]+itself[\\s*]+for[\\s*]+5[\\s*]+seconds[\\s*]+or[\\s*]+more,[\\s*]+without[\\s*]+rubbing[\\s*]+on[\\s*]+the[\\s*]+handle\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "mark_prep",
+   "page": 2,
+   "text": "The day before, cut the paper strip. The rotor is a light colour? Colour the strip dark first.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+cut[\\s*]+the[\\s*]+paper[\\s*]+strip\\.[\\s*]+The[\\s*]+rotor[\\s*]+is[\\s*]+a[\\s*]+light[\\s*]+colour\\?[\\s*]+Colour[\\s*]+the[\\s*]+strip[\\s*]+dark[\\s*]+first\\.",
+   "why": "K, R, F14"
+  },
+  {
+   "id": "choose_day",
+   "page": 2,
+   "text": "Choose the day: leaves and small twigs keep moving. In less wind the rotor often stands still.",
+   "regex": "(?i)Choose[\\s*]+the[\\s*]+day:[\\s*]+leaves[\\s*]+and[\\s*]+small[\\s*]+twigs[\\s*]+keep[\\s*]+moving\\.[\\s*]+In[\\s*]+less[\\s*]+wind[\\s*]+the[\\s*]+rotor[\\s*]+often[\\s*]+stands[\\s*]+still\\.",
+   "why": "K"
+  },
+  {
+   "id": "check_place",
+   "page": 2,
+   "text": "Go and look at the place first: flat ground, no traffic, no water, no steep drop. Never use a balcony, a roof or a wall to stand on.",
+   "regex": "(?i)Go[\\s*]+and[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+place[\\s*]+first:[\\s*]+flat[\\s*]+ground,[\\s*]+no[\\s*]+traffic,[\\s*]+no[\\s*]+water,[\\s*]+no[\\s*]+steep[\\s*]+drop\\.[\\s*]+Never[\\s*]+use[\\s*]+a[\\s*]+balcony,[\\s*]+a[\\s*]+roof[\\s*]+or[\\s*]+a[\\s*]+wall[\\s*]+to[\\s*]+stand[\\s*]+on\\.",
+   "why": "F"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, check, cut the paper strip, choose the day and the place, and call out the 10 seconds. The child does: marks a cup, guesses, holds the handle, counts and writes.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+cut[\\s*]+the[\\s*]+paper[\\s*]+strip,[\\s*]+choose[\\s*]+the[\\s*]+day[\\s*]+and[\\s*]+the[\\s*]+place,[\\s*]+and[\\s*]+call[\\s*]+out[\\s*]+the[\\s*]+10[\\s*]+seconds\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+marks[\\s*]+a[\\s*]+cup,[\\s*]+guesses,[\\s*]+holds[\\s*]+the[\\s*]+handle,[\\s*]+counts[\\s*]+and[\\s*]+writes\\.",
+   "why": "F17"
+  },
+  {
+   "id": "small_hands",
+   "page": 3,
+   "text": "Easier for small hands: you hold the handle while the child counts.",
+   "regex": "(?i)Easier[\\s*]+for[\\s*]+small[\\s*]+hands:[\\s*]+you[\\s*]+hold[\\s*]+the[\\s*]+handle[\\s*]+while[\\s*]+the[\\s*]+child[\\s*]+counts\\.",
+   "why": "R"
+  },
+  {
+   "id": "faces_back",
+   "page": 3,
+   "text": "The rotor spins. Keep faces, hair and fingers away from it, and hold it out to the side, never towards anyone. To stop it, lower it out of the wind and let it slow down by itself.",
+   "regex": "(?i)The[\\s*]+rotor[\\s*]+spins\\.[\\s*]+Keep[\\s*]+faces,[\\s*]+hair[\\s*]+and[\\s*]+fingers[\\s*]+away[\\s*]+from[\\s*]+it,[\\s*]+and[\\s*]+hold[\\s*]+it[\\s*]+out[\\s*]+to[\\s*]+the[\\s*]+side,[\\s*]+never[\\s*]+towards[\\s*]+anyone\\.[\\s*]+To[\\s*]+stop[\\s*]+it,[\\s*]+lower[\\s*]+it[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+wind[\\s*]+and[\\s*]+let[\\s*]+it[\\s*]+slow[\\s*]+down[\\s*]+by[\\s*]+itself\\.",
+   "why": "F15"
+  },
+  {
+   "id": "hold_guard",
+   "page": 3,
+   "text": "Hold the handle under the wide disc: the disc keeps your hand away from the cups.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+handle[\\s*]+under[\\s*]+the[\\s*]+wide[\\s*]+disc:[\\s*]+the[\\s*]+disc[\\s*]+keeps[\\s*]+your[\\s*]+hand[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+cups\\.",
+   "why": "F15"
+  },
+  {
+   "id": "no_running",
+   "page": 3,
+   "text": "Stand still to count. Never run with the handle.",
+   "regex": "(?i)Stand[\\s*]+still[\\s*]+to[\\s*]+count\\.[\\s*]+Never[\\s*]+run[\\s*]+with[\\s*]+the[\\s*]+handle\\.",
+   "why": "F"
+  },
+  {
+   "id": "weather_stop",
+   "page": 3,
+   "text": "Go inside when big branches move, or when you see lightning or hear thunder.",
+   "regex": "(?i)Go[\\s*]+inside[\\s*]+when[\\s*]+big[\\s*]+branches[\\s*]+move,[\\s*]+or[\\s*]+when[\\s*]+you[\\s*]+see[\\s*]+lightning[\\s*]+or[\\s*]+hear[\\s*]+thunder\\.",
+   "why": "F"
+  },
+  {
+   "id": "no_climbing",
+   "page": 3,
+   "text": "Keep both feet on the ground. Never climb on anything to find more wind.",
+   "regex": "(?i)Keep[\\s*]+both[\\s*]+feet[\\s*]+on[\\s*]+the[\\s*]+ground\\.[\\s*]+Never[\\s*]+climb[\\s*]+on[\\s*]+anything[\\s*]+to[\\s*]+find[\\s*]+more[\\s*]+wind\\.",
+   "why": "F"
+  },
+  {
+   "id": "sun",
+   "page": 3,
+   "text": "Never look towards the sun while you count.",
+   "regex": "(?i)Never[\\s*]+look[\\s*]+towards[\\s*]+the[\\s*]+sun[\\s*]+while[\\s*]+you[\\s*]+count\\.",
+   "why": "F"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "Use only the two printed parts. Both are about 50 mm or more on every side. Hang nothing small on the rotor.",
+   "regex": "(?i)Use[\\s*]+only[\\s*]+the[\\s*]+two[\\s*]+printed[\\s*]+parts\\.[\\s*]+Both[\\s*]+are[\\s*]+about[\\s*]+50[\\s*]+mm[\\s*]+or[\\s*]+more[\\s*]+on[\\s*]+every[\\s*]+side\\.[\\s*]+Hang[\\s*]+nothing[\\s*]+small[\\s*]+on[\\s*]+the[\\s*]+rotor\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the four cups, the cross and the handle's tip for cracks and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+four[\\s*]+cups,[\\s*]+the[\\s*]+cross[\\s*]+and[\\s*]+the[\\s*]+handle's[\\s*]+tip[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a cup, the cross, the hub or the handle cracks or chips, or if the wind lifts the rotor off: lower the handle and take the rotor inside.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+cup,[\\s*]+the[\\s*]+cross,[\\s*]+the[\\s*]+hub[\\s*]+or[\\s*]+the[\\s*]+handle[\\s*]+cracks[\\s*]+or[\\s*]+chips,[\\s*]+or[\\s*]+if[\\s*]+the[\\s*]+wind[\\s*]+lifts[\\s*]+the[\\s*]+rotor[\\s*]+off:[\\s*]+lower[\\s*]+the[\\s*]+handle[\\s*]+and[\\s*]+take[\\s*]+the[\\s*]+rotor[\\s*]+inside\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the rotor, the handle, the paper strip and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+rotor,[\\s*]+the[\\s*]+handle,[\\s*]+the[\\s*]+paper[\\s*]+strip[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): about 2 to 15 turns in 10 seconds in the open, and 0 to 3 turns close behind a wall. The wind comes in puffs, so two counts are rarely the same.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+about[\\s*]+2[\\s*]+to[\\s*]+15[\\s*]+turns[\\s*]+in[\\s*]+10[\\s*]+seconds[\\s*]+in[\\s*]+the[\\s*]+open,[\\s*]+and[\\s*]+0[\\s*]+to[\\s*]+3[\\s*]+turns[\\s*]+close[\\s*]+behind[\\s*]+a[\\s*]+wall\\.[\\s*]+The[\\s*]+wind[\\s*]+comes[\\s*]+in[\\s*]+puffs,[\\s*]+so[\\s*]+two[\\s*]+counts[\\s*]+are[\\s*]+rarely[\\s*]+the[\\s*]+same\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "no_wind_plan",
+   "page": 3,
+   "text": "No wind that day? Walk quickly on a clear, flat path with the handle held upright. The child looks ahead, you walk beside and watch the rotor.",
+   "regex": "(?i)No[\\s*]+wind[\\s*]+that[\\s*]+day\\?[\\s*]+Walk[\\s*]+quickly[\\s*]+on[\\s*]+a[\\s*]+clear,[\\s*]+flat[\\s*]+path[\\s*]+with[\\s*]+the[\\s*]+handle[\\s*]+held[\\s*]+upright\\.[\\s*]+The[\\s*]+child[\\s*]+looks[\\s*]+ahead,[\\s*]+you[\\s*]+walk[\\s*]+beside[\\s*]+and[\\s*]+watch[\\s*]+the[\\s*]+rotor\\.",
+   "why": "K, F"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: lift the rotor off, take off the paper strip and put it in the bin, wipe both parts dry and pick up everything you brought.",
+   "regex": "(?i)Clean-up:[\\s*]+lift[\\s*]+the[\\s*]+rotor[\\s*]+off,[\\s*]+take[\\s*]+off[\\s*]+the[\\s*]+paper[\\s*]+strip[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin,[\\s*]+wipe[\\s*]+both[\\s*]+parts[\\s*]+dry[\\s*]+and[\\s*]+pick[\\s*]+up[\\s*]+everything[\\s*]+you[\\s*]+brought\\.",
+   "why": "F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep both parts in a box, out of reach of children under 3 and out of the hot sun.",
+   "regex": "(?i)Keep[\\s*]+both[\\s*]+parts[\\s*]+in[\\s*]+a[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3[\\s*]+and[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+hot[\\s*]+sun\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"Which side of a cup catches more wind?\" Let the child guess and find out first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"Which[\\s*]+side[\\s*]+of[\\s*]+a[\\s*]+cup[\\s*]+catches[\\s*]+more[\\s*]+wind\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+and[\\s*]+find[\\s*]+out[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "hold_guard_step",
+   "page": 4,
+   "text": "Hold the handle under the wide disc. The disc keeps your hand away from the cups.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+handle[\\s*]+under[\\s*]+the[\\s*]+wide[\\s*]+disc\\.[\\s*]+The[\\s*]+disc[\\s*]+keeps[\\s*]+your[\\s*]+hand[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+cups\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "faces_back_step",
+   "page": 5,
+   "text": "The rotor spins. Keep faces, hair and fingers away from it, and hold it out to the side, never towards anyone.",
+   "regex": "(?i)The[\\s*]+rotor[\\s*]+spins\\.[\\s*]+Keep[\\s*]+faces,[\\s*]+hair[\\s*]+and[\\s*]+fingers[\\s*]+away[\\s*]+from[\\s*]+it,[\\s*]+and[\\s*]+hold[\\s*]+it[\\s*]+out[\\s*]+to[\\s*]+the[\\s*]+side,[\\s*]+never[\\s*]+towards[\\s*]+anyone\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "no_running_step",
+   "page": 5,
+   "text": "Stand still to count. Never run with the handle.",
+   "regex": "(?i)Stand[\\s*]+still[\\s*]+to[\\s*]+count\\.[\\s*]+Never[\\s*]+run[\\s*]+with[\\s*]+the[\\s*]+handle\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "weather_stop_step",
+   "page": 5,
+   "text": "Go inside when big branches move. Go inside when you see lightning or hear thunder.",
+   "regex": "(?i)Go[\\s*]+inside[\\s*]+when[\\s*]+big[\\s*]+branches[\\s*]+move\\.[\\s*]+Go[\\s*]+inside[\\s*]+when[\\s*]+you[\\s*]+see[\\s*]+lightning[\\s*]+or[\\s*]+hear[\\s*]+thunder\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "sun_step",
+   "page": 5,
+   "text": "Never look towards the sun while you count.",
+   "regex": "(?i)Never[\\s*]+look[\\s*]+towards[\\s*]+the[\\s*]+sun[\\s*]+while[\\s*]+you[\\s*]+count\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "stop_it_step",
+   "page": 5,
+   "text": "To stop it, lower it out of the wind and let it slow down by itself.",
+   "regex": "(?i)To[\\s*]+stop[\\s*]+it,[\\s*]+lower[\\s*]+it[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+wind[\\s*]+and[\\s*]+let[\\s*]+it[\\s*]+slow[\\s*]+down[\\s*]+by[\\s*]+itself\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "upright",
+   "page": 4,
+   "text": "Hold the handle upright.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+handle[\\s*]+upright\\.",
+   "why": "K"
+  },
+  {
+   "id": "count_rule",
+   "page": 5,
+   "text": "Wait while the grown-up counts slowly to 20. Then count the marked cup for 10 seconds.",
+   "regex": "(?i)Wait[\\s*]+while[\\s*]+the[\\s*]+grown-up[\\s*]+counts[\\s*]+slowly[\\s*]+to[\\s*]+20\\.[\\s*]+Then[\\s*]+count[\\s*]+the[\\s*]+marked[\\s*]+cup[\\s*]+for[\\s*]+10[\\s*]+seconds\\.",
+   "why": "K"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "walk_step",
+   "page": 6,
+   "text": "Walk quickly on a clear, flat path with the handle held upright. Look ahead. The grown-up walks beside you and watches the rotor. Never run.",
+   "regex": "(?i)Walk[\\s*]+quickly[\\s*]+on[\\s*]+a[\\s*]+clear,[\\s*]+flat[\\s*]+path[\\s*]+with[\\s*]+the[\\s*]+handle[\\s*]+held[\\s*]+upright\\.[\\s*]+Look[\\s*]+ahead\\.[\\s*]+The[\\s*]+grown-up[\\s*]+walks[\\s*]+beside[\\s*]+you[\\s*]+and[\\s*]+watches[\\s*]+the[\\s*]+rotor\\.[\\s*]+Never[\\s*]+run\\.",
+   "why": "F: help row"
+  },
+  {
+   "id": "no_climbing_step",
+   "page": 6,
+   "text": "Keep both feet on the ground. Never climb on anything to find more wind.",
+   "regex": "(?i)Keep[\\s*]+both[\\s*]+feet[\\s*]+on[\\s*]+the[\\s*]+ground\\.[\\s*]+Never[\\s*]+climb[\\s*]+on[\\s*]+anything[\\s*]+to[\\s*]+find[\\s*]+more[\\s*]+wind\\.",
+   "why": "F: 9–12 step"
+  },
+  {
+   "id": "faces_back_high",
+   "page": 6,
+   "text": "Keep faces, hair and fingers away from the rotor. Never look towards the sun while you count.",
+   "regex": "(?i)Keep[\\s*]+faces,[\\s*]+hair[\\s*]+and[\\s*]+fingers[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+rotor\\.[\\s*]+Never[\\s*]+look[\\s*]+towards[\\s*]+the[\\s*]+sun[\\s*]+while[\\s*]+you[\\s*]+count\\.",
+   "why": "F: 9–12 step"
+  },
+  {
+   "id": "strip_easier_step",
+   "page": 4,
+   "text": "Is the strip tricky? A grown-up holds the rotor still and sticks the tape. You fold the strip.",
+   "regex": "(?i)Is[\\s*]+the[\\s*]+strip[\\s*]+tricky\\?[\\s*]+A[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+rotor[\\s*]+still[\\s*]+and[\\s*]+sticks[\\s*]+the[\\s*]+tape\\.[\\s*]+You[\\s*]+fold[\\s*]+the[\\s*]+strip\\.",
+   "why": "R: step 1 has its own easier way"
+  },
+  {
+   "id": "strip_easier_adult",
+   "page": 3,
+   "text": "You can hold the rotor still and tape the strip, too.",
+   "regex": "(?i)You[\\s*]+can[\\s*]+hold[\\s*]+the[\\s*]+rotor[\\s*]+still[\\s*]+and[\\s*]+tape[\\s*]+the[\\s*]+strip,[\\s*]+too\\.",
+   "why": "R"
+  },
+  {
+   "id": "indoor_plan",
+   "page": 3,
+   "text": "No good place outdoors? Do the same quick walk indoors, in a long, clear corridor or hall with a flat floor, away from stairs. The child looks ahead, you walk beside and watch the rotor. Never run.",
+   "regex": "(?i)No[\\s*]+good[\\s*]+place[\\s*]+outdoors\\?[\\s*]+Do[\\s*]+the[\\s*]+same[\\s*]+quick[\\s*]+walk[\\s*]+indoors,[\\s*]+in[\\s*]+a[\\s*]+long,[\\s*]+clear[\\s*]+corridor[\\s*]+or[\\s*]+hall[\\s*]+with[\\s*]+a[\\s*]+flat[\\s*]+floor,[\\s*]+away[\\s*]+from[\\s*]+stairs\\.[\\s*]+The[\\s*]+child[\\s*]+looks[\\s*]+ahead,[\\s*]+you[\\s*]+walk[\\s*]+beside[\\s*]+and[\\s*]+watch[\\s*]+the[\\s*]+rotor\\.[\\s*]+Never[\\s*]+run\\.",
+   "why": "R, F"
+  },
+  {
+   "id": "indoor_step",
+   "page": 6,
+   "text": "Do the same quick walk in a long, clear corridor or hall with a flat floor, away from stairs.",
+   "regex": "(?i)Do[\\s*]+the[\\s*]+same[\\s*]+quick[\\s*]+walk[\\s*]+in[\\s*]+a[\\s*]+long,[\\s*]+clear[\\s*]+corridor[\\s*]+or[\\s*]+hall[\\s*]+with[\\s*]+a[\\s*]+flat[\\s*]+floor,[\\s*]+away[\\s*]+from[\\s*]+stairs\\.",
+   "why": "R, F: help row"
+  },
+  {
+   "id": "lifted_off_step",
+   "page": 4,
+   "text": "The wind lifts the rotor off? Stop. Lower the handle and take the rotor inside.",
+   "regex": "(?i)The[\\s*]+wind[\\s*]+lifts[\\s*]+the[\\s*]+rotor[\\s*]+off\\?[\\s*]+Stop\\.[\\s*]+Lower[\\s*]+the[\\s*]+handle[\\s*]+and[\\s*]+take[\\s*]+the[\\s*]+rotor[\\s*]+inside\\.",
+   "why": "F: as on page 3"
+  },
+  {
+   "id": "open_spot_place",
+   "page": 2,
+   "text": "The open spot is well away from the wall, where you feel the wind on your face.",
+   "regex": "(?i)The[\\s*]+open[\\s*]+spot[\\s*]+is[\\s*]+well[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+wall,[\\s*]+where[\\s*]+you[\\s*]+feel[\\s*]+the[\\s*]+wind[\\s*]+on[\\s*]+your[\\s*]+face\\.",
+   "why": "M"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "rotor": [
+   "windmill",
+   "spinner",
+   "propeller"
+  ],
+  "cup": [
+   "scoop shell",
+   "bucket"
+  ],
+  "handle": [
+   "stick",
+   "mast"
+  ],
+  "open side": [
+   "mouth"
+  ],
+  "pointed back": [
+   "cone",
+   "spike"
+  ],
+  "turn": [
+   "rotation",
+   "revolution"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+inside[\\s*]+the[\\s*]+rotor's[\\s*]+hole\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+rub[\\s*]+pencil[\\s*]+lead[\\s*]+on[\\s*]+the[\\s*]+small[\\s*]+round[\\s*]+tip[\\s*]+of[\\s*]+the[\\s*]+handle\\.[\\s*]+Hold[\\s*]+the[\\s*]+handle[\\s*]+upright[\\s*]+and[\\s*]+hang[\\s*]+the[\\s*]+rotor[\\s*]+on[\\s*]+it\\.[\\s*]+Push[\\s*]+a[\\s*]+cup[\\s*]+gently\\.[\\s*]+The[\\s*]+rotor[\\s*]+should[\\s*]+turn[\\s*]+on[\\s*]+by[\\s*]+itself[\\s*]+for[\\s*]+5[\\s*]+seconds[\\s*]+or[\\s*]+more,[\\s*]+without[\\s*]+rubbing[\\s*]+on[\\s*]+the[\\s*]+handle\\."
+  },
+  {
+   "id": "mark_prep",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+cut[\\s*]+the[\\s*]+paper[\\s*]+strip\\.[\\s*]+The[\\s*]+rotor[\\s*]+is[\\s*]+a[\\s*]+light[\\s*]+colour\\?[\\s*]+Colour[\\s*]+the[\\s*]+strip[\\s*]+dark[\\s*]+first\\."
+  },
+  {
+   "id": "check_place",
+   "when": "the day before",
+   "regex": "(?i)Go[\\s*]+and[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+place[\\s*]+first:[\\s*]+flat[\\s*]+ground,[\\s*]+no[\\s*]+traffic,[\\s*]+no[\\s*]+water,[\\s*]+no[\\s*]+steep[\\s*]+drop\\.[\\s*]+Never[\\s*]+use[\\s*]+a[\\s*]+balcony,[\\s*]+a[\\s*]+roof[\\s*]+or[\\s*]+a[\\s*]+wall[\\s*]+to[\\s*]+stand[\\s*]+on\\."
+  },
+  {
+   "id": "choose_day",
+   "when": "the day itself",
+   "regex": "(?i)Choose[\\s*]+the[\\s*]+day:[\\s*]+leaves[\\s*]+and[\\s*]+small[\\s*]+twigs[\\s*]+keep[\\s*]+moving\\.[\\s*]+In[\\s*]+less[\\s*]+wind[\\s*]+the[\\s*]+rotor[\\s*]+often[\\s*]+stands[\\s*]+still\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+four[\\s*]+cups,[\\s*]+the[\\s*]+cross[\\s*]+and[\\s*]+the[\\s*]+handle's[\\s*]+tip[\\s*]+for[\\s*]+cracks[\\s*]+and[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session",
+   "regex": "(?i)Clean-up:[\\s*]+lift[\\s*]+the[\\s*]+rotor[\\s*]+off,[\\s*]+take[\\s*]+off[\\s*]+the[\\s*]+paper[\\s*]+strip[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin,[\\s*]+wipe[\\s*]+both[\\s*]+parts[\\s*]+dry[\\s*]+and[\\s*]+pick[\\s*]+up[\\s*]+everything[\\s*]+you[\\s*]+brought\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Keep[\\s*]+both[\\s*]+parts[\\s*]+in[\\s*]+a[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3[\\s*]+and[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+hot[\\s*]+sun\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "push",
+   "text": "The wind pushes on every cup. It is caught in the open side and pushes hard. On the pointed back it slips past and pushes less.",
+   "true_for": [
+    "rotor"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "twice",
+   "text": "The push on the open side is roughly twice the push on the pointed back.",
+   "true_for": [
+    "rotor"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "same_way",
+   "text": "On one side of the rotor the wind meets an open side, on the other side a pointed back. The open side wins, wherever the wind comes from. So the pointed backs always go first.",
+   "true_for": [
+    "rotor"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "more_wind",
+   "text": "More wind pushes harder, so the rotor makes more turns in 10 seconds.",
+   "true_for": [
+    "rotor"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "ground",
+   "text": "Grass, bushes and the ground slow the wind down. Higher up it blows faster.",
+   "true_for": [
+    "rotor"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "pages 4 and 5, hanging the rotor on the handle and counting",
+   "part": "rotor, about 37 g, hanging on the handle's tip",
+   "load_off_by": "child or grown-up lifts the rotor straight up",
+   "hands_away": "while the rotor spins: only the hand on the grip, under the disc",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "about 2 to 15 turns in the open, 0 to 3 behind a wall",
+   "model_output": "open_low = 2, open_high = 15, wall_low = 0, wall_high = 3 (9 of 10 simulated homes)",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 test fit",
+   "text": "turns on by itself for 5 seconds or more",
+   "model_output": "runs_on_s_9_of_10_homes = [7.4, 12.9, 26.1]; 100.0 % reach 5 s",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 choose the day",
+   "text": "in less wind the rotor often stands still",
+   "model_output": "on a light-breeze day the rotor turns in the open in 46 % of homes, against 97 % when small twigs keep moving (expected.md)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 result",
+   "text": "the pointed backs go first, wherever the wind comes from",
+   "model_output": "goes_first = the pointed backs, always; counter-clockwise seen from above; seen in 97 % of homes; the push is averaged over a full turn, so the wind's direction does not matter",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 why",
+   "text": "roughly twice the push",
+   "model_output": "push_open_side_over_back = 2.3 (range [1.5, 3.3], assumed)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 help",
+   "text": "a quick walk turns the rotor without wind",
+   "model_output": "walk_low = 2, walk_high = 9 turns in 10 s after 10 s of walking; turns in 93 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9–12",
+   "text": "as high as you can reach against knee height: more turns high up",
+   "model_output": "high_1.8m_turns = [5.5, 10.5, 17.5], low_0.4m_turns = [0.0, 0.5, 7.2] (5 %, middle, 95 %); 2 turns or more apart in 100 % of homes",
+   "result": "ok"
+  }
+ ]
+}

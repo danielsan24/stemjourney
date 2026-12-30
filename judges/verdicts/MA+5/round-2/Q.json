@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "MA+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed all four CAD part previews as images: experiments/MA+5/cad/out/preview/arm.png, experiments/MA+5/cad/out/preview/cross.png, experiments/MA+5/cad/out/preview/holder.png, experiments/MA+5/cad/out/preview/slider.png; and all six pages dist/preview/MA+5/page-1.png, dist/preview/MA+5/page-2.png, dist/preview/MA+5/page-3.png, dist/preview/MA+5/page-4.png, dist/preview/MA+5/page-5.png, dist/preview/MA+5/page-6.png, plus enlarged crops of every machine figure from dist/pdf-a4/MA+5.pdf. The score is judged at page scale.",
+  "Count (Q5.1): page-1.png parts box shows cross x1, slider x2, arm x1, pencil holder x1, equal to spec.md section 8 and print_notes.md. page-4.png introduces them with the same counts (step 2 1 x cross, step 3 2 x slider, step 4 1 x pencil holder, step 5 1 x arm); the bag on page-3.png counts 1, 2, 1, 1. No invented and no missing part.",
+  "cross.png against page-1.png and page-4.png steps 2-3: two open crossed grooves, V-notch in each floor end, four thin chamfered corner webs, letters A left/right and B near/far: same shape and places.",
+  "arm.png against page-1.png, page-4.png step 5, page-5.png steps 7-8: hole B at the end, holes 1, 2, 3 in order towards the pencil, square hole with two cut corners on the outer end; not mirrored in any view.",
+  "holder.png against page-1.png and page-4.png step 4: round tube on a square with two slanted corners, off-centre foot, gable window. The step 4 close-up looks from the outer side; both leader dots sit on the two slanted faces, and an arrow in each view points away from the cross, as key() and the arm's hole require.",
+  "slider.png against page-4.png step 3: block with bevelled ends and a central peg, peg up; slider B across the middle in groove B, slider A in groove A to its right, about 3 cm (32 mm in machine()).",
+  "Order and poses (Q5.3): cross, sliders from above, holder, arm over tube and pegs, pencil: feasible, all vertical drops. Page-4.png step 5 has pegs in B and 1, with the slider seen red through hole 2; page-5.png step 8 has pegs in B and 3, red through hole 2 and blue through hole 1, as the 31 mm block gives. Step 7 shows slider A moved 20 mm outwards, sticking out of the open groove end, as print_notes.md states (7.5 mm).",
+  "page-6.png: pencil at the top puts hole 3 / slider A in the middle, pencil at the side puts hole B / slider B in the middle; labels point at the visible slider ends. The answer ovals have equal width and heights in the ratio 18 to 14, as in the CAD numbers.",
+  "page-2.png and page-3.png: test-fit arrows run from holes B, 1 and the holder hole to the right pegs and tube; the trial view has no pencil; the hand is on pencil and tube, the red cross on arm and sliders.",
+  "Q5.5: make_figs.py draws every machine figure from ma_plus_5.py through tools/cadfig.py, so proportions follow the CAD; design/style/assets.svg holds no separate drawing of these parts.",
+  "Kept at 4, not 5, for minor polish only (non_blocking): steps 7 and 10 put several actions behind one end-state picture, and the ruler is drawn shorter than the 30 cm one asked for."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+5/illustrations/make_figs.py step7(), page 5 step 7: the text has three actions (pencil out, arm up, slider A moves) and the picture arrows only the last. Add a small upward arrow at the lifted arm.",
+  "content/MA+5/illustrations/make_figs.py step10(), page 5 step 10: the ruler is drawn 25.5 cm long; What you need asks for 30 cm. Draw it longer (it may run past the sheet).",
+  "content/MA+5/illustrations/make_figs.py adult_eyes(), page 3: the crop cuts off the foot of the pencil holder and the near end of the cross. Lower the crop slightly."
+ ],
+ "judged_hash": "35402971bfce80b0b3544d7e7fea13a7f01f3875ced85cf7b3b28d098b9ee0b2",
+ "pages_viewed": [
+  "dist/preview/MA+5/page-1.png",
+  "dist/preview/MA+5/page-2.png",
+  "dist/preview/MA+5/page-3.png",
+  "dist/preview/MA+5/page-4.png",
+  "dist/preview/MA+5/page-5.png",
+  "dist/preview/MA+5/page-6.png"
+ ],
+ "confidence": "high"
+}

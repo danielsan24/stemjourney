@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "PL+1",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Built with make build EP=PL+1; 6-page card, hash unchanged after the build and at the end of judging. No other verdict was read.",
+  "Images viewed: dist/preview/PL+1/page-1.png to page-6.png; experiments/PL+1/cad/out/preview/star_box.png, star_box_thick.png, cap.png.",
+  "L1/L2/L11: the only adapted material is right ascension and declination of seven stars from Wikidata. experiments/PL+1/cad/pl_plus_1.py (comment above STARS) gives author, CC0-1.0, the seven item URLs, read date and what was adapted; cad/print_notes.md 'Licence' and spec.md section 10 repeat it; NOTICE.md has a row covering the CAD, meshes and derived pictures; research/url_ledger.csv records all seven item pages, HTTP 200, read, 2026-12-29. The licence was assessed from these records; I did not fetch the pages again.",
+  "L3/L7: source idea CAND-046 is recorded as title only, 'commercial kit, nothing read beyond the title', no URL in research/candidates.jsonl; redesign from concept. No quotation, outside panel, character or image seen on pages 1-6; the SVGs have no embedded or linked image; make_figs.py draws from the card's own CAD and light model.",
+  "L4: no file in experiments/PL+1 or content/PL+1 mentions quarantine.",
+  "L5/L6: printer makers appear only in spec.md section 7, cad/print_notes.md and the mesh/plate check JSON sources; the PDF has only 'A1 mini' in the page 2 Print box. No maker name in the title, pictures, part names or file names; no endorsement implied. 'Pinhole Planetarium' occurs only in spec.md section 10 as provenance.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table, all rows DISTINCT with reasons, and dated provenance in 8.1; this card has no characters.",
+  "L9: star box, thick star box and cap are original parametric build123d geometry in cad/pl_plus_1.py, licence stated in its header and in print_notes.md; only the seven hole positions come from the CC0 source.",
+  "L4 (repository part) and L10 are repository-run items; for this episode LICENSE is Apache-2.0 and NOTICE.md exists and keeps the CC0 row."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/PL+1/illustrations/make_figs.py, docstring: add one line that the Plough positions come through pl_plus_1.py from Wikidata, CC0-1.0 (the NOTICE.md row already covers the pictures).",
+  "experiments/PL+1/spec.md section 10: say that no URL is recorded for CAND-046 in research/candidates.jsonl, so the bare title is not read as a missing link."
+ ],
+ "judged_hash": "e4a764062415a3581305c90cbd49d98e5b28d566683b65d961facad8762eb7cc",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

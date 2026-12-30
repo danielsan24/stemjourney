@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "BI+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=BI+2 re-run: handle, nut, windpipe all ok=True; own trimesh check: STL and 3MF of all three watertight, STL one body, z = 0 on the bed. Hash the same before and after.",
+  "Images viewed: experiments/BI+2/cad/out/preview/windpipe.png, nut.png, handle.png. Windpipe on two feet with cone and coarse thread; nut with inside thread and lead-in on both faces; handle grip down with a flared head. All match print_notes.md orientations and need no supports.",
+  "Sizes: longest part 74 mm (envelope 170). Overhang over 45.5 deg on the windpipe: 8.3 mm2, slivers at z 12 to 16 where the branches meet, as print_notes.md 'Mesh checks' says; no bridges. Load-bearing walls 1.7 mm (branches) and 2.3 mm (stem); thinner readings are only at thread crests and the 0.8 mm band lip's edge.",
+  "Caps: print tier light; volume model 22.3 g / 0.78 h; release/slicer.json records 21.4 g / 1.35 h, matching spec.md section 7. No shrink pass needed.",
+  "Fits: every fit dimension is a named parameter in cad/bi_plus_2.py. Thread is free class: THREAD_CLEAR 0.5 mm on the diameter, THREAD_AX 0.3 mm a side, smallest flank gap 0.201 mm; with both parts 0.15 mm off (on the diameter) 0.05 mm is left. assembly_checks.json: nut on stem overlap 0 mm3 turned to fit. The bottle neck (21 to 25 mm) is met by a 19 to 27 mm cone, a wedge; no bought object goes in a printed bore.",
+  "The adjustment of the thread is turning it in, then reprinting the nut with X-Y hole compensation (print_notes.md 'Fits'): documented, but not a slot, shim or wedge. The fit coupon is addressed and rightly not needed (no straw, marble or syringe).",
+  "Printers: print/compatibility.md has bed and stock PLA profile for A1, CORE One+, P2S, K3 and A1 mini; print_notes.md names them and says honestly that Prusa and Creality were not sliced. Ordinary PLA: A5.4 does not apply.",
+  "A1 mini: native fit. cad/out/bed_180mm/plate_1.3mf opens with three parts, bounds 5.1 to 144.3 x 5.1 to 40.1 mm, 5 mm brim allowed round each (plates.json); the folder is bed_180mm, not a1mini as the rubric names it.",
+  "The 5 mm brim is justified (74 mm part on about 112 mm2 of bed contact) and is in print/settings.yaml."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/BI+2/cad/bi_plus_2.py, THREAD_AX: raise 0.3 to 0.4 mm so the smallest flank gap grows from 0.20 to about 0.27 mm; today only 0.05 mm is left when both parts are 0.15 mm off, and the remedy for a stiff nut is a reprint. Update the Fits row in print_notes.md.",
+  "release/slicer.json holds one result for BI+2, while print_notes.md 'Printer compatibility' gives three (A1, P2S, A1 mini): say in print_notes.md where the P2S and A1 mini figures are recorded.",
+  "print/a1mini.md section 8, rows BI+2: they still describe the prepared design (cap plug, straw bore, Y piece, clamp ring, vent plug); add BI+2 to that section's note that says redesigned cards' rows are the prepared specs."
+ ],
+ "judged_hash": "d7dc1acde387b3a83326e1e7d1da0fa1984d286b62fe37409d4a20c0914e0414",
+ "confidence": "high"
+}

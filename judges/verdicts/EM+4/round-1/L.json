@@ -1,0 +1,76 @@
+{
+ "judge": "L",
+ "item": "EM+4",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+4/page-1.png to page-6.png (rendered from dist/pdf-a4/EM+4.pdf) and experiments/EM+4/cad/out/preview/lid.png. Plain bottles, hands, foil, paper clip and lid; no logo, brand, mascot or character.",
+  "spec.md section 10 and cad/print_notes.md 'Licence': redesign from concept CAND-086 (a kit family title only), no geometry, text or images copied; the leaf electroscope is a generic historical instrument.",
+  "cad/em_plus_4.py: header 'Original design, Apache-2.0'; the lid is built from primitives (cylinder, box, cuts); no imported mesh. The word LOOK uses the project's stroke font.",
+  "content/EM+4/illustrations/make_figs.py draws the figures from the CAD and simple solids; a search of the episode found no <image>, base64 data or @font-face; the PDF has no embedded raster images.",
+  "model.py: own calculation from textbook electrostatics; assumed values are labelled as assumed, so no outside data set needs attribution.",
+  "Brand search: only print_notes.md, spec.md section 7, the A1 mini source URL in check_mesh.json and story.md 'Files' box (page 2).",
+  "PDF fonts (Avenir Next, Arial Bold, Menlo, Lucida Grande Bold) are all disclosed in NOTICE.md 'Open point: fonts', a project-wide open point, not specific to this card."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "42428fd1da0be36356d0eb816b1c0103bea39ddf76f2b28e00d7a53d5fa90112",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "no outside material adapted in the episode; the only outside facts are numeric A1 mini bed data, already in NOTICE.md"
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "no adapting file; the shared A1 mini numbers have a NOTICE.md row and a source URL in check_mesh.json"
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "CAND-086 is a kit title only, no page read; nothing copied, traced or used as geometry"
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "no reference to quarantine in experiments/EM+4 or content/EM+4; repository-run part not applicable here"
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "brands only in print notes, spec print section, bed-data source and the card's print box (p. 2, 'A1 mini'); none in title, figures or file names"
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "mentions are factual printer and profile names; the source concept is named generically"
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "no quotation, panel, layout or character from outside"
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "STORY_BIBLE.md section 8 table, all rows DISTINCT, with dated provenance in 8.1; the card itself has no characters"
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "single part 'lid', original; parametric source em_plus_4.py is in the repository"
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "repository-run item; LICENSE is Apache-2.0 and NOTICE.md exists"
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "CAND-086 resolves in the research index; a1-mini/tech-specs is in url_ledger.csv line 1136"
+  }
+ ]
+}

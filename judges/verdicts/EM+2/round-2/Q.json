@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "EM+2",
+ "round": 2,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/EM+2/cad/out/preview/stand.png, nut.png, screw.png, nut_L.png, and dist/preview/EM+2/page-1.png to page-6.png; also crops of dist/pdf-a4/EM+2.pdf for detail. The page PNGs are the basis of the score.",
+  "Q5.1, parts: page-1.png 'What you need' shows stand x1, nut x1, screw x1, capsule R x1, wand x1, as in spec section 8 and parts.json. stand.png matches (three slots plus the narrow crack below, wide frame with window, narrower front plate); nut.png matches (thread at the top, round foot, two tabs); screw.png matches (scalloped rim, one pointed pointer, closed lid; the dashed ring is in the CAD, RING_R 17). nut_L.png looks the same as nut.png, is a spare with qty 0, and is named only in the test-fit text on page 2.",
+  "Q5.1, hand action, not met: page-5.png step 8. The text says 'Hold the rim from below the lid. Turn the rim'. In the picture the thumb lies on the bare thread below the rim and the index fingertip only touches the rim's lower edge; no finger is on the side of the rim. The rim is the feature made for turning (features.json 'ridged rim: turn here'). The fingers are drawn in the opening between rim and nut, which closes by 4 mm each turn (about 22 mm at turn 0 to 6 mm at turn 4). This is the only picture of the hand that does the card's main action. The adult can still do the step from the text, so anchor 3, not 1. Source: make_figs.py step8(), hand placed at LID(u) - 9, while the rim ends at LID(u) - 7.",
+  "Q5.2: page-2.png labels '3 slots' (bracket leaves out the crack), 'front level with the edge', 'rim on the nut', 'closed lid', 'letter R looks at you' and page-4.png 'three dots down', 'ring all round', 'pointer', 'tape pointer', 'line' all end on the real feature.",
+  "Q5.3: order is feasible. page-4.png: stand and bottle, wand into the middle slot, tare, screw right down and under the head, tape on both feet, screw up to the paper strip, line under the pointer. Turn directions fit the right-handed thread: page-2.png test fit and page-5.png step 8 clockwise = down, page-4.png step 5a anticlockwise = up. The pointer is over the line at turn 0, 1, 2 and 4 (page-5.png steps 7 and 8, page-1.png, page-3.png).",
+  "page-2.png capsule picture: screw lid down, capsule R smooth face first, letter towards the open end, as in the CAD. page-6.png 'Why it works': the cut shows magnet, closed lid, capsule floor against the lid and coin in the right order.",
+  "Q5.5: the figures are drawn from the CAD solids by content/EM+2/illustrations/make_figs.py, so a CAD change carries over; assets.svg holds no part of this card."
+ ],
+ "blocking_fixes": [
+  "content/EM+2/illustrations/make_figs.py step8() -> step-8.svg, page 5, step 8: move the turning hand up so that thumb and fingertip lie on the ridged side of the rim (between LID(u) - 7 and LID(u)), with no finger on the thread, in the opening between rim and nut, or above the lid; keep the pointer, the tape and the line in view."
+ ],
+ "non_blocking": [
+  "page 4, step 5a (step5a()): the turning arrow lies on the thread, 2 mm below the rim, and no hand is shown turning. Put the arrow on the rim's side.",
+  "page 5, step 8: the left hand covers the corner of the tape next to the line; keep the whole tape visible when the hand is moved.",
+  "page 6, 'Why it works' (science()): the up arrow stands at the screw's wall and the down arrow beside the wand's head, not on the coin and the magnet that they belong to. Start each arrow nearer to its part."
+ ],
+ "judged_hash": "0abe6887b762ac0f3670b90603be937945853ccbe07ab73fa4069dbe04b41a8b",
+ "pages_viewed": [
+  "dist/preview/EM+2/page-1.png",
+  "dist/preview/EM+2/page-2.png",
+  "dist/preview/EM+2/page-3.png",
+  "dist/preview/EM+2/page-4.png",
+  "dist/preview/EM+2/page-5.png",
+  "dist/preview/EM+2/page-6.png"
+ ],
+ "confidence": "med"
+}

@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "MS+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Meshes: make cad and make cad-check run by me. cad/out/wheel, fork, pin exist as .stl and .3mf; my own trimesh load finds all watertight, one body, identical size and volume in both formats. cad_check: ok=True for all, no overhang islands, only bridges 3.1 mm (fork bore roofs, z 11.5).",
+  "Envelope: wheel 159.1 x 159.1 x 14, fork 30.7 x 148 x 14, pin 38.8 x 14 x 9.6 mm, all under 170 mm.",
+  "Caps: 71.7 g / 2.16 h by the volume model, light tier, under 72 g / 3.6 h; spec section 8 still records a shrink pass (74.5 to 71.7 g). print_notes.md also states a slicer estimate of 61.2 g / 1.84 h and says plainly that nothing was printed.",
+  "Walls: load-carrying arms 4.0, leaf 1.9 (must bend), wheel edge 2.0, ribs 2.4, 2.5 mm over the bores; 1.2 mm is the disc web between the ribs and the edge. The smaller minima in check_mesh.json (wheel 0.21, pin 0.5) are local minima, not the p05 values (1.2 and 2.72).",
+  "Fits (ms_plus_4.py, print_notes.md 'Fits'): named parameters PIN_D 8.0, WHEEL_FREE 0.45, ARM_FREE 0.40, BULGE, SPLIT_W, PLAY_AX; both bores are in the free class +0.35/+0.50 and keep 0.25 to 0.60 mm play at +/-0.15. The snap keeps 0.43 to 0.58 mm behind the arm, strain at most 1.33 %, bending along the layers. No bought object goes in a bore, so no +0.15 bore compensation is due. The week 1 coupon is named, with the reason it is not needed; the card tube is rolled to size on the spigot.",
+  "Rim clearance: I posed the solids at the tilt limit. assembly_checks() compares FLAT_GAP 3.5 mm only with the nominal wheel-on-pin tilt (2.6 mm). With the pin's tilt in the fork bores added, the rim clears the plain arm at nominal, but with both bores at +0.15 mm it overlaps the arm by about 0.8 mm (x 3.5 to 4.3, y 65 to 79), so it can rub in the loosest print. The wheel still fits and turns on the pin, and spec section 6 has a help row for rubbing.",
+  "Printers: print_notes.md 'Printer compatibility' names the stock PLA profile for A1, P2S, CORE One+, K3 and A1 mini; all match print/compatibility.md, which records each bed and profile. It says honestly that the parts were sliced for A1, P2S and A1 mini only.",
+  "A1 mini: native fit, no brim. cad/out/bed_180mm/plates.json and both plate 3MFs opened: plate 1 (wheel + pin) spans 179.06 x 159.11 mm, plate 2 (fork) 30.7 x 148 mm, detection corner free.",
+  "Images viewed: cad/out/preview/wheel.png, fork.png, pin.png. Flat first layers on all parts, open split tail, free leaf; orientations agree with print_notes.md.",
+  "No LW-PLA part: A5.4 does not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/MS+4/cad/ms_plus_4.py, assembly_checks() section 4: compute the rim tilt as (WHEEL_FREE + MACHINE_VAR)/HUB_H + (ARM_FREE + MACHINE_VAR)/SPAN and check it against FLAT_GAP. To clear it, raise FLAT_GAP from 3.5 to about 4.5 mm (and re-check the pin length, mass and 72 g target) or tighten the tilt with a longer hub; otherwise state in print_notes.md 'Assembly geometry' item 7 that a loose print can rub lightly on the plain arm.",
+  "experiments/MS+4/cad/print_notes.md 'Mesh checks': say why the 1.2 mm disc is not a load-bearing wall (the ribs and the edge carry the load), since cad/parts.json marks the wheel load_path true with min_wall_mm 1.2.",
+  "experiments/MS+4/cad/print_notes.md 'Printer compatibility' / 'After printing': add what to do if the 159 mm disc lifts at the edge (clean plate, or the slicer's default brim if the bed allows: 159.1 + 10.2 = 169.3 mm still fits 180 mm), since its flatness is listed as untested."
+ ],
+ "judged_hash": "3b45cd811f14e4f0c7e84d2a8157d81f5df9f3535660807472c787621b90d633",
+ "confidence": "high"
+}

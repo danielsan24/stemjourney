@@ -3,10 +3,12 @@
 # The .3mf files hold shapes only, no settings: whatever is not said here is lost between the CAD notes and the family.
 # Sources: page 2 or 3 of the judged booklet (English and each edition) where it names the setting, else the
 # "Print settings" line or the parts table of experiments/<id>/cad/print_notes.md. `source` says which.
-# Rules (checked by `tools/release_assets.py --names`): all five languages, the same numbers in each, and an entry for
+# Rules (checked by `tools/release_assets.py --names`): all five languages (an activity card, `+`, needs English only), the same numbers in each, and an entry for
 # every episode whose booklet or print notes ask for more than the stock profile (2 wall loops, 5 top and 3 bottom shell
 # layers, 15 % infill, 0.2 mm, no brim). `optional_brim` lists episodes whose notes lay out a brim but do not ask for it.
 optional_brim: [MS-1]   # print_notes.md: only if the top of the pan's bail wobbles on your machine
+# `variant_set`: the fit_variants files are one whole set, not a choice of sizes; this sentence (English) stands in place of
+# "delete the ones you do not need" in HOW_TO_PRINT.md and in the read-me.
 # `slicer`: the same settings for tools/slice_check.py, as groups; a group without `parts` is the whole episode. Print pauses are
 # not in it: they do not change grams, and a person does them.
 episodes:
@@ -26,6 +28,14 @@ episodes:
     fr: ['Seulement si tu fais le poids lourd (il faut 2 rondelles M8) : ajoute une pause avant la couche de 5,6 mm. Ce qu''il faut faire pendant la pause est dans les pages de l''adulte du livret.']
     es: ['Solo si haces la pesa lastrada (hacen falta 2 arandelas M8): pon una pausa antes de la capa de 5,6 mm. Lo que hay que hacer en la pausa está en las páginas del adulto del cuadernillo.']
     de: ['Nur für das schwere Gewicht (dafür brauchst du 2 M8-Scheiben): eine Pause vor der Schicht bei 5,6 mm einfügen. Was in der Pause zu tun ist, steht auf den Seiten für Erwachsene im Heft.']
+  BI+2:
+    source: print notes
+    slicer: [{brim: 5}]
+    en: ['Whole plate: 5 mm brim. The windpipe is tall and stands on two small feet.']
+    it: ['Tutto il piatto: brim di 5 mm. La trachea (windpipe) è alta e sta su due piedini.']
+    fr: ['Tout le plateau : bordure de 5 mm. La trachée (windpipe) est haute et tient sur deux petits pieds.']
+    es: ['Toda la placa: borde (brim) de 5 mm. La tráquea (windpipe) es alta y se apoya en dos pies pequeños.']
+    de: ['Ganze Platte: 5 mm Brim. Die Luftröhre (windpipe) ist hoch und steht auf zwei kleinen Füßen.']
   BI-2:
     source: print notes
     slicer: [{walls: 3, top: 5, bottom: 4}]
@@ -66,6 +76,30 @@ episodes:
     fr: ['Tout le plateau : 3 parois, 5 couches dessus, 6 couches dessous.']
     es: ['Toda la placa: 3 perímetros, 5 capas superiores, 6 capas inferiores.']
     de: ['Ganze Platte: 3 Wandlinien, 5 obere Schichten, 6 untere Schichten.']
+  CH+5:
+    source: print notes
+    slicer: [{walls: 3, top: 6, bottom: 6}]
+    en: ['The tray: wall loops 3, top shell layers 6, bottom shell layers 6. That makes the wells hold water.']
+    it: ['Il vassoio (tray): 3 perimetri, 6 strati sopra, 6 strati sotto. Così i pozzetti tengono l''acqua.']
+    fr: ['Le plateau à puits (tray) : 3 parois, 6 couches dessus, 6 couches dessous. Les puits retiennent ainsi l''eau.']
+    es: ['La bandeja (tray): 3 perímetros, 6 capas superiores, 6 capas inferiores. Así los pocillos retienen el agua.']
+    de: ['Die Schale (tray): 3 Wandlinien, 6 obere Schichten, 6 untere Schichten. So halten die Mulden das Wasser.']
+  MS+2:
+    source: print notes
+    slicer: [{walls: 4, top: 6, bottom: 6}]
+    en: ['The can: wall loops 4, top shell layers 6, bottom shell layers 6. That makes the can hold water. It prints upside down, rim on the plate: leave it as it lies.']
+    it: ['Il recipiente (can): 4 perimetri, 6 strati sopra, 6 strati sotto. Così tiene l''acqua. Si stampa capovolto, con il bordo sul piatto: lascialo com''è.']
+    fr: ['Le récipient (can) : 4 parois, 6 couches dessus, 6 couches dessous. Il retient ainsi l''eau. Il s''imprime à l''envers, le bord sur le plateau : laisse-le comme il est.']
+    es: ['El recipiente (can): 4 perímetros, 6 capas superiores, 6 capas inferiores. Así retiene el agua. Se imprime boca abajo, con el borde sobre la placa: déjalo como está.']
+    de: ['Die Kanne (can): 4 Wandlinien, 6 obere Schichten, 6 untere Schichten. So hält sie das Wasser. Sie wird kopfüber gedruckt, Rand auf der Platte: Lass sie so liegen.']
+  DY+6:
+    source: print notes
+    slicer: [{parts: [clip_light, clip_middle, clip_heavy], infill: 100}]
+    en: ['The three clips (clip_light, clip_middle, clip_heavy): 100 % infill. Their weight makes the experiment work.']
+    it: ['Le tre clip (clip_light, clip_middle, clip_heavy): riempimento 100 %. È il loro peso che fa funzionare l''esperimento.']
+    fr: ['Les trois clips (clip_light, clip_middle, clip_heavy) : remplissage 100 %. C''est leur poids qui fait marcher l''expérience.']
+    es: ['Los tres clips (clip_light, clip_middle, clip_heavy): relleno 100 %. Es su peso lo que hace funcionar el experimento.']
+    de: ['Die drei Clips (clip_light, clip_middle, clip_heavy): 100 % Füllung. Auf ihr Gewicht kommt es im Versuch an.']
   DY-1:
     source: print notes
     slicer_note: the launcher has faces at exactly 45 degrees (hole roofs, z 99 to 104), so the slicer suggests support; none is needed by the geometry, a print has not confirmed it
@@ -102,6 +136,14 @@ episodes:
     fr: ['Les plateaux mélangent deux sortes de filament. Imprime chaque sorte à part, avec les fichiers de single_parts ; le jeu PLA (noms en _pla) est le choix normal.', 'Embouts 1, 2 et 3 (cap) : remplissage 100 %.', 'Ailes, queue et dérive (wing, tail, fin) : 1 paroi, remplissage 0 %.', 'Seulement pour le jeu LW-PLA, la bande de test (flow_strip) : largeur de ligne de la première couche 0,45 mm, sinon le trancheur la refuse.']
     es: ['Las placas mezclan dos tipos de filamento. Imprime cada tipo por separado con los archivos de single_parts; el juego PLA (nombres que acaban en _pla) es el normal.', 'Tapones 1, 2 y 3 (cap): relleno 100 %.', 'Alas, cola y deriva (wing, tail, fin): 1 perímetro, relleno 0 %.', 'Solo para el juego LW-PLA, la tira de prueba (flow_strip): ancho de línea de la primera capa 0,45 mm; si no, el laminador la rechaza.']
     de: ['Die Platten mischen zwei Filamentarten. Drucke jede Art einzeln mit den Dateien aus single_parts; das PLA-Set (Namen mit _pla am Ende) ist der Normalfall.', 'Kappen 1, 2 und 3 (cap): 100 % Füllung.', 'Flügel, Leitwerk und Finne (wing, tail, fin): 1 Wandlinie, 0 % Füllung.', 'Nur für das LW-PLA-Set, der Teststreifen (flow_strip): Linienbreite der ersten Schicht 0,45 mm, sonst lehnt der Slicer ihn ab.']
+  EM+1:
+    source: booklet
+    slicer: []
+    en: ['Only if you also print the wand, from the EM-1 download: add a pause at 6.2 mm, to seal the magnet in. A grown-up does this alone: read the card''s Grown-up check before you start the print. The stand in this download needs no pause.']
+  EM+2:
+    source: booklet
+    slicer: []
+    en: ['Only if you also print the wand and the capsule, from the EM-1 download: add a pause at 6.2 mm, to seal the magnet and the coin in. A grown-up does this alone: read the card''s Grown-up check before you start the print. The parts in this download need no pause.']
   EM-1:
     source: booklet; the brim from the print notes
     slicer: [{parts: [rim_frame], brim: 5}]
@@ -143,6 +185,23 @@ episodes:
     fr: ['Tout le plateau : 3 parois, remplissage 100 %, 10 couches dessus et dessous, couture au dos. Les bateaux doivent être étanches à l''eau.']
     es: ['Toda la placa: 3 perímetros, relleno 100 %, 10 capas superiores e inferiores, costura detrás. Los barcos no deben dejar pasar el agua.']
     de: ['Ganze Platte: 3 Wandlinien, 100 % Füllung, 10 obere und untere Schichten, Naht hinten. Die Boote müssen wasserdicht sein.']
+  PL+2:
+    source: print notes
+    variant_set: 'The two thick towers replace both plain ones. Print both, with 100 % infill, only if a wall of a plain tower has gaps or breaks.'
+    slicer: [{infill: 100}]
+    en: ['Whole plate: 100 % infill. The weight of the roof makes the tower swing slowly enough to follow.']
+    it: ['Tutto il piatto: riempimento 100 %. È il peso del tetto che fa dondolare la torre abbastanza piano da seguirla con gli occhi.']
+    fr: ['Tout le plateau : remplissage 100 %. C''est le poids du toit qui fait balancer la tour assez lentement pour la suivre des yeux.']
+    es: ['Toda la placa: relleno 100 %. El peso del tejado hace que la torre se balancee tan despacio que se puede seguir con la vista.']
+    de: ['Ganze Platte: 100 % Füllung. Das Gewicht des Dachs lässt den Turm so langsam schwingen, dass man ihm mit den Augen folgen kann.']
+  MS+5:
+    source: print notes
+    slicer: [{parts: [weight], infill: 100}]
+    en: ['The weight: 100 % infill. A light weight swings about in the slightest breeze.']
+    it: ['Il peso (weight): riempimento 100 %. Se è leggero oscilla al minimo soffio d''aria.']
+    fr: ['Le poids (weight) : remplissage 100 %. Trop léger, il se balance au moindre souffle d''air.']
+    es: ['El peso (weight): relleno 100 %. Si es ligero, se balancea con la menor brisa.']
+    de: ['Das Gewicht (weight): 100 % Füllung. Ist es zu leicht, schwingt es beim kleinsten Luftzug.']
   MS-2:
     source: booklet
     slicer: [{walls: 5, top: 5, bottom: 5, seam: back}]

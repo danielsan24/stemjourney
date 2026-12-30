@@ -18,10 +18,10 @@ Research came first: two research files and an example booklet provided for anal
 
 Every stage and every judge score under 4 was recorded as a trace (`tools/trace.py`). Findings that recur became lessons in `traces/LESSONS.md`; a retrospective after each episode applied at most 10 of them to briefs and tools, with proof that already-passed outputs did not change. Rubric changes were never applied without the owner.
 
-Result: 36 Core episodes passed in English (A4), it-IT and en-US; all of them also in fr-FR, es-ES and de-DE.
+Result: 36 Core episodes passed in English (A4), it-IT and en-US; all of them also in fr-FR, es-ES and de-DE. Of the 62 Optional episodes, 39 passed as activity cards in English (`design/CARD_TEMPLATE.md`), two are held and 21 are prepared specs (`release/INDEX.md`).
 
 **Honest limits.**
-- Every plate has been sliced (2026-12-22, `release/slicer.json`); nothing has been printed or built by an adult from the released files in a recorded test. Every episode is "not built or tested" until that happens.
+- Every plate has been sliced (Core 2026-12-22, cards by 2026-12-30, `release/slicer.json`); nothing has been printed or built by an adult from the released files in a recorded test. Every episode is "not built or tested" until that happens.
 - No edition has been read aloud by a native speaker.
 - Print times and grams are volume-model estimates, not slicer output.
 - Rendered PDFs embed subsets of macOS system fonts; no font file is in the repository.
@@ -212,7 +212,7 @@ Directives 1, 5, 6, 7 and 13 are run management (how the orchestrator was operat
 
 ## Open questions that remain
 
-- **Slicer check.** Done on 2026-12-22 for all 36 episodes with `tools/slice_check.py`; the booklets still carry the volume-model estimate.
+- **Slicer check.** Done on 2026-12-22 for all 36 episodes, and by 2026-12-30 for the activity cards, with `tools/slice_check.py`; the Core booklets still carry the volume-model estimate.
 - **Physical test prints.** No recorded adult has printed and built an episode from the released files; fits, water-tightness, stability and visible effects are unconfirmed.
 - **Fonts.** Rendered PDFs embed macOS system font subsets; a bundled, permissively licensed font would make renders identical everywhere.
 - **Native read-aloud.** No edition has been read aloud by a native speaker or tested with a child.

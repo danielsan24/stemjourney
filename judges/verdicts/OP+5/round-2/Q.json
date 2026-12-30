@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "OP+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/OP+5/cad/out/preview/drum.png, base.png, base_easy.png and dist/preview/OP+5/page-1.png to page-6.png; pages 3, 4 and 5 also as enlarged crops of the PDF to check details.",
+  "Q5.1, page-1.png against drum.png and base.png: the What-you-need picture shows drum x1 and base x1, matching parts.json (qty 1 and 1). The drum has the render's silhouette, 12 slits in the upper half and plain wall below; the base has the round disc, pointed pin with cone foot, ridge across the tab and rounded tab end. Steps 4 and 5 on page-4.png carry '1 x drum' and '1 x base'. base_easy (qty 0) is a spare and is correctly not counted; page 2 describes its thinner pin and round dent in text, as in base_easy.png.",
+  "Q5.2, page-1.png hero: rim, slits, drum, paper strip, tab and base callouts all end on the named feature; the pin callout in the parts picture ends on the pin's side. page-2.png: the close-up 'pin's tip' shows the 45 degree cone with the small flat tip of base.png. page-4.png step 4: 'tab B' ends on the tab behind, 'other end' on the first box in front.",
+  "Strip, page-2.png and page-4.png: two halves of 6 boxes with tabs A and B at the right-hand ends, ball heights rising 1 to 7 and falling to 12 as ball_z() in op_plus_5.py; 14.4 cm = 6 x 23 + 6 mm. Step 3 shows tab A behind box 7 and, mirrored correctly, the tape on the back.",
+  "Q5.3, page-4.png: colour, cut, join, stand in drum, hang on pin is feasible with this geometry (strip 24 mm on a 1.6 mm floor ends under slits that start at 29 mm; the drum goes straight down on the pin). The step 5 section matches the CAD: closed hub, pin tip touching its top, air between drum and base.",
+  "page-3.png seats picture and page-5.png steps 7 and 8 agree: child in front, tab at the side with the grown-up, finger on the rim, same direction of turning. The line of sight passes over the near rim in step 7 and through a near slit in steps 6 and 8, as the CAD heights allow; the light picture's section also matches.",
+  "page-5.png guess pictures and page-6.png answer keep the drum's real inside: closed hub on the floor, strip on the far wall under the slits. The own-strip picture shows boxes 1, 7 and 12.",
+  "Q5.4: judged on the page PNGs; features and callouts are readable at that scale. Q5.5: assets.svg holds no OP+5 parts; make_figs.py draws the figures directly from op_plus_5.py and features.json, so the same purpose is met.",
+  "4 and not 5 because of the small drawing omissions listed in non_blocking; none changes what the reader does."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/OP+5/illustrations/make_figs.py step6(), page 5 step 6, right-hand 'you see this' view: the drum floats without its base, though the base's tab would be seen sticking out at the right. Add the base and tab under the drum.",
+  "make_figs.py step5(), page 4 step 5: the drum is already seated and the down arrow ends inside the open drum. Draw the arrow beside the drum, as in adult-fit on page 2, so it reads as the drum's movement.",
+  "make_figs.py step6(), page 5 step 6: the vertical leader of 'strip on the far wall' runs along the far wall and looks like a post on the drum. Bring it in at a slant.",
+  "make_figs.py turning(), page 5 steps 7 and 8: the hand and the turning arrow hide nearly all of the tab and its ridge. Move the hand outwards so that the ridge shows."
+ ],
+ "judged_hash": "91576972fcc42f030f4abf6a73cf1f9118e173a284e71531d3f0452df44b1349",
+ "pages_viewed": [
+  "dist/preview/OP+5/page-1.png",
+  "dist/preview/OP+5/page-2.png",
+  "dist/preview/OP+5/page-3.png",
+  "dist/preview/OP+5/page-4.png",
+  "dist/preview/OP+5/page-5.png",
+  "dist/preview/OP+5/page-6.png"
+ ],
+ "confidence": "high"
+}

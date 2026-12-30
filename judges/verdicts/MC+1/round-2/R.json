@@ -1,0 +1,33 @@
+{
+ "judge": "R",
+ "item": "MC+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+1/page-1.png, dist/preview/MC+1/page-2.png, dist/preview/MC+1/page-3.png, dist/preview/MC+1/page-4.png, dist/preview/MC+1/page-5.png, dist/preview/MC+1/page-6.png; also a desaturated copy of all six pages.",
+  "R5.1 met: spans measured in dist/pdf-a4/MC+1.pdf are 11.0 to 11.5 pt for body text and figure labels at least 11 pt (only the page number is 9 pt); page margins 14 mm (templates/booklet-a4.css), text no closer than 14 mm to the side edges.",
+  "R5.2 met: in the greyscale copy every part is named by a label (page-1.png base, winder, pin; page-4.png '1 x base', '1 x winder', '1 x pin' beside the colour swatch). Directions are arrows, the danger zones on page-3.png are numbered 1 to 3, the keep-clear zone is a dashed ring with a label, the guesses on page-5.png are A, B, C with different arrow shapes and captions. No instruction names a colour.",
+  "R5.3 met except polish: sans-serif (Avenir Next), left-aligned and ragged right, line-height 1.4 (templates/booklet-card.css), no italic or all-caps paragraph, dark text on white or pale boxes, no paragraph over a picture.",
+  "R5.4 met: steps 3, 4, 5 and 6 (page-4.png, page-5.png) each print a 'Tricky?' line in which the grown-up takes the fiddly or two-handed part. Taping, knots, cutting and lowering the load are grown-up jobs. The guess is given by pointing; the result can be said instead of written. Step 7 is only letting go. The handle needs a light push (spec.md section 2: 1.4 to 3.2 N, model estimate).",
+  "R5.5 met: indoors at a table edge, with bottle, tap water, string, tape and towel; nothing bought; ruler, pencil and smartphone are only 'nice to have'; native fit on a 180 mm bed.",
+  "R5.6 as it applies to a card (no characters): the hands show differing skin tones, with child and grown-up as ordinary doers (page-2.png, page-4.png, page-5.png); text says 'the grown-up' and assumes no particular family. Sound is paired with sight: 'Listen!' with 'Look!', and 24 clicks with 'two turns of the handle'.",
+  "Score 4, not 5: only the polish items in non_blocking remain."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+1/story.md page 5, the A/B/C guess captions: they are centred and B wraps to a lone 'click.'; left-align them (.page.card .guess3 p{text-align:left}).",
+  "content/MC+1/story.md page 4: the 'grown-up reads' tag appears only in the yellow box, after the steps; put the same tag directly under the 'Build it' heading, so the reader of steps 1 to 5 is named.",
+  "content/MC+1/illustrations/step-5.svg and step-6.svg: the arrow on the base is dark on dark blue and faint in greyscale; give it the thin white outline that the large turning arrow has.",
+  "content/MC+1/story.md page 6, 9-12 part: 'Lift 12 clicks (one turn)' could add 'or mark the handle and count one full turn', for a child who cannot hear or feel the clicks."
+ ],
+ "judged_hash": "2531a859db49944710ba040f940056b236c94b59b41747cf1c9adfe113f67105",
+ "pages_viewed": [
+  "dist/preview/MC+1/page-1.png",
+  "dist/preview/MC+1/page-2.png",
+  "dist/preview/MC+1/page-3.png",
+  "dist/preview/MC+1/page-4.png",
+  "dist/preview/MC+1/page-5.png",
+  "dist/preview/MC+1/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "OP+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=OP+4 ran clean: arrow_plate, cradle, phone_stand and stripe_plate all ok=True, watertight, one body, no overhang islands, no bridges, wall p05 1.2 / 2.0 / 1.4 / 1.2 mm; 'assembly checks: all passed' against the imported OP-1 camera (M and L).",
+  "Own check of the .stl and .3mf of all four parts and both plate files: all watertight, each part one body, bed at z = 0, no downward face steeper than 45 degrees above the bed. No supports needed in the declared orientations.",
+  "Largest part 168 x 80 x 1.2 mm (arrow_plate), inside the 170 mm envelope. 63.6 g / 2.08 h by the volume model; print_notes.md and spec.md section 7 record a slicer estimate of 61.4 g / 2.28 h and say 'sliced, not printed'. (release/slicer.json is not one of my inputs, so I did not check that figure.) Light tier: no shrink pass needed.",
+  "Fits (op_plus_4.py, print_notes.md 'Fits'): all are named parameters (CR_CLEAR, FORK_CLEAR, CR_L1, SHIELD_T, SP, TROUGH, TROUGH_CLEAR) with values at -0.15 / +0.15 mm. Tube in cradle 0.65 to 0.95 mm play, looser than the free class, with a written reason and a tape shim; stripe plate 0.40 to 0.70 mm between the viewer ribs. All stay loose at both ends. No bought object goes in a bore; the phone sits by gravity in a 20 mm trough for 7 to 14 mm phones.",
+  "A1 mini: native fit, tightest margin 6 mm per side (arrow_plate). Plate layouts are in cad/out/bed_180mm/ (plate_1.3mf, plate_2.3mf, plates.json), the folder tools/a1mini.py now uses in place of cad/out/a1mini/. The parts do not overlap and the detection corner is free.",
+  "print/compatibility.md records a bed size and a stock PLA profile for all five printers; print_notes.md names the same profiles and says plainly that CORE One+ and K3 were not sliced.",
+  "Viewed as images: cad/out/preview/arrow_plate.png, phone_stand.png, cradle.png, stripe_plate.png. The flat bases, open-topped notches, gussets behind the posts and the two cross bars that tie the stripe bars agree with the notes.",
+  "No LW-PLA part, so A5.4 and A3.2 do not apply.",
+  "Why not 5: (a) A5.2 asks for a reference to the fit-gauge coupon, and neither print_notes.md nor spec.md mentions it; (b) parts.json marks phone_stand as load_path with min_wall_mm 1.4, under the 1.6 mm load-bearing wall, while print_notes.md says 'No rule-23 deviation' without explaining it. I judged (b) as documentation only: the 1.4 mm is the relieved trough floor, which lies on the table; rails are 2.4 mm, posts and gussets 3 mm."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/OP+4/cad/print_notes.md, section 'Fits (rule 25)': add one line on the Week 1 fit-gauge coupon (print/fit_coupon/): no part here holds a bought object in a bore, so no coupon number is needed; the M or L choice of the camera parts comes from station 13.",
+  "experiments/OP+4/cad/print_notes.md, section 'Mesh checks', Walls: say that the 1.4 mm floor under the trough hollow (ST_T - RELIEF) lies on the table and is outside the load path (rails 2.4 mm, posts and gussets 3 mm). Or raise ST_T to 2.6 mm in op_plus_4.py so the floor is 1.6 mm, and rebuild.",
+  "experiments/OP+4/spec.md section 2: the model figures 91.8 % (works) and 89.4 % (shorter each time) differ from the rebuilt cad/assembly_checks.json (93.1 % and 89.1 %); bring them into line."
+ ],
+ "judged_hash": "4eea7fceab604900ed50af80533cd5754a1dbe5e90d94200eeb079e6b1980448",
+ "confidence": "high"
+}

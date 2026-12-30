@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "LO+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Ran make cad and make cad-check on LO+4: frame x1, bead_1 x12, bead_5 x3 all ok, watertight, one body, no overhang islands; only bridge 5.7 mm (groove roof). .stl and .3mf exist for all three; largest part 104 x 108.2 x 7.8 mm, inside the 170 mm envelope (A5.1, A5.3).",
+  "cad/print_notes.md Estimates: 36.8 g / 1.58 h reported from a slicer run (I did not re-run the slicer); volume model from cad-check 42.7 g / 1.34 h. Both under 72 g / 3.6 h, light tier, no shrink pass needed.",
+  "Walls: rod 4.0 mm at the narrow place, bead roof 2.2 mm and 1.6 mm under the mark. The --minwall frame=0.9 exception is explained in print_notes.md (lands between 0.6 mm deep digits, not walls).",
+  "Fits (lo_plus_4.py, print_notes.md Fits): SIDE_CLEAR, TOP_CLEAR, WINDOW_CLEAR, ROD_W, ROD_FOOT are named parameters. Gaps 1.0 / 0.6 / 1.0 mm are looser than the free class with written reasons, and stay at 0.7 / 0.3 / 0.7 mm with both parts 0.15 mm off. A per-fit parameter change is documented; the fit coupon is named and said not to be needed. No bought object enters a bore.",
+  "Measured on the exported bead_1.stl: the groove mouth is 5.4 mm at its narrowest (z = 0.2 mm), not 5.0 mm, because the mouth chamfer in bead() cuts it back. The rod is 8.0 mm wide, so the holding overlap is 2.6 mm (2.3 mm at worst case), not the 3.0 / 2.7 mm in print_notes.md. assembly_checks() tests the parameter, not the mesh, so its own 2.5 mm limit is missed unnoticed. The bead is still held by 1.3 mm on each side: no effect in use, so this is polish.",
+  "A1 mini: native fit stated in spec section 8 and print_notes.md; cad/out/bed_180mm/plate_1.3mf holds 16 separate closed bodies (1 frame, 12 + 3 beads, volumes equal to the current STLs), within 0-180 x 0-126.2 mm, 6 mm apart. No brim asked.",
+  "print/compatibility.md records bed and stock PLA profile for all four printers and the A1 mini; print_notes.md names the same profiles, and says honestly that CORE One+ and K3 were not sliced and nothing was printed. No LW-PLA part, so A5.4 does not apply.",
+  "Viewed as images: cad/out/preview/frame.png and cad/out/preview/bead_5.png; shapes and flat print orientation agree with the notes."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/LO+4/cad/print_notes.md, Fits (stop table), the 'If a fit is wrong' list and 'What holds a bead on', and spec.md section 9 ('a groove 3 mm narrower than the rod'): correct the overlap to the exported geometry (nominal 2.6, opening +0.15 2.45, worst case 2.3 mm; the 2.8 and 3.3 mm of the SIDE_CLEAR variants become 2.4 and 2.9), or reshape the mouth chamfer in lo_plus_4.py bead() so that the narrowest mouth really is 5.0 mm.",
+  "experiments/LO+4/cad/lo_plus_4.py assembly_checks(): compute the mouth from the finished bead (section at its narrowest height) instead of GROOVE_MOUTH, and set the limit to match.",
+  "experiments/LO+4/cad/print_notes.md, 'If a fit is wrong': the only adjustment is a script change and a new export; offer a ready-made looser bead file (SIDE_CLEAR 0.6) or say that a family without the CAD tools should clean and reprint."
+ ],
+ "judged_hash": "cdeb4e1492b8cd0d1a7f76ee73cf4d1474a3750ceadf0d6161ee707b8dd1e37b",
+ "confidence": "high"
+}

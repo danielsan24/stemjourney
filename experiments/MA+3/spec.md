@@ -9,94 +9,133 @@ branches_from: MA-1
 row: R10
 bands: [6-8, 9-12]
 difficulty: 2
-session_minutes: {6-8: 40, 9-12: 50}
-print_hours: 2.8
-filament_grams: 50
+session_minutes: {6-8: 30, 9-12: 40}
+print_hours: 1.42
+filament_grams: 35.5
 source_candidates: [CAND-308]
 licence_provenance: redesign-from-concept
 status: prepared
 ---
 
-# MA+3 — Soap Film Shortcuts
+# MA+3: Soap Film Shortcuts (activity card)
 
-## 1. Concept
-A soap film pulls itself as small as it can, so on a wire frame it finds the smallest surface, and between pins it finds the shortest set of paths joining them, meeting in threes at equal angles of 120°.
-- **6–8:** The soap skin is stretchy and always pulls itself tight and small; inside a frame the skins meet in the middle, and between three pins they make a "Y" road that is shorter than going round the outside.
-- **9–12:** Surface tension makes a film's energy proportional to its area, so it settles in the smallest area the frame allows. Where films meet, they meet three at a time at 120° (Plateau's rules). Between two plates with three or four pins, the films draw the shortest network joining the pins, which can need extra meeting points (Steiner points) that are not pins.
+An activity card (`design/CARD_TEMPLATE.md`), English only. The words to print are in `contract.json`.
 
-Science note (judge M): the film finds a *local* shortest network: for four pins it may settle in one of two different networks, both with 120° junctions, and one can be a little longer than the other. That is a real result, not a mistake, and the 9–12 measurement compares them. Soap films are not "skins of air"; they are thin layers of water held by the soap.
+## 1. What the card does
+Two small boards: a base with pins, and a frame with cling film as a clear top. Dip a board in soapy water, lift it flat, look down through the clear top: upright soap films run like roads from pin to pin. First three pins, then four.
 
-## 2. Bands and what differs
+- **Question:** Four pins in a square. Which roads will a soap film build to join them?
+- **One thing changes:** the number of pins, three, then four. Pin to pin is 60 mm on both boards.
+- **Answer:** two forks joined by a short bridge. Not the sides, not a big X.
+- **Idea:** a soap film pulls itself as small as it can. All films here are equally high, so a smaller film is a shorter road. Films always meet in threes, with three equal angles (120°). Where four would meet, the crossing pulls apart into two forks.
+- **Honest wording:** the film does not know the shortest road. It slides to a shorter one close by, until no small move makes it shorter. With four pins in a square the bridge can lie one way or the other; both roads are equally long, and no road that joins the four pins is shorter.
+
+## 2. The numbers, and how sure they are
+Model: `model.py`, results `expected.md`. All are **model estimates, not bench-tested**.
+
+| pin middle to pin middle | film's road | compare |
+|---|---|---|
+| three pins | 104 mm: three roads of 35 mm | along two sides 120 mm |
+| four pins | 164 mm: four roads of 35 mm and a bridge of 25 mm | along three sides 180 mm; big X 170 mm; all round 240 mm |
+
+- **Seen by eye:** the bridge is 18 to 25 mm long in 9 of 10 simulated homes. 10 mm is enough to tell it from an X.
+- **Measured on the child's drawing (9-12):** 162 to 167 mm, "about 16 cm", against 18 cm: 5 times the noise. Drawing a fork 7 mm off adds only 2 mm. Against the big X the difference is 5 mm, less than twice the noise: the card never asks for that comparison.
+
+**2000 simulated homes** for each arrangement (folds and sagging of the clear top, a frame that sits askew, film edges that stick, share of good dips, life of the films, the child's looking time, all varied at once):
+
+| arrangement | two forks, bridge at least 10 mm | seen whole at the first dip | seen in five dips |
+|---|---|---|---|
+| **chosen: pins 60 mm apart, clear top pulled smooth** | 100 % | 57 % | 95 % |
+| pins 40 mm apart (bridge only 15 mm) | 100 % | 57 % | 95 % |
+| clear top left loose, folds 2 to 4 mm | 95 % (roads bent) | 55 % | 90 % |
+| the prepared spec: an open ring as the top | 0 % | 0 % | 0 % |
+
+The last row is an argument, not a simulation: a soap film cannot end in the air. Without a top there is nothing to hold its upper edge.
+
+**What is not known:** how often a dip leaves films on every pin (40 to 95 % assumed) and how long they live (6 to 60 s assumed). The shape is sure; the dips are the least certain part. So the grown-up dips the triangle board once before the child joins: if soap films stand between the pins for ten seconds, it will work. If not: lift more slowly, then 50 ml more dish soap.
+
+**Why flat and slow:** under the clear top the water is one body that clings to every pin. As it sinks, air comes in from the sides, and the body thins until its faces meet: one set of films, tied to all pins. A board lifted on its edge can lose the last pins. Air caught under the clear top leaves a closed ring.
+
+## 3. Ages
 | | 6–8 | 9–12 |
 |---|---|---|
-| child's role | dips the frames, looks, blows gently through a straw to pop a film and dips again, says what shape appears; dips the 3-pin board and traces the "road" with a finger on the plate's dry edge | dips all frames and the 3- and 4-pin boards, measures the junction angles with the printed 120° gauge, measures the network length with string and compares with the "round the outside" path |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | 1 dip the triangle-prism frame, lift slowly; 2 look: where do the skins go?; 3 dip the cube; 4 dip the 3-pin board; 5 draw the road on the paper outline under the clear-gap plate | as 6–8, plus: hold the gauge at each junction (do the films meet at 120°?); lay string along the films' path on the drawing and measure; compare with the string round two sides of the triangle; for 4 pins dip three times and draw each network |
-| prediction form | pick a picture: inside the frame the skin will "cover the outside like a box / fill it solid / meet in the middle" | sentence + reason: "For three pins, the films will make a __ shape that is shorter / longer than two sides of the triangle, because…" |
-| why-it-works | contrast picture: a stretched rubber band (pulls small) beside the film + ≤ 2 sentences | Claim–Evidence–Reasoning using the angle checks and string lengths |
+| does | presses on the frames, dips, looks, draws the roads on the dots, points at a guess | the same, with a reason: "How did three pins look?" |
+| go further | | measures the film's road on the drawing, piece by piece, and the way along three sides with a ruler: about 16 cm against 18 cm |
+| session | about 30 min | about 40 min |
 
-## 3. Pedagogical devices used
-- **POE:** Prediction Moment, Try It (dip and look), Why It Works. Introduced in MS-1.
-- **CER (9–12):** introduced in MC-1.
-- **Productive failure:** the first dip with plain dish-soap water often gives films that pop in seconds; children then add sugar and let the mix stand (the recovery). For the 4-pin board most predict an "X" through the middle; the films never make an X (four films can't meet at a point stably).
-- **Dialogic prompts:** "What is the film trying to do?", "Where do three films meet?", "Is the Y road shorter than walking round two sides?"
-- **Guess-then-Go:** from MS-1.
-- **Guided discovery:** frames pictured; the 4-pin board is open ("dip three times: does it always choose the same road?").
+## 4. Reuse of other parts: none
+The card needs no part of another station. The prepared spec named none; none is used.
 
-## 4. Builds on
-- **Earlier episodes:** MA-1: shapes with a special geometric property found by testing (constant width); estimating then measuring. MS-1: estimate then measure.
-- **Prerequisites for an optional entry:** MA-1 done; the habit of testing a shape claim by measuring. Recap in the booklet: "Remember checking the rollers in the width gate? Today the soap checks the shortest road for you."
+## 5. Steps (pages 4 and 5; the same for both ages)
+1. **Triangle frame on:** clear top down, holes over the pins of the triangle base. Press straight down with flat fingers beside the pins until it stops.
+2. **Dip:** hold the two ears, slide the board in on a slant so that no air stays under the clear top, lay it flat on the bottom.
+3. **Lift:** keep it flat, straight up, slowly, count to five. Stand it on the towel.
+4. **Look and draw:** straight down through the clear top. Draw the roads on the three dots.
+5. **Square frame on** the square base, the same way.
+6. **Guess first:** which of the three pictures?
+7. **Dip and lift** the square board.
+8. **Look and draw** on the four dots. Dip it three times: is it the same each time?
 
-## 5. Episode premise
-The council wants to join three new courtyard benches with the shortest possible paths, and Mira's measuring tape keeps giving different answers. Ines puts out a bowl of soapy water and a box of printed frames: "Ask the soap." Full premise: `content/MA+3/premise.md`.
+**It comes apart again:** pull each frame straight up. Nothing clicks or locks.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** the triangular-prism frame grows three films meeting along a central line; the cube grows films that meet at a small flat square in the middle; films still meet three at a time at 120°, and where four of those meeting lines join they make an angle of about 109° (a 9–12 extra). Three pins in an equilateral triangle (side 60 mm): a "Y" whose three arms meet at 120°, total length ≈ 104 mm versus 120 mm for two sides. Four pins in a 60 mm square: two Y-junctions joined by a short bridge (an "H on its side"), ≈ 164 mm versus 180 mm for three sides; never an X.
-- **Designed expected failure (productive failure):** films pop fast in a weak mix; the "X" prediction for four pins fails.
-
-| symptom | cause | recovery |
+## 6. If it doesn't work
+| sign | cause | do |
 |---|---|---|
-| Films pop in a second or two | too little soap; fresh mix | 1 part dish soap to 10 parts water plus 1 teaspoon sugar per 100 ml; stir gently, let stand 10 min (adult mixes) |
-| No film forms on the frame | frame lifted too fast or too dry | dip fully, wait 2 s, lift slowly and level |
-| Films break when pins touch | dry pins | dip the whole board; wet fingers before touching |
-| Pin board films hard to see | light from behind | look from above against the dark plate with the phone torch shining across from the side (never into eyes) |
-| 4-pin network differs between dips | two possible shortest networks | that is a finding: draw both and measure both |
+| no film, or it pops at once | lifted too fast, foam, weak mix | wet the whole board, lift more slowly, scoop off the foam; then 50 ml more dish soap (grown-up) |
+| a pin has no film | lifted askew | lay it flat on the bottom, lift it level |
+| a closed ring or a bubble | air caught under the clear top | dip again on a slant, then lay it flat |
+| the film pops before the drawing is done | films live a few seconds to a minute | look first, then draw; dip again and draw the rest |
+| the roads are bent, or the cling film came loose | folds in the clear top, wet tape | stop; the frame off, dry it, tape on a new piece of cling film, smooth like a drum (grown-up) |
+| the films are hard to see | light, or a puddle on top | window light from the side, look straight down, tip the puddle off |
+| each dip looks different | the bridge can lie two ways | a finding: draw both |
+| the frame lifts off | not pressed down | press again beside every pin |
+| the frame will not come off | wedged | the grown-up holds the base and pulls straight up, a little at each corner in turn |
 
 ## 7. Time
-- **Printing:** ≈ 2.8 h (estimate).
-- **Family session:** 6–8: 40 min (≤ 45); 9–12: 50 min (≤ 60).
-- **Adult prep:** 15 min: mix the soap solution in a wide bowl or deep tray (≈ 1 litre water, 100 ml dish soap, 10 teaspoons sugar), let it stand; towels; paper outlines of the pin boards.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+- **Printing:** 1 plate, 1.42 h, 35.5 g (slicer estimate, `release/slicer.json`; sliced, not printed).
+- **Grown-up before:** about 20 min: dots, clear tops, soapy water, one trial dip. **Session:** 30 or 40 min. **Clearing up:** 10 min.
 
-## 8. Bill of materials
-**Printed parts**
+## 8. What you need
+| printed part | size (mm) | what it does |
+|---|---|---|
+| triangle base ×1 | 100 × 64 × 26.4 | plate, three tapered pins, two ears |
+| triangle frame ×1 | 72 × 64 × 3 | holds the cling film |
+| square base ×1 | 100 × 72 × 26.4 | plate, four tapered pins, two ears |
+| square frame ×1 | 72 × 72 × 3 | holds the cling film |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Triangular-prism frame | edge frame (2.4 mm round-section edges, triangle side 60, height 60) with a 60 mm handle | 75 × 70 × 120 | PLA | — |
-| Cube frame | edge frame, 60 mm cube, handle | 70 × 70 × 130 | PLA | — |
-| Tetrahedron frame | edge frame, 70 mm edges, handle; printed as a flat triangle plus three clip-in upper edges (each printed flat) so nothing overhangs | 75 × 70 × 120 | PLA | — |
-| 3-pin board | two 100 × 100 plates held 25 mm apart by three Ø 6 pins at the corners of a 60 mm triangle; the top plate is an open ring frame so films are visible from above; dark bottom plate with a printed 120° mark | 100 × 100 × 30 | PLA (dark) | — |
-| 4-pin board | the same with four pins on a 60 mm square | 100 × 100 × 30 | PLA (dark) | — |
-| 120° gauge | a flat Y-shaped gauge with 120° arms and a 90° check corner | 60 × 50 × 2 | PLA | — |
+**Needed, from home:** a plastic washing-up bowl with a flat bottom 16 to 25 cm across; 2 litres of lukewarm tap water; 200 ml of dish soap for washing up by hand, and 100 ml spare for the remedies (twice 50 ml, or one more litre of the mix); cling film, 2 pieces of about 11 × 11 cm and 2 spare ones; about 50 cm of waterproof plastic sticky tape, not paper or masking tape; a pair of scissors (grown-up only); a measuring jug; 2 towels; 2 sheets of paper; a pencil; a ruler.
+**Nice to have:** coloured pencils, one colour for each dip; a smartphone for a photo from above (grown-up, dry hands, well away from the bowl).
+**Bought:** nothing.
 
-**Home kit:** dish soap 100 ml; tap water ≈ 1 litre; sugar 10 teaspoons; a wide bowl or deep baking tray; drinking straw ×1 per child (own straw, to blow gently and pop films); string 50 cm; ruler; paper and pencil; towel; phone torch (side light).
+The mix stands 4.5 cm deep in the widest bowl; the board needs 2.6 cm. In a bigger bowl or a sink: more of the same mix, 100 ml of dish soap to each litre.
 
-**Top-up:** none.
+A1 mini: native fit.
 
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** kitchen ingredients only: plain washing-up liquid (dish soap) 100 ml, tap water ≈ 1 litre, white sugar ≈ 40 g; never mixed with any cleaning product; nothing is drunk; the soapy sugar water is poured away after. Printing is adult-only, ventilated, children away from the printer.
-- **Rule 18 (magnets):** none. **Rule 19 (batteries):** none. **Rule 20 (pressure):** none. **No balloons.**
-- **Mouth (F18):** no printed part touches the mouth. The child blows only through their own drinking straw, held above the film, never sucking; straws are not shared.
-- **Eyes:** soap stings: hold frames below face height; if soap gets in an eye, rinse with plenty of clean tap water. The phone torch shines across the board, never towards anyone's eyes.
-- **Rule 21 (small parts, tools):** all printed parts ≥ 50 mm (gauge 60 mm). No tools.
-- **Water (F16):** the adult mixes and supervises the bowl; a towel under the bowl; spills on the floor are slippery and are wiped at once; the bowl is emptied straight after the session.
-- **Rule 22 (Grown-up check):** hazards: soap in eyes, slippery spills, water near young children. Adult: mixes, supervises the bowl, wipes spills, empties the bowl. Child: dips, looks, measures, draws. Clean-up: rinse frames and boards under the tap, dry, store; pour the solution down the sink.
+## 9. Safety
+In full in `contract.json`, `required_lines`.
+- **Designed out:** no loose pins (they would be small parts: each is one piece with its base); no straw and no blowing over soapy water; no glass top; no heat, magnet, pressure or launch.
+- **Water:** 2 litres in a bowl on a towel, in the middle of a level table. The grown-up fills, carries and empties it. A child is never left alone with it; it is emptied straight after the session.
+- **Soap:** only dish soap for washing up by hand, never dishwasher detergent, no other cleaner. Faces well above the bowl. In an eye: rinse with plenty of clean, lukewarm tap water. Sore hands: the grown-up dips. Nobody drinks it.
+- **Slippery floor:** wipe drips and spills at once.
+- **Cling film:** can stop a child's breathing. The roll and all pieces stay with the grown-up, never near a face; scraps go in the bin.
+- **Pins:** blunt, 4.4 mm across at the tip, 24 mm high. Boards stay flat on the table, away from faces, never on a chair or the floor. A sideways push of about 24 N at the tip breaks a pin (model estimate): press beside the pins, straight down.
+- **Small parts:** every printed part is more than 6 cm long. A snapped pin is small and can choke: the foot of each pin is checked before every session, broken bits go in the bin. All of it stays out of reach of children under 3.
 
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Matematica: spazio e figure, angoli (120°), percorsi più brevi, misure di lunghezza; Scienze: proprietà dei liquidi (tensione superficiale, 9–12).
-- **NGSS:** developing and using models (soap as a model for shortest paths); analysing and interpreting data (comparing network lengths); using mathematics (angles, lengths); constructing explanations (CER).
+## 10. Curriculum
+- NGSS: science practices "developing and using models" and "analysing and interpreting data". Indicazioni Nazionali: Matematica (angles, shortest ways, measuring length), Scienze (properties of liquids).
 
 ## 11. Licence provenance
-- CAND-308: "Soap films on frames", https://www.arvindguptatoys.com/toys/soapfilm.html — licence not stated on the fetched page; treated as not allowed.
-- **Redesign from concept: no geometry, text or images copied.** Plateau's rules and Steiner networks are classical science; the frames, pin boards and gauge are original.
+CAND-308: "Soap films on frames", https://www.arvindguptatoys.com/toys/soapfilm.html; licence not stated on the fetched page, treated as not allowed. Redesign from concept: no geometry, text or picture copied. That soap films meet in threes at 120° and join pins by short roads is classical science. No outside source or number was used for the CAD.
+
+## 12. Needs a human
+No part has been printed. Still to try on a bench, in this order: the share of dips that leave films on every pin; how long they last with ordinary dish soaps; whether the cling film stays smooth and taped through ten dips; how well the films show on dark and light plastic; the breaking push on a pin.
+
+## 13. Changes from the prepared spec
+- **The three wire frames are gone** (triage), and so is the 120° gauge: the shape is seen by eye.
+- **The open ring on top could not work.** A soap film cannot end in the air. The top is now a frame with cling film stretched under it: clear, level inside, from the home kit.
+- **Two small boards instead of one plate for both** (the triage's idea): one plate for three or four pins needs loose pins, which are small parts, or a spare pin, which catches a film. Both boards together are 35.5 g.
+- **No sugar and no waiting.** Kitchen sugar at 4 % hardly changes the mix; more dish soap is the simpler remedy. No teaspoon is needed.
+- **No straw:** dipping again does the same job without blowing over soapy water.
+- **Pins:** two boards with pins 60 mm apart, films 18 mm high instead of 25: less water is needed.
+- **New for 9–12:** measuring on the child's own drawing, not on a film that is about to pop.
+- **Print:** 50 g and 2.8 h planned, really about 90 g; now 35.5 g and 1.42 h (slicer). The story sections went out.

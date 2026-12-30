@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "EM+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Rebuilt with make cad and make cad-check: stand, screw, nut and spare nut_L all ok=True; .stl and .3mf exist for each. Own trimesh check of all 8 files: watertight, one body, consistent winding, same size in both formats.",
+  "cad/check_mesh.json: no overhang islands; longest bridge 16.8 mm (four stand shelves, z 24.4 to 62.8) under the 20 mm cap; steepest non-bridge surface 45.0 degrees; wall p01 1.6 mm on every part. Largest part 112.5 x 70 x 64.4 mm, inside 170 mm.",
+  "Print weight: 69.8 g / 2.1 h by the volume model, 66.7 g / 2.3 h by OrcaSlicer on the A1 as stated in print_notes.md; tier light, under 72 g / 3.6 h, so no Shrink pass line is needed.",
+  "cad/out/bed_180mm/ (the current name of the a1mini folder, tools/a1mini.py plates_dir): plate_1.3mf holds stand, nut and screw, occupying 178.5 x 128 mm from the origin, clear of the detection corner; variants.3mf holds nut_L. Native fit, no brim, no scaling.",
+  "cad/em_plus_2.py: fits are named parameters (CLEAR_R 0.35, CLEAR_AX 0.30, CAP_PLAY 0.35, SLOT_PLAY 0.40, SLOT_OVER 0.60, END_PLAY 0.50, per side). Own run of thread_gap: least radial room 0.277 mm nominal and 0.127 mm on a printer 0.15 mm tight, constant over the 30 mm travel; nut_L 0.369 / 0.219 mm. No bore receives a bought object, so the +0.15 mm rule does not apply.",
+  "print_notes.md 'Fits': every joint has -0.15 / +0.15 values and an adjustment (nut_L, tape strips); test fit in 'After printing'; the coupon is named and correctly said not to be needed. The wand is checked in all three slots, also 0.15 mm tighter, by assembly_checks().",
+  "print_notes.md 'Printer compatibility' names the stock PLA profile of all five printers, matching print/compatibility.md. Slicing is claimed for A1, P2S and A1 mini only; Prusa and Creality are openly listed as not sliced, and nothing is claimed as printed. The slicer record itself is not among judge A's inputs and was not opened.",
+  "No LW-PLA, so A5.4 does not apply.",
+  "Images viewed: cad/out/preview/stand.png, screw.png, nut.png, nut_L.png; they match the declared print orientations (stand on its base, screw on its lid, nuts on the foot).",
+  "Why 4 and not 5: two free fits lie outside the +0.35 to +0.50 mm class (CLEAR_AX 0.30, SLOT_OVER 0.60). Each has a written reason and an alternative (nut_L, tape), so A3.3 is not reached; a user would not notice."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/EM+2/cad/em_plus_2.py, CLEAR_AX: 0.30 mm is below the free class; 0.35 would put it in class (play 0.70 mm, still inside the 0.5 to 0.7 assertion limit; model.py INPUTS 'play' and the quoted numbers would need a re-run).",
+  "experiments/EM+2/cad/em_plus_2.py, SLOT_OVER: 0.60 mm is above the free class; 0.50 would put it in class if the 16.8 mm bridge sags little enough on a test print.",
+  "experiments/EM+2/cad/print_notes.md, 'Printer compatibility': slice plate 1 with the Prusa CORE One+ and Creality K3 profiles when available and record it (already listed under 'Needs a human')."
+ ],
+ "judged_hash": "288cd001ff82570275ef1f0e438456cf04da4d752119ac1b847bf36057532467",
+ "confidence": "high"
+}

@@ -1,0 +1,25 @@
+{
+ "judge": "M",
+ "item": "DY+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/DY+4/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus enlarged crops of page 5 (step 7) and page 6 (answer picture, Why it works). To settle the direction of turn, also read the slot geometry in experiments/DY+4/cad/dy_plus_4.py, which is outside the listed inputs.",
+  "Page 6, Why it works (M5.1, M5.3): flat = pushed straight back, slanted = wind turned aside and blade pushed round, edge-on = hardly pushed. This is the correct deflection/reaction mechanism, short but not false; no intention is attributed to the wind (M5.2).",
+  "Page 6, science pictures: for the slanted blade (upper edge towards the wind) the air is deflected down and the red push points up, which is right. The flat arrow points downwind, which is right.",
+  "Page 6, answer picture: the turning arrow is anticlockwise seen from the room. The slanted slots (roll +45.6 degrees in the CAD) give exactly that direction for wind coming from the room.",
+  "Predicted result (M5.4): own estimate at 1.2 m/s gives a slanted-blade turning effect of roughly 2 to 3 times friction plus passenger, in line with expected.md (nominal 2.7). Page 3 says 'about 6 to 17 seconds' and 'worked out, not measured'; page 2 asks for a trial the day before; page 5 has rows for 'Nothing lifts' and 'More than one kind of slot lifts it'. No bench test exists.",
+  "Numbers (M5.5): an 8 mm drum with 0.8 mm string winds 2.8 cm per turn, so 40 cm is about 14.5 turns; tongue 56 - 2 x 21 = 14 mm; passenger at 60 cm plus 8 cm clears the floor under a 70 cm table. Units are SI throughout.",
+  "Page 6, 9-12: two blades 'usually' lift less than four is correct and suitably hedged (model: four lift more in 83 % of homes, the same in 15.8 %).",
+  "4 and not 5 because of the small wording points in non_blocking; none makes a statement false."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+4/story.md, page 6, 9-12 'Why?': 'Fewer blades catch less wind' leans on the 'catches the most wind' idea that the flat blades have just disproved (page 4 guess). Clearer: 'Each slanted blade adds its own push round the circle, so two blades usually lift less than four.'",
+  "content/DY+4/story.md, page 6, Slanted caption and science-b.svg: the slanted blade is also pushed back; only the push round is shown. Clearer: 'The wind is turned aside. Part of its push moves the blade round the circle.'",
+  "content/DY+4/story.md, page 6, answer line: 'Flat and edge-on blades don't lift it' is firmer than page 3 ('stays where it is, or nearly'). Could read 'don't lift it, or hardly'.",
+  "content/DY+4/story.md, page 5, help row 'Wind one turn by hand': add 'the way the wheel turns'; wound the other way, the string first unwinds."
+ ],
+ "judged_hash": "d1e33bb2f0f9642bef69bb38bcc1ca2201b9b350c0cd30091a551f3c8631f175",
+ "confidence": "med"
+}

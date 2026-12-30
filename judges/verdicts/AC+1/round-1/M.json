@@ -1,0 +1,23 @@
+{
+ "judge": "M",
+ "item": "AC+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/AC+1/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png; also enlarged renders of the pictures on pages 5 and 6 from dist/pdf-a4/AC+1.pdf.",
+  "M5.1/M5.3 met. Page 6 'Why it works': a turned bar twists the strings, the twisted strings pull the next bar round. This is the correct coupling for a two-string ladder under tension. Held end: the last bar is pulled back past the middle, so the wave returns turned over (correct fixed-end reflection). Free end: the handle swings out extra far and pulls the others the same way (correct free-end reflection).",
+  "M5.2 met. No wish or intention is given to the wave, bars or strings; 'pull' is a real force. 'Only the wave travels' (page 6) counters the misconception that the bars move down.",
+  "M5.4: I ran a separate 13-body simulation from the CAD masses and the string geometry (80 g roll, 45 degree turn in 0.55 s, assumed 3.5 s fading). Bar 6 peaks, bottom free: +43 deg at 0.62 s, +31 at 1.67 s, -25 at 2.37 s. Bottom held: +43 at 0.62 s, -32 at 1.54 s, +26 at 2.23 s. This agrees with same side / other side, the clear pause, and both third-swing answers on page 6. It is a calculation, not a bench test; spec.md says nobody has built the ladder.",
+  "Pages 2 and 6: 'about 1.6 seconds (1.3 to 1.8 is fine)' matches expected.md (1.57 s, 1.23 to 1.76) and is labelled 'model estimates'; page 6 has recovery rows for a weak, blurred or wrong-side result.",
+  "Weight advice on page 2 is right: more tension makes a faster wave (50 to 120 g usable, over 200 g too fast to follow). Units are g, mm, cm, s; 120 cm + 30 cm = 150 cm matches page 1.",
+  "Pictures: page 5 step 6 top view (right hand towards you, left away) agrees with the wave drawn with the right ends nearer the viewer. Page 6 answer: down and free return have the dot on the same side, held return on the other side, with the travel arrows down, up, up. Page 6 science arrow turns the lower bar the same way as the upper one. Guess pictures A, B and C match their captions.",
+  "Kept from a 5 by two wording points about how firmly model results are stated (see non_blocking). Neither changes a result or the mechanism."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+1/story.md, page 2, 'What to expect (model estimates)': 'About 99 homes in 100 see it in at least 2 of 3 tries' reads like a count of real homes, but it is 600 simulated homes with assumed inputs, and the model leaves out sideways swinging (spec.md section 11). Change to: 'In our computer model it shows in at least 2 of 3 tries almost every time. Nobody has tested a printed ladder yet.' Change the same line in spec.md section 6 and wherever required_lines test it.",
+  "content/AC+1/story.md, page 6, '9-12: go further': 'Bar 6 swings a third time!' is stated as certain, though each pass is weaker and the fading time is assumed. Add: 'The third swing is smaller. Hard to see? Film it and play it slowly.'"
+ ],
+ "judged_hash": "e1e06aacb43e3d793547109a4a1b534260b2fc624af53d0db2d3c59df78b7c06",
+ "confidence": "med"
+}

@@ -1,0 +1,110 @@
+{
+ "summary": {
+  "estimator": "tools/check_mesh.py volume model (0.85 mm skin over the whole surface, infill 20 %, 8 mm3/s; revised 2026-10-27 after judge A found the old 0.6 mm-effective skin under-counted) + 0.15 h per plate; not a slicer",
+  "exp": "CH+1",
+  "total_grams": 18.0,
+  "total_hours": 0.65,
+  "plates": 1,
+  "all_parts_ok": true,
+  "caps": {
+   "grams": 90,
+   "hours": 5
+  },
+  "design_target": {
+   "grams": 72,
+   "hours": 3.6
+  },
+  "within_caps": true,
+  "within_hard_caps": true,
+  "print_tier": "light",
+  "print_points": 0,
+  "a1mini": {
+   "all_parts_fit": true,
+   "version": "native",
+   "scale": 1.0,
+   "plates": 1,
+   "total_hours": 0.65,
+   "edge_margin_mm": 0.0,
+   "more_plates_accepted": true,
+   "printable_mm": [
+    180.0,
+    180.0,
+    180.0
+   ],
+   "brim_parts": [],
+   "worst_part": [
+    "pull_disc",
+    50.0
+   ],
+   "source": "https://bambulab.com/en/a1-mini/tech-specs",
+   "checked": "2026-11-26",
+   "sliced": false
+  }
+ },
+ "parts": [
+  {
+   "file": "experiments/CH+1/cad/out/pull_disc.stl",
+   "faces": 3502,
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_cm3": 35.403,
+   "area_mm2": 10887.7,
+   "bodies": 1,
+   "bbox_mm": [
+    40.0,
+    39.99,
+    130.0
+   ],
+   "overhang_area_mm2": 0.0,
+   "overhang_islands": [],
+   "bridges": [
+    {
+     "area_mm2": 240.1,
+     "span_mm": 7.0,
+     "z_mm": 4.0
+    },
+    {
+     "area_mm2": 278.4,
+     "span_mm": 7.0,
+     "z_mm": 4.0
+    },
+    {
+     "area_mm2": 240.1,
+     "span_mm": 7.0,
+     "z_mm": 4.0
+    }
+   ],
+   "wall": {
+    "p05_mm": 4.0,
+    "p01_mm": 2.56,
+    "min_mm": 0.58,
+    "median_mm": 26.73
+   },
+   "est_grams": 18.0,
+   "est_hours": 0.6,
+   "ok": true,
+   "problems": [],
+   "qty_in_episode": 1,
+   "a1mini": {
+    "fits": true,
+    "footprint_mm": [
+     40.0,
+     39.99
+    ],
+    "height_mm": 130.0,
+    "brim": false,
+    "rotated": false,
+    "margin_mm": {
+     "x": 70.0,
+     "y": 70.0,
+     "z": 50.0
+    },
+    "overshoot_mm": {
+     "x": 0.0,
+     "y": 0.0,
+     "z": 0.0
+    }
+   }
+  }
+ ]
+}

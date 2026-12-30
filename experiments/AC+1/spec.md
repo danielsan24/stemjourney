@@ -9,106 +9,202 @@ branches_from: AC-1
 row: R04
 bands: [9-12]
 difficulty: 2
-session_minutes: {9-12: 55}
-print_hours: 1.8
-filament_grams: 59
-mass_model: corrected
+session_minutes: {9-12: 45}
+print_hours: 2.6
+filament_grams: 53
 source_candidates: [CAND-245]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
 # AC+1 — The Wave Ladder
 
-## 1. Concept
-A twist given to one bar of a ladder of bars on two strings passes from bar to bar as a wave: the wave carries the motion along while each bar only rocks in place, it bounces back at the ends, and two waves pass straight through each other.
-- **6–8:** not a target band (see §2).
-- **9–12:** Each bar is pulled back by the twisted strings and pushes on its neighbours through them, so a disturbance travels along at a steady speed (measured in bars per second). At a held (fixed) end the wave comes back upside down; at a free end it comes back the same way up. Two pulses sent from opposite ends meet, add up for a moment, and continue unchanged.
+An activity card, 6 pages (`pages.json`), English only. Nobody has made this ladder yet: every effect is a model estimate.
 
-Science note (judge M): the energy and the shape travel; the bars do not travel along the ladder (each one only rocks about its own centre). This is the same "wobble passing along" idea as sound in AC-1, shown slowly enough to see; the booklet says sound waves in air push back and forth along the direction of travel, while these bars twist across it, so the ladder is a model of *a* wave, not a picture of sound.
+## 1. What the card does
+Twelve printed bars hang under one another on two strings, between two handles. The child holds the top handle, turns it there and back, and holds it still. The turn runs down from bar to bar: a wave, slow enough to follow. The bars stay at their places; only the wave travels. At the bottom it comes back.
+- **First, bottom free:** bar 6 swings twice, both times to the same side.
+- **Then one change:** a helper keeps the bottom handle from turning. The wave comes back on the other side.
+- **Go further:** what does the third swing do? The child's own hands hold the top still, so the rule of the held end tells it.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+**One thing to change:** the bottom handle, free or held. The band stays 9–12.
+
+## 2. Does it work? (`model.py`, `expected.md`)
+The model solves the motion of every bar. 600 simulated homes, every assumption drawn over its range at once (weight, string stiffness, fading, the child's turn, trembling hands, the helper's fingers, uneven spacing). "Works" = at least 2 of 3 tries show the second swing on the right side, clear to the eye, at least 0.5 s after the first, for both ends.
+
+| arrangement | works in | time between the two swings |
 |---|---|---|
-| child's role | not a target band. A younger sibling may give the bottom bar a gentle twist and point to the wave as it climbs, and wave a hand when it "bounces" | threads the ladder with the spacing gauge, sends single pulses, times them, compares fixed and free ends, sends two pulses at once |
-| reading | (adult reads a two-line caption to the sibling) | reads alone |
-| steps the child does | twist and watch | thread 25 bars; hang and tension; send one pulse; film it in slow motion; count bars per second; hold the top bar (fixed end) vs let it swing (free end); two-pulse test |
-| prediction form | (point: "up" or "down") | sentence + reason: "When the wave reaches the held end it will __, because…" |
-| why-it-works | — | Claim–Evidence–Reasoning using the video frames |
+| prepared spec: 25 light bars, 500 g bottle | 0 % | 0.30 s: a blur |
+| the same with about 100 g (triage) | 60 % | 0.63 s |
+| **this card: 12 bars with wide ends, 50 to 120 g** | **99 %** | **0.94 s** |
+| this card, 120 to 200 g | 96 % | 0.71 s |
+| this card, 200 to 300 g | 40 % | 0.58 s |
 
-## 3. Pedagogical devices used
-- **POE:** Prediction Moment (what happens at the end), Try It, Why It Works. First met in MS-1.
-- **CER (9–12):** introduced in MC-1; evidence here is counted video frames.
-- **Productive failure:** the first ladder is hung without the bottle weight: strings slack, bars flop and tangle, no wave. Tension is the fix and becomes the Try This Too variable.
-- **Dialogic prompts:** "Which way does each bar move, and which way does the wave move?", "What is different at the end you hold?", "What would happen if the two waves crash?"
-- **Guess-then-Go** (Arc 2); **Best Wrong Guesses** (Arc 3).
-- **Guided discovery:** threading is pictured; the two-pulse test is partly open ("find a way to send two at once").
+What spoils it: a hasty turn (under 0.35 s) 60 %, small turns (under 30 degrees) 73 %, a helper who pulls the ladder down with 1 to 3 N 26 %. So the card says: turn about 45 degrees, there and back while you say "there, back"; the helper only stops the turning.
 
-## 4. Builds on
-- **Branches from:** AC-1 (Straws that Sing): sound is a vibration; a wobble in the air column.
-- **Earlier skills:** AC-3 timing swings (helpful); phone slow-motion video; MS-1 fair comparison.
-- **Prerequisites for an optional entry:** AC-1 done. No printed part from it is needed.
-- **Why difficulty 2:** one new device (threading a ladder to an even spacing, and reading a slow-motion video frame by frame).
+**The weight pulls at the top handle, not at the helper.** The child sends the wave from the top because the whole ladder then hangs free and keeps its pull, whatever the hands do.
 
-## 5. Episode premise
-When the fifth-floor neighbour bangs the stairwell's long handrail, Teo feels a "ripple" run down under his hand. The children build a ladder of bars to see a wave travel slowly enough to watch. Full premise: `content/AC+1/premise.md`.
+## 3. Numbers the card may quote (all model estimates)
+| what | value | 5 to 95 % of homes |
+|---|---|---|
+| wave down and back | about 1.6 s | 1.3 to 1.8 s |
+| wave down | about 0.8 s, about 17 bars in a second | |
+| between the two swings of bar 6 | about 1 s | 0.8 to 1.2 s |
+| bar 6, first / second swing | about 42 / 31 degrees for a turn of 45 | |
+| free bottom handle | swings out to about 66 degrees | |
+| simulated homes where both results are clear (turns of 30 to 60 degrees in 0.35 to 0.8 s, roll of 50 to 120 g); the card says "almost every time" in our computer model | about 99 in 100 | |
+| third swing on the side the rule says, bottom free / held | 93 / 99 in 100 homes | |
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** a twist at the bottom climbs the ladder in about 1–2 seconds (roughly 15–30 bars per second with a 0.5 L bottle as weight); at a held top bar it comes back upside down, at a free (swinging) top bar the same way up. Two pulses from opposite ends pass through each other. A heavier bottle (more tension) makes the wave faster.
-- **Designed expected failure (productive failure):** without the bottle weight the strings are slack and the bars twist on their own and flop; no wave goes anywhere.
+## 4. Steps
+**Build it (about 25 min)**
+1. **Stand them up.** Lay the racks end to end, wide slots at the two outer ends. A handle in each wide slot, a bar in each narrow slot, flat edge down. All dots on the right, looking at you. Colour the dot of bar 6, counted from you.
+2. **Thread.** Wrap a little tape round the string's end: a stiff tip. Push it away from you through all the right holes, then back through all the left holes. Both ends are now on your side.
+3. **Pull it into the slits.** Start at the far handle. Hold the string on both sides of the bar and pull it down until it jams. Come towards you, bar by bar, both strings, with the string snug.
+4. **Tie (grown-up).** A double knot joins both ends in front of the near handle. That is the top handle. The 30 cm string goes through the middle hole of the far handle and round it, with a double knot; the roll hangs from it about 10 cm lower, on a single string. Pull at it once: the knots must hold. The grown-up cuts loose ends to 5 cm and puts the scissors away.
+
+**Try it**
+
+5. **Lift.** Hold the top handle at both ends, dots up and on your right. Stand, elbows against your sides. The ladder hangs in front of you, below your chin. Do not bend your face towards it. Wait until all bars rest.
+6. **Send a wave.** Right hand towards you, left hand away: half a quarter turn. The picture shows how far. Straight back. Turn as you say "there, back", not faster. Now hold quite still. Watch the dot of bar 6: it swings towards you when the wave goes down. Then the wave comes back. To which side does it swing now? Do it three times.
+
+**Guess first.** Now the helper holds the bottom handle still. What will the wave do there? A: it stops there. B: it comes back, on the same side. C: it comes back, on the other side. (C is right; A is the tempting one.)
+
+7. **Hold the bottom.** The helper puts one finger in front of each end of the bottom handle and one behind it, so that it cannot turn. No lifting, no pulling down.
+8. **Send the same wave.** Watch the dot of bar 6. Three times.
+
+**Hard to stand or hold still?** Another adult sends the wave. Sit an arm's length away and watch.
+
+**9–12: go further (page 6).** Keep watching: after the second swing comes a third. This swing is smaller. Hard to see? Film it and play it slowly. Your hands hold the top handle still. Guess its side first, with the bottom free, then with it held. (Free: the other side. Held: the first side again.)
+
+**It comes apart** by untying the roll. To take a bar off the string, push the string back up into the hole.
+
+## 5. Parts
+| part | name | size as printed (mm) | qty |
+|---|---|---|---|
+| `bar` | bar | 140 × 14 × 2.4 | 12 |
+| `handle` | handle | 140 × 19 × 4.4 | 2 |
+| `rack` | rack | 34 × 168 × 7.6 | 2 |
+
+- **Keyhole:** a 3.0 mm hole with a slit under it, 1.9 mm wide at the top and 0.3 mm at the end. The string goes through the hole and is pulled down until it jams. One slit takes every string of 0.7 to 1.5 mm: no S/M/L. The hole is closed: the string cannot leave the bar.
+- **Racks:** they set the 24 mm from bar to bar. Nothing is measured.
+- The strings are 12 mm apart. The hanging ladder is 312 mm long from handle to handle; the row in the racks is 336 mm.
+- **Reuse: none.** AC-1's straws and stand are not used. Difficulty stays 2.
+- A1 mini: native fit.
+
+## 6. Safety
+Rules applied, word for word from `design/GUIDANCE.md`:
+- §7.1: "**Printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer."
+- §7.1: "**Small parts and tools:** any part under 30 mm is trapped inside a printed part or handled by the adult; sharp tools stay with the adult (child-safe scissors for 9–12 with the adult present); anything that spins or flies is guarded and never aimed at a person."
+
+**Designed out:** the door and its hook (fingers, a falling ladder); the 0.5 kg bottle and its water; loose clips; threading by measuring. The strings form a closed loop through both handles, so nothing drops when one slit lets go.
+
+**Left over:** a long string (neck, fingers); a light roll that can fall; bar ends that turn near a face; standing on something to hold the ladder higher; scissors (grown-up); broken bits.
+
+**The Grown-up check, pages 2 and 3 (keep these words; `required_lines` test them):**
+
+> **Printing is a grown-up job.** Print in a ventilated room; children stay away from the running printer.
+>
+> Print files: the download `AC-plus-1-print`. Bed 220 mm or more: folder `bed_220mm`; A1 mini: folder `bed_180mm`; 2 plates either way. Stock 0.20 mm PLA profile, no brim, no supports, nothing to change.
+>
+> **Clear the prints.** Peel off loose strings of plastic and any first-layer lip with your fingers, above all in the holes and slits of the bars and handles and in the slots of the racks. Feel along the ends of the bars and handles: nothing sharp may be left.
+>
+> **Test fit, right after printing.** Take the string you will use, 0.7 to 1.5 mm thick. Push it through a hole of one bar and pull it down into the slit: it must jam before the end of the slit, and the bar must not slide when you hang it on the string and shake it gently. It slides? Pull harder, or take a thicker string. It does not go into the slit? Take a thinner string. Stand a bar and a handle in a rack: they drop in and lift out freely.
+>
+> **The weight.** Take a roll of tape, or two together, that weigh 50 to 120 g on the kitchen scale. Lighter: the wave gets slow and weak. Heavier than 200 g: it is too fast to follow. Use nothing hard, sharp or breakable instead.
+>
+> **String:** cut one piece of 120 cm and one of 30 cm. Only the grown-up uses the scissors; put them away before the child starts.
+>
+> **The day before, try the wave once yourself.** Build the ladder with the child, or thread it alone, and do steps 5 to 8 (alone: steps 5 and 6). Bar 6 must swing twice, with a clear pause between: once when the wave goes down, once when it comes back. Second swing too weak? Turn the handle further, up to a quarter turn. A blur? Turn once only, then hold quite still, or use a lighter roll. A bar hangs crooked? Pull its string down into the slit again. Still crooked? See "If something goes wrong" on page 4.
+>
+> Building takes about 25 min. Try the wave when the child is not looking: the result is on page 6. Steps 7 and 8 need a second adult. Only one adult at home? Do steps 5 and 6 alone; steps 7 and 8 wait for the session. Threaded it alone? Start the session at step 5, or untie it for the child to build.
+>
+> **What to expect (model estimates).** The wave goes down and comes back in about 1.6 seconds (1.3 to 1.8 is fine). Bottom handle free: bar 6 swings back to the same side. Bottom handle held: it swings to the other side. In our computer model this shows in at least 2 of 3 tries almost every time. That is for turns of 30 to 60 degrees at the pace of "there, back", with a roll of 50 to 120 g. Nobody has made this ladder yet.
+
+> *(page 3)*
+>
+> **Set-up (3 min).** A free table for the building. For the test, a clear floor with a big step of space all round, no steps or stairs near, and nothing breakable near the ladder.
+>
+> **Stay with the child for the whole session.** **You do:** print, cut the string, tie the knots, hang the roll, hold the bottom handle. **The child does:** threads, pulls the string into the slits, turns the top handle, watches, guesses.
+>
+> **Stand on the floor to hold the ladder up, never on a chair or a stool.** Hold the top handle with both hands in front of the chest, the ladder an arm's length from everybody's face. The helper sits on the floor with straight arms, never with the face under the ladder.
+>
+> **Strings:** never put the ladder or a string round a neck, a wrist or a finger. Never pull or swing the ladder, and never hang on it.
+>
+> **The hanging roll:** tie it with a double knot and pull at it once before the child lifts the ladder. Keep feet and faces out from under it.
+>
+> **Test objects:** every printed part is 140 mm long or more. Hang only a roll of tape, at least 30 mm across: no coins, no beads, no marbles.
+>
+> **Check before every session:** look over the bars, above all round the slits, the handles, the fins of the racks, the string and its knots. If a piece has cracked or snapped off, bin the small piece straight away and print the part again.
+>
+> **Stop if** a bar or a handle cracks, a string frays or slips out of a slit, a knot loosens, or the roll starts to slide off: lay the ladder on the table first, then look.
+>
+> A new part is printed before the next session, never during it.
+>
+> **Younger children in the house (under 3):** keep the ladder, the string, the racks and any broken bits out of their reach: string can wind round a neck, and broken bits can choke.
+>
+> **Clean-up (3 min):** untie the roll. Lay the ladder flat with its bars in the racks, or roll it up loosely, in a closed box, out of reach. Broken bits and ends of string go in the bin.
+>
+> **Ask, don't tell.** At the guess, ask: "What makes you think so?" After the test: "What went down the ladder, if the bars stayed where they are? What did we change at the bottom?" The child explains first.
+
+**Page 4, in full:** "A grown-up stays with you and uses the scissors. Never put a string round a neck, a wrist or a finger."
+
+**Pages 5 and 6, in full on each:** "A grown-up stays with you. Stand on the floor, never on a chair. Keep the ladder an arm's length from every face. Never put the ladder or a string round a neck, a wrist or a finger. Never pull or swing the ladder. Keep feet and faces out from under the roll."
+
+**Pages 4, 5 and 6, in full on each:** "Something cracks, a string slips, a knot loosens or the roll slides? Stop: lay the ladder on the table and tell your grown-up. A new part is printed before the next session, never during it."
+
+## 7. Time
+- **Printing:** about 2.6 h, about 53 g (slicer estimate, `release/slicer.json`), 2 plates.
+- **Session:** build 25 min, steps 5 and 6 in 5, guess 2, steps 7 and 8 in 4, talk 4, go further 5 = 45 min. Estimates.
+- **Grown-up:** clear the prints and test fit 15 min; the day before 10 min; set-up 3 min; clean-up 3 min. Long build? Do steps 1 to 4 one day and the test another.
+
+## 8. Home items and why six pages
+**Printed:** 12 bars, 2 handles, 2 racks: about 53 g, about 2.6 h (slicer estimate). Light tier: no shrink pass needed.
+
+**Home, needed:** string, 150 cm, 0.7 to 1.5 mm thick (kitchen string or strong thread); a roll of tape, 50 to 120 g, one roll or two together; a kitchen scale; a marker; scissors (grown-up only). **Nice to have:** smartphone, pencil, box. No top-up.
+
+Every item is in the home kit list (`design/GUIDANCE.md` §5.4). Measured with `tools/page_skeleton.py` at full type size: the words of the Grown-up check alone, without a picture, take 277.3 mm on one page of 267 mm; on two pages 145.1 and 146.9 mm.
+
+## 9. Words for page 6 (checked against the model)
+- Every bar turns a little and comes back to its place. Only the wave travels down the ladder.
+- Turn one bar, and the strings twist. Twisted strings pull the next bar round. So the turn goes on from bar to bar.
+- The free bottom handle has no bar below it that holds it back. It swings out extra far and pulls the bars above it to the same side. The wave comes back on the same side.
+- The held handle cannot turn, so the strings pull the last bar back, past the middle, to the other side. The wave comes back turned over.
+- Your hands hold the top handle still. So the wave turns over every time it comes back to the top.
+- Sound is a wave too. It comes back from a wall as an echo. In a sound wave the air moves to and fro along the way of the wave; here the bars turn.
+
+**If it doesn't work** (`failure_rows`):
 
 | symptom | cause | recovery |
 |---|---|---|
-| Bars flop, no wave | strings slack | hang the water bottle (0.5 L) on the bottom handle; it should just clear the floor by 5 cm |
-| Wave dies after a few bars | bars unevenly spaced or crooked on the strings | re-seat each bar with the 25 mm spacing gauge; bars level |
-| Bars slide down the strings | thread not seated in the zig-zag channel | press the thread fully into the channel and add one tape wrap (adjustable feature) |
-| Can't see if the pulse flips | twist too big or too fast | one gentle, quick twist of the bottom bar (about 30°); film at slow motion and step frames |
-| Ladder spins as a whole | top handle not held still | hook the top handle over a door top or have the adult hold it firmly |
+| The bars hardly turn, no wave runs | the strings are slack, or the turn is too small | Hold the ladder by the top handle only, so that the roll hangs free. Turn the handle further, there and back. |
+| Everything turns at once, or the bars blur | the hands went on turning, or the roll is too heavy | Turn once, there and back, then hold quite still. Still a blur? Hang a lighter roll, 50 to 120 g. |
+| The wave dies on the way | a small turn, or a very light roll | Turn further, up to a quarter turn. Add a roll, up to 120 g in all. |
+| A bar slides down or hangs crooked | the string is not deep enough in the slit | Lay the ladder in the racks. Pull the string down hard on both sides of that bar. It still slides? A grown-up ties in a thicker string, up to 1.5 mm. |
+| A string is loose between two bars, or a bar still hangs crooked | the string was not snug when it was pulled into the slits | Lay the ladder in the racks. The grown-up opens the top knot. Push the loose string up out of the slit, pull it snug towards the top handle, press it down. Do this at each bar up to the top. A grown-up ties the knot again. |
+| The string will not go through the hole | the end is frayed | Wrap a little tape tightly round the end, to make a stiff tip. A grown-up clears plastic out of the hole. |
+| The string will not go down into the slit | the string is too thick, or plastic is in the slit | Pull down with two hands, one on each side of the bar. A grown-up clears the slit or takes a thinner string. |
+| Bottom free, but the wave comes back on the other side | a hasty turn, or the hands did not stop at the middle | You turned too fast, or went past the middle. Wait until all bars rest. Turn as slowly as you say "there, back", then hold quite still. |
+| Bottom held, but the wave comes back on the same side | the handle still turns between the fingers | Close the gap between your two fingers until the handle cannot turn. Do not lift it and do not pull it down. |
+| The whole ladder swings | it was moved sideways | Elbows in. The helper calms the roll. Turn only your hands. |
+| I can't tell which side | the bar is hard to follow | Look only at the coloured dot of bar 6. Or film from above and play it slowly. |
 
-## 7. Time
-- **Printing:** ≈ 1.8 h, 59 g on the corrected mass model (Q-009). The pre-Q-009 plan (74 g, 3.4 h) re-estimates to about 92.5 g, 4.15 h, three quarters of it in the 25 bars. Re-planned (shrink pass, §8): thinner bars with the same end masses, slimmer handles, a comb-strip gauge, one plate. Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - bars (×25): 90 × 5 × 1.6 bar, two 6 × 6 × 5 end masses, 12 × 10 × 3 centre block with the two zig-zag channels; volume ≈ 1.4 cm³ (all shell) → 25 × 1.8 g = 44.6 g, 1.25 h
-  - top handle (×1): 100 × 10 × 5 bar with two thread holes 12 mm apart, 90 × 12 × 4 door-top J hook printed flat → 7.4 g, 0.21 h
-  - bottom handle (×1): 100 × 10 × 5 bar, two thread holes, central hole for the bottle loop → 3.9 g, 0.11 h
-  - spacing gauge (×1): 80 × 12 × 2 strip with four 10 × 4 teeth 25 mm apart → 2.8 g, 0.08 h
-  - plate overhead (1 plate) 0.15 h. Total 58.7 g, 1.79 h (rounded to 59 g, 1.8 h); walls ≥ 1.6 mm on the handles (load-bearing), ≥ 1.2 mm elsewhere.
-- **Family session:** 9–12: 55 min (≤ 60). Threading 20 min, tests 35 min.
-- **Adult prep:** 10 min: cut two 80 cm lengths of strong thread or thin string, pick a door top or hook, fill a 0.5 L bottle.
-- **Mass at risk (corrected model, re-planned 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+**Never say** that the bars travel, that the wave is sound, or that nothing is lost: each pass is weaker.
 
-## 8. Bill of materials
-**Printed parts**
+## 10. Licence
+CAND-245: commercial wave-machine product page and manual (© 3B Scientific), https://3bscientific.com/ge/wave-machine-manual-1003524-u8431805,p_834_8257.html. Not an allowed licence: cited only. Redesign from concept: no geometry, text or image copied, no number taken.
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| Bars ×25 | 90 mm bars, 5 × 1.6 mm section, with 6 × 6 × 5 mm end masses (they slow the wave); centre block 12 × 10 × 3 with two parallel zig-zag thread channels 12 mm apart | 90 × 12 × 5 each (≈ 1.8 g) | PLA | channel width suits thread 0.5–1.5 mm; tape wrap as the adjustable feature |
-| Top handle | 100 mm bar with two thread holes 12 mm apart and a J hook that sits over a door top | 100 × 45 × 12 | PLA (load-bearing, walls ≥ 2.0) | — |
-| Bottom handle | 100 mm bar with two thread holes and a central hole for the bottle's neck loop | 100 × 10 × 5 | PLA (load-bearing) | — |
-| Spacing gauge | comb strip with teeth 25 mm apart, used to set each bar's spacing | 80 × 16 × 2 | PLA | — |
+## 11. Needs a human
+- **Does the string hold in the slits?** The jam is a friction estimate. Try cotton kitchen string and a smooth thread, 0.7, 1.0 and 1.5 mm.
+- **How fast does a wave fade?** Assumed 1.5 to 8 s; this decides whether the second and third swings are clear.
+- **Building time** with a child of 9: 28 holes and 28 slits.
+- **The helper's fingers:** do they stop the turning without lifting?
+- **Sideways swinging** of the whole ladder is not in the model.
 
-All parts print flat without supports, on one plate.
-
-Episode total: **≈ 59 g, ≈ 1.8 h** (corrected-model plan, not yet confirmed by CAD).
-
-- **Shrink pass:** 92.5 g, 4.15 h → 59 g, 1.8 h. Tried and kept: bar section 6 × 2.5 → 5 × 1.6 mm (the bars are three quarters of the mass) with the 6 × 6 × 5 end masses unchanged, since they set the wave speed (the lighter bar makes the wave only about 15 % faster, still easy to follow in slow motion); centre block 4 → 3 mm; handles 120 → 100 mm with a hole instead of a hook on the bottom one; the gauge cut to a comb strip; one plate. Tried and rejected: fewer than 25 bars (the reflection would overlap the outgoing pulse too soon to see the flip), paper-clip end masses on even thinner bars (saves 6 g but adds 50 loose small items), skewer bars (no end masses, so the wave is too fast to watch). Under the design target.
-
-**Home kit:** strong thread or thin string 2 × 80 cm; plastic bottle 0.5 L with water and a string loop round its neck; tape; smartphone (slow-motion video); pencil and paper; ruler.
-
-**Top-up:** none.
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Rule 17:** no fire, mains, heat, chemicals, lasers or glass. Printing adult-only, ventilated room.
-- **Rule 18 (magnets):** none. **Rule 19 (batteries):** none. **Rule 20 (pressure):** none (the bottle is open water, a weight only).
-- **Rule 21 (small parts, tools):** all printed parts ≥ 80 mm (bars 90 mm); bars are one piece with no loose clips. The adult cuts the thread. The hanging bottle is 0.5 L and hangs 5 cm above the floor, so it cannot fall far; feet clear. The door is wedged open so nobody closes it on the ladder.
-- **Water (F16):** the bottle is capped; the adult fills and empties it.
-- **Rule 22 (Grown-up check):** hazards: door closing on fingers or the ladder; the hanging bottle. Adult: hangs the top handle, fills the bottle, wedges the door. Child: threads, sets spacing, sends pulses, films, records. Younger children in the house: the bars are long and safe, but the thread can tangle round small hands; store the ladder wound on its handles. Clean-up: empty the bottle, wind the ladder.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** Scienze: fenomeni ondulatori e suono; osservare, misurare (tempo); Tecnologia: modelli.
-- **NGSS:** developing and using models (a wave model); analysing data (frames → speed); 4-PS4-1 (waves have patterns of amplitude and wavelength and can cause objects to move); constructing explanations (CER).
-
-## 11. Licence provenance
-- CAND-245: commercial wave-machine product page and manual (© 3B Scientific), https://3bscientific.com/ge/wave-machine-manual-1003524-u8431805,p_834_8257.html. Not an allowed licence; the brand appears only here, as a factual citation.
-- **Redesign from concept: no geometry, text or images copied.** The shorter, thread-hung ladder with printed zig-zag channels is an original design.
+## 12. Changes from the prepared spec
+1. The child holds the ladder. No door hook, no bottle: less risk, no water, and the pull stays the same.
+2. 12 bars of 140 mm with wide ends instead of 25 of 90 mm, and a roll of tape of 50 to 120 g instead of a 500 g bottle: the prepared ladder is a blur in the model, and still works in only 60 % of homes with 100 g.
+3. Keyhole slits instead of zig-zag channels with tape; two racks instead of a spacing gauge.
+4. The wave starts at the top; the bottom is the end that changes.
+5. One change only. The slack-string failure, bars per second and the two crossing waves are out; the third swing is the go-further part.
+6. 53 g and 2.6 h (slicer) instead of 59 g and 1.8 h (plan); 45 min instead of 55. The `mass_at_risk` flag is cleared.
+7. Story sections are out.

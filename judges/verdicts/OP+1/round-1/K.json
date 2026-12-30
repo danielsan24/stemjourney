@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "OP+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/OP+1/page-1.png to page-6.png (rendered from dist/pdf-a4/OP+1.pdf), experiments/OP+1/cad/out/preview/base.png and dial.png. Also read: the text of the PDF, spec.md, expected.md, print_notes.md, op_plus_1.py, parts.json, features.json, check_mesh.json (summary and per-part checks).",
+  "K5.1 met: the change is large and is read on a clock. expected.md estimates 'brightest against darkest' at 12.6 times the child's noise even in the 5th percentile home, and 'darkest at 3 against the guess 1' at 8.9 times: both 'clear'. 97.1 % of simulated homes meet its 'works' test (81.2 % beside a sunny window). These are model estimates with assumed inputs, not a bench test; nothing has been printed.",
+  "K5.1: success is stated and visible to the child: page 5 window clock (fill the circle where darkest, tick where brightest), page 6 four pictures bright at 12 and 6, dark at 3 and 9. Page 3 tells the grown-up that dark means very dim, not always black.",
+  "K5.2, screen variation: page 3 has the grown-up turn base and dial together to the brightest place, with 'Nothing changes? Any way round is fine', so both polarised and unpolarised screens are covered. Page 4 repeats the recovery ('not bright at 12?') if the base shifts in steps 1-3.",
+  "K5.2, cutting and fit: the oblong pocket is 1 mm longer and wider than the piece; op_plus_1.py checks that a piece 0.8 mm small still covers the window by 1.13 mm and lies at most 2.4 degrees askew. Dial play is 0.45 / 0.6 / 0.75 mm. Wrong film direction is caught the day before (page 2) and has a workable remedy: turn over like a page, else cut a new piece the other way; the 10 x 10 cm sheet has room for the third piece.",
+  "K5.2, recoveries present with a child-visible symptom: base turns or tips, dial stiff, not bright at 12, screen goes off, cracks or loose film (page 4); nothing changes, between two numbers (page 5); dim all round, dark at 12, never really dark (page 6).",
+  "Skills: the child's actions are lift out, put back, turn, go past and come back, all pictured (pages 4-5). Tipping on a narrow phone (about 0.7 N at the rim, print_notes.md) is handled by one hand on the base over the phone, or the grown-up holding it. Ages 6-8 work with an adult reading; the 9-12 text does not rely on unstated skill for the main test.",
+  "K5.3 met: about 15 min to cut, fit and check, 5 min set-up, 20 min (6-8) or 35 min (9-12) session, 2 min clean-up: about 42 and 57 min in all, inside 45 and 60 min; printing is about 1.3 h unattended.",
+  "Why not 5: a few foreseeable small snags have no line (see non_blocking). None stops the main effect: each is visible to the grown-up or belongs to the optional 9-12 extra."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/OP+1/story.md, page 6 '9-12: go further with tape', the 'No colours?' line: spec.md section 6 also names the lid's angle, and the model assumes 15 % of shiny tapes act almost not at all. Change to: 'No colours? Turn the lid a little more. Matt tape often shows none: try another shiny clear tape.'",
+  "content/OP+1/story.md, page 3 'Set-up': an empty note is dark in dark mode, and a touch on it can open the keyboard under the window. After 'for example with an empty note' add '(dark mode off, keyboard closed)'.",
+  "content/OP+1/story.md, page 2 'Check the film': only 'Dark at 12?' has a remedy here. Add: 'No change, or never really dark? See pages 5 and 6.'",
+  "content/OP+1/story.md, page 2 'Cut and fit the film': print_notes.md says a piece that is too big is trimmed, the card does not. After 'one in the pocket of the dial' add 'Too big? Trim it until it lies flat.'"
+ ],
+ "judged_hash": "6e37f03a80c9ba2947656f862fc634644aa1ece79c14f38c93ad71935dddc15d",
+ "confidence": "med"
+}

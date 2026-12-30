@@ -1,0 +1,28 @@
+{
+ "judge": "M",
+ "item": "CH+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/CH+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png.",
+  "Mechanism (story.md 'Why it works', page 6): 'A sieve stops bits that are too wide for its holes', with tower A and tower B each explained by hole order. Correct, mechanistic, no intention; the 6-8 text stays true for 9-12 (M5.1-M5.3).",
+  "page-6.png science picture: a bean wider than the gap rests on the bars; lentil, chia and salt fall; the arrow points down. The drawn bean is about 1.3 times the gap, consistent with 8 mm on 6 mm. Correct.",
+  "page-6.png answer picture: tower A = the rest / empty / empty / salt; tower B = beans / lentils / chia seeds / salt. Agrees with spec section 3 and expected.md.",
+  "Sizes checked by hand from the expected.md assumptions: bean 6.8-10 mm on 6 mm; lentil 4.4 x 2.2 mm set on the hole diagonal still needs about 3.5 mm of a 3 mm hole; chia 1.3 x 0.82 mm needs about 1.09 mm of a hole of 1 mm or less; salt 0.25-0.55 mm passes. The order of results is physically right.",
+  "Predicted result (M5.4): page 2 calls it a 'model estimate', says a few stray bits are normal and gives 50 more slides; page 5 has rows for still mixed, bits too low and damp salt; page 2 has a day-before trial of each food on its sieve. Nothing was bench-tested, and spec section 11 says so.",
+  "page-4.png 'one hole, real size': the squares measure about 6, 3 and 1 mm at the A4 page scale. Correct at 100 % print size.",
+  "9-12 salt water (page 6): 'Water splits salt into tiny parts. Paper cannot stop them. The water dries, the salt stays.' Correct for dissolving, filtering and evaporation; it does not say that the salt disappears or melts. 2.1-5.0 g in 30 ml is below the solubility limit (about 10 g), and 2-13 mg per drop is the right order of magnitude.",
+  "Units are ml, cm, mm, g and h; substances are named (fine table salt, small red split lentils, chia seeds) (M5.5).",
+  "Not established: whether 30 ml of water (about 10 mm deep) drains freely through 1 mm holes. Surface tension at a 1 mm hole can hold roughly 20-30 mm of still water, so some may hang in the sieve until it is jolted. This is an estimate from domain knowledge, not a measurement.",
+  "premise.md describes the older plan (three foods, a dark tile); it is not printed on the card and was not scored."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+2/story.md, page 6, box 'If it doesn't work (9-12)': add a row such as '**Water stays in the sieve?** Lift sieve 1 a little and tap it gently on the rim of the base.' Surface tension in 1 mm holes can hold the water back; the bench run should check it.",
+  "experiments/CH+2/model.py and expected.md: lentil_t 2.2 mm (1.8-2.6) looks like the thickness of a whole lentil; a split half is nearer 1.2-1.5 mm (domain knowledge, not measured). Lower the range and run again: a thin, narrow half can pass a 3 mm hole on edge along the diagonal, so the 97 % may be optimistic. The day-before trial already covers the family.",
+  "content/CH+2/story.md, page 2, 'In about 97 of 100 simulated homes this works the first time': 'In most simulated homes (a computer estimate, not a real test)' would not suggest more precision than assumed inputs allow.",
+  "content/CH+2/story.md, page 2, allergy line 'Leave that one out': add that tower B then fills 3 levels, not 4."
+ ],
+ "judged_hash": "7988c8744139f48f690828fdd3a87fcf4a0a15a08c7671d22d4b590aac76da7b",
+ "confidence": "med"
+}

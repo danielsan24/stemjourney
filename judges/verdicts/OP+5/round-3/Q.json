@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "OP+5",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/OP+5/cad/out/preview/drum.png, experiments/OP+5/cad/out/preview/base.png, experiments/OP+5/cad/out/preview/base_easy.png, and dist/preview/OP+5/page-1.png to page-6.png; figures also zoomed from the built PDF as a second look. Score taken at page scale.",
+  "Q5.1 counts: page-1.png shows drum x1 and base x1, step 4 (page-4.png) '1 x drum', step 5 '1 x base'; parts.json qty 1 and 1, base_easy qty 0 (a spare, named only in the text on page 2). No invented and no missing part.",
+  "Q5.1 shape: experiments/OP+5/cad/out/preview/drum.png against page-1.png (hero and parts box) and page-4.png steps 4-5: open cylinder, 12 evenly spaced slits in the upper wall only, plain lower wall and closed rim, same proportions. experiments/OP+5/cad/out/preview/base.png against page-1.png and page-2.png: round plate, pin with cone foot and 45 degree tip, ridge across the tab, rounded tab end; all match.",
+  "Q5.2 labels: page-1.png rim, slits, drum, paper strip, tab, base and pin each end on the real feature; page-2.png close-up shows the small flat pin tip on the cone; page-4.png 'tab B', 'other end', 'tab A is behind' and 'pin' end on the right spots.",
+  "Q5.3 order: page-4.png steps 1-5 colour, cut, join, curl into the drum, hang on the pin are feasible. Step 3 has box 6 next to box 7 with tab A behind; step 4 inset has box 12 left and the lower ball of box 1 right, with tab B behind, as the strip on page-2.png requires. Step 5 section: pin tip meets the closed hub top, side clearance and air gap over the base, as in op_plus_5.py (GAP 4 mm, hub 16 mm).",
+  "Try it, page-5.png: step 6 sight line runs over the 10 cm / 30 cm point through a near slit to the strip on the far wall; 'you see this' shows strip and one ball piece through the slits, below the inside slits. Steps 7-8 keep the same turning direction, finger place and tab side as the seat plan on page-3.png.",
+  "Page-5.png guess pictures A-C and page-6.png 'through the slits' draw the turning drum with its slits merged into one clear band, with no slit or bar visible. This is how the turning wall looks (view_from(window=True) in make_figs.py uses the CAD slit heights, hub and strip), so it is not a wrong part, but at page scale it can be read as a drum with one wide window. It is not an assembly step: polish, not a mismatch that changes what the child does.",
+  "Q5.5: the drum and base figures are generated from the CAD solids by content/OP+5/illustrations/make_figs.py, so a CAD change carries into the pictures; design/style/assets.svg holds no separate drawing of these parts."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/OP+5/illustrations/make_figs.py, view_from(window=True) (guess-a/b/c.svg on page 5, answer.svg on page 6): draw faint slit edges or bars over the clear band, so that the drum is still recognisable as the one with 12 slits.",
+  "content/OP+5/illustrations/step-5.svg (page 4): the arrow ends inside a drum that already sits on the base; place it beside the drum, as in adult-fit.svg, so that it cannot be read as 'put something into the drum'.",
+  "content/OP+5/illustrations/adult-fit.svg (page 2): a small picture of the easy base's round dent near the tab end would help to tell the two bases apart."
+ ],
+ "judged_hash": "b82301992ea2f3a0dfb23d95094673998e2fa925b8bc1f3c4ce6686fee73d8b8",
+ "pages_viewed": [
+  "dist/preview/OP+5/page-1.png",
+  "dist/preview/OP+5/page-2.png",
+  "dist/preview/OP+5/page-3.png",
+  "dist/preview/OP+5/page-4.png",
+  "dist/preview/OP+5/page-5.png",
+  "dist/preview/OP+5/page-6.png"
+ ],
+ "confidence": "high"
+}

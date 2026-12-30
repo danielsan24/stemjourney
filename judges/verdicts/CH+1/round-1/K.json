@@ -1,0 +1,21 @@
+{"judge": "K", "item": "CH+1", "round": 1, "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/CH+1/cad/out/preview/pull_disc.png and all six pages of dist/pdf-a4/CH+1.pdf (rasterised, p1 to p6). Read spec.md, model.py, expected.md, print_notes.md, ch_plus_1.py, parts.json, features.json, check_mesh.json. Nothing has been printed or bench-run (spec section 11): every rate below is a model estimate.",
+  "K5.1 met: success is visible and binary (pot stays on the tray / pot comes up); p5 has a tick table for three tries of each pull and p6 pictures and states both results. expected.md: slow pull works in 99 % of simulated homes, fast pull in 86 % on the first go, both in 85 %.",
+  "K5.2 mostly met: the recipe is set by a tap test (p4 step 3), not a fixed ratio, so spoon size and powder packing are absorbed; the pot is chosen by a finger check (p2; cad 40 mm disc in a pot of 55 mm or more, nothing is a press fit); channels under the disc stop it sticking; stirring is repeated before every pull (p5); the grown-up makes a trial batch the day before (p2). Rows exist for crumbly goo, stiff goo, spoon will not go in, disc sticks, disc not covered, pot tips, crack, and pot up in the slow pull.",
+  "K5.2 not met for the most likely failure, 'fast pull: the pot stays down'. (a) p6 gives only one cause, 'The goo is too thin'. A hesitant pull is not named, although the child is told to keep back, expect splashes and stop a hand's width up, and although the sister row for the slow pull does name the hand ('or you pulled too fast'). Running experiments/CH+1/model.py with a tug of 30 to 100 mm/s (below its assumed 100 to 600) the pot lifts on the first go in about 42 % of homes, against 86 %. (b) p6 stops after one spoon with no 'Still down?' step, whereas the 99 % in expected.md and spec section 3 assumes up to three spoons.",
+  "p2 'One more spoon of cornstarch nearly always cures it' is not what the model says. My run of model.py (6000 homes): lifts at once 85.6 %, after one spoon a further 8.9 %, after two 4.0 %, after three 1.1 %. One spoon cures about 6 in 10 of the first-go failures, not nearly all; about 1 home in 20 needs more and is given no next step.",
+  "K5.3 met: spec section 5 gives 35 min (6-8) and 45 min (9-12) with set-up and clean-up included, within the 45 and 60 min caps; grown-up trial 15 min and test fit 5 min are stated on p2.",
+  "K3.1 applies in its recovery clause only: the effect depends on the speed of the hand and the family must work out alone that the pull was too slow or that more than one spoon may be needed. No K1.1 criterion is present.",
+  "Bands: 6-8 have a grown-up reader, one action per picture and an easier split of the work (p3, p5); 9-12 add one test with its own instructions (p6; model: 3 more spoons of water keep the pot down in 100 % of homes)."
+ ],
+ "blocking_fixes": [
+  "content/CH+1/story.md, p6 'If it doesn't work', first row (and its failure row in experiments/CH+1/contract.json): name both causes and give the repeat. Change to: 'Fast pull: the pot stays down? You pulled too slowly, or the goo is too thin. Stir, push the disc down and pull quicker. Still down? Stir in one more level spoon of cornstarch and pull fast again. Do this up to three times.' Keep the row's safety sentences ('Keep your face back. Nobody holds the pot down. Stop a hand's width up.') word for word.",
+  "content/CH+1/story.md, p2 'Try it once', last paragraph: replace 'One more spoon of cornstarch nearly always cures it.' with 'Pull quicker, or stir in one more spoon of cornstarch, up to three times. That nearly always cures it.' so that it matches the up-to-three-spoons help row in experiments/CH+1/expected.md."
+ ],
+ "non_blocking": [
+  "p6 row 'Slow pull: the pot comes up?': after 'Stir in one spoon of water' add 'and try again', so that the row ends with a test.",
+  "The effect is modelled only; the bench run listed in experiments/CH+1/cad/print_notes.md 'Needs a human' (two makes of cornstarch, two pots) should confirm the spoon range and the fast lift."
+ ],
+ "judged_hash": "e28084542581f5814d1518f208f60676a639e2bea6d17e4186643ca8a3777f51",
+ "confidence": "med"}

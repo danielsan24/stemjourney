@@ -1,0 +1,24 @@
+{
+ "judge": "A",
+ "item": "CH+4",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run: all 7 part types ok, watertight, one body, .stl and .3mf present with equal volumes; largest part 36 mm (experiments/CH+4/cad/out/, check_mesh.json).",
+  "Own mesh check of every STL: every part has a flat foot at z=0 (134 to 587 mm2). The only area over 45 degrees is the slot carbon's two slot roofs (4.4 mm bridge, limit 20 mm) and small tops of recessed letters (about 10 mm2 or less per ball). The side holes stand on a corner at 44.9 degrees. No supports needed.",
+  "Walls: peg halves 2.05 mm, link bars 3.2 mm, thinnest ball wall 2.05 mm (parts.json), above the 1.6 mm floor.",
+  "Caps: volume model 75.2 g and 2.25 h, medium tier, under 90 g and 5 h; spec section 8 has the 'Shrink pass:' line with before and after figures. Print notes record a slicer estimate of 67.0 g and 2.41 h; the slicer record itself is not an input of judge A and was not opened.",
+  "Fits (ch_plus_4.py parameters, print_notes.md Fits): HOLE 7.0 against PEG_W 6.5 and PEG_T 6.6, slot against link 0.40 mm: free class. Slit springs overlap by 0.50 and 0.60 mm, explained as springs. At the worst sizes (hole 0.15, peg 0.10 mm off) each side still grips 0.125 to 0.425 mm, push 8 to 24 N, strain up to 1.3 % (assembly_checks.json, model estimates). No bought object in a bore; the coupon is named and its non-use explained.",
+  "180 mm bed: native fit, one plate, no brim. Checked cad/out/bed_180mm/plate_1.3mf: 15 objects, inside 176 x 99 x 30 mm, no pair closer than about 6 mm, volumes equal to the current STLs.",
+  "Profiles: print_notes.md names a stock PLA profile for all five printers in print/compatibility.md and states that three were sliced and that nothing has been printed. No LW-PLA, so A5.4 does not apply.",
+  "Images viewed: cad/out/preview/carbon_four.png and cad/out/preview/peg.png (no image is listed as an input for A)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/CH+4/cad/print_notes.md, 'After printing', item 4: 'Still too tight: print that peg or link again' gives the same size on a machine that prints consistently oversize. Add: 'If every joint is too tight, set the slicer's X-Y hole compensation to +0.10 mm and print one hydrogen ball and one peg as a test.'",
+  "experiments/CH+4/cad/print_notes.md, 'Mesh checks': 'No overhang over 45 degrees' is not exact. Add: 'except the tops of the recessed letters, 1.2 mm strokes 0.7 mm deep, which need no support.'",
+  "experiments/CH+4/cad/print_notes.md, 'Printer compatibility': the Prusa and Creality profiles are named but not sliced for this card (stated openly); slice them when possible."
+ ],
+ "judged_hash": "34096215dc0f69525f4347c1e2a0315309135714055c2a59a34b1ad5e572f64f",
+ "confidence": "high"
+}

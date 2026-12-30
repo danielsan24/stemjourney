@@ -1,0 +1,53 @@
+{
+ "water_ml": 150,
+ "string_cm": 110,
+ "clicks_per_turn": 12,
+ "turns": 2,
+ "clicks_in_two_turns": 24,
+ "rise_turn_cm": 8,
+ "rise_two_turns_cm": 17,
+ "sink_less_than_cm": 1,
+ "parts": 3,
+ "rise_turn_mm": 82.9,
+ "rise_click_mm": 6.9,
+ "sink_mm (5th, middle, 95th)": [
+  0.4,
+  3.6,
+  6.9
+ ],
+ "one_turn_mm (5th, middle, 95th)": [
+  80.0,
+  86.1,
+  93.6
+ ],
+ "two_turns_mm (5th, middle, 95th)": [
+  160.0,
+  172.1,
+  187.1
+ ],
+ "homes_percent": {
+  "stays, arm on": 100.0,
+  "goes down, arm off": 100.0,
+  "goes down, arm off, all friction doubled": 100.0,
+  "goes down, arm off, empty bottle": 99.9,
+  "stays, arm on, but the arm printed 1.5 mm too far out": 0.0,
+  "both, a clear difference": 100.0,
+  "lifting: base alone stays down": 0.0,
+  "lifting: base with two strips of tape": 100.0,
+  "lifting: two strips of tape and a hand": 100.0,
+  "nobody touches it: the base does not tip over the edge": 81.5,
+  "handle needs less push than the bare string": 19.8
+ },
+ "push_on_handle_N (5th, middle, 95th)": [
+  1.4,
+  2.2,
+  3.2
+ ],
+ "handle_let_go_with_the_arm_off_m_per_s": 2.6,
+ "sequence": [
+  "handle turned: the bottle rises, 12 clicks in a turn",
+  "handle let go: the bottle sinks by less than one click and stays",
+  "grown-up holds the handle and pulls the click arm off the teeth: the bottle goes down as the handle turns back"
+ ],
+ "_note": "model estimates (experiments/MC+1/model.py), not bench-tested; clicks, turns, water and string are set by the design"
+}

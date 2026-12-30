@@ -1,0 +1,76 @@
+{
+ "judge": "L",
+ "item": "CH+2",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "experiments/CH+2/spec.md section 10: CAND-301, Royal Society of Chemistry, 'Separation techniques', with URL, copyright RSC, cited by URL only, redesign from concept. The URL is in research/url_ledger.csv line 408 (200, read).",
+  "experiments/CH+2/cad/ch_plus_2.py: every part is built from primitives by named parameters; header 'Original design, Apache-2.0'; no imported mesh. The numbers use the project's own stroke font (cadlib.stroke_text).",
+  "content/CH+2/illustrations/make_figs.py draws the figures from the project's CAD with tools/cadfig.py; no embedded raster or remote image found in the SVGs, no raster image in the PDF.",
+  "Viewed as images: dist/preview/CH+2/page-1.png to page-6.png: generic beans, bowl, bottle cap, syringe; no logo, brand, character or outside artwork. 'A1 mini' appears only in the Print section of page 2.",
+  "Viewed as images: experiments/CH+2/cad/out/preview/base.png, lid.png, sieve_1.png, sieve_3.png, sieve_6.png, and content/CH+2/illustrations/adult-hold.svg (rendered; not used in the card): plain original parts, no marks but 1, 3, 6.",
+  "cad/print_notes.md: printer and profile names only under Estimates and Printer compatibility; section Licence states Apache-2.0. No trademark in any file name of the episode or its print pack.",
+  "Limit: the RSC page itself was not opened again (not an input), so L3 and L7 rest on the recorded provenance and on the generator sources."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "7988c8744139f48f690828fdd3a87fcf4a0a15a08c7671d22d4b590aac76da7b",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No adapted element; own CAD, text and drawings."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "Nothing adapted, so no adaptation line or NOTICE row is due; the concept source is cited in spec.md section 10."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "CAND-301 (RSC copyright) is cited by URL only; no copied text, figure or geometry found."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No file of the episode names a quarantined file. The repository-run part was not judged."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Printer names only in print notes, spec section 7, print pack HOW_TO_PRINT and the booklet Print box (A1 mini, page 2). None in title, steps, figures or file names."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "Mentions are factual; spec section 10 gives the RSC URL, printer source URL is in check_mesh.json."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation; no outside panel, character or layout seen on pages 1-6."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "STORY_BIBLE section 8 table all DISTINCT, provenance dated in 8.1; the card has no characters."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "All five parts original in cad/ch_plus_2.py (parametric build123d source, in the repository); licence in the file header and print_notes.md."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "Repository-run item: LICENSE is Apache-2.0 and NOTICE.md exists; the rest was not judged in this episode run."
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "CAND-301 resolves to candidates and url_ledger.csv line 408 (HTTP 200, read)."
+  }
+ ]
+}

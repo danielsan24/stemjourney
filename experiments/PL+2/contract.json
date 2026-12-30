@@ -1,0 +1,812 @@
+{
+ "item": "PL+2",
+ "title": "The Shake Table Towers",
+ "station": null,
+ "concept": "When a tower leans, the distance from corner to corner has to get longer. A paper strip taped corner to corner cannot stretch, so it stops the lean: a cross of two strips makes a springy tower stiff.",
+ "variable": "the paper cross: on one tower, not on the other",
+ "explorers_question": "Can two strips of paper calm a shaking tower?",
+ "answer": {
+  "statement": "Yes. The tower with the paper cross hardly moves on the card, 2 cm or less from side to side, while the other one still swings 5 to 15 cm.",
+  "tokens": [
+   "(?i)\\bhardly (moves|moved)\\b",
+   "(?i)\\b2 cm or less\\b",
+   "(?i)\\bstays (almost )?(still|stiff)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bstretch",
+   "(?i)\\btriangle",
+   "(?i)\\bcorner[- ]to[- ]corner\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "page 4 may show both plain towers swinging alike; page 5 the strips being taped on and the three guess pictures; never the two towers in the second shake"
+ },
+ "guesses": [
+  {
+   "guess": "It swings just as far. Paper is far too thin.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)It[\\s*]+swings[\\s*]+just[\\s*]+as[\\s*]+far\\.[\\s*]+Paper[\\s*]+is[\\s*]+far[\\s*]+too[\\s*]+thin\\."
+  },
+  {
+   "guess": "It swings even further. The paper makes the roof heavier.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)It[\\s*]+swings[\\s*]+even[\\s*]+further\\.[\\s*]+The[\\s*]+paper[\\s*]+makes[\\s*]+the[\\s*]+roof[\\s*]+heavier\\."
+  },
+  {
+   "guess": "It swings much less than the other one.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)It[\\s*]+swings[\\s*]+much[\\s*]+less[\\s*]+than[\\s*]+the[\\s*]+other[\\s*]+one\\."
+  }
+ ],
+ "parts": [
+  {
+   "id": "tower",
+   "name": "tower",
+   "qty": 2,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "both towers, above all their thin walls",
+   "reused_from": null
+  }
+ ],
+ "variants": [
+  {
+   "id": "tower_thick",
+   "name": "thick tower",
+   "for": "a wall of the tower comes out with gaps or breaks; always print two",
+   "fix_regex": "(?i)thick tower"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "card, corrugated, from a box",
+    "qty": "1 flat piece, 30 cm by 21 cm"
+   },
+   {
+    "item": "paper, plain",
+    "qty": "1 sheet: two strips, 17 cm by 15 mm"
+   },
+   {
+    "item": "tape, sticky",
+    "qty": "15 to 19 mm wide, 8 pieces, about 5 to 8 cm each"
+   },
+   {
+    "item": "pencil",
+    "qty": "1, round or six-sided: it sets the gap"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "books, heavy",
+    "qty": "2, hard covers, at least 2 cm thick"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, grown-up; round-tip child scissors for ages 9 to 12"
+   },
+   {
+    "item": "table",
+    "qty": "firm and level"
+   }
+  ],
+  "nice": [
+   {
+    "item": "smartphone",
+    "why": "film the towers in slow motion"
+   },
+   {
+    "item": "markers",
+    "why": "draw windows on the roofs"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "plain_sway_low_cm",
+   "what": "plain towers, side to side, 9 of 10 homes: least",
+   "unit": "cm",
+   "planned": 5,
+   "tolerance": 0,
+   "booklet_regex": "(?i)about (\\d+) to \\d+ cm from side to side",
+   "page": 3
+  },
+  {
+   "id": "plain_sway_high_cm",
+   "what": "plain towers, side to side, 9 of 10 homes: most",
+   "unit": "cm",
+   "planned": 15,
+   "tolerance": 0,
+   "booklet_regex": "(?i)about \\d+ to (\\d+) cm from side to side",
+   "page": 3
+  },
+  {
+   "id": "cross_sway_max_cm",
+   "what": "tower with the cross, side to side: at most",
+   "unit": "cm",
+   "planned": 2,
+   "tolerance": 0,
+   "booklet_regex": "(?i)(\\d+) cm or less",
+   "page": 6
+  },
+  {
+   "id": "tower_height_cm",
+   "what": "height of a tower",
+   "unit": "cm",
+   "planned": 17,
+   "tolerance": 0,
+   "booklet_regex": "(?i)each tower is (\\d+) cm tall",
+   "page": 3
+  },
+  {
+   "id": "towers_apart_cm",
+   "what": "clear space between the towers on the card",
+   "unit": "cm",
+   "planned": 9,
+   "tolerance": 0,
+   "booklet_regex": "(?i)(\\d+) cm apart",
+   "page": 4
+  },
+  {
+   "id": "strip_length_cm",
+   "what": "paper strip, length",
+   "unit": "cm",
+   "planned": 17,
+   "tolerance": 0,
+   "booklet_regex": "(?i)(\\d+) cm long and 15 mm wide",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "same_small",
+   "symptom": "both towers hardly swing in the first shake",
+   "recovery": "go on a little longer and change speed slowly: about two times there and back each second works best; thick towers nearly three times",
+   "fix_regex": "(?i)hardly swing[\\s\\S]{0,200}two times there and back each second"
+  },
+  {
+   "id": "not_alike",
+   "symptom": "the two towers do not swing alike in the first shake",
+   "recovery": "one base is loose: press its tape down again or use longer tape",
+   "fix_regex": "(?i)not swing alike[\\s\\S]{0,160}base is loose"
+  },
+  {
+   "id": "cross_loose",
+   "symptom": "the tower with the cross still swings a lot",
+   "recovery": "a strip is baggy or its tape has slipped: tape it again, flat and straight, while the grown-up holds the roof from behind",
+   "fix_regex": "(?i)cross still swings[\\s\\S]{0,200}flat and straight"
+  },
+  {
+   "id": "tape_off",
+   "symptom": "the tape comes off the tower",
+   "recovery": "wipe the plastic dry; use a piece 5 cm long and wrap its end round the side of the roof or the base",
+   "fix_regex": "(?i)tape comes off[\\s\\S]{0,200}round the side"
+  },
+  {
+   "id": "card_jams",
+   "symptom": "the card jams or slides over a book",
+   "recovery": "use a thicker book with a hard cover; set the gap again with the pencil",
+   "fix_regex": "(?i)jams or slides over a book[\\s\\S]{0,160}with the pencil"
+  },
+  {
+   "id": "books_move",
+   "symptom": "a gap gets wider",
+   "recovery": "the books have moved: stop, set the gap again with the pencil; the grown-up presses down a little more",
+   "fix_regex": "(?i)gap gets wider[\\s\\S]{0,200}with the pencil"
+  },
+  {
+   "id": "too_fast",
+   "symptom": "the towers swing much faster than twice a second",
+   "recovery": "the roof is too light: next time, print both towers with 100 % infill",
+   "fix_regex": "(?i)much faster than twice a second[\\s\\S]{0,160}100 % infill"
+  },
+  {
+   "id": "too_wide",
+   "symptom": "a roof swings too wide, or the roofs touch",
+   "recovery": "stop, let them rest, then slide the card more slowly",
+   "fix_regex": "(?i)swings too wide[\\s\\S]{0,120}more slowly"
+  },
+  {
+   "id": "wall_breaks",
+   "symptom": "a wall has gaps or breaks",
+   "recovery": "stop and bin the broken bits; before the next session, print two thick towers",
+   "fix_regex": "(?i)wall has gaps or breaks[\\s\\S]{0,200}thick tower"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:** a flat piece of corrugated card from a box, 30 cm by 21 cm (as big as an A4 sheet); 1 sheet of plain paper; sticky tape, 15 to 19 mm wide; a round or six-sided pencil; a ruler; 2 heavy books with hard covers, at least 2 cm thick; scissors; a firm, level table.",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:** a smartphone, to film the towers in slow motion; markers, to draw windows on the roofs.",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print these two towers.",
+   "regex": "(?i)No[\\s*]+part[\\s*]+from[\\s*]+another[\\s*]+station[\\s*]+is[\\s*]+needed:[\\s*]+print[\\s*]+these[\\s*]+two[\\s*]+towers\\.",
+   "why": "P"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm (one plate), or bed_180mm for a small printer such as the A1 mini (two plates). Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. Change one setting: infill 100 %. The towers print lying on their fronts.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+folder[\\s*]+for[\\s*]+your[\\s*]+bed:[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\),[\\s*]+or[\\s*]+bed_180mm[\\s*]+for[\\s*]+a[\\s*]+small[\\s*]+printer[\\s*]+such[\\s*]+as[\\s*]+the[\\s*]+A1[\\s*]+mini[\\s*]+\\(two[\\s*]+plates\\)\\.[\\s*]+Plain[\\s*]+PLA,[\\s*]+the[\\s*]+printer['’]s[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+setting,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Change[\\s*]+one[\\s*]+setting:[\\s*]+infill[\\s*]+100[\\s*]+%\\.[\\s*]+The[\\s*]+towers[\\s*]+print[\\s*]+lying[\\s*]+on[\\s*]+their[\\s*]+fronts\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "why_infill",
+   "page": 2,
+   "text": "The heavy roof makes the tower swing slowly enough to follow.",
+   "regex": "(?i)The[\\s*]+heavy[\\s*]+roof[\\s*]+makes[\\s*]+the[\\s*]+tower[\\s*]+swing[\\s*]+slowly[\\s*]+enough[\\s*]+to[\\s*]+follow\\.",
+   "why": "K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand. Put the bits in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "no_fold",
+   "page": 2,
+   "text": "Lift a tower by its base and its roof together. The two walls are as thin as a bank card: they may bend, but never fold them.",
+   "regex": "(?i)Lift[\\s*]+a[\\s*]+tower[\\s*]+by[\\s*]+its[\\s*]+base[\\s*]+and[\\s*]+its[\\s*]+roof[\\s*]+together\\.[\\s*]+The[\\s*]+two[\\s*]+walls[\\s*]+are[\\s*]+as[\\s*]+thin[\\s*]+as[\\s*]+a[\\s*]+bank[\\s*]+card:[\\s*]+they[\\s*]+may[\\s*]+bend,[\\s*]+but[\\s*]+never[\\s*]+fold[\\s*]+them\\.",
+   "why": "K, F: a broken wall has a sharp edge"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test, right after printing: stand each tower up and hold its base. Push the roof 2 cm sideways with one finger and let go. It must swing left and right about twice a second. Both towers must do the same.",
+   "regex": "(?i)Test,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+each[\\s*]+tower[\\s*]+up[\\s*]+and[\\s*]+hold[\\s*]+its[\\s*]+base\\.[\\s*]+Push[\\s*]+the[\\s*]+roof[\\s*]+2[\\s*]+cm[\\s*]+sideways[\\s*]+with[\\s*]+one[\\s*]+finger[\\s*]+and[\\s*]+let[\\s*]+go\\.[\\s*]+It[\\s*]+must[\\s*]+swing[\\s*]+left[\\s*]+and[\\s*]+right[\\s*]+about[\\s*]+twice[\\s*]+a[\\s*]+second\\.[\\s*]+Both[\\s*]+towers[\\s*]+must[\\s*]+do[\\s*]+the[\\s*]+same\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "thick_tower",
+   "page": 2,
+   "text": "A wall has gaps or breaks? Print two thick towers instead, also with 100 % infill (all fit_variants files, same folder). Always use two of the same kind.",
+   "regex": "(?i)A[\\s*]+wall[\\s*]+has[\\s*]+gaps[\\s*]+or[\\s*]+breaks\\?[\\s*]+Print[\\s*]+two[\\s*]+thick[\\s*]+towers[\\s*]+instead,[\\s*]+also[\\s*]+with[\\s*]+100[\\s*]+%[\\s*]+infill[\\s*]+\\(all[\\s*]+fit_variants[\\s*]+files,[\\s*]+same[\\s*]+folder\\)\\.[\\s*]+Always[\\s*]+use[\\s*]+two[\\s*]+of[\\s*]+the[\\s*]+same[\\s*]+kind\\.",
+   "why": "A: the way out of the 0.8 mm walls"
+  },
+  {
+   "id": "cut_card",
+   "page": 2,
+   "text": "The day before: cut the card, 30 cm by 21 cm, and two paper strips, 17 cm long and 15 mm wide. Cutting the card is a grown-up job. Ages 9 to 12 may cut the paper strips with round-tip child scissors while you watch.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before:[\\s*]+cut[\\s*]+the[\\s*]+card,[\\s*]+30[\\s*]+cm[\\s*]+by[\\s*]+21[\\s*]+cm,[\\s*]+and[\\s*]+two[\\s*]+paper[\\s*]+strips,[\\s*]+17[\\s*]+cm[\\s*]+long[\\s*]+and[\\s*]+15[\\s*]+mm[\\s*]+wide\\.[\\s*]+Cutting[\\s*]+the[\\s*]+card[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Ages[\\s*]+9[\\s*]+to[\\s*]+12[\\s*]+may[\\s*]+cut[\\s*]+the[\\s*]+paper[\\s*]+strips[\\s*]+with[\\s*]+round-tip[\\s*]+child[\\s*]+scissors[\\s*]+while[\\s*]+you[\\s*]+watch\\.",
+   "why": "F14"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "Try the whole card once yourself, with the cross on one tower. The two towers must then sway clearly differently. Keep that to yourself. Then peel the strips off and take the towers off the card too: the child tapes them on.",
+   "regex": "(?i)Try[\\s*]+the[\\s*]+whole[\\s*]+card[\\s*]+once[\\s*]+yourself,[\\s*]+with[\\s*]+the[\\s*]+cross[\\s*]+on[\\s*]+one[\\s*]+tower\\.[\\s*]+The[\\s*]+two[\\s*]+towers[\\s*]+must[\\s*]+then[\\s*]+sway[\\s*]+clearly[\\s*]+differently\\.[\\s*]+Keep[\\s*]+that[\\s*]+to[\\s*]+yourself\\.[\\s*]+Then[\\s*]+peel[\\s*]+the[\\s*]+strips[\\s*]+off[\\s*]+and[\\s*]+take[\\s*]+the[\\s*]+towers[\\s*]+off[\\s*]+the[\\s*]+card[\\s*]+too:[\\s*]+the[\\s*]+child[\\s*]+tapes[\\s*]+them[\\s*]+on\\.",
+   "why": "K: untested design"
+  },
+  {
+   "id": "place",
+   "page": 3,
+   "text": "Use the middle of a firm, level table, at least 20 cm from every edge.",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+a[\\s*]+firm,[\\s*]+level[\\s*]+table,[\\s*]+at[\\s*]+least[\\s*]+20[\\s*]+cm[\\s*]+from[\\s*]+every[\\s*]+edge\\.",
+   "why": "F: books, towers"
+  },
+  {
+   "id": "books_flat",
+   "page": 3,
+   "text": "The books are closed and lie flat. They never stand up.",
+   "regex": "(?i)The[\\s*]+books[\\s*]+are[\\s*]+closed[\\s*]+and[\\s*]+lie[\\s*]+flat\\.[\\s*]+They[\\s*]+never[\\s*]+stand[\\s*]+up\\.",
+   "why": "F: falling book"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: the printing, cutting the card, setting the books and holding them, holding the tower while the child tapes. The child does: taping, guessing, sliding the card, watching.",
+   "regex": "(?i)you do:[\\s\\S]{0,240}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "fingers",
+   "page": 3,
+   "text": "Fingers: the child holds only the near edge of the card. Nobody puts a finger between the card and a book while the card moves. Your hands lie flat on top of the books.",
+   "regex": "(?i)Fingers:[\\s*]+the[\\s*]+child[\\s*]+holds[\\s*]+only[\\s*]+the[\\s*]+near[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+card\\.[\\s*]+Nobody[\\s*]+puts[\\s*]+a[\\s*]+finger[\\s*]+between[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+a[\\s*]+book[\\s*]+while[\\s*]+the[\\s*]+card[\\s*]+moves\\.[\\s*]+Your[\\s*]+hands[\\s*]+lie[\\s*]+flat[\\s*]+on[\\s*]+top[\\s*]+of[\\s*]+the[\\s*]+books\\.",
+   "why": "F15: pinch"
+  },
+  {
+   "id": "faces",
+   "page": 3,
+   "text": "Faces stay at least 30 cm away from the towers: the roofs swing fast.",
+   "regex": "(?i)Faces[\\s*]+stay[\\s*]+at[\\s*]+least[\\s*]+30[\\s*]+cm[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+towers:[\\s*]+the[\\s*]+roofs[\\s*]+swing[\\s*]+fast\\.",
+   "why": "F"
+  },
+  {
+   "id": "pencil_out",
+   "page": 3,
+   "text": "Take the pencil out and put it away before the card moves.",
+   "regex": "(?i)Take[\\s*]+the[\\s*]+pencil[\\s*]+out[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+away[\\s*]+before[\\s*]+the[\\s*]+card[\\s*]+moves\\.",
+   "why": "F: pointed object"
+  },
+  {
+   "id": "quake_talk",
+   "page": 3,
+   "text": "Earthquakes can frighten children. Say: this is a game with a small tower. Engineers use tests like this one to make real buildings safer.",
+   "regex": "(?i)Earthquakes[\\s*]+can[\\s*]+frighten[\\s*]+children\\.[\\s*]+Say:[\\s*]+this[\\s*]+is[\\s*]+a[\\s*]+game[\\s*]+with[\\s*]+a[\\s*]+small[\\s*]+tower\\.[\\s*]+Engineers[\\s*]+use[\\s*]+tests[\\s*]+like[\\s*]+this[\\s*]+one[\\s*]+to[\\s*]+make[\\s*]+real[\\s*]+buildings[\\s*]+safer\\.",
+   "why": "F, N"
+  },
+  {
+   "id": "size",
+   "page": 3,
+   "text": "Each tower is 17 cm tall. Every piece is at least 5 cm long: tear tape in pieces at least 5 cm long.",
+   "regex": "(?i)Each[\\s*]+tower[\\s*]+is[\\s*]+17[\\s*]+cm[\\s*]+tall\\.[\\s*]+Every[\\s*]+piece[\\s*]+is[\\s*]+at[\\s*]+least[\\s*]+5[\\s*]+cm[\\s*]+long:[\\s*]+tear[\\s*]+tape[\\s*]+in[\\s*]+pieces[\\s*]+at[\\s*]+least[\\s*]+5[\\s*]+cm[\\s*]+long\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at both towers, above all at their thin walls, and at the tape on their bases.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+at[\\s*]+both[\\s*]+towers,[\\s*]+above[\\s*]+all[\\s*]+at[\\s*]+their[\\s*]+thin[\\s*]+walls,[\\s*]+and[\\s*]+at[\\s*]+the[\\s*]+tape[\\s*]+on[\\s*]+their[\\s*]+bases\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a tower cracks, a wall stays bent, the tape on a base comes loose, a book slides, or a roof swings wider than your open hand, spread from thumb to little finger.",
+   "regex": "(?i)stop if(?=[^.]*tower cracks)(?=[^.]*wall)(?=[^.]*tape)(?=[^.]*book)(?=[^.]*roof swings wider than your open hand, spread from thumb to little finger)",
+   "why": "F17"
+  },
+  {
+   "id": "slide_help",
+   "page": 3,
+   "text": "A second grown-up slides the card with the child, or slides it while the child counts and watches. Your hands stay on the books.",
+   "why": "R, F15",
+   "regex": "(?i)A[\\s*]+second[\\s*]+grown-up[\\s*]+slides[\\s*]+the[\\s*]+card[\\s*]+with[\\s*]+the[\\s*]+child,[\\s*]+or[\\s*]+slides[\\s*]+it[\\s*]+while[\\s*]+the[\\s*]+child[\\s*]+counts[\\s*]+and[\\s*]+watches\\.[\\s*]+Your[\\s*]+hands[\\s*]+stay[\\s*]+on[\\s*]+the[\\s*]+books\\."
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away: a snapped wall has a sharp edge.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away:[\\s*]+a[\\s*]+snapped[\\s*]+wall[\\s*]+has[\\s*]+a[\\s*]+sharp[\\s*]+edge\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the towers, the tape, the paper strips and any broken bits out of reach. Small children can choke on bits.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+towers,[\\s*]+the[\\s*]+tape,[\\s*]+the[\\s*]+paper[\\s*]+strips[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach\\.[\\s*]+Small[\\s*]+children[\\s*]+can[\\s*]+choke[\\s*]+on[\\s*]+bits\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect in the first shake (estimate): both roofs swing alike, about 5 to 15 cm from side to side.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+in[\\s*]+the[\\s*]+first[\\s*]+shake[\\s*]+\\(estimate\\):[\\s*]+both[\\s*]+roofs[\\s*]+swing[\\s*]+alike,[\\s*]+about[\\s*]+5[\\s*]+to[\\s*]+15[\\s*]+cm[\\s*]+from[\\s*]+side[\\s*]+to[\\s*]+side\\.",
+   "why": "K, N; nothing of the answer"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: peel the towers off the card and the tape off the towers. Lay the towers flat in a bag or box, out of reach of children under 3, away from sun and radiators. Used tape goes in the bin.",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+peel[\\s*]+the[\\s*]+towers[\\s*]+off[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+towers\\.[\\s*]+Lay[\\s*]+the[\\s*]+towers[\\s*]+flat[\\s*]+in[\\s*]+a[\\s*]+bag[\\s*]+or[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3,[\\s*]+away[\\s*]+from[\\s*]+sun[\\s*]+and[\\s*]+radiators\\.[\\s*]+Used[\\s*]+tape[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What shape do the walls and the roof make when the tower leans?\"",
+   "regex": "(?i)Ask,[\\s*]+don['’]t[\\s*]+tell:[\\s*]+[\"“”]What[\\s*]+shape[\\s*]+do[\\s*]+the[\\s*]+walls[\\s*]+and[\\s*]+the[\\s*]+roof[\\s*]+make[\\s*]+when[\\s*]+the[\\s*]+tower[\\s*]+leans\\?[\"“”]",
+   "why": "N"
+  },
+  {
+   "id": "step_place",
+   "page": 4,
+   "text": "Work in the middle of a firm, level table, at least 20 cm from every edge.",
+   "regex": "(?i)Work[\\s*]+in[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+a[\\s*]+firm,[\\s*]+level[\\s*]+table,[\\s*]+at[\\s*]+least[\\s*]+20[\\s*]+cm[\\s*]+from[\\s*]+every[\\s*]+edge\\.",
+   "why": "F, step 1"
+  },
+  {
+   "id": "step_books",
+   "page": 4,
+   "text": "Grown-up: lay the closed books flat, one on each side of the card. Put the pencil in one gap, push everything together, then take the pencil out and put it away.",
+   "regex": "(?i)Grown-up:[\\s*]+lay[\\s*]+the[\\s*]+closed[\\s*]+books[\\s*]+flat,[\\s*]+one[\\s*]+on[\\s*]+each[\\s*]+side[\\s*]+of[\\s*]+the[\\s*]+card\\.[\\s*]+Put[\\s*]+the[\\s*]+pencil[\\s*]+in[\\s*]+one[\\s*]+gap,[\\s*]+push[\\s*]+everything[\\s*]+together,[\\s*]+then[\\s*]+take[\\s*]+the[\\s*]+pencil[\\s*]+out[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+away\\.",
+   "why": "F, K, step 3"
+  },
+  {
+   "id": "step_hold_books",
+   "page": 4,
+   "text": "Grown-up: lay your hands flat on top of the books.",
+   "regex": "(?i)Grown-up:[\\s*]+lay[\\s*]+your[\\s*]+hands[\\s*]+flat[\\s*]+on[\\s*]+top[\\s*]+of[\\s*]+the[\\s*]+books\\.",
+   "why": "F, step 4"
+  },
+  {
+   "id": "step_hold_books_again",
+   "page": 5,
+   "text": "Grown-up: lay your hands flat on top of the books.",
+   "regex": "(?i)Grown-up:[\\s*]+lay[\\s*]+your[\\s*]+hands[\\s*]+flat[\\s*]+on[\\s*]+top[\\s*]+of[\\s*]+the[\\s*]+books\\.",
+   "why": "F, step 7"
+  },
+  {
+   "id": "step_fingers",
+   "page": 4,
+   "text": "Hold only the near edge of the card. No fingers between the card and a book.",
+   "regex": "(?i)Hold[\\s*]+only[\\s*]+the[\\s*]+near[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+card\\.[\\s*]+No[\\s*]+fingers[\\s*]+between[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+a[\\s*]+book\\.",
+   "why": "F15, step 4"
+  },
+  {
+   "id": "step_fingers_again",
+   "page": 5,
+   "text": "Hold only the near edge of the card. No fingers between the card and a book.",
+   "regex": "(?i)Hold[\\s*]+only[\\s*]+the[\\s*]+near[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+card\\.[\\s*]+No[\\s*]+fingers[\\s*]+between[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+a[\\s*]+book\\.",
+   "why": "F15, step 7"
+  },
+  {
+   "id": "step_faces",
+   "page": 4,
+   "text": "Faces stay at least 30 cm away from the towers: the roofs swing fast.",
+   "regex": "(?i)Faces[\\s*]+stay[\\s*]+at[\\s*]+least[\\s*]+30[\\s*]+cm[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+towers:[\\s*]+the[\\s*]+roofs[\\s*]+swing[\\s*]+fast\\.",
+   "why": "F, step 4"
+  },
+  {
+   "id": "step_faces_again",
+   "page": 5,
+   "text": "Faces stay at least 30 cm away from the towers: the roofs swing fast.",
+   "regex": "(?i)Faces[\\s*]+stay[\\s*]+at[\\s*]+least[\\s*]+30[\\s*]+cm[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+towers:[\\s*]+the[\\s*]+roofs[\\s*]+swing[\\s*]+fast\\.",
+   "why": "F, step 7"
+  },
+  {
+   "id": "step_shake",
+   "page": 4,
+   "text": "Slide the card from book to book. Start slowly, then go faster and faster. Count to twelve.",
+   "regex": "(?i)Slide[\\s*]+the[\\s*]+card[\\s*]+from[\\s*]+book[\\s*]+to[\\s*]+book\\.[\\s*]+Start[\\s*]+slowly,[\\s*]+then[\\s*]+go[\\s*]+faster[\\s*]+and[\\s*]+faster\\.[\\s*]+Count[\\s*]+to[\\s*]+twelve\\.",
+   "why": "K, step 4"
+  },
+  {
+   "id": "step_shake_again",
+   "page": 5,
+   "text": "Slide the card from book to book. Start slowly, then go faster and faster. Count to twelve.",
+   "regex": "(?i)Slide[\\s*]+the[\\s*]+card[\\s*]+from[\\s*]+book[\\s*]+to[\\s*]+book\\.[\\s*]+Start[\\s*]+slowly,[\\s*]+then[\\s*]+go[\\s*]+faster[\\s*]+and[\\s*]+faster\\.[\\s*]+Count[\\s*]+to[\\s*]+twelve\\.",
+   "why": "K, step 7"
+  },
+  {
+   "id": "step_hold_roof",
+   "page": 5,
+   "text": "Grown-up: hold the roof from behind while the child presses the tape on.",
+   "regex": "(?i)Grown-up:[\\s*]+hold[\\s*]+the[\\s*]+roof[\\s*]+from[\\s*]+behind[\\s*]+while[\\s*]+the[\\s*]+child[\\s*]+presses[\\s*]+the[\\s*]+tape[\\s*]+on\\.",
+   "why": "K, steps 5 and 6: a push from the front bends the walls"
+  },
+  {
+   "id": "step_straight",
+   "page": 5,
+   "text": "The strips lie flat and straight, not baggy.",
+   "regex": "(?i)The[\\s*]+strips[\\s*]+lie[\\s*]+flat[\\s*]+and[\\s*]+straight,[\\s*]+not[\\s*]+baggy\\.",
+   "why": "K, step 6"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: what will the tower with the paper cross do?",
+   "regex": "(?i)Guess[\\s*]+first:[\\s*]+what[\\s*]+will[\\s*]+the[\\s*]+tower[\\s*]+with[\\s*]+the[\\s*]+paper[\\s*]+cross[\\s*]+do\\?",
+   "why": "G"
+  },
+  {
+   "id": "step_stop",
+   "page": 4,
+   "text": "Stop if a wall cracks or stays bent, the tape on a base comes loose, a book slides, or a roof swings wider than the grown-up's open hand, spread from thumb to little finger.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+wall[\\s*]+cracks[\\s*]+or[\\s*]+stays[\\s*]+bent,[\\s*]+the[\\s*]+tape[\\s*]+on[\\s*]+a[\\s*]+base[\\s*]+comes[\\s*]+loose,[\\s*]+a[\\s*]+book[\\s*]+slides,[\\s*]+or[\\s*]+a[\\s*]+roof[\\s*]+swings[\\s*]+wider[\\s*]+than[\\s*]+the[\\s*]+grown-up['’]s[\\s*]+open[\\s*]+hand,[\\s*]+spread[\\s*]+from[\\s*]+thumb[\\s*]+to[\\s*]+little[\\s*]+finger\\.",
+   "why": "F, step 4"
+  },
+  {
+   "id": "step_stop_again",
+   "page": 5,
+   "text": "Stop if a wall cracks or stays bent, the tape on a base comes loose, a book slides, or a roof swings wider than the grown-up's open hand, spread from thumb to little finger.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+wall[\\s*]+cracks[\\s*]+or[\\s*]+stays[\\s*]+bent,[\\s*]+the[\\s*]+tape[\\s*]+on[\\s*]+a[\\s*]+base[\\s*]+comes[\\s*]+loose,[\\s*]+a[\\s*]+book[\\s*]+slides,[\\s*]+or[\\s*]+a[\\s*]+roof[\\s*]+swings[\\s*]+wider[\\s*]+than[\\s*]+the[\\s*]+grown-up['’]s[\\s*]+open[\\s*]+hand,[\\s*]+spread[\\s*]+from[\\s*]+thumb[\\s*]+to[\\s*]+little[\\s*]+finger\\.",
+   "why": "F, step 7"
+  },
+  {
+   "id": "again_stop",
+   "page": 6,
+   "text": "Stop if a wall cracks or stays bent, the tape on a base comes loose, a book slides, or a roof swings wider than the grown-up's open hand, spread from thumb to little finger.",
+   "why": "F, going on: page 6",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+wall[\\s*]+cracks[\\s*]+or[\\s*]+stays[\\s*]+bent,[\\s*]+the[\\s*]+tape[\\s*]+on[\\s*]+a[\\s*]+base[\\s*]+comes[\\s*]+loose,[\\s*]+a[\\s*]+book[\\s*]+slides,[\\s*]+or[\\s*]+a[\\s*]+roof[\\s*]+swings[\\s*]+wider[\\s*]+than[\\s*]+the[\\s*]+grown-up['’]s[\\s*]+open[\\s*]+hand,[\\s*]+spread[\\s*]+from[\\s*]+thumb[\\s*]+to[\\s*]+little[\\s*]+finger\\."
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "further_gentle",
+   "page": 6,
+   "text": "Push the roof 2 cm to the side with one finger, no more, and let go.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+roof[\\s*]+2[\\s*]+cm[\\s*]+to[\\s*]+the[\\s*]+side[\\s*]+with[\\s*]+one[\\s*]+finger,[\\s*]+no[\\s*]+more,[\\s*]+and[\\s*]+let[\\s*]+go\\.",
+   "why": "F, 9-12 step"
+  },
+  {
+   "id": "further_faces",
+   "page": 6,
+   "text": "Faces stay at least 30 cm away. Push the roof",
+   "why": "F, 9-12 step: beside the finger push",
+   "regex": "(?i)Faces[\\s*]+stay[\\s*]+at[\\s*]+least[\\s*]+30[\\s*]+cm[\\s*]+away\\.[\\s*]+Push[\\s*]+the[\\s*]+roof"
+  },
+  {
+   "id": "further_fingers",
+   "page": 6,
+   "text": "Hold only the near edge of the card. No fingers between the card and a book. Faces stay at least 30 cm away. Grown-up: lay your hands flat on top of the books.",
+   "regex": "(?i)Hold[\\s*]+only[\\s*]+the[\\s*]+near[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+card\\.[\\s*]+No[\\s*]+fingers[\\s*]+between[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+a[\\s*]+book\\.[\\s*]+Faces[\\s*]+stay[\\s*]+at[\\s*]+least[\\s*]+30[\\s*]+cm[\\s*]+away\\.[\\s*]+Grown-up:[\\s*]+lay[\\s*]+your[\\s*]+hands[\\s*]+flat[\\s*]+on[\\s*]+top[\\s*]+of[\\s*]+the[\\s*]+books\\.",
+   "why": "F, 9-12 step"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? Lay the towers flat in a bag or box, out of reach of children under 3. Put used tape and broken bits in the bin.",
+   "regex": "(?i)Finished\\?[\\s*]+Lay[\\s*]+the[\\s*]+towers[\\s*]+flat[\\s*]+in[\\s*]+a[\\s*]+bag[\\s*]+or[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+Put[\\s*]+used[\\s*]+tape[\\s*]+and[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F13"
+  },
+  {
+   "id": "further_hands",
+   "page": 6,
+   "text": "Grown-up: hands flat on top of the books. Keep saying the beat aloud.",
+   "regex": "(?i)Grown-up:[\\s*]+hands[\\s*]+flat[\\s*]+on[\\s*]+top[\\s*]+of[\\s*]+the[\\s*]+books\\.[\\s*]+Keep[\\s*]+saying[\\s*]+the[\\s*]+beat[\\s*]+aloud\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "step_slide_help",
+   "page": 4,
+   "text": "Too hard? A second grown-up slides.",
+   "regex": "(?i)Too[\\s*]+hard\\?[\\s*]+A[\\s*]+second[\\s*]+grown-up[\\s*]+slides\\.",
+   "why": "R"
+  },
+  {
+   "id": "step_slide_help_again",
+   "page": 5,
+   "text": "Too hard? A second grown-up slides.",
+   "regex": "(?i)Too[\\s*]+hard\\?[\\s*]+A[\\s*]+second[\\s*]+grown-up[\\s*]+slides\\.",
+   "why": "R"
+  },
+  {
+   "id": "thick_beat",
+   "page": 4,
+   "text": "Thick towers: nearly three times.",
+   "regex": "(?i)Thick[\\s*]+towers:[\\s*]+nearly[\\s*]+three[\\s*]+times\\.",
+   "why": "K, M"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "tower": [
+   "frame",
+   "building model"
+  ],
+  "roof": [
+   "block",
+   "weight"
+  ],
+  "base": [
+   "foot",
+   "ground plate"
+  ],
+  "wall": [
+   "leg",
+   "post"
+  ],
+  "paper cross": [
+   "brace",
+   "bracing"
+  ],
+  "strip": [
+   "ribbon"
+  ],
+  "card": [
+   "platform",
+   "sled"
+  ],
+  "swing": [
+   "wobble",
+   "oscillate"
+  ],
+  "beat": [
+   "frequency",
+   "resonance"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand\\.[\\s*]+Put[\\s*]+the[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+each[\\s*]+tower[\\s*]+up[\\s*]+and[\\s*]+hold[\\s*]+its[\\s*]+base\\.[\\s*]+Push[\\s*]+the[\\s*]+roof[\\s*]+2[\\s*]+cm[\\s*]+sideways[\\s*]+with[\\s*]+one[\\s*]+finger[\\s*]+and[\\s*]+let[\\s*]+go\\.[\\s*]+It[\\s*]+must[\\s*]+swing[\\s*]+left[\\s*]+and[\\s*]+right[\\s*]+about[\\s*]+twice[\\s*]+a[\\s*]+second\\.[\\s*]+Both[\\s*]+towers[\\s*]+must[\\s*]+do[\\s*]+the[\\s*]+same\\."
+  },
+  {
+   "id": "cut_card",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before:[\\s*]+cut[\\s*]+the[\\s*]+card,[\\s*]+30[\\s*]+cm[\\s*]+by[\\s*]+21[\\s*]+cm,[\\s*]+and[\\s*]+two[\\s*]+paper[\\s*]+strips,[\\s*]+17[\\s*]+cm[\\s*]+long[\\s*]+and[\\s*]+15[\\s*]+mm[\\s*]+wide\\.[\\s*]+Cutting[\\s*]+the[\\s*]+card[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Ages[\\s*]+9[\\s*]+to[\\s*]+12[\\s*]+may[\\s*]+cut[\\s*]+the[\\s*]+paper[\\s*]+strips[\\s*]+with[\\s*]+round-tip[\\s*]+child[\\s*]+scissors[\\s*]+while[\\s*]+you[\\s*]+watch\\."
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)Try[\\s*]+the[\\s*]+whole[\\s*]+card[\\s*]+once[\\s*]+yourself,[\\s*]+with[\\s*]+the[\\s*]+cross[\\s*]+on[\\s*]+one[\\s*]+tower\\.[\\s*]+The[\\s*]+two[\\s*]+towers[\\s*]+must[\\s*]+then[\\s*]+sway[\\s*]+clearly[\\s*]+differently\\.[\\s*]+Keep[\\s*]+that[\\s*]+to[\\s*]+yourself\\.[\\s*]+Then[\\s*]+peel[\\s*]+the[\\s*]+strips[\\s*]+off[\\s*]+and[\\s*]+take[\\s*]+the[\\s*]+towers[\\s*]+off[\\s*]+the[\\s*]+card[\\s*]+too:[\\s*]+the[\\s*]+child[\\s*]+tapes[\\s*]+them[\\s*]+on\\."
+  },
+  {
+   "id": "place",
+   "when": "before the child joins",
+   "regex": "(?i)Use[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+a[\\s*]+firm,[\\s*]+level[\\s*]+table,[\\s*]+at[\\s*]+least[\\s*]+20[\\s*]+cm[\\s*]+from[\\s*]+every[\\s*]+edge\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+peel[\\s*]+the[\\s*]+towers[\\s*]+off[\\s*]+the[\\s*]+card[\\s*]+and[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+towers\\.[\\s*]+Lay[\\s*]+the[\\s*]+towers[\\s*]+flat[\\s*]+in[\\s*]+a[\\s*]+bag[\\s*]+or[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3,[\\s*]+away[\\s*]+from[\\s*]+sun[\\s*]+and[\\s*]+radiators\\.[\\s*]+Used[\\s*]+tape[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "lean",
+   "text": "When a plain tower leans, one corner-to-corner line gets longer and the other gets shorter. The thin walls bend easily, so nothing stops it.",
+   "true_for": [
+    "plain tower"
+   ],
+   "false_for": [
+    "tower with the paper cross"
+   ]
+  },
+  {
+   "id": "paper",
+   "text": "Paper bends easily, but it hardly stretches. The strip on the line that wants to get longer pulls tight and holds the roof back.",
+   "true_for": [
+    "tower with the paper cross, strips taped straight"
+   ],
+   "false_for": [
+    "strips taped very loosely: the roof moves until a strip is tight"
+   ]
+  },
+  {
+   "id": "cross",
+   "text": "Why two strips? A strip can only pull, never push. One stops the lean to the left, the other the lean to the right.",
+   "true_for": [
+    "paper strips"
+   ],
+   "false_for": [
+    "stiff bars: one bar can push and pull"
+   ]
+  },
+  {
+   "id": "triangle",
+   "text": "The strips cut the tower into triangles. A triangle cannot lean unless one of its sides gets longer or shorter.",
+   "true_for": [
+    "paper cross"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "real",
+   "text": "Many real buildings have crosses of steel in their walls or outside them. It is one of several ways to help them in an earthquake.",
+   "true_for": [
+    "real buildings"
+   ],
+   "false_for": [
+    "'a cross makes a building safe in any earthquake' is not true"
+   ]
+  },
+  {
+   "id": "beat",
+   "text": "Ages 9 to 12: a plain tower has its own beat, about two swings a second. Shake the card at that beat, and each push adds to the last one.",
+   "true_for": [
+    "plain tower"
+   ],
+   "false_for": [
+    "tower with the paper cross: its beat is far too fast for a hand"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 5 steps 5 and 6",
+   "part": "roof, pushed from the front by the taping finger",
+   "load_off_by": "grown-up holds the roof from behind",
+   "hands_away": "both let go before the card moves",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 4 step 4, page 5 step 7",
+   "part": "books that stop the card",
+   "load_off_by": "grown-up, hands flat on top of the books",
+   "hands_away": "no fingers between card and book",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 6 answer",
+   "text": "the tower with the cross moves 2 cm or less, the other 5 to 15 cm",
+   "model_output": "plain 5.1 to 15.1 cm, cross 0.1 to 1.5 cm (9 of 10 homes); difference clear in 99 % of 2000 simulated homes",
+   "result": "clear"
+  },
+  {
+   "where": "page 4 step 4",
+   "text": "both plain towers swing alike",
+   "model_output": "within a factor of 2 by eye in 100 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 test, page 6 9-12",
+   "text": "about twice a second",
+   "model_output": "own beat 1.6 to 2.6 swings a second, middle 2.1",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9-12",
+   "text": "at its own beat the tower swings most, less at half that speed and at nearly twice that speed",
+   "model_output": "middle home: 1.8 cm at half, 9.5 cm at its own beat, 2.7 cm at 1.7 times; own beat most in 98 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 help",
+   "text": "a baggy strip",
+   "model_output": "strips 3 to 6 mm loose: still clear in 79 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 help",
+   "text": "the roof is too light",
+   "model_output": "roof at the stock 15 % infill: clear in 77 % of homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 2 test",
+   "text": "the thick towers swing about three times a second",
+   "model_output": "own beat 2.3 to 3.3 swings a second, middle 2.8; difference clear in 90 % of homes",
+   "result": "ok"
+  }
+ ]
+}

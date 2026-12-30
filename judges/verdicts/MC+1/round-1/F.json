@@ -1,0 +1,116 @@
+{
+ "judge": "F",
+ "item": "MC+1",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+1/page-1.png, dist/preview/MC+1/page-2.png, dist/preview/MC+1/page-3.png, dist/preview/MC+1/page-4.png, dist/preview/MC+1/page-5.png, dist/preview/MC+1/page-6.png.",
+  "F15 FAIL: page-5.png, step 6, 'The base slides or tips? Press harder on the back of the base. New tape on a dry, clean table. Less water in the bottle.' The base slides or tips when the bottle's weight is on the string, and the row speaks to the child who turns the handle. It does not say to lower the bottle first or that the grown-up re-tapes and empties water. It conflicts with page 3: 'Stop if ... the tape comes loose ... Hold the handle and let the bottle down first.' print_notes.md gives the reason it matters: without tape about 2.4 N tips the crane over the edge, and the heaviest bottle gives 2.8 N. The other recovery rows met with a hanging bottle (page 4 'handle will not turn', page 6 rows 1 and 2) do name the grown-up and the lowering.",
+  "F9 FAIL: page-4.png, 'The pin does not snap in ...? ... Peel loose plastic out of the hole. A cracked pin goes in the bin.' Steps 3 and 4 are the child's, no actor is named, so cleaning a print and handling a cracked part fall to the child in the session. Page 2 ('Clear the prints') correctly makes this grown-up work before the day. Printing itself passes: grown-up job, ventilated room, children away, plain PLA, no LW-PLA.",
+  "F1-F8, F10-F12: no flame, mains, heat, chemicals, laser, mirror, culture, balloon, magnet, battery or pressure on any page or in the CAD; only about 150 ml tap water in an unpressurised capped bottle (pages 1 and 2).",
+  "F13: parts.json: pin 30.1 x 17.6 x 11.4 mm, winder 59 x 49 x 63 mm, base 151 x 85 x 25 mm; none under 30 mm. Page 3 forbids coins, marbles and beads, keeps the bottle cap on, bins broken bits and has an under-3s line that names pin, string, cap and bits.",
+  "F14: scissors are grown-up only and put away before the day (pages 1 and 2); no tool in a child step.",
+  "F15, rest: guard ring and click arm leave gaps of 3.5 and 4.2 mm at the teeth (print_notes.md; mc_plus_1.py GUARD_AIR, GUARD_T); handle is one piece with the winder; the pin head covers the bore; the runaway warning and grown-up-only tab are repeated on pages 3, 5 and 6; keep-clear zone drawn on page 3.",
+  "F16: page 3: adult stays for the whole session, cap stays on, wipe at once, wet floor is slippery, bottle emptied into the sink afterwards.",
+  "F17: pages 2 and 3: hazards, 'You do / The child does', check before every session, Stop if, under-3s line, clean-up and disposal all present.",
+  "F18-F19: no food or mouth use; spec, CAD data and card suffice to check every item. experiments/MC+1/bom.md does not exist; page 1 lists the materials."
+ ],
+ "blocking_fixes": [
+  "F15: content/MC+1/story.md, 'Try it' (page 5), row 'The base slides or tips?': replace the answer with 'Stop turning. The grown-up holds the handle and lets the bottle down to the towel first. Then the grown-up puts new tape on a dry, clean table, or takes some water out of the bottle. Next time, press harder on the back of the base.'",
+  "F9: content/MC+1/story.md, 'Build it' (page 4), row 'The pin does not snap in, or the winder comes off with it?': replace 'Peel loose plastic out of the hole. A cracked pin goes in the bin.' with 'Still not? The grown-up peels loose plastic out of the hole. If the pin is cracked, stop: the grown-up puts it in the bin and prints a new one before the next session.'"
+ ],
+ "non_blocking": [
+  "content/MC+1/story.md, 'If it doesn't work' (page 6), row 1: write 'The grown-up peels loose plastic out of the slot', so that the actor of the sentence before is not lost.",
+  "content/MC+1/story.md, 'Before you start' (page 3): add the handle and the tape to the parts to look at, since both are in the 'Stop if' line."
+ ],
+ "judged_hash": "6730187574e84c465f893b219b0afa697a5b31d5f323dc832396c76a52ae2743",
+ "pages_viewed": [
+  "dist/preview/MC+1/page-1.png",
+  "dist/preview/MC+1/page-2.png",
+  "dist/preview/MC+1/page-3.png",
+  "dist/preview/MC+1/page-4.png",
+  "dist/preview/MC+1/page-5.png",
+  "dist/preview/MC+1/page-6.png"
+ ],
+ "confidence": "med",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "FAIL",
+   "note": "Page 4 tells the unnamed reader of a child-led step to peel plastic out of a printed hole during the session."
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "FAIL",
+   "note": "Page 5 recovery for a sliding or tipping crane with a raised load does not lower the load first and names no adult."
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

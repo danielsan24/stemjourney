@@ -1,0 +1,109 @@
+{
+ "judge": "F",
+ "item": "DY+6",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/DY+6/page-1.png, dist/preview/DY+6/page-2.png, dist/preview/DY+6/page-3.png, dist/preview/DY+6/page-4.png, dist/preview/DY+6/page-5.png, dist/preview/DY+6/page-6.png. Also read story.md, spec.md, print_notes.md, the CAD source of clips and post, parts.json, features.json, check_mesh.json. No bom.md exists; the BOM was read on page 1 and in spec.md section 8.",
+  "F1-F8, F10-F12, F16: page 1 'What you need' and pages 2-6 name only card, tape, ruler, pencil, paper, empty ballpoint pen, scissors (grown-up only), books, markers and four PLA parts. No flame, heat, mains in the experiment, chemical, laser, mirror, culture, balloon, magnet, battery, pressure or water; nothing stores force (spec.md section 9).",
+  "F2, F9: page 2 'Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer', done the day before; strings and sharp lips are peeled off by the grown-up; plain PLA, no LW-PLA. Page 3: a new part is printed before the next session, never during it.",
+  "F13: check_mesh.json: each clip 50 x 34 x 19 mm, post 54 x 46 x 36 mm, single bodies, none a small part. Fragments: page 3 stop if a clip cracks, broken bits in the bin straight away; page 5 the grown-up looks at the clip after every hard landing, a cracked one goes in the bin. Page 3 has the under-3 choking note for clips, tape, scraps and broken bits, and closed-box storage of clips and post.",
+  "F14: page 1 'scissors (grown-up only)'; page 2 'Only the grown-up cuts; put the scissors away before the child joins'; page 4 the grown-up rounds off a torn corner and tears the tape; page 6 a new card is cut by the grown-up only.",
+  "F15: dy_plus_6.py BALL_R = 17 mm, above the 12 mm minimum, confirmed on the three clip meshes (nose vertices lie on a 17 mm sphere); same outside on all clips. Pages 3 and 4 forbid launching without a clip; page 2 rounds every card corner. Lane 6 x 2 m, everyone behind the launcher, 'clear' before every launch, no entry until the glider lies still, never at a person, animal or face, never thrown hard: page 3, repeated on page 5 at the launch and page 6 for repeat flights. Clips, corners and keel are inspected before every session. Model estimate 0.48 J at most (spec.md section 9), not bench-tested; no eye protection is judged necessary for a gently pushed card with a 17 mm radius nose behind a cleared lane.",
+  "F17: pages 2-3, Grown-up check: hazards (flight, scissors, pointed corners, cracked clips, small bits, slippery paper), 'You do', 'The child does', 'Children under 3 in the house', 'Clean-up' with recycling, bin and storage. 'Stay with the child for the whole session.'",
+  "F18: no printed part touches food or mouth and nothing is tasted.",
+  "F19: sizes, nose radius, lane, roles and print handling could all be checked from the inputs. No part has been printed or flown, and the inputs say so."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+6/story.md, page 3, 'Children under 3 in the house': the post is named only in the clean-up storage line; it could be named here too (it is 54 x 46 x 36 mm, not a small part)."
+ ],
+ "judged_hash": "98887e1dfff98521a0a40fdb211288ee2004d92c42b1d5cc67593f80164c533c",
+ "pages_viewed": [
+  "dist/preview/DY+6/page-1.png",
+  "dist/preview/DY+6/page-2.png",
+  "dist/preview/DY+6/page-3.png",
+  "dist/preview/DY+6/page-4.png",
+  "dist/preview/DY+6/page-5.png",
+  "dist/preview/DY+6/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

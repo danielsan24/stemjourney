@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "MS+4",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/MS+4/cad/out/preview/wheel.png, experiments/MS+4/cad/out/preview/fork.png, experiments/MS+4/cad/out/preview/pin.png and dist/preview/MS+4/page-1.png, dist/preview/MS+4/page-2.png, dist/preview/MS+4/page-3.png, dist/preview/MS+4/page-4.png, dist/preview/MS+4/page-5.png, dist/preview/MS+4/page-6.png; figures also enlarged from dist/pdf-a4/MS+4.pdf to check details.",
+  "Q5.1 parts and counts: page-1.png What you need shows wheel x1, fork x1, pin x1, the same as spec.md section 8 and print_notes.md. Against experiments/MS+4/cad/out/preview/wheel.png: closed disc, five ribs, hub, stepped ring ramp with one step, arrow, numbers 1 to 9, curved arrow, all present. Against experiments/MS+4/cad/out/preview/fork.png: hexagonal stub, two arms with end pads, leaf with nub beside the left arm, not mirrored. Against experiments/MS+4/cad/out/preview/pin.png: half-round head with flat, split tail with bulge. Step chips on page-4.png: wheel and fork in step 1, pin in step 2.",
+  "Q5.3 order: page-4.png steps 1 and 2 are feasible. The leaf is held to its arm, the fork slides over the rim with the numbers towards the leaf arm, then the pin goes through; the arms are free of handle tape at the bores. The 'other side' inset is correctly mirrored, with the tail outside the plain arm.",
+  "Rolling: page-5.png step 6 shows the click with the arrow about 25 degrees short of down and on the forward side, then the arrow down. This agrees with the CAD (35 mm early at a lean of 55 degrees) and with clockwise rolling seen from the walker's right. page-6.png 'Why it works' (half a turn, 5 at the floor, unlaid edge in front) and the 3-strips-and-a-bit picture are to scale.",
+  "Handle: page-2.png shows the leaf by the upper arm as in the render turned on its side, tape on the outer faces of both arms, 10 cm overlap in proportion. page-3.png shows the pinch across the slit, one finger on each half, which is the direction the tail can close.",
+  "Q3.1 mismatch: page-4.png step 3. The text says the grown-up lifts it 'by the handle', but the hand is drawn at the bottom of the tube, with finger and thumb over the fork's crown and the arm tape, right beside the wheel's rim and the root of the leaf (make_figs.py step_3 aims the hand at Y0 + 4, 4 mm above the crown). No free handle is seen, and the picture contradicts the line above it on the same page: fingers stay off the wheel, the leaf and the fork while the wheel turns. For ages 6-8 the picture carries the step, so any mismatch is blocking; the step can still be done from the text.",
+  "Q5.5: the figures are generated from the CAD solids and poses (make_figs.py, tools/cadfig.py), so proportions follow the CAD."
+ ],
+ "blocking_fixes": [
+  "content/MS+4/illustrations/make_figs.py, step_3 (illustrations/step-3.svg, page 4 step 3): move the grown-up's hand up the card handle, clear of the fork's crown, the arm tape, the leaf and the wheel's rim (at least about 5 cm above the crown, beyond the end of the arm tape), and enlarge or shift the crop so that the hand is seen closed round the card tube; then rebuild."
+ ],
+ "non_blocking": [
+  "page 2 test-fit figure (adult-fit.svg): the dot of 'numbers' covers the number 2; put it beside a visible number.",
+  "page 4 step 2 inset and page 3 clean-up figure: the pin's slit is drawn as purple lines, so it hardly reads as a gap; shade the slit dark. On page 3 also move the 'split tail' dot off the slit.",
+  "page 5 step 8: the text says to stick tape at the end of the path, but only the start tape is drawn; a tape at the right end would show it."
+ ],
+ "judged_hash": "3b45cd811f14e4f0c7e84d2a8157d81f5df9f3535660807472c787621b90d633",
+ "pages_viewed": [
+  "dist/preview/MS+4/page-1.png",
+  "dist/preview/MS+4/page-2.png",
+  "dist/preview/MS+4/page-3.png",
+  "dist/preview/MS+4/page-4.png",
+  "dist/preview/MS+4/page-5.png",
+  "dist/preview/MS+4/page-6.png"
+ ],
+ "confidence": "high"
+}

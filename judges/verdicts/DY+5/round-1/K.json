@@ -1,0 +1,24 @@
+{
+ "judge": "K",
+ "item": "DY+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/DY+5/page-1.png to page-6.png (rendered from dist/pdf-a4/DY+5.pdf, built for this verdict) and experiments/DY+5/cad/out/preview/coat.png. Also read: spec.md, expected.md, cad/print_notes.md, cad/dy_plus_5.py, parts.json, features.json, check_mesh.json, design/GUIDANCE.md.",
+  "K5.1 met: expected.md rates the effect 'clear' (nominal difference 6.3 ml against 1.1 ml reading error on a difference, ratio 5.6; seen in 97.5 % of 4000 simulated homes; bare pot at least 1 ml more in 99.9 %). This is a model with assumed ranges, not a bench test. Page 6 states success in words and picture: about 10 ml against about 2 ml, 'Less water under the coat. Its ice melted slower!'; page 3 gives the ranges 5 to 18 and 0 to 5 ml and labels them a model estimate.",
+  "K5.2 met: the coat is a loose cover with no fit (cad/dy_plus_5.py GAP_SIDE 3.5 mm, GAP_TOP 4 mm; 3.42 mm side gap left at the worst 0.15 mm variation). Page 1 and the page 2 section picture give the pot limits 95 x 78 mm; page 2 has a test fit right after printing with a remedy (smaller pots), repeated on page 4.",
+  "K5.2 recoveries with a visible symptom: coat not flat or touching (page 4), leaking pot (page 4), ice slides out, more water than the syringe holds, outside drops (page 5), hardly any water, nearly the same water, no water under the coat, other amounts (page 6).",
+  "Skills: steps 5 to 8 on page 5 spell out wiping, tipping, tilting the jug, syringe tip in the lowest corner, tip down and reading at eye level at the top of the water, with an enlarged 'read here' picture; a grown-up can take over. No rehearsal is needed.",
+  "K5.3 met: page 1 gives 45 min (6-8) and 50 min (9-12), 30 of them waiting, within the 45 and 60 min caps; spec section 5 counts 5 + 30 + 8 + 2 min with clean-up. The 10 min of the evening before are stated separately. The 6-8 plan has no slack.",
+  "Why 4 and not 5: the page 6 recovery for 'Hardly any water in either pot?' needs the ice still in the pots, but page 5 has already said 'Finished? A grown-up tips the ice and water into the sink straight after the session'. A family reading in order can lose that recovery; they can still freeze again. The case is uncommon in the model (bare pot 5th percentile 5.0 ml), so it is minor polish."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+5/story.md, page 5 'Finished?' line: start it with 'Keep the ice in the pots until you have compared the two numbers on page 6.', and leave the clean-up sentence whole after it.",
+  "content/DY+5/story.md, page 6 row 'Hardly any water in either pot?': say that the extra 15 minutes, with measuring again, make the session longer than the 45 or 50 minutes on page 1.",
+  "content/DY+5/story.md, page 6 row 'Nearly the same water in both pots?': add the cause 'Did each pot get three full syringes?', since uneven filling is an assumed variation in expected.md (d_water).",
+  "content/DY+5/story.md, page 5 step 4: the two pots look the same once the coat is off; add 'Put the coat down next to its pot.' so they are not mixed up."
+ ],
+ "judged_hash": "e02e29679343dc2b7e61746c04e38183e7a56cdc28feb8828d036eee98971dda",
+ "confidence": "med"
+}

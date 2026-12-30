@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "OP+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/OP+5/page-1.png to page-6.png (built from dist/pdf-a4/OP+5.pdf) and experiments/OP+5/cad/out/preview/drum.png, base.png, base_easy.png. Plain original line figures of the project's own drum, base, paper strip, hands and heads; no logo, brand, mascot or outside artwork.",
+  "L1, L2, L11: nothing is adapted. spec.md section 10 and cad/print_notes.md 'Licence' declare redesign from concept (CAND-078) with no geometry, text or images copied; no NOTICE.md row is therefore needed. The candidate resolves in research/candidates.jsonl and seeds.jsonl as 'title only, no source page'.",
+  "L3, L9: cad/op_plus_5.py builds drum, base and base_easy from primitives with its own named parameters and states Apache-2.0, original design; it imports only build123d and the project's cadlib. No mesh import. This parametric source is in the repository beside the 3MF/STL output. The slitted drum is a generic 19th-century device; its sizes come from the card's own model.py.",
+  "L3, L7: content/OP+5/illustrations/make_figs.py draws the figures from that CAD and from code primitives (tools/cadfig.py); the strip's 12 balls come from ball_z() in the CAD source. No <image>, base64 or remote link in the SVGs, no raster image in the PDF. No quotation, borrowed instruction text or layout found in story.md.",
+  "L4: no reference to quarantine in experiments/OP+5 or content/OP+5.",
+  "L5, L6: the booklet's only product name is 'A1 mini', a factual printer example under Print in the Grown-up check (page 2). Bambu Lab, Prusa, Creality and OrcaSlicer appear only in print files (print_notes.md, HOW_TO_PRINT.md, spec.md section 7); check_mesh.json gives the A1 mini source URL. No brand in the title, story text, figures or file names; no endorsement implied.",
+  "L8: the card has no cast. design/STORY_BIBLE.md section 8 has the comparison table, every row DISTINCT with a reason, and dated provenance; premise.md uses only the listed cast.",
+  "L10 (repository item, seen from the inputs): LICENSE is Apache-2.0; NOTICE.md exists and keeps third-party items and their scope separate."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "NOTICE.md, 'Third-party references that are citations only': it says each spec names its source candidates with URL and licence. CAND-078 has no URL, as OP+5 spec.md section 10 honestly says; add 'where one is recorded' to that sentence.",
+  "NOTICE.md 'Open point: fonts': the OP+5 PDF embeds subsets of Avenir Next, Arial, Helvetica and Menlo, the disclosed project-wide open point; not specific to this card."
+ ],
+ "judged_hash": "91576972fcc42f030f4abf6a73cf1f9118e173a284e71531d3f0452df44b1349",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

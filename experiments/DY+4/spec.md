@@ -9,107 +9,112 @@ branches_from: DY-1
 row: R06
 bands: [6-8, 9-12]
 difficulty: 2
-session_minutes: {6-8: 45, 9-12: 55}
-print_hours: 1.8
-filament_grams: 59
-mass_model: corrected
+session_minutes: {6-8: 35, 9-12: 45}
+print_hours: 1.87
+filament_grams: 33.7
 source_candidates: [CAND-044]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# DY+4 — The Windmill Lifter
+# DY+4: The Windmill Lifter (activity card)
 
-## 1. Concept
-Moving air pushes on tilted blades and turns them, and the turning can do work, such as winding a string to lift a load; how much it lifts depends on the blade angle.
-- **6–8:** wind pushes the slanted blades round, and the turning windmill winds up a string and lifts the bucket; face-on or edge-on blades don't turn.
-- **9–12:** air hitting a tilted blade is pushed sideways, and the blade is pushed the other way, so the rotor turns. The energy of the moving air becomes the energy of the lifted load. Angles are measured from the wind direction (along the axle). Blades edge-on (0°) catch no push; blades face-on (90°) are pushed straight back but not round; an in-between angle (for this card rotor often around 30–60°) lifts the most, and the family finds its own best angle.
+An activity card (`design/CARD_TEMPLATE.md`), 6 pages (`pages.json`), English only. The words to print are in `contract.json`.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 1. What the card does
+A windmill stands at the edge of a table. Four card blades sit in its wheel. The child fans it with a big card. If the wheel turns, it winds up a string and lifts a card passenger. The wheel has three kinds of slots: flat to the wind, slanted, edge-on. The child tries all three.
+
+- **Question:** Which way must the blades sit to lift the passenger: flat, slanted or edge-on?
+- **Idea:** wind pushes a slanted blade sideways, so a wheel of slanted blades turns and can lift a load.
+- **One thing changes:** the slots the blades sit in. Same blades, same wheel, same child, same fan, same line, count to 30.
+- **Answer:** slanted. Flat blades are pushed hard, but straight back; edge-on blades are hardly pushed.
+- **The surprise:** many children say flat, because it catches the most wind.
+
+## 2. Steps (pages 4 and 5)
+The day before, grown-up: print, clean, cut the skewer and the card, test fits, one trial with each kind of slot. On the day: clear the table edge, tape the fan line.
+1. Grown-up: stand on the table, its front edge on the table edge, fork towards the room. One strip of tape across the back of its foot.
+2. Child: draw the passenger. Tape one end of the string to the drum, between the two rings. Fold 8 cm of tape round the string as a flag, 40 cm from the drum. Tape the passenger on 60 cm from the drum.
+3. Slide the wheel onto the skewer, up to its closed end.
+4. Grown-up: hold the wheel up a little, push the skewer's tail into the pocket, lower the wheel's neck into the fork. Second strip of tape over the skewer, across the stand. Tap the wheel: it turns.
+5. Guess. Push four blades into the flat slots.
+6. Stand behind the fan line, 50 cm away. Fan while you count to 30. Does the passenger rise?
+7. Stop if the flag reaches the drum; hands off until the wheel stands still. Passenger still up? Turn the wheel back by hand until the passenger hangs low again. Then blades into the slanted slots. Fan again.
+8. The same again: wheel still, passenger down, blades into the edge slots. Fan again.
+
+How the slots look: the flat ones lie along the wheel's closed front; the slanted ones stand just behind them, at the same places; the edge ones stand between them.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`)
+All are **model estimates, not bench-tested**; the wind of a hand-held card is assumed.
+
+- Slanted blades: the flag reaches the drum in about 6 to 17 s (1 of 10 homes below / above; middle home 9 s). Flat and edge-on: the passenger stays where it is, or nearly.
+- The wheel is 27.6 cm across. The string winds 2.8 cm per turn: 14.5 turns to the flag.
+- 9–12: four blades lift more extra cards than two in 83.2 % of homes, the same number in 15.6 %. So the card says "usually". Middle home: 3 against 1.
+
+**Proof over 4000 simulated homes.** Wind (0.8 to 1.8 m/s), how much of it reaches the blades, card, friction, passenger, string, crooked blades and uneven fanning are all drawn at once.
+
+| arrangement | only the slanted blades reach the flag | slanted, within a count of 30 |
 |---|---|---|
-| child's role | clips card blades into the hub, picks one of three angles, fans or holds it in the wind, counts load rings lifted to the top | tests 5 blade angles (0°, 30°, 45°, 60°, 90°, from the wind direction) with the same wind source; records the heaviest load lifted and the lift time for 3 rings; picks the best angle |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | 3 angles (edge-on, slanted, face-on), one load test each | 5 angles × 3 tries; load and time table |
-| prediction form | pick a picture: edge-on, slanted or face-on blades lift most | sentence + reason: "__° will lift the most because…" |
-| why-it-works | contrast picture: wind on a face-on card (pushed back, no turn) vs a slanted card (pushed round) + ≤ 2 sentences | Claim–Evidence–Reasoning from their table |
+| **this card:** wheel 276 mm across, 8 mm drum, one card passenger | 94 % | 92.9 % |
+| blades 80 mm long instead of 110 | 79.1 % | 78.8 % |
+| a 20 mm drum | 85.7 % | 85.8 % |
+| the prepared spec: 150 mm rotor, 20 mm drum, bucket and one ring | 0 % | 0 % |
+| this card, weak fanning (0.6 to 1.0 m/s) | 53.3 % | 46.1 % |
+| this card, strong fanning (1.8 to 2.5 m/s) | 94.5 % | 100 % |
 
-## 3. Pedagogical devices used
-- **POE:** predict the best angle → test → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the angle table.
-- **Productive failure:** Pia sets the blades face-on to "catch the most wind"; the rotor is pushed back hard but does not turn. Recovery: slant the blades (introduced MS-1).
-- **Dialogic prompts:** "Where does the wind push a face-on blade? A slanted one?", "Where did the energy for lifting come from?"
-- **Guided-discovery fading:** build pictured; the 9–12 angle series is planned by the child.
+- **Weakest point:** the wind. Weak fanning lifts in only about half of the homes. **What the grown-up tries, the day before:** all three kinds of slot; with one kind the flag must reach the drum. If not: bigger strokes, or a second person fanning beside the child.
 
-## 4. Builds on
-- **Earlier episodes:** DY-1 (fair test: change one thing, three tries, middle value; a set angle from notches); MC-3 (a load lifted by a string over a wheel) if done; MS-1 (counting a load).
-- **Prerequisites for an optional entry:** DY-1 done. Skill: "change only one thing". The angle-detent idea is recapped.
+## 4. If it doesn't work
+Rows in `contract.json` (`failure_rows`): on page 4 the wheel will not turn, the stand tips or slides; on page 5 nothing lifts, more than one kind of slot lifts, the passenger stays up, a blade slides out, the string does not wind.
 
-## 5. Episode premise
-Washing on the courtyard lines flaps all day, and Signora Rosa wonders if all that wind could carry her peg bag up to the second-floor balcony. The children build a windmill whose turning winds a string and lifts a little bucket. Side-quest off Straw Rocket Range. Full premise: `content/DY+4/premise.md`.
+## 5. Time
+Print 1.87 h (slicer estimate), one plate. The day before: skewer and test fits 5 min, card 10 min, trial 10 min. Set-up 5 min, session 35 min (6–8) or 45 min (9–12), clean-up 5 min.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** blades at 0° (edge-on) and 90° (face-on) do not turn the rotor; slanted blades turn it and lift the bucket; the most rings lifted are at an in-between angle, often around 30–60° from the wind direction. With a fanned card, 1–4 rings (3 g each) are typical; outdoor breezes vary, so the comparison uses the same wind source for every angle.
-- **Designed expected failure (productive failure):** face-on blades get pushed but don't turn.
-- **Failure modes:**
+## 6. Reuse, checked against the CAD
+No part of another episode is reused. The skewer range, 3 to 4 mm, is the one of `experiments/AC-3/cad/ac_3.py:56` (`SKEWER_D`). `cad/dy_plus_4.py` compares its sizes with `model.py` at every export.
 
-| symptom | cause | recovery |
-|---|---|---|
-| rotor won't turn with any angle | axle friction; string rubbing on the yoke or the bottle | check the skewer axle spins freely (remove the tape-shim turn); start with an empty bucket |
-| rotor turns but load slips back | no ratchet; wind gust stops | the drum has a printed pawl: make sure it clicks in; lift in one steady run |
-| blades fold back | card too thin or wet | use cereal-box card; double the blade with tape along the edge |
-| results differ every try | fanning changes | fan from the tape line 50 cm from the rotor, 20 even fans per try, same person |
-| windmill tips in the wind | bottle not full, or not taped | use a full 500 ml water bottle with its cap on; tape its base to the table |
+## 7. Printing
+One plate on both bed sizes. OrcaSlicer, Bambu Lab A1 profile, stock settings: **33.7 g, 1.87 h**; the plates slice without a warning for the A1, P2S and A1 mini profiles. A1 mini: native fit. PLA, 0.20 mm layers, no supports, no brim.
 
-## 7. Time
-- **Printing:** ≈ 1.8 h, 59 g on the corrected mass model (Q-009), 1 plate. Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - bottle-top yoke (×1): Ø 36 × 15 collar over the bottle cap, two 55 × 10 × 3 arms, two axle bearing bosses, flexure pawl; volume ≈ 10.9 cm³, area ≈ 105 cm² → 11.5 g, 0.32 h
-  - hub with drum (×1): windowed Ø 60 × 3 hub, 4 detent blade clips, Ø 20 × 20 drum, Ø 40 ratchet; volume ≈ 25.0 cm³, area ≈ 147 cm² → 18.6 g, 0.52 h
-  - bucket (×1): Ø 40 × 35 cup, 1.2 mm wall, ring post and hook; volume ≈ 8.2 cm³, area ≈ 138 cm² → 10.1 g, 0.28 h
-  - load rings (×6): Ø 35 (Ø 12 hole) × 2.9, printed solid (100 % infill) so each weighs 3 g; 2.46 cm³ each → 18.3 g, 0.51 h
-  - plate overhead 0.15 h. Total 58.5 g, 1.78 h (rounded to 59 g, 1.8 h); walls ≥ 1.6 mm on the collar, arms, bearings and drum, ≥ 1.2 mm elsewhere.
-- **Family session:** 6–8: 45 min; 9–12: 55 min.
-- **Adult prep:** 10 min: cut a skewer to 120 mm (point removed) as the axle; cut four blade blanks 70 × 50 mm from card for 6–8; fill a 500 ml bottle and tape it at the table edge; tape a fan line 50 cm in front of the rotor.
-- **Mass at risk (corrected model, shrink pass 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 8. What you need
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| wheel | 1 | Ø 56, 78.7 long | 12 slots for four card blades; an 8 mm drum winds the string; turns on the skewer |
+| stand | 1 | 80 × 60 × 24.5 | holds the skewer still at the table edge; its fork keeps the wheel on |
 
-## 8. Bill of materials
-**Printed parts**
+**Needed, from home:** card: one large cereal box, or thin flat card of 0.25 to 0.6 mm, not wavy cardboard (4 blades of 56 × 122 mm with a tongue of 14 × 12 mm, 1 passenger of 60 × 80 mm, 1 fan about A4; 9–12 also 4 pieces of 80 × 120 mm, for which a second box may help); 1 wooden skewer, 3 to 4 mm thick, cut to 12 cm; thin, soft string or sewing thread, 80 cm; about 2 m of tape, 12 to 25 mm wide; kitchen scissors (grown-up only), ruler, pencil; a table at least 70 cm high with a free edge. **Nice to have:** coloured pencils. **Top-up:** none.
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| bottle-top yoke | collar that pushes over the cap of a full 500 ml water bottle (the bottle is the tower and the ballast); two arms carry the skewer axle ≈ 50 mm above the cap; flexure pawl on one arm | 60 × 36 × 70 | PLA | collar S/M/L for caps Ø 29.5–31.5; axle bore for skewers Ø 3–4 mm, free fit + tape-shim sleeve (adjustable) |
-| hub with drum | windowed Ø 60 hub at the front of the axle; each clip grips a card blade and turns in detents measured from the wind direction: 0° (edge-on), 15°, 30°, 45°, 60°, 75°, 90° (face-on), with embossed numbers; a Ø 20 string drum with a ratchet on the back end, so the load can't run back past the pawl | Ø 60 × 30 + drum Ø 40 × 25 (clips captive on the hub) | PLA | — |
-| bucket | Ø 40 open cup on a hook that hangs from the string; post for the rings | Ø 40 × 35 | PLA | — |
-| load rings (×6) | Ø 35 rings, 3 g each (printed solid), embossed "3 g", stacked on the bucket's post | Ø 35 × 3 | PLA | — |
+## 9. Safety
+In full in `contract.json`, `required_lines`.
 
-Episode total: **≈ 59 g, ≈ 1.8 h** (corrected-model plan, not yet confirmed by CAD). The windmill stands at the table edge with the drum side over the edge, so the bucket hangs clear and can rise 50 cm; a pencil mark on the string 50 cm above the bucket shows a full lift when it reaches the drum.
+| hazard | rule |
+|---|---|
+| spinning wheel | blades of card only, blade tips at most 3.2 m/s (model, no load); round closed front; the fan line keeps the child 50 cm away; faces, fingers and hair away; touch it only when it stands still |
+| skewer | the grown-up cuts it, both ends blunt, point in the bin; its front end sits inside the closed wheel, its tail inside the pocket, so no end sticks out |
+| wheel or stand coming off | end ring behind the fork, tape over the skewer, tape across the foot; nobody pulls or leans |
+| wind source | by hand only; never an electric fan or a hair-dryer; indoors only |
+| string | 80 cm; for the wheel only, never round a neck, a finger or a wrist; put away after the session |
+| height | feet stay on the floor |
+| scissors | grown-up only |
+| small parts, broken bits | wheel 78.7 mm, stand 80.2 mm, passenger 60 × 80 mm, flag 4 cm; no coins or beads as a load; under 3: everything out of reach |
 
-- **Shrink pass:** 90.0 g, 4.27 h → 59 g, 1.8 h (corrected model). Tried and kept: the 160 mm tower and ballast tray (the biggest part) replaced by the full 500 ml ballast bottle itself, with a small printed yoke on its cap; the drum merged into the hub (one part fewer); the hub windowed; the fan line marker replaced by a tape line; the lift scale replaced by a pencil mark on the string; 1 plate. Kept: the six 3 g rings (they are the measured load, so they stay solid). Under the 72 g / 3.6 h target; angles, detents and the lift count unchanged.
+No band, spring, water, magnet, battery, heat, pressure or anything in the mouth.
 
-All parts print without supports; clips and hub print flat, drum up; the yoke prints collar down with its arms as vertical webs. Walls ≥ 1.6 mm on the yoke and axle bearings.
-
-**Home kit:** card (4 blades, ~70 × 50 mm each, plus a large fanning card ~A4); 1 wooden skewer (adult-cut); string (60 cm); tape (also the 50 cm fan line); a full 500 ml water bottle with cap (tower and ballast); clock or phone timer; pencil; ruler.
-
-**Top-up:** none (the source's generator motor, lamp and wiring are replaced by a string-winding drum that lifts a load).
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Rotating parts (rule 21, F15):** soft card blades on a 150 mm rotor turning at walking pace; faces stay at arm's length; nobody puts fingers in the rotor while it turns. Indoors, wind comes from fanning a card or blowing, **never from a hair-dryer or electric fan** (no mains in the experiment).
-- **Small parts (rule 21, F13):** every loose printed part is ≥ 35 mm; blade clips are captive on the hub. Younger children in the house: string goes away after the session.
-- **Tools (F14):** the adult cuts the skewer and removes its point; 6–8: the adult cuts card blades; 9–12: child-safe scissors with the adult present.
-- **Outdoors:** pick a breezy (not stormy) day; stay in the courtyard or garden, away from roads.
-- **Magnets, heat, chemicals, water (only the closed bottle under the yoke), pressure, batteries:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** cuts the axle and blades; checks the pawl; asks "where does the wind push?"
-- **What the child does:** builds, sets angles, fans or holds the windmill, counts rings, records.
-- **Clean-up:** wind the string; keep the rings in the bucket.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — energy and its transformations, air in motion; technology — renewable energy, simple machines.
-- **NGSS (K–6 practices):** planning and carrying out investigations; analysing data; designing solutions. Content pointer: 4-PS3-4 (device that converts energy from one form to another); 4-ESS3-1 (energy from natural resources).
+## 10. Science and curriculum
+Sentences and truth table: `contract.json`, `science_statements`. The card does not say that 45 degrees is best: only three ways are tried. NGSS: 4-PS3-4, 3-5-ETS1-3. Indicazioni Nazionali: energy and its transformations, air in motion, simple machines.
 
 ## 11. Licence provenance
-- Source candidate CAND-044 (seed): "Wind Generator" kit, from the seed catalogue (`research/seeds.jsonl`, SEED-044; title only, no URL or per-activity content). Licence: commercial kit, not allowed; nothing was read beyond the title.
-- **Redesign from concept: no geometry, text or images copied.** The detent blade hub, ratchet drum, bucket, rings and bottle-top yoke are original designs; windmills are public knowledge.
+CAND-044: "Wind Generator" kit (`research/seeds.jsonl`, SEED-044; title only, no URL). Commercial kit, not an allowed licence; nothing was read beyond the title. **Redesign from concept: no geometry, text or images copied.** The parts are original designs.
+
+## 12. Needs a human
+Nobody has built this. Open: how much wind a child's fanning makes; how well thin and thick card hold in the slots; friction of the skewer (`cad/print_notes.md`).
+
+## 13. Changes from the prepared spec
+- **Bucket, six rings and ratchet are gone** (triage). The load is one card passenger. There is no ratchet, but in the model the wheel's rubbing holds the passenger up when the fanning stops in 99.9 % of homes (`model.py`, `down()`). So the card says that it may come down or stay up, and the wheel is turned back by hand, once it stands still, before every new try.
+- **A card passenger, not a paper cup:** a paper cup is not in the kit list.
+- **40 cm up, not 50:** the passenger then hangs clear of the floor under a 70 cm table and stays below the blades.
+- **The rotor grew from 150 to 276 mm and the drum shrank from 20 to 8 mm:** in the model the prepared rotor lifts its load in no home.
+- **No bottle tower.** Bottle caps differ too much, and a big wheel needs height. The stand sits at the table edge and the blades turn in front of it.
+- **The skewer stands still and the wheel turns on it:** half the rubbing, and no turning point near a face.
+- **Fixed slots, not clips with seven angles:** a blade cannot be set wrong, and nothing small can come off. Three kinds of slot for both ages.
+- **Yes or no, not a table of loads and times.** 9–12 add load cards and compare four blades with two.
+- **Story sections out.** Print: 59 g and 1.8 h planned, now 33.7 g and 1.87 h (slicer).

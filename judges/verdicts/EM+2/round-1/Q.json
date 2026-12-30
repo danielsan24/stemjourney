@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "EM+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/EM+2/cad/out/preview/stand.png, nut.png, screw.png and dist/preview/EM+2/page-1.png to page-6.png; also enlarged crops of the figures on all six pages, from the built PDF, to check small details. Judged on the page images.",
+  "Count (Q5.1): page-1.png parts picture shows stand x1, nut x1, screw x1, capsule R x1, wand x1, matching spec.md section 8 and parts.json (qty 1 each). Step chips on page-4.png: 1 x stand (step 1), 1 x wand (step 2), 1 x nut and 1 x screw (step 4). Capsule R is loaded in the page-2.png figure and named in step 4. No invented and no missing part.",
+  "stand.png against page-1.png and page-4.png steps 1 to 5: same tower with three slots and the 4 mm crack below them, same narrow foot plate, same square bottle frame with window; not mirrored, slots face away from the scale.",
+  "nut.png against page-1.png, page-2.png and page-3.png: round base, two flat feet on opposite sides, thread only in the top part; tape is drawn over both feet, as features.json tab_left and tab_right say.",
+  "screw.png (print pose, lid down) against page-1.png and page-4.png (use pose, lid up): wavy rim, one pointed pointer, thread below the rim, dashed ring on the lid. The page-2.png capsule figure rightly shows it lid down, open end up, for loading. Ribs appear in the top view.",
+  "Thread direction checked against em_plus_2.py (right-handed, PITCH 4.0): page-2.png test-fit arrow goes clockwise seen from above (down), page-4.png step 5a arrow anticlockwise (up), page-5.png step 8 arrow clockwise (down). All agree with the CAD. The pointer is over the line at turn 0 (step 7) and after one full turn (step 8), and the step 8 screw stands lower.",
+  "Order (Q5.3): bottle before wand, tare before the jack comes, screw right down (gap about 22 mm in the drawn slot) before it slides under the head, tape before the screw goes up. The geometry allows every step.",
+  "Labels (Q5.2): 3 slots, front level with the edge, at least 17 mm, tape on both feet, ring all round, pointer, line, three dots down and 4 mm wider all end at the real feature. The step 4 close-up shows the head (32 mm) inside the ring (34 mm), as in the CAD.",
+  "page-6.png cut view: magnet at the bottom of the wand's head, 3 mm lid, capsule floor up against the lid with its raised letter below, coin held at the floor; the second panel is one 4 mm turn lower. Matches the CAD pose.",
+  "Q5.5: the figures are generated from the CAD by content/EM+2/illustrations/make_figs.py, which reads sizes and the screw pose from em_plus_2.py, so proportions stay the same from step to step.",
+  "4 and not 5: small polish only, listed under non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+2/illustrations/make_figs.py step5a (page 4, step 5a): the label 'turn left: up' sits by an arrow that points to the right of the picture. The arrow is correct (anticlockwise from above, front of the rim); change the label to 'against the clock: up' so that word and arrow do not seem to disagree.",
+  "content/EM+2/illustrations/make_figs.py adult_fit (page 2, Test fit): the label 'rim on the nut' covers the back of the right-hand screw's lid and its pointer. Move that nut and screw lower or the label to the side, so that the whole rim shows.",
+  "content/EM+2/illustrations/make_figs.py adult_capsule (page 2): the 'closed lid' line ends on the side of the rim and the rim is cut by the frame. Shift the crop down a little so that the whole rim and the lid's edge show.",
+  "content/EM+2/illustrations/make_figs.py adult_slot (page 2): '3 slots' points only at the top slot, and the crack below looks like a small fourth opening. A bracket over the three real slots would settle it."
+ ],
+ "judged_hash": "160a26b422136fdac64a2b97ac1ddb99b9b0d9d41253205c5302438aa8c9ad28",
+ "pages_viewed": [
+  "dist/preview/EM+2/page-1.png",
+  "dist/preview/EM+2/page-2.png",
+  "dist/preview/EM+2/page-3.png",
+  "dist/preview/EM+2/page-4.png",
+  "dist/preview/EM+2/page-5.png",
+  "dist/preview/EM+2/page-6.png"
+ ],
+ "confidence": "high"
+}

@@ -1,0 +1,32 @@
+{
+ "judge": "Q",
+ "item": "CH+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/CH+5/cad/out/preview/tray.png (the only part preview) and dist/preview/CH+5/page-1.png, dist/preview/CH+5/page-2.png, dist/preview/CH+5/page-3.png, dist/preview/CH+5/page-4.png, dist/preview/CH+5/page-5.png, dist/preview/CH+5/page-6.png; also enlarged crops of pages 1, 3, 4, 5 and 6 taken from dist/pdf-a4/CH+5.pdf to check callout ends.",
+  "Q5.1: spec.md section 8 and parts.json have one part, tray x1. page-1.png 'What you need' says 'tray x1' and page-5.png step 4, where it is first used, has the chip '1 x tray'. No picture shows an extra printed part.",
+  "Q5.1: tray.png against page-1.png (parts picture): same rounded 160 x 71 mm outline, low rim, three separate round wells set towards the back with an empty strip round each, letters S, E, B left to right and a bar with '10' to the right of each letter. Same order and proportions, not mirrored, in the cover, page-2.png leak test, page-3.png table, page-5.png steps 4, 6 and 7 and page-6.png answer.",
+  "Q5.2: page-1.png callouts '3 wells', 'letter', '10 mm bar' and 'rim' end on the well floor, the S, the left tick of the bar and the front rim; all exist in ch_plus_5.py (cavity, stroke_text, scale_bar, RIM_T/RIM_H). page-2.png 'tray floor: dry' ends on the floor between wells E and B, 'paper: dry' on the sheet.",
+  "Q5.3: order is feasible. page-4.png: step 1 dry pots with 1/2, 1 1/2 and 1/4 spoon loads; step 2 water in S, being filled in E, none yet in B, gauge at 10; step 3 stirring. page-5.png: step 4 tilted pot with the tip in the water, gauge at 5, then well S filling while E and B are empty; step 5 rinse; step 6 all three wells filled and two adult hands on the plate; step 7 top view. The open 40 mm wells give free access to the syringe.",
+  "Scale: page-6.png answer, the bar is about a quarter of the inside width of a well, as in the CAD (10 mm against 40 mm); the cubes and needles agree with oracle.json. The cut-open well in 'Why it works' has the real 40 x 10 mm proportion.",
+  "Q5.5: make_figs.py draws the tray from ch_plus_5.py through tools/cadfig.py, so a CAD change changes the pictures; assets.svg holds no separate tray drawing that could drift.",
+  "4 and not 5: small polish only, listed in non_blocking; no step depends on it."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/CH+5/illustrations/make_figs.py adult_table (page 3, set-up picture): the 'plate' label covers nearly all of its own pointer dot. Move the label down or right, or put the dot higher on the plate rim, so that the dot and a short line show.",
+  "content/CH+5/illustrations/parts.svg (page 1): letters and bars are drawn black with a white outline, while on the real tray they are cut 0.8 mm deep in the same colour. The words 'cut into the tray' in the caption would tell a reader what to look for.",
+  "experiments/CH+5/cad/out/preview/tray.png: the top view does not show the letters and bars, and the E is hard to read in the 3/4 view. A sharper preview would help; the booklet pictures are right (checked against ch_plus_5.py)."
+ ],
+ "judged_hash": "4da3e7f8b1186dc242966f6e662b96b878edb05bb7533fb33b8ce9a762c355eb",
+ "pages_viewed": [
+  "dist/preview/CH+5/page-1.png",
+  "dist/preview/CH+5/page-2.png",
+  "dist/preview/CH+5/page-3.png",
+  "dist/preview/CH+5/page-4.png",
+  "dist/preview/CH+5/page-5.png",
+  "dist/preview/CH+5/page-6.png"
+ ],
+ "confidence": "high"
+}

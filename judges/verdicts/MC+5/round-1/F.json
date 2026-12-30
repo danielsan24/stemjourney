@@ -1,0 +1,112 @@
+{
+ "judge": "F",
+ "item": "MC+5",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+5/page-1.png, dist/preview/MC+5/page-2.png, dist/preview/MC+5/page-3.png, dist/preview/MC+5/page-4.png, dist/preview/MC+5/page-5.png, dist/preview/MC+5/page-6.png.",
+  "F1-F8, F10-F12, F16, F18: the full list on page-1.png is two PLA frames, string, scissors for the grown-up, ruler, capped marker, tape, table, optional smartphone and pencil. No flame, mains, heat, chemical, laser, mirror, culture, balloon, magnet, battery, pressure, water or food contact in any step on pages 4-6; spec.md section 9 agrees.",
+  "F9: page-2.png 'Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.' Plain PLA, no LW-PLA (print_notes.md). Peeling the first-layer lip and the test fit are in the grown-up's preparation, before the day (page-1.png).",
+  "F13: cad/check_mesh.json: one body, 118.47 x 103.4 x 83.0 mm; no loose pins, dot is a recess. Page-3.png: nothing from home is smaller than 30 mm, marker keeps its cap on, inspection before every session, stop if a frame, arm or slit cracks, broken bits in the bin straight away; frames, strings, marker and bits out of reach of children under 3. The stop line is repeated on page-4.png and page-5.png, with the grown-up handling the bits.",
+  "Breakable arm: tip 10 mm wide with 2 mm rounded upper corners (cad/mc_plus_5.py W_ARM, R_TIP); 20 MPa reached at a 27 N side push, a model estimate (cad/assembly_checks.json). 'Nobody bends over it with their face, and nobody leans or presses on the tower: an arm can snap and leave a sharp edge' stands on pages 3, 4 and 5, with a wrong/right picture on page-3.png.",
+  "F14: page-2.png 'You cut the string. Put the scissors away before the child joins.' No cutting in steps 1-9 or in the 9-12 extension; a grown-up clears plastic out of a slit (page-5.png).",
+  "F15: nothing spins or is launched. The top (about 15 g) tips from 11 cm; step 9 on page-5.png and the marker test on page-6.png say hands and faces away before the grown-up lets go. The base is taped down (step 2).",
+  "String: four 30 cm pieces; 'never round a neck, a wrist or a finger' on pages 3, 4 and 5; strangling risk for under-3s named on page 3 ('get caught in string').",
+  "F17: pages 2-3 name the hazards that apply (printing, scissors, string, snapping arm, broken bits), 'You do' and 'The child does', stay for the whole session, children under 3, stop conditions, clean-up and disposal.",
+  "F19: BOM is in the booklet and spec.md section 8; experiments/MC+5/bom.md does not exist and is only required when it exists. Strengths are labelled as estimates and no print is claimed."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+5/story.md, 'Try it', step 7 (page 5): the first release can also tip the top if a string is loose. Add 'Faces away from the tower' before 'The grown-up slowly lets go'.",
+  "content/MC+5/story.md, 'Grown-up check: with the child', 'Keep it safe' (page 3): the tipping top is only named at the steps. Add 'The top tips over in the test: hands and faces away before you let go.'",
+  "content/MC+5/story.md, 'Clean-up' (page 3): add the marker to the things stored out of reach of children under 3, as page 6 does."
+ ],
+ "judged_hash": "b5be666a7e541300254a81b30021b40b67a87ad25bd01931f0521c17d110cb87",
+ "pages_viewed": [
+  "dist/preview/MC+5/page-1.png",
+  "dist/preview/MC+5/page-2.png",
+  "dist/preview/MC+5/page-3.png",
+  "dist/preview/MC+5/page-4.png",
+  "dist/preview/MC+5/page-5.png",
+  "dist/preview/MC+5/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

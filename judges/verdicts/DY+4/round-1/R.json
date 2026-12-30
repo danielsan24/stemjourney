@@ -1,0 +1,32 @@
+{
+ "judge": "R",
+ "item": "DY+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/DY+4/page-1.png, dist/preview/DY+4/page-2.png, dist/preview/DY+4/page-3.png, dist/preview/DY+4/page-4.png, dist/preview/DY+4/page-5.png, dist/preview/DY+4/page-6.png; also viewed desaturated copies of all six pages (kept outside the repository).",
+  "R5.1 met: tools/check_pdf.py on dist/pdf-a4/DY+4.pdf reports min_text_pt 11.0 and no small text; templates/booklet-card.css sets body 11.5 pt, boxes 11 to 11.5 pt; templates/booklet-a4.css margins are 14 to 16 mm. Only the page number is 9 pt.",
+  "R5.2 met: in the greyscale copies every part keeps its written label (page-1, page-2, page-4). The part chips on page-4 carry names as well as colour squares. The target slots on page-5 have a white-cased outline that stays visible, an arrow and the slot name in bold. Page-6 doubles red/green with cross/tick shapes and labels, and force and wind arrows with thickness and words.",
+  "R5.3 met: ragged-right sans-serif, line height 1.4, no italic or all-caps paragraph, no text over busy pictures, dark text on pale boxes (pages 1 to 6).",
+  "R5.4 met: the grown-up cuts card and skewer, tapes the stand and seats the wheel (page-2, page-3, page-4 steps 1 and 4). Taping in step 2 has 'Tricky? Hold it still, and the grown-up tapes' (page-4). Pushing blades has 'Blades are tricky? Point to the slot. The grown-up pushes', fanning has 'Stand or sit', 'Arm tired? Rest' and 'Add a second person' (page-5).",
+  "R5.5 met: indoor activity at an ordinary table, household items and no top-up (page-1; spec section 8); outdoors is only an option (page-3). Coloured pencils are Nice to have.",
+  "R5.6: a card has no characters, so the cast does not apply. The text says 'grown-up' and 'child' and assumes no family form; fanning can be done seated (page-5 step 6).",
+  "Plain English: short, literal sentences without back-references; one figurative verb, 'The fork looks into the room' (page-4 step 1).",
+  "Score 4, not 5: the small polish items in non_blocking remain."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+4/story.md, 'Build it', first bullet under the steps (page 4): the motor-help line names no step or object. Change 'Tricky? Hold it still, and the grown-up tapes.' to 'Taping is tricky (step 2)? Hold the string still, and the grown-up tapes.'",
+  "content/DY+4/story.md, 'Build it', step 1 (page 4): change 'The fork looks into the room.' to 'The fork points into the room.' for non-native readers."
+ ],
+ "judged_hash": "d1e33bb2f0f9642bef69bb38bcc1ca2201b9b350c0cd30091a551f3c8631f175",
+ "pages_viewed": [
+  "dist/preview/DY+4/page-1.png",
+  "dist/preview/DY+4/page-2.png",
+  "dist/preview/DY+4/page-3.png",
+  "dist/preview/DY+4/page-4.png",
+  "dist/preview/DY+4/page-5.png",
+  "dist/preview/DY+4/page-6.png"
+ ],
+ "confidence": "high"
+}

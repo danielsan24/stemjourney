@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "OP+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images viewed: experiments/OP+4/cad/out/preview/arrow_plate.png, experiments/OP+4/cad/out/preview/cradle.png, experiments/OP+4/cad/out/preview/phone_stand.png, experiments/OP+4/cad/out/preview/stripe_plate.png; dist/preview/OP+4/page-1.png, dist/preview/OP+4/page-2.png, dist/preview/OP+4/page-3.png, dist/preview/OP+4/page-4.png, dist/preview/OP+4/page-5.png, dist/preview/OP+4/page-6.png; plus enlarged crops of the figures from dist/pdf-a4/OP+4.pdf to read small details.",
+  "Q5.1, page-1.png 'What you need' against the four renders: arrow plate x1 (arrow cut through, rounded corners), phone stand x1 (two posts, three windows, two feet, two lips, V notch), cradle x1 (two walls, wings, two V notches, fork with ears), stripe plate x1 (9 bars, 2 cross bars, frame). Counts match spec section 8 and parts.json. Lid 1, tube and viewer are shown apart as 'from station 13'. The station 13 renders are not among this judge's inputs, so these three were checked against spec section 4 and for consistency between figures only.",
+  "page-4.png steps 1-3: lid 1 below the tube, paper, stripe plate, viewer from above; the folded paper edge shows under the sleeve. The order agrees with print_notes.md 'Assembly geometry' 1, and nothing is inserted after its way is blocked.",
+  "page-4.png step 4 against cradle.png: fork at the table edge, walls and wings towards the marks, lid 1 in front, camera lowered from above, bars upright in the close-up: correct, not mirrored.",
+  "page-4.png step 5: the slot comes down over the tube between lid 1 (gold, in front) and the cradle; the close-up shows a leg taped to the wing. Matches op_plus_4.py shield().",
+  "page-4.png step 6 and page-3.png against phone_stand.png and arrow_plate.png: feet and lips towards the camera, plate in front of the phone, both leaning back on the posts with the gussets behind. The close-up puts the front edge with its V notch on the 20 cm mark. Arrow tip to the child's right, as plate_in_use().",
+  "page-2.png: shield 20 x 15 cm with slot 5.2 x 6.6 cm and the 20/40/60 cm marks from the cradle's front edge match SHIELD_* and features.json; back edge at the table edge, both wings taped.",
+  "page-5.png step 9: stand on the 40 cm mark, close-up hand on the base, not the phone. page-6.png answer: 9 bars, 2 cross bars, arrow turned round and about 5.9, 3 and 2 bar spacings long, in agreement with the spec table.",
+  "page-5.png step 7: positions and side silhouettes are right, but the pointer of the label 'shield' runs down over the top third of the edge-on shield and hides it, so the 15 cm card reads as about 10 cm high. The shield is already in place from step 5 and is drawn at full height on pages 1, 2 and 5 (step 9), so no action goes wrong: polish, hence 4 and not 5.",
+  "Q5.5: the figures are generated from the CAD solids (content/OP+4/illustrations/make_figs.py uses op_plus_4.py poses and dimensions), so proportions follow the CAD; design/style/assets.svg holds no drawing of these parts."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/OP+4/illustrations/make_figs.py step7 (step-7.svg, page 5): bring the 'shield' pointer in from the side, or end it at the shield's top edge, so that the full 15 cm height of the shield is visible.",
+  "content/OP+4/illustrations/make_figs.py steps 2 and 3 (page 4): in the small slanted view the stripe plate closes up to a nearly solid black square; use thinner outlines or a lighter fill so that its gaps show. The close-up in step 2 already shows them.",
+  "content/OP+4/illustrations/make_figs.py parts (parts.svg, page 1): the slanted view flattens the arrow plate to about 2.9 : 1 (real 2.1 : 1) and the square stripe plate to about 1.4 : 1; a steeper view would show their true shape."
+ ],
+ "judged_hash": "ca0e536de48b60d35f35b0064c6151338fa8aa2dead74e3662abf75536a88b27",
+ "pages_viewed": [
+  "dist/preview/OP+4/page-1.png",
+  "dist/preview/OP+4/page-2.png",
+  "dist/preview/OP+4/page-3.png",
+  "dist/preview/OP+4/page-4.png",
+  "dist/preview/OP+4/page-5.png",
+  "dist/preview/OP+4/page-6.png"
+ ],
+ "confidence": "high"
+}

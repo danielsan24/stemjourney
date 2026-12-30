@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "MS+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MS+5/cad/out/preview/gauge.png, experiments/MS+5/cad/out/preview/weight.png, and dist/preview/MS+5/page-1.png, dist/preview/MS+5/page-2.png, dist/preview/MS+5/page-3.png, dist/preview/MS+5/page-4.png, dist/preview/MS+5/page-5.png, dist/preview/MS+5/page-6.png; also 220-300 dpi crops of the figures on pages 1, 2, 3, 4, 5 and 6 cut from dist/pdf-a4/MS+5.pdf. Judged at page size; crops used only to confirm details.",
+  "Counts: spec section 8 and parts.json give gauge x1 and weight x1; page-1.png shows and labels exactly these two and says 'gauge x1, weight x1'. No extra printed part anywhere.",
+  "gauge.png against page-1.png 'What you need': same quarter-circle outline, rounded grip, two window blocks, raised stub with the small hole, two triangular cut-outs, notch at 45, numbers 0-75 and long 45 line. The round close-up shows the diamond opening, as cut by post() in ms_plus_5.py.",
+  "weight.png against page-1.png and the page-2.png inset 'hole in the neck': same cylinder, 45 degree shoulder, rounded neck and drop-shaped cross hole; the string goes through the hole and is knotted above the neck.",
+  "page-2.png, Hang the weight: string leaves the stub on the marked side, knot on the plain back at the hole beside the front window, seen correctly mirrored from behind; weight top one finger below the scale edge (CAD: 122 - 105 = 17 mm).",
+  "page-3.png, Where you stand: from above, both window blocks project to the child's right, towards the grown-up: matches the marked face in the CAD use frame.",
+  "page-1.png hero, page-4.png steps 2 and 5, page-5.png step 7, page-6.png answer: target right, eye behind the back window, string vertical. Readings fit the scene: about 23 in the hero and behind tape C, 0 at the eye mark, 45 at the tree and tape B. Not mirrored in any figure; hand always on the grip, clear of the string.",
+  "page-4.png step 2 'you see': plate on the child's left, front window inside the back window, eye mark in the middle: consistent with SIGHT_Y, SIGHT_Z and the window sizes. Tapes A, B, C stand at half, one and two strings from the wall in steps 3 to 5 and on page 6.",
+  "Callouts (grip, front window, back window, small hole, string, weight, gauge, long 45 line, string now, high tape, eye mark) all end on the named feature.",
+  "Order is feasible: weight tied on before the session (page 2), zero check, tapes, guess, approach, then tree. One action and its result per panel.",
+  "Q5.5: design/style/assets.svg has no MS+5 symbol; the figures are drawn by make_figs.py directly from the CAD parts, so a CAD change carries over when they are regenerated.",
+  "All 5-anchor criteria are met; 4 because of the small polish items below, which do not affect a step."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MS+5/illustrations/adult-hang.svg (page 2, 'back: knots'): one smooth bead is drawn while step 1 says 'knots on top of each other'; draw two or three stacked knots.",
+  "content/MS+5/illustrations/step-8.svg (page 5): the ruler ends just past 25 cm, but the card asks for a 30 cm ruler; draw a break or cut-off edge at the right end, or extend it to 30.",
+  "content/MS+5/illustrations/step-7.svg (page 5): the callout dot covers the pencil's tip, so it looks like a plain bar; end the leader on the middle of the pencil."
+ ],
+ "judged_hash": "1827fc683348bb276d7f093d61817594f79f3bf002d9bbd1ca265d83ba32a2c4",
+ "pages_viewed": [
+  "dist/preview/MS+5/page-1.png",
+  "dist/preview/MS+5/page-2.png",
+  "dist/preview/MS+5/page-3.png",
+  "dist/preview/MS+5/page-4.png",
+  "dist/preview/MS+5/page-5.png",
+  "dist/preview/MS+5/page-6.png"
+ ],
+ "confidence": "high"
+}

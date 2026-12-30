@@ -30,7 +30,7 @@ def held(e):
     return status(e) == "held"
 def held_reason(e):
     try:
-        return json.load(open(os.path.join(ROOT, "experiments", e, "status.json"))).get("held_reason", "held")
+        return json.load(open(os.path.join(ROOT, "experiments", e, "status.json"))).get("held_reason") or json.load(open(os.path.join(ROOT, "experiments", e, "status.json"))).get("held_note", "held")
     except Exception:
         return "held"
 import re, yaml
@@ -44,7 +44,7 @@ def front(e):
 def minutes(e):
     sm = front(e).get("session_minutes")
     if isinstance(sm, dict):
-        return " / ".join(f"{k}: {v}" for k, v in sm.items())
+        return " / ".join(f"{k}: {v}" for k, v in sm.items() if v is not None)     # a card for one band says null for the other
     return str(sm or "")
 # Topic codes (Task C, 2026-11-26; design/TOPIC_CODES.md): since 2026-11-26 the code is the id. Every experiment in
 # experiments/selection.json must be a well-formed code listed in design/topic_codes.yaml, of the right form for its
@@ -104,7 +104,9 @@ def _release():
         return None, None
 ASSET_NAMES, ASSET_URL = _release()
 def links(e):
-    second = "premise" if os.path.exists(os.path.join(ROOT, "content", e, "premise.md")) else "card"      # a card has no premise
+    # a built card (Optional episode with a story.md) is linked itself: its premise.md, where one is left, is the old story
+    card = "+" in e and os.path.exists(os.path.join(ROOT, "content", e, "story.md"))
+    second = "card" if card or not os.path.exists(os.path.join(ROOT, "content", e, "premise.md")) else "premise"
     l = [f"[spec](../experiments/{e}/spec.md)", f"[{second}](../content/{e}/{'premise' if second == 'premise' else 'story'}.md)"]
     if ASSET_NAMES is not None:
         if f"{e}-booklet-en.pdf" in ASSET_NAMES:
@@ -156,9 +158,10 @@ o += ["", "## Optional side-quests (by band and difficulty)", "", "| code | bran
 # tie-break in journey order (branch station, then the number in the code); was: the id string (id rename, 2026-11-26)
 for x in sorted(S["optional"], key=lambda x: (x["bands"] != ["6-8", "9-12"], x["difficulty"], IDS.journey_key(x["exp"]))):
     o.append(f"| {x['exp']} | {x['branches_from']} | {x['title'][:70]}{(' — *' + OVER_CAP_LABEL + '*') if x['exp'] in OVER else ''} | {', '.join(x['bands'])} | {x['difficulty']} | {minutes(x['exp'])} | {topup(x['exp'])} | {status(x['exp'])} | {links(x['exp'])} |")
+heldrows += [x for x in S["optional"] if held(x["exp"])]
 o += ["", "## HELD: not shipped", "", "| code | title | why | open fixes |", "|---|---|---|---|"]
 for x in heldrows:
-    o.append(f"| {x['exp']} | {x['title']} | {held_reason(x['exp'])} | see `judges/logs/{x['exp']}/judge_log.md` and `release/GAPS.md` |")
+    o.append(f"| {x['exp']} | {x['title']} | {held_reason(x['exp'])} | {'' if '+' in x['exp'] else 'see `judges/logs/' + x['exp'] + '/judge_log.md` and '}`release/GAPS.md` |")
 if not heldrows:
     o.append("| — | none | | |")
 os.makedirs(os.path.join(ROOT, "release"), exist_ok=True)

@@ -1,0 +1,68 @@
+{
+ "judge": "L",
+ "item": "MA+3",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "dist/pdf-a4/MA+3.pdf: all six pages rendered and viewed as images (pages 1 to 6). Vector figures only, no embedded raster image, no logo, no brand look, no character.",
+  "L1, L2, L11: nothing is adapted from CAND-308. experiments/MA+3/spec.md section 11 gives its title and URL, says its licence is not stated and treats it as not allowed. The page is traceable in research/url_ledger.csv line 425 (200, read). I fetched the page's text on 2026-12-30: it states no licence. The A1 mini figures (numbers only) in cad/check_mesh.json have a source URL and a NOTICE.md row.",
+  "L3, L7: the card's two boards with tapered pins and a cling-film top come from the project's own code; the wording is instructional and original; no quotation. Three-way meeting of soap films at 120 degrees is a general scientific fact. Limit: the source page's eight pictures and linked PDF were not viewed, so 'no copying' rests on the declared provenance, the parametric source and the generated figures, not on a side-by-side comparison.",
+  "L4: a search of experiments/MA+3 and content/MA+3 (md, py, json, svg) finds no reference to quarantine.",
+  "L5, L6: the only product name on the card is 'A1 mini' in the Print box, page 2. Bambu Lab, Prusa and Creality occur in cad/print_notes.md 'Printer compatibility' and the print pack's HOW_TO_PRINT.md as factual mentions. None in the title, figures or file names; no endorsement implied.",
+  "L8: design/STORY_BIBLE.md sections 8, 8.1 and 8.2 have the table, all rows DISTINCT, with dated provenance. The card shows no cast.",
+  "L9: experiments/MA+3/cad/ma_plus_3.py is editable build123d source with named parameters and builds all four parts; it and cad/print_notes.md 'Licence' state original design, Apache-2.0. Viewed on pages 1, 2 and 6: the parts drawn match that source.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md exists; its repository-run part was not audited here. The PDF embeds Avenir Next, Arial and Menlo subsets, which NOTICE.md 'Open point: fonts' already discloses as unresolved, project-wide."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "NOTICE.md 'Open point: fonts' is project-wide and still open: the card's PDF also embeds Avenir Next, Arial and Menlo subsets. Not specific to MA+3."
+ ],
+ "judged_hash": "18acf6837e32138c09eaa049fa4ac08b4e436470b8eaa956c9c3d4c6a179a949",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

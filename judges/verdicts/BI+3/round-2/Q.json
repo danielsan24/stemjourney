@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "BI+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed all three part previews (experiments/BI+3/cad/out/preview/base.png, wall.png, lid.png) and all six page images (dist/preview/BI+3/page-1.png to page-6.png); re-checked the figures of pages 1, 2, 4, 5 and 6 in crops rendered from dist/pdf-a4/BI+3.pdf.",
+  "Q5.1, count: spec.md section 8, parts.json and page-1.png all give base x1, wall x1, lid x1. Chips introduce each part once: base in step 1, wall in step 3 (page-4.png), lid in step 7 (page-5.png). No invented or missing printed part.",
+  "Q5.1, base.png against page-1.png (parts strip) and page-4.png steps 1-2: same rounded tray, low rim open at both ends, two hand tabs with A left and B right, one thin rib in the middle. Not mirrored in any figure.",
+  "Q5.1, wall.png against page-1.png and page-4.png step 3: same open ring, low bevelled middle bar, inner foot, notch under the bar, 7 air slots per room on each long side and 5 on each end.",
+  "Q5.1, lid.png (printed lip up) against page-1.png, page-2.png and page-5.png steps 7-10: the lid is correctly turned over in use, flat top up and lip down; the printing orientation is not confused with use.",
+  "Q5.2: leaders on page-1.png (lid, base, wall, middle bar, room A, room B, rib, air slots) and page-2.png (lid, wall, rim, rib) end on the named features, which exist in features.json. The step 3 close-up on page-4.png shows the CAD section correctly: foot standing on the paper edge, gap to the rim, rim outside the wall.",
+  "Q5.3: base, papers, wall, woodlice over the bar, lid is the only order the geometry needs and is the order drawn on page-4.png and page-5.png; removal is lid, then wall straight up (step 10), leaving the open ends as the way out. Nothing is trapped or blocked.",
+  "Q5.3, polish: page-5.png steps 7 and 8 show both rooms, where visible below the lid, without any woodlouse, although step 6 has just tipped them in. The parts and the action are right, so the step can be done from the picture.",
+  "Page-6.png (answer, second run): top views match the CAD; the damp paper is in A, then in B, as the text says. Page-3.png has only the time bar and shows no part.",
+  "Q5.5: design/style/assets.svg holds no BI+3 drawing; make_figs.py draws the pod figures directly from bi_plus_3.py, so a CAD change carries into the pictures."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/BI+3/illustrations/make_figs.py, step7() (page 5, step 7): draw a few woodlice, the same number in each room, in the visible front of the rooms, so the picture shows the state after step 6. In step 8 the question marks may stay, as they hide the answer.",
+  "content/BI+3/illustrations/make_figs.py, step5() (page 5, step 5): the card's top corner is under the hand and its bottom corner is cut by the frame, so the rectangle reads as a many-sided shape. Show at least three corners.",
+  "content/BI+3/illustrations/make_figs.py, step1() and step9() (pages 4 and 5): fingers partly cover the letter B (and touch A in step 9). Move the hands to the outer edge of the tabs so both letters are clear."
+ ],
+ "judged_hash": "b7a93280342c554f9fd1660e65d9e7482e303503a248a68feaf00bae33b19a75",
+ "pages_viewed": [
+  "dist/preview/BI+3/page-1.png",
+  "dist/preview/BI+3/page-2.png",
+  "dist/preview/BI+3/page-3.png",
+  "dist/preview/BI+3/page-4.png",
+  "dist/preview/BI+3/page-5.png",
+  "dist/preview/BI+3/page-6.png"
+ ],
+ "confidence": "high"
+}

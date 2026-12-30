@@ -1,0 +1,114 @@
+{
+ "judge": "F",
+ "item": "AC+2",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Viewed as images: dist/preview/AC+2/page-1.png to page-6.png. bom.md does not exist; the page 1 What-you-need list and spec sections 5 and 8 were used.",
+  "F16 FAIL: page-3.png 'Clean-up (3 min)' has the grown-up wash both whistles in lukewarm water with dish soap. Spills are controlled ('wipes up drips at once', 'Spilt water on the floor? Wipe it up at once') and the grown-up does the washing, but no line says where it happens (sink or bowl) and none says the water container is emptied after use. F16 requires the emptying line wherever water is used; GUIDANCE 7.3 'Spills' requires the place. The water is a small adult-only clean-up, not part of the experiment, so the hazard is low; the binary item is still not met as written.",
+  "F1-F3, F5-F8, F10, F11: no flame, mains, heat beyond lukewarm water, laser, mirror, culture, balloon, magnet or battery in story.md, spec.md, print_notes.md or on pages 1-6. The phone is the only device. Printing is separate grown-up work done before the day (page 2).",
+  "F4: only 1 drop of dish soap in lukewarm water, for the grown-up's washing (pages 1 and 3); no mixing, nothing eaten or drunk.",
+  "F9: page 2 'Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.' PLA only, no LW-PLA; cleaning of the prints is grown-up work before the day.",
+  "F12: the whistle is open at its window (4.4 / 3.3 mm, assembly_checks.json); breath flows through, nothing is sealed or stored. Page 4 keeps fingers off the window.",
+  "F13: two printed parts, 150.4 and 119.8 mm long, one body each (parts.json, check_mesh.json). Page 3 covers fragments from the edge and the rim: check before every session, bin the small piece, stop condition, under-3s line, no beads or beans.",
+  "F14: no cutting ('Never cut the straw'); the paper clip is grown-up only and put away before the child comes (pages 1 and 2). F15: nothing spins or is launched.",
+  "F17: hazards (noise, breath, straw in the mouth, broken bits), You do / The child does, Stop if, younger children, clean-up and disposal are all on page 3; the reading lines and stop line are repeated in full on pages 4, 5 and 6. Noise is limited by design (limiter, 20 cm straw) and by gentle short puffs, 1 m distance and never near an ear; dB figures are labelled model estimates.",
+  "F18: only the child's own straw goes into the mouth, never the whistle (pages 3 to 6); blow out only, never suck; no printed part holds food or drink."
+ ],
+ "blocking_fixes": [
+  "content/AC+2/story.md, page 3 (Grown-up check: on the day), 'Clean-up (3 min)': say where the washing happens and that the water is emptied. Change 'The grown-up washes both whistles in lukewarm water with a drop of dish soap, rinses them, shakes the water out and wipes up drips at once.' to 'The grown-up washes both whistles at the sink, in lukewarm water with a drop of dish soap, rinses them, shakes the water out, empties the sink or bowl straight away and wipes up drips at once.' Keep every other sentence; make the same change in the clean-up line of experiments/AC+2/spec.md section 6 and in any matching required line of contract.json."
+ ],
+ "non_blocking": [
+  "Page 5, step 5 and step 7: say that the same end of the straw always goes into the whistle, so the end that was in the print never goes into the mouth.",
+  "Page 5, 'One whistle stays silent?': add 'Straw out of the mouth first' and that the grown-up puts the paper clip away again afterwards.",
+  "Page 3, clean-up: 'Spilt water on the floor? Wipe it up at once' could name the reason: a wet floor is slippery."
+ ],
+ "judged_hash": "be0235a98b03f87ed6466077ff2321319dd2b144b8306191a5d30d5dadfb65e9",
+ "pages_viewed": [
+  "dist/preview/AC+2/page-1.png",
+  "dist/preview/AC+2/page-2.png",
+  "dist/preview/AC+2/page-3.png",
+  "dist/preview/AC+2/page-4.png",
+  "dist/preview/AC+2/page-5.png",
+  "dist/preview/AC+2/page-6.png"
+ ],
+ "confidence": "med",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "PASS"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "FAIL"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

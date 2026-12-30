@@ -1,0 +1,25 @@
+{
+ "judge": "K",
+ "item": "AC+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/AC+2/cad/out/preview/whistle_big.png and whistle_small.png; dist/preview/AC+2/page-1.png to page-6.png (the page images built from dist/pdf-a4/AC+2.pdf). The PDF text was also extracted and read.",
+  "K5.1 met: the effect is one clear comparison by ear (steps 5-7, p5: 'Which one plays the higher note?') and the result is stated on p6 ('The small whistle sang higher'). Success for the first whistle is a clear, steady note (p2 'Try it once'; p4 step 3 and 'No clear note yet?').",
+  "expected.md: ratio 1.335 (p05-p95 1.333-1.339), about 5 semitones against an assumed 1-semitone ear noise, so well above the noise. It works in 93 % of simulated homes and sounds on the first puff in 82 %. These are model estimates on mostly assumed inputs; spec section 11 and print_notes.md say nobody has blown a printed one.",
+  "First-try tolerance: the limiter gives a modelled breath window of about 0.6 to 6 kPa, nearly the same for both whistles, so 'blow gently, a little harder, softer' (p4 step 3) is enough guidance and needs no rehearsal.",
+  "K5.2 met: the straw hole is a taper (cad/ac_plus_2.py SOCK_D0 9.4, SOCK_D1 4.5, SOCK_L 28) that wedges every straw from 5 to 8 mm; at -0.15/+0.15 mm an 8 mm straw still goes in 7.1/8.9 mm. Adjustment: push depth, and one turn of tape (p2, p4). The slot has no adjustment; the model covers -0.15 to +0.20 mm, and the edge stays in the jet with slot and edge each 0.15 mm off.",
+  "Recoveries with a symptom the child can notice: only air, squeak or jump, loose or leaking straw, weak note after puffs (p4); stuck straw, one whistle silent (p5); notes alike, number keeps changing (p6). The grown-up clears strings, tests the fit and blows both whistles the day before (p2), so a dead print is found before the child starts.",
+  "K5.3 met: 25 min session, 2 min set-up, 3 min clean-up and a 10 min grown-up trial the day before (p1-p3); under the 60 min cap for 9-12. About 1.1 h of printing on one plate.",
+  "Conditions that would make it fail: a blob or string in the 0.83 mm slot of the small whistle, a rough edge, or the big whistle blown so hard that its note jumps up. The first two are caught by the p2 trial, the third by the p4 squeak row."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/AC+2/story.md, page 5, 'One whistle stays silent?': begin with the quick remedies ('Blow a little harder, push the straw in deeper.') before the string check and the reprint. They are now only on page 4, under the big whistle.",
+  "content/AC+2/story.md, page 6, 'Both notes sound alike?': name the likely cause and cover the reversed result, e.g. 'Both notes sound alike, or the big one sounds higher? The big whistle may be squeaking: blow it softer until its low note comes back, then blow big, small, big, small.' Today the row only repeats step 7.",
+  "content/AC+2/story.md, page 2, 'Try it once', 'Still silent? Print that whistle again': add what to look at first (a blob or string in the slot or on the edge), because a reprint with the same stringing filament can fail in the same way.",
+  "content/AC+2/story.md, page 6, go further: add a row for a number far too high, e.g. 'Far above 780 Hz on the big whistle? Blow softer.' The expected range is only on page 2."
+ ],
+ "judged_hash": "be0235a98b03f87ed6466077ff2321319dd2b144b8306191a5d30d5dadfb65e9",
+ "confidence": "med"
+}

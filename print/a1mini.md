@@ -120,7 +120,7 @@ Read from every `experiments/<id>/spec.md` (every Core id after batch 1 and ever
 |---|---|---|---|
 | AC-3 | ~~cleat strips ×2, 230 × 14 × 3 mm~~ → **cleat strips ×4, 115 × 14 × 3 mm** (redesigned 2026-11-26: two half-strips per skewer, tongue and notch, cleat spacing kept) | **native fit (planned)** | closed 2026-11-26 (HUMAN_DIRECTIVES 18): every part ≤ 170 mm natively, so no separate version is needed; was "scaled ×0.782" (Q-020, superseded) |
 | BI-3 | ~~bottle tray with tube clips, 230 × 80 × 20 mm~~ → **three linked tray sections, 78 × 80 × 20 mm each** (redesigned 2026-11-26: one socket, label and tube clip per section, tongue and notch, socket spacing kept) | **native fit (planned)** | closed 2026-11-26 (HUMAN_DIRECTIVES 18): every part ≤ 170 mm natively; was "scaled ×0.782" (Q-020, superseded) |
-| AC-1, AC-3 (side stands 170 × 100), MC+2 (as built: bar 163.4 × 25.8, board 130 × 114), FL+2 (gantry sides 170 × 115), MA+2 (board 170 × 160 before its shrink pass) | parts at the 170 mm envelope limit | fits, 5 mm per side; a 5 mm brim would leave −0.1 mm | print without a brim; if a brim were needed, the part would be redesigned to fit natively or the episode would need a separate version with every fit kept (HUMAN_DIRECTIVES 18), never a scaled one |
+| AC-1, AC-3 (side stands 170 × 100), MC+2 (as built: bar 163.4 × 25.8, board 130 × 114), FL+2 (as built: frame 140 × 115), MA+2 (as built: long arm 149 × 16) | parts at the 170 mm envelope limit | fits, 5 mm per side; a 5 mm brim would leave −0.1 mm | print without a brim; if a brim were needed, the part would be redesigned to fit natively or the episode would need a separate version with every fit kept (HUMAN_DIRECTIVES 18), never a scaled one |
 | DY-5 | wing panels 165 × 80 mm (LW-PLA) | fits, 7.5 mm per side; a 5 mm brim leaves 2.4 mm | fits even with a brim |
 | all prepared specs | plate counts in §7 were planned for a 220 × 200 mm plate | may need one more plate (+0.15 h) | recomputed by `cad_check.py` when the CAD exists |
 
@@ -190,7 +190,9 @@ Why: an A1 mini version keeps every such fit at its native value (HUMAN_DIRECTIV
 
 The rows of MS+3, FL+3 and AC+5 describe the prepared specs. Their activity cards (2026-12-23) were redesigned: see each `experiments/<id>/spec.md`. All three fit the 180 mm bed.
 
-Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still names MC-1's old 4.5 mm crank holes (MC-1 now has 6.3 mm); MC+1 §4 still mentions a paper flag on the MC-1 15-tooth gear, which MC-1 no longer uses; MS-1's row lists the week-1 fit coupon (a separate print); FL-3's divers are listed because their 18 mm width must pass a bottle neck of about 21 mm.
+The rows of the 37 activity cards built on 2026-12-29 and 2026-12-30 (listed in `experiments/OPTIONAL_TRIAGE.md`, "Built") were replaced on 2026-12-30 with the final design of each card (its `spec.md`, `cad/print_notes.md` and `cad/parts.json`). All 37 fit the 180 mm bed. The counts in the result above are those of the survey of 2026-11-26.
+
+Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still names MC-1's old 4.5 mm crank holes (MC-1 now has 6.3 mm); MC+1 §4 still mentions a paper flag on the MC-1 15-tooth gear, which MC-1 no longer uses (settled 2026-12-30: the built MC+1 uses no part of MC-1); MS-1's row lists the week-1 fit coupon (a separate print); FL-3's divers are listed because their 18 mm width must pass a bottle neck of about 21 mm.
 
 | experiment | printed feature | bought object | size named in the spec |
 |---|---|---|---|
@@ -318,71 +320,51 @@ Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still 
 | PL-2 | Gnomon collar, split bore | wooden skewer (150 mm) | split bore for 2.5–4 mm skewers + tape shim |
 | MS+1 | Stand: 100° scale arc with raised edge to tape a paper strip on | paper strip, tape | not stated |
 | MS+1 | Pan with bail (reused from MS-1): holds the mystery objects | letter/envelope, pencil, cork, teaspoon, folded sock | objects ≥ 30 mm |
-| MS+2 | Overflow can, U-channel spout whose lip sits above the catch cup | catch cup cut from a plastic bottle base | spout at 54 mm, 20 mm long, 30° slope, lip ≈ 44 mm up; catch cup 30 mm |
-| MS+2 | Overflow can, top rim the string-and-pencil hanger rests across | pencil and string 30 cm | Ø 56 × 62 can (no hanger fit stated) |
-| MS+2 | Sample basket, round drain holes (sized so a coin or washer cannot slip out) | steel washers (M10), 1- or 2-cent coins, marbles | Ø 4 mm |
-| MS+2 | Sample basket, cup holding the samples fully under water | washers ×10, coins ×10, marbles ×5 | Ø 40 × 36 cup (36 mm "enough for two layers of marbles") |
-| MS+2 | Sample basket, string loop on top | string 30 cm | not stated |
-| MS+2 | Sample basket, snap-on lid with tape-shim flat | tape | not stated |
+| MS+2 | Can, inside: the stone, then the bundle of spoons, go in under the notch | smooth stone; 3 steel spoons; string | 48 mm across for a stone up to 42 mm wide; 151.7 mm deep under the notch for spoons up to 140 mm long |
+| MS+2 | Can, spout with drip nose over a pot | yoghurt pot | pots 60–100 mm across, at most 120 mm tall |
 | MS+3 | Backboard: door-handle hook at the top | door handle (or cupboard knob) | hook bar 40 × 12 × 4 |
 | MS+3 | Backboard: band peg | rubber band | not stated (band about 2 mm wide, 60–80 mm long) |
 | MS+3 | Backboard: paper-strip slot (slides to re-zero) | paper scale strip | not stated |
 | MS+3 | Pointer carrier: band hook on top | rubber band | not stated (band about 2 mm wide, 60–80 mm long) |
 | MS+3 | Pointer carrier: V-notch bar underneath for the pot's string bail | string bail of a yoghurt pot (20 cm string) | 6 mm V-notch bar |
-| MS+4 | Fork, handle socket | rolled card tube (handle) | Ø 26 (Ø 30 / 26.4 bore × 40) |
-| MS+5 | Straw clips ×2: straw bore that holds the sight straw | drinking straw | S/M/L straw bore from the Week 1 straw ladder (one ladder step apart); straw 5–8 mm by brand; tape shim |
-| MS+5 | Quadrant: corner pivot hole for the bob string | string (25 cm) | not stated |
-| MS+5 | Quadrant: string-lock notch | string | not stated |
-| MS+5 | Plumb bob: string hole | string | not stated |
-| MC+1 | Tower, smooth saddle the string runs over | string 60 cm | rounded R 8 (saddle 50 × 14 × 10) |
-| MC+1 | Drum, string anchor hole | string | not stated |
-| MC+1 | Drum, string drum | string | Ø 20 drum (string radius 10 mm) |
-| MC+1 | Foot, back pad for a counterweight | 0.5 l water bottle | not stated |
-| MC+1 | Stretch-meter clip, hook for the rubber band | rubber band | not stated |
+| MS+4 | Fork, spigot for the handle | thin card (160–220 g/m²) rolled into a tube and taped | spigot 20 × 14 mm; the card is rolled tight round it, so any tube fits |
+| MS+5 | Gauge, string's hole | string 1–2 mm | 2.6 mm; more knots on top of each other if the string is thin |
+| MS+5 | Weight, hole in its neck | string 1–2 mm | 4.0 mm; the string is tied round the plastic above the hole |
+| MC+1 | Winder, string hole in the drum | string 1.0–1.5 mm | 2.4 mm; drum 24 mm across |
+| MC+1 | Base, groove in the nose the string runs through | string 1.0–1.5 mm | 3.0 mm |
+| MC+1 | Base, plate taped down at the table's edge | table with a straight edge, tape | no fit; only the nose sticks out |
 | MC+2 | none | – | – |
-| MC+3 | Worm wheel, string drum with anchor hole | string (40 cm) | Ø 20 string drum (anchor hole not stated) |
-| MC+3 | Worm wheel, flag slot | paper flag | not stated |
-| MC+3 | Pot hook | yoghurt pot / string | S-hook ≥ 40 mm |
+| MC+3 | none (the base is taped to the table) | – | – |
 | MC+4 | Wheels: tyre groove on the rim | rubber band (tyre) | not stated (Ø 70 rim 3 × 5 mm) |
 | MC+4 | Axle frame: pencil socket (cart handle) | pencil | not stated |
-| MC+5 | Base frame and top frame, three corner holes each (string wedged by a tapered pin) | strong string or thick thread | corner holes S/M/L 6.2 / 6.5 / 6.8 mm |
-| MC+5 | Tapered string pins ×6, wedge beside the string in the corner hole | strong string or thick thread | 35 × Ø 8 → Ø 5 |
-| MC+5 | Base frame and top frame, hooks the middle string loop hangs on | string loop | not stated |
-| MC+5 | Base frame, string gauge mark | string (middle loop) | 120 mm |
-| MC+5 | Top frame, centre tray for the loads | 5 identical toy bricks (if no snail blocks) | not stated (bricks ≥ 30 mm) |
-| MA+1 | Square pyramid: 3 mm rim to rest tip-down on a pot while filling | yoghurt pot | 3 mm rim (pyramid 56 × 56 × 50); pot size not stated |
-| MA+1 | Cone: 3 mm rim to rest tip-down on a pot while filling | yoghurt pot | 3 mm rim (cone Ø 56 × 50); pot size not stated |
-| MA+1 | Tall-thin pyramid: 3 mm rim to rest tip-down on a pot while filling | yoghurt pot | 3 mm rim (46 × 46 × 77); pot size not stated |
-| MA+2 | Pen holder, split collar | marker | S/M/L 9 / 11 / 13 mm |
-| MA+2 | Gear bar, tape tabs | cardboard sheet (≥ A4) and tape | two 2 mm tape tabs |
-| MA+3 | none | – | – |
-| MA+4 | none | – | – |
-| MA+5 | Pencil collar: bore holding a pencil upright | pencil (the family's pencil) | S/M/L bore 7.6 / 8.1 / 8.6 mm (same as MA-1 hub inserts); slot + tape shim |
-| MA+5 | Groove cross: flush top of rails, ribs and corner pads as the floor for taped-on card and paper squares | thin card squares and paper squares | four 66 × 66 mm squares (card and paper); grooves 8 mm wide |
+| MC+5 | Frames ×2, open tapered slits that jam the string | string 0.7–1.2 mm | slit 0.3 mm at its closed end to 1.9 mm |
+| MC+5 | Frames ×2, hollow under each leg end for the knot | knot in the same string | 7.0 mm wide; knot up to 4.8 mm |
+| MA+1 | none: no bought object; each cup rests in the other pair's box | – | – |
+| MA+2 | Pen stand, V that holds the marker upright | washable felt-tip marker, thin rubber band | markers 8–14 mm; the rubber band takes up the size |
+| MA+3 | Frames ×2 on the tapered pins of the bases: the cling film is caught between pin and hole | cling film | hole 5.2 mm, pin 6.0 mm thinning to 4.4 mm; the taper takes up the film |
+| MA+3 | Bases ×2, stand in the soap mix | washing-up bowl with a flat bottom | bases 100 × 64 and 100 × 72 mm; bowl bottom 160–250 mm across |
+| MA+4 | Deck, rings the pot is centred on | yoghurt pot of 250–500 ml | rings 50 and 65 mm across; pot bottom 50–70 mm |
+| MA+5 | Pencil holder, bore holding the pencil upright | pencil | bore 8.7 mm for pencils of 7.0–8.5 mm; paper sleeve round a thin pencil |
+| MA+5 | Cross, four thin corner webs for the tape | paper sheet and tape | no fit; cross 120 × 120 mm |
 | FL+1 | Base plate console, two master cradles | 10 ml needle-free syringe barrel | barrel outside 15.96–17.2 mm by brand; S/M/L (no figures); tape wrap |
 | FL+1 | Base plate console, flange slots and 8 ml stops | 10 ml syringe flange / plunger | 8 ml stop |
 | FL+1 | Boom link, slave cradle | 5 ml needle-free syringe barrel | ≈ 12.5–13.5 mm outside by brand; S/M/L (no figures); tape wrap |
 | FL+1 | Gripper jaws, slave cradle | 5 ml syringe | slave cradle S/M/L as boom |
 | FL+1 | Turntable, slave plunger push seat | 5 ml syringe plunger | not stated |
 | FL+1 | Cradles, strap | rubber bands ×4 | not stated |
-| FL+2 | Gantry sides: two skewer holes in each head | wooden skewers (≥ 25 cm) | Ø 4.3, 30 mm apart; tape shim for thinner skewers |
-| FL+2 | Carriage: two sleeves sliding on the skewer rail | wooden skewers | S/M/L sleeve bore on the skewers (+0.35/+0.45/+0.50) |
-| FL+2 | Carriage: LIFT slave clip cradle | 10 ml needle-free syringe barrel | cradle S/M/L from the Week 1 syringe ladder (barrel outside 15.96–17.2 mm by brand); tape wrap |
-| FL+2 | Claw head: GRIP slave clip cradle | 10 ml needle-free syringe barrel | cradle S/M/L as the carriage (barrel outside 15.96–17.2 mm by brand) |
-| FL+2 | Carriage and claw head: flange slot (finger flange and plunger head seat) | 10 ml syringe (finger flange, plunger head) | not stated |
-| FL+2 | Carriage and claw head cradles: rubber-band strap | rubber bands | not stated |
-| FL+2 | Link: from the slave plunger to the jaw lever | 10 ml syringe plunger | not stated |
-| FL+2 | Jaws ×2: grip the grab objects | cork, foil ball, yoghurt pot, rolled-paper ball | objects ≥ 30 mm (paper ball 40 mm); jaw tips stop 8 mm apart; lever holes 12 mm / 20 mm |
-| FL+2 | Gantry sides: feet sit outside the prize tray | shoebox lid | not stated |
+| FL+2 | Frame, two open seats for the claw syringe | 10 ml needle-free syringe barrel, rubber band | seat 17.9 mm for barrels of 15.96–17.20 mm; the rubber band pulls the barrel to the bottom |
+| FL+2 | Frame, wing slot | 10 ml syringe wings (finger flange) | 3.6 mm for wings up to 3.0 mm thick |
+| FL+2 | Slider, thumb slot | 10 ml syringe thumb rest | 4.6 mm for thumb rests up to 4.0 mm thick |
+| FL+2 | Slider, opening round the plunger rod | 10 ml syringe plunger rod | 16.8 mm for rods up to 15.9 mm |
+| FL+2 | Fixed jaw (frame) and moving jaw (slider): grip the ball | paper ball made from an A4 sheet | not stated |
 | FL+3 | Hull moulds ×3, top outline the foil square is pressed over (same outline length so the square fits) | aluminium foil square | 10 × 10 cm squares (100 × 100 mm card template); moulds 70 × 70 × 20 each |
 | FL+3 | Beetle pods ×8, inner pocket filled at a print pause | steel washers or coins (plus salt) | pocket fits washers or coins up to Ø 28 mm; pod Ø 32 × 10, to 6.3 g of cargo (10 g total) |
 | FL+4 | Pump body: U-shaped track slot the tube lies against (rollers pinch it) | flexible tubing (soft, 4–6 mm bore, ≈ 60 cm) | track slot fits tubing 5–8 mm outside; track inner radius 40 mm; shim strips 0.6 / 1.0 mm as the adjustable feature |
 | FL+4 | Pump body: entry and exit clamp slots | flexible tubing | not stated (tubing 5–8 mm outside) |
 | FL+5 | Fish shells, threaded neck (funnel rest) | plastic bottle-top funnel | Ø 28 neck (Ø 32 / 28 × 10 threaded neck) |
-| OP+1 | Viewer ring: inner turning ring holds film disc 1 under a snap retainer (film recessed) | polarising film disc | Ø 41 mm disc |
-| OP+1 | Window frame: holds film disc 2 at a fixed 0° mark | polarising film disc | Ø 41 mm disc |
-| OP+1 | Window frame: sits flat on the phone screen | smartphone | not stated (frame 80 × 80 × 6) |
-| OP+1 | Disc template: cutting template for the film discs | polarising film sheet (about A5) | Ø 41 cutting template (Ø 50 × 2) |
+| OP+1 | Base, pocket for film piece 1 | polarising film, hand-cut piece | pocket 46 × 36 mm, 0.9 mm deep, for a piece of 45 × 35 mm, at most 0.8 mm thick |
+| OP+1 | Dial, pocket for film piece 2 | polarising film, hand-cut piece | pocket 46 × 36 mm, 0.9 mm deep, for a piece of 45 × 35 mm, at most 0.8 mm thick |
+| OP+1 | Base, lies on the lit screen | phone or tablet | base 106 mm across; screen at least 60 mm wide |
 | OP+2 | Stretch clamp, fixed jaw and sliding jaw (on a 2 mm-step rack) gripping the strip | cling-film strip or clear drinks-bottle strip | bottle strips 20 × 100 mm (adult prep); rack 2 mm steps; strip thickness not stated |
 | OP+2 | Jaw wedges ×2, press the strip into each jaw (adjustable for strip thickness) | cling-film or bottle strip | 35 × 10 × 6 (wedge size; strip thickness not stated) |
 | OP+2 | Specimen tray, shallow tray holding a lid, strip or tape picture flat | clear yoghurt-pot or food-tray lid, bottle strip, clear tape | not stated (tray 90 × 90 × 6) |
@@ -392,34 +374,21 @@ Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still 
 | OP+3 | Slot feet ×2 and phone foot: index notch over the tape scale | tape strip marked 0–600 mm every 10 mm | not stated |
 | OP+3 | Phone foot: front ledge for the phone's lower edge | smartphone (leaning on a book) | 5 × 5 front ledge |
 | OP+3 | Phone foot: table-edge lip | table with a straight edge | not stated (foot 80 × 30 × 2) |
-| OP+4 | Lantern frame, two phone clips | smartphone | 13 mm slots; phone 7–12 mm thick, any width; card shim |
-| OP+4 | Lantern frame, window with paper diffuser taped behind | white printer paper | 64 × 64 window |
-| OP+4 | Lantern frame, card hood over top and sides | card strip | card strip 75 × 260 mm (frame 80 × 86 × 80) |
-| OP+4 | Viewer cradle, string hook | string (knotted) | not stated |
-| OP+5 | Drum: hub bore on the skewer spindle | wooden skewer | hub bore S/M/L 3.9 / 4.3 / 4.7 mm (skewer ~3–4 mm by brand); tape shim |
-| OP+5 | Base: vertical socket that grips the skewer | wooden skewer (cut to 120 mm) | socket 25 mm deep, S/M/L 3.9 / 4.3 / 4.7 mm (as the hub) |
-| OP+5 | Spindle cap: domed cap pressed on the skewer top | wooden skewer | not stated (cap Ø 30 × 15) |
-| OP+5 | Drum: inside wall the paper strip curls against | paper strip 283 × 25 mm | inside circumference 283 mm; slits 3 × 25 mm |
-| OP+5 | Frame jig: holds the paper strip flat while drawing | paper strip 283 × 25 mm | 12 frame boxes at 23.5 mm pitch |
-| AC+1 | Bars ×25, centre block with two parallel zig-zag thread channels | strong thread or thin string (2 × 80 cm) | channels 12 mm apart; channel width suits thread 0.5–1.5 mm; tape wrap as the adjustable feature |
-| AC+1 | Top handle, two thread holes | strong thread or thin string | 12 mm apart (hole size not stated) |
-| AC+1 | Top handle, J hook that sits over a door top | door top | not stated (hook 90 × 12 × 4) |
-| AC+1 | Bottom handle, two thread holes | strong thread or thin string | not stated |
-| AC+1 | Bottom handle, central hole for the bottle's neck loop | 0.5 L plastic bottle with a string loop round its neck | not stated |
-| AC+2 | Whistle 100 %: straw socket at the inlet | drinking straw (own straw) | straw socket S/M/L from the Week 1 straw ladder (location fit, one step apart; straw 5–8 mm by brand); tape shim |
-| AC+2 | Whistle 87.5 %: straw socket (kept at the 100 % size) | drinking straw (own straw) | as above (S/M/L from the Week 1 straw ladder; straw 5–8 mm by brand); socket kept at the 100 % size |
-| AC+2 | Whistle 75 %: straw socket (kept at full size) | drinking straw (own straw) | as above (S/M/L from the Week 1 straw ladder; straw 5–8 mm by brand); socket kept at full size |
-| AC+2 | Test stand: phone ledge at the far end of the bar | smartphone | not stated (stand 160 × 70 × 40) |
-| AC+3 | Cups ×3, centre keyhole for the string knot | kitchen string | 7 mm round end, 2.5 mm slot |
-| AC+3 | Pinch clip, jaw gap | string | not stated (tape shim) |
+| OP+4 | Phone stand, trough that holds the phone and the arrow plate | smartphone, with or without its case | trough 20 mm for phones of 7–14 mm; phone 64–80 mm wide, 130–168 mm long |
+| OP+4 | Cradle, room for the card shield between lid 1 and the cradle | stiff thin card | card 0.5 mm; 3.35 mm of play |
+| OP+5 | Drum, inside wall the picture strip lies against | paper strip in two halves | halves 144 × 24 mm; 1.3 mm of room for the 12 boxes, the last tab takes it up; 12 slits 4 × 34 mm |
+| AC+1 | Bars ×12 and handles ×2, keyholes: hole, then a tapered slit that jams the string | string 0.7–1.5 mm | hole 3.0 mm; slit 1.9 mm narrowing to 0.3 mm |
+| AC+1 | Bottom handle, middle hole for the string of the hanging roll | string 0.7–1.5 mm; roll of tape of 50–120 g | 3.5 mm |
+| AC+2 | Big whistle (100 %): tapered straw hole | drinking straw 5–8 mm (own straw) | 9.4 mm narrowing to 4.5 mm, 28 mm deep; one turn of tape if loose |
+| AC+2 | Small whistle (75 %): tapered straw hole, the same size | drinking straw 5–8 mm (own straw) | 9.4 mm narrowing to 4.5 mm, 28 mm deep; one turn of tape if loose |
+| AC+3 | Cups ×3, centre keyhole for the string and its knot | kitchen string 1–1.5 mm | 8 mm round hole, 2.0 mm slot; knot of 3–6.75 mm |
+| AC+3 | Cups ×3, dent the knot sits in | knot in the same string | 7 mm across, 0.8 mm deep |
 | AC+4 | Ridged tubes: Ø 22 inlet socket | rolled-card mouthpiece (card 80 × 60 mm) | Ø 22 socket; guide 16 mm; tape wrap |
 | AC+4 | Ridged tube 4 mm: bore the smooth-control liner slides into | paper strip 140 × 45 mm | Ø 16 bore, 140 mm long, ridges 1.5 mm deep |
 | AC+4 | Bottle adapter: cone pushed into the bottle neck | empty 1.5 L plastic bottle | cone fits 21–25 mm neck bores; Ø 26 × 42; tape wrap |
 | AC+5 | Soft stand with pluck gate, cradle holding the comb base on the soft pad | folded towel or kitchen-sponge-sized foam pad | not stated |
-| DY+1 | Base: three locators for a standing bottle as ballast | 500 ml bottle of water | not stated |
-| DY+1 | Launch channel: two band posts with integral heads | rubber band | Ø 10 band posts with integral Ø 22 heads (45° chamfer underneath) |
-| DY+1 | Sled: band hook | rubber band | not stated |
-| DY+1 | Sled: ball cup, also the size gauge for making balls | paper ball (half sheet squeezed, one tape strip) | Ø 42 cup, 28 mm deep (ball 38 mm) |
+| DY+1 | Launcher, three straw holes (30, 60 and 80 degrees) | bendy drinking straw 5–7 mm | 7.4 mm, 30 mm long; tape round a thin straw |
+| DY+1 | Former, rod the paper rocket is rolled round | paper strip 100 × 60 mm | 7.5 mm rod |
 | DY+2 | A-frame towers, pivot and tie bores | wooden skewers (110 mm) | skewers Ø 3–4 mm: free fit + tape-shim sleeve; pivot free fit +0.40 mm |
 | DY+2 | Arm, pivot boss | wooden skewer | not stated |
 | DY+2 | Arm, three angled release-pin holes | 40 mm skewer piece | not stated |
@@ -428,61 +397,42 @@ Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still 
 | DY+2 | Counterweight box with snap lid | coins (up to 8) | Ø 40 × 35 |
 | DY+3 | Drum gear (48 T): string drum and moulded start slot | string (60 cm) | Ø 20 drum; slot not stated |
 | DY+3 | Launcher body legs: stand in the arena | soup plate in a cardboard box | not stated (box ≥ 50 mm deep, 250 mm wide) |
-| DY+4 | Bottle-top yoke, collar pushed over the bottle cap | full 500 ml water bottle with cap | collar S/M/L for caps Ø 29.5–31.5; collar Ø 36 × 15 |
-| DY+4 | Bottle-top yoke, axle bearing bores in the two arms | wooden skewer (cut to 120 mm) | axle bore for skewers Ø 3–4 mm, free fit + tape-shim sleeve; axle ≈ 50 mm above the cap |
-| DY+4 | Hub with drum, hub mounted at the front of the skewer axle | wooden skewer | not stated |
-| DY+4 | Hub with drum, 4 detent blade clips gripping the card blades | card blades | blades ~70 × 50 mm (card thickness not stated) |
-| DY+4 | Hub with drum, string drum | string 60 cm | Ø 20 drum |
-| DY+4 | Bucket, hook that hangs from the string | string | not stated |
-| DY+5 | Box B "dense": cavity for one ice cube | ice cube (home freezer tray) | cavity 30 × 30 × 28 (cube 28 mm or less) |
-| DY+5 | Box C "air pockets": cavity for one ice cube | ice cube (home freezer tray) | cavity 30 × 30 × 28 (cube 28 mm or less) |
-| DY+5 | Box D "double wall": cavity for one ice cube | ice cube (home freezer tray) | cavity 30 × 30 × 28 (cube 28 mm or less) |
-| DY+6 | Nose clips ×4, clip gap | card (cereal-box panel) | clip gap fits card 0.3–0.6 mm, with a wedge rib |
-| DY+6 | Fin clip | card fin | not stated |
-| DY+6 | Tracing template, outline and slot gauge | card (cereal-box panel) | template 165 × 165 × 2; card about 170 × 170 mm; gauge 5 and 10 mm elevon bends |
+| DY+4 | Wheel, blind hole that turns on the skewer | wooden skewer 3–4 mm | 4.4 mm |
+| DY+4 | Wheel, 12 slots for the tongues of the card blades | thin card 0.25–0.6 mm | slot 1.4 × 14.6 mm for a tongue 14 mm wide; tape round the tongue of thin card |
+| DY+4 | Wheel, drum that winds the string | thin string or sewing thread, 80 cm | 8 mm drum |
+| DY+4 | Stand, V groove and tail pocket that hold the skewer still | wooden skewer 3–4 mm, cut to 120 mm | pocket 5.6 mm; takes a skewer cut to 118–122 mm; tape over the skewer |
+| DY+4 | Stand, foot taped at the table's edge | table with a straight edge, tape | no fit; stand 80 × 60 mm |
+| DY+5 | Coat, stands loosely over the pot | yoghurt pot up to 95 × 78 mm | inside 102 × 82 mm |
+| DY+6 | Clips ×3, two grip ridges on the front edge of the card | card (cereal box) 0.35–0.6 mm, with one strip of tape | gap 0.35 mm, slot 1.2 mm; more strips of tape on thin card |
 | DY+7 | Launch rail: clamp wedge that clamps to a table edge or chair back | table edge or chair back | clamp wedge for 15–30 mm edges |
-| EM+1 | Ruler foot with cleat, socket ruler slot holding the ruler upright (wedge + tape shim) | 20 or 30 cm ruler | ruler slot 36 × 5 takes rulers 20–35 mm wide, 1.5–4 mm thick; socket 42 × 11 × 25 |
-| EM+1 | Ruler foot with cleat, two-post thread cleat under the wand centre | thread (tied to a steel paper clip) | two Ø 8 × 12 cleat posts |
-| EM+1 | Carriage, C-channel that slides on the ruler (wedge + tape shim) | 20 or 30 cm ruler | channel 42 × 11 × 30 |
-| EM+1 | Wedges ×2, lock the carriage and the ruler in the foot against the ruler | ruler | 40 × 10 × 6 each (ruler thickness range as the slot) |
-| EM+2 | Tower with base: footprint that sits beside the scale on the table, kept clear of it | kitchen scale (1 g resolution, digital) | 5 mm clear of the scale (5 mm gap moulded in the footprint) |
-| EM+2 | Carriage: split-collar wand clamp closed by a rubber band | rubber band (clamp closure; clamps the printed EM-1 wand handle) | takes handles Ø 14–24 mm |
-| EM+2 | Stop ring: rim standing proud of the magnet face over the wand head | Ø 25 × 5 mm neodymium magnet (sealed in the EM-1 wand) | rim 1 mm proud of the magnet face; ring Ø 36 × 12; paper shim if loose |
+| EM+1 | Stand, hole in the base for the string | string or sewing thread | 4.0 mm |
+| EM+1 | Stand, gap in which the clip hangs and the sheets are held | steel paper clip; paper, card and foil | scale 0–50 mm; clip 30–35 mm long |
+| EM+2 | Stand, foot on the scale platform | kitchen scale that shows single grams | foot 112.5 × 70 mm; platform at least 120 × 80 mm |
+| EM+2 | Stand, frame for the bottle that is the ballast | full 0.5 l plastic drinks bottle | frame 70 × 70 mm; bottles 60–70 mm across |
 | EM+3 | Tower, wand clamp split collar | rubber band | not stated |
 | EM+3 | Base, tether peg | thin string (≈ 30 cm) with paper clip | not stated |
 | EM+3 | Sheet test-card frame | paper, card, foil, cling-film pouch, plastic lid | plastic lid ≥ 50 mm; frame 80 × 50 |
 | EM+3 | 1-cap and 4-cap frames, cap pockets | steel crown bottle caps | cap pockets Ø 33 with tape shim (caps vary 26–32 mm) |
 | EM+3 | Coin frame, coin pockets | coins (1/2/5 and 10/20/50 cent) | coin pockets Ø 26 |
-| EM+4 | Housing: front window frame with cling film stretched and taped | cling film | not stated (housing 90 × 60 × 100) |
-| EM+4 | Lid with plate collar: central rod bore with split-collar pinch | paper clip (straightened into a hook-rod) | rod bore 1.2 mm, adjustable for clips 0.9–1.2 mm |
-| EM+4 | Lid with plate collar: collar holding the top plate | foil-covered card disc | 40 mm disc |
-| EM+4 | Angle-scale card holder: slot behind the window | printed paper scale card | not stated |
-| EM+5 | Charge-pad frame, open rim with corner clip wedges holding the cut bottle panel flat | flat panel cut from a 1.5–2 L smooth plastic bottle | clip wedges take panels 0.2–0.5 mm thick; panel ≈ 140 × 100 mm; frame 150 × 110 × 10 |
-| EM+5 | Plate with handle, disc underside and rounded edge wrapped in foil (taped on the top face) | aluminium foil | Ø 80 × 1.6 disc |
-| EM+5 | Plate with handle, rim where the foil flag is taped | foil strip (flag) | 5 × 40 mm flag |
-| CH+1 | Drop tower: marble seat in the sliding trapdoor gate | marble (1) | marble seat S/M/L = marble ladder steps (coupon) with a tape-shim lip; drop heights 5, 10 or 15 cm |
-| CH+1 | Pot stand ring: ring that centres a yoghurt pot under the tower | yoghurt pot | ring wedge for pots Ø 60–80; ring Ø 90 × 10 |
-| CH+2 | Mesh rings, graded grid floors | dried beans, lentils, salt | 6 mm, 3 mm and 1 mm square holes |
-| CH+2 | 1 mm mesh ring, rest on catch pot | yoghurt pot | Ø 80 ring; pot mouth under 75 mm |
-| CH+2 | 1 mm mesh ring floor, carries paper-towel disc | paper towel | not stated (disc cut to fit inside a ring) |
-| CH+2 | Top ring, card lid | card | not stated |
+| EM+4 | Lid, laid and taped on the cut bottle or pot; arcs underneath | plastic bottle or straight pot | lid 120 mm for 80–110 mm; arcs at 80, 90, 100 and 110 mm |
+| EM+4 | Lid, slot for the hanging half of the clip | bare metal paper clip | slot 5 × 12 mm for a loop up to 8 mm wide, wire up to 1.2 mm |
+| EM+4 | Lid, groove for the flat half of the clip | bare metal paper clip; aluminium foil on top | groove 12 mm wide, 0.4 mm deep, for clips up to 10 mm wide |
+| EM+5 | Pad frame, carries the taped bottle sheet and is the template for cutting it | smooth wall of a 1.5–2 l plastic bottle | frame 110 × 100 × 5 mm; sheet 0.2–0.5 mm; tape at least 15 mm wide |
+| EM+5 | Plate, wrapped in foil | aluminium foil, a square of 140 mm | 80 mm across |
+| CH+1 | Pull disc, goes into the goo with room for a finger beside it | yoghurt pot | disc 40 mm in a pot at least 55 mm wide inside, 70–100 mm tall |
+| CH+2 | Sieves ×3, square holes | dried beans, split lentils, chia seeds, fine salt | 6, 3 and 1 mm holes |
+| CH+2 | Sieve 1, carries a piece of paper towel (9–12) | paper towel | piece about 100 × 100 mm; sieve 67.8 mm across |
 | CH+3 | none | – | – |
-| CH+4 | Atoms, top dimple on the middle atom that the protractor card's centre hole sits over | protractor card (booklet page glued on cereal-box card, hole poked with a pencil) | not stated |
-| CH+5 | Thread-holder bar: five slots to hang a thread into each well | cotton thread or string | thread slots pinch 0.5–1.5 mm thread (adjustable by a wedge) |
+| CH+4 | none | – | – |
+| CH+5 | none | – | – |
 | BI+1 | Stage, drop hole covered by cling film | cling film | Ø 12 mm hole |
 | BI+1 | Tilting mirror holder, foil frame | aluminium foil square | 50 × 50 frame (one 50 mm foil square) |
 | BI+1 | Sample slides ×3, window | cling film | 15 × 15 cling-film window |
 | BI+1 | Phone clip, width wedge | smartphone | phones 65–85 mm |
-| BI+2 | Cap insert: push-in plug for the bottle neck | 500 ml smooth plastic bottle (neck) | not stated (Ø 30 × 20) |
-| BI+2 | Cap insert: straw bore (windpipe) | straw | S/M/L by straw ladder #3/#4/#5 + tape shim |
-| BI+2 | Y bronchi connector: inlet bore | straw | by straw ladder (no figure) |
-| BI+2 | Y bronchi connector: two lung spigots with rubber-band grooves | cling-film lung pouches, rubber bands | not stated (pouches about 10 × 10 cm) |
-| BI+2 | Diaphragm clamp ring: wedge clamp over the cut bottle bottom and double cling-film sheet | 500 ml plastic bottle (cut bottom), cling film | wedge clamp for bottles Ø 62–70 |
-| BI+2 | Side-vent plug: closes the side vent poked in the bottle | 500 ml plastic bottle (side vent) | 6 mm side vent |
-| BI+3 | Pod base, two rooms that each hold a paper-towel square | paper towel (one damp, one dry) | rooms 70 × 70 each; squares 68 × 68 |
-| BI+3 | Lid frame, cling-film window over each room | cling film | not stated (lid 140 × 70 × 5, 6 mm rim) |
-| BI+3 | Lid frame, tape tabs holding it down | tape | not stated |
-| BI+3 | Pod base / lid, rooms covered by card shades | card (two shade covers) | not stated |
+| BI+2 | Windpipe, cone drawn into the bottle's neck by the nut | 0.5 l plastic drinks bottle | cone 19–27 mm for necks of 21–25 mm inside |
+| BI+2 | Windpipe, two branches with a groove and a lip for the lungs | food-bag film, rubber bands | 11.4 mm groove, lip 0.8 mm all round |
+| BI+2 | Handle, head that holds the sheet without a hole in it | food-bag film, rubber band | sheet 200 × 200 mm; head 5.5 mm wider than the shaft all round |
+| BI+3 | Base and wall, hold the edges of the damp and the dry paper square | kitchen paper | squares 65 × 65 mm, at least 63 mm |
 | BI+4 | Pointer arm with foot: straw socket on the long side | drinking straw (one full, one cut to half) | straw socket S/M/L = straw ladder #3/#4/#5 + tape shim |
 | BI+5 | Window cover frame, clip wedges | clear strip cut from a plastic bottle | strips 0.2–0.5 mm |
 | BI+5 | Window cover frame, clip wedges | foil-wrapped card shade flap | card 150 × 40 mm |
@@ -490,13 +440,10 @@ Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still 
 | BI+5 | Wall saddle, cradle arms | 1.5 L plastic bottle sleeve | bottles Ø 85–95 |
 | BI+5 | Wall saddle, string slots | string | not stated |
 | BI+5 | Wall saddle, nail keyhole | nail | not stated |
-| PL+1 | Base ring stand: phone wedge, centres the dome over the torch | smartphone | phone wedge 65–85 mm |
-| PL+1 | Pinhole caps ×2: sit over the torch LED | phone torch LED | not stated (caps Ø 35 × 5; holes 1.0 / 1.5 mm) |
-| PL+2 | Base frame, two rails with lips that guide the card platform | corrugated card platform (two 120 × 100 sheets taped together) | not stated (rails 160 × 6 × 8) |
-| PL+2 | Platform edge clip, card slot gripping the platform edge (tape-shim strip) | corrugated card platform | not stated (90 mm U-clip, 90 × 15 × 10) |
-| PL+2 | Platform edge clip, band hook for the return band | rubber band | not stated |
-| PL+2 | Floor plates ×4, four straw sockets at the corners | straws (100 mm columns) | straw sockets S/M/L by straw ladder |
-| PL+2 | Roof box with snap lid, holds the coins | 1–6 coins | Ø 34 × 22 box, holds up to 6 coins |
+| PL+1 | Star box, gap under the two short walls for the phone | smartphone, with its case | 20 mm for phones up to 13 mm thick (camera bump not counted) |
+| PL+1 | Cap, taped over the torch | phone torch | 44 mm across; one 1.6 mm hole |
+| PL+2 | Towers ×2, base taped to the card | corrugated card from a box, tape | base 26 mm deep; card 300 × 210 mm; no fit |
+| PL+2 | Towers ×2, one gets the paper cross taped on | paper strips, tape | strips 170 × 15 mm; no fit |
 | PL+3 | Axle sleeves (×6): split sleeves adjusting skewer fit in the hubs | wooden skewer (adult-cut axles, points removed) | Ø 8 × 12 sleeves; S/M/L sleeve set (skewer size not stated) |
 | PL+3 | Bearing bar: axle bosses (central, crank, slotted Venus idler) holding the skewer axles at fixed centre distances | wooden skewer (fixed axles glued in) | not stated |
 | PL+3 | Earth arm: axle for the Moon arm (skewer glued in) | wooden skewer | not stated |
@@ -504,9 +451,7 @@ Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still 
 | PL+4 | Clamp ring, rim wedge | rigid yoghurt pot rim | pots Ø 70–85 |
 | PL+4 | Clamp ring, clamps film over the rim | cling film | not stated |
 | PL+4 | Pusher disc, taped to film centre | cling film | Ø 20 |
-| PL+5 | Pivot tip: skewer bore of the sleeve glued on the blunt skewer top | wooden skewer (cut to 150 mm) | skewer bore Ø 3–4 mm + tape shim |
-| PL+5 | Base: skewer socket boss | wooden skewer | skewer socket for Ø 3–4 mm + tape shim |
-| PL+5 | Base: open ring for the ballast bottle | 500 ml water bottle | ID 66, wall 1.6 mm, 20 mm high |
+| PL+5 | none (a paper strip is taped to one cup) | – | – |
 | LO+1 | Rockers ×3, marble cup (tape-shim lip) | glass marbles, 16 mm nominal | S/M/L cups by marble ladder step |
 | LO+1 | Rocker cells ×3, entry lip and two exit lips | glass marbles, 16 mm nominal | lip gap by marble ladder (+0.5 mm free fit) |
 | LO+1 | Release block, neck socket taped onto the upturned hopper bottle | dry, empty 500 ml plastic bottle (neck) | neck socket + tape shim (size not stated) |
@@ -524,7 +469,5 @@ Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still 
 | LO+3 | Slides, peg holes | straw pegs (32 mm) | S/M/L by straw ladder (no figures) |
 | LO+3 | Rod comb, six rod notches | wooden skewers (120 mm) | not stated |
 | LO+3 | Clock lever arms, hub for push bar | wooden skewer (150 mm) | not stated |
-| LO+4 | Frame halves: 4 rod sockets each | wooden skewers (cut to 110 mm) | rod sockets for skewers Ø 3–4 mm + tape shim |
-| LO+4 | Beads ×20: bead bore on the skewer rods | wooden skewers | bead bore S/M/L for skewers (no figure) |
-| LO+5 | Gate frames ×2, band peg on the back plate | rubber band (NOT return band) | not stated |
-| LO+5 | NOT see-saw, band hook on the input arm | rubber band | not stated |
+| LO+4 | none | – | – |
+| LO+5 | none | – | – |

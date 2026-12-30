@@ -131,7 +131,7 @@ Every side-quest is within the 90 g / 5 h hard cap and, after one recorded shrin
 | OP+4 | OP-1 | How Big Is the Pinhole Picture? | 6-8,9-12 | 1 |
 | OP+5 | OP-1 | The Spinning Picture Drum | 6-8,9-12 | 1 |
 | AC+1 | AC-1 | The Wave Ladder | 9-12 | 2 |
-| AC+2 | AC-1 | Three Sizes of Whistle | 9-12 | 1 |
+| AC+2 | AC-1 | Two Sizes of Whistle | 9-12 | 1 |
 | AC+3 | AC-1 | The String Telephone | 6-8,9-12 | 1 |
 | AC+4 | AC-1 | Tubes That Sing When You Blow | 9-12 | 2 |
 | AC+5 | AC-1 | The Copycat Comb | 6-8,9-12 | 1 |
@@ -140,11 +140,11 @@ Every side-quest is within the 90 g / 5 h hard cap and, after one recorded shrin
 | EM+3 | EM-1 | What Stops the Magnet's Pull? | 6-8,9-12 | 1 |
 | EM+4 | EM-1 | Leaves That Push Apart | 6-8,9-12 | 2 |
 | EM+5 | EM-1 | Charge You Can Carry | 9-12 | 2 |
-| DY+1 | DY-1 | Two Paths to the Target | 9-12 | 2 |
+| DY+1 | DY-1 | Two Paths to the Target | 6-8,9-12 | 2 |
 | DY+2 | DY-1 | The Counterweight Thrower | 9-12 | 2 |
 | DY+3 | DY-1 | The Geared Top Launcher | 9-12 | 2 |
 | DY+4 | DY-1 | The Windmill Lifter | 6-8,9-12 | 2 |
-| DY+5 | DY-1 | The Ice Cube Race | 6-8,9-12 | 2 |
+| DY+5 | DY-1 | The Ice Cube Race | 6-8,9-12 | 1 |
 | DY+6 | DY-1 | The Card-Plate Glider | 6-8,9-12 | 1 |
 | DY+7 | DY-1 | The Printed Dart Glider | 9-12 | 2 |
 | CH+1 | CH-1 | The Goo That Fights Back | 6-8,9-12 | 1 |

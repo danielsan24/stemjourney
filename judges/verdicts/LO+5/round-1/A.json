@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "LO+5",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check run on the current files. experiments/LO+5/cad/lo_plus_5.py (build123d) exports tray, stick, slide, u_piece and bar as .stl and .3mf; all five print ok=True. Own trimesh check of every .stl and .3mf: watertight, one body, z = 0 on the bed, 0 mm2 of downward faces steeper than 45 degrees. No supports, brim or raft; no bridges.",
+  "A5.1: cad/print_notes.md gives orientation, 0.20 mm layer, stock 15 % infill, grams and hours per part, and says plainly that nothing has been printed.",
+  "A5.3: largest part is the tray, 82 x 152 x 9.4 mm (envelope 170). Total 51.1 g and 1.58 h in the volume model, on one plate, under the 72 g / 3.6 h target, so no shrink pass is needed (print_notes.md also quotes a slicer estimate of 46.7 g / 1.6 h; its source file is not among my inputs and was not opened).",
+  "A5.3 walls: tray floor 2.4 mm, 1.6 mm under the cut figures; side walls 3 mm; bar and U-piece 6 mm; stick shoulder ends 1.6 mm. check_mesh.json reports a 0.1 mm minimum on the tray: I sampled 20000 surface points and the only one under 1.55 mm was at the edge of the cut letter A, a ray artefact and not a thin wall.",
+  "Fits: STICK_FREE 0.40, SLIDE_FREE 0.40, PEG_FREE 0.40 and M.U_FREE 0.50 are named parameters, all in the free class (+0.35/+0.50). At -/+0.15 mm the play is 0.25/0.55 mm (U-piece 0.35/0.65), so every fit stays free. Bed edges of the moving parts are bevelled 0.4 mm and the peg ends 0.4 mm above the table, which protects the fits from a first-layer lip. No bought object goes in a bore, so the +0.15 mm bore rule does not apply.",
+  "A5.2: print_notes.md 'Fits' gives documented recoveries (20 strokes to and fro, or reprint the small part with X-Y contour compensation -0.1 mm), but no slot, shim or wedge, and it does not mention the Week 1 coupon. The fits are plain loose clearances that hold over the whole +/-0.15 mm, so this is polish and not a 3-anchor.",
+  "Assembly checks pass: 0 mm3 overlap in all sampled states, 2.48 mm of gap left with the bar and one stick.",
+  "Printers: print/compatibility.md has a bed size and a named stock PLA profile for the A1, P2S, CORE One+, K3 and A1 mini; print_notes.md names the same profiles and says that the CORE One+ and K3 were not sliced. Only PLA is used, so A5.4 does not apply.",
+  "A1 mini: native fit, tightest part the tray (14 mm per side). The one-plate layout is in cad/out/bed_180mm/ (plate_1.3mf, plate_1.svg, plates.json), the folder tools/a1mini.py uses for new episodes; six bodies, all inside 180 x 180, detection corner free.",
+  "Images viewed: cad/out/preview/tray.png, stick.png, slide.png, bar.png, u_piece.png, and cad/out/bed_180mm/plate_1.svg (rendered to PNG). All parts lie flat on a broad face as the notes say."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/LO+5/cad/print_notes.md, 'Fits': add one line on the Week 1 fit-gauge coupon (print/fit_coupon/): it measures bought objects and none is used here, but a family whose coupon holes come out tight should expect to need the -0.1 mm contour compensation.",
+  "experiments/LO+5/cad/print_notes.md, 'Fits': name one adjustable feature or shim for the loose side (for example a strip of tape on the U-piece's arms), or state why a loose fit needs none; only the tight side has a recovery now."
+ ],
+ "judged_hash": "92ab62d9094e37cf3916f6a2dc864457d894da914e26481b167ae1d8047d01f1",
+ "confidence": "high"
+}

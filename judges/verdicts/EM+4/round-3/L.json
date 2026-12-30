@@ -1,0 +1,67 @@
+{
+ "judge": "L",
+ "item": "EM+4",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+4/page-1.png to page-6.png (all six pages of the rendered card) and experiments/EM+4/cad/out/preview/lid.png. No logo, brand, mascot or outside character; the bottle, paper clip, scissors and tape are generic.",
+  "L1, L2: no adapted outside material found. experiments/EM+4/spec.md section 10, cad/em_plus_4.py docstring and cad/print_notes.md 'Licence' all state original design, redesign from concept. No NOTICE.md row or attribution line is therefore due.",
+  "L3, L11: the only source candidate, CAND-086, is a kit title; research/candidates.jsonl records 'title only, no source page' and no URL, and spec.md section 10 says the same. The leaf electroscope is a generic historic instrument. model.py states an own calculation with assumed inputs, no outside numbers.",
+  "L4: no reference to a quarantined file in experiments/EM+4 or content/EM+4 (searched). The repository-run part of L4 was not judged here.",
+  "L5, L6: printer names occur only in cad/print_notes.md, the plate and mesh check JSON (with the tech-specs URL, which is in research/url_ledger.csv), the print pack's HOW_TO_PRINT.md and, as 'A1 mini', the Print section of the Grown-up check on page 2. None in the title, the steps, illustrations or file names; no endorsement implied.",
+  "L7: no quotation, reproduced instruction sheet, panel or diagram found. content/EM+4/illustrations/make_figs.py draws every figure from the project's CAD and own primitives; the SVGs have no embedded image and the PDF has no raster image.",
+  "L8: the card has no characters. design/STORY_BIBLE.md sections 8, 8.1 and 8.2 hold the table, all rows DISTINCT with reasons, and dated provenance; premise.md uses only that cast.",
+  "L9: one printed part, the lid, built from build123d primitives in cad/em_plus_4.py with named parameters, licence recorded in print_notes.md; LOOK uses the project's own stroke font. The editable source is in the repository and HOW_TO_PRINT.md points to it.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md exists with third-party rows and scope; the full repository run was not done here."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "47fc3b942a38f4a4cc30b9e07d0b7c3a44135aaabd74c78d241423009efc3859",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

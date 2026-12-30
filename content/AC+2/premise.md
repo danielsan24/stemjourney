@@ -1,5 +1,7 @@
 # AC+2 — Three Sizes of Whistle · premise
 
+> **Superseded.** This is the first idea (three whistles, 2400 / 2700 / 3200 Hz, a story). The card follows `experiments/AC+2/spec.md`: two whistles, about 750 and 1000 Hz, no story. Section 12 there lists the changes. Kept as a design record only.
+
 **Arc 3, The Stairwell · side-quest off AC-1 (Straws that Sing) · band 9–12 · difficulty 1 · Optional**
 
 **Hook.** The caretaker calls everyone in from the courtyard with a whistle, but his new one is a low, soft "hooo" that nobody hears over the fountain. "I need a higher one," he sighs. Pia already has a whistle design on the printer. Mira wants to know "higher by how much?" Ines asks: "What did the straws teach you about size?"

@@ -1,0 +1,67 @@
+{
+ "judge": "L",
+ "item": "MA+2",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/MA+2/page-1.png to page-6.png (all six pages of the freshly built booklet). Machine, parts, gears and hands are plain code-drawn figures; no logo, brand, mascot, character or outside panel is visible.",
+  "L1-L3, L11: experiments/MA+2/spec.md section 11 declares redesign from concept (CAND-020, no source page, licence unverified and so treated as not allowed; nothing copied, no outside number used). The CAD docstring and print_notes.md 'Licence' say the same. No sign of adapted material was found, so no attribution line is missing.",
+  "L2, L11: the A1 mini bed data carry their source URL in cad/check_mesh.json and out/bed_180mm/plates.json and are covered by the A1MINI row in NOTICE.md (numeric facts only).",
+  "L4: no file in experiments/MA+2 or content/MA+2 references quarantine.",
+  "L5, L6: a text search for company names in both folders finds them only in cad/print_notes.md 'Printer compatibility' and in the print data. The booklet's one product mention is 'a small printer such as the A1 mini' in the Print section of the Grown-up check, page 2: factual. The marker, tape and rubber band are named by type and size. No trademark in titles, figure titles or the file names of the episode.",
+  "L7: no quotation from an outside work. The 22 SVG figures hold no embedded image; make_figs.py draws them from the project's own CAD with tools/cadfig.py. Every figure title was read.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness table, all rows DISTINCT with reasons, and section 8.1 the dated provenance. The card shows no character.",
+  "L9: experiments/MA+2/cad/ma_plus_2.py is the editable parametric source of stand, long_arm, short_arm, handle and handle_L, built from primitives; board, gears and pins are imported from the project's own experiments/MC-1/cad/mc_1.py, whose header states original design, Apache-2.0, no outside geometry. The licence note covers all parts.",
+  "L10: LICENSE is Apache-2.0; NOTICE.md exists, states licence scope and lists third-party items. The repository-run parts of L4 and L10 were not run as a full repository audit here."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "fe795242e56d714cf796f9dfd5343ba5653245e058565f8bf3ce6ec28420b57d",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

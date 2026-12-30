@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "OP+1",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "A5.1: `make cad EP=OP+1` and `make cad-check EP=OP+1` both ran clean from experiments/OP+1/cad/op_plus_1.py. base and dial exist as .stl and .3mf (3MF in millimetres); I reloaded all four: watertight, one body each, STL and 3MF volumes equal. Print notes give orientation, layer, infill, grams and hours per part.",
+  "A5.3 caps: base 105.93 x 105.97 x 6.2 mm, dial 70 x 75.5 x 12 mm (envelope 170); 38.3 g / 1.22 h by the volume model, 36.2 g / 1.26 h in the project's slicer record (release/slicer.json, read only to check the figure quoted in print_notes.md); light tier, so no shrink pass is needed. No bridges.",
+  "Overhang, own mesh check: base none; dial has two flat slivers of about 0.2 mm2 at z = 4 mm beside the pointer root, and 0.4 mm first-layer chamfers that lie a fraction of a degree past 45. Both are disclosed in print_notes.md 'Mesh checks' and need no support. The pointer's underside rises 1.2 per 1 mm, steeper than 45 degrees.",
+  "Walls, own sections: floors 1.6 mm, dial ring 4 mm (2.5 mm at the hollows). Only the plastic left inside and beside the engraved digits of the base (top 0.8 mm) is thinner than 1.2 mm; the island inside the 4 is about 0.3 mm wide. It carries no load and the number stays readable by its outline.",
+  "A5.2: all fits are named parameters (DIAL_D, TURN_CLEAR, FILM_L, FILM_W, FILM_CLEAR). Dial in well 0.60 mm, 0.45/0.75 at -0.15/+0.15: outside the free class 0.35-0.50, declared with its reason (dust and tape edges), and with an adjustment both ways (tape round the foot; peel off lip and strings). The well only centres the dial, so the extra play does not harm the function. Film pocket +1.0 mm for a hand-cut piece, held by tape, trim if too big. No bought object goes in a bore. The week 1 coupon is referenced: no size from it is needed.",
+  "Q3: print/compatibility.md records bed and stock PLA profile for all four target printers and the A1 mini, and print_notes.md names the same profiles. The notes say plainly what was sliced (A1, P2S, A1 mini), what was not (CORE One+, K3), and that nothing was printed. No LW-PLA part: A5.4 does not apply.",
+  "Q4 A1 mini: native fit, no brim, tightest margin 37.0 mm per side. Two plates in cad/out/bed_180mm/ (the folder tools/a1mini.py uses for new episodes); I loaded both plate 3MFs and their meshes match the current exported parts in volume and size and lie inside 0-180 mm.",
+  "Images viewed: experiments/OP+1/cad/out/preview/base.png and dial.png (flat backs, pockets open upwards, pointer and hollows as described). plate_1.svg was read as source, not viewed; plate positions were checked on the 3MFs and plates.json.",
+  "Score 4, not 5: A5.3 is met except the dial clearance, 0.10 mm over the free class. A3.3 is not reached, because the reason and an adjustable alternative are both given."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/OP+1/cad/op_plus_1.py TURN_CLEAR and print_notes.md 'Fits': for a 5, set TURN_CLEAR to 0.50 (top of the free class; 0.35/0.65 at the machine variation, which the script's own assertion accepts) and update the fit row, or keep 0.60 as the declared deviation.",
+  "experiments/OP+1/cad/print_notes.md 'Mesh checks', Walls: 'No rule-23 deviation' leaves out the engraved digits. Add: 'The plastic inside the digits 4, 6, 8, 9 and 10 is 0.8 mm high and in places thinner than 1.2 mm; if a bit comes off, the number still reads.'",
+  "experiments/OP+1/cad/print_notes.md 'Print quantities per file': name the 180 mm plate files (out/bed_180mm/plate_1.3mf base, plate_2.3mf dial)."
+ ],
+ "judged_hash": "55856f6b111a116483e39feb6bfb8a09870fe738ea1ecdc69a31cc95d198fb6f",
+ "confidence": "high"
+}

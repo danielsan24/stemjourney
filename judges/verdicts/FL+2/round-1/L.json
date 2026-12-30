@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "FL+2",
+ "round": 1,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/FL+2/page-1.png to page-6.png and experiments/FL+2/cad/out/preview/frame.png and slider.png. Plain CAD-derived drawings; no characters, logos, brands or third-party artwork.",
+  "L1/L2/L11: no adapted asset was found. experiments/FL+2/spec.md section 10, cad/print_notes.md 'Licence' and the header of cad/fl_plus_2.py all say 'Redesign from concept (CAND-021)', so no attribution line or NOTICE.md row is due. The outside syringe diameters (15.96 to 17.20 mm) are bare numeric facts about a bought object; the other syringe sizes are declared assumed.",
+  "L3/L7: spec.md section 10 calls CAND-021 (seed 'Hydraulic Claw') a commercial kit with no source page read and not an allowed licence; research/candidates.jsonl row CAND-021 agrees (urls [], 'title only, no source page'). No quotation, instruction sheet, panel or catch-phrase was found in story.md or premise.md. A syringe-driven claw is a generic mechanism.",
+  "L4: no reference to quarantine was found in content/FL+2, experiments/FL+2 or dist/print/FL+2. The repository-run part of L4 was not run.",
+  "L5/L6: the PDF's only product mention is 'A1 mini', page 2, Print section. Printer makers are otherwise named only in spec.md section 7 (Printing), cad/print_notes.md, the CAD bed-check files and HOW_TO_PRINT.md, factually. No brand was found in story.md, premise.md, the title or file names. The concept source has no recorded URL, and spec.md says no source page was read.",
+  "L7/L9: content/FL+2/illustrations/make_figs.py draws the figures from the project's own CAD with tools/cadfig.py; a search found no <image> or data: element in the SVGs, and the PDF has no raster images or links.",
+  "L8: the card has no characters. design/STORY_BIBLE.md section 8 has the distinctiveness table with every row DISTINCT and dated provenance in 8.1; premise.md uses only the existing cast.",
+  "L9: frame and slider are built from primitives in the editable build123d source experiments/FL+2/cad/fl_plus_2.py, headed 'Original design, Apache-2.0'; print_notes.md lists both parts and records the licence for them together.",
+  "L10: LICENSE opens as Apache License 2.0 and NOTICE.md exists with third-party rows and licence scope. The full repository run was not part of this episode judging."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/FL+2/cad/fl_plus_2.py, BARREL comment: it points to 'rows in research/url_ledger.csv' without naming them. Name the exact ledger URL(s) for the 15.96 and 17.20 mm figures.",
+  "experiments/FL+2/spec.md section 10: add that research/candidates.jsonl records no URL for CAND-021 ('urls': []), so the missing URL is explained where the source is named."
+ ],
+ "judged_hash": "e0c912ccb1636d0d6ee77cb68ef81ecfcebc8b0de49338272d5c905001e7ce99",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "judge": "K",
+ "item": "MC+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/MC+5/cad/out/preview/frame.png; dist/pdf-a4/MC+5.pdf pages 1-6; dist/preview/MC+5/page-4.png, page-5.png, page-6.png.",
+  "K5.1 met on the model estimate: expected.md gives a level top (lean 5th-95th 0.6-6.1 deg) against tipping right over in 400 of 400 simulated homes when the string at the dot is off, far above the 3 deg eye noise. Success is stated: p2 'stand by itself for one minute', p5 step 7 'The top stands on strings!', p6 picture and 'The top tipped right over, away from the dot'. No bench test exists (spec section 12).",
+  "K3.1 reached, the reason for 3: the result depends on step 6 removing all slack from the outside strings, and the card does not say how. Page 4 step 6 tells the grown-up to 'hold the top' while the child pulls 'until the top stops'. It never says to let the top rise, nor that the sign of success is three tight outside strings. Page 3 'Easier for small hands' says the opposite: 'the child holds the top still, you pull the string'. With the top held still and too low, the middle string feels tight at once while the outside strings stay slack.",
+  "Size of that sensitivity: model.py assumes the top moves freely under the pull. Its own model run at nominal values with extra length in the middle string gives a lean of 5 deg at 3 mm, 9.6 deg at 5 mm, 17 deg at 8 mm and 24 deg at 10 mm; expected.md: at 10 mm extra slip 0 % of homes stand. A hand holding the top 5 to 10 mm low has the same effect.",
+  "The recovery does not supply the missing knowledge: page 5 'It leans more than a little?' and 'It does not stand as soon as you let go?' repeat 'holds the top' and 'pull the middle string up again' with no word on letting the top rise or on checking the outside strings. The first row also checks the pen marks after the tightening, although moving an outside string changes the tightness.",
+  "K5.2 otherwise good: one tapered slit takes 0.7, 1.0 and 1.2 mm string at -0.15/0/+0.15 mm (mc_plus_5.py assembly_checks); p2 has a string gauge (10 turns = 7 to 12 mm) and a test fit; p4-6 give signs and fixes for slipping, a string that will not go in, a rocking base, touching arms, the wrong string out and a marker that is too light.",
+  "Tipping checked on the solid for both allowed ways of turning the top (own run, tip directions within 30 deg of straight away from the dot): no contact with the base before a leg end reaches the table, so the effect does not depend on which way is chosen.",
+  "K5.3 met: about 20 min preparation the day before, 30 / 40 min session, 5 min clean-up (p1-3), within the 45 / 60 min caps."
+ ],
+ "blocking_fixes": [
+  "content/MC+5/story.md, Build it, step 6 (page 4): say that the top must be free to rise and how to see it is right. Replace the step text with, for example: '**Grown-up:** steady the top with one hand, but let it rise. Press the base down with the other. **Child:** pull the middle string gently up. The top goes up. Stop when all three outside strings are tight. Then slide it into the slit.' Make the same change in experiments/MC+5/contract.json and spec.md section 5 step 6 if the line is held there.",
+  "content/MC+5/story.md, Grown-up check, 'Easier for small hands' (page 3): change 'the child holds the top still, you pull the string' to 'the child steadies the top and lets it rise, you pull the string'.",
+  "content/MC+5/story.md, Try it, box 'It does not stand well?' (page 5), rows 'It leans more than a little?' and 'It does not stand as soon as you let go?': put the outside strings first (each pen mark at its slit, each string jammed), then 'The grown-up steadies the top and lets it rise. Pull the middle string up until all three outside strings are tight, then slide it into the slit.'"
+ ],
+ "non_blocking": [
+  "content/MC+5/illustrations/step-6 figure in make_figs.py (page 4): a small up arrow on the top frame would show that it rises.",
+  "story.md, 'Once more?' (page 6): add 'Outside strings loose? Pull the middle string up again', since the middle string can slip when the top tips.",
+  "story.md, 9-12 go further (page 6): say to tape the marker at its middle; a long marker taped off-centre can hang down to the table, only 5 cm below."
+ ],
+ "judged_hash": "b5be666a7e541300254a81b30021b40b67a87ad25bd01931f0521c17d110cb87",
+ "confidence": "med"
+}

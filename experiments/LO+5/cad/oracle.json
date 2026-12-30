@@ -1,0 +1,63 @@
+{
+ "push_mm": 28.0,
+ "gap_mm": 18.0,
+ "slide_cm": 1,
+ "slide_mm": 10.0,
+ "middle_one_stick_mm": 14,
+ "middle_u_mm": 28.0,
+ "tries_per_piece": 4,
+ "tip_degrees": 45,
+ "tip_height_cm": 11,
+ "table_u_piece": {
+  "none": 0,
+  "A": 1,
+  "B": 1,
+  "both": 1
+ },
+ "table_bar": {
+  "none": 0,
+  "A": 0,
+  "B": 0,
+  "both": 1
+ },
+ "way_of_the_slide_mm": {
+  "u_piece none": 0.0,
+  "u_piece A": 10.0,
+  "u_piece B": 10.0,
+  "u_piece both": 10.0,
+  "bar none": 0.0,
+  "bar A": 0.0,
+  "bar B": 0.0,
+  "bar both": 10.0
+ },
+ "bar_lean_deg": 27.4,
+ "homes_percent": {
+  "chosen: push 28 mm, gap 18 mm, both sticks pushed together": {
+   "u": 98.8,
+   "bar": 99.8,
+   "all": 98.6
+  },
+  "the same, for \"both\" one stick after the other": {
+   "u": 98.4,
+   "bar": 99.8,
+   "all": 98.2
+  },
+  "prepared spec's sizes: push 10 mm, gap 5 mm": {
+   "u": 74.2,
+   "bar": 64.5,
+   "all": 47.1
+  },
+  "push 28 mm, gap 14 mm (just half)": {
+   "u": 100.0,
+   "bar": 95.2,
+   "all": 95.2
+  }
+ },
+ "eye_position": "above the near edge of the tray, 35 cm over the table (named point in features.json); the slide's near rim hides 1.4 mm (0) and 1.5 mm (1) of the floor in the window",
+ "sequence": [
+  "U-piece: 0, 1, 1, 1",
+  "tray tipped after every try",
+  "bar: 0, 0, 0, 1"
+ ],
+ "_note": "model estimates (experiments/LO+5/model.py), not bench-tested"
+}

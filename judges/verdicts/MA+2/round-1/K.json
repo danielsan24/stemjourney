@@ -1,0 +1,27 @@
+{
+ "judge": "K",
+ "item": "MA+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/MA+2/cad/out/preview/stand.png, long_arm.png, short_arm.png, handle.png; dist/preview/MA+2/page-1.png to page-6.png (all six pages of the freshly built booklet). Read: spec.md, expected.md, print_notes.md, ma_plus_2.py, parts.json, features.json, check_mesh.json, design/GUIDANCE.md, PDF text.",
+  "K5.1, size of the effect: strong. expected.md: pen 115 mm (hole 1) and 97 mm (hole 2) from its dot after 1 turn, middle home 2.0 / 2.4 mm after 2 turns; ratio 27 and 23, 'clear'; 99.6 % of 1000 simulated homes. Model estimates, not bench-tested. Success is stated: page 5 step 10 (arrow at its triangle, pen back on its dot), page 3 (a miss up to 7 mm counts as back).",
+  "K5.1 not fully met, view of the result: page 5 step 10 asks 'is the pen back on its dot?', but the pen stand hides tip and dot from the child's seat at that moment. Page 2's table picture puts the child on the board side; page 4 step 5 turns the marker's side away from the board, so the 18 mm wide, 62 mm high column stands between child and tip. Own sight-line check on out/stand.stl posed with model.place(): from an eye at x -30, y -150, 400 mm up (the eye point in features.json), and also from 550 mm up, the line to the tip is blocked by the stand after 0, 1 and 2 turns, in both holes. From the far left (x -250, y 120, 400 mm up) the tip is clear of the stand after 2 turns in both holes. No page tells the child to go there, and page 5 warns not to bend over the marker. After 1 turn the old dot is about 10-12 cm away, so 'not back' can be seen; 'back' after 2 turns, the actual answer, is the hidden case.",
+  "K5.2, fits: good. Play 0.15-0.45 mm (thin pegs), 0.30-0.60 mm (arms), 0.25-0.55 mm (key) over +/-0.15 mm; V and rubber band take markers of 8 to 14 mm; test fit and 'Too tight?' recovery on page 2; S and L pins on page 6; one tooth off is allowed (page 4 step 2).",
+  "K5.2, recoveries: page 6 has nine rows with a visible symptom and an action. One foreseeable failure has none: in hole 1 the foot of the pen stand slides off the near edge of the paper, left of the board, and back on (print_notes.md 'Clearances'; own check: 2 crossings, about 8 % of the two turns). That edge is free between the board and the taped corner tip. print_notes.md 'Needs a human' and spec section 12 name catching there as untested. The row 'It sticks' (page 6) only says to press the pins down, which does not cure a caught or lifted paper edge.",
+  "Procedure: the second drawing starts correctly whichever turn the child stopped at, because the state after 1 turn is part of the same two-turn cycle. Pictures 5-7 and 11 show each hole. The grown-up's trial the day before (page 2) checks foot, line and sticking.",
+  "K5.3 met: 40 min (6-8) and 50 min (9-12) are under the 45 and 60 min caps; about 15 min preparation the day before, 5 min clean-up, 1.4 h print (slicer estimate).",
+  "Score: K3.1 applies. A novice can get the effect, but seeing it depends on an unstated viewing place, and one foreseeable jam lacks its cure. No K1.1 criterion is present."
+ ],
+ "blocking_fixes": [
+  "content/MA+2/story.md, Try it, step 10 (page 5): say where to look from. After 'Stop there each time and look' add: 'Let go of the handle. Look from the left side of the paper, at the open side of the pen stand: is the pen back on its dot?' Repeat 'look from the open side again' in step 11, and show the viewing place (an eye symbol at the far left of the sheet) in the step 10 picture or the page 2 table picture. Keep the line 'nobody bends their face over it' unchanged.",
+  "content/MA+2/story.md, If it doesn't work, row 'It sticks' (page 6), and experiments/MA+2/contract.json failure_rows: add the paper as a cause, for example: 'Is the pen stand caught on the edge of the paper or on tape? Take the marker out, lift the arms and the pen stand off, press the edge flat and tape the corner tips again.' Also add to page 2 'Try it once': 'the foot slides over the near edge of the paper without catching'."
+ ],
+ "non_blocking": [
+  "Page 1 or page 5 step 8: say what to do when the cap does not fit on the marker's other end (the grown-up keeps it).",
+  "Page 6: add a row for a pen stand that falls over while the marker goes in (print_notes.md: about 0.04 N at the top tips it): stand it up, put the long arm on its key, hold the marker until the band is on.",
+  "Page 4 step 5: say 'into the big gear's small round hole', as step 7 does for the small gear."
+ ],
+ "judged_hash": "087c710b7feb99639bcd776db6f43dce06f370b7cd567e0ec6d3a873bf6ee1a9",
+ "confidence": "med"
+}

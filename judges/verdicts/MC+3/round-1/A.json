@@ -1,0 +1,30 @@
+{
+ "judge": "A",
+ "item": "MC+3",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Built here with make cad and make cad-check (exit 0): base, screw, wheel and wheel_E are watertight, one body each, ok=True, no problems; my own mesh check gives the same sizes for .stl and .3mf (81.5x77.8x45.5, 58x58x64, 37.7x37.7x35). Envelope 170 mm met.",
+  "Viewed as images: experiments/MC+3/cad/out/preview/base.png, experiments/MC+3/cad/out/preview/screw.png, experiments/MC+3/cad/out/preview/wheel.png, experiments/MC+3/cad/out/preview/wheel_E.png. The top views of wheel.png and wheel_E.png show two white lens-shaped gaps beside the knob: light passes through the part.",
+  "A5.3 NOT met, walls (wheel and wheel_E): cross-sections of the exported STL show the cone roof of the post cavity breaking out through both long faces of the knob just above the hub. At z = 24.7 to 25.0 mm the section is two separate pieces (wall 0 mm at x = 0); the wall is 0.03 mm at z 25.1, 0.23 at 25.3, 0.53 at 25.6, 0.93 at 26.0 and only 1.33 at 26.4. Cause in experiments/MC+3/cad/mc_plus_3.py wheel(): cavity radius at the hub top (Z_LEDGE + CB_L + 2.5) is CB_R - 2.5 = 4.9 mm, more than KNOB_W/2 = 4.5 mm. Result: two open slits with feather edges at the foot of the knob the child twists. The limit is 1.6 / 1.2 mm.",
+  "A5.3 NOT met, walls (base): the bearing wall by the disc is only 0.81 mm thick outside the cone relief at world z = 31, y = -24 to -20.5, and under 1.2 mm from about z = 28 to 34. Cause: relief radius M.RW_ROOT + 1.6 = 12.2 mm against BL_BACK = 13.0 mm. The base is marked load_path in parts.json.",
+  "Neither deviation is declared: experiments/MC+3/cad/print_notes.md 'Mesh checks' says 'No rule-23 deviation' and experiments/MC+3/cad/parts.json gives min_wall_mm 1.2 for these parts. make cad-check passes because it tests the 5th percentile of the wall (3.0 / 2.1 mm); check_mesh.json itself lists min_mm 0.36 (base) and 0.08 (wheel). An undeclared wall breach in two parts is not better than A3.3, so the score is 3.",
+  "Overhang: the down flank of the thread rises at 47 degrees (fitted overhang 43.0 degrees from vertical, max 43.2), as claimed. The exported surface has a ripple of up to 0.11 mm, so single facets are steeper (995 mm2 in check_mesh.json, no island); support-free in practice. Bridges 8.6 and 4.0 mm (limit 20).",
+  "Caps: volume model 59.1 g, 1.81 h; print_notes.md quotes a slicer estimate of 54.0 g, 2.29 h. Both under 72 g / 3.6 h, so no shrink pass is needed.",
+  "A5.2: the fits are named parameters (FREE 0.45, LASH 0.70, EASY 0.35, CLICK 0.40, PLAY_IN/PLAY_OUT); the running fits keep 0.30 / 0.60 mm at -/+0.15; open slot and spare E wheel are the adjustable features; the click holds at 9 to 21 N (model). No bought object, so no +0.15 bore; the week 1 coupon is named and explained as not needed.",
+  "A5.1: editable source, .stl, .3mf and print_notes.md with orientation, layer, infill, time and grams exist. The notes say plainly that no part has been printed.",
+  "Printers: all four reference printers and the A1 mini have a bed size and a stock PLA profile in print/compatibility.md. The notes report slicing on the A1, P2S and A1 mini only and say the CORE One+ and K3 were not sliced.",
+  "A1 mini: native fit, one plate plus a variants plate in experiments/MC+3/cad/out/bed_180mm/ (the folder name tools/a1mini.py uses for new episodes); plate extent 145.5 x 101.7 x 64 mm. A5.4 does not apply (no LW-PLA)."
+ ],
+ "blocking_fixes": [
+  "experiments/MC+3/cad/mc_plus_3.py, wheel(): close the slits at the foot of the knob. Raise the hub, w + cyl(HUB_R, Z_LEDGE + CB_L + 2.5 - WHEEL_T + 1, ...), from 2.5 to at least 4.5 (cavity radius there 2.9 mm, wall 1.6 mm), as a named parameter; or lower or narrow the cavity roof to the same effect. Rebuild wheel and wheel_E, and confirm by section that no wall between cavity and outside is under 1.2 mm (1.6 mm where the twist passes).",
+  "experiments/MC+3/cad/mc_plus_3.py, parameter BL_BACK: raise it from 13.0 to at least 13.8 (relief radius 12.2 + 1.6 mm), or reduce the relief radius, so that the bearing wall by the disc is at least 1.6 mm; rebuild the base and re-run the assembly checks.",
+  "experiments/MC+3/cad/mc_plus_3.py, assembly_checks(): add a check of the smallest wall at these two places (knob above the hub, back of the cone seat), because the 5th-percentile test does not see them; then correct experiments/MC+3/cad/print_notes.md 'Mesh checks' ('Walls ... No rule-23 deviation') to the measured minimum walls."
+ ],
+ "non_blocking": [
+  "experiments/MC+3/cad/print_notes.md, 'Mesh checks': 'no overhang over 45 degrees' is true for the designed flank only; add that the exported thread has small ripples (up to about 0.1 mm), or export a smoother helix.",
+  "experiments/MC+3/cad/print_notes.md, 'Fits': the wheel on its tube has 'none needed' as adjustable feature; say what a family does if it binds (for example clean the bore, or print the wheel again)."
+ ],
+ "judged_hash": "2803a60ac6cbad9b27dbdb0d16f8e3e0dfdcea40800e78f2bff920650a6cd7d2",
+ "confidence": "high"
+}

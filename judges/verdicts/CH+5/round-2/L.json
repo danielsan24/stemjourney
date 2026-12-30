@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "CH+5",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1/L2: no adapted element found. spec.md section 10 declares redesign-from-concept for CAND-297 (licence not stated, treated as not allowed, URL only); the spec front matter and cad/ch_plus_5.py docstring agree. So no attribution line or NOTICE.md row is due.",
+  "L3: I opened the CAND-297 page and the SERC page (38027). CAND-297 uses jars, near-boiling saturated solutions and threads; the card uses measured part-spoons, a syringe and a three-well tray. SERC gives the bare facts (cubes, needles, thin layer); no wording of either page was found in story.md. The SERC page links CC BY-NC-SA 4.0 and Wikipedia states CC BY-SA 4.0, as spec.md section 10 says; only facts and a few solubility numbers are used (model.py SALT).",
+  "L4: no reference to a quarantined file in experiments/CH+5 or content/CH+5 (searched). Repository-run part not applicable to an episode.",
+  "L5/L6: the only product name in the booklet is 'A1 mini' in the Print box, PDF page 2 (bed size, factual). Bambu Lab, Prusa, Creality and OrcaSlicer appear only in spec.md section 7, cad/print_notes.md and the mesh and plate JSON files, factually, with a pointer to print/compatibility.md or the maker's URL. None in title, file names or pictures; the salt packets drawn on page 2 are generic ('SALT').",
+  "L7: all six page images viewed. No quotation, no outside panel, diagram, mascot or brand look. Pictures are drawn by content/CH+5/illustrations/make_figs.py from the project's CAD and plain solids; no SVG has an embedded or linked image.",
+  "L8: design/STORY_BIBLE.md section 8 table present, all rows DISTINCT with reasons, provenance dated in 8.1. The card has no characters; premise.md uses only the project's own cast.",
+  "L9: one printed part, the tray: original build123d geometry (boxes, cylinders, rounded rectangle), parametric source cad/ch_plus_5.py; letters from the project's own stroke font (cadlib.stroke_text). Licence note 'Original design. Apache-2.0' in cad/print_notes.md. tray.png viewed.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md exists (the full check belongs to the repository run).",
+  "L11: no adapted asset, so nothing is untraceable. CAND-297's page is in research/url_ledger.csv (line 402, read)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "research/url_ledger.csv: add rows for the two pages spec.md section 10 lists as read for facts, https://en.wikipedia.org/wiki/Solubility_table and https://serc.carleton.edu/sp/mnstep/activities/38027.html; neither is in the ledger. Not a failure of L11, which covers adapted assets."
+ ],
+ "judged_hash": "4da3e7f8b1186dc242966f6e662b96b878edb05bb7533fb33b8ce9a762c355eb",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

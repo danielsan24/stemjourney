@@ -1,0 +1,860 @@
+{
+ "item": "MC+1",
+ "title": "The Click-Click Crane",
+ "station": null,
+ "concept": "A toothed wheel and a springy click arm let a winder turn one way only: turn the handle and the load goes up, let go and the click arm stands against a tooth, so the load cannot pull the handle back.",
+ "variable": "the click arm: on the teeth, or held off them",
+ "explorers_question": "The bottle hangs in the air. You let go of the handle. What happens?",
+ "answer": {
+  "statement": "The bottle does not fall. It sinks a little, less than 1 cm, until a tooth stands against the click arm. Then it hangs still. Only when the grown-up holds the click arm off the teeth can the handle turn back and the bottle go down.",
+  "tokens": [
+   "(?i)\\bsinks? (only )?(a little|less than)\\b",
+   "(?i)\\bhangs? still\\b",
+   "(?i)\\bbottle does not fall\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bclick arm (stops|blocks|holds) (the|a) (wheel|tooth|winder)\\b",
+   "(?i)\\bstands? against the click arm\\b",
+   "(?i)\\bturns? (only )?one way( only)?\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "every state up to the bottle in the air with a hand on the handle, the three guess pictures, the hand leaving the handle with a '?' at the bottle, and the grown-up letting the bottle down with the tab pulled out. Page 2 sends the grown-up forward to the last page for what should happen. Do not say before the last page what the click arm does when the handle is let go"
+ },
+ "guesses": [
+  {
+   "guess": "It drops all the way down.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)drops all the way down"
+  },
+  {
+   "guess": "It goes down slowly, click by click.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)goes down slowly, click by click"
+  },
+  {
+   "guess": "It stays up.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)it stays up"
+  }
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "name": "base",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "click arm, ring, post",
+   "reused_from": null
+  },
+  {
+   "id": "winder",
+   "name": "winder",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "teeth, handle, knot of the string",
+   "reused_from": null
+  },
+  {
+   "id": "pin",
+   "name": "pin",
+   "qty": 1,
+   "role": "pin",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "the split tail",
+   "reused_from": null
+  }
+ ],
+ "variants": [
+  {
+   "id": "pin_S",
+   "name": "S pin",
+   "for": "pin too tight in the test fit (this card's fit_variants.3mf)",
+   "fix_regex": "(?i)too tight: print `?pin_S"
+  },
+  {
+   "id": "pin_L",
+   "name": "L pin",
+   "for": "pin loose in the test fit (this card's fit_variants.3mf)",
+   "fix_regex": "(?i)pin loose: print `?pin_L"
+  },
+  {
+   "id": "winder_loose",
+   "name": "looser winder",
+   "for": "winder drags on the post (this card's fit_variants.3mf)",
+   "fix_regex": "(?i)winder drags: print `?winder_loose"
+  },
+  {
+   "id": "winder_snug",
+   "name": "snugger winder",
+   "for": "winder wobbles on the post (this card's fit_variants.3mf)",
+   "fix_regex": "(?i)winder wobbles: print `?winder_snug"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "plastic bottle",
+    "qty": "1, 0.5 l, with its screw cap"
+   },
+   {
+    "item": "tap water",
+    "qty": "about 150 ml"
+   },
+   {
+    "item": "string",
+    "qty": "110 cm, 1 to 1.5 mm thick"
+   },
+   {
+    "item": "scissors",
+    "qty": "1, for the grown-up"
+   },
+   {
+    "item": "tape",
+    "qty": "4 strips of about 10 cm: 2 for the trial, 2 for the session"
+   },
+   {
+    "item": "towel",
+    "qty": "1, folded, on the floor"
+   },
+   {
+    "item": "table",
+    "qty": "firm and level, free space under its edge"
+   }
+  ],
+  "nice": [
+   {
+    "item": "ruler",
+    "why": "30 cm; 9-12 measure how high the bottle goes"
+   },
+   {
+    "item": "pencil",
+    "why": "write down the clicks"
+   },
+   {
+    "item": "smartphone",
+    "why": "film the click arm in slow motion"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "water_ml",
+   "what": "water in the bottle",
+   "unit": "ml",
+   "planned": 150,
+   "tolerance": 0,
+   "booklet_regex": "(?i)about (\\d+) ml of tap water",
+   "page": 2
+  },
+  {
+   "id": "string_cm",
+   "what": "length of the string",
+   "unit": "cm",
+   "planned": 110,
+   "tolerance": 0,
+   "booklet_regex": "(?i)cut (\\d+) cm of string",
+   "page": 2
+  },
+  {
+   "id": "clicks_per_turn",
+   "what": "clicks in one turn of the handle",
+   "unit": "clicks",
+   "planned": 12,
+   "tolerance": 0,
+   "booklet_regex": "(?i)click (\\d+) times in one turn",
+   "page": 2
+  },
+  {
+   "id": "clicks_in_two_turns",
+   "what": "clicks the child counts",
+   "unit": "clicks",
+   "planned": 24,
+   "tolerance": 0,
+   "booklet_regex": "(?i)count (\\d+) clicks",
+   "page": 5
+  },
+  {
+   "id": "rise_two_turns_cm",
+   "what": "how high two turns lift the bottle",
+   "unit": "cm",
+   "planned": 17,
+   "tolerance": 0,
+   "booklet_regex": "(?i)lift the bottle about (\\d+) cm",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "falls",
+   "symptom": "the bottle goes down when you let go",
+   "recovery": "the click arm is not on the teeth: the grown-up holds the handle and lets the bottle down; the grown-up peels loose plastic out of the slot of the click arm; the tab must spring back by itself; if it does not, stop and print a new base before the next session",
+   "fix_regex": "(?i)goes down when you let go[\\s\\S]{0,200}grown-up peels loose plastic out of the slot of the click arm[\\s\\S]{0,140}before the next session"
+  },
+  {
+   "id": "no_turn",
+   "symptom": "the handle will not turn",
+   "recovery": "you are turning against the arrow, never force it: turn the way of the arrow; if it still sticks, the grown-up lets the bottle down and looks for string or plastic between the teeth",
+   "fix_regex": "(?i)handle will not turn[\\s\\S]{0,140}way of the arrow[\\s\\S]{0,160}between the teeth"
+  },
+  {
+   "id": "winder_high",
+   "symptom": "the winder will not go right down",
+   "recovery": "the click arm is in the way: hold the tab out and turn the winder a little while you lower it",
+   "fix_regex": "(?i)will not go right down[\\s\\S]{0,100}hold the tab out"
+  },
+  {
+   "id": "pin",
+   "symptom": "the pin does not snap in, or the winder comes off with it",
+   "recovery": "press the winder right down, then push the pin until its head is close to the winder; still not: the grown-up peels loose plastic out of the hole; if the pin is cracked, stop: the grown-up puts it in the bin and prints a new one before the next session",
+   "fix_regex": "(?i)pin does not snap in[\\s\\S]{0,300}pin is cracked, stop: the grown-up puts it in the bin"
+  },
+  {
+   "id": "string_slips",
+   "symptom": "the handle turns but the bottle stays on the floor",
+   "recovery": "the string is too long, or its knot has slipped through the hole: the grown-up ties it shorter, or ties a bigger knot",
+   "fix_regex": "(?i)stays on the floor[\\s\\S]{0,140}bigger knot"
+  },
+  {
+   "id": "string_off",
+   "symptom": "the string jumps out of the groove in the nose or gets between the teeth",
+   "recovery": "the grown-up lets the bottle down to the towel, holds the tab out, turns the handle back until the string is free, and lays it in the groove again",
+   "fix_regex": "(?i)out of the groove[\\s\\S]{0,240}groove again"
+  },
+  {
+   "id": "base_moves",
+   "symptom": "the base slides or tips",
+   "recovery": "stop turning; the grown-up holds the handle and lets the bottle down to the towel first; then the grown-up puts new tape on a dry, clean table, or takes some water out of the bottle; next time, press harder on the back of the base",
+   "fix_regex": "(?i)base slides or tips\\?[\\s*]+Stop turning[\\s\\S]{0,200}takes some water out"
+  },
+  {
+   "id": "not_down",
+   "symptom": "the grown-up holds the tab out, but the bottle does not go down",
+   "recovery": "turn the handle a little further the way of the arrow first, then pull the tab, then guide the handle back by hand",
+   "fix_regex": "(?i)does not go down[\\s\\S]{0,140}guide the handle back"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)nice to have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print the base, the winder and the pin, one of each.",
+   "regex": "(?i)No[\\s*]+part[\\s*]+from[\\s*]+another[\\s*]+station[\\s*]+is[\\s*]+needed:[\\s*]+print[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+winder[\\s*]+and[\\s*]+the[\\s*]+pin,[\\s*]+one[\\s*]+of[\\s*]+each\\.",
+   "why": "P"
+  },
+  {
+   "id": "bottle_size",
+   "page": 1,
+   "text": "A 0.5 l plastic bottle with its screw cap, about 150 ml of tap water in it.",
+   "regex": "(?i)A[\\s*]+0\\.5[\\s*]+l[\\s*]+plastic[\\s*]+bottle[\\s*]+with[\\s*]+its[\\s*]+screw[\\s*]+cap,[\\s*]+about[\\s*]+150[\\s*]+ml[\\s*]+of[\\s*]+tap[\\s*]+water[\\s*]+in[\\s*]+it\\.",
+   "why": "K"
+  },
+  {
+   "id": "string_size",
+   "page": 1,
+   "text": "String, 1 to 1.5 mm thick, 110 cm long.",
+   "regex": "(?i)String,[\\s*]+1[\\s*]+to[\\s*]+1\\.5[\\s*]+mm[\\s*]+thick,[\\s*]+110[\\s*]+cm[\\s*]+long\\.",
+   "why": "K"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. One plate: base, winder, pin.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,140}no supports[\\s\\S]{0,60}One plate",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings of plastic and any sharp first-layer lip, above all at the teeth, in the slot of the click arm and in the holes.",
+   "regex": "(?i)Peel[\\s*]+off[\\s*]+loose[\\s*]+strings[\\s*]+of[\\s*]+plastic[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip,[\\s*]+above[\\s*]+all[\\s*]+at[\\s*]+the[\\s*]+teeth,[\\s*]+in[\\s*]+the[\\s*]+slot[\\s*]+of[\\s*]+the[\\s*]+click[\\s*]+arm[\\s*]+and[\\s*]+in[\\s*]+the[\\s*]+holes\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: hold the click arm out by its tab and lower the winder onto the post. Push the pin down through the middle until it snaps. The winder must turn freely the way of the arrow and click 12 times in one turn. Turned the other way it must stop at a click. Pull the winder up: the pin must keep it on.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,170}until it snaps[\\s\\S]{0,140}12 times in one turn[\\s\\S]{0,80}stop at a click[\\s\\S]{0,80}keep it on",
+   "why": "K, N: one test for each fit"
+  },
+  {
+   "id": "fit_variants",
+   "page": 2,
+   "text": "Pin still too tight: print pin_S. Pin loose: print pin_L. Winder drags: print winder_loose. Winder wobbles: print winder_snug. All four are in fit_variants.3mf; print only the one you need.",
+   "regex": "(?i)pin_S[\\s\\S]{0,40}pin_L[\\s\\S]{0,60}winder_loose[\\s\\S]{0,60}winder_snug[\\s\\S]{0,40}fit_variants\\.3mf",
+   "why": "A: an adjustment for each fit"
+  },
+  {
+   "id": "take_apart",
+   "page": 2,
+   "text": "To take it apart, push the pin up from below and pull it out by its head.",
+   "regex": "(?i)To[\\s*]+take[\\s*]+it[\\s*]+apart,[\\s*]+push[\\s*]+the[\\s*]+pin[\\s*]+up[\\s*]+from[\\s*]+below[\\s*]+and[\\s*]+pull[\\s*]+it[\\s*]+out[\\s*]+by[\\s*]+its[\\s*]+head\\.",
+   "why": "K"
+  },
+  {
+   "id": "prepare_bottle",
+   "page": 2,
+   "text": "Put about 150 ml of tap water in the bottle and screw the cap on tight. Turn it upside down over the sink: no drop may come out.",
+   "regex": "(?i)Put[\\s*]+about[\\s*]+150[\\s*]+ml[\\s*]+of[\\s*]+tap[\\s*]+water[\\s*]+in[\\s*]+the[\\s*]+bottle[\\s*]+and[\\s*]+screw[\\s*]+the[\\s*]+cap[\\s*]+on[\\s*]+tight\\.[\\s*]+Turn[\\s*]+it[\\s*]+upside[\\s*]+down[\\s*]+over[\\s*]+the[\\s*]+sink:[\\s*]+no[\\s*]+drop[\\s*]+may[\\s*]+come[\\s*]+out\\.",
+   "why": "F: spills"
+  },
+  {
+   "id": "prepare_string",
+   "page": 2,
+   "text": "Cut 110 cm of string and put the scissors away. Push one end up through the small hole in the winder and tie a big double knot on top. Pull: the knot must not slip through.",
+   "regex": "(?i)Cut[\\s*]+110[\\s*]+cm[\\s*]+of[\\s*]+string[\\s*]+and[\\s*]+put[\\s*]+the[\\s*]+scissors[\\s*]+away\\.[\\s*]+Push[\\s*]+one[\\s*]+end[\\s*]+up[\\s*]+through[\\s*]+the[\\s*]+small[\\s*]+hole[\\s*]+in[\\s*]+the[\\s*]+winder[\\s*]+and[\\s*]+tie[\\s*]+a[\\s*]+big[\\s*]+double[\\s*]+knot[\\s*]+on[\\s*]+top\\.[\\s*]+Pull:[\\s*]+the[\\s*]+knot[\\s*]+must[\\s*]+not[\\s*]+slip[\\s*]+through\\.",
+   "why": "K, F: sharp tool"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Choose a firm, level table with free space under its edge and no cloth on it. Lay a folded towel on the floor below.",
+   "regex": "(?i)Choose[\\s*]+a[\\s*]+firm,[\\s*]+level[\\s*]+table[\\s*]+with[\\s*]+free[\\s*]+space[\\s*]+under[\\s*]+its[\\s*]+edge[\\s*]+and[\\s*]+no[\\s*]+cloth[\\s*]+on[\\s*]+it\\.[\\s*]+Lay[\\s*]+a[\\s*]+folded[\\s*]+towel[\\s*]+on[\\s*]+the[\\s*]+floor[\\s*]+below\\.",
+   "why": "K, F16"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "Do steps 1 to 8 once yourself the day before, and tie the string to the bottle so that it just hangs loose when the bottle stands on the towel. The last page says what should happen. Then take the winder off: peel off the tape, lift the base and push the pin up from below. The child builds it again.",
+   "regex": "(?i)Do[\\s*]+steps[\\s*]+1[\\s*]+to[\\s*]+8[\\s*]+once[\\s*]+yourself[\\s*]+the[\\s*]+day[\\s*]+before,[\\s*]+and[\\s*]+tie[\\s*]+the[\\s*]+string[\\s*]+to[\\s*]+the[\\s*]+bottle[\\s*]+so[\\s*]+that[\\s*]+it[\\s*]+just[\\s*]+hangs[\\s*]+loose[\\s*]+when[\\s*]+the[\\s*]+bottle[\\s*]+stands[\\s*]+on[\\s*]+the[\\s*]+towel\\.[\\s*]+The[\\s*]+last[\\s*]+page[\\s*]+says[\\s*]+what[\\s*]+should[\\s*]+happen\\.[\\s*]+Then[\\s*]+take[\\s*]+the[\\s*]+winder[\\s*]+off:[\\s*]+peel[\\s*]+off[\\s*]+the[\\s*]+tape,[\\s*]+lift[\\s*]+the[\\s*]+base[\\s*]+and[\\s*]+push[\\s*]+the[\\s*]+pin[\\s*]+up[\\s*]+from[\\s*]+below\\.[\\s*]+The[\\s*]+child[\\s*]+builds[\\s*]+it[\\s*]+again\\.",
+   "why": "K, N: bench check in each home"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (estimate): 24 clicks are two turns of the handle and lift the bottle about 17 cm. The handle turns with a light push.",
+   "regex": "(?i)24 clicks are two turns of the handle and lift the bottle about 17 cm",
+   "why": "K, N"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: print, fill the bottle, cut and tie the string, tape the base down, let the bottle down. The child does: puts the winder on, snaps in the pin, turns the handle, counts the clicks, guesses, lets go.",
+   "regex": "(?i)you do:[\\s\\S]{0,200}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "load_rule",
+   "page": 3,
+   "text": "The bottle hangs low: never lift it more than two turns. No feet, hands or heads under it.",
+   "regex": "(?i)The[\\s*]+bottle[\\s*]+hangs[\\s*]+low:[\\s*]+never[\\s*]+lift[\\s*]+it[\\s*]+more[\\s*]+than[\\s*]+two[\\s*]+turns\\.[\\s*]+No[\\s*]+feet,[\\s*]+hands[\\s*]+or[\\s*]+heads[\\s*]+under[\\s*]+it\\.",
+   "why": "F: raised load"
+  },
+  {
+   "id": "tab_rule",
+   "page": 3,
+   "text": "While the bottle hangs, only you touch the tab of the click arm. Without the click arm the handle can spin back and hit fingers: hold the handle first, then pull the tab.",
+   "regex": "(?i)While[\\s*]+the[\\s*]+bottle[\\s*]+hangs,[\\s*]+only[\\s*]+you[\\s*]+touch[\\s*]+the[\\s*]+tab[\\s*]+of[\\s*]+the[\\s*]+click[\\s*]+arm\\.[\\s*]+Without[\\s*]+the[\\s*]+click[\\s*]+arm[\\s*]+the[\\s*]+handle[\\s*]+can[\\s*]+spin[\\s*]+back[\\s*]+and[\\s*]+hit[\\s*]+fingers:[\\s*]+hold[\\s*]+the[\\s*]+handle[\\s*]+first,[\\s*]+then[\\s*]+pull[\\s*]+the[\\s*]+tab\\.",
+   "why": "F: rotating part"
+  },
+  {
+   "id": "pinch",
+   "page": 3,
+   "text": "Keep fingers, long hair, scarves and sleeves away from the teeth, the drum and the string. A ring round the teeth keeps fingers out: never use the crane when the ring is broken.",
+   "regex": "(?i)Keep[\\s*]+fingers,[\\s*]+long[\\s*]+hair,[\\s*]+scarves[\\s*]+and[\\s*]+sleeves[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+teeth,[\\s*]+the[\\s*]+drum[\\s*]+and[\\s*]+the[\\s*]+string\\.[\\s*]+A[\\s*]+ring[\\s*]+round[\\s*]+the[\\s*]+teeth[\\s*]+keeps[\\s*]+fingers[\\s*]+out:[\\s*]+never[\\s*]+use[\\s*]+the[\\s*]+crane[\\s*]+when[\\s*]+the[\\s*]+ring[\\s*]+is[\\s*]+broken\\.",
+   "why": "F: pinch"
+  },
+  {
+   "id": "string_neck",
+   "page": 3,
+   "text": "String: never round a neck, a wrist or a finger. Never leave the string hanging from the table when you are not there.",
+   "regex": "(?i)String:[\\s*]+never[\\s*]+round[\\s*]+a[\\s*]+neck,[\\s*]+a[\\s*]+wrist[\\s*]+or[\\s*]+a[\\s*]+finger\\.[\\s*]+Never[\\s*]+leave[\\s*]+the[\\s*]+string[\\s*]+hanging[\\s*]+from[\\s*]+the[\\s*]+table[\\s*]+when[\\s*]+you[\\s*]+are[\\s*]+not[\\s*]+there\\.",
+   "why": "F: string"
+  },
+  {
+   "id": "water",
+   "page": 3,
+   "text": "The cap stays on. Wipe up any water at once: a wet floor is slippery.",
+   "regex": "(?i)The[\\s*]+cap[\\s*]+stays[\\s*]+on\\.[\\s*]+Wipe[\\s*]+up[\\s*]+any[\\s*]+water[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F16"
+  },
+  {
+   "id": "size",
+   "page": 3,
+   "text": "The smallest thing the child handles is the pin, 30 mm long. Use nothing smaller as a load: no coins, marbles or beads. The bottle keeps its cap on.",
+   "regex": "(?i)The[\\s*]+smallest[\\s*]+thing[\\s*]+the[\\s*]+child[\\s*]+handles[\\s*]+is[\\s*]+the[\\s*]+pin,[\\s*]+30[\\s*]+mm[\\s*]+long\\.[\\s*]+Use[\\s*]+nothing[\\s*]+smaller[\\s*]+as[\\s*]+a[\\s*]+load:[\\s*]+no[\\s*]+coins,[\\s*]+marbles[\\s*]+or[\\s*]+beads\\.[\\s*]+The[\\s*]+bottle[\\s*]+keeps[\\s*]+its[\\s*]+cap[\\s*]+on\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the click arm, the teeth, the ring, the post, the pin, the handle, the tape and the string with its knots.",
+   "regex": "(?i)before every session(?=[^.]*click arm)(?=[^.]*teeth)(?=[^.]*ring)(?=[^.]*post)(?=[^.]*pin)(?=[^.]*handle)(?=[^.]*tape)(?=[^.]*string)(?=[^.]*knots)",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the click arm, a tooth, the ring, the post, the pin or the handle cracks, the string frays, a knot slips, the tape comes loose or the bottle leaks. Hold the handle and let the bottle down first.",
+   "regex": "(?i)stop if(?=[^.]*click arm)(?=[^.]*tooth)(?=[^.]*ring)(?=[^.]*post)(?=[^.]*pin)(?=[^.]*handle)(?=[^.]*string)(?=[^.]*knot)(?=[^.]*tape)(?=[^.]*bottle)[^.]*\\.\\s+Hold the handle and let the bottle down first",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the pin, the winder, the base, the string, the bottle with its cap and any broken bits out of reach: small children can choke on bits and get caught in string.",
+   "regex": "(?i)under 3 in the house(?=[^.]*pin)(?=[^.]*winder)(?=[^.]*base)(?=[^.]*string)(?=[^.]*cap)[^.]*broken bits out of reach",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: untie the bottle, empty it into the sink and recycle it. Peel off the tape. Store the base, the winder and the pin in a bag with the string, out of reach of children under 3.",
+   "regex": "(?i)Clean[\\s*]+up:[\\s*]+untie[\\s*]+the[\\s*]+bottle,[\\s*]+empty[\\s*]+it[\\s*]+into[\\s*]+the[\\s*]+sink[\\s*]+and[\\s*]+recycle[\\s*]+it\\.[\\s*]+Peel[\\s*]+off[\\s*]+the[\\s*]+tape\\.[\\s*]+Store[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+winder[\\s*]+and[\\s*]+the[\\s*]+pin[\\s*]+in[\\s*]+a[\\s*]+bag[\\s*]+with[\\s*]+the[\\s*]+string,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What do you hear?\" \"What does the click arm do when a tooth goes past?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_tape",
+   "page": 4,
+   "text": "Grown-up: put the straight front edge of the base level with the edge of the table. Only the nose sticks out. Tape both back corners down.",
+   "regex": "(?i)Grown-up:[\\s*]+put[\\s*]+the[\\s*]+straight[\\s*]+front[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+base[\\s*]+level[\\s*]+with[\\s*]+the[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+table\\.[\\s*]+Only[\\s*]+the[\\s*]+nose[\\s*]+sticks[\\s*]+out\\.[\\s*]+Tape[\\s*]+both[\\s*]+back[\\s*]+corners[\\s*]+down\\.",
+   "why": "K, F"
+  },
+  {
+   "id": "step_floor",
+   "page": 4,
+   "text": "The bottle stands on a folded towel on the floor, below the nose. Its cap is on tight.",
+   "regex": "(?i)The[\\s*]+bottle[\\s*]+stands[\\s*]+on[\\s*]+a[\\s*]+folded[\\s*]+towel[\\s*]+on[\\s*]+the[\\s*]+floor,[\\s*]+below[\\s*]+the[\\s*]+nose\\.[\\s*]+Its[\\s*]+cap[\\s*]+is[\\s*]+on[\\s*]+tight\\.",
+   "why": "F16"
+  },
+  {
+   "id": "step_neck",
+   "page": 4,
+   "text": "String: never round a neck, a wrist or a finger.",
+   "regex": "(?i)String:[\\s*]+never[\\s*]+round[\\s*]+a[\\s*]+neck,[\\s*]+a[\\s*]+wrist[\\s*]+or[\\s*]+a[\\s*]+finger\\.",
+   "why": "F: string"
+  },
+  {
+   "id": "step_winder",
+   "page": 4,
+   "text": "Hold the click arm out by its tab. Lower the winder onto the post, right down. Let go of the tab.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+click[\\s*]+arm[\\s*]+out[\\s*]+by[\\s*]+its[\\s*]+tab\\.[\\s*]+Lower[\\s*]+the[\\s*]+winder[\\s*]+onto[\\s*]+the[\\s*]+post,[\\s*]+right[\\s*]+down\\.[\\s*]+Let[\\s*]+go[\\s*]+of[\\s*]+the[\\s*]+tab\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_winder_easier",
+   "page": 4,
+   "text": "Tricky? The grown-up holds the tab, the child lowers the winder.",
+   "regex": "(?i)Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+tab,[\\s*]+the[\\s*]+child[\\s*]+lowers[\\s*]+the[\\s*]+winder\\.",
+   "why": "R: easier way"
+  },
+  {
+   "id": "step_pin",
+   "page": 4,
+   "text": "Push the pin down through the middle until it snaps. Pull the winder up gently: it must stay on.",
+   "regex": "(?i)Push[\\s*]+the[\\s*]+pin[\\s*]+down[\\s*]+through[\\s*]+the[\\s*]+middle[\\s*]+until[\\s*]+it[\\s*]+snaps\\.[\\s*]+Pull[\\s*]+the[\\s*]+winder[\\s*]+up[\\s*]+gently:[\\s*]+it[\\s*]+must[\\s*]+stay[\\s*]+on\\.",
+   "why": "K, F: retention"
+  },
+  {
+   "id": "step_pin_easier",
+   "page": 4,
+   "text": "Tricky? The child points to the hole, the grown-up pushes the pin in.",
+   "regex": "(?i)Tricky\\?[\\s*]+The[\\s*]+child[\\s*]+points[\\s*]+to[\\s*]+the[\\s*]+hole,[\\s*]+the[\\s*]+grown-up[\\s*]+pushes[\\s*]+the[\\s*]+pin[\\s*]+in\\.",
+   "why": "R: easier way"
+  },
+  {
+   "id": "step_stand",
+   "page": 5,
+   "text": "Stand beside the bottle. No feet, hands or heads under it.",
+   "regex": "(?i)Stand[\\s*]+beside[\\s*]+the[\\s*]+bottle\\.[\\s*]+No[\\s*]+feet,[\\s*]+hands[\\s*]+or[\\s*]+heads[\\s*]+under[\\s*]+it\\.",
+   "why": "F: raised load"
+  },
+  {
+   "id": "step_hair",
+   "page": 4,
+   "text": "Keep fingers, long hair, scarves and sleeves away from the teeth, the drum and the string.",
+   "regex": "(?i)Keep[\\s*]+fingers,[\\s*]+long[\\s*]+hair,[\\s*]+scarves[\\s*]+and[\\s*]+sleeves[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+teeth,[\\s*]+the[\\s*]+drum[\\s*]+and[\\s*]+the[\\s*]+string\\.",
+   "why": "F: pinch"
+  },
+  {
+   "id": "step_hair_p5",
+   "page": 5,
+   "text": "Keep fingers, long hair, scarves and sleeves away from the teeth, the drum and the string.",
+   "regex": "(?i)Keep[\\s*]+fingers,[\\s*]+long[\\s*]+hair,[\\s*]+scarves[\\s*]+and[\\s*]+sleeves[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+teeth,[\\s*]+the[\\s*]+drum[\\s*]+and[\\s*]+the[\\s*]+string\\.",
+   "why": "F: pinch"
+  },
+  {
+   "id": "step_groove",
+   "page": 4,
+   "text": "Lay the string in the groove of the nose. Turn the handle the way of the arrow until the string is just tight.",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+string[\\s*]+in[\\s*]+the[\\s*]+groove[\\s*]+of[\\s*]+the[\\s*]+nose\\.[\\s*]+Turn[\\s*]+the[\\s*]+handle[\\s*]+the[\\s*]+way[\\s*]+of[\\s*]+the[\\s*]+arrow[\\s*]+until[\\s*]+the[\\s*]+string[\\s*]+is[\\s*]+just[\\s*]+tight\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_groove_easier",
+   "page": 4,
+   "text": "Tricky? The grown-up lays the string in the groove, the child turns the handle.",
+   "regex": "(?i)Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+lays[\\s*]+the[\\s*]+string[\\s*]+in[\\s*]+the[\\s*]+groove,[\\s*]+the[\\s*]+child[\\s*]+turns[\\s*]+the[\\s*]+handle\\.",
+   "why": "R: easier way"
+  },
+  {
+   "id": "pin_stop",
+   "page": 4,
+   "text": "Still not? The grown-up peels loose plastic out of the hole. If the pin is cracked, stop: the grown-up puts it in the bin and prints a new one before the next session.",
+   "regex": "(?i)Still[\\s*]+not\\?[\\s*]+The[\\s*]+grown-up[\\s*]+peels[\\s*]+loose[\\s*]+plastic[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+hole\\.[\\s*]+If[\\s*]+the[\\s*]+pin[\\s*]+is[\\s*]+cracked,[\\s*]+stop:[\\s*]+the[\\s*]+grown-up[\\s*]+puts[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+and[\\s*]+prints[\\s*]+a[\\s*]+new[\\s*]+one[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session\\.",
+   "why": "F9: the grown-up is the actor"
+  },
+  {
+   "id": "step_turn",
+   "page": 5,
+   "text": "One hand presses on the back of the base. The other turns the handle the way of the arrow. When the bottle leaves the towel, count 24 clicks (two turns of the handle). Stop there and hold the handle: never lift it more than two turns.",
+   "regex": "(?i)presses on the back of the base[\\s\\S]{0,140}count 24 clicks \\(two turns of the handle\\)[\\s\\S]{0,60}never lift it more than two turns",
+   "why": "K, F"
+  },
+  {
+   "id": "step_turn_easier",
+   "page": 5,
+   "text": "Tricky? The grown-up presses on the base, the child turns the handle.",
+   "regex": "(?i)Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+presses[\\s*]+on[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+child[\\s*]+turns[\\s*]+the[\\s*]+handle\\.",
+   "why": "R: easier way"
+  },
+  {
+   "id": "base_moves_down",
+   "page": 5,
+   "text": "The base slides or tips? Stop turning. The grown-up holds the handle and lets the bottle down to the towel first. Then the grown-up puts new tape on a dry, clean table, or takes some water out of the bottle. Next time, press harder on the back of the base.",
+   "regex": "(?i)The[\\s*]+base[\\s*]+slides[\\s*]+or[\\s*]+tips\\?[\\s*]+Stop[\\s*]+turning\\.[\\s*]+The[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+handle[\\s*]+and[\\s*]+lets[\\s*]+the[\\s*]+bottle[\\s*]+down[\\s*]+to[\\s*]+the[\\s*]+towel[\\s*]+first\\.[\\s*]+Then[\\s*]+the[\\s*]+grown-up[\\s*]+puts[\\s*]+new[\\s*]+tape[\\s*]+on[\\s*]+a[\\s*]+dry,[\\s*]+clean[\\s*]+table,[\\s*]+or[\\s*]+takes[\\s*]+some[\\s*]+water[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+bottle\\.[\\s*]+Next[\\s*]+time,[\\s*]+press[\\s*]+harder[\\s*]+on[\\s*]+the[\\s*]+back[\\s*]+of[\\s*]+the[\\s*]+base\\.",
+   "why": "F15: load down before the repair"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: what will the bottle do when you let go of the handle?",
+   "regex": "(?i)guess[\\s\\S]{0,60}when you let go of the handle",
+   "why": "G"
+  },
+  {
+   "id": "step_let_go",
+   "page": 5,
+   "text": "Let go of the handle and take your hand away. Look at the bottle.",
+   "regex": "(?i)Let[\\s*]+go[\\s*]+of[\\s*]+the[\\s*]+handle[\\s*]+and[\\s*]+take[\\s*]+your[\\s*]+hand[\\s*]+away\\.[\\s*]+Look[\\s*]+at[\\s*]+the[\\s*]+bottle\\.",
+   "why": "K"
+  },
+  {
+   "id": "step_down",
+   "page": 5,
+   "text": "Grown-up only: hold the handle firmly. Turn it a little further the way of the arrow, pull the tab out and keep it out. Let the handle turn back slowly until the bottle stands on the towel.",
+   "regex": "(?i)Grown-up[\\s*]+only:[\\s*]+hold[\\s*]+the[\\s*]+handle[\\s*]+firmly\\.[\\s*]+Turn[\\s*]+it[\\s*]+a[\\s*]+little[\\s*]+further[\\s*]+the[\\s*]+way[\\s*]+of[\\s*]+the[\\s*]+arrow,[\\s*]+pull[\\s*]+the[\\s*]+tab[\\s*]+out[\\s*]+and[\\s*]+keep[\\s*]+it[\\s*]+out\\.[\\s*]+Let[\\s*]+the[\\s*]+handle[\\s*]+turn[\\s*]+back[\\s*]+slowly[\\s*]+until[\\s*]+the[\\s*]+bottle[\\s*]+stands[\\s*]+on[\\s*]+the[\\s*]+towel\\.",
+   "why": "F: lowering, K"
+  },
+  {
+   "id": "step_tab",
+   "page": 5,
+   "text": "While the bottle hangs, only the grown-up touches the tab of the click arm. Without the click arm the handle can spin back and hit fingers.",
+   "regex": "(?i)While[\\s*]+the[\\s*]+bottle[\\s*]+hangs,[\\s*]+only[\\s*]+the[\\s*]+grown-up[\\s*]+touches[\\s*]+the[\\s*]+tab[\\s*]+of[\\s*]+the[\\s*]+click[\\s*]+arm\\.[\\s*]+Without[\\s*]+the[\\s*]+click[\\s*]+arm[\\s*]+the[\\s*]+handle[\\s*]+can[\\s*]+spin[\\s*]+back[\\s*]+and[\\s*]+hit[\\s*]+fingers\\.",
+   "why": "F: rotating part"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "say_or_write",
+   "page": 6,
+   "text": "say or write",
+   "regex": "(?i)say or write",
+   "why": "R"
+  },
+  {
+   "id": "further_ruler",
+   "page": 6,
+   "text": "9–12: stand a ruler beside the bottle, on the towel. No feet, hands or heads under the bottle: read the ruler from the side.",
+   "regex": "(?i)9–12:[\\s*]+stand[\\s*]+a[\\s*]+ruler[\\s*]+beside[\\s*]+the[\\s*]+bottle,[\\s*]+on[\\s*]+the[\\s*]+towel\\.[\\s*]+No[\\s*]+feet,[\\s*]+hands[\\s*]+or[\\s*]+heads[\\s*]+under[\\s*]+the[\\s*]+bottle:[\\s*]+read[\\s*]+the[\\s*]+ruler[\\s*]+from[\\s*]+the[\\s*]+side\\.",
+   "why": "F: raised load"
+  },
+  {
+   "id": "further_down",
+   "page": 6,
+   "text": "Grown-up only: hold the handle, pull the tab out and let the bottle down slowly.",
+   "regex": "(?i)Grown-up[\\s*]+only:[\\s*]+hold[\\s*]+the[\\s*]+handle,[\\s*]+pull[\\s*]+the[\\s*]+tab[\\s*]+out[\\s*]+and[\\s*]+let[\\s*]+the[\\s*]+bottle[\\s*]+down[\\s*]+slowly\\.",
+   "why": "F: lowering"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? Take the string off the table. Store the base, the winder, the pin and the string out of reach of children under 3.",
+   "regex": "(?i)Finished\\?[\\s*]+Take[\\s*]+the[\\s*]+string[\\s*]+off[\\s*]+the[\\s*]+table\\.[\\s*]+Store[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+winder,[\\s*]+the[\\s*]+pin[\\s*]+and[\\s*]+the[\\s*]+string[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13, string"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "click arm": [
+   "pawl",
+   "catch",
+   "lever"
+  ],
+  "tab": [
+   "tongue",
+   "flap"
+  ],
+  "tooth": [
+   "cog",
+   "spike"
+  ],
+  "winder": [
+   "reel",
+   "winch",
+   "spool"
+  ],
+  "handle": [
+   "crank",
+   "knob"
+  ],
+  "nose": [
+   "jib",
+   "beak"
+  ],
+  "base": [
+   "frame",
+   "foot of the crane"
+  ],
+  "pin": [
+   "axle",
+   "peg"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings of plastic"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "prepare_bottle",
+   "when": "the day before",
+   "regex": "(?i)screw the cap on tight"
+  },
+  {
+   "id": "prepare_string",
+   "when": "the day before",
+   "regex": "(?i)tie a big double knot on top"
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)steps 1 to 8 once yourself the day before"
+  },
+  {
+   "id": "place",
+   "when": "before the child joins",
+   "regex": "(?i)folded towel on the floor below"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:[\\s\\S]{0,60}untie the bottle, empty it"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "teeth",
+   "text": "Each tooth has a gentle side and a steep side. When you turn the way of the arrow, the gentle side pushes the springy click arm aside. It springs back behind the tooth: click!",
+   "true_for": [
+    "lifting"
+   ],
+   "false_for": [
+    "turning back"
+   ]
+  },
+  {
+   "id": "stop",
+   "text": "When you let go, the bottle pulls the string and the string tries to turn the winder back. The steep side of a tooth stands against the click arm, and the winder stops.",
+   "true_for": [
+    "click arm on the teeth"
+   ],
+   "false_for": [
+    "click arm held off the teeth"
+   ]
+  },
+  {
+   "id": "sink",
+   "text": "The bottle sinks a little, until the next tooth meets the click arm. That is less than one click: less than 1 cm.",
+   "true_for": [
+    "click arm on the teeth"
+   ],
+   "false_for": [
+    "click arm held off the teeth"
+   ]
+  },
+  {
+   "id": "off",
+   "text": "With the click arm held off the teeth, only the grown-up's hand holds the bottle. The handle turns back and the bottle goes down.",
+   "true_for": [
+    "click arm held off the teeth"
+   ],
+   "false_for": [
+    "click arm on the teeth"
+   ]
+  },
+  {
+   "id": "name",
+   "text": "A toothed wheel with a click arm is called a ratchet.",
+   "true_for": [
+    "always"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "honest",
+   "text": "The click arm does not lift the bottle. Your hand does that. The click arm only stops the bottle from going down again.",
+   "true_for": [
+    "always"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "further",
+   "text": "One turn has 12 clicks. Divide the height of one turn by 12: that is about the height of one click, and the most the bottle can sink.",
+   "true_for": [
+    "9-12, first two turns after the towel"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 5 step 6",
+   "part": "bottle, lifted by the winder",
+   "load_off_by": "child turns; the click arm holds between clicks",
+   "hands_away": "no feet, hands or heads under the bottle",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5 step 7",
+   "part": "bottle, held by the click arm",
+   "load_off_by": "nobody: the click arm holds it",
+   "hands_away": "the child's hand leaves the handle; nobody touches the tab",
+   "hands": {
+    "grown-up": 0,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 5 step 8 and page 6, 9-12",
+   "part": "bottle, let down",
+   "load_off_by": "grown-up: one hand on the handle, one on the tab; the tape holds the base",
+   "hands_away": "the child's hands and feet stay away",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "last page, answer",
+   "text": "the bottle does not fall; it sinks less than 1 cm",
+   "model_output": "sinks 0.4 / 3.6 / 6.9 mm (5th / middle / 95th); stays in 100.0 % of 4000 simulated homes",
+   "result": "clear"
+  },
+  {
+   "where": "step 8 and last page",
+   "text": "click arm held off: the bottle goes down",
+   "model_output": "runs back in 100.0 % of homes, in 100.0 % with all friction doubled",
+   "result": "clear"
+  },
+  {
+   "where": "page 2, what to expect",
+   "text": "two turns lift the bottle about 17 cm",
+   "model_output": "160.0 / 172.1 / 187.1 mm",
+   "result": "ok"
+  },
+  {
+   "where": "page 2, what to expect",
+   "text": "the handle turns with a light push",
+   "model_output": "1.4 / 2.2 / 3.2 N",
+   "result": "ok; the card never says it is easier than pulling the string: that holds in only 19.8 % of homes"
+  },
+  {
+   "where": "step 1",
+   "text": "tape both back corners down",
+   "model_output": "without tape and hand the base has less than 1.5 times the reserve it needs against lifting in 100.0 % of homes; with two strips it has it in 100.0 %",
+   "result": "ok: the tape is needed"
+  },
+  {
+   "where": "9-12",
+   "text": "one turn divided by 12 is one click",
+   "model_output": "one turn 80.0 / 86.1 / 93.6 mm, one click 6.9 mm",
+   "result": "ok"
+  }
+ ]
+}

@@ -1,0 +1,692 @@
+{
+ "item": "EM+1",
+ "title": "How Far Does the Magnet Reach?",
+ "station": null,
+ "concept": "A magnet pulls steel across a gap, without touching it. The pull gets weaker very fast as the gap grows, and it goes through paper, card and foil.",
+ "variable": "the gap of air between the stand's underside and the tip of the clip, set with the string; the same magnet and the same clip",
+ "explorers_question": "How far away can the magnet still hold up a paper clip?",
+ "answer": {
+  "statement": "The clip floats across a gap of about two fingers (about 22 to 28 mm). Then the pull is weaker than the clip's weight and it falls. Paper, card and foil in the gap do not stop the pull.",
+  "tokens": [
+   "(?i)\\babout two fingers\\b",
+   "(?i)\\b22 to 28 mm\\b",
+   "(?i)\\b(go|goes|went) (right )?through (paper|card|foil)\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bweaker than the clip's weight\\b",
+   "(?i)\\bpull (gets|got|grows) weaker\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the clip on the stand's underside, on its string, floating at a small gap, and lying on the base. Never the gap at which it falls, never a number for the reach, never what a sheet does. The Grown-up check gives the numbers to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "It has to touch. With any gap at all, the clip falls.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)it has to touch"
+  },
+  {
+   "guess": "About 10 mm, as wide as one finger.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)as wide as one finger"
+  },
+  {
+   "guess": "About 25 mm, as wide as two fingers.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)as wide as two fingers"
+  }
+ ],
+ "parts": [
+  {
+   "id": "stand",
+   "name": "stand",
+   "qty": 1,
+   "role": "holds the wand over the gap; has the scale and the string hole",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "wand",
+   "name": "wand",
+   "qty": 1,
+   "role": "magnet holder: one disc magnet, 25 × 5 mm, sealed inside",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": "EM-1",
+   "note": "not reprinted: EM-1 out/wand; a family without it prints the wand alone, with the pause at 6.2 mm"
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "paper clip",
+    "qty": "1, plain steel, 30 to 35 mm long"
+   },
+   {
+    "item": "string, thin, or sewing thread",
+    "qty": "50 cm"
+   },
+   {
+    "item": "tape",
+    "qty": "a little"
+   },
+   {
+    "item": "paper",
+    "qty": "a sheet about 10 × 15 cm, and one to write on"
+   },
+   {
+    "item": "card",
+    "qty": "a piece about 10 × 15 cm"
+   },
+   {
+    "item": "aluminium foil",
+    "qty": "a piece about 10 × 15 cm"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "second paper clip",
+    "why": "go further: twice the weight"
+   },
+   {
+    "item": "marker",
+    "why": "colours the lines of the scale"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "reach_low",
+   "what": "widest gap, one clip, low end, 9 of 10 homes",
+   "unit": "mm",
+   "tolerance": 1,
+   "booklet_regex": "(?i)up to about (\\d+) to \\d+ mm",
+   "page": 2
+  },
+  {
+   "id": "reach_high",
+   "what": "widest gap, one clip, high end, 9 of 10 homes",
+   "unit": "mm",
+   "tolerance": 1,
+   "booklet_regex": "(?i)up to about \\d+ to (\\d+) mm",
+   "page": 2
+  },
+  {
+   "id": "sheet_gap_mm",
+   "what": "gap set for the sheet test",
+   "unit": "mm",
+   "tolerance": 0,
+   "booklet_regex": "(?i)foil in a (\\d+) mm gap",
+   "page": 2
+  },
+  {
+   "id": "two_less_middle",
+   "what": "how much smaller the gap is with two clips",
+   "unit": "mm",
+   "tolerance": 1,
+   "booklet_regex": "(?i)gap is about (\\d+) mm smaller",
+   "page": 2
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "The clip does not stick to the stand's underside.",
+   "recovery": "Is the wand in the drawer with its three dots down, pushed in as far as it goes? Is the clip steel? Hold it near the wand: the wand must pull it.",
+   "fix_regex": "(?i)three[\\s*]+dots[\\s*]+down,[\\s*]+pushed[\\s*]+in[\\s*]+as[\\s*]+far[\\s*]+as[\\s*]+it[\\s*]+goes"
+  },
+  {
+   "symptom": "The clip falls as soon as it lets go of the stand.",
+   "recovery": "The string jerked. Lift the clip up again and pull more slowly, with one hand on the stand's foot.",
+   "fix_regex": "(?i)pull[\\s*]+more[\\s*]+slowly"
+  },
+  {
+   "symptom": "The clip will not sink when you pull.",
+   "recovery": "The string is caught. Look under the base: it must run straight from the hole to the front edge.",
+   "fix_regex": "(?i)The[\\s*]+string[\\s*]+is[\\s*]+caught\\."
+  },
+  {
+   "symptom": "Your three numbers are far apart.",
+   "recovery": "Keep your eyes level with the top of the clip and the string quite still. Take the middle number.",
+   "fix_regex": "(?i)Take[\\s*]+the[\\s*]+middle[\\s*]+number"
+  },
+  {
+   "symptom": "The clip falls when you slide a sheet in.",
+   "recovery": "The sheet touched the clip or the string. Set the clip to 15 again and slide the sheet in flat, close under the stand.",
+   "fix_regex": "(?i)The[\\s*]+sheet[\\s*]+touched[\\s*]+the[\\s*]+clip[\\s*]+or[\\s*]+the[\\s*]+string\\."
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: the magnet wand from station 21; 1 steel paper clip, 30 to 35 mm long; 50 cm of thin string or sewing thread; sticky tape; a sheet of paper, a piece of card and a piece of aluminium foil, each about 10 × 15 cm; a pencil and paper to write on.",
+   "regex": "(?i)Needed:[\\s*]+the[\\s*]+magnet[\\s*]+wand[\\s*]+from[\\s*]+station[\\s*]+21;[\\s*]+1[\\s*]+steel[\\s*]+paper[\\s*]+clip,[\\s*]+30[\\s*]+to[\\s*]+35[\\s*]+mm[\\s*]+long;[\\s*]+50[\\s*]+cm[\\s*]+of[\\s*]+thin[\\s*]+string[\\s*]+or[\\s*]+sewing[\\s*]+thread;[\\s*]+sticky[\\s*]+tape;[\\s*]+a[\\s*]+sheet[\\s*]+of[\\s*]+paper,[\\s*]+a[\\s*]+piece[\\s*]+of[\\s*]+card[\\s*]+and[\\s*]+a[\\s*]+piece[\\s*]+of[\\s*]+aluminium[\\s*]+foil,[\\s*]+each[\\s*]+about[\\s*]+10[\\s*]+×[\\s*]+15[\\s*]+cm;[\\s*]+a[\\s*]+pencil[\\s*]+and[\\s*]+paper[\\s*]+to[\\s*]+write[\\s*]+on\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a second paper clip of the same size, for the go-further; a dark marker, to colour the lines of the scale.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+second[\\s*]+paper[\\s*]+clip[\\s*]+of[\\s*]+the[\\s*]+same[\\s*]+size,[\\s*]+for[\\s*]+the[\\s*]+go-further;[\\s*]+a[\\s*]+dark[\\s*]+marker,[\\s*]+to[\\s*]+colour[\\s*]+the[\\s*]+lines[\\s*]+of[\\s*]+the[\\s*]+scale\\.",
+   "why": "B"
+  },
+  {
+   "id": "wand_source",
+   "page": 1,
+   "text": "From station 21, The Invisible Pull Maze: the magnet wand. No wand yet? A grown-up prints it alone from the files of station 21, about 12 g more, and seals one disc magnet, 25 mm across and 5 mm thick, inside it.",
+   "regex": "(?i)From[\\s*]+station[\\s*]+21,[\\s*]+The[\\s*]+Invisible[\\s*]+Pull[\\s*]+Maze:[\\s*]+the[\\s*]+magnet[\\s*]+wand\\.[\\s*]+No[\\s*]+wand[\\s*]+yet\\?[\\s*]+A[\\s*]+grown-up[\\s*]+prints[\\s*]+it[\\s*]+alone[\\s*]+from[\\s*]+the[\\s*]+files[\\s*]+of[\\s*]+station[\\s*]+21,[\\s*]+about[\\s*]+12[\\s*]+g[\\s*]+more,[\\s*]+and[\\s*]+seals[\\s*]+one[\\s*]+disc[\\s*]+magnet,[\\s*]+25[\\s*]+mm[\\s*]+across[\\s*]+and[\\s*]+5[\\s*]+mm[\\s*]+thick,[\\s*]+inside[\\s*]+it\\.",
+   "why": "B, K"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download EM-plus-1-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (one plate).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+EM-plus-1-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(one[\\s*]+plate\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, your slicer's standard 0.20 mm profile, no supports, no brim. Leave the stand as it lies on the plate: on its back, open front up.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+stand[\\s*]+as[\\s*]+it[\\s*]+lies[\\s*]+on[\\s*]+the[\\s*]+plate:[\\s*]+on[\\s*]+its[\\s*]+back,[\\s*]+open[\\s*]+front[\\s*]+up\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "wand_pause",
+   "page": 2,
+   "text": "Printing the wand too? Add a pause at 6.2 mm in the slicer. At the pause, lay the magnet flat in the pocket, below its rim, and resume: the printer closes the lid. You do this alone. Keep the magnet away from the printer's steel parts and your fingers out of its way: it can pinch. The nozzle and bed stay hot. Children never handle the loose magnet.",
+   "regex": "(?i)Printing[\\s*]+the[\\s*]+wand[\\s*]+too\\?[\\s*]+Add[\\s*]+a[\\s*]+pause[\\s*]+at[\\s*]+6\\.2[\\s*]+mm[\\s*]+in[\\s*]+the[\\s*]+slicer\\.[\\s*]+At[\\s*]+the[\\s*]+pause,[\\s*]+lay[\\s*]+the[\\s*]+magnet[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+pocket,[\\s*]+below[\\s*]+its[\\s*]+rim,[\\s*]+and[\\s*]+resume:[\\s*]+the[\\s*]+printer[\\s*]+closes[\\s*]+the[\\s*]+lid\\.[\\s*]+You[\\s*]+do[\\s*]+this[\\s*]+alone\\.[\\s*]+Keep[\\s*]+the[\\s*]+magnet[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+printer's[\\s*]+steel[\\s*]+parts[\\s*]+and[\\s*]+your[\\s*]+fingers[\\s*]+out[\\s*]+of[\\s*]+its[\\s*]+way:[\\s*]+it[\\s*]+can[\\s*]+pinch\\.[\\s*]+The[\\s*]+nozzle[\\s*]+and[\\s*]+bed[\\s*]+stay[\\s*]+hot\\.[\\s*]+Children[\\s*]+never[\\s*]+handle[\\s*]+the[\\s*]+loose[\\s*]+magnet\\.",
+   "why": "F9, F10, A"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand, also inside the string hole. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+inside[\\s*]+the[\\s*]+string[\\s*]+hole\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: hold the wand with its three dots down and its handle to the right. Lift it over the low ridge and slide it into the drawer from the front, as far as it goes. Tip the stand forward a little: the wand stays in.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+hold[\\s*]+the[\\s*]+wand[\\s*]+with[\\s*]+its[\\s*]+three[\\s*]+dots[\\s*]+down[\\s*]+and[\\s*]+its[\\s*]+handle[\\s*]+to[\\s*]+the[\\s*]+right\\.[\\s*]+Lift[\\s*]+it[\\s*]+over[\\s*]+the[\\s*]+low[\\s*]+ridge[\\s*]+and[\\s*]+slide[\\s*]+it[\\s*]+into[\\s*]+the[\\s*]+drawer[\\s*]+from[\\s*]+the[\\s*]+front,[\\s*]+as[\\s*]+far[\\s*]+as[\\s*]+it[\\s*]+goes\\.[\\s*]+Tip[\\s*]+the[\\s*]+stand[\\s*]+forward[\\s*]+a[\\s*]+little:[\\s*]+the[\\s*]+wand[\\s*]+stays[\\s*]+in\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "scale_colour",
+   "page": 2,
+   "text": "Are the lines of the scale hard to see? Go over them with the marker or the pencil.",
+   "regex": "(?i)Are[\\s*]+the[\\s*]+lines[\\s*]+of[\\s*]+the[\\s*]+scale[\\s*]+hard[\\s*]+to[\\s*]+see\\?[\\s*]+Go[\\s*]+over[\\s*]+them[\\s*]+with[\\s*]+the[\\s*]+marker[\\s*]+or[\\s*]+the[\\s*]+pencil\\.",
+   "why": "R"
+  },
+  {
+   "id": "tie_clip",
+   "page": 2,
+   "text": "The day before, tie one end of the string to the lower, round end of the paper clip with a double knot. Lead the other end down through the hole in the base and out under the front edge. Fold a piece of tape round that end, 2 cm wide, as a flag: now the string cannot slip back through.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+tie[\\s*]+one[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+string[\\s*]+to[\\s*]+the[\\s*]+lower,[\\s*]+round[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+with[\\s*]+a[\\s*]+double[\\s*]+knot\\.[\\s*]+Lead[\\s*]+the[\\s*]+other[\\s*]+end[\\s*]+down[\\s*]+through[\\s*]+the[\\s*]+hole[\\s*]+in[\\s*]+the[\\s*]+base[\\s*]+and[\\s*]+out[\\s*]+under[\\s*]+the[\\s*]+front[\\s*]+edge\\.[\\s*]+Fold[\\s*]+a[\\s*]+piece[\\s*]+of[\\s*]+tape[\\s*]+round[\\s*]+that[\\s*]+end,[\\s*]+2[\\s*]+cm[\\s*]+wide,[\\s*]+as[\\s*]+a[\\s*]+flag:[\\s*]+now[\\s*]+the[\\s*]+string[\\s*]+cannot[\\s*]+slip[\\s*]+back[\\s*]+through\\.",
+   "why": "K, F13"
+  },
+  {
+   "id": "clip_steel",
+   "page": 2,
+   "text": "Use a plain steel clip or one with a plastic coat, never one of brass or plastic alone. The wand must pull it.",
+   "regex": "(?i)Use[\\s*]+a[\\s*]+plain[\\s*]+steel[\\s*]+clip[\\s*]+or[\\s*]+one[\\s*]+with[\\s*]+a[\\s*]+plastic[\\s*]+coat,[\\s*]+never[\\s*]+one[\\s*]+of[\\s*]+brass[\\s*]+or[\\s*]+plastic[\\s*]+alone\\.[\\s*]+The[\\s*]+wand[\\s*]+must[\\s*]+pull[\\s*]+it\\.",
+   "why": "K"
+  },
+  {
+   "id": "try_once",
+   "page": 2,
+   "text": "The day before, try steps 3 to 6 once. The clip should float.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+steps[\\s*]+3[\\s*]+to[\\s*]+6[\\s*]+once\\.[\\s*]+The[\\s*]+clip[\\s*]+should[\\s*]+float\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: a clear table, away from phones, bank cards and the printer. Put scissors and other steel things away.",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+clear[\\s*]+table,[\\s*]+away[\\s*]+from[\\s*]+phones,[\\s*]+bank[\\s*]+cards[\\s*]+and[\\s*]+the[\\s*]+printer\\.[\\s*]+Put[\\s*]+scissors[\\s*]+and[\\s*]+other[\\s*]+steel[\\s*]+things[\\s*]+away\\.",
+   "why": "F10, K"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): the clip floats across a gap of up to about 22 to 28 mm, and three tries differ by about 3 mm. Paper, card and foil in a 15 mm gap change nothing. With a second clip the gap is about 4 mm smaller.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+the[\\s*]+clip[\\s*]+floats[\\s*]+across[\\s*]+a[\\s*]+gap[\\s*]+of[\\s*]+up[\\s*]+to[\\s*]+about[\\s*]+22[\\s*]+to[\\s*]+28[\\s*]+mm,[\\s*]+and[\\s*]+three[\\s*]+tries[\\s*]+differ[\\s*]+by[\\s*]+about[\\s*]+3[\\s*]+mm\\.[\\s*]+Paper,[\\s*]+card[\\s*]+and[\\s*]+foil[\\s*]+in[\\s*]+a[\\s*]+15[\\s*]+mm[\\s*]+gap[\\s*]+change[\\s*]+nothing\\.[\\s*]+With[\\s*]+a[\\s*]+second[\\s*]+clip[\\s*]+the[\\s*]+gap[\\s*]+is[\\s*]+about[\\s*]+4[\\s*]+mm[\\s*]+smaller\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, check, cut the string and the sheets, tie the clip, tape the feet, hook on the second clip. The child does: slides the wand in, guesses, pulls the string, reads the scale, tests the sheets and writes.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+cut[\\s*]+the[\\s*]+string[\\s*]+and[\\s*]+the[\\s*]+sheets,[\\s*]+tie[\\s*]+the[\\s*]+clip,[\\s*]+tape[\\s*]+the[\\s*]+feet,[\\s*]+hook[\\s*]+on[\\s*]+the[\\s*]+second[\\s*]+clip\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+slides[\\s*]+the[\\s*]+wand[\\s*]+in,[\\s*]+guesses,[\\s*]+pulls[\\s*]+the[\\s*]+string,[\\s*]+reads[\\s*]+the[\\s*]+scale,[\\s*]+tests[\\s*]+the[\\s*]+sheets[\\s*]+and[\\s*]+writes\\.",
+   "why": "F17"
+  },
+  {
+   "id": "small_hands",
+   "page": 3,
+   "text": "Two hands not enough? You hold the string still while the child lifts the clip and reads.",
+   "regex": "(?i)Two[\\s*]+hands[\\s*]+not[\\s*]+enough\\?[\\s*]+You[\\s*]+hold[\\s*]+the[\\s*]+string[\\s*]+still[\\s*]+while[\\s*]+the[\\s*]+child[\\s*]+lifts[\\s*]+the[\\s*]+clip[\\s*]+and[\\s*]+reads\\.",
+   "why": "R"
+  },
+  {
+   "id": "one_magnet",
+   "page": 3,
+   "text": "One magnet only, sealed inside the wand. No other magnet is out during the session, and nobody opens the wand.",
+   "regex": "(?i)One[\\s*]+magnet[\\s*]+only,[\\s*]+sealed[\\s*]+inside[\\s*]+the[\\s*]+wand\\.[\\s*]+No[\\s*]+other[\\s*]+magnet[\\s*]+is[\\s*]+out[\\s*]+during[\\s*]+the[\\s*]+session,[\\s*]+and[\\s*]+nobody[\\s*]+opens[\\s*]+the[\\s*]+wand\\.",
+   "why": "F10"
+  },
+  {
+   "id": "implants",
+   "page": 3,
+   "text": "Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+wand[\\s*]+at[\\s*]+least[\\s*]+10[\\s*]+cm[\\s*]+from[\\s*]+phones,[\\s*]+bank[\\s*]+cards[\\s*]+and[\\s*]+anyone[\\s*]+with[\\s*]+a[\\s*]+pacemaker[\\s*]+or[\\s*]+other[\\s*]+implant\\.",
+   "why": "F10"
+  },
+  {
+   "id": "pinch",
+   "page": 3,
+   "text": "The wand can pinch skin against steel: no finger between the wand and any steel. Test only paper, card and foil in the gap, nothing made of steel.",
+   "regex": "(?i)The[\\s*]+wand[\\s*]+can[\\s*]+pinch[\\s*]+skin[\\s*]+against[\\s*]+steel:[\\s*]+no[\\s*]+finger[\\s*]+between[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+any[\\s*]+steel\\.[\\s*]+Test[\\s*]+only[\\s*]+paper,[\\s*]+card[\\s*]+and[\\s*]+foil[\\s*]+in[\\s*]+the[\\s*]+gap,[\\s*]+nothing[\\s*]+made[\\s*]+of[\\s*]+steel\\.",
+   "why": "F10"
+  },
+  {
+   "id": "tape_feet",
+   "page": 3,
+   "text": "Tape both feet of the stand to the table, so that a pull on the string or a knock on the handle cannot tip it.",
+   "regex": "(?i)Tape[\\s*]+both[\\s*]+feet[\\s*]+of[\\s*]+the[\\s*]+stand[\\s*]+to[\\s*]+the[\\s*]+table,[\\s*]+so[\\s*]+that[\\s*]+a[\\s*]+pull[\\s*]+on[\\s*]+the[\\s*]+string[\\s*]+or[\\s*]+a[\\s*]+knock[\\s*]+on[\\s*]+the[\\s*]+handle[\\s*]+cannot[\\s*]+tip[\\s*]+it\\.",
+   "why": "F"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "The smallest thing the child handles is the paper clip: at least 30 mm long, and always tied to the string. The second clip is yours: you hook it on and take it off.",
+   "regex": "(?i)The[\\s*]+smallest[\\s*]+thing[\\s*]+the[\\s*]+child[\\s*]+handles[\\s*]+is[\\s*]+the[\\s*]+paper[\\s*]+clip:[\\s*]+at[\\s*]+least[\\s*]+30[\\s*]+mm[\\s*]+long,[\\s*]+and[\\s*]+always[\\s*]+tied[\\s*]+to[\\s*]+the[\\s*]+string\\.[\\s*]+The[\\s*]+second[\\s*]+clip[\\s*]+is[\\s*]+yours:[\\s*]+you[\\s*]+hook[\\s*]+it[\\s*]+on[\\s*]+and[\\s*]+take[\\s*]+it[\\s*]+off\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the wand's head, the stand's drawer, columns and feet for cracks, and check the knot on the clip.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+wand's[\\s*]+head,[\\s*]+the[\\s*]+stand's[\\s*]+drawer,[\\s*]+columns[\\s*]+and[\\s*]+feet[\\s*]+for[\\s*]+cracks,[\\s*]+and[\\s*]+check[\\s*]+the[\\s*]+knot[\\s*]+on[\\s*]+the[\\s*]+clip\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the wand cracks or opens, if the drawer, a column, the base or a foot of the stand cracks, or if the clip comes off its string: put everything away, and keep a loose magnet or clip from the child. A wand that opens is never used again.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+wand[\\s*]+cracks[\\s*]+or[\\s*]+opens,[\\s*]+if[\\s*]+the[\\s*]+drawer,[\\s*]+a[\\s*]+column,[\\s*]+the[\\s*]+base[\\s*]+or[\\s*]+a[\\s*]+foot[\\s*]+of[\\s*]+the[\\s*]+stand[\\s*]+cracks,[\\s*]+or[\\s*]+if[\\s*]+the[\\s*]+clip[\\s*]+comes[\\s*]+off[\\s*]+its[\\s*]+string:[\\s*]+put[\\s*]+everything[\\s*]+away,[\\s*]+and[\\s*]+keep[\\s*]+a[\\s*]+loose[\\s*]+magnet[\\s*]+or[\\s*]+clip[\\s*]+from[\\s*]+the[\\s*]+child\\.[\\s*]+A[\\s*]+wand[\\s*]+that[\\s*]+opens[\\s*]+is[\\s*]+never[\\s*]+used[\\s*]+again\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the wand, the paper clips, the string and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+wand,[\\s*]+the[\\s*]+paper[\\s*]+clips,[\\s*]+the[\\s*]+string[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: take the wand out of the drawer first. Count the paper clips back in. Take the tape off the table and put it in the bin with the foil and the string.",
+   "regex": "(?i)Clean-up:[\\s*]+take[\\s*]+the[\\s*]+wand[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+drawer[\\s*]+first\\.[\\s*]+Count[\\s*]+the[\\s*]+paper[\\s*]+clips[\\s*]+back[\\s*]+in\\.[\\s*]+Take[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+with[\\s*]+the[\\s*]+foil[\\s*]+and[\\s*]+the[\\s*]+string\\.",
+   "why": "F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the wand, the stand and the clips in a closed box, out of reach of children under 3 and away from phones and bank cards.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+wand,[\\s*]+the[\\s*]+stand[\\s*]+and[\\s*]+the[\\s*]+clips[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3[\\s*]+and[\\s*]+away[\\s*]+from[\\s*]+phones[\\s*]+and[\\s*]+bank[\\s*]+cards\\.",
+   "why": "F13, F10"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What pulls the clip up? What pulls it down?\" Let the child guess and find out first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+pulls[\\s*]+the[\\s*]+clip[\\s*]+up\\?[\\s*]+What[\\s*]+pulls[\\s*]+it[\\s*]+down\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+and[\\s*]+find[\\s*]+out[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "tape_feet_step",
+   "page": 4,
+   "text": "A grown-up tapes both feet of the stand to the table.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+tapes[\\s*]+both[\\s*]+feet[\\s*]+of[\\s*]+the[\\s*]+stand[\\s*]+to[\\s*]+the[\\s*]+table\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "implants_step",
+   "page": 4,
+   "text": "Keep the wand at least 10 cm from phones, bank cards and anyone with a pacemaker or other implant.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+wand[\\s*]+at[\\s*]+least[\\s*]+10[\\s*]+cm[\\s*]+from[\\s*]+phones,[\\s*]+bank[\\s*]+cards[\\s*]+and[\\s*]+anyone[\\s*]+with[\\s*]+a[\\s*]+pacemaker[\\s*]+or[\\s*]+other[\\s*]+implant\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "pinch_step",
+   "page": 4,
+   "text": "No finger between the wand and any steel. Never open the wand.",
+   "regex": "(?i)No[\\s*]+finger[\\s*]+between[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+any[\\s*]+steel\\.[\\s*]+Never[\\s*]+open[\\s*]+the[\\s*]+wand\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "dots_down",
+   "page": 4,
+   "text": "Three dots down, handle to the right.",
+   "regex": "(?i)Three[\\s*]+dots[\\s*]+down,[\\s*]+handle[\\s*]+to[\\s*]+the[\\s*]+right\\.",
+   "why": "K"
+  },
+  {
+   "id": "dot_check",
+   "page": 4,
+   "text": "Look from below: one dot shows under the handle, beside the stand.",
+   "regex": "(?i)Look[\\s*]+from[\\s*]+below:[\\s*]+one[\\s*]+dot[\\s*]+shows[\\s*]+under[\\s*]+the[\\s*]+handle,[\\s*]+beside[\\s*]+the[\\s*]+stand\\.",
+   "why": "K"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "hold_string",
+   "page": 5,
+   "text": "The clip falls? Keep the string still. With your other hand, lift the clip until the string is tight. Read the number at its top.",
+   "regex": "(?i)The[\\s*]+clip[\\s*]+falls\\?[\\s*]+Keep[\\s*]+the[\\s*]+string[\\s*]+still\\.[\\s*]+With[\\s*]+your[\\s*]+other[\\s*]+hand,[\\s*]+lift[\\s*]+the[\\s*]+clip[\\s*]+until[\\s*]+the[\\s*]+string[\\s*]+is[\\s*]+tight\\.[\\s*]+Read[\\s*]+the[\\s*]+number[\\s*]+at[\\s*]+its[\\s*]+top\\.",
+   "why": "K"
+  },
+  {
+   "id": "eye_level",
+   "page": 5,
+   "text": "Bring your eyes level with the top of the clip.",
+   "regex": "(?i)Bring[\\s*]+your[\\s*]+eyes[\\s*]+level[\\s*]+with[\\s*]+the[\\s*]+top[\\s*]+of[\\s*]+the[\\s*]+clip\\.",
+   "why": "K"
+  },
+  {
+   "id": "middle_number",
+   "page": 5,
+   "text": "Do it three times. Take the middle number.",
+   "regex": "(?i)Do[\\s*]+it[\\s*]+three[\\s*]+times\\.[\\s*]+Take[\\s*]+the[\\s*]+middle[\\s*]+number\\.",
+   "why": "K"
+  },
+  {
+   "id": "no_steel_step",
+   "page": 5,
+   "text": "Test only paper, card and foil in the gap, nothing made of steel.",
+   "regex": "(?i)Test[\\s*]+only[\\s*]+paper,[\\s*]+card[\\s*]+and[\\s*]+foil[\\s*]+in[\\s*]+the[\\s*]+gap,[\\s*]+nothing[\\s*]+made[\\s*]+of[\\s*]+steel\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "stop_step",
+   "page": 5,
+   "text": "Something cracks, or the clip comes off its string? Stop and give it to the grown-up.",
+   "regex": "(?i)Something[\\s*]+cracks,[\\s*]+or[\\s*]+the[\\s*]+clip[\\s*]+comes[\\s*]+off[\\s*]+its[\\s*]+string\\?[\\s*]+Stop[\\s*]+and[\\s*]+give[\\s*]+it[\\s*]+to[\\s*]+the[\\s*]+grown-up\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "second_clip_step",
+   "page": 6,
+   "text": "A grown-up hooks the second clip onto the lower end of the first. The grown-up takes it off again afterwards.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+hooks[\\s*]+the[\\s*]+second[\\s*]+clip[\\s*]+onto[\\s*]+the[\\s*]+lower[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+first\\.[\\s*]+The[\\s*]+grown-up[\\s*]+takes[\\s*]+it[\\s*]+off[\\s*]+again[\\s*]+afterwards\\.",
+   "why": "F13: at the step"
+  },
+  {
+   "id": "pinch_further",
+   "page": 6,
+   "text": "No finger between the wand and any steel.",
+   "regex": "(?i)No[\\s*]+finger[\\s*]+between[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+any[\\s*]+steel\\.",
+   "why": "F: 9–12 step"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "wand": [
+   "magnet wand holder"
+  ],
+  "stand": [
+   "tower",
+   "frame",
+   "rack"
+  ],
+  "drawer": [
+   "tray",
+   "shelf"
+  ],
+  "gap": [
+   "space",
+   "distance"
+  ],
+  "pull": [
+   "force field",
+   "power",
+   "magic"
+  ],
+  "clip": [
+   "fastener"
+  ],
+  "string": [
+   "cord",
+   "tether"
+  ],
+  "scale": [
+   "ruler"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+inside[\\s*]+the[\\s*]+string[\\s*]+hole\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "wand_pause",
+   "when": "only without a wand: during printing",
+   "regex": "(?i)Printing[\\s*]+the[\\s*]+wand[\\s*]+too\\?[\\s*]+Add[\\s*]+a[\\s*]+pause[\\s*]+at[\\s*]+6\\.2[\\s*]+mm[\\s*]+in[\\s*]+the[\\s*]+slicer\\.[\\s*]+At[\\s*]+the[\\s*]+pause,[\\s*]+lay[\\s*]+the[\\s*]+magnet[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+pocket,[\\s*]+below[\\s*]+its[\\s*]+rim,[\\s*]+and[\\s*]+resume:[\\s*]+the[\\s*]+printer[\\s*]+closes[\\s*]+the[\\s*]+lid\\.[\\s*]+You[\\s*]+do[\\s*]+this[\\s*]+alone\\.[\\s*]+Keep[\\s*]+the[\\s*]+magnet[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+printer's[\\s*]+steel[\\s*]+parts[\\s*]+and[\\s*]+your[\\s*]+fingers[\\s*]+out[\\s*]+of[\\s*]+its[\\s*]+way:[\\s*]+it[\\s*]+can[\\s*]+pinch\\.[\\s*]+The[\\s*]+nozzle[\\s*]+and[\\s*]+bed[\\s*]+stay[\\s*]+hot\\.[\\s*]+Children[\\s*]+never[\\s*]+handle[\\s*]+the[\\s*]+loose[\\s*]+magnet\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+hold[\\s*]+the[\\s*]+wand[\\s*]+with[\\s*]+its[\\s*]+three[\\s*]+dots[\\s*]+down[\\s*]+and[\\s*]+its[\\s*]+handle[\\s*]+to[\\s*]+the[\\s*]+right\\.[\\s*]+Lift[\\s*]+it[\\s*]+over[\\s*]+the[\\s*]+low[\\s*]+ridge[\\s*]+and[\\s*]+slide[\\s*]+it[\\s*]+into[\\s*]+the[\\s*]+drawer[\\s*]+from[\\s*]+the[\\s*]+front,[\\s*]+as[\\s*]+far[\\s*]+as[\\s*]+it[\\s*]+goes\\.[\\s*]+Tip[\\s*]+the[\\s*]+stand[\\s*]+forward[\\s*]+a[\\s*]+little:[\\s*]+the[\\s*]+wand[\\s*]+stays[\\s*]+in\\."
+  },
+  {
+   "id": "scale_colour",
+   "when": "right after printing",
+   "regex": "(?i)Are[\\s*]+the[\\s*]+lines[\\s*]+of[\\s*]+the[\\s*]+scale[\\s*]+hard[\\s*]+to[\\s*]+see\\?[\\s*]+Go[\\s*]+over[\\s*]+them[\\s*]+with[\\s*]+the[\\s*]+marker[\\s*]+or[\\s*]+the[\\s*]+pencil\\."
+  },
+  {
+   "id": "tie_clip",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+tie[\\s*]+one[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+string[\\s*]+to[\\s*]+the[\\s*]+lower,[\\s*]+round[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+paper[\\s*]+clip[\\s*]+with[\\s*]+a[\\s*]+double[\\s*]+knot\\.[\\s*]+Lead[\\s*]+the[\\s*]+other[\\s*]+end[\\s*]+down[\\s*]+through[\\s*]+the[\\s*]+hole[\\s*]+in[\\s*]+the[\\s*]+base[\\s*]+and[\\s*]+out[\\s*]+under[\\s*]+the[\\s*]+front[\\s*]+edge\\.[\\s*]+Fold[\\s*]+a[\\s*]+piece[\\s*]+of[\\s*]+tape[\\s*]+round[\\s*]+that[\\s*]+end,[\\s*]+2[\\s*]+cm[\\s*]+wide,[\\s*]+as[\\s*]+a[\\s*]+flag:[\\s*]+now[\\s*]+the[\\s*]+string[\\s*]+cannot[\\s*]+slip[\\s*]+back[\\s*]+through\\."
+  },
+  {
+   "id": "try_once",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+try[\\s*]+steps[\\s*]+3[\\s*]+to[\\s*]+6[\\s*]+once\\.[\\s*]+The[\\s*]+clip[\\s*]+should[\\s*]+float\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+clear[\\s*]+table,[\\s*]+away[\\s*]+from[\\s*]+phones,[\\s*]+bank[\\s*]+cards[\\s*]+and[\\s*]+the[\\s*]+printer\\.[\\s*]+Put[\\s*]+scissors[\\s*]+and[\\s*]+other[\\s*]+steel[\\s*]+things[\\s*]+away\\."
+  },
+  {
+   "id": "tape_feet",
+   "when": "the day itself",
+   "regex": "(?i)Tape[\\s*]+both[\\s*]+feet[\\s*]+of[\\s*]+the[\\s*]+stand[\\s*]+to[\\s*]+the[\\s*]+table,[\\s*]+so[\\s*]+that[\\s*]+a[\\s*]+pull[\\s*]+on[\\s*]+the[\\s*]+string[\\s*]+or[\\s*]+a[\\s*]+knock[\\s*]+on[\\s*]+the[\\s*]+handle[\\s*]+cannot[\\s*]+tip[\\s*]+it\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+wand's[\\s*]+head,[\\s*]+the[\\s*]+stand's[\\s*]+drawer,[\\s*]+columns[\\s*]+and[\\s*]+feet[\\s*]+for[\\s*]+cracks,[\\s*]+and[\\s*]+check[\\s*]+the[\\s*]+knot[\\s*]+on[\\s*]+the[\\s*]+clip\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "after the session",
+   "regex": "(?i)Clean-up:[\\s*]+take[\\s*]+the[\\s*]+wand[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+drawer[\\s*]+first\\.[\\s*]+Count[\\s*]+the[\\s*]+paper[\\s*]+clips[\\s*]+back[\\s*]+in\\.[\\s*]+Take[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+with[\\s*]+the[\\s*]+foil[\\s*]+and[\\s*]+the[\\s*]+string\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+wand,[\\s*]+the[\\s*]+stand[\\s*]+and[\\s*]+the[\\s*]+clips[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3[\\s*]+and[\\s*]+away[\\s*]+from[\\s*]+phones[\\s*]+and[\\s*]+bank[\\s*]+cards\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "no_touch",
+   "text": "The magnet pulls the steel clip up across the gap, without touching it. The clip's weight pulls it down. While the clip floats, the magnet's pull is stronger, and the string holds the clip back.",
+   "true_for": [
+    "one clip",
+    "two clips"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "fades",
+   "text": "The pull gets weaker very fast as the gap grows. At 15 mm it is about 6 times the clip's weight. About 10 mm further on it is no longer enough.",
+   "true_for": [
+    "one clip"
+   ],
+   "false_for": [
+    "two clips"
+   ]
+  },
+  {
+   "id": "through",
+   "text": "The pull goes through paper, card and foil almost as if they were not there. Foil is a metal, but it is aluminium: the magnet does not pull it the way it pulls steel.",
+   "true_for": [
+    "paper",
+    "card",
+    "aluminium foil"
+   ],
+   "false_for": [
+    "steel"
+   ]
+  },
+  {
+   "id": "twice",
+   "text": "Twice the weight does not halve the gap: it is only about 4 mm smaller, because a few millimetres closer the pull is already twice as strong.",
+   "true_for": [
+    "two clips"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, wand into the drawer",
+   "part": "wand, about 31 g with its magnet",
+   "load_off_by": "child slides it in; the ridge and the drawer hold it",
+   "hands_away": "no finger between the wand and any steel",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 4, pulling the clip off the stand's underside",
+   "part": "clip on the string, about 0.4 N",
+   "load_off_by": "child, by the string",
+   "hands_away": "one hand on the taped foot, one on the string",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "up to about 22 to 28 mm",
+   "model_output": "reach_low = 22, reach_high = 28 (9 of 10 simulated homes: 22.5 to 28.0; middle 25.2)",
+   "result": "ok"
+  },
+  {
+   "where": "page 4 guesses",
+   "text": "about 25 mm is the nearest guess",
+   "model_output": "homes_guess_25_nearest_pct = 100",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 sheet test",
+   "text": "paper, card and foil in a 15 mm gap: the clip stays up",
+   "model_output": "pull 4.3 to 7.7 times the weight; at least 2 times in 100 % of simulated homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 go further",
+   "text": "two clips: about 4 mm less, not half",
+   "model_output": "two_less_middle = 4 (1.2 to 6.6 as read); at least 1.5 mm less in 93 %, more than 0.6 of the gap in 100 %",
+   "result": "ok"
+  },
+  {
+   "where": "not on the card",
+   "text": "a steel jar lid drops the clip",
+   "model_output": "steel_lid_drops_clip_pct = 18: false for this magnet, left out",
+   "result": "left out"
+  }
+ ]
+}

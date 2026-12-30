@@ -1,0 +1,35 @@
+{
+ "judge": "Q",
+ "item": "OP+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed experiments/OP+1/cad/out/preview/base.png and dial.png, and dist/preview/OP+1/page-1.png to page-6.png; also viewed enlarged crops of the hero, parts, steps 1-7, answer, science and tape figures from the built PDF.",
+  "Q5.1, printed parts: base.png (106 mm disc, numbers 1-12 clockwise, round well, oblong pocket, 30 mm window) and dial.png (70 mm scalloped cup, one wedge pointer, oblong pocket, window) match page-1.png 'base x1', 'dial x1' and page-4.png step 1 chips '1 x base', '1 x dial'. Counts match parts.json and print_notes.md. No part is missing or invented, none is mirrored.",
+  "Q5.5: make_figs.py draws base and dial directly from op_plus_1.py, so proportions follow the CAD.",
+  "Q5.3: the dial lifts straight out and drops straight in (page-2.png test fit, page-4.png steps 1 and 3), as assembly_checks.json confirms. On page-6.png the film and tape turn with the dial: across at 12 and 6, upright at 3 and 9, which matches Rot(-30*hour) in the CAD.",
+  "Q5.2: pointer, base, dial, window, tape, film, lid and phone labels on page-1.png, page-2.png, page-4.png and page-6.png end on the real feature.",
+  "Q3.1 reached, page-4.png step 2 ('Find the grey film in both'): the film is drawn as a grey frame with an open hole. The dial's round window has exactly the table's colour (step2() uses glow=TABLE) and the base's window is the pure white of the bare screen (glow=WHITE). The real piece is one uncut 45 x 35 mm oblong that covers the 30 mm window (op_plus_1.py film(), FILM_L/FILM_W/HOLE_D), so it looks grey across the window too. This is the feature the step asks a 6-8 child to find, and in that band a mismatch on a step is blocking. The step can still be done with the caption.",
+  "The same base window is pure white behind the lifted dial on page-4.png steps 1 and 3; on page-2.png the film pieces show a near-white disc in the middle, which also reads as a hole although the cut pieces just above are whole."
+ ],
+ "blocking_fixes": [
+  "content/OP+1/illustrations/make_figs.py step2() (step-2.svg, page 4, step 2): draw the film across the whole window in both parts. Replace glow=TABLE for the dial with a clearly greyed table tone and glow=WHITE for the base with a light grey clearly different from the bare screen, so that each piece reads as one uncut oblong; keep the round window edge visible as a line.",
+  "content/OP+1/illustrations/make_figs.py window() with lift set (step-1.svg and step-3.svg, page 4): give the base's film window the same light grey as in the corrected step 2 instead of glow=WHITE.",
+  "content/OP+1/illustrations/make_figs.py adult_film() (adult-film.svg, page 2): replace glow=#dfe4e9 with a grey closer to the film's own colour in both parts, so that the film is seen to cover the window and not to have a hole cut in it."
+ ],
+ "non_blocking": [
+  "content/OP+1/illustrations/make_figs.py hero() (page 1): seen at a slant, the pointer's tip overlaps the lower part of '12' and hides its line; a steeper view, as in the step 3 close-up, shows both.",
+  "content/OP+1/illustrations/make_figs.py step7() (page 5, step 7): the pointer and arrow start at 12, while after step 6 the pointer is at the darkest place; the arrow's end at 12 is what matters.",
+  "content/OP+1/illustrations/make_figs.py tape() (page 6): the clear lid is drawn opaque and hides the base's numbers 9 to 3, although the pointer must be set at the darkest number; draw the lid see-through."
+ ],
+ "judged_hash": "6e37f03a80c9ba2947656f862fc634644aa1ece79c14f38c93ad71935dddc15d",
+ "pages_viewed": [
+  "dist/preview/OP+1/page-1.png",
+  "dist/preview/OP+1/page-2.png",
+  "dist/preview/OP+1/page-3.png",
+  "dist/preview/OP+1/page-4.png",
+  "dist/preview/OP+1/page-5.png",
+  "dist/preview/OP+1/page-6.png"
+ ],
+ "confidence": "med"
+}

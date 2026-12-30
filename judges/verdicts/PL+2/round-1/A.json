@@ -1,0 +1,29 @@
+{
+ "judge": "A",
+ "item": "PL+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=PL+2 run clean: tower x2 and tower_thick x0 both ok=True, watertight, 1 body, overhang area 0, no bridges, bbox 76 x 170 x 26 mm. Re-loaded every .stl and .3mf (parts and plates) in trimesh: all watertight, one body, no overhang.",
+  "Viewed as images: experiments/PL+2/cad/out/preview/tower.png and tower_thick.png. One-piece frame lying on its front; both thin walls start on the bed, base and roof too, so no support is needed.",
+  "Main print: 67.9 g / 2.05 h (model with the 100 % infill settings line), release/slicer.json 68.5 g / 2.08 h on the A1 profile; print tier light, under the 72 g / 3.6 h target, no shrink pass needed.",
+  "Fits: none (one piece, no bought object in a bore), so fit classes, bore compensation, S/M/L variants and coupon do not apply; print_notes.md 'Fits' says so. Every working size is a named parameter in model.py / pl_plus_2.py (T_WALL, W_WALL, L_WALL, ROOF). The use gap is adjustable (books and pencil).",
+  "Wall cap: the two load-bearing walls of tower are 0.8 mm (measured on the mesh) against 1.6 mm. print_notes.md 'Mesh checks' gives the reason (they are the springs, two printed lines, 0.7 % stretch at 60 mm) and offers an alternative, tower_thick. So A3.3 (no alternative offered) is not reached, but A5.3 is not fully met.",
+  "tower_thick walls measure 1.2 mm and parts.json marks the part load_path true, so it is also under 1.6 mm; print_notes.md speaks of 'one deviation' only, for tower.",
+  "tower_thick at the stated 100 % infill: mesh volume 38.2 cm3 = 47.4 g each, about 95 g and 2.8 h for the pair the card tells the family to print. That is over the 90 g cap. print_notes.md lists 22.8 g / 0.64 h each and never states the pair's cost.",
+  "print_notes.md first table: per-part rows (19.3 g, 0.54 h) are the 20 % infill model under an 'infill 100 %' column, while the total row (67.9 g, 2.05 h) is at 100 %. The text below explains it, but rows and total do not add up (a tower weighs about 34 g).",
+  "Printers: print/compatibility.md has bed and stock PLA profile for A1, CORE One+, P2S, K3 and A1 mini; print_notes.md names each and says honestly that CORE One+ and K3 were not sliced and nothing was printed. The P2S and A1 mini slicing is stated in the notes; release/slicer.json records only the A1.",
+  "A1 mini: native fit, tightest margin 5 mm per side, no brim; plates in cad/out/bed_180mm/ (plate_1, plate_2, variants; plates.json) and dist/print/PL+2/bed_180mm/. No LW-PLA, so A5.4 does not apply."
+ ],
+ "blocking_fixes": [
+  "experiments/PL+2/cad/print_notes.md, 'Mesh checks', 'The way out' bullet: add the real cost of the fallback at 100 % infill, about 47 g each, about 95 g and 2.8 h for the pair (from the mesh volume; replace with a slicer figure when run), and say that this is above the 90 g cap and why it is accepted; or shrink tower_thick (roof depth M.THICK) until the pair is at or under 90 g and re-run the model.",
+  "experiments/PL+2/cad/print_notes.md, 'Mesh checks': record the second wall deviation: tower_thick has 1.2 mm load-bearing walls against the 1.6 mm rule, with the reason (a 1.6 mm wall would be too stiff to swing).",
+  "experiments/PL+2/cad/print_notes.md, first table: give est. g and est. h per part at the stated 100 % infill (tower about 34 g, thick tower about 47 g, hours to match), so the rows add up to the 67.9 g / 2.05 h total; then drop the sentence that the table is at 20 % infill."
+ ],
+ "non_blocking": [
+  "dist/print/PL+2/HOW_TO_PRINT.md (generator of the print pack), fit_variants line: it says 'one of each tighter or looser version; delete the ones you do not need'; for PL+2 it should say to print the thick tower twice, at 100 % infill.",
+  "experiments/PL+2/cad/print_notes.md, 'Printer compatibility': point to a recorded slice result for P2S and A1 mini; release/slicer.json holds the A1 only."
+ ],
+ "judged_hash": "24c1b0a963ff2876c64e9af7e02b5ed5e64a6b18e44ecbaf66146cc0c5924f81",
+ "confidence": "med"
+}

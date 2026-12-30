@@ -1,0 +1,23 @@
+{
+ "judge": "A",
+ "item": "AC+1",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run for this verdict: bar x12, handle x2, rack x2 all ok=True, no errors; 60.8 g / 2.00 h volume model, tier light, 'nothing missing in the spec'. Under 72 g / 3.6 h, so no shrink pass is needed. LW-PLA (A5.4) does not apply: all parts are PLA.",
+  "Independent mesh load of cad/out/{bar,handle,rack}.stl and .3mf: each watertight, one body; 140x14x2.4, 140x19x4.4, 34x168x7.6 mm (envelope 170 mm); STL and 3MF volumes agree. No bridge; the only down-facing faces are the 45 degree lead chamfers under the holes.",
+  "Images viewed: cad/out/preview/bar.png, handle.png, rack.png. All parts lie flat, holes and slits run vertically from the bed, fins stand up from the rack floor; no supports needed.",
+  "cad/ac_plus_1.py: every fit is a named parameter (HOLE_D 3.0, SLIT_TOP 1.9, SLIT_END 0.3, SLOT_CLEAR 0.5, MID_HOLE_D 3.5). The tapered slit is the adjustable feature: strings of 0.7 to 1.5 mm jam 3.8 to 7.7 mm above the flat edge over +/-0.15 mm, inside the 3.2 to 9.6 mm slit. Rack slot +0.35 / +0.50 / +0.65 mm stays free.",
+  "cad/assembly_checks.json: walls 1.6 mm (rack floor), 1.8 mm over the bar hole, 1.9 mm beside it, 2.0 mm fins. print_notes.md 'Fits' names the Week 1 coupon, says it has no string ladder, and replaces it with a test fit of one bar with the real string; spec section 6 gives recoveries for too loose and too tight.",
+  "cad/print_notes.md records settings, orientation, grams, hours, and stock PLA profiles for all four reference printers and the A1 mini, matching print/compatibility.md. It reports slicing for A1, P2S and A1 mini (53.1 g, 2.59 h) and states openly that CORE One+ and K3 were not sliced and that nobody has printed the parts.",
+  "A1 mini: native fit. The plates in cad/out/bed_180mm/ (the folder tools/a1mini.py now uses) were loaded: plate_1 has 2 racks, 2 handles, 2 bars; plate_2 has 10 bars; full quantities, all inside 180x180 mm, 6 mm gaps, detection corner clear, volumes equal to the current part meshes."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/AC+1/cad/print_notes.md, 'Mesh checks': 'no overhang' is not exact; write 'no overhang above 45 degrees (the 0.4 mm lead chamfers under the holes are at 45 degrees)'.",
+  "experiments/AC+1/cad/print_notes.md, 'Mesh checks': add that the LEAD chamfer thins the 1.8 mm wall over the bar hole to 1.4 mm at the two rims, for 0.4 mm of height only; or raise TOWER_Y in ac_plus_1.py by 0.2 mm to keep 1.6 mm there.",
+  "experiments/AC+1/cad/print_notes.md, 'Estimates': slice the plates once with the CORE One+ and K3 profiles, so that all reference printers have a slicer check, not only a verified bed and profile."
+ ],
+ "judged_hash": "b3e38d03d891a966f42c9adce72d1fdbc93d44c03f10205859d9a872e83dabcb",
+ "confidence": "high"
+}

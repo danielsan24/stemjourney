@@ -1,0 +1,127 @@
+{
+ "judge": "F",
+ "item": "EM+4",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+4/page-1.png, dist/preview/EM+4/page-2.png, dist/preview/EM+4/page-3.png, dist/preview/EM+4/page-4.png, dist/preview/EM+4/page-5.png, dist/preview/EM+4/page-6.png",
+  "page-2.png: grown-up only prints, clears the print, cuts the bottle, tapes the whole cut edge, puts the sharp scissors away, bins both caps, rinses the bottle, wipes up drips and bends the paper clip",
+  "page-3.png: You do / The child does split, whole-session supervision, tick, medical devices, fumes, no battery/plug/socket/charge jar, choking, stop rules, under-3 note, clean-up and storage",
+  "page-4.png: warning box precedes the steps; step 1 splits cutting by age, step 2 keeps the leaf on a towel, step 3 keeps the clip with the grown-up, step 4 has the hook pointing down with the grown-up holding the lid; cut-edge check before step 5",
+  "page-5.png: tick and face/ears/eyes warning stands before steps 6-8; steps 6 and 8 keep the bottle at arm's length. page-6.png: the 9-12 extension repeats the tick and face warning; help rows give rinsing and lid removal to the grown-up",
+  "spec.md section 9, cad/parts.json, cad/check_mesh.json, cad/assembly_checks.json, cad/print_notes.md: one lid 120 x 120 x 3.2 mm, no magnet, not load-bearing, min design floor 1.4 mm; lid overlaps the taped pot edge by at least 5 mm. No bom.md exists; the BOM is spec.md section 8 and page 1",
+  "Not bench-tested: spec.md section 11 and print_notes.md say so; page 2 calls its numbers a model estimate"
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+4/story.md page 4 step 4 (and page 6 row 'One leaf moves'): the child blows on leaves hanging from the wire hook that must be 'never near a face'. Change 'Blow gently' to 'Blow gently from an arm's length'.",
+  "content/EM+4/story.md page 2, 'The second bottle stays whole': add 'Pour out any water that got inside' after the rinsing sentence, since the bottle has no cap."
+ ],
+ "judged_hash": "c38df3a70e5a7bb7575354341d84a368e5d1c72628a531f2f6eb0986ce5e7f3c",
+ "pages_viewed": [
+  "dist/preview/EM+4/page-1.png",
+  "dist/preview/EM+4/page-2.png",
+  "dist/preview/EM+4/page-3.png",
+  "dist/preview/EM+4/page-4.png",
+  "dist/preview/EM+4/page-5.png",
+  "dist/preview/EM+4/page-6.png"
+ ],
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS",
+   "note": "No flame or heat source is used; pages 3 and 4 also keep the tick away from hobs, flames and fumes"
+  },
+  {
+   "item": "F2",
+   "result": "PASS",
+   "note": "Only charge from rubbing; page 3: never a battery, plug or socket; printing is done before the day by the grown-up"
+  },
+  {
+   "item": "F3",
+   "result": "PASS",
+   "note": "No heating step; drying is in the air for at least 2 hours"
+  },
+  {
+   "item": "F4",
+   "result": "PASS",
+   "note": "No chemicals; plain water only; page 3 says wash hands"
+  },
+  {
+   "item": "F5",
+   "result": "PASS",
+   "note": "No light source used"
+  },
+  {
+   "item": "F6",
+   "result": "PASS",
+   "note": "No mirror"
+  },
+  {
+   "item": "F7",
+   "result": "PASS",
+   "note": "Nothing that grows"
+  },
+  {
+   "item": "F8",
+   "result": "PASS",
+   "note": "No balloons"
+  },
+  {
+   "item": "F9",
+   "result": "PASS",
+   "note": "Page 2: grown-up job, ventilated room, children away from the running printer, strings and lip removed by the grown-up; ordinary PLA, no LW-PLA"
+  },
+  {
+   "item": "F10",
+   "result": "PASS",
+   "note": "No magnets"
+  },
+  {
+   "item": "F11",
+   "result": "PASS",
+   "note": "No batteries; page 3 forbids them"
+  },
+  {
+   "item": "F12",
+   "result": "PASS",
+   "note": "Bottle is uncapped, pot is open plastic under a taped lid; nothing pressurised"
+  },
+  {
+   "item": "F13",
+   "result": "PASS",
+   "note": "Lid 120 mm; paper clip handled only by the grown-up and held under foil and tape; caps binned; broken bits binned; under-3 line on page 3"
+  },
+  {
+   "item": "F14",
+   "result": "PASS",
+   "note": "Sharp scissors only for the grown-up and put away; foil cut by the grown-up for 6-8, round-tip scissors with grown-up beside for 9-12; cut edge taped and checked; pencil holes on a towel on the table"
+  },
+  {
+   "item": "F15",
+   "result": "PASS",
+   "note": "No spinning or launched parts; bottle kept at arm's length, away from the face"
+  },
+  {
+   "item": "F16",
+   "result": "PASS",
+   "note": "Water is only for the grown-up's rinsing and damp wiping; drips wiped up at once (pages 2, 6); no container is filled, so none is left to empty; grown-up stays for the whole session"
+  },
+  {
+   "item": "F17",
+   "result": "PASS",
+   "note": "Pages 2-3: hazards, You do, The child does, Children under 3 in the house, Clean-up are all present"
+  },
+  {
+   "item": "F18",
+   "result": "PASS",
+   "note": "No food or mouth contact with the printed lid"
+  },
+  {
+   "item": "F19",
+   "result": "PASS",
+   "note": "Every item could be checked from the inputs; tick energy is a stated model value (at most 0.16 mJ), not a measurement, and the card has the tick controls"
+  }
+ ]
+}

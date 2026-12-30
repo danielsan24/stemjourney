@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "MA+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MA+4/cad/out/preview/long_stick.png, cross_stick.png, deck.png, deck_ring_side.png, and dist/preview/MA+4/page-1.png to page-6.png; also enlarged crops of the figures on all six pages. The score is set on the A4 page images.",
+  "Q5.1 counts: spec section 8, parts.json and print_notes.md give long stick x6, cross stick x3, deck x1. page-1.png 'What you need' draws exactly 6, 3 and 1 and the text says the same. Step chips on page-4.png add up: 3 cross + 2 long (step 1), 1 long (2), 1 long (3), 2 long (4); page-5.png step 6 has 1 deck.",
+  "Q5.1 shape: page-1.png parts picture against long_stick.png (one middle notch on one edge, two end notches on the other, rounded ends), cross_stick.png (two ring marks, bevelled ends) and deck_ring_side.png (two rings, small cross, rounded corners, inset lip below): same silhouette, proportions and features.",
+  "Q5.2: page-4.png step 1 'middle notch up' and 'ring mark' end on those features; the 'flat side' close-up shows the real flat on the table and the end notch over the round top. 'under' and 'over' in steps 2 and 4 end at the correct crossings. page-5.png step 6 'rings up' and 'lip down' end on the ring groove and the lip that deck.png shows.",
+  "Q5.3: page-4.png steps 1 to 5 follow the CAD stages (level pair inside, left pair next, right pair outermost). In steps 2 and 4 the held cross stick is up while the long sticks go under it and over the middle one, which the geometry allows. The two cut close-ups in step 3 show the left cross stick in the middle notch and the end notch on the middle cross stick, flat side down, as in the CAD pose.",
+  "page-5.png step 9 and page-3.png 'Hold for the test': the front and back crossings of the outer sticks are held and the middle cross stick slides out along its own axis; assembly_checks() finds this path free. Guess pictures A, B and C each leave out the middle cross stick and keep eight sticks.",
+  "page-6.png: the 'about 8 cm' and 'about 2 cm' pictures match the CAD heights (77 and 20 mm); the 'Why it works' side view has the left cross stick on top of the dark stick and the middle one under it, as built. The go-further picture removes the left cross stick, as the text says.",
+  "page-2.png: test fit, solo build (hand between the two inner sticks) and the table plan agree with the parts and the woven order. page-1.png cover: six long and three cross sticks, deck lip down, pot on the rings.",
+  "Q5.5: make_figs.py draws every part from ma_plus_4.py through tools/cadfig.py, so the pictures follow the CAD; the parts are not symbols in design/style/assets.svg, which meets the intent of the criterion."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MA+4/illustrations/further.svg (page 6): the grown-up's hand pinches only the near inner stick, while the text says to lift the left ends of the two inner sticks. Draw a second hand on the far one, or a grip that spans both.",
+  "content/MA+4/illustrations/answer.svg (page 6): the 'about 2 cm' arrow stands beside the lowest layer, and its dashed line to the top layer is short and mostly hidden, so it can be read as the height of one stick. Put the arrow beside the end of the top pair.",
+  "content/MA+4/illustrations/adult-hold.svg (page 3) and step-9.svg (page 5): the front hand's cuff ends in mid-air over the bridge, just below the back hand. Bring that arm in from the frame edge.",
+  "content/MA+4/illustrations/step-1.svg (page 4): the 'middle notch up' label partly covers the far ring mark of the third cross stick. Move the label a few mm to the left or up."
+ ],
+ "judged_hash": "dfb16bf49fa9ce12488fb866f43d2b86974a26356ce3673f19456bfdbb9b4d19",
+ "pages_viewed": [
+  "dist/preview/MA+4/page-1.png",
+  "dist/preview/MA+4/page-2.png",
+  "dist/preview/MA+4/page-3.png",
+  "dist/preview/MA+4/page-4.png",
+  "dist/preview/MA+4/page-5.png",
+  "dist/preview/MA+4/page-6.png"
+ ],
+ "confidence": "high"
+}

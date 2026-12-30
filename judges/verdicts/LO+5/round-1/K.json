@@ -1,0 +1,18 @@
+{"judge": "K", "item": "LO+5", "round": 1, "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/LO+5/page-1.png to page-6.png (rendered from dist/pdf-a4/LO+5.pdf, whose text was also read) and experiments/LO+5/cad/out/preview/bar.png, slide.png, stick.png, tray.png, u_piece.png.",
+  "K5.1: success is a figure in a window, 0 or 1. Steps 4 to 6 and 9 (pages 4-5) say how far to push ('until the stick's head touches the tray') and where to look; page 6 shows all four bar results and says one stick was enough with the U-piece. The slide moves 10 mm against 1 mm of assumed reading noise (expected.md): clear.",
+  "K5.1, margin: expected.md estimates all eight tries right in about 98 % of simulated homes. This is a model with assumed friction, not a bench test. With the bar and one stick 2.5 mm of the 18 mm gap is left nominally (assembly_checks.json), 0.7 mm in the worst share case. Conditions that would make it fail: a flicked stick (0.5 m/s throws the bar on by 11 mm), a tray not tipped home, or friction above about 0.70 for the U-piece.",
+  "K5.2, fits: lo_plus_5.py STICK_FREE, SLIDE_FREE and PEG_FREE 0.40 mm and U_FREE 0.50 mm keep 0.25 to 0.65 mm play at +/-0.15 mm; no overlap in any state. No household object sets a fit. Page 2 gives a fingertip fit test, 20 strokes, then a reprint of the single part at -0.1 mm; the single_parts folder it names exists in the print pack.",
+  "K5.2, recovery: the help box on page 5 has child-visible signs and actions for not home, half pushed, pushed too fast, peg out of the slot, U-piece the wrong way round, a sticking piece, a sliding tray and a crack. The grown-up tries all eight pushes the day before (page 2).",
+  "Skill: slow pushing, holding the tray and tipping it (far edge up 11 cm, which is 45 degrees on a 152 mm tray; model's stickiest home needs 37) are all stated and drawn. The two-stick push has a fallback on page 4: the grown-up holds the tray, small hands use both. No rehearsal by the child is needed.",
+  "K5.3: 35 min session, 10 min grown-up before, 5 min clean-up, one 1.6 h plate (pages 1-3): within the 60 min cap for ages 9-12."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/LO+5/story.md, page 5 help box, row 'The window stands between 0 and 1?': with the bar and only one stick in, a quick push can leave the slide part-way, and pushing the stick further cannot cure that. Add: 'Bar in and only one stick pushed? You pushed too fast: tip everything home and push slowly.'",
+  "content/LO+5/story.md, page 5 help box, row 'A piece sticks?': add the last resort, 'Still stuck? Tell your grown-up: the fit help is on page 2.'",
+  "content/LO+5/story.md, page 2, 'Too tight?': the setting's name differs between slicers; add '(some slicers call it XY size compensation)'."
+ ],
+ "judged_hash": "92ab62d9094e37cf3916f6a2dc864457d894da914e26481b167ae1d8047d01f1",
+ "confidence": "med"}

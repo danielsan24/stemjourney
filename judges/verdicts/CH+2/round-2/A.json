@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "CH+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check EP=CH+2, run by me: base, lid, sieve_1, sieve_3, sieve_6 all ok=True; 58.5 g / 1.79 h on 1 plate, print tier light, nothing missing in the spec. Under the 72 g / 3.6 h design target, so no shrink pass is needed (A5.3).",
+  "cad/out/: .stl and .3mf exist for all 5 parts; my own trimesh load finds every one watertight with 1 body, in mm, z from 0, STL and 3MF volumes equal. Largest part 69.0 x 69.0 x 6.6 mm, tallest 24.2 mm: inside the 170 mm envelope (A5.1).",
+  "cad/check_mesh.json: no overhang islands; foot cone 40.5 deg from vertical (assembly_checks.json); the bridges reported on sieve_3 are about 2 mm, and by design the upper bars of a sieve span at most 6 mm. Walls p05 1.18-1.2 mm on sides that carry under 100 g; base and lid floors 1.6 mm. Cross-sections of the three sieves at 8 heights are one connected polygon each, with no sliver under 0.8 mm.",
+  "cad/ch_plus_2.py: BODY_D, WALL, NEST_CLEAR, HOLES and BARS are named parameters. The only fit (foot or lid ring in the part below) is free class, 0.50 mm on the diameter; 0.20 / 0.80 mm with both parts 0.15 mm off. The cone rests on the rim chamfer and takes up the play. No bought object enters a bore, so the +0.15 mm rule does not apply.",
+  "I ran the module's assembly_checks() in memory with NEST_CLEAR 0.60, the remedy in print_notes.md 'The foot binds?': it passes (0.30 / 0.90 mm, cone 41.4 deg, one solid per part), so the documented adjustment works.",
+  "print_notes.md records orientation, layer, infill, grams and hours per part, the coupon with the reason it is not needed, a test-fit routine and a window check of the 1 mm holes. It reports slices for A1 (54.1 g, 1.81 h), P2S and A1 mini; I did not re-slice or open the slicer log, which is not among my inputs.",
+  "print/compatibility.md: all four reference printers and the A1 mini have a sourced bed size and a named stock PLA profile. print_notes.md says plainly that the Prusa and Creality profiles were not sliced for this card and that nothing has been printed.",
+  "A1 mini: native fit. cad/out/bed_180mm/ holds plate_1.3mf (lid, three sieves) and plate_2.3mf (base), all inside 180 x 180 mm with the detection corner free; no brim asked.",
+  "No LW-PLA part, so A5.4 does not apply.",
+  "Viewed as images: cad/out/preview/base.png, sieve_6.png, sieve_3.png, sieve_1.png, lid.png; cad/out/bed_180mm/plate_1.svg and plate_2.svg (rendered to PNG).",
+  "Why 4 and not 5: the fit has no user-adjustable feature on the part (the notes say 'none needed'), and the most print-sensitive feature, the 1.0 mm holes of sieve 1, is sliced for only two of the four reference printers. Both are documented and neither should stop a family from printing a working tower, so they are polish, not a 3."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/CH+2/cad/print_notes.md, 'Printer compatibility': slice the 220 mm plate with Generic PLA @COREONE HF0.4 and Generic PLA @Creality K3 and add the two rows (grams, hours, 1.0 mm holes of sieve 1 open or not).",
+  "experiments/CH+2/cad/print_notes.md, 'Fits' table, last column: replace 'none needed: the cone above the foot rests on the rim and closes the gap' with 'the cone above the foot works as a wedge: it settles on the rim and takes up the play', and say that NEST_CLEAR 0.60 mm is deliberately looser than the 0.35-0.50 mm free class.",
+  "experiments/CH+2/cad/print_notes.md, 'After printing' item 3: say what to change before printing sieve 1 again if a patch of holes is closed (for example a small positive X-Y hole compensation, or a cleaner first layer); an unchanged reprint may close again."
+ ],
+ "judged_hash": "0624b90afcd12d94665799c39b3a49d043684c2cebcdab707103d3a325302533",
+ "confidence": "high"
+}

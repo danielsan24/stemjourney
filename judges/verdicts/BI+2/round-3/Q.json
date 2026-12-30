@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "BI+2",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/BI+2/cad/out/preview/windpipe.png, experiments/BI+2/cad/out/preview/nut.png, experiments/BI+2/cad/out/preview/handle.png and dist/preview/BI+2/page-1.png, dist/preview/BI+2/page-2.png, dist/preview/BI+2/page-3.png, dist/preview/BI+2/page-4.png, dist/preview/BI+2/page-5.png, dist/preview/BI+2/page-6.png. Also viewed enlarged crops of the page 1, 3, 4, 5 and 6 figures rendered from dist/pdf-a4/BI+2.pdf, to check where leaders end.",
+  "Q5.1, page-1.png parts box against windpipe.png, nut.png, handle.png: windpipe x1 (threaded stem, double cone, two rimmed branches), nut x1 (wavy edge, threaded hole), handle x1 (wavy grip, shaft, flared head). Same silhouettes and relative sizes as the renders; counts match spec.md section 8 and parts.json. No invented and no missing printed part.",
+  "Q5.1, page-4.png: chips 1 x windpipe (step 2), 1 x nut (step 4), 1 x handle (step 5) match the step where each part first appears. Four rubber bands listed on page 1; four used (two lungs, handle head, sheet).",
+  "Q5.2, page-4.png step 2 close-up: the band sits in the branch groove above the 'little rim', which is the 0.8 mm lip on windpipe.png. Step 3: 'thread' and 'neck' end on the stem and the bottle neck. Step 4: 'nut', 'neck', 'hold here' end on the right features. Step 5: 'head' and 'band' end on the flared head and the band under it. Page-1.png close-up: 'hole at the top' ends in the bore.",
+  "Q5.3, page-4.png steps 3 and 4: with the bottle inverted the windpipe enters by the wide cut end thread first, the cone seats in the neck from inside and the stem stands out for the nut; this agrees with assembly_checks in bi_plus_2.py. The turn arrow (front moves right, nut coming up from below) tightens a right-hand thread, which is what the CAD helix makes.",
+  "Q5.3, page-4.png steps 5 and 6: film over the head, band under it, head pushed in first, grip at the taped edge, then the sheet folded outside with band and tape. The order is possible and nothing blocks a later part. Page-5.png steps 7 to 9 show the same assembly the right way up, grip level, pulled down and back up.",
+  "page-3.png clean-up figure: nut off below, windpipe out at the open taped end with lungs on; possible and in the right order. page-2.png: 15 cm from ring to cut, 9 cm corners and 20 cm sheet agree with the CAD parameters CUT_BELOW_RING, LEG, SHEET.",
+  "page-6.png: answer and thumb figures keep the same parts, order and proportions; the thumb is on the stem's hole.",
+  "Q5.5: the figures are projected from the CAD solids by content/BI+2/illustrations/make_figs.py; the card has no own part drawing in design/style/assets.svg, so nothing there can disagree with the CAD.",
+  "4 and not 5: two small label placements on pages 1 and 4 (non_blocking); neither can lead to a wrong build."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/BI+2/illustrations/make_figs.py hero(), page 1: the 'film sheet' leader ends at the bottle's outline, where the tape covers the film's edge. Move its end to the clear green film between the band and the tape.",
+  "content/BI+2/illustrations/make_figs.py step5(), page 4 step 5: the 'band' leader runs across the head of the turning arrow. Shorten the arrow or move the label. A stronger film outline over the handle's head would also show better that the film lies over the head and is not pierced."
+ ],
+ "judged_hash": "441b677033da6dc35603c6e46207faa9290dde360dd5c620ba419d8b728ec8df",
+ "pages_viewed": [
+  "dist/preview/BI+2/page-1.png",
+  "dist/preview/BI+2/page-2.png",
+  "dist/preview/BI+2/page-3.png",
+  "dist/preview/BI+2/page-4.png",
+  "dist/preview/BI+2/page-5.png",
+  "dist/preview/BI+2/page-6.png"
+ ],
+ "confidence": "high"
+}

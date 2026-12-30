@@ -1,0 +1,28 @@
+{
+ "judge": "K",
+ "item": "MS+4",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: all 6 pages of dist/pdf-a4/MS+4.pdf (rendered to PNG), and experiments/MS+4/cad/out/preview/wheel.png, fork.png, pin.png. The existing local builds were used; they were not rebuilt.",
+  "K5.1 met: p5 steps 6-7 and p6 give a result the child can see (tape to tape, a bit more than 3 wheel strips, about 50 cm). expected.md (an estimate, not a bench test) rates one turn against 'as far as it is tall' and 'two wheels' as clear; only the 'bit more' is marginal. It says 99.1 % of simulated homes roll without skidding and two counts agree within 1 click.",
+  "K5.2, fits: met. Pin 8.0 in bores of 8.45 and 8.40 is free at +/-0.15 mm, the split tail gives, and the card tube is rolled to the size of the stub (print_notes.md 'Fits'). Steps on p2 and p4 cover a test fit the day before and 'Too far? Go round once more'.",
+  "K5.2, recovery: NOT met for the main signal, the click. p5 'No click at all? The wheel is in the wrong way round' names a cause that the CAD does not allow. I posed the wheel reversed in the fork (ms_plus_4.py: wheel_in_fork, fork(bend)) at axial shifts 0, -0.5 and -1 mm and leaf bends 0 to 11 mm: solids overlap in every pose. The wheel's edge (7 mm wide, now on the leaf side) runs into the leaf close to its root (y 77 to 80 mm; root at y 84), and the nub would need about 12.6 mm of bend where LEAF_ROOM is 6.8 mm. So a reversed wheel does not go in and cannot be pinned; the family sees 'the wheel won't go into the fork', which has no row on any page.",
+  "Consequence: a family with an assembled wheel and no click is sent to take it apart and turn a wheel that is already right, and gets no other route. Foreseeable causes that are not named: a string or blob on the ramp or nub, a leaf that is cracked or no longer springs back (spec section 12 lists leaf wear as untested), a click too quiet for the room (loudness untested, spec section 12). This is K3.1: recovery relies on troubleshooting knowledge that is not supplied.",
+  "K5.2, second gap: the click comes 2 to 5 cm before the arrow is down (p3, expected.md). A child who stops at the click in step 6 tapes at about 45 to 48 cm and counts just under 3 strips (3 strips = 47.7 cm). No help row says what to do when the count is not 'a bit more than 3'.",
+  "Other failures have a visible sign and a usable recovery: slides, locks at once, click right after the start, counts differ by more than 1 (p6); pin will not go in or out (p4); rubbing, handle bends or slips, cracks (p5).",
+  "K5.3 met: 20 min the day before, 30 min (6-8) or 45 min (9-12), 5 min clean-up (p1-p3), inside the 45 and 60 min session limits of design/GUIDANCE.md.",
+  "Bands: 6-8 can point, turn, roll and count with the grown-up reading; part-turns and division are only in the 9-12 box on p6. No rehearsal or precise technique is needed."
+ ],
+ "blocking_fixes": [
+  "content/MS+4/story.md, p5 'If something goes wrong', row 'No click at all?' (and the same row in experiments/MS+4/spec.md section 6 and contract.json): replace the impossible cause with real ones, e.g. 'No click at all? Is the wheel turning? Listen close by in a quiet room. The grown-up looks at the leaf and the ramp: peel off strings; the leaf must spring back. If it is cracked or stays bent, print a new fork before the next session.'",
+  "content/MS+4/story.md, p4, help line under step 4 (and spec.md section 6): add the sign that a reversed wheel really gives, e.g. 'The wheel won't go into the fork? Do not force it. Turn the numbers towards the leaf, and press the leaf to its arm.'",
+  "content/MS+4/story.md, p6 'If it doesn't work' (and spec.md section 6): add a row for a wrong strip count, e.g. 'Not a bit more than 3 strips? Did you stop at the click? Roll on until the arrow points straight down. Lay the strips end to end, with no gaps, and try again.'"
+ ],
+ "non_blocking": [
+  "p2 'Choose the path': 'No polished tiles' appears only in the help box on p6; say it where the grown-up chooses the path.",
+  "p2 'Test fit': say there what to do if it does not click once per turn (point to the corrected help row)."
+ ],
+ "judged_hash": "3b45cd811f14e4f0c7e84d2a8157d81f5df9f3535660807472c787621b90d633",
+ "confidence": "high"
+}

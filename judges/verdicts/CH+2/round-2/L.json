@@ -1,0 +1,69 @@
+{
+ "judge": "L",
+ "item": "CH+2",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Images viewed: dist/preview/CH+2/page-1.png to page-6.png (rendered from dist/pdf-a4/CH+2.pdf by make build), and the renders cad/out/preview/base.png, lid.png, sieve_1.png, sieve_3.png, sieve_6.png (on one contact sheet). No logo, brand mark, character, photo or outside artwork is visible; the bottle cap, bowl, mug and syringe are generic.",
+  "L1/L2: no adapted element found. spec.md section 10 declares redesign from concept: CAND-301, Royal Society of Chemistry, 'Separation techniques', marked (c) RSC, cited by URL only; so no attribution line or NOTICE.md row for adapted material is due. The RSC page was not re-opened by this judge; its declared all-rights-reserved status only permits citation, which is all that is done.",
+  "L3: story.md, spec.md and the figures show the project's own two-tower question, amounts and simulated results; no sign of copied or traced material in the inputs. Limit: judged from the episode's own record, without a side-by-side comparison with the RSC page.",
+  "L4: a search of experiments/CH+2 and content/CH+2 for 'quarantine' finds nothing. .gitignore excludes dist/, scratch/ and cad/out/.",
+  "L5: printer and slicer names occur only in printing context: story.md page 2 Print box ('The A1 mini has a 180 mm bed'), spec.md section 7 Printing, cad/print_notes.md (estimates, printer compatibility) and bed labels/URLs in the plate and mesh-check files. None in the title, file names, illustrations or child-facing text; no endorsement implied.",
+  "L6: the RSC reference in spec.md section 10 is factual and has its URL; bought items on page 1 are generic, with no brand or shop.",
+  "L7: no quotation, reproduced instruction sheet, panel or outside catch-phrase found in story.md, premise.md or the six pages.",
+  "L8: design/STORY_BIBLE.md section 8 has the distinctiveness tables, every row DISTINCT with a reason, and dated provenance in 8.1 and 8.2. The card shows no characters; premise.md names only the project's own cast.",
+  "L9: cad/ch_plus_2.py is the editable build123d source of all five parts (base, three sieves, lid), built from revolve/extrude primitives with named parameters; its header states original design, Apache-2.0, no outside geometry; cad/print_notes.md 'Licence' repeats this for the set. Raised numbers use the project's own stroke font (NOTICE.md). The meshes are exports of that source.",
+  "L10: LICENSE is the Apache License 2.0 text; NOTICE.md exists and keeps third-party items and their licence scope separate, with the font question stated openly as a repository-level open point.",
+  "L11: research/url_ledger.csv line 408 records the RSC URL of spec.md section 10 (2026-10-26, HTTP 200, read). The figures come from content/CH+2/illustrations/make_figs.py, which draws from the project's CAD; no SVG there contains an <image>, base64 or font-face element."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "0624b90afcd12d94665799c39b3a49d043684c2cebcdab707103d3a325302533",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

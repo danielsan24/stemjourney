@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "BI+3",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1/L2: no adapted element. spec.md front matter 'licence_provenance: redesign-from-concept'; spec.md §10 treats CAND-289 (Earth Rangers, Teach Beside Me; licence not stated) as not allowed and cites it by URL only. No attribution line or NOTICE.md row is therefore due.",
+  "L3/L7: no copied text, panel or layout found in story.md, premise.md, spec.md or the six viewed pages; the method is a generic classroom choice test, in the card's own words. The one published result (weirdscience.eu) is used as a number and cited by URL in spec.md §3, not quoted. The source pages were not re-opened; this rests on the recorded provenance and the files.",
+  "L4: a search of experiments/BI+3 and content/BI+3 (md, py, json, svg) finds no reference to quarantine/.",
+  "L5/L6: Bambu Lab, Prusa and Creality appear only in spec.md §7 (printing), cad/print_notes.md and dist/print/BI+3/HOW_TO_PRINT.md. In the booklet only 'An A1 mini has a 180 mm bed' (page 2, Print) names a printer. No brand in the title, child text, pictures or file names; bought items are generic. Nothing implies endorsement.",
+  "L7: viewed dist/preview/BI+3/page-1.png to page-6.png: original line drawings of the project's own pod, hands and woodlice; no mascot, logo or foreign character. illustrations/make_figs.py draws them from the project's CAD with tools/cadfig.py; no embedded raster image in the SVGs.",
+  "L8: design/STORY_BIBLE.md §8, §8.1 and §8.2 hold the distinctiveness table (all rows DISTINCT, with reasons) and the dated provenance. The card shows no characters.",
+  "L9: viewed cad/out/preview/base.png, wall.png, lid.png: a simple base, ring wall and lid, built from primitives in cad/bi_plus_3.py, whose header states original design, Apache-2.0, no outside geometry; print_notes.md 'Licence' says the same for the episode's parts. The parametric source is in the repository.",
+  "L10: repository-run item; as far as the inputs show, LICENSE is Apache-2.0 and NOTICE.md exists and states the scope of third-party items.",
+  "L11: no adapted asset to trace. The three CAND-289 URLs are in research/url_ledger.csv (lines 385, 953, 954), read 2026-10-26."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "research/url_ledger.csv has no row for the weirdscience.eu page that experiments/BI+3/spec.md §3 and model.py ('pull') cite. It is a cited fact, not an adapted asset, so L11 passes; add a row with its real fetch date and status, or remove the citation.",
+  "experiments/BI+3/model.py ASSUMPTIONS 'pull' (and the generated expected.md) names only 'weirdscience.eu': give the full URL as in spec.md §3."
+ ],
+ "judged_hash": "b7a93280342c554f9fd1660e65d9e7482e303503a248a68feaf00bae33b19a75",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

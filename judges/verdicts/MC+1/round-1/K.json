@@ -1,0 +1,27 @@
+{
+ "judge": "K",
+ "item": "MC+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/MC+1/page-1.png to page-6.png (rendered from dist/pdf-a4/MC+1.pdf by make build); experiments/MC+1/cad/out/preview/base.png, winder.png, pin.png. No part has been printed; all numbers below are the project's model estimates, not measurements.",
+  "K5.1 effect and success: page 6 states what success looks like ('The bottle does not fall. It sinks a little, less than 1 cm. Then it hangs still.') and shows it. expected.md: the bottle stays in 100 % of simulated homes with the arm on the teeth (sink 0.4 to 6.9 mm) and goes down about 160 to 187 mm with the arm off, far above the assumed 5 mm eye noise. The visible contrast is large.",
+  "K5.1 declared conditions: page 1 gives string 1 to 1.5 mm, 110 cm, 0.5 l bottle, about 150 ml, two 10 cm strips of tape, firm level table; page 2 requires a test fit (12 clicks one way, a stop the other way) and a full trial of steps 1 to 8 the day before, with page 6 as the reference.",
+  "K5.2 fits: print_notes.md and assembly_checks.json keep every fit working at +/-0.15 mm: winder on post 0.30 to 0.60 mm, pin 0.05 to 0.35 mm, pin catch 0.17 to 0.32 mm each side, 1.72 mm of tooth behind the arm tip at worst against 2.25 nominal. The click arm springs in by itself, so it needs no setting.",
+  "K5.2 directions checked in mc_plus_1.py: clockwise turning winds the string in from the nose, the plate arrow points the same way, and the steep tooth faces load the click arm towards its fixed end. The model covers 100 to 250 g of water, string 1.0 to 1.5 mm and a wide friction range; lowering still works with friction doubled.",
+  "K5.2 recovery: child-visible symptoms with a remedy are printed on page 4 (handle will not turn, winder will not go down, pin does not snap), page 5 (bottle stays on the floor, base slides or tips) and page 6 (bottle goes down, string leaves the groove or enters the teeth, bottle does not go down with the tab out). These are the eight failure modes named in spec.md section 6.",
+  "Skill demands by band: the two fiddly actions for 6-8 have an easier route on page 4 (grown-up holds the tab, grown-up pushes the pin). For 9-12 the only thin spot is the ruler task on page 6, which does not say who reads the ruler while someone is at the handle; it is an extension and does not affect the main effect.",
+  "K5.3 burden: page 1 states 25 min (6-8) and 35 min (9-12), 20 min preparation the day before and 5 min clearing up (page 3); within the 45 and 60 min session caps of design/GUIDANCE.md. Eight steps, three printed parts.",
+  "No 3-anchor criterion reached: alignment is one straight edge set level with the table, materials have ranges, and the preparation is stated. A 5 is withheld for the small gaps in non_blocking."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+1/story.md, page 5, row 'The base slides or tips?': begin with 'The grown-up holds the handle and lets the bottle down first.' New tape and less water both need the bottle down; today that order is only in the 'Stop if' line on page 3.",
+  "content/MC+1/story.md, page 6, '9-12: go further': say who does what, for example 'One of you holds the handle, the other reads the ruler', for both readings. A bottle that has only just left the towel can sink back onto it when the handle is let go.",
+  "content/MC+1/story.md, page 5, step 6: after 'count 24 clicks' add '(two turns of the handle)', so a child who cannot hear or loses count of the clicks still knows where to stop; the equivalence is only on page 2, and spec.md section 12 lists the loudness of the click as untested.",
+  "content/MC+1/story.md, page 2, 'The trial': after 'Then take the winder off' add that the tape is peeled off and the base lifted to push the pin up from below; on page 1 list the tape as 2 strips for the trial and 2 for the session.",
+  "content/MC+1/story.md, page 6, 'What did you see?': name the matching picture ('That is picture C'), because the small sink could be read as picture B."
+ ],
+ "judged_hash": "6730187574e84c465f893b219b0afa697a5b31d5f323dc832396c76a52ae2743",
+ "confidence": "med"
+}

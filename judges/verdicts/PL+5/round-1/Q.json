@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "PL+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/PL+5/cad/out/preview/rotor.png, experiments/PL+5/cad/out/preview/handle.png, and dist/preview/PL+5/page-1.png, dist/preview/PL+5/page-2.png, dist/preview/PL+5/page-3.png, dist/preview/PL+5/page-4.png, dist/preview/PL+5/page-5.png, dist/preview/PL+5/page-6.png; magnified crops of dist/pdf-a4/PL+5.pdf were used only to confirm what the page PNGs already show.",
+  "Q5.1: rotor x1 and handle x1 in spec.md section 8, parts.json, page-1.png (What you need) and the step chips on page-4.png agree. rotor.png against page-1.png and page-4.png: four square, cut-corner cups all facing the same way round, thin cross bars, tapered closed hub: same silhouette and handedness. handle.png against page-1.png and page-2.png: foot, grip, cone, wide disc, neck, small nib on a sloping shoulder: same.",
+  "Q3.1, page-4.png step 1 close-up (step-1.svg): the text says 'Fold the paper strip over the roof edge of one cup', but the close-up shows two separate purple pieces, one on each roof side, with an open slit at the roof edge where the yellow cup shows through. The one feature that the close-up exists to show, the fold over the edge, is missing, and the chip says 1 x paper strip. Cause in make_figs.py strip(): the flat top of the strip runs down with the ridge and sinks below the cup's sharp ridge about 3 mm behind the mouth, so the ridge cuts through the strip. The step can still be done from the text, but it is a 6-8 step and the picture must carry it.",
+  "Q5.2, page-1.png 'What you need' (parts.svg): the dot of 'pointed back' lies on the upper edge of the front left cup exactly where that cup overlaps the hub, so it half covers the hub's outline; the blunt end of the back is lower and to the right. It can be read as pointing at the hub. This is the label that defines the words of the guess (page-4.png, B) and of the answer. The other labels (4 cups, hub, open side, tip, wide disc, grip) sit on their features.",
+  "Q5.3: order is feasible: strip on the rotor, then the rotor lowered on the nib; nothing blocks it. page-4.png step 2 'look inside' agrees with the CAD (wide conical hole, flat seat, nib alone touching, shoulder clear). Guess pictures A, B, C show the real cup with open side left and pointed back right, correctly arrowed.",
+  "page-5.png steps 3 to 7: wind from the left; the child faces it, then has turned round; the same device in the close-ups, held under the disc and upright. Step 6 shows the marked cup and the device as in rotor.png and handle.png.",
+  "page-6.png: answer and science pictures turn counter-clockwise from above with the pointed backs leading, as in features.json back_1 to back_4 and the top view in rotor.png; not mirrored.",
+  "Q5.5: design/style/assets.svg has no PL+5 part; the figures are drawn straight from the CAD by make_figs.py, which meets the purpose."
+ ],
+ "blocking_fixes": [
+  "content/PL+5/illustrations/make_figs.py, strip(), then rebuild step-1.svg and the other pictures with the strip (page 4, step 1 close-up): make the paper strip one continuous band across the roof edge, lying on top of the ridge over its whole 20 mm width (for example, raise the strip's flat top so that it stays above the ridge behind the cut corner). No yellow and no slit may show between its two halves in the close-up.",
+  "content/PL+5/illustrations/make_figs.py, parts() (page 1, What you need): move the 'pointed back' dot off the hub's outline, on to the blunt end or clearly inside the pointed half of a cup; if that end stays in front of the hub, turn the rotor (rz) or point at another cup so that the pointed end stands against the plain background."
+ ],
+ "non_blocking": [
+  "page 5, step 7 (step-7.svg): in the picture the rotor sits right next to the grown-up's body and seems held towards the grown-up, while the page says 'never towards anyone'. Move the grown-up further away or to the child's other side.",
+  "page 6, science.svg: the label says 'from above', but the rotor is cut open there (hub drawn as an open ring, cups seen from inside), while rotor.png shows a closed hub top. Write 'from above, cut open'.",
+  "page 4, step 2 (step-2.svg): the hand hides the paper strip of step 1 completely; turn the rotor or the hand so that some purple shows.",
+  "page 6, answer.svg: the 'pointed back first' dot also lies close to the hub; same remedy as on page 1."
+ ],
+ "judged_hash": "a0c0d24cd68a422b7d1114e4f59cd48c8471d1d15f94b0ac81aae19420c6a935",
+ "pages_viewed": [
+  "dist/preview/PL+5/page-1.png",
+  "dist/preview/PL+5/page-2.png",
+  "dist/preview/PL+5/page-3.png",
+  "dist/preview/PL+5/page-4.png",
+  "dist/preview/PL+5/page-5.png",
+  "dist/preview/PL+5/page-6.png"
+ ],
+ "confidence": "high"
+}

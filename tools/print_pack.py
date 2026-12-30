@@ -233,9 +233,10 @@ def pack(i):
     if v220 or v180:
         o += ["", f"**Only if the fit test on {BF.label(i, 'adult')} of the booklet asks for it:** `fit_variants.3mf` in your folder "
               f"({counted([q for _, _, p in v220 for q in p])}). "
-              + ("It holds one of each tighter or looser version" if all(n == 1 for n in A.variant_qty(os.path.dirname(out_dir)).values())
+              + (f"Print every `fit_variants` file of that folder. {PS.variant_set(i)}" if PS.variant_set(i) else
+                 ("It holds one of each tighter or looser version" if all(n == 1 for n in A.variant_qty(os.path.dirname(out_dir)).values())
                  else "It holds the tighter or looser versions in the counts above")
-              + "; delete the ones you do not need before printing."]
+              + "; delete the ones you do not need before printing.")]
     o += ["", "**One part broke or went missing?** Print it alone from `single_parts/`.", "",
           f"The booklet, the safety page and the parametric source are in the project: `dist/pdf-a4/{i}.pdf`, `SAFETY.md`, "
           f"`experiments/{i}/cad/`.", ""]

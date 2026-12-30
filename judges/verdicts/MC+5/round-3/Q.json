@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "MC+5",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/MC+5/cad/out/preview/frame.png (the only part preview) and dist/preview/MC+5/page-1.png, dist/preview/MC+5/page-2.png, dist/preview/MC+5/page-3.png, dist/preview/MC+5/page-4.png, dist/preview/MC+5/page-5.png, dist/preview/MC+5/page-6.png; also 230 dpi crops of the figures from dist/pdf-a4/MC+5.pdf to check small details after judging at page scale.",
+  "Count and shape (Q5.1): spec.md section 8 and cad/parts.json give frame x2. page-1.png says 'frame x2, both the same' and draws it twice (blue arm up, yellow upside down). Against frame.png the silhouette matches: three legs at 120 degrees, round hub, thicker leg ends with an open tapering slit, upright then leaning arm on one leg, slit at the arm tip. The dot sits on a leg without the arm (features.json, dot leg at 210 degrees) and is seen only on the bed face, which is up on the top frame. No part is invented or left out; steps 1 and 3 on page-4.png use 1 frame each, and 3 outside + 1 middle string = 4 strings.",
+  "page-2.png: the knot-in-the-hollow close-up shows the tent-roofed hollow in the underside of the leg end, and the slit close-up shows the string entering from the open end, as in mc_plus_5.py (slit_poly, hollow_profile). Pen mark at 10 cm = 100 mm knot to mark in print_notes.md. page-3.png: the hands are on the middle of the top and of the base, and the arm that points up is drawn as in the preview.",
+  "Order and orientation (Q5.3), page-4.png steps 1-6: strings in the base, tape on the two legs without the arm, middle string in the arm tip of the second frame with the knot on the outer side, frame turned over and brought in from the side of its own arm with its tip under the base's tip, outside strings in the top, middle string pulled up and slid into the base's tip. This is the order of print_notes.md 'Assembly geometry'. The arms stand over different legs in every picture, and the frame is not mirrored in any.",
+  "page-5.png: step 7 shows only string between the two tips; step 8 takes the lower end of the string at the dot out of the base towards the open end, the only way the slit allows; step 9 keeps that state. page-6.png: the tipped top has the dot leg up and the end of its arm leg on the table, still on the middle string, which agrees with the CAD pose at 75 degrees in features.json. The force arrows lie on their strings; the marker hangs on the string that is off the base.",
+  "Labels (Q5.2): dot, top, base, middle string, outside string, loose end, arm, leg, slit, hollow, knot, pen mark, tip of the base and tip of the top each end on the real feature.",
+  "Q5.5: the figures are drawn from the CAD solids by content/MC+5/illustrations/make_figs.py, so proportions follow the CAD; design/style/assets.svg holds no separate drawing of this part.",
+  "Not a 5 because of two small points in non_blocking: neither changes what the reader does."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+5/illustrations/make_figs.py, step7() and step8() (page 5): at print size the dot is a very small mark that runs into the end of its leader and the strings behind it, although the text says 'Find the dot'. Let the leader stop a little further from the dot, or add a small close-up of the dot leg; page 1 shows it clearly.",
+  "content/MC+5/illustrations/make_figs.py, guess() (page 5), adult_hold() (page 3), further() (page 6): the long loose ends of the strings are left out, while the hero and steps 5 to 9 show them. Draw them, or say once that some pictures leave the loose ends out."
+ ],
+ "judged_hash": "2a9733bad790b24d0d7dce745bd84ea223a4b92193bfc08660b045ead4bdbcda",
+ "pages_viewed": [
+  "dist/preview/MC+5/page-1.png",
+  "dist/preview/MC+5/page-2.png",
+  "dist/preview/MC+5/page-3.png",
+  "dist/preview/MC+5/page-4.png",
+  "dist/preview/MC+5/page-5.png",
+  "dist/preview/MC+5/page-6.png"
+ ],
+ "confidence": "high"
+}

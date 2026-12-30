@@ -9,110 +9,126 @@ branches_from: EM-1
 row: R05
 bands: [9-12]
 difficulty: 3
-session_minutes: {6-8: null, 9-12: 55}
-print_hours: 1.8
-filament_grams: 58
-mass_model: corrected
+session_minutes: {9-12: 45}
+print_hours: 2.3
+filament_grams: 66.7
 source_candidates: [CAND-336]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# EM+2 — Weighing an Invisible Pull
+# EM+2: Weighing an Invisible Pull (activity card)
 
-## 1. Concept
-The pull between a magnet and a piece of steel can be measured on a kitchen scale, and it falls off very steeply as the gap grows (doubling the gap cuts the pull to much less than half).
-- **6–8:** not a 6–8 episode (fine screw adjustment, reading a changing scale, plotting). A younger sibling can be the "gap caller": they turn the knob one click when asked and read the scale's number aloud. The one true sentence for them: "The closer the magnet, the harder it pulls — and it gets weak fast."
-- **9–12:** with the steel target sitting on the scale, the magnet held above it pulls upwards, so the scale reads *less*; the drop in grams is the pull (in grams-force). Measuring the pull at 1, 2, 4, 8 and 16 mm shows a curve that falls much faster than a straight line, so the magnet's "reach" is short.
+English only, six pages (`pages.json`). The words to print are in `contract.json`.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 1. What the card does
+A small stand on the kitchen scale holds the magnet wand of station 21, its head out beyond the scale's edge. Below it, on the table, stands a big printed screw with a steel coin sealed inside (capsule R of station 21). The screw does not touch the wand, and still the scale shows more: the coin pulls the magnet down. Every full turn of the screw makes the gap 4 mm wider. The child reads the grams after 0, 1, 2, 3 and 4 turns.
+
+- **Question:** How fast does the magnet's pull fade as the gap grows?
+- **Result:** the first turn takes away the most. After the first turn less than half of the pull is left, often about a third. The second turn does the same again. After four turns almost nothing is left. The last numbers are so small that one gram more or less changes a lot.
+- **Idea:** magnet and steel pull each other equally hard, so a scale under the magnet can weigh the pull. The pull fades very fast with the gap.
+- **One thing to change:** the gap.
+- **Guesses:** the same number of grams each turn; the first turn the most; almost nothing at first, then suddenly gone.
+- **Go further (9–12):** draw the five dots and a smooth curve through them. Use it to guess the number for one and a half turns, then test it.
+- **Band:** 9–12.
+
+## 2. Steps
+1. Set the stand on the scale, its front level with the edge of the platform. A grown-up puts the full bottle on its frame.
+2. Slide the wand into the slot chosen the day before: three dots down, as far as it goes.
+3. Switch the scale on and press tare: 0.
+4. Turn the screw right down in its nut. Slide it under the wand: the head stands inside the ring on the lid. A grown-up tapes both feet of the nut.
+5. Lay the paper strip, cut by the grown-up the day before, on the lid. Turn the rim to the left until the strip only just slides. Pull it out. The thread decides where the pointer ends up: if it is not at the front, a small bit of tape on the front of the rim is the pointer. Tape on the nut, a line under the pointer: this is turn 0.
+6. Guess first.
+7. Hands off the table. Read the scale and write the number down.
+8. One full turn to the right, until the pointer is over the line again. Hands off, read, write. Do this four times.
+9. Turn back up four turns, check with the paper strip (if it does not only just slide: turn the rim until it does, draw a new line) and do it all again, three times in all. Take the middle number.
+
+**Who holds what:** one hand turns the rim, the other steadies the nut; nobody touches anything during a reading. **Taking apart:** screw right down, wand out, bottle off, tape off.
+
+## 3. Numbers the card may quote (`model.py`, `expected.md`, `cad/oracle.json`; model estimates)
+| | 9 of 10 simulated homes | middle |
 |---|---|---|
-| child's role | not in band; sibling role: turns the gap knob one click on request, reads the scale number aloud | assembles the tower; zeroes the gap; runs the control test; takes readings at 8+ gaps, 3 times each; plots pull vs gap; finds the "half-pull gap" |
-| reading | read-aloud by the adult (sibling role only) | reads alone |
-| steps the child does | (sibling) "click" and "read" only | build → control run without steel → gap series → repeat → graph |
-| prediction form | (sibling) pick a picture: straight-line drop or steep-curve drop | sentence + reason + a sketched graph: "At double the gap the pull will be __ because…" |
-| why-it-works | (sibling) contrast picture: magnet close → big number gone; far → almost nothing | Claim–Evidence–Reasoning using their own graph |
+| paper gap (turn 0) | 68 to 202 g | 117 g |
+| 1 turn | 19 to 55 g | 36 g |
+| 2 turns | 7 to 16 g | 11 g |
+| 3 turns | 2 to 6 g | 4 g |
+| 4 turns (if the coin stays up against the capsule floor: 0 to 3 g, at most 5; the card says "a few grams or less") | 0 to 2 g | 1 g |
+| left after turn 1 / turn 2, of the reading before | 25 to 35 % / 26 to 37 % | 30 % / 29 % |
+| first turn's share of all that is lost | 66 to 75 % | 70 % |
+| three tries differ, turn 0 / turn 1 | 1 to 17 g / 1 to 8 g | 6 g / 3 g |
+| one and a half turns | 12 to 32 g | 18 g |
 
-## 3. Pedagogical devices used
-- **POE:** sketch the predicted curve → measure → compare (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** "the pull falls off steeply" with their graph as evidence (introduced in the first 9–12 Why It Works).
-- **Productive failure:** the first run is done with the steel target right on the scale's platform; the scale also changes with no steel at all, because the platform itself contains steel. The control run (magnet over the empty riser) exposes it; the fix is the tall riser, an upturned yoghurt pot (introduced MS-1).
-- **Dialogic prompts:** "Why would the scale read *less*?", "What else could the magnet be pulling on?", "How would we know if doubling the gap halves the pull?"
-- **Guided-discovery fading:** tower assembly pictured; gap series planned by the child.
-- **Best Wrong Guesses:** Mira's page (introduced in Arc 3).
+**4000 simulated homes** (coin, magnet, steel, print error, paper gap, place under the magnet, hanging head, bending, scale and turning error, all varied at once):
 
-## 4. Builds on
-- **Earlier episodes:** EM-1 (magnet pull through a gap; the sealed magnet wand is reused here, clamped into the carriage); MS-1 (weighing, fair test); DY-1 (three tries, middle value).
-- **Prerequisites for an optional entry:** EM-1 done, with its magnet wand built (the year's single magnet). Skills: reading a kitchen scale, "three tries, take the middle". The booklet recaps the wand and "find your gap" from EM-1 in one box.
+| what must be seen | this card | every gap set with a ruler (±1.5 mm) | capsule the wrong way round |
+|---|---|---|---|
+| the first turn takes away the most | 100 % | 83 % | 92 % |
+| less than half left after turn 1 and after turn 2 | 100 % | 73 % | 73 % |
+| turns 1, 2 and 3 each show a smaller number | 100 % | 96 % | 48 % |
+| a tenth or less after 4 turns | 100 % | 100 % | 97 % |
+| **all four** | **100 %** | 67 % | 32 % |
 
-## 5. Episode premise
-Mira's bridge-tile numbers from the maze bother her: "it gets weak fast" is a feeling, not a number. The children turn the kitchen scale into a pull-meter with a screw tower that lowers the magnet wand a tenth of a millimetre at a time. Side-quest off the Invisible Pull Maze (Arc 4). Full premise: `content/EM+2/premise.md`.
+The 100 % are the model's, over the ranges it assumes; no bench run has checked them. The largest unknown is the coin's steel (65 to 110 % of the model's pull, assumed); it moves all numbers together and leaves the pattern as it is. **The day before,** the grown-up tries steps 3 to 8 once.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** with a Ø 25 × 5 mm neodymium magnet over a steel washer, the pull is large near contact (typically a few hundred grams-force at 1 mm, depending on the washer) and falls steeply: at 8–10 mm it is a small fraction of the 1 mm value, and by about 20 mm it is close to the scale's 1 g resolution. The booklet says "find your curve", not one set of numbers. Each doubling of the gap cuts the pull by much more than half.
-- **Designed expected failure (productive failure):** first run with the steel washer directly on the scale platform; the control run (no washer) shows the scale changing anyway, so the readings mix two pulls. Fix: target goes on the riser (an upturned yoghurt pot, at least 70 mm tall); control re-run shows ≈ 0 g change.
-- **Failure modes:**
+**Never on the card:** "double the gap" or an exact law. The coin always lies at least 5 mm below the magnet (wand 1, lid 3, capsule 1), so the gap that the child sees is not the distance to the steel.
 
-| symptom | cause | recovery |
-|---|---|---|
-| reading changes even with no steel on the riser | magnet pulls the scale's own steel parts; riser too short | use the riser (upturned yoghurt pot, ≥ 70 mm; a taller pot if needed); repeat the control run; record any leftover change and subtract it |
-| washer jumps up and sticks to the magnet | gap too small for the washer's weight | the pot is taped to the scale platform, the puck is taped on the pot, and a full 500 ml water bottle stands on the platform as ballast, so nothing can lift; start the series from 16 mm and come down; stop at 1 mm (the stop ring prevents contact) |
-| readings drift between tries | scale auto-zero creeps or the tower is touching the scale | tower stands on the table, never on the scale (a 5 mm gap is moulded in the footprint); re-tare before each series |
-| numbers jump when the knob is turned | carriage wobbles in the slide | tighten the slide with one strip of tape on the carriage tongue; read the scale only after letting go of the knob |
-| scale shows "Err" or negative numbers | some scales do not show negative values after tare | do not tare: with the 500 ml ballast bottle on, write the starting reading and subtract each new reading from it |
+## 4. If it doesn't work
+The rows are in `contract.json` (`failure_rows`): small numbers, a number that drops while the screw goes up, more than about 5 g left after four turns, scale switches off, nut lifts or turns, rim comes down too early, numbers far apart.
 
-## 7. Time
-- **Printing:** ≈ 1.8 h, 58 g on the corrected mass model (Q-009), 1 plate. Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - tower (×1): windowed L-foot 120 × 60 × 3, U-channel 150 mm tall (24 mm back, 12 mm sides, 2 mm walls), two screw bridges, one gusset; volume ≈ 34.4 cm³, area ≈ 320 cm² → 35.5 g, 0.99 h
-  - lead screw with knob (×1): Ø 12 × 75 square thread, Ø 40 windowed knob with 10 detents; volume ≈ 12.0 cm³, area ≈ 59 cm² → 8.0 g, 0.22 h
-  - carriage (×1): nut block, slide tongue, split clamp; volume ≈ 16.9 cm³, area ≈ 87 cm² → 11.5 g, 0.32 h
-  - stop ring (×1): Ø 36 × 12 ring over the wand head; volume ≈ 2.3 cm³ → 2.9 g, 0.08 h
-  - plate overhead 0.15 h. Total 57.9 g, 1.76 h (rounded to 58 g, 1.8 h); walls ≥ 1.6 mm on the screw, nut and clamp, ≥ 1.2 mm elsewhere.
-- **Family session:** 9–12: 55 min (build 15, control and series 30, graph and CER 10).
-- **Adult prep:** 10 min: take the EM-1 runner puck R (steel washer already sealed in); tape an upturned yoghurt pot to the scale platform; push the stop ring onto the wand head and fit the wand into the carriage clamp.
-- **Mass at risk (corrected model, shrink pass 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 5. Time
+Print 2.3 h (slicer estimate). Grown-up: 5 minutes for clearing and test fit, 10 minutes the day before for capsule, paper strip, slot and one try. Session 45 min: set-up 10, guess 3, three series 15, result and talk 10, clean-up 7. The graph takes about 10 minutes more (said on page 3). Estimates.
+
+## 6. Reuse, checked against the CAD
+`cad/em_plus_2.py` imports `experiments/EM-1/cad/em_1.py` and takes every size from it.
+- **Wand:** head Ø 32, handle 16 wide, length 120 (`em_1.py:85`), height 10.5 (`:86`), skin 1.0 (`:43`), dots on the magnet's face (`:125-136`). It is posed in all three slots, nominal and 0.15 mm tighter.
+- **Capsule R:** Ø 36 (`:87`), floor 1.0 (`:44`), pocket 5.2 high (`:66`), so a 1.67 mm coin can shift by 3.5 mm. The capsule lies with its floor up against the lid. The magnet lifts the coin to the floor; when the pull is weaker than the coin's weight (after about four turns) the coin drops. The model includes this.
+- **EM+1's stand is not used:** its room is 66 mm wide with a scale post in the middle, too narrow for a capsule of 36 mm under the magnet. This card does not need EM+1.
+
+A family without wand and capsule prints both alone (12.1 g and 5.2 g, model estimate) with one pause at 6.2 mm, one disc magnet and one steel 1, 2 or 5 euro cent coin.
+
+**The pull was worked out anew.** `EM-1/model.py` gives 93 g at 4 mm with a formula made for sorting coins. It leaves out the magnetism that runs sideways through the coin. The equations of EM+1's model, with the coin as two layers, give about twice as much close to the magnet and about the same at 16 mm.
+
+## 7. Printing
+One plate on both beds. OrcaSlicer, Bambu Lab A1, stock profile: **66.7 g, 2.3 h**; the plates load and slice cleanly for the A1, P2S and A1 mini (printers and profiles: `print/compatibility.md`). A1 mini: native fit. Ordinary PLA, 0.20 mm layers, no supports, no brim, nothing to change in the slicer.
 
 ## 8. Bill of materials
-**Printed parts**
+| part | count | size (mm) | what it does |
+|---|---|---|---|
+| stand (printed) | 1 | 112.5 × 70 × 64.4 | on the scale; three slots for the wand, frame for the bottle |
+| nut (printed) | 1 | 60 × 92 × 42 | on the table, two feet for tape; the screw turns in it |
+| nut_L (printed, spare) | 0 | 60 × 92 × 42 | looser nut, 0.10 mm more room on each side; only if the screw is still stiff after ten turns (`fit_variants.3mf`) |
+| screw (printed) | 1 | 57 × 52 × 47 | closed lid with a ring, rim with a pointer, room for capsule R; 4 mm a turn |
+| wand (from EM-1) | 1 | 120 × 32 × 10.5 | holds the one magnet, sealed inside |
+| capsule R (from EM-1) | 1 | Ø 36 × 9.7 | holds the steel coin, sealed inside |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| tower with base | windowed L-foot that sits beside the scale on the table; vertical U-channel 150 mm tall with a mm scale embossed every 1 mm and labels every 5 mm; footprint keeps 5 mm clear of the scale | 120 × 60 × 155 | PLA | — |
-| lead screw with knob | printed square-thread screw, 2 mm pitch, Ø 12 mm, 40 mm travel, prints vertically; windowed Ø 40 mm knob with 10 detent clicks per turn (1 click = 0.2 mm) | Ø 40 × 80 | PLA | — |
-| carriage with wand clamp | nut block riding on the screw, with a split clamp for the EM-1 wand handle (wand tip points down; sliding the wand in the clamp is the coarse height setting) | 60 × 30 × 25 | PLA | clamp: split collar + rubber band, takes handles Ø 14–24 mm (adjustable feature); tape strip on the tongue takes up slide play |
-| stop ring | pushes over the wand head; its rim stands 1 mm proud of the magnet face, so the magnet can never come closer than 1 mm to the target | Ø 36 × 12 | PLA | paper shim if loose |
+**Needed:** a flat kitchen scale that shows single grams, its platform at least 12 cm long, 8 cm wide and 16 to 50 mm above the table; a plastic drinks bottle, 0.5 litre, full of water, cap shut tight; tape; 1 sheet of paper; a ruler; a pencil. **Nice to have:** squared paper for the graph. **Top-up:** none; the magnet, Ø 25 × 5 mm, is the one bought for EM-1.
 
-**Reused from EM-1:** the magnet wand and the runner puck R (its tested steel washer or steel-core cent coin, already sealed in) as the target.
+## 9. Safety
+| hazard | rule |
+|---|---|
+| magnet | one only, Ø 25 mm, sealed in the wand; no other magnet out; never opened. at least 10 cm from phones and bank cards, at least 15 cm from anyone with a pacemaker or other implant |
+| pinch | designed out at the coin: lid and capsule keep the magnet 5 mm from it. Then: no finger between the wand and any steel, or between head and lid; scissors away |
+| small parts | the coin is sealed in capsule R (36 mm), the capsule taped inside the screw; no loose coins on the table |
+| stand tips | without the bottle it does. Full bottle on first, off last; 1.7 times the largest pull (model estimate) |
+| nut lifts | both feet taped before the screw goes up |
+| water | bottle full, cap shut tight, dry outside; wipe drips at once, wet floors are slippery; keep water off the scale |
+| scale's battery | its door stays shut |
+| broken bits | check all parts before every session; bin bits; a wand or capsule that opens is never used again |
+| under 3 | wand, capsule, screw, scale and broken bits out of reach, during and after the session |
+| sealing a new wand or capsule | grown-up alone, at the print pause; hot nozzle and bed; loose magnet and coin never in a child's hand |
 
-Episode total: **≈ 58 g, ≈ 1.8 h** (corrected-model plan, not yet confirmed by CAD).
+No heat, chemicals, pressure, noise, light, blades, or thrown or fast parts. All lines, word for word: `contract.json` `required_lines`.
 
-- **Shrink pass:** 90.0 g, 4.27 h → 58 g, 1.8 h (corrected model). Tried and kept: the printed riser replaced by an upturned yoghurt pot (home kit, no metal); the new target puck replaced by the EM-1 runner puck; the tape-shim strip replaced by a tape strip; the tower slimmed to a windowed foot and a thin U-channel; the screw shortened to 40 mm travel (the series needs 1–16 mm; the wand slides in its clamp for coarse height); the stop collar became a small ring on the wand head; 1 plate. Under the 72 g / 3.6 h target; control run, gap series and curve unchanged.
+## 10. Licence provenance
+CAND-336: Pineida, Dominguez, Zavala, Cubillos, open-source rig for measuring the force between permanent magnets, ASEE 2026 (https://nemo.asee.org/public/conferences/374/papers/53784/view); licence not named, so treated as not allowed and cited by URL only. **Redesign from concept: no geometry, text or images copied.** Stand, nut and screw are original designs. The wand and capsule are the project's own parts. No outside source was used for the CAD.
 
-All parts print without supports: the screw prints vertically with a 45° flank thread; the slide channel is an open U; the carriage clamp is printed flat. Load-bearing walls ≥ 1.6 mm. Fits: screw/nut free fit +0.40 mm; slide location fit +0.20 mm with the tape-shim strip as adjustable feature.
+## 11. Not yet known
+Nobody has made this design yet. A bench run must confirm the grams, that the screw turns easily, that tape holds the nut, and that common kitchen scales keep their zero and follow a few grams after tare (`cad/print_notes.md`, "Needs a human").
 
-**Home kit:** a 500 ml plastic bottle of water (ballast on the scale platform); kitchen scale (1 g resolution, digital); a yoghurt pot (upturned, at least 70 mm tall) as the riser; tape; ruler; pencil; paper (graph); the EM-1 magnet wand and runner puck R (already built).
-
-**Top-up:** none (the EM-1 magnet is reused; the source's second magnet is replaced by a steel washer).
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Magnets (rule 18, F10):** one magnet only, the year's Ø 25 mm magnet, already glued inside the EM-1 wand; it is never removed. The steel washer stays sealed in the EM-1 runner puck (Ø 36 mm). Keep the tower ≥ 10 cm from phones and bank cards; nobody with a pacemaker or implant operates it. The stop ring stops fingers being pinched between magnet and target.
-- **Small parts (rule 21, F13):** the washer stays sealed in the EM-1 puck; every printed part is ≥ 36 mm. Younger children in the house: the wand and puck are stored together in a closed box out of reach.
-- **Tools (F14):** none.
-- **Rotating parts:** a hand-turned screw at walking pace; no hazard.
-- **Heat, chemicals, water, pressure, batteries (beyond the scale's own sealed battery compartment, which is not opened), launched parts:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** tapes the pot to the platform; fits the stop ring; clamps the wand; asks "what else could the magnet be pulling?"
-- **What the child does:** builds the tower, runs the control, turns the knob, reads and records, plots.
-- **Clean-up:** wand back in its box away from phones; puck stored with it.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — magnetic forces, measuring forces with instruments; mathematics — tables and graphs, reading scales, comparing quantities.
-- **NGSS (K–6 practices):** planning and carrying out investigations (control run); analysing and interpreting data (graph); using mathematics. Content pointer: 3-PS2-3 (magnetic forces between objects not in contact).
-
-## 11. Licence provenance
-- Source candidate CAND-336: Pineida, Dominguez, Zavala, Cubillos, "open-source rig for measuring force between permanent magnets vs distance", ASEE 2026 (https://nemo.asee.org/public/conferences/374/papers/53784/view). Described as open-source; licence not named, so treated as not allowed.
-- **Redesign from concept: no geometry, text or images copied.** The source's electronic force sensor and second magnet are replaced by a kitchen scale and a sealed steel target; tower, screw, carriage and stop ring are original designs.
+## 12. Changes from the prepared spec
+- **The magnet is on the scale, the steel on the table.** Before, it was the other way round. Now the reading goes up, not below zero, and the steel inside the scale pulls with a steady force that tare takes away. The "control run" and its tall pot are no longer needed.
+- **A screw under the coin sets the gap,** not a tower with a lead screw over the scale. The triage asked for gaps on a ruler stand: a gap set with a ruler shows the pattern in 67 % of homes, a counted turn in 100 %. Turn 0 is found with a strip of paper, so the height of the scale does not matter.
+- **Out:** tower, lead screw, carriage and clamp, stop ring, the yoghurt pot, the 1 mm gap, the 6–8 sibling role, the story sections.
+- **The curve:** "a few hundred grams at 1 mm" and "doubling the gap" are gone. The numbers are those of section 3.
+- **Five readings** at steps of 4 mm instead of eight or more gaps.
+- **The bottle stays** as ballast. 58 g, 1.8 h (planned) → 66.7 g, 2.3 h (slicer).

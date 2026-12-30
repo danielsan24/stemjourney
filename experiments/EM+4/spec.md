@@ -10,93 +10,111 @@ row: R05
 bands: [6-8, 9-12]
 difficulty: 2
 session_minutes: {6-8: 35, 9-12: 45}
-print_hours: 1.8
-filament_grams: 40
+print_hours: 0.8
+filament_grams: 25.6
 source_candidates: [CAND-086]
 licence_provenance: redesign-from-concept
 status: prepared
 ---
 
-# EM+4 — Leaves That Push Apart
+# EM+4: Leaves That Push Apart (activity card)
 
-## 1. Concept
-Rubbing a plastic straw gives it an electric charge, and charge spreading onto two foil leaves makes them push each other apart, because like charges repel.
-- **6–8:** a rubbed straw has an invisible "static" push and pull; when it comes near the top of the box, the two foil leaves inside spring apart.
-- **9–12:** rubbing moves tiny charged particles (electrons) between materials, leaving the straw charged. Near the electroscope, the straw pushes like charges down into the leaves (they spread without being touched); touching shares charge so the leaves stay apart after the straw leaves. Two leaves with the same charge repel. Moist air leaks charge away, so the effect is best on dry days.
+English only, six pages (`pages.json`). The words to print are in `contract.json`.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 1. What the card does
+A printed plastic lid lies on a clear pot, the lower part of a drinks bottle. On the lid is a square of foil; under it a bent paper clip hangs down as a hook with two thin foil leaves. A second, whole bottle comes slowly down towards the foil: first as it is, then rubbed.
+
+- **Question:** Can a plastic bottle move foil leaves without touching them? Not rubbed, or rubbed?
+- **Result:** not rubbed, the leaves hang still. Rubbed, they push apart while the bottle is still above the foil, and fall back when it goes away.
+- **Idea:** the − on the bottle pushes − in the foil down the wire into both leaves. Both have too much −, and charges of the same kind push each other apart.
+- **One thing to change:** the bottle is rubbed, or not.
+- **9–12, go further:** rubbed bottle near, one finger on the foil and off again, bottle away: the leaves open and stay open. In the model in about 17 of 20 homes.
+
+The title says that leaves can push apart; it does not say which bottle does it, or whether it has to touch.
+
+## 2. Steps (pages 4 and 5)
+Before (grown-up): cut and tape the pot, rinse the whole bottle on the outside, pour out any water that got inside and let it dry in the air, bend the paper clip and put it in the lid; do both tests once the day before.
+1. Cut a foil square of 7 × 7 cm and two leaves of ½ × 7½ cm. Ages 6–8: the grown-up cuts. Ages 9–12: the child cuts with round-tip scissors, with a grown-up beside them.
+2. Make a small hole (about 2 mm) in each leaf with the tip of a pencil, on a folded paper towel, ½ cm from one end. Stroke the leaves flat.
+3. The clip is in the lid (grown-up). Lay the foil on the raised square, over the wire; tape its left and right side.
+4. The grown-up holds the lid at table height, a little above the table, so that the leaves hang free; the child slips both leaves on the hook, or the grown-up does it. The child blows gently from an arm's length: both must swing freely.
+5. Lid on the pot, taped in three places. Sit where LOOK can be read.
+6. Guess first.
+7. **Not rubbed:** hold the bottle by its neck, lying, as high as your head, at arm's length, away from the face; bring it down slowly; stop when the leaves move, or one finger above the foil. Leaves that only swing: wait until they hang still. Three times. Hard to hold: the grown-up brings the bottle down, the child watches and says stop.
+8. Two big steps away: rub the bottle all round with dry paper towel, 30 strokes.
+9. **Rubbed:** the same test, three times, without rubbing again. Leaves still apart with the bottle high: touch the foil once, or the grown-up does it.
+
+**Hands:** one hand on the neck, the other rubs. The pot is taped to the table, so nobody has to hold it.
+
+## 3. How sure is the effect (`model.py`, `expected.md`)
+4000 simulated homes per row; charge, humidity, bottle, rubbing, foil, cutting width, friction, distance and old charge vary at once. "Clear": three tries each; the leaves visibly open (8 mm) at least twice with the rubbed bottle and at most once with the other.
+
+| arrangement | first go | after the help rows |
 |---|---|---|
-| child's role | rubs the straw on hair or paper, brings it near the top plate, watches the leaves; touches the plate with a finger to "empty" it | compares rubbing materials (hair, paper towel, cling film); compares "near but not touching" with "touch then take away"; scores leaf spread on the printed angle scale |
-| reading | read-aloud by the adult | reads alone |
-| steps the child does | rub → bring near → watch → finger-touch to reset, 3 times | 3 rubbing materials × 2 ways (near / touch), each scored 0–4 on the angle scale; one "humid breath" test |
-| prediction form | pick a picture: leaves together or apart | sentence + reason for each test, with a guessed score |
-| why-it-works | contrast picture: un-rubbed straw (leaves hang) vs rubbed straw (leaves apart, same-sign marks on both) + ≤ 2 sentences | Claim–Evidence–Reasoning with their score table |
+| **this card** | **88 %** | **99 %** |
+| prepared design: one straw, leaves 8 × 40 mm, foil disc 4 cm | 14 % | 42 % |
+| three straws side by side instead of the bottle | 71 % | 97 % |
+| leaves 1 cm wide | 84 % | 99 % |
+| leaves of foil folded double | 81 % | 98 % |
+| the bottle not rinsed first | 54 % | 94 % |
+| this card on a damp day (60 to 75 %) | 39 % | 62 % |
 
-## 3. Pedagogical devices used
-- **POE:** predict leaf spread → test → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the score table.
-- **Productive failure:** Pia's first leaves are cut from thick, double-folded foil and do not move; thin single strips swing apart (introduced MS-1). A second, natural failure: on a humid day or after breathing on the straw, nothing happens, which leads to the "dry air" explanation.
-- **Dialogic prompts:** "What changed when you rubbed it?", "Why do the leaves stay apart after the straw has gone?", "What does your finger do to the charge?"
-- **Guided-discovery fading:** build pictured; the 9–12 materials comparison is planned by the child.
+- Rubbed bottle one finger above the foil: 29 mm between the tips in the middle home (0 to 42 mm, 5 % to 95 %).
+- The leaves first move when the bottle is 11 cm above the foil in the middle home; in half of the homes at 5 to 18 cm. So the child comes down slowly and stops at the first movement. There the foil has 1.5 to 2.4 kV, too little to leak from its edges, and the leaves fall back.
+- The bottle must dry in the air after rinsing: rubbing it dry would charge it.
+- Charge on a hand-rubbed bottle is the largest unknown (assumed 1.6 to 12.6 µC/m², as in EM+5). Everything is modelled, not bench-tested. The model leaves out the thin pot and lid.
 
-## 4. Builds on
-- **Earlier episodes:** EM-1 (an invisible pull and push that acts across a gap; testing which materials respond). This episode contrasts magnetism with a different invisible force.
-- **Prerequisites for an optional entry:** EM-1 done (the idea of a force without touching). No part from EM-1 is needed.
+## 4. If it doesn't work
+Six rows in `contract.json`. The three that matter: more strokes, a woollen sock or a drier day; leaves smoothed and hung again; bottle or pot wiped and dried in the air.
 
-## 5. Episode premise
-On a dry winter morning, Teo's hair stands up after he pulls off his woolly hat, and the door handle gives Pia a tiny tick. Is it the magnet again? The children build a clear-window box with two foil leaves to catch the invisible push. Side-quest off the Invisible Pull Maze. Full premise: `content/EM+4/premise.md`.
+## 5. Time
+Print 0.8 h (slicer estimate). Grown-up: 20 minutes in the days before plus 2 hours of drying, 10 minutes for the trial. Session: 35 minutes for 6–8, 45 minutes for 9–12 with the go-further. Estimates.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** an un-rubbed straw does nothing. A straw rubbed 10 times on dry hair or a paper towel, brought within 2–5 cm of the top plate, makes the leaves spread (score 1–3); taking it away lets them fall. Touching and dragging the straw on the plate, then removing it, leaves the leaves apart; a finger on the plate makes them drop at once. The magnet wand does nothing to the leaves (aluminium foil is not pulled). Results are much weaker on humid days.
-- **Designed expected failure (productive failure):** thick folded foil leaves stay still; thin single-layer strips 8 × 40 mm work. Recovery: re-cut lighter leaves.
-- **Failure modes:**
+## 6. Reuse
+No Core part is reused. The card needs nothing from EM-1 (station 21).
 
-| symptom | cause | recovery |
-|---|---|---|
-| leaves never move | humid air or a damp straw; leaves too heavy | do it on a dry day (heating on, windows shut); dry the straw; use single-layer foil strips |
-| leaves move once, then never again | the box has collected charge, or the straw has lost it | touch the plate with a finger to reset; re-rub the straw 10 times |
-| leaves stick to the window | the cling-film window is charged | wipe the window with a slightly damp finger, then let it dry; or roll the film edge tighter |
-| leaves touch the clip and tangle | leaves hung crooked | rehang both from the one hook so they hang flat against each other |
-| straw sparks or "ticks" | strong rubbing on a very dry day | nothing to fear (a tiny static tick, like a door handle); rub less |
-
-## 7. Time
-- **Printing:** ≈ 1.8 h (housing 1.1 h, lid with plate collar 0.4 h, angle-scale card holder 0.3 h). Under the 4 h cap.
-- **Family session:** 6–8: 35 min; 9–12: 45 min.
-- **Adult prep:** 10 min: straighten one paper clip into a hook-rod and push it through the lid (sharp end trimmed by bending into a loop); cut the foil leaves (6–8) or supervise cutting (9–12).
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+## 7. Printing
+One part, one plate on every bed. OrcaSlicer, stock profile: **25.6 g, 0.8 h**; the plate loads and slices for the A1, P2S and A1 mini. A1 mini: native fit. Ordinary PLA, 0.20 mm layers, no supports, no brim, nothing to change in the slicer.
 
 ## 8. Bill of materials
-**Printed parts**
+| printed part | count | size (mm) | what it does |
+|---|---|---|---|
+| lid | 1 | Ø 120 × 3.2 | closes the pot, keeps the charge in the foil, holds the paper-clip hook; the raised square of 70 × 70 is the size of the foil |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| housing | square open box with a large front window frame (cling film stretched and taped) and a moulded angle scale behind the leaves (0–4 marks) | 90 × 60 × 100 | PLA | — |
-| lid with plate collar | insulating lid; a central bore holds the paper-clip rod; on top, a collar holds a 40 mm foil-covered card disc as the top plate | 90 × 60 × 15 | PLA | rod bore 1.2 mm with a split-collar pinch (adjustable for clips 0.9–1.2 mm) |
-| angle-scale card holder | slot behind the window for a printed paper scale card (alternative to the moulded scale, for larger marks) | 80 × 20 × 10 | PLA | — |
+**Needed:** 2 empty plastic drinks bottles, 1.5 or 2 litres, 8 to 11 cm across, one of them smooth and clear; aluminium foil, 10 × 20 cm (twice, with the trial); 1 bare metal paper clip, about 3 cm long; clear tape; paper towel, 3 sheets, dry; round-tip scissors, 1 pair; sharp kitchen scissors for the grown-up; a ruler; a felt pen; a pencil. **Nice to have:** a clear, straight plastic yoghurt pot or food tub, 8 to 11 cm across and at least 13 cm deep, instead of the cut bottle; a woollen sock or scarf. **Top-up:** none.
 
-All parts print without supports: the housing prints open side down with the window as a frame; the lid prints flat. PLA is a good insulator, so no extra insulation is needed. Walls ≥ 1.2 mm (not load-bearing).
+Real bottles and paper clips were not measured.
 
-**Home kit:** 2 plastic straws; 1 paper clip; aluminium foil (two strips 8 × 40 mm, plus a 40 mm disc on card); card; cling film; tape; a paper towel; the child's own hair (or a cling-film scrap) to rub on.
+## 9. Safety
+| hazard | rule |
+|---|---|
+| electricity | only charge from rubbing; no battery, plug, socket or jar that collects charge |
+| the tick | at most 0.16 mJ in the model, about an eighth of a modest door-handle spark (1.25 mJ: a person of 100 pF at 5 kV); announced first; nobody has to touch; never at face, ears or eyes |
+| implants and medical devices | that person does not rub, touch or lift anything: they watch from an arm's length |
+| a spark near fumes or gas | away from gas hobs, flames, petrol, solvents, spray cans, wet hand gel |
+| electronics | phones, tablets, computers and hearing aids off the table |
+| cut plastic | the grown-up cuts with sharp kitchen scissors and puts them away out of the child's reach; the whole cut edge under tape and under the lid; checked before every session; with a clear tub nothing is cut |
+| paper clip | small, with wire ends: only the grown-up handles it; it stays under foil and tape; the hook points down, lid at table height, never near a face |
+| bottle caps | both in the bin before the session |
+| scissors, pencil point | ages 6–8: the grown-up cuts the foil; ages 9–12: the child may cut it, with round-tip scissors, only the foil, with a grown-up beside them; holes on a folded towel on the table, never in the hand; grown-up beside |
+| wet floor | drips are wiped up at once |
+| broken bits | bin them; stop if the lid cracks, the pot or bottle splits, the clip comes loose or the edge comes out from under the tape |
+| under 3 | lid, clip, foil, tape, pot, bottle and broken bits out of reach |
 
-**Top-up:** none.
+No magnets, heat, pressure, chemicals, height, loud noise, launched or spinning parts. All lines, word for word: `contract.json` `required_lines`.
 
-## 9. Safety notes (feeds the Grown-up check)
-- **Electricity (rule 17, F2):** static only, made by rubbing; no batteries, no mains, no stored charge (no jar or capacitor is built). Any spark is a tiny tick like a door handle.
-- **Small parts (rule 21, F13):** the paper clip is bent and fixed through the lid by the adult and stays captive inside the 90 mm housing; foil leaves are inside the box. Younger children in the house: the box is safe to handle; spare clips are put away.
-- **Tools (F14):** the adult bends the clip (pliers or fingers) and turns its cut end into a loop so no point sticks out; 6–8: the adult cuts foil; 9–12: child-safe scissors with the adult present.
-- **Magnets:** none are used (the EM-1 wand is shown only as a contrast check, if the family wants; it stays sealed).
-- **Heat, chemicals, water, pressure, launched or rotating parts:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** bends and fits the rod; cuts or supervises cutting; chooses a dry day; asks "what does your finger do?"
-- **What the child does:** builds the box, hangs the leaves, rubs, tests, scores, records.
-- **Clean-up:** recycle foil scraps; keep the electroscope for EM+5 if the family does it.
+## 10. Licence provenance
+- CAND-086: "Physics kit family: Electrostatics" (a commercial kit title only; nothing was read beyond it; no source page, no URL recorded). **Redesign from concept: no geometry, text or images copied.** The leaf electroscope is a public 18th-century instrument.
+- The model is an own calculation with no outside numbers.
 
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — electrical phenomena in everyday life (static), materials and their properties; technology — build and use a simple detector.
-- **NGSS (K–6 practices):** asking questions; planning and carrying out investigations; constructing explanations. Content pointer: 3-PS2-3 (cause-and-effect of electric interactions between objects not in contact).
+## 11. Not yet known
+Nothing has been made and nobody has rubbed a bottle for this card. A bench run must confirm the opening, the height at the first movement, how paper clips bend and lie in the groove, and the size of the tick (`cad/print_notes.md`, "Needs a human").
 
-## 11. Licence provenance
-- Source candidate CAND-086 (seed): "Physics kit family: Electrostatics", from the seed catalogue (`research/seeds.jsonl`, SEED-086; kit-family title only, no URL or per-activity content). Licence: commercial kit, not allowed; nothing was read beyond the title.
-- **Redesign from concept: no geometry, text or images copied.** The leaf electroscope is a public-domain classroom instrument (18th century); the housing, window frame, plate collar and scale are original designs.
+## 12. Changes from the prepared spec
+- **A rubbed bottle instead of a rubbed straw.** One straw carries too little charge: 14 % of simulated homes. It also ends the search for plastic straws.
+- **The pot is a cut bottle**; the printed housing with its window and the scale holder are out. Only the lid is printed.
+- **The leaves** are 5 × 70 mm and hang loosely by a hole, not 8 × 40 mm. The foil is a 7 cm square laid straight on the lid, not a 40 mm disc on card.
+- **The hook** needs one bend by hand and no pliers; it lies in a groove, not in a narrow bore, so there are no fit variants.
+- **One question** (not rubbed or rubbed) instead of three materials, two ways and a score. The breath test, the thick-leaf failure and the magnet check are out. Touching is now the 9–12 question.
+- **New safety lines:** implants, flames and fumes, electronics, taped edges, bottle caps, wire ends, pencil point, wet floor.
+- Story sections are out. Grams and hours are the slicer's: 40 g, 1.8 h → 25.6 g, 0.8 h.

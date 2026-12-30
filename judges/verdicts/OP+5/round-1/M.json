@@ -1,0 +1,27 @@
+{
+ "judge": "M",
+ "item": "OP+5",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/OP+5/page-1.png to page-6.png, plus enlarged crops of the step 6, 7 and 8 figures from dist/pdf-a4/OP+5.pdf. Read content/OP+5/story.md, premise.md (the old story plan, not judged), experiments/OP+5/spec.md, expected.md, parts of model.py, design/GUIDANCE.md.",
+  "M5.1, M5.3: page 6 Why it works is the correct mechanism: a slit gives a very short look, so each drawing is sharp; the next slit shows the next drawing; the brain joins them (apparent motion). No 'image stays on the eye' (persistence of vision) story. The 9-12 lines add the over-the-rim smear and 12 slits for 12 drawings; both are true and agree with the short 6-8 text.",
+  "M5.2: no intention given to matter or light in the explanation.",
+  "Page 2 strip: ball heights rise with shrinking steps to box 7 and fall symmetrically to box 12, which leads back to box 1; a believable bounce. With 12 slits and 12 boxes the row stands still and each ball is one step out of phase with its neighbour, as page 6 draws.",
+  "Rotation arrows agree: page 3 anticlockwise from above, page 5 near side moving to the right. The page 6 science picture (looks 1 to 3 rising, arrow up) is right.",
+  "M5.5: the strip is 6 x 23 + 6 = 144 mm = 14.4 cm; one or two turns a second give 12 to 24 pictures a second; two turns = 24 pictures. Drawn width 14 mm x 0.57 = 8 mm, so 'almost twice as wide' (about 1.75 times) is right. A light drum outside washes the pictures out to grey: true.",
+  "M5.4, step 6: eye 30 cm away and 10 cm above the rim to the strip on the far wall is about 22 degrees down, and passes the near wall at about z = 49 mm, inside the slit (29 to 63 mm). The page 5 step 6 drawing shows this correctly. Page 3 says 'estimate, nobody has built it yet' and 'about 9 of 10 simulated homes', and page 6 has an If it doesn't work box.",
+  "M5.4 is not fully met in step 7: from the step 6 height the sight line over the near rim (z = 69 mm) falls only about 3 cm across the drum and meets the far wall at about z = 40 mm, above the 24 mm strip on the floor. The strip shows over the rim only from roughly 15 to 20 cm above the rim at 30 cm. The text gives no height, and the step 7 picture has the eye hardly above the rim. The step 8 picture also has the eye about level with the rim, not 10 cm above it as in step 6. The step 8 text ('Go back to your place from step 6') is right, so the main result is not affected.",
+  "Score 3 (M3.2): the mechanism, numbers and arrows are right, but the smear over the rim is stated as a fact (page 6) while a child who stays near the step 6 height, as the step 7 picture suggests, sees only the empty upper wall, not the balls; no line in 'If it doesn't work' covers this. A reader would notice it in use, so it is not the minor polish of a 4; the lower anchor applies. A one-line fix and two picture corrections close it."
+ ],
+ "blocking_fixes": [
+  "content/OP+5/story.md, Try it, step 7 (page 5): replace 'Look over the rim first.' with 'Lift your head until you see the balls over the rim.' (about 15 to 20 cm above the rim at 30 cm).",
+  "content/OP+5/illustrations/step-7.svg (page 5): draw the eye clearly higher, with the dashed line passing over the near rim steeply down to the strip on the far wall.",
+  "content/OP+5/illustrations/step-8.svg (page 5): draw the eye above the rim at the same height and angle as in step-6.svg, with the line going down through the near slit."
+ ],
+ "non_blocking": [
+  "content/OP+5/story.md, step 6 (page 5): 'You see only a thin piece of each ball' can fail while the drum stands still, because a slit can face the white between two balls; add 'No ball? Turn the drum a little.'"
+ ],
+ "judged_hash": "9ec29bda335b61251fc1f75da1f474c070a4a93f1f626365631a30b7398a1ae9",
+ "confidence": "high"
+}

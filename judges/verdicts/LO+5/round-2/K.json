@@ -1,0 +1,23 @@
+{
+ "judge": "K",
+ "item": "LO+5",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: all six pages of dist/pdf-a4/LO+5.pdf (rendered at 130 dpi) and experiments/LO+5/cad/out/preview/bar.png, slide.png, stick.png, tray.png, u_piece.png. Read spec.md, expected.md, model.py, cad/lo_plus_5.py, parts of the cad json files, print_notes.md. Nothing has been printed or bench-tested: all performance figures below are model estimates.",
+  "K5.1 met: the output is a figure, 0 or 1, in a window (p4 steps 1 and 4), moved 10 mm by a full push, against an assumed 1 mm reading error (expected.md). Page 6 shows the bar's four right results and states the U-piece result in words; the grown-up is sent there for the trial (p2 'Try it once').",
+  "K5.2, variation: PUSH 28 and GAP 18 leave about 2.2-2.5 mm of gap with the bar and one stick in; expected.md estimates all eight tries right in about 98% of simulated homes. Hard stops define the push ('until the stick's head touches the tray', p4 step 4, p5 step 9). The four sliding fits have 0.40-0.50 mm nominal play and keep at least 0.25 mm at -0.15 mm (print_notes.md 'Fits'). No household material affects the mechanism.",
+  "K5.2, recovery: p2 gives a fingertip test, 20 strokes, then a reprint at -0.1 mm X-Y compensation from single_parts, and a full trial the day before. The p5 help box covers tray not home, short push, fast push, peg up, U-piece reversed, sticking, tray sliding and breakage, each with a visible sign and an action.",
+  "K5.2, small gap: no help entry starts from the wrong result a child would see at the key test, a 1 with the bar and only one stick. Two causes are foreseeable: a flicked stick (expected.md: 11 mm at 0.5 m/s), or A left in when B is pushed, where the window still reads 0 beforehand so 'already shows 1 before you push' does not catch it. Prevention is printed right above step 9 ('Push slowly', 'Bring everything home after every push') and the fast-push entry gives the right action, so this is polish, not missing recovery.",
+  "No unstated skill: parts drop in from above, nothing clicks; the reset has a picture and a height (11 cm, about 45 degrees; the model's worst home needs 37). The two-stick push is described and drawn (p4 step 6), with the grown-up holding the tray and 'Small hands? Use both'.",
+  "K5.3 met: 10 min grown-up preparation, 35 min session, 5 min clean-up (p1-p3); nine short steps, no drying or waiting, one plate.",
+  "Conditions that would make it fail: a fast push, a tray not brought home between pushes, PLA friction well above the assumed 0.15-0.5, or strings left in a groove."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/LO+5/story.md, page 5 'If it doesn't work': add an entry such as 'The bar shows 1 with only one stick in? The other stick was not home, or you pushed too fast. Tip everything home, check that both sticks are home, push one stick slowly.'",
+  "content/LO+5/story.md, page 5, 'The window stands between 0 and 1?': this advice does not help with the bar and one stick, where a fast push nudged the slide. Add: 'With the bar and only one stick: tip everything home and push slowly.'"
+ ],
+ "judged_hash": "4dd1012f85771d3b3a132a539181de80022afe788c665791d2e14b6d68258372",
+ "confidence": "med"
+}
