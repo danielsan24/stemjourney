@@ -68,7 +68,7 @@ This file is permanent. It is generated from the `was:` fields of `design/topic_
 | EXP-124 | **OP+4** | How Big Is the Pinhole Picture? | optional |
 | EXP-125 | **OP+5** | The Spinning Picture Drum | optional |
 | EXP-126 | **AC+1** | The Wave Ladder | optional |
-| EXP-127 | **AC+2** | Three Sizes of Whistle | optional |
+| EXP-127 | **AC+2** | Two Sizes of Whistle | optional |
 | EXP-128 | **AC+3** | The String Telephone | optional |
 | EXP-129 | **AC+4** | Tubes That Sing When You Blow | optional |
 | EXP-130 | **AC+5** | The Copycat Comb | optional |

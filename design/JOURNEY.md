@@ -131,7 +131,7 @@ Every side-quest is within the 90 g / 5 h hard cap and, after one recorded shrin
 | OP+4 | OP-1 | How Big Is the Pinhole Picture? | 6-8,9-12 | 1 |
 | OP+5 | OP-1 | The Spinning Picture Drum | 6-8,9-12 | 1 |
 | AC+1 | AC-1 | The Wave Ladder | 9-12 | 2 |
-| AC+2 | AC-1 | Three Sizes of Whistle | 9-12 | 1 |
+| AC+2 | AC-1 | Two Sizes of Whistle | 9-12 | 1 |
 | AC+3 | AC-1 | The String Telephone | 6-8,9-12 | 1 |
 | AC+4 | AC-1 | Tubes That Sing When You Blow | 9-12 | 2 |
 | AC+5 | AC-1 | The Copycat Comb | 6-8,9-12 | 1 |
