@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "MC+1",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "A5.1: make cad and make cad-check run cleanly on experiments/MC+1/cad/mc_plus_1.py. base, winder and pin each exist as .stl and .3mf; I loaded all six separately: watertight, one body, same size and volume in both formats.",
+  "cad/print_notes.md records filament, orientation, 0.20 mm layers, 15 % infill, grams and hours per part, no brim, no supports. Volume model 46.3 g / 1.44 h (re-run, light tier); the notes state a slicer estimate of 43.0 g / 1.94 h (release/slicer.json is not an input of judge A and was not opened). Both are far below 72 g / 3.6 h, so no shrink pass is due.",
+  "A5.3: largest part 151.0 x 84.9 x 25.3 mm (limit 170); overhang area 0 on all parts; reported bridge spans 9.8 and 1.6 mm (limit 20). Named walls: click arm 1.6, guard ring 2.0, post 2.9 mm. Thin readings (0.67-0.74 mm) are explained in the notes as edges of tooth tops and the pin's chamfer.",
+  "My own check of downward faces finds one real unsupported spot in the base: the flat 0.8 mm ring at z = 2.8 mm (22.6 mm2) around the pin's hole, CATCH_D 9.8 to hole 8.2. The notes disclose it under Bridges. It is a ledge round a hole, not a two-ended bridge, and it is the face the pin snaps behind.",
+  "A5.2: fits are named parameters in the right class: POST_FREE 0.45 (free), PIN_LOC 0.20 (location, imported from MC-1), DETENT 0.35, ARM_GAP, STRING_HOLE 2.4, GROOVE_W 3.0. assembly_checks.json at -0.15/+0.15: winder 0.30/0.60 mm, pin 0.05/0.35 mm, catch 0.32/0.17 mm, tooth behind the tip 1.72 mm at worst. The string, the only home object in a hole, has at least 0.75 mm of air.",
+  "A5.2 not fully met: the fit table in print_notes.md says 'none needed' as the adjustable feature of the winder and pin fits, and no file under experiments/MC+1 mentions the Week 1 fit-gauge coupon. Nothing depends on undocumented hand-finishing, so A3.1 is not reached.",
+  "Printers: print_notes.md names the stock PLA profile of all four reference printers and the A1 mini, matching print/compatibility.md, and says plainly which were sliced (A1, P2S, A1 mini) and which only checked by bed and profile (CORE One+, K3). It states that no part has been made.",
+  "A1 mini: native fit, tightest part base with 14.5 mm per side. cad/out/bed_180mm/plate_1.3mf holds all three parts, watertight, extent 174.6 x 139.9 x 63.0 mm, detection corner free. bed_180mm is the current name of the a1mini folder (tools/a1mini.py plates_dir).",
+  "A5.4: no LW-PLA part, not applicable.",
+  "Images viewed: experiments/MC+1/cad/out/preview/base.png, winder.png, pin.png. They match the stated print orientations."
+ ],
+ "blocking_fixes": [
+  "experiments/MC+1/cad/print_notes.md, section 'Fits (rule 25)', and cad/mc_plus_1.py: give the pin and winder fits an adjustment instead of 'none needed'. Export pin_S and pin_L (shaft PIN_D -0.15 / +0.15, quantity 0, printed only if the test fit asks), and for the winder name what to do if it drags or wobbles (for example a second winder with POST_FREE +/-0.10, quantity 0).",
+  "experiments/MC+1/cad/print_notes.md, section 'Fits (rule 25)' or 'After printing': add one sentence that refers to the Week 1 fit-gauge coupon (print/fit_coupon/print_notes.md) and says how its result bears on this print, for example: 'If your printer made tight holes in the fit-gauge coupon, expect the pin to be tight and print pin_S.'"
+ ],
+ "non_blocking": [
+  "experiments/MC+1/cad/mc_plus_1.py, base(), CATCH_D/CATCH_H: replace the flat 0.8 mm ledge over the pin's catch room with a 45 degree cone, or have print_notes.md 'After printing' say to clear drooping plastic there; loose strands could stop the bulge from opening."
+ ],
+ "judged_hash": "6730187574e84c465f893b219b0afa697a5b31d5f323dc832396c76a52ae2743",
+ "confidence": "high"
+}

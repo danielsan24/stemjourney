@@ -1,5 +1,7 @@
 # MC+3 — The Screw That Turns a Wheel · premise
 
+> **Superseded.** This early story premise describes an older design (20 turns, a second screw with two threads, a hanging pot). The episode is now an activity card without a story: one screw, a wheel with 12 teeth, 12 turns for one round, and the child twists the wheel by its knob. `story.md` and `experiments/MC+3/spec.md` are the source. Nothing below is on the card.
+
 **Arc 1, The Hum Room · optional side-quest off MC-1 (Gear Teeth Count) · band 9–12 (younger sibling can count) · difficulty 2**
 
 **Hook.** In the corner of the Hum Room leans an old guitar with five strings. Mira tightens one with the knob at the top, and it stays tight. Teo tugs the string to make it slip back: it won't. Pia peers into a crack in the knob's cover: a little screw is biting the edge of a little wheel. "That's not a normal gear." Ines asks: "So what's the screw doing that a gear doesn't?"

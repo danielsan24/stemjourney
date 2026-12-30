@@ -1,0 +1,921 @@
+{
+ "item": "FL+2",
+ "title": "The Claw Game",
+ "station": null,
+ "concept": "A line of water between two syringes carries a pull as well as a push: a pull lowers the pressure in the water, and the room's air pushes the far plunger in.",
+ "variable": "push or pull on the same hand syringe; same water, same tube, same claw, same ball",
+ "explorers_question": "Push, and the water opens the claw. What happens when you pull?",
+ "answer": {
+  "statement": "The claw closes and holds the ball. The pull lowers the pressure in the water, and the room's air pushes the claw plunger in.",
+  "tokens": [
+   "(?i)\\b(claw|jaws?) (closes?|closed|shuts?|grips?|grabs?)\\b",
+   "(?i)\\b(holds?|gripped|grips?|caught|catches) the ball\\b",
+   "(?i)\\byour pull works through the water\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bair (outside|in the room|around)\\b",
+   "(?i)\\broom's air\\b",
+   "(?i)\\blower(s|ed)? (the )?pressure\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result",
+   "game"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "jaws open after the push, the ball lying loose between them, the hand plunger with a pull arrow; never the jaws closed on the ball. The Grown-up check gives the result to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "Nothing. A pull can't travel through water.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)a pull can't travel through water"
+  },
+  {
+   "guess": "It shuts, like my hand.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)it shuts, like my hand"
+  },
+  {
+   "guess": "It opens even more.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)it opens even more"
+  }
+ ],
+ "parts": [
+  {
+   "id": "frame",
+   "name": "frame",
+   "qty": 1,
+   "role": "holds the claw syringe; has the fixed jaw, the rail and the handle",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "slider",
+   "name": "slider",
+   "qty": 1,
+   "role": "rides on the rail; has the moving jaw and the thumb slot",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "syringes, needle-free, equal, a numbered line for every 1 ml",
+    "qty": "2, 10 ml each"
+   },
+   {
+    "item": "aquarium air tube, 4 mm inside, 6 mm outside",
+    "qty": "50 cm, from the pack bought for FL-4 (about 3 m)"
+   },
+   {
+    "item": "measuring jug, plastic, 1 litre",
+    "qty": "1"
+   },
+   {
+    "item": "tap water",
+    "qty": "500 ml"
+   },
+   {
+    "item": "tray",
+    "qty": "1"
+   },
+   {
+    "item": "towel",
+    "qty": "1"
+   },
+   {
+    "item": "rubber band, 5 to 8 cm long when flat",
+    "qty": "1"
+   },
+   {
+    "item": "paper, A4, for the ball",
+    "qty": "1 sheet"
+   },
+   {
+    "item": "tape",
+    "qty": "a few strips"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "yoghurt pot",
+    "qty": "1"
+   },
+   {
+    "item": "scissors, grown-up only",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencil and paper",
+    "why": "the score"
+   },
+   {
+    "item": "rubber band, a second one",
+    "why": "a spare"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "open_gap_mm",
+   "what": "distance between the jaws after the push",
+   "unit": "mm",
+   "tolerance": 1,
+   "booklet_regex": "(?i)jaws open to about (\\d+)",
+   "page": 3
+  },
+  {
+   "id": "hand_line_at_grip_ml",
+   "what": "hand syringe's line when a 40 mm ball is held",
+   "unit": "ml",
+   "tolerance": 0,
+   "booklet_regex": "(?i)pull back to about line (\\d+)",
+   "page": 3
+  },
+  {
+   "id": "follow_ml",
+   "what": "9-12: lines the claw plunger goes back when the hand plunger is pulled back 4 lines, jaws empty",
+   "unit": "ml",
+   "tolerance": 0.5,
+   "booklet_regex": "(?i)claw plunger goes back (?:about )?(\\d+(?:\\.\\d+)?)",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "You pull, the plunger springs back, and the claw hardly moves.",
+   "recovery": "Air is in the line. Pull the plunger back before you undo a join. Take the claw syringe out of the frame. A grown-up takes the tube off both tips, over the jug. Do steps 2 to 7 again.",
+   "fix_regex": "(?i)Do[\\s*]+steps[\\s*]+2[\\s*]+to[\\s*]+7[\\s*]+again\\."
+  },
+  {
+   "symptom": "Bubbles run into the tube when you pull.",
+   "recovery": "The tube is loose on a tip. Pull the plunger back before you undo a join. Take the claw syringe out of the frame. A grown-up takes the tube off both tips, over the jug, cuts 1 cm off that end, puts the cut-off bit in the bin straight away and keeps the scissors. Do steps 2 to 7 again. Still bubbles? The tip is too thin for this tube: stop, and use another make of syringe next time.",
+   "fix_regex": "(?i)Still[\\s*]+bubbles\\?[\\s*]+The[\\s*]+tip[\\s*]+is[\\s*]+too[\\s*]+thin[\\s*]+for[\\s*]+this[\\s*]+tube:[\\s*]+stop,[\\s*]+and[\\s*]+use[\\s*]+another[\\s*]+make[\\s*]+of[\\s*]+syringe[\\s*]+next[\\s*]+time\\."
+  },
+  {
+   "symptom": "The jaws do not open wide enough for the ball.",
+   "recovery": "Too little water. Start again with the hand syringe on line 6 and the claw syringe on line 2.",
+   "fix_regex": "(?i)hand[\\s*]+syringe[\\s*]+on[\\s*]+line[\\s*]+6[\\s*]+and[\\s*]+the[\\s*]+claw[\\s*]+syringe[\\s*]+on[\\s*]+line[\\s*]+2"
+  },
+  {
+   "symptom": "The plungers move, the slider does not.",
+   "recovery": "The thumb rest is out of its slot. Lay it in again. Wind the rubber band once more. Is the rail clear? Slide the slider to and fro with the syringe out.",
+   "fix_regex": "(?i)The[\\s*]+thumb[\\s*]+rest[\\s*]+is[\\s*]+out[\\s*]+of[\\s*]+its[\\s*]+slot"
+  },
+  {
+   "symptom": "The ball slips out.",
+   "recovery": "Pull slowly and keep pulling. Is the ball smaller than 36 mm? Wrap it in more paper and tape.",
+   "fix_regex": "(?i)Wrap[\\s*]+it[\\s*]+in[\\s*]+more[\\s*]+paper[\\s*]+and[\\s*]+tape"
+  },
+  {
+   "symptom": "It is very hard to push or pull.",
+   "recovery": "Is the tube bent flat? Straighten it. If not, use another syringe next time. Hard to hold? Dry your hands. A grown-up holds the barrel; you pull with both hands.",
+   "fix_regex": "(?i)use[\\s*]+another[\\s*]+syringe[\\s*]+next[\\s*]+time"
+  },
+  {
+   "symptom": "The jaws stay shut when you let go.",
+   "recovery": "That is normal: the seals rub. Push to open them.",
+   "fix_regex": "(?i)Push[\\s*]+to[\\s*]+open[\\s*]+them"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: two equal needle-free 10 ml syringes with a numbered line for every 1 ml, clean, plungers moving smoothly; 50 cm of aquarium air tube, 4 mm inside, 6 mm outside (the rest of the Lift with Water pack; without it, a pack of about 3 m); a plastic measuring jug, 1 litre, with 500 ml of tap water; a tray and a towel; a rubber band, 5 to 8 cm long when flat; a sheet of A4 paper and tape for the ball; a ruler; a yoghurt pot; scissors (grown-up only).",
+   "regex": "(?i)Needed:[\\s*]+two[\\s*]+equal[\\s*]+needle-free[\\s*]+10[\\s*]+ml[\\s*]+syringes[\\s*]+with[\\s*]+a[\\s*]+numbered[\\s*]+line[\\s*]+for[\\s*]+every[\\s*]+1[\\s*]+ml,[\\s*]+clean,[\\s*]+plungers[\\s*]+moving[\\s*]+smoothly;[\\s*]+50[\\s*]+cm[\\s*]+of[\\s*]+aquarium[\\s*]+air[\\s*]+tube,[\\s*]+4[\\s*]+mm[\\s*]+inside,[\\s*]+6[\\s*]+mm[\\s*]+outside[\\s*]+\\(the[\\s*]+rest[\\s*]+of[\\s*]+the[\\s*]+Lift[\\s*]+with[\\s*]+Water[\\s*]+pack;[\\s*]+without[\\s*]+it,[\\s*]+a[\\s*]+pack[\\s*]+of[\\s*]+about[\\s*]+3[\\s*]+m\\);[\\s*]+a[\\s*]+plastic[\\s*]+measuring[\\s*]+jug,[\\s*]+1[\\s*]+litre,[\\s*]+with[\\s*]+500[\\s*]+ml[\\s*]+of[\\s*]+tap[\\s*]+water;[\\s*]+a[\\s*]+tray[\\s*]+and[\\s*]+a[\\s*]+towel;[\\s*]+a[\\s*]+rubber[\\s*]+band,[\\s*]+5[\\s*]+to[\\s*]+8[\\s*]+cm[\\s*]+long[\\s*]+when[\\s*]+flat;[\\s*]+a[\\s*]+sheet[\\s*]+of[\\s*]+A4[\\s*]+paper[\\s*]+and[\\s*]+tape[\\s*]+for[\\s*]+the[\\s*]+ball;[\\s*]+a[\\s*]+ruler;[\\s*]+a[\\s*]+yoghurt[\\s*]+pot;[\\s*]+scissors[\\s*]+\\(grown-up[\\s*]+only\\)\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a pencil and paper for the score; a second rubber band.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+pencil[\\s*]+and[\\s*]+paper[\\s*]+for[\\s*]+the[\\s*]+score;[\\s*]+a[\\s*]+second[\\s*]+rubber[\\s*]+band\\.",
+   "why": "B"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download FL-plus-2-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (one plate).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+FL-plus-2-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(one[\\s*]+plate\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, 0.20 mm layers, the slicer's stock settings; no supports, no brim. Leave both parts as they lie.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+0\\.20[\\s*]+mm[\\s*]+layers,[\\s*]+the[\\s*]+slicer's[\\s*]+stock[\\s*]+settings;[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+both[\\s*]+parts[\\s*]+as[\\s*]+they[\\s*]+lie\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand, never with a blade. Put them in the bin straight away. Look into the slider's channel and along the rail.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+never[\\s*]+with[\\s*]+a[\\s*]+blade\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+Look[\\s*]+into[\\s*]+the[\\s*]+slider's[\\s*]+channel[\\s*]+and[\\s*]+along[\\s*]+the[\\s*]+rail\\.",
+   "why": "F"
+  },
+  {
+   "id": "test_fit_slider",
+   "page": 2,
+   "text": "Test fit 1, right after printing: the slider goes onto the open end of the rail and glides from end to end when you tilt the frame or push it with one finger. Stiff? Slide it to and fro twenty times. Never force, cut or sand it: print it again.",
+   "regex": "(?i)Test[\\s*]+fit[\\s*]+1,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+the[\\s*]+slider[\\s*]+goes[\\s*]+onto[\\s*]+the[\\s*]+open[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+rail[\\s*]+and[\\s*]+glides[\\s*]+from[\\s*]+end[\\s*]+to[\\s*]+end[\\s*]+when[\\s*]+you[\\s*]+tilt[\\s*]+the[\\s*]+frame[\\s*]+or[\\s*]+push[\\s*]+it[\\s*]+with[\\s*]+one[\\s*]+finger\\.[\\s*]+Stiff\\?[\\s*]+Slide[\\s*]+it[\\s*]+to[\\s*]+and[\\s*]+fro[\\s*]+twenty[\\s*]+times\\.[\\s*]+Never[\\s*]+force,[\\s*]+cut[\\s*]+or[\\s*]+sand[\\s*]+it:[\\s*]+print[\\s*]+it[\\s*]+again\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "looser_slider",
+   "page": 2,
+   "text": "Print only the slider, with the slicer's X-Y contour compensation at",
+   "regex": "(?i)Print[\\s*]+only[\\s*]+the[\\s*]+slider,[\\s*]+with[\\s*]+the[\\s*]+slicer's[\\s*]+X-Y[\\s*]+contour[\\s*]+compensation[\\s*]+at",
+   "why": "A"
+  },
+  {
+   "id": "test_fit_syringe",
+   "page": 2,
+   "text": "Test fit 2: lay a dry syringe in the frame. The wings drop into the wing slot, the thumb rest drops into the thumb slot, and the barrel lies in both seats. If not, use another make of 10 ml syringe.",
+   "regex": "(?i)Test[\\s*]+fit[\\s*]+2:[\\s*]+lay[\\s*]+a[\\s*]+dry[\\s*]+syringe[\\s*]+in[\\s*]+the[\\s*]+frame\\.[\\s*]+The[\\s*]+wings[\\s*]+drop[\\s*]+into[\\s*]+the[\\s*]+wing[\\s*]+slot,[\\s*]+the[\\s*]+thumb[\\s*]+rest[\\s*]+drops[\\s*]+into[\\s*]+the[\\s*]+thumb[\\s*]+slot,[\\s*]+and[\\s*]+the[\\s*]+barrel[\\s*]+lies[\\s*]+in[\\s*]+both[\\s*]+seats\\.[\\s*]+If[\\s*]+not,[\\s*]+use[\\s*]+another[\\s*]+make[\\s*]+of[\\s*]+10[\\s*]+ml[\\s*]+syringe\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "cut_tube",
+   "page": 2,
+   "text": "The day before: cut 50 cm of tube with scissors. The scissors stay with you.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before:[\\s*]+cut[\\s*]+50[\\s*]+cm[\\s*]+of[\\s*]+tube[\\s*]+with[\\s*]+scissors\\.[\\s*]+The[\\s*]+scissors[\\s*]+stay[\\s*]+with[\\s*]+you\\.",
+   "why": "F14, K"
+  },
+  {
+   "id": "syringe_caps",
+   "page": 2,
+   "text": "Use syringes that never had a needle. Put their small caps in the bin before the session: they can choke.",
+   "regex": "(?i)Use[\\s*]+syringes[\\s*]+that[\\s*]+never[\\s*]+had[\\s*]+a[\\s*]+needle\\.[\\s*]+Put[\\s*]+their[\\s*]+small[\\s*]+caps[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+before[\\s*]+the[\\s*]+session:[\\s*]+they[\\s*]+can[\\s*]+choke\\.",
+   "why": "F13, F14"
+  },
+  {
+   "id": "smooth_test",
+   "page": 2,
+   "text": "Try both dry syringes the day before: each plunger must slide smoothly to and fro with one hand. A stiff one makes the claw weak: use another.",
+   "regex": "(?i)Try[\\s*]+both[\\s*]+dry[\\s*]+syringes[\\s*]+the[\\s*]+day[\\s*]+before:[\\s*]+each[\\s*]+plunger[\\s*]+must[\\s*]+slide[\\s*]+smoothly[\\s*]+to[\\s*]+and[\\s*]+fro[\\s*]+with[\\s*]+one[\\s*]+hand\\.[\\s*]+A[\\s*]+stiff[\\s*]+one[\\s*]+makes[\\s*]+the[\\s*]+claw[\\s*]+weak:[\\s*]+use[\\s*]+another\\.",
+   "why": "K"
+  },
+  {
+   "id": "tube_test",
+   "page": 2,
+   "text": "Try the tube too: push one end of the dry tube onto each syringe's tip in turn, as far as it goes, and tug gently. It must stay on. Does it slip off? Use another make of syringe. Take the tube off again.",
+   "regex": "(?i)Try[\\s*]+the[\\s*]+tube[\\s*]+too:[\\s*]+push[\\s*]+one[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+dry[\\s*]+tube[\\s*]+onto[\\s*]+each[\\s*]+syringe's[\\s*]+tip[\\s*]+in[\\s*]+turn,[\\s*]+as[\\s*]+far[\\s*]+as[\\s*]+it[\\s*]+goes,[\\s*]+and[\\s*]+tug[\\s*]+gently\\.[\\s*]+It[\\s*]+must[\\s*]+stay[\\s*]+on\\.[\\s*]+Does[\\s*]+it[\\s*]+slip[\\s*]+off\\?[\\s*]+Use[\\s*]+another[\\s*]+make[\\s*]+of[\\s*]+syringe\\.[\\s*]+Take[\\s*]+the[\\s*]+tube[\\s*]+off[\\s*]+again\\.",
+   "why": "K"
+  },
+  {
+   "id": "make_ball",
+   "page": 2,
+   "text": "Make the ball: crumple one sheet of A4 paper into a tight ball, 40 mm across on the ruler, and tape it all round.",
+   "regex": "(?i)Make[\\s*]+the[\\s*]+ball:[\\s*]+crumple[\\s*]+one[\\s*]+sheet[\\s*]+of[\\s*]+A4[\\s*]+paper[\\s*]+into[\\s*]+a[\\s*]+tight[\\s*]+ball,[\\s*]+40[\\s*]+mm[\\s*]+across[\\s*]+on[\\s*]+the[\\s*]+ruler,[\\s*]+and[\\s*]+tape[\\s*]+it[\\s*]+all[\\s*]+round\\.",
+   "why": "K"
+  },
+  {
+   "id": "grab_size",
+   "page": 2,
+   "text": "Grab only the paper ball or another light, soft thing 36 to 44 mm across. No corks, coins, beads, beans or marbles: anything under 30 mm can choke. Never a finger, hair, a pet or glass.",
+   "regex": "(?i)Grab[\\s*]+only[\\s*]+the[\\s*]+paper[\\s*]+ball[\\s*]+or[\\s*]+another[\\s*]+light,[\\s*]+soft[\\s*]+thing[\\s*]+36[\\s*]+to[\\s*]+44[\\s*]+mm[\\s*]+across\\.[\\s*]+No[\\s*]+corks,[\\s*]+coins,[\\s*]+beads,[\\s*]+beans[\\s*]+or[\\s*]+marbles:[\\s*]+anything[\\s*]+under[\\s*]+30[\\s*]+mm[\\s*]+can[\\s*]+choke\\.[\\s*]+Never[\\s*]+a[\\s*]+finger,[\\s*]+hair,[\\s*]+a[\\s*]+pet[\\s*]+or[\\s*]+glass\\.",
+   "why": "F13, GUIDANCE 7.3"
+  },
+  {
+   "id": "set_up",
+   "page": 2,
+   "text": "Set-up: a steady table, not the floor. Stand the jug with 500 ml of tap water on the tray, the towel next to it. Keep phones, cables and plugs away from the water. The jug is plastic, never glass; only you lift it.",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+steady[\\s*]+table,[\\s*]+not[\\s*]+the[\\s*]+floor\\.[\\s*]+Stand[\\s*]+the[\\s*]+jug[\\s*]+with[\\s*]+500[\\s*]+ml[\\s*]+of[\\s*]+tap[\\s*]+water[\\s*]+on[\\s*]+the[\\s*]+tray,[\\s*]+the[\\s*]+towel[\\s*]+next[\\s*]+to[\\s*]+it\\.[\\s*]+Keep[\\s*]+phones,[\\s*]+cables[\\s*]+and[\\s*]+plugs[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+water\\.[\\s*]+The[\\s*]+jug[\\s*]+is[\\s*]+plastic,[\\s*]+never[\\s*]+glass;[\\s*]+only[\\s*]+you[\\s*]+lift[\\s*]+it\\.",
+   "why": "F16, N"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child, beside the water, for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child,[\\s*]+beside[\\s*]+the[\\s*]+water,[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F16"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, check, cut the tube, push the tube onto the tips, wind the rubber band, hold the claw, empty the water and wipe up. The child does: fills the syringes, lays the claw syringe in, guesses, pushes, pulls and reads the lines.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+cut[\\s*]+the[\\s*]+tube,[\\s*]+push[\\s*]+the[\\s*]+tube[\\s*]+onto[\\s*]+the[\\s*]+tips,[\\s*]+wind[\\s*]+the[\\s*]+rubber[\\s*]+band,[\\s*]+hold[\\s*]+the[\\s*]+claw,[\\s*]+empty[\\s*]+the[\\s*]+water[\\s*]+and[\\s*]+wipe[\\s*]+up\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+fills[\\s*]+the[\\s*]+syringes,[\\s*]+lays[\\s*]+the[\\s*]+claw[\\s*]+syringe[\\s*]+in,[\\s*]+guesses,[\\s*]+pushes,[\\s*]+pulls[\\s*]+and[\\s*]+reads[\\s*]+the[\\s*]+lines\\.",
+   "why": "F17"
+  },
+  {
+   "id": "mouth",
+   "page": 3,
+   "text": "Never put the tube or a syringe in your mouth; never suck or blow. Nobody drinks the water.",
+   "regex": "(?i)Never[\\s*]+put[\\s*]+the[\\s*]+tube[\\s*]+or[\\s*]+a[\\s*]+syringe[\\s*]+in[\\s*]+your[\\s*]+mouth;[\\s*]+never[\\s*]+suck[\\s*]+or[\\s*]+blow\\.[\\s*]+Nobody[\\s*]+drinks[\\s*]+the[\\s*]+water\\.",
+   "why": "F18, GUIDANCE 7.3"
+  },
+  {
+   "id": "point",
+   "page": 3,
+   "text": "Never point an open end at anyone. Keep faces away from joins and open ends.",
+   "regex": "(?i)Never[\\s*]+point[\\s*]+an[\\s*]+open[\\s*]+end[\\s*]+at[\\s*]+anyone\\.[\\s*]+Keep[\\s*]+faces[\\s*]+away[\\s*]+from[\\s*]+joins[\\s*]+and[\\s*]+open[\\s*]+ends\\.",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "pull_back",
+   "page": 3,
+   "text": "Pull the plunger back before you undo a join. Then hold both ends over the jug.",
+   "regex": "(?i)Pull[\\s*]+the[\\s*]+plunger[\\s*]+back[\\s*]+before[\\s*]+you[\\s*]+undo[\\s*]+a[\\s*]+join\\.[\\s*]+Then[\\s*]+hold[\\s*]+both[\\s*]+ends[\\s*]+over[\\s*]+the[\\s*]+jug\\.",
+   "why": "GUIDANCE 7.3"
+  },
+  {
+   "id": "no_plug",
+   "page": 3,
+   "text": "Never plug, cap or clamp the tube or a syringe. Water only, no air pumping, no soap, no other liquid.",
+   "regex": "(?i)Never[\\s*]+plug,[\\s*]+cap[\\s*]+or[\\s*]+clamp[\\s*]+the[\\s*]+tube[\\s*]+or[\\s*]+a[\\s*]+syringe\\.[\\s*]+Water[\\s*]+only,[\\s*]+no[\\s*]+air[\\s*]+pumping,[\\s*]+no[\\s*]+soap,[\\s*]+no[\\s*]+other[\\s*]+liquid\\.",
+   "why": "F12"
+  },
+  {
+   "id": "fingers",
+   "page": 3,
+   "text": "Fingers off the jaws and the slider while someone pushes or pulls. The jaw tips stop about 12 mm apart and squeeze only lightly, but a finger can still be nipped.",
+   "regex": "(?i)Fingers[\\s*]+off[\\s*]+the[\\s*]+jaws[\\s*]+and[\\s*]+the[\\s*]+slider[\\s*]+while[\\s*]+someone[\\s*]+pushes[\\s*]+or[\\s*]+pulls\\.[\\s*]+The[\\s*]+jaw[\\s*]+tips[\\s*]+stop[\\s*]+about[\\s*]+12[\\s*]+mm[\\s*]+apart[\\s*]+and[\\s*]+squeeze[\\s*]+only[\\s*]+lightly,[\\s*]+but[\\s*]+a[\\s*]+finger[\\s*]+can[\\s*]+still[\\s*]+be[\\s*]+nipped\\.",
+   "why": "F: pinch"
+  },
+  {
+   "id": "line_8",
+   "page": 3,
+   "text": "Pull slowly, never past line 8. The plunger must not come out.",
+   "regex": "(?i)Pull[\\s*]+slowly,[\\s*]+never[\\s*]+past[\\s*]+line[\\s*]+8\\.[\\s*]+The[\\s*]+plunger[\\s*]+must[\\s*]+not[\\s*]+come[\\s*]+out\\.",
+   "why": "F16, K"
+  },
+  {
+   "id": "line_10_exception",
+   "page": 3,
+   "text": "The only exception is step 2, before the tube is on: the child fills to line 10 and stops there.",
+   "regex": "(?i)The[\\s*]+only[\\s*]+exception[\\s*]+is[\\s*]+step[\\s*]+2,[\\s*]+before[\\s*]+the[\\s*]+tube[\\s*]+is[\\s*]+on:[\\s*]+the[\\s*]+child[\\s*]+fills[\\s*]+to[\\s*]+line[\\s*]+10[\\s*]+and[\\s*]+stops[\\s*]+there\\.",
+   "why": "F"
+  },
+  {
+   "id": "band",
+   "page": 3,
+   "text": "You wind the rubber band, away from faces. A band with a tear goes in the bin.",
+   "regex": "(?i)You[\\s*]+wind[\\s*]+the[\\s*]+rubber[\\s*]+band,[\\s*]+away[\\s*]+from[\\s*]+faces\\.[\\s*]+A[\\s*]+band[\\s*]+with[\\s*]+a[\\s*]+tear[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F: snap"
+  },
+  {
+   "id": "neck",
+   "page": 3,
+   "text": "Never put the tube round a neck. It is 50 cm long: it goes away with you after the session.",
+   "regex": "(?i)Never[\\s*]+put[\\s*]+the[\\s*]+tube[\\s*]+round[\\s*]+a[\\s*]+neck\\.[\\s*]+It[\\s*]+is[\\s*]+50[\\s*]+cm[\\s*]+long:[\\s*]+it[\\s*]+goes[\\s*]+away[\\s*]+with[\\s*]+you[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "low",
+   "page": 3,
+   "text": "Hold the claw by its handle, low over the tray, never above a face.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+claw[\\s*]+by[\\s*]+its[\\s*]+handle,[\\s*]+low[\\s*]+over[\\s*]+the[\\s*]+tray,[\\s*]+never[\\s*]+above[\\s*]+a[\\s*]+face\\.",
+   "why": "F"
+  },
+  {
+   "id": "spills",
+   "page": 3,
+   "text": "Wipe spills at once: a wet floor is slippery.",
+   "regex": "(?i)Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F16"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the frame, the slider, both syringes, the tube and the rubber band for cracks, tears and sharp edges.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+frame,[\\s*]+the[\\s*]+slider,[\\s*]+both[\\s*]+syringes,[\\s*]+the[\\s*]+tube[\\s*]+and[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+for[\\s*]+cracks,[\\s*]+tears[\\s*]+and[\\s*]+sharp[\\s*]+edges\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the frame, the slider, a syringe, the tube, the rubber band or the jug cracks, tears or leaks, or a tube slips off: let go, wipe up, and do not go on until it is mended or replaced.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+frame,[\\s*]+the[\\s*]+slider,[\\s*]+a[\\s*]+syringe,[\\s*]+the[\\s*]+tube,[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+or[\\s*]+the[\\s*]+jug[\\s*]+cracks,[\\s*]+tears[\\s*]+or[\\s*]+leaks,[\\s*]+or[\\s*]+a[\\s*]+tube[\\s*]+slips[\\s*]+off:[\\s*]+let[\\s*]+go,[\\s*]+wipe[\\s*]+up,[\\s*]+and[\\s*]+do[\\s*]+not[\\s*]+go[\\s*]+on[\\s*]+until[\\s*]+it[\\s*]+is[\\s*]+mended[\\s*]+or[\\s*]+replaced\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: small and broken bits can choke, and the tube can go round a neck: keep the claw, the syringes, the tube, the rubber band, the ball and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+small[\\s*]+and[\\s*]+broken[\\s*]+bits[\\s*]+can[\\s*]+choke,[\\s*]+and[\\s*]+the[\\s*]+tube[\\s*]+can[\\s*]+go[\\s*]+round[\\s*]+a[\\s*]+neck:[\\s*]+keep[\\s*]+the[\\s*]+claw,[\\s*]+the[\\s*]+syringes,[\\s*]+the[\\s*]+tube,[\\s*]+the[\\s*]+rubber[\\s*]+band,[\\s*]+the[\\s*]+ball[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 3,
+   "text": "What to expect (model estimate): push from line 6 right in and the jaws open to about 58 mm (51 to 65). Pull back to about line 5 (4 to 6) and they hold the ball as hard as 300 to 700 g press on a table. That is a light squeeze: a harder pull cannot make it much stronger.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+push[\\s*]+from[\\s*]+line[\\s*]+6[\\s*]+right[\\s*]+in[\\s*]+and[\\s*]+the[\\s*]+jaws[\\s*]+open[\\s*]+to[\\s*]+about[\\s*]+58[\\s*]+mm[\\s*]+\\(51[\\s*]+to[\\s*]+65\\)\\.[\\s*]+Pull[\\s*]+back[\\s*]+to[\\s*]+about[\\s*]+line[\\s*]+5[\\s*]+\\(4[\\s*]+to[\\s*]+6\\)[\\s*]+and[\\s*]+they[\\s*]+hold[\\s*]+the[\\s*]+ball[\\s*]+as[\\s*]+hard[\\s*]+as[\\s*]+300[\\s*]+to[\\s*]+700[\\s*]+g[\\s*]+press[\\s*]+on[\\s*]+a[\\s*]+table\\.[\\s*]+That[\\s*]+is[\\s*]+a[\\s*]+light[\\s*]+squeeze:[\\s*]+a[\\s*]+harder[\\s*]+pull[\\s*]+cannot[\\s*]+make[\\s*]+it[\\s*]+much[\\s*]+stronger\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: pull the plunger back, take the tube off over the jug, empty the tube, both syringes and the jug into the sink, take the plungers out and let everything dry.",
+   "regex": "(?i)Clean-up:[\\s*]+pull[\\s*]+the[\\s*]+plunger[\\s*]+back,[\\s*]+take[\\s*]+the[\\s*]+tube[\\s*]+off[\\s*]+over[\\s*]+the[\\s*]+jug,[\\s*]+empty[\\s*]+the[\\s*]+tube,[\\s*]+both[\\s*]+syringes[\\s*]+and[\\s*]+the[\\s*]+jug[\\s*]+into[\\s*]+the[\\s*]+sink,[\\s*]+take[\\s*]+the[\\s*]+plungers[\\s*]+out[\\s*]+and[\\s*]+let[\\s*]+everything[\\s*]+dry\\.",
+   "why": "F16"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the claw, the syringes, the tube and the rubber band in a closed box, out of reach of children under 3.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+claw,[\\s*]+the[\\s*]+syringes,[\\s*]+the[\\s*]+tube[\\s*]+and[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What pushes the claw plunger back in?\" Let the child explain first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+pushes[\\s*]+the[\\s*]+claw[\\s*]+plunger[\\s*]+back[\\s*]+in\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+explain[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervise_step",
+   "page": 4,
+   "text": "A grown-up stays beside you.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+beside[\\s*]+you\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "mouth_4",
+   "page": 4,
+   "text": "Never put the tube or a syringe in your mouth. Never suck or blow. Nobody drinks the water.",
+   "regex": "(?i)Never[\\s*]+put[\\s*]+the[\\s*]+tube[\\s*]+or[\\s*]+a[\\s*]+syringe[\\s*]+in[\\s*]+your[\\s*]+mouth\\.[\\s*]+Never[\\s*]+suck[\\s*]+or[\\s*]+blow\\.[\\s*]+Nobody[\\s*]+drinks[\\s*]+the[\\s*]+water\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "point_4",
+   "page": 4,
+   "text": "Never point an open end at anyone. Keep faces away from joins and open ends.",
+   "regex": "(?i)Never[\\s*]+point[\\s*]+an[\\s*]+open[\\s*]+end[\\s*]+at[\\s*]+anyone\\.[\\s*]+Keep[\\s*]+faces[\\s*]+away[\\s*]+from[\\s*]+joins[\\s*]+and[\\s*]+open[\\s*]+ends\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "spills_4",
+   "page": 4,
+   "text": "Wipe spills at once: a wet floor is slippery.",
+   "regex": "(?i)Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "mouth_5",
+   "page": 5,
+   "text": "Never put the tube or a syringe in your mouth. Never suck or blow. Nobody drinks the water.",
+   "regex": "(?i)Never[\\s*]+put[\\s*]+the[\\s*]+tube[\\s*]+or[\\s*]+a[\\s*]+syringe[\\s*]+in[\\s*]+your[\\s*]+mouth\\.[\\s*]+Never[\\s*]+suck[\\s*]+or[\\s*]+blow\\.[\\s*]+Nobody[\\s*]+drinks[\\s*]+the[\\s*]+water\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "point_5",
+   "page": 5,
+   "text": "Never point an open end at anyone. Keep faces away from joins and open ends.",
+   "regex": "(?i)Never[\\s*]+point[\\s*]+an[\\s*]+open[\\s*]+end[\\s*]+at[\\s*]+anyone\\.[\\s*]+Keep[\\s*]+faces[\\s*]+away[\\s*]+from[\\s*]+joins[\\s*]+and[\\s*]+open[\\s*]+ends\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "spills_5",
+   "page": 5,
+   "text": "Wipe spills at once: a wet floor is slippery.",
+   "regex": "(?i)Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "mouth_6",
+   "page": 6,
+   "text": "Never put the tube or a syringe in your mouth. Never suck or blow. Nobody drinks the water.",
+   "regex": "(?i)Never[\\s*]+put[\\s*]+the[\\s*]+tube[\\s*]+or[\\s*]+a[\\s*]+syringe[\\s*]+in[\\s*]+your[\\s*]+mouth\\.[\\s*]+Never[\\s*]+suck[\\s*]+or[\\s*]+blow\\.[\\s*]+Nobody[\\s*]+drinks[\\s*]+the[\\s*]+water\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "point_6",
+   "page": 6,
+   "text": "Never point an open end at anyone. Keep faces away from joins and open ends.",
+   "regex": "(?i)Never[\\s*]+point[\\s*]+an[\\s*]+open[\\s*]+end[\\s*]+at[\\s*]+anyone\\.[\\s*]+Keep[\\s*]+faces[\\s*]+away[\\s*]+from[\\s*]+joins[\\s*]+and[\\s*]+open[\\s*]+ends\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "spills_6",
+   "page": 6,
+   "text": "Wipe spills at once: a wet floor is slippery.",
+   "regex": "(?i)Wipe[\\s*]+spills[\\s*]+at[\\s*]+once:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "neck_step",
+   "page": 4,
+   "text": "Never put the tube round a neck.",
+   "regex": "(?i)Never[\\s*]+put[\\s*]+the[\\s*]+tube[\\s*]+round[\\s*]+a[\\s*]+neck\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "adult_tube_step",
+   "page": 4,
+   "text": "A grown-up pushes the tube onto the tip, as far as it goes.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+pushes[\\s*]+the[\\s*]+tube[\\s*]+onto[\\s*]+the[\\s*]+tip,[\\s*]+as[\\s*]+far[\\s*]+as[\\s*]+it[\\s*]+goes\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "bubbles_step",
+   "page": 4,
+   "text": "Push slowly until no more bubbles come out.",
+   "regex": "(?i)Push[\\s*]+slowly[\\s*]+until[\\s*]+no[\\s*]+more[\\s*]+bubbles[\\s*]+come[\\s*]+out\\.",
+   "why": "K"
+  },
+  {
+   "id": "line_6_step",
+   "page": 4,
+   "text": "Keep the tube's end under water and pull back to line 6.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+tube's[\\s*]+end[\\s*]+under[\\s*]+water[\\s*]+and[\\s*]+pull[\\s*]+back[\\s*]+to[\\s*]+line[\\s*]+6\\.",
+   "why": "K"
+  },
+  {
+   "id": "line_2_step",
+   "page": 4,
+   "text": "Stop at line 2.",
+   "regex": "(?i)Stop[\\s*]+at[\\s*]+line[\\s*]+2\\.",
+   "why": "K"
+  },
+  {
+   "id": "join_step",
+   "page": 4,
+   "text": "Deep in the water, a grown-up pushes the tube's free end onto the claw syringe's tip, as far as it goes.",
+   "regex": "(?i)Deep[\\s*]+in[\\s*]+the[\\s*]+water,[\\s*]+a[\\s*]+grown-up[\\s*]+pushes[\\s*]+the[\\s*]+tube's[\\s*]+free[\\s*]+end[\\s*]+onto[\\s*]+the[\\s*]+claw[\\s*]+syringe's[\\s*]+tip,[\\s*]+as[\\s*]+far[\\s*]+as[\\s*]+it[\\s*]+goes\\.",
+   "why": "K"
+  },
+  {
+   "id": "band_step",
+   "page": 5,
+   "text": "A grown-up winds the rubber band under both posts' heads and over the barrel until it is snug, away from faces.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+winds[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+under[\\s*]+both[\\s*]+posts'[\\s*]+heads[\\s*]+and[\\s*]+over[\\s*]+the[\\s*]+barrel[\\s*]+until[\\s*]+it[\\s*]+is[\\s*]+snug,[\\s*]+away[\\s*]+from[\\s*]+faces\\.",
+   "why": "F"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "fingers_5",
+   "page": 5,
+   "text": "Fingers off the jaws and the slider while someone pushes or pulls.",
+   "regex": "(?i)Fingers[\\s*]+off[\\s*]+the[\\s*]+jaws[\\s*]+and[\\s*]+the[\\s*]+slider[\\s*]+while[\\s*]+someone[\\s*]+pushes[\\s*]+or[\\s*]+pulls\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "line_8_5",
+   "page": 5,
+   "text": "Pull slowly, never past line 8.",
+   "regex": "(?i)Pull[\\s*]+slowly,[\\s*]+never[\\s*]+past[\\s*]+line[\\s*]+8\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "pull_back_5",
+   "page": 5,
+   "text": "Pull the plunger back before you undo a join.",
+   "regex": "(?i)Pull[\\s*]+the[\\s*]+plunger[\\s*]+back[\\s*]+before[\\s*]+you[\\s*]+undo[\\s*]+a[\\s*]+join\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "stop_5",
+   "page": 5,
+   "text": "Stop if the frame, the slider, a syringe, the tube, the rubber band or the jug cracks, tears or leaks, or a tube slips off: let go, wipe up, and do not go on until it is mended or replaced.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+frame,[\\s*]+the[\\s*]+slider,[\\s*]+a[\\s*]+syringe,[\\s*]+the[\\s*]+tube,[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+or[\\s*]+the[\\s*]+jug[\\s*]+cracks,[\\s*]+tears[\\s*]+or[\\s*]+leaks,[\\s*]+or[\\s*]+a[\\s*]+tube[\\s*]+slips[\\s*]+off:[\\s*]+let[\\s*]+go,[\\s*]+wipe[\\s*]+up,[\\s*]+and[\\s*]+do[\\s*]+not[\\s*]+go[\\s*]+on[\\s*]+until[\\s*]+it[\\s*]+is[\\s*]+mended[\\s*]+or[\\s*]+replaced\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "offcut_bin",
+   "page": 5,
+   "text": "puts the cut-off bit in the bin straight away and keeps the scissors.",
+   "regex": "(?i)puts[\\s*]+the[\\s*]+cut-off[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away[\\s*]+and[\\s*]+keeps[\\s*]+the[\\s*]+scissors\\.",
+   "why": "F: small part, scissors"
+  },
+  {
+   "id": "numbers_up",
+   "page": 5,
+   "text": "Lay the claw syringe in, numbers facing up",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+claw[\\s*]+syringe[\\s*]+in,[\\s*]+numbers[\\s*]+facing[\\s*]+up",
+   "why": "K"
+  },
+  {
+   "id": "undo_first_5",
+   "page": 5,
+   "text": "Pull the plunger back before you undo a join. Take the claw syringe out of the frame. A grown-up takes the tube off both tips, over the jug.",
+   "regex": "(?i)Pull[\\s*]+the[\\s*]+plunger[\\s*]+back[\\s*]+before[\\s*]+you[\\s*]+undo[\\s*]+a[\\s*]+join\\.[\\s*]+Take[\\s*]+the[\\s*]+claw[\\s*]+syringe[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+frame\\.[\\s*]+A[\\s*]+grown-up[\\s*]+takes[\\s*]+the[\\s*]+tube[\\s*]+off[\\s*]+both[\\s*]+tips,[\\s*]+over[\\s*]+the[\\s*]+jug\\.",
+   "why": "K"
+  },
+  {
+   "id": "fingers_6",
+   "page": 6,
+   "text": "Fingers off the jaws and the slider while someone pushes or pulls.",
+   "regex": "(?i)Fingers[\\s*]+off[\\s*]+the[\\s*]+jaws[\\s*]+and[\\s*]+the[\\s*]+slider[\\s*]+while[\\s*]+someone[\\s*]+pushes[\\s*]+or[\\s*]+pulls\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "line_8_6",
+   "page": 6,
+   "text": "Pull slowly, never past line 8.",
+   "regex": "(?i)Pull[\\s*]+slowly,[\\s*]+never[\\s*]+past[\\s*]+line[\\s*]+8\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "pull_back_6",
+   "page": 6,
+   "text": "Pull the plunger back before you undo a join.",
+   "regex": "(?i)Pull[\\s*]+the[\\s*]+plunger[\\s*]+back[\\s*]+before[\\s*]+you[\\s*]+undo[\\s*]+a[\\s*]+join\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "stop_6",
+   "page": 6,
+   "text": "Stop if the frame, the slider, a syringe, the tube, the rubber band or the jug cracks, tears or leaks, or a tube slips off: let go, wipe up, and do not go on until it is mended or replaced.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+frame,[\\s*]+the[\\s*]+slider,[\\s*]+a[\\s*]+syringe,[\\s*]+the[\\s*]+tube,[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+or[\\s*]+the[\\s*]+jug[\\s*]+cracks,[\\s*]+tears[\\s*]+or[\\s*]+leaks,[\\s*]+or[\\s*]+a[\\s*]+tube[\\s*]+slips[\\s*]+off:[\\s*]+let[\\s*]+go,[\\s*]+wipe[\\s*]+up,[\\s*]+and[\\s*]+do[\\s*]+not[\\s*]+go[\\s*]+on[\\s*]+until[\\s*]+it[\\s*]+is[\\s*]+mended[\\s*]+or[\\s*]+replaced\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "low_6",
+   "page": 6,
+   "text": "Hold the claw by its handle. Hold it low over the tray, never above a face.",
+   "regex": "(?i)Hold[\\s*]+the[\\s*]+claw[\\s*]+by[\\s*]+its[\\s*]+handle\\.[\\s*]+Hold[\\s*]+it[\\s*]+low[\\s*]+over[\\s*]+the[\\s*]+tray,[\\s*]+never[\\s*]+above[\\s*]+a[\\s*]+face\\.",
+   "why": "F: repeated at the game"
+  },
+  {
+   "id": "supervise_6",
+   "page": 6,
+   "text": "A grown-up stays beside you.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+beside[\\s*]+you\\.",
+   "why": "F: repeated at the game"
+  },
+  {
+   "id": "two_people",
+   "page": 6,
+   "text": "Two people play: a grown-up holds the claw by its handle. You work the hand syringe.",
+   "regex": "(?i)Two[\\s*]+people[\\s*]+play:[\\s*]+a[\\s*]+grown-up[\\s*]+holds[\\s*]+the[\\s*]+claw[\\s*]+by[\\s*]+its[\\s*]+handle\\.[\\s*]+You[\\s*]+work[\\s*]+the[\\s*]+hand[\\s*]+syringe\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "hand syringe": [
+   "master",
+   "pump"
+  ],
+  "claw syringe": [
+   "slave",
+   "actuator"
+  ],
+  "slider": [
+   "carriage",
+   "sled"
+  ],
+  "fixed jaw": [
+   "pincer"
+  ],
+  "moving jaw": [
+   "gripper"
+  ],
+  "line": [
+   "graduation"
+  ],
+  "tube": [
+   "pipe",
+   "hose"
+  ],
+  "thumb rest": [
+   "flange"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+never[\\s*]+with[\\s*]+a[\\s*]+blade\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.[\\s*]+Look[\\s*]+into[\\s*]+the[\\s*]+slider's[\\s*]+channel[\\s*]+and[\\s*]+along[\\s*]+the[\\s*]+rail\\."
+  },
+  {
+   "id": "test_fit_slider",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit[\\s*]+1,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+the[\\s*]+slider[\\s*]+goes[\\s*]+onto[\\s*]+the[\\s*]+open[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+rail[\\s*]+and[\\s*]+glides[\\s*]+from[\\s*]+end[\\s*]+to[\\s*]+end[\\s*]+when[\\s*]+you[\\s*]+tilt[\\s*]+the[\\s*]+frame[\\s*]+or[\\s*]+push[\\s*]+it[\\s*]+with[\\s*]+one[\\s*]+finger\\.[\\s*]+Stiff\\?[\\s*]+Slide[\\s*]+it[\\s*]+to[\\s*]+and[\\s*]+fro[\\s*]+twenty[\\s*]+times\\.[\\s*]+Never[\\s*]+force,[\\s*]+cut[\\s*]+or[\\s*]+sand[\\s*]+it:[\\s*]+print[\\s*]+it[\\s*]+again\\."
+  },
+  {
+   "id": "test_fit_syringe",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit[\\s*]+2:[\\s*]+lay[\\s*]+a[\\s*]+dry[\\s*]+syringe[\\s*]+in[\\s*]+the[\\s*]+frame\\.[\\s*]+The[\\s*]+wings[\\s*]+drop[\\s*]+into[\\s*]+the[\\s*]+wing[\\s*]+slot,[\\s*]+the[\\s*]+thumb[\\s*]+rest[\\s*]+drops[\\s*]+into[\\s*]+the[\\s*]+thumb[\\s*]+slot,[\\s*]+and[\\s*]+the[\\s*]+barrel[\\s*]+lies[\\s*]+in[\\s*]+both[\\s*]+seats\\.[\\s*]+If[\\s*]+not,[\\s*]+use[\\s*]+another[\\s*]+make[\\s*]+of[\\s*]+10[\\s*]+ml[\\s*]+syringe\\."
+  },
+  {
+   "id": "cut_tube",
+   "when": "the day before",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before:[\\s*]+cut[\\s*]+50[\\s*]+cm[\\s*]+of[\\s*]+tube[\\s*]+with[\\s*]+scissors\\.[\\s*]+The[\\s*]+scissors[\\s*]+stay[\\s*]+with[\\s*]+you\\."
+  },
+  {
+   "id": "syringe_caps",
+   "when": "the day before",
+   "regex": "(?i)Use[\\s*]+syringes[\\s*]+that[\\s*]+never[\\s*]+had[\\s*]+a[\\s*]+needle\\.[\\s*]+Put[\\s*]+their[\\s*]+small[\\s*]+caps[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+before[\\s*]+the[\\s*]+session:[\\s*]+they[\\s*]+can[\\s*]+choke\\."
+  },
+  {
+   "id": "smooth_test",
+   "when": "the day before",
+   "regex": "(?i)Try[\\s*]+both[\\s*]+dry[\\s*]+syringes[\\s*]+the[\\s*]+day[\\s*]+before:[\\s*]+each[\\s*]+plunger[\\s*]+must[\\s*]+slide[\\s*]+smoothly[\\s*]+to[\\s*]+and[\\s*]+fro[\\s*]+with[\\s*]+one[\\s*]+hand\\.[\\s*]+A[\\s*]+stiff[\\s*]+one[\\s*]+makes[\\s*]+the[\\s*]+claw[\\s*]+weak:[\\s*]+use[\\s*]+another\\."
+  },
+  {
+   "id": "tube_test",
+   "when": "the day before",
+   "regex": "(?i)Try[\\s*]+the[\\s*]+tube[\\s*]+too:[\\s*]+push[\\s*]+one[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+dry[\\s*]+tube[\\s*]+onto[\\s*]+each[\\s*]+syringe's[\\s*]+tip[\\s*]+in[\\s*]+turn,[\\s*]+as[\\s*]+far[\\s*]+as[\\s*]+it[\\s*]+goes,[\\s*]+and[\\s*]+tug[\\s*]+gently\\.[\\s*]+It[\\s*]+must[\\s*]+stay[\\s*]+on\\.[\\s*]+Does[\\s*]+it[\\s*]+slip[\\s*]+off\\?[\\s*]+Use[\\s*]+another[\\s*]+make[\\s*]+of[\\s*]+syringe\\.[\\s*]+Take[\\s*]+the[\\s*]+tube[\\s*]+off[\\s*]+again\\."
+  },
+  {
+   "id": "make_ball",
+   "when": "the day before",
+   "regex": "(?i)Make[\\s*]+the[\\s*]+ball:[\\s*]+crumple[\\s*]+one[\\s*]+sheet[\\s*]+of[\\s*]+A4[\\s*]+paper[\\s*]+into[\\s*]+a[\\s*]+tight[\\s*]+ball,[\\s*]+40[\\s*]+mm[\\s*]+across[\\s*]+on[\\s*]+the[\\s*]+ruler,[\\s*]+and[\\s*]+tape[\\s*]+it[\\s*]+all[\\s*]+round\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+steady[\\s*]+table,[\\s*]+not[\\s*]+the[\\s*]+floor\\.[\\s*]+Stand[\\s*]+the[\\s*]+jug[\\s*]+with[\\s*]+500[\\s*]+ml[\\s*]+of[\\s*]+tap[\\s*]+water[\\s*]+on[\\s*]+the[\\s*]+tray,[\\s*]+the[\\s*]+towel[\\s*]+next[\\s*]+to[\\s*]+it\\.[\\s*]+Keep[\\s*]+phones,[\\s*]+cables[\\s*]+and[\\s*]+plugs[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+water\\.[\\s*]+The[\\s*]+jug[\\s*]+is[\\s*]+plastic,[\\s*]+never[\\s*]+glass;[\\s*]+only[\\s*]+you[\\s*]+lift[\\s*]+it\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+frame,[\\s*]+the[\\s*]+slider,[\\s*]+both[\\s*]+syringes,[\\s*]+the[\\s*]+tube[\\s*]+and[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+for[\\s*]+cracks,[\\s*]+tears[\\s*]+and[\\s*]+sharp[\\s*]+edges\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "straight after the session",
+   "regex": "(?i)Clean-up:[\\s*]+pull[\\s*]+the[\\s*]+plunger[\\s*]+back,[\\s*]+take[\\s*]+the[\\s*]+tube[\\s*]+off[\\s*]+over[\\s*]+the[\\s*]+jug,[\\s*]+empty[\\s*]+the[\\s*]+tube,[\\s*]+both[\\s*]+syringes[\\s*]+and[\\s*]+the[\\s*]+jug[\\s*]+into[\\s*]+the[\\s*]+sink,[\\s*]+take[\\s*]+the[\\s*]+plungers[\\s*]+out[\\s*]+and[\\s*]+let[\\s*]+everything[\\s*]+dry\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+claw,[\\s*]+the[\\s*]+syringes,[\\s*]+the[\\s*]+tube[\\s*]+and[\\s*]+the[\\s*]+rubber[\\s*]+band[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "push",
+   "text": "Water hardly squashes. Push it out of one syringe and it has to go into the other.",
+   "true_for": [
+    "push"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "pull",
+   "text": "The pull lowers the pressure in the water. The room's air now presses harder on the claw plunger than the water does, and pushes it in.",
+   "true_for": [
+    "pull"
+   ],
+   "false_for": [
+    "push"
+   ]
+  },
+  {
+   "id": "no_suck",
+   "text": "So it is the air around us that closes the claw. The water only passes the message on.",
+   "true_for": [
+    "pull"
+   ],
+   "false_for": [
+    "push"
+   ]
+  },
+  {
+   "id": "limit",
+   "text": "The room's air can press only so hard. That is why the claw's squeeze stays light, even if you pull hard.",
+   "true_for": [
+    "pull"
+   ],
+   "false_for": [
+    "push"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, tube on the tip",
+   "part": "hand syringe and tube",
+   "load_off_by": "no pressure yet",
+   "hands_away": "none",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 4, join under water",
+   "part": "claw syringe and tube",
+   "load_off_by": "grown-up holds both ends; the child holds the hand syringe still",
+   "hands_away": "none",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 5, rubber band",
+   "part": "claw syringe in the frame",
+   "load_off_by": "child holds the frame flat on the tray by its handle",
+   "hands_away": "child's face away from the band",
+   "hands": {
+    "grown-up": 2,
+    "child": 1
+   }
+  },
+  {
+   "where": "page 5, push and pull",
+   "part": "slider with the moving jaw",
+   "load_off_by": "child works the hand syringe with both hands; the claw lies on the tray and the grown-up steadies it by the handle",
+   "hands_away": "all hands off the jaws and the slider",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 6, the claw game",
+   "part": "claw with the ball",
+   "load_off_by": "grown-up holds the handle; child keeps a steady pull, then pushes to let go",
+   "hands_away": "all hands off the jaws and the slider",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 3 what to expect",
+   "text": "jaws open to about 58 mm (51 to 65); ball held at about line 5 (4 to 6); 300 to 700 g, which is 3 to 7 N",
+   "model_output": "open_gap_mm_5_50_95 = [51.1, 57.9, 64.9], hand_line_at_grip_ml_5_50_95 = [3.5, 4.9, 6.3], grip_N_5_50_95 = [2.9, 5.0, 7.4]",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 a harder pull cannot make it much stronger",
+   "text": "the squeeze is capped by the room's air",
+   "model_output": "grip_N_strong_grown_up_5_50_95 = [3.4, 5.2, 7.5] (pull of 200 N)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "the claw closes and holds the ball",
+   "model_output": "homes_opens_closes_holds_all = [0.997, 1.0, 1.0, 0.997]",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 9-12",
+   "text": "jaws empty: pull 4 lines, the claw plunger goes back 3 to 4 lines",
+   "model_output": "follow_ml_5_50_95 = [2.9, 3.5, 3.8]",
+   "result": "ok"
+  },
+  {
+   "where": "page 3 fingers",
+   "text": "the jaw tips stop about 12 mm apart",
+   "model_output": "jaws_never_closer_mm = 16.7; at the turned-in tips 11.7",
+   "result": "ok"
+  }
+ ]
+}

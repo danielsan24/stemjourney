@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "CH+4",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed as images: dist/preview/CH+4/page-1.png to page-6.png (built from dist/pdf-a4/CH+4.pdf), and the seven part previews experiments/CH+4/cad/out/preview/{carbon_double,carbon_four,hydrogen,link,oxygen_double,oxygen_water,peg}.png on one contact sheet.",
+  "L1/L2/L3: spec.md section 11 and cad/print_notes.md 'Licence' name one concept source, CAND-271 (blog, (c), model licence not checked), with URL and 'Redesign from concept: no geometry, text or images copied'. Nothing is declared or seen as adapted, so no attribution row is due. The outside page was not reopened by this judge; the finding rests on the own parametric code and the stated provenance.",
+  "L1/L2: the only outside data are three bond angles and three bond lengths (model.py lines 12-18), cited by URL to the NIST database as 'facts, cited only' in model.py, ch_plus_4.py, spec.md and print_notes.md. Six single measured values, no table, text or picture taken: facts, not adapted material.",
+  "L3/L9: cad/ch_plus_4.py builds every ball, peg and link from spheres, boxes and polygons in build123d with named parameters in model.py; no mesh is imported. Header: 'Original design, Apache-2.0 (The StemJourney contributors)'. Source sits next to the meshes; print_notes.md carries the licence note for all seven parts. Letters use the project's stroke font plus own H and O centre lines.",
+  "L4: a search of experiments/CH+4 and content/CH+4 finds no reference to a quarantined file.",
+  "L5/L6: the only product name in the card is 'A1 mini' in the Print section of page 2, a bed-size fact. Makers' names appear only in print_notes.md 'Printer compatibility', the generated print pack note, check_mesh.json/plates.json (with source URL) and the source citation in spec.md section 11 (with URL). None in title, story text, pictures or file names; nothing implies endorsement.",
+  "L7: make_figs.py draws every picture from the project's CAD and own primitives; no embedded image, font or remote link in the SVGs. White H, red O and grey C balls are the general chemistry convention, not one maker's look. No quotation or reproduced instruction layout seen on pages 1-6.",
+  "L8: the card has no characters. design/STORY_BIBLE.md sections 8, 8.1 and 8.2 hold the distinctiveness table, all rows DISTINCT with reasons, and dated provenance.",
+  "L10: repository-run item; LICENSE is Apache-2.0 and NOTICE.md exists with per-item licence scope.",
+  "L11: no adapted asset to trace; the concept source URL is in research/url_ledger.csv (read 2026-10-26, status 200)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "research/url_ledger.csv: add rows for the three NIST pages cited in experiments/CH+4/model.py and spec.md section 11 (https://cccbdb.nist.gov/exp2x.asp?casno=7732185, ?casno=124389, ?casno=74828), with the real fetch date and status; they are cited as read 2026-12-30 but are not in the ledger. They are cited facts, not adapted assets, so L11 is not failed."
+ ],
+ "judged_hash": "b3817c68b824b2cddf6d5b3fda9d6e937aba33ee1a6d2e1e6f13e277f892ff7d",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

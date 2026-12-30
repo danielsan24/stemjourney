@@ -1,0 +1,887 @@
+{
+ "item": "EM+2",
+ "title": "Weighing an Invisible Pull",
+ "station": null,
+ "concept": "The pull between a magnet and a piece of steel can be weighed. It gets weaker very fast as the gap grows: every extra step leaves only a part of the pull that was there before.",
+ "variable": "the gap between the wand and the lid over the steel coin, 4 mm more with every turn of the screw; the same magnet, coin and place",
+ "explorers_question": "How fast does the magnet's pull fade as the gap grows?",
+ "answer": {
+  "statement": "The first turn takes away the most. After the first turn less than half of the pull is left, often about a third. The second turn does the same again. After four turns almost nothing is left. The last numbers are so small that one gram more or less changes a lot.",
+  "tokens": [
+   "(?i)\\bfirst turn (takes|took) away the most\\b(?! grams)",
+   "(?i)\\bless than half of the pull\\b",
+   "(?i)\\babout a third\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bpulls? the magnet down just as hard\\b",
+   "(?i)\\b(spreads|thins) out\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "the stand, wand, screw and scale at every setting, the display as 0 or '? g'. Never two readings side by side, never a curve or bars of readings that shrink. The three guess pictures are staircases, drawn alike, without any reading. The Grown-up check gives the numbers to the adult; its last sentence (the pattern) stands on the adult's page only"
+ },
+ "guesses": [
+  {
+   "guess": "Every turn takes away the same number of grams.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)the same number of grams"
+  },
+  {
+   "guess": "The first turn takes away the most grams.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)the first turn takes away the most grams"
+  },
+  {
+   "guess": "The first turns change almost nothing. Then the pull is suddenly gone.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)the first turns change almost nothing"
+  }
+ ],
+ "parts": [
+  {
+   "id": "stand",
+   "name": "stand",
+   "qty": 1,
+   "role": "stands on the scale; holds the wand in one of three slots and the bottle on its frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "nut",
+   "name": "nut",
+   "qty": 1,
+   "role": "stands on the table, feet taped down; the screw turns in it",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "screw",
+   "name": "screw",
+   "qty": 1,
+   "role": "holds the coin capsule under a closed lid; one turn moves it 4 mm",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": null
+  },
+  {
+   "id": "wand",
+   "name": "wand",
+   "qty": 1,
+   "role": "magnet holder: one disc magnet, 25 × 5 mm, sealed inside",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "reused_from": "EM-1",
+   "note": "not reprinted: EM-1 out/wand"
+  },
+  {
+   "id": "capsule_R",
+   "name": "capsule R",
+   "qty": 1,
+   "role": "the steel: a 1, 2 or 5 cent coin, sealed inside",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": "screw",
+   "inspect_each_session": true,
+   "reused_from": "EM-1",
+   "note": "not reprinted: EM-1 out/capsule_R"
+  }
+ ],
+ "variants": [
+  {
+   "id": "nut_L",
+   "name": "nut_L",
+   "for": "screw still stiff in the nut after ten turns (fit_variants.3mf)",
+   "fix_regex": "(?i)nut_L\\b"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "kitchen scale",
+    "qty": "1, flat, shows single grams; platform at least 12 cm long and 8 cm wide, 16 to 50 mm above the table"
+   },
+   {
+    "item": "plastic drinks bottle",
+    "qty": "1, 0.5 litre, full of water, cap shut tight"
+   },
+   {
+    "item": "tape",
+    "qty": "a little"
+   },
+   {
+    "item": "paper",
+    "qty": "1 sheet"
+   },
+   {
+    "item": "ruler",
+    "qty": "1"
+   },
+   {
+    "item": "pencil",
+    "qty": "1"
+   }
+  ],
+  "nice": [
+   {
+    "item": "squared paper",
+    "why": "for the graph"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "g0_low",
+   "what": "paper gap, low end, 9 of 10 homes",
+   "unit": "g",
+   "tolerance": 3,
+   "booklet_regex": "(?i)about (\\d+) to \\d+ g with only the paper gap",
+   "page": 2
+  },
+  {
+   "id": "g0_high",
+   "what": "paper gap, high end",
+   "unit": "g",
+   "tolerance": 3,
+   "booklet_regex": "(?i)about \\d+ to (\\d+) g with only the paper gap",
+   "page": 2
+  },
+  {
+   "id": "g1_low",
+   "what": "after 1 turn, low end",
+   "unit": "g",
+   "tolerance": 3,
+   "booklet_regex": "(?i)about (\\d+) to \\d+ g after one turn",
+   "page": 2
+  },
+  {
+   "id": "g1_high",
+   "what": "after 1 turn, high end",
+   "unit": "g",
+   "tolerance": 3,
+   "booklet_regex": "(?i)about \\d+ to (\\d+) g after one turn",
+   "page": 2
+  },
+  {
+   "id": "g2_low",
+   "what": "after 2 turns, low end",
+   "unit": "g",
+   "tolerance": 1,
+   "booklet_regex": "(?i)(\\d+) to \\d+ g after two",
+   "page": 2
+  },
+  {
+   "id": "g2_high",
+   "what": "after 2 turns, high end",
+   "unit": "g",
+   "tolerance": 1,
+   "booklet_regex": "(?i)\\d+ to (\\d+) g after two",
+   "page": 2
+  },
+  {
+   "id": "g4_high",
+   "what": "after 4 turns, high end (the card says \"a few grams or less\": up to 5 g if the coin stays up against the capsule floor)",
+   "unit": "g",
+   "tolerance": 0,
+   "page": 2
+  },
+  {
+   "id": "gap_screw_down_low_mm",
+   "what": "least gap over the screw turned right down",
+   "unit": "mm",
+   "tolerance": 0,
+   "booklet_regex": "(?i)a gap of at least (\\d+) mm",
+   "page": 2
+  },
+  {
+   "id": "turn_mm",
+   "what": "one turn of the screw",
+   "unit": "mm",
+   "tolerance": 0,
+   "booklet_regex": "(?i)the gap is (\\d+) mm wider",
+   "page": 5
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "All the numbers are small (under about 50 g at turn 0), or the number stays 0.",
+   "recovery": "A grown-up takes the wand out, then the screw. Look inside: the letter R must look at you and the capsule must touch the lid. Are the wand's three dots down?",
+   "fix_regex": "(?i)the[\\s*]+letter[\\s*]+R[\\s*]+must[\\s*]+look[\\s*]+at[\\s*]+you"
+  },
+  {
+   "symptom": "The number drops while you turn the screw up.",
+   "recovery": "The wand rests on the lid. Turn the screw down a little, until the paper strip slides again. Draw a new line under the pointer: this is turn 0.",
+   "fix_regex": "(?i)The[\\s*]+wand[\\s*]+rests[\\s*]+on[\\s*]+the[\\s*]+lid\\.[\\s*]+Turn[\\s*]+the[\\s*]+screw[\\s*]+down[\\s*]+a[\\s*]+little,[\\s*]+until[\\s*]+the[\\s*]+paper[\\s*]+strip[\\s*]+slides[\\s*]+again\\.[\\s*]+Draw[\\s*]+a[\\s*]+new[\\s*]+line[\\s*]+under[\\s*]+the[\\s*]+pointer:[\\s*]+this[\\s*]+is[\\s*]+turn[\\s*]+0\\."
+  },
+  {
+   "symptom": "The scale still shows more than about 5 g after four turns.",
+   "recovery": "Something moved, or a hand rests on the table. Turn the screw right down, press tare, and start again from the paper strip.",
+   "fix_regex": "(?i)Turn[\\s*]+the[\\s*]+screw[\\s*]+right[\\s*]+down,[\\s*]+press[\\s*]+tare,[\\s*]+and[\\s*]+start[\\s*]+again"
+  },
+  {
+   "symptom": "The scale switches itself off.",
+   "recovery": "Switch it on again. Turn the screw right down, press tare, and start again from the paper strip.",
+   "fix_regex": "(?i)Switch[\\s*]+it[\\s*]+on[\\s*]+again\\."
+  },
+  {
+   "symptom": "The nut turns with the screw, or lifts off the table.",
+   "recovery": "Turn the screw right down. Dry the table and put new tape over both feet. Steady the nut with your other hand while you turn.",
+   "fix_regex": "(?i)put[\\s*]+new[\\s*]+tape[\\s*]+over[\\s*]+both[\\s*]+feet"
+  },
+  {
+   "symptom": "The rim comes down on the nut before four turns are done.",
+   "recovery": "The wand is too low. A grown-up takes the wand out and puts it in the next slot up.",
+   "fix_regex": "(?i)puts[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+next[\\s*]+slot[\\s*]+up"
+  },
+  {
+   "symptom": "Your three numbers are far apart.",
+   "recovery": "Only the last bit of the gap is hard to set. Before each round, turn the rim until the paper strip only just slides, and draw a new line. Take the middle number.",
+   "fix_regex": "(?i)Before[\\s*]+each[\\s*]+round,[\\s*]+turn[\\s*]+the[\\s*]+rim[\\s*]+until[\\s*]+the[\\s*]+paper[\\s*]+strip[\\s*]+only[\\s*]+just[\\s*]+slides,[\\s*]+and[\\s*]+draw[\\s*]+a[\\s*]+new[\\s*]+line\\."
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: the magnet wand and coin capsule R from station 21; a flat kitchen scale that shows single grams, its platform at least 12 cm long, 8 cm wide and 16 to 50 mm above the table; a plastic drinks bottle, 0.5 litre, full of water, cap shut tight; sticky tape; a sheet of paper; a ruler; a pencil.",
+   "regex": "(?i)Needed:[\\s*]+the[\\s*]+magnet[\\s*]+wand[\\s*]+and[\\s*]+coin[\\s*]+capsule[\\s*]+R[\\s*]+from[\\s*]+station[\\s*]+21;[\\s*]+a[\\s*]+flat[\\s*]+kitchen[\\s*]+scale[\\s*]+that[\\s*]+shows[\\s*]+single[\\s*]+grams,[\\s*]+its[\\s*]+platform[\\s*]+at[\\s*]+least[\\s*]+12[\\s*]+cm[\\s*]+long,[\\s*]+8[\\s*]+cm[\\s*]+wide[\\s*]+and[\\s*]+16[\\s*]+to[\\s*]+50[\\s*]+mm[\\s*]+above[\\s*]+the[\\s*]+table;[\\s*]+a[\\s*]+plastic[\\s*]+drinks[\\s*]+bottle,[\\s*]+0\\.5[\\s*]+litre,[\\s*]+full[\\s*]+of[\\s*]+water,[\\s*]+cap[\\s*]+shut[\\s*]+tight;[\\s*]+sticky[\\s*]+tape;[\\s*]+a[\\s*]+sheet[\\s*]+of[\\s*]+paper;[\\s*]+a[\\s*]+ruler;[\\s*]+a[\\s*]+pencil\\.",
+   "why": "B, K"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: squared paper for the graph.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+squared[\\s*]+paper[\\s*]+for[\\s*]+the[\\s*]+graph\\.",
+   "why": "B"
+  },
+  {
+   "id": "wand_source",
+   "page": 1,
+   "text": "From station 21, The Invisible Pull Maze: the magnet wand and coin capsule R. Not made yet? A grown-up prints both from the files of station 21, about 17 g more, and buys one disc magnet, 25 mm across and 5 mm thick. The grown-up seals it in the wand, and one steel 1, 2 or 5 euro cent coin in the capsule.",
+   "regex": "(?i)From[\\s*]+station[\\s*]+21,[\\s*]+The[\\s*]+Invisible[\\s*]+Pull[\\s*]+Maze:[\\s*]+the[\\s*]+magnet[\\s*]+wand[\\s*]+and[\\s*]+coin[\\s*]+capsule[\\s*]+R\\.[\\s*]+Not[\\s*]+made[\\s*]+yet\\?[\\s*]+A[\\s*]+grown-up[\\s*]+prints[\\s*]+both[\\s*]+from[\\s*]+the[\\s*]+files[\\s*]+of[\\s*]+station[\\s*]+21,[\\s*]+about[\\s*]+17[\\s*]+g[\\s*]+more,[\\s*]+and[\\s*]+buys[\\s*]+one[\\s*]+disc[\\s*]+magnet,[\\s*]+25[\\s*]+mm[\\s*]+across[\\s*]+and[\\s*]+5[\\s*]+mm[\\s*]+thick\\.[\\s*]+The[\\s*]+grown-up[\\s*]+seals[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+wand,[\\s*]+and[\\s*]+one[\\s*]+steel[\\s*]+1,[\\s*]+2[\\s*]+or[\\s*]+5[\\s*]+euro[\\s*]+cent[\\s*]+coin[\\s*]+in[\\s*]+the[\\s*]+capsule\\.",
+   "why": "B, K"
+  },
+  {
+   "id": "other_coin",
+   "page": 1,
+   "text": "No euro cents? Take another steel coin that a magnet lifts, 16 to 21 mm across and about 1.7 mm thick.",
+   "regex": "(?i)No[\\s*]+euro[\\s*]+cents\\?[\\s*]+Take[\\s*]+another[\\s*]+steel[\\s*]+coin[\\s*]+that[\\s*]+a[\\s*]+magnet[\\s*]+lifts,[\\s*]+16[\\s*]+to[\\s*]+21[\\s*]+mm[\\s*]+across[\\s*]+and[\\s*]+about[\\s*]+1\\.7[\\s*]+mm[\\s*]+thick\\.",
+   "why": "R"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download EM-plus-2-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (one plate).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+EM-plus-2-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(one[\\s*]+plate\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, your slicer's standard 0.20 mm profile, no supports, no brim. Leave the parts as they lie on the plate: the screw stands on its closed lid, open end up.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+the[\\s*]+parts[\\s*]+as[\\s*]+they[\\s*]+lie[\\s*]+on[\\s*]+the[\\s*]+plate:[\\s*]+the[\\s*]+screw[\\s*]+stands[\\s*]+on[\\s*]+its[\\s*]+closed[\\s*]+lid,[\\s*]+open[\\s*]+end[\\s*]+up\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "sealing",
+   "page": 2,
+   "text": "Printing the wand and the capsule too? Add a pause at 6.2 mm in the slicer. At the pause, lay the coin flat in the capsule first, then the magnet flat in the wand, both below the rim, and resume: the printer closes the lids. You do this alone. Keep the magnet away from the coin, from the printer's steel parts and from your fingers: it can pinch. The nozzle and bed stay hot. Children never handle the loose magnet or the loose coin.",
+   "regex": "(?i)Printing[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+the[\\s*]+capsule[\\s*]+too\\?[\\s*]+Add[\\s*]+a[\\s*]+pause[\\s*]+at[\\s*]+6\\.2[\\s*]+mm[\\s*]+in[\\s*]+the[\\s*]+slicer\\.[\\s*]+At[\\s*]+the[\\s*]+pause,[\\s*]+lay[\\s*]+the[\\s*]+coin[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+capsule[\\s*]+first,[\\s*]+then[\\s*]+the[\\s*]+magnet[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+wand,[\\s*]+both[\\s*]+below[\\s*]+the[\\s*]+rim,[\\s*]+and[\\s*]+resume:[\\s*]+the[\\s*]+printer[\\s*]+closes[\\s*]+the[\\s*]+lids\\.[\\s*]+You[\\s*]+do[\\s*]+this[\\s*]+alone\\.[\\s*]+Keep[\\s*]+the[\\s*]+magnet[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+coin,[\\s*]+from[\\s*]+the[\\s*]+printer's[\\s*]+steel[\\s*]+parts[\\s*]+and[\\s*]+from[\\s*]+your[\\s*]+fingers:[\\s*]+it[\\s*]+can[\\s*]+pinch\\.[\\s*]+The[\\s*]+nozzle[\\s*]+and[\\s*]+bed[\\s*]+stay[\\s*]+hot\\.[\\s*]+Children[\\s*]+never[\\s*]+handle[\\s*]+the[\\s*]+loose[\\s*]+magnet[\\s*]+or[\\s*]+the[\\s*]+loose[\\s*]+coin\\.",
+   "why": "F9, F10, F13, A"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off strings and any sharp first-layer lip by hand, also in the thread of the nut and of the screw. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+in[\\s*]+the[\\s*]+thread[\\s*]+of[\\s*]+the[\\s*]+nut[\\s*]+and[\\s*]+of[\\s*]+the[\\s*]+screw\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: turn the screw into the nut until its rim sits on the nut, and out again. It turns with two fingers. Too stiff? Turn it in and out ten times. Still stiff? Print the looser nut nut_L from fit_variants.3mf, same folder, and use it instead. The wand's handle slides into each slot of the stand.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+turn[\\s*]+the[\\s*]+screw[\\s*]+into[\\s*]+the[\\s*]+nut[\\s*]+until[\\s*]+its[\\s*]+rim[\\s*]+sits[\\s*]+on[\\s*]+the[\\s*]+nut,[\\s*]+and[\\s*]+out[\\s*]+again\\.[\\s*]+It[\\s*]+turns[\\s*]+with[\\s*]+two[\\s*]+fingers\\.[\\s*]+Too[\\s*]+stiff\\?[\\s*]+Turn[\\s*]+it[\\s*]+in[\\s*]+and[\\s*]+out[\\s*]+ten[\\s*]+times\\.[\\s*]+Still[\\s*]+stiff\\?[\\s*]+Print[\\s*]+the[\\s*]+looser[\\s*]+nut[\\s*]+nut_L[\\s*]+from[\\s*]+fit_variants\\.3mf,[\\s*]+same[\\s*]+folder,[\\s*]+and[\\s*]+use[\\s*]+it[\\s*]+instead\\.[\\s*]+The[\\s*]+wand's[\\s*]+handle[\\s*]+slides[\\s*]+into[\\s*]+each[\\s*]+slot[\\s*]+of[\\s*]+the[\\s*]+stand\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "handle_fit",
+   "page": 2,
+   "text": "Too tight? Clear strings from slot and handle edges. Wobbly? One strip of tape on the handle.",
+   "regex": "(?i)Too[\\s*]+tight\\?[\\s*]+Clear[\\s*]+strings[\\s*]+from[\\s*]+slot[\\s*]+and[\\s*]+handle[\\s*]+edges\\.[\\s*]+Wobbly\\?[\\s*]+One[\\s*]+strip[\\s*]+of[\\s*]+tape[\\s*]+on[\\s*]+the[\\s*]+handle\\.",
+   "why": "K"
+  },
+  {
+   "id": "load_capsule",
+   "page": 2,
+   "text": "Push capsule R into the open end of the screw, smooth face first, until it touches the lid. Now the letter R looks at you. Hold it there with two strips of tape, each 6 cm long, crossed over its back and up the inside wall.",
+   "regex": "(?i)Push[\\s*]+capsule[\\s*]+R[\\s*]+into[\\s*]+the[\\s*]+open[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+screw,[\\s*]+smooth[\\s*]+face[\\s*]+first,[\\s*]+until[\\s*]+it[\\s*]+touches[\\s*]+the[\\s*]+lid\\.[\\s*]+Now[\\s*]+the[\\s*]+letter[\\s*]+R[\\s*]+looks[\\s*]+at[\\s*]+you\\.[\\s*]+Hold[\\s*]+it[\\s*]+there[\\s*]+with[\\s*]+two[\\s*]+strips[\\s*]+of[\\s*]+tape,[\\s*]+each[\\s*]+6[\\s*]+cm[\\s*]+long,[\\s*]+crossed[\\s*]+over[\\s*]+its[\\s*]+back[\\s*]+and[\\s*]+up[\\s*]+the[\\s*]+inside[\\s*]+wall\\.",
+   "why": "K"
+  },
+  {
+   "id": "cut_strip",
+   "page": 2,
+   "text": "The day before, cut a paper strip, about 2 by 10 cm. Then put the scissors away.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+cut[\\s*]+a[\\s*]+paper[\\s*]+strip,[\\s*]+about[\\s*]+2[\\s*]+by[\\s*]+10[\\s*]+cm\\.[\\s*]+Then[\\s*]+put[\\s*]+the[\\s*]+scissors[\\s*]+away\\.",
+   "why": "F14, R"
+  },
+  {
+   "id": "choose_slot",
+   "page": 2,
+   "text": "Choose the slot. Put the scale on the table with free room beside it. Set the stand on it, its front level with the edge of the platform, then the full bottle on the frame, then the wand in a slot, three dots down. Set the screw, turned right down in its nut, on the table under the wand's head. Use the lowest slot that leaves a gap of at least 17 mm between head and lid.",
+   "regex": "(?i)Choose[\\s*]+the[\\s*]+slot\\.[\\s*]+Put[\\s*]+the[\\s*]+scale[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+with[\\s*]+free[\\s*]+room[\\s*]+beside[\\s*]+it\\.[\\s*]+Set[\\s*]+the[\\s*]+stand[\\s*]+on[\\s*]+it,[\\s*]+its[\\s*]+front[\\s*]+level[\\s*]+with[\\s*]+the[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+platform,[\\s*]+then[\\s*]+the[\\s*]+full[\\s*]+bottle[\\s*]+on[\\s*]+the[\\s*]+frame,[\\s*]+then[\\s*]+the[\\s*]+wand[\\s*]+in[\\s*]+a[\\s*]+slot,[\\s*]+three[\\s*]+dots[\\s*]+down\\.[\\s*]+Set[\\s*]+the[\\s*]+screw,[\\s*]+turned[\\s*]+right[\\s*]+down[\\s*]+in[\\s*]+its[\\s*]+nut,[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+under[\\s*]+the[\\s*]+wand's[\\s*]+head\\.[\\s*]+Use[\\s*]+the[\\s*]+lowest[\\s*]+slot[\\s*]+that[\\s*]+leaves[\\s*]+a[\\s*]+gap[\\s*]+of[\\s*]+at[\\s*]+least[\\s*]+17[\\s*]+mm[\\s*]+between[\\s*]+head[\\s*]+and[\\s*]+lid\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "try_once",
+   "page": 2,
+   "text": "Try steps 3 to 8 once. The numbers should shrink with every turn.",
+   "regex": "(?i)Try[\\s*]+steps[\\s*]+3[\\s*]+to[\\s*]+8[\\s*]+once\\.[\\s*]+The[\\s*]+numbers[\\s*]+should[\\s*]+shrink[\\s*]+with[\\s*]+every[\\s*]+turn\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "scale_off_early",
+   "page": 2,
+   "text": "Does the scale soon switch itself off? On the day, let the child do step 6, the guess, before step 3.",
+   "regex": "(?i)Does[\\s*]+the[\\s*]+scale[\\s*]+soon[\\s*]+switch[\\s*]+itself[\\s*]+off\\?[\\s*]+On[\\s*]+the[\\s*]+day,[\\s*]+let[\\s*]+the[\\s*]+child[\\s*]+do[\\s*]+step[\\s*]+6,[\\s*]+the[\\s*]+guess,[\\s*]+before[\\s*]+step[\\s*]+3\\.",
+   "why": "K"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): about 68 to 202 g with only the paper gap, about 19 to 55 g after one turn, 7 to 16 g after two, and a few grams or less after four. Every home gets its own numbers, because coins and magnets differ. The pattern is the same: the first turn takes away the most.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+about[\\s*]+68[\\s*]+to[\\s*]+202[\\s*]+g[\\s*]+with[\\s*]+only[\\s*]+the[\\s*]+paper[\\s*]+gap,[\\s*]+about[\\s*]+19[\\s*]+to[\\s*]+55[\\s*]+g[\\s*]+after[\\s*]+one[\\s*]+turn,[\\s*]+7[\\s*]+to[\\s*]+16[\\s*]+g[\\s*]+after[\\s*]+two,[\\s*]+and[\\s*]+a[\\s*]+few[\\s*]+grams[\\s*]+or[\\s*]+less[\\s*]+after[\\s*]+four\\.[\\s*]+Every[\\s*]+home[\\s*]+gets[\\s*]+its[\\s*]+own[\\s*]+numbers,[\\s*]+because[\\s*]+coins[\\s*]+and[\\s*]+magnets[\\s*]+differ\\.[\\s*]+The[\\s*]+pattern[\\s*]+is[\\s*]+the[\\s*]+same:[\\s*]+the[\\s*]+first[\\s*]+turn[\\s*]+takes[\\s*]+away[\\s*]+the[\\s*]+most\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: a clear, level table, away from phones, bank cards and the printer. Put scissors and other steel things away.",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+clear,[\\s*]+level[\\s*]+table,[\\s*]+away[\\s*]+from[\\s*]+phones,[\\s*]+bank[\\s*]+cards[\\s*]+and[\\s*]+the[\\s*]+printer\\.[\\s*]+Put[\\s*]+scissors[\\s*]+and[\\s*]+other[\\s*]+steel[\\s*]+things[\\s*]+away\\.",
+   "why": "F10, K"
+  },
+  {
+   "id": "bottle",
+   "page": 3,
+   "text": "The bottle must be full, with its cap shut tight and its outside dry. Wipe up drips at once, also from the floor: a wet floor is slippery. Keep water away from the scale.",
+   "regex": "(?i)The[\\s*]+bottle[\\s*]+must[\\s*]+be[\\s*]+full,[\\s*]+with[\\s*]+its[\\s*]+cap[\\s*]+shut[\\s*]+tight[\\s*]+and[\\s*]+its[\\s*]+outside[\\s*]+dry\\.[\\s*]+Wipe[\\s*]+up[\\s*]+drips[\\s*]+at[\\s*]+once,[\\s*]+also[\\s*]+from[\\s*]+the[\\s*]+floor:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.[\\s*]+Keep[\\s*]+water[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+scale\\.",
+   "why": "F16"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, check, load the capsule, cut the paper strip, choose the slot, put on the full bottle, tear off the tape, tape the nut's feet. The child does: slides the wand in, turns the screw, guesses, reads the scale and writes.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+load[\\s*]+the[\\s*]+capsule,[\\s*]+cut[\\s*]+the[\\s*]+paper[\\s*]+strip,[\\s*]+choose[\\s*]+the[\\s*]+slot,[\\s*]+put[\\s*]+on[\\s*]+the[\\s*]+full[\\s*]+bottle,[\\s*]+tear[\\s*]+off[\\s*]+the[\\s*]+tape,[\\s*]+tape[\\s*]+the[\\s*]+nut's[\\s*]+feet\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+slides[\\s*]+the[\\s*]+wand[\\s*]+in,[\\s*]+turns[\\s*]+the[\\s*]+screw,[\\s*]+guesses,[\\s*]+reads[\\s*]+the[\\s*]+scale[\\s*]+and[\\s*]+writes\\.",
+   "why": "F17"
+  },
+  {
+   "id": "small_hands",
+   "page": 3,
+   "text": "Hard to turn or to see the line? You steady the nut while the child turns, or the child calls the numbers while you turn.",
+   "regex": "(?i)Hard[\\s*]+to[\\s*]+turn[\\s*]+or[\\s*]+to[\\s*]+see[\\s*]+the[\\s*]+line\\?[\\s*]+You[\\s*]+steady[\\s*]+the[\\s*]+nut[\\s*]+while[\\s*]+the[\\s*]+child[\\s*]+turns,[\\s*]+or[\\s*]+the[\\s*]+child[\\s*]+calls[\\s*]+the[\\s*]+numbers[\\s*]+while[\\s*]+you[\\s*]+turn\\.",
+   "why": "R"
+  },
+  {
+   "id": "one_magnet",
+   "page": 3,
+   "text": "One magnet only, sealed inside the wand. No other magnet is out during the session, and nobody opens the wand or the capsule.",
+   "regex": "(?i)One[\\s*]+magnet[\\s*]+only,[\\s*]+sealed[\\s*]+inside[\\s*]+the[\\s*]+wand\\.[\\s*]+No[\\s*]+other[\\s*]+magnet[\\s*]+is[\\s*]+out[\\s*]+during[\\s*]+the[\\s*]+session,[\\s*]+and[\\s*]+nobody[\\s*]+opens[\\s*]+the[\\s*]+wand[\\s*]+or[\\s*]+the[\\s*]+capsule\\.",
+   "why": "F10, F13"
+  },
+  {
+   "id": "implants",
+   "page": 3,
+   "text": "Keep the wand at least 10 cm from phones and bank cards, and at least 15 cm from anyone with a pacemaker or other implant.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+wand[\\s*]+at[\\s*]+least[\\s*]+10[\\s*]+cm[\\s*]+from[\\s*]+phones[\\s*]+and[\\s*]+bank[\\s*]+cards,[\\s*]+and[\\s*]+at[\\s*]+least[\\s*]+15[\\s*]+cm[\\s*]+from[\\s*]+anyone[\\s*]+with[\\s*]+a[\\s*]+pacemaker[\\s*]+or[\\s*]+other[\\s*]+implant\\.",
+   "why": "F10"
+  },
+  {
+   "id": "pinch",
+   "page": 3,
+   "text": "The wand can pinch skin against steel: no finger between the wand and any steel. Keep fingers out from between the wand's head and the lid.",
+   "regex": "(?i)The[\\s*]+wand[\\s*]+can[\\s*]+pinch[\\s*]+skin[\\s*]+against[\\s*]+steel:[\\s*]+no[\\s*]+finger[\\s*]+between[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+any[\\s*]+steel\\.[\\s*]+Keep[\\s*]+fingers[\\s*]+out[\\s*]+from[\\s*]+between[\\s*]+the[\\s*]+wand's[\\s*]+head[\\s*]+and[\\s*]+the[\\s*]+lid\\.",
+   "why": "F10"
+  },
+  {
+   "id": "tape_feet",
+   "page": 3,
+   "text": "Tape both feet of the nut to the table before the screw goes up: the magnet is strong enough to lift the nut and the screw.",
+   "regex": "(?i)Tape[\\s*]+both[\\s*]+feet[\\s*]+of[\\s*]+the[\\s*]+nut[\\s*]+to[\\s*]+the[\\s*]+table[\\s*]+before[\\s*]+the[\\s*]+screw[\\s*]+goes[\\s*]+up:[\\s*]+the[\\s*]+magnet[\\s*]+is[\\s*]+strong[\\s*]+enough[\\s*]+to[\\s*]+lift[\\s*]+the[\\s*]+nut[\\s*]+and[\\s*]+the[\\s*]+screw\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "bottle_first",
+   "page": 3,
+   "text": "The bottle goes on the stand before the wand, and comes off after it: without the bottle the stand tips over.",
+   "regex": "(?i)The[\\s*]+bottle[\\s*]+goes[\\s*]+on[\\s*]+the[\\s*]+stand[\\s*]+before[\\s*]+the[\\s*]+wand,[\\s*]+and[\\s*]+comes[\\s*]+off[\\s*]+after[\\s*]+it:[\\s*]+without[\\s*]+the[\\s*]+bottle[\\s*]+the[\\s*]+stand[\\s*]+tips[\\s*]+over\\.",
+   "why": "F"
+  },
+  {
+   "id": "battery",
+   "page": 3,
+   "text": "The scale's battery door stays shut: a small battery can badly hurt a child who swallows it.",
+   "regex": "(?i)The[\\s*]+scale's[\\s*]+battery[\\s*]+door[\\s*]+stays[\\s*]+shut:[\\s*]+a[\\s*]+small[\\s*]+battery[\\s*]+can[\\s*]+badly[\\s*]+hurt[\\s*]+a[\\s*]+child[\\s*]+who[\\s*]+swallows[\\s*]+it\\.",
+   "why": "F"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "The smallest thing the child handles is capsule R: 36 mm across, with its coin sealed inside. No loose coins on the table.",
+   "regex": "(?i)The[\\s*]+smallest[\\s*]+thing[\\s*]+the[\\s*]+child[\\s*]+handles[\\s*]+is[\\s*]+capsule[\\s*]+R:[\\s*]+36[\\s*]+mm[\\s*]+across,[\\s*]+with[\\s*]+its[\\s*]+coin[\\s*]+sealed[\\s*]+inside\\.[\\s*]+No[\\s*]+loose[\\s*]+coins[\\s*]+on[\\s*]+the[\\s*]+table\\.",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over the wand's head, the capsule, the screw's lid and thread, the nut's thread and feet, and the stand's slots and frame for cracks.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+wand's[\\s*]+head,[\\s*]+the[\\s*]+capsule,[\\s*]+the[\\s*]+screw's[\\s*]+lid[\\s*]+and[\\s*]+thread,[\\s*]+the[\\s*]+nut's[\\s*]+thread[\\s*]+and[\\s*]+feet,[\\s*]+and[\\s*]+the[\\s*]+stand's[\\s*]+slots[\\s*]+and[\\s*]+frame[\\s*]+for[\\s*]+cracks\\.",
+   "why": "F"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the wand, the capsule, the screw, the nut or the stand cracks or opens, if the tape on the feet comes loose, or if the bottle leaks: take the wand away first, put everything away, and keep a loose magnet or coin from the child. A wand or capsule that opens is never used again.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+the[\\s*]+wand,[\\s*]+the[\\s*]+capsule,[\\s*]+the[\\s*]+screw,[\\s*]+the[\\s*]+nut[\\s*]+or[\\s*]+the[\\s*]+stand[\\s*]+cracks[\\s*]+or[\\s*]+opens,[\\s*]+if[\\s*]+the[\\s*]+tape[\\s*]+on[\\s*]+the[\\s*]+feet[\\s*]+comes[\\s*]+loose,[\\s*]+or[\\s*]+if[\\s*]+the[\\s*]+bottle[\\s*]+leaks:[\\s*]+take[\\s*]+the[\\s*]+wand[\\s*]+away[\\s*]+first,[\\s*]+put[\\s*]+everything[\\s*]+away,[\\s*]+and[\\s*]+keep[\\s*]+a[\\s*]+loose[\\s*]+magnet[\\s*]+or[\\s*]+coin[\\s*]+from[\\s*]+the[\\s*]+child\\.[\\s*]+A[\\s*]+wand[\\s*]+or[\\s*]+capsule[\\s*]+that[\\s*]+opens[\\s*]+is[\\s*]+never[\\s*]+used[\\s*]+again\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the wand, the capsule, the screw, the scale, the emptied bottle's cap and any broken bits out of reach, during and after the session.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+wand,[\\s*]+the[\\s*]+capsule,[\\s*]+the[\\s*]+screw,[\\s*]+the[\\s*]+scale,[\\s*]+the[\\s*]+emptied[\\s*]+bottle's[\\s*]+cap[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: turn the screw right down, take the wand out of the stand, then a grown-up lifts off the bottle. Peel the tape off the table and put it in the bin. Pour the bottle's water in the sink.",
+   "regex": "(?i)Clean-up:[\\s*]+turn[\\s*]+the[\\s*]+screw[\\s*]+right[\\s*]+down,[\\s*]+take[\\s*]+the[\\s*]+wand[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+stand,[\\s*]+then[\\s*]+a[\\s*]+grown-up[\\s*]+lifts[\\s*]+off[\\s*]+the[\\s*]+bottle\\.[\\s*]+Peel[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin\\.[\\s*]+Pour[\\s*]+the[\\s*]+bottle's[\\s*]+water[\\s*]+in[\\s*]+the[\\s*]+sink\\.",
+   "why": "F17, F16"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the wand and the capsule in a closed box, out of reach of children under 3 and away from phones and bank cards.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+the[\\s*]+capsule[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3[\\s*]+and[\\s*]+away[\\s*]+from[\\s*]+phones[\\s*]+and[\\s*]+bank[\\s*]+cards\\.",
+   "why": "F13, F10"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"The screw does not touch the wand. So what is pushing the number up?\" Let the child guess and find out first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"The[\\s*]+screw[\\s*]+does[\\s*]+not[\\s*]+touch[\\s*]+the[\\s*]+wand\\.[\\s*]+So[\\s*]+what[\\s*]+is[\\s*]+pushing[\\s*]+the[\\s*]+number[\\s*]+up\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+and[\\s*]+find[\\s*]+out[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "bottle_step",
+   "page": 4,
+   "text": "A grown-up puts the full bottle on the frame first, cap shut tight. Without it the stand tips over.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+full[\\s*]+bottle[\\s*]+on[\\s*]+the[\\s*]+frame[\\s*]+first,[\\s*]+cap[\\s*]+shut[\\s*]+tight\\.[\\s*]+Without[\\s*]+it[\\s*]+the[\\s*]+stand[\\s*]+tips[\\s*]+over\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "implants_step",
+   "page": 4,
+   "text": "Keep the wand at least 10 cm from phones and bank cards, and at least 15 cm from anyone with a pacemaker or other implant.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+wand[\\s*]+at[\\s*]+least[\\s*]+10[\\s*]+cm[\\s*]+from[\\s*]+phones[\\s*]+and[\\s*]+bank[\\s*]+cards,[\\s*]+and[\\s*]+at[\\s*]+least[\\s*]+15[\\s*]+cm[\\s*]+from[\\s*]+anyone[\\s*]+with[\\s*]+a[\\s*]+pacemaker[\\s*]+or[\\s*]+other[\\s*]+implant\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "dots_down",
+   "page": 4,
+   "text": "Three dots down. Push the handle in as far as it goes.",
+   "regex": "(?i)Three[\\s*]+dots[\\s*]+down\\.[\\s*]+Push[\\s*]+the[\\s*]+handle[\\s*]+in[\\s*]+as[\\s*]+far[\\s*]+as[\\s*]+it[\\s*]+goes\\.",
+   "why": "K"
+  },
+  {
+   "id": "tare",
+   "page": 4,
+   "text": "Press tare or zero. The scale shows 0.",
+   "regex": "(?i)Press[\\s*]+tare[\\s*]+or[\\s*]+zero\\.[\\s*]+The[\\s*]+scale[\\s*]+shows[\\s*]+0\\.",
+   "why": "K"
+  },
+  {
+   "id": "tape_feet_step",
+   "page": 4,
+   "text": "A grown-up tapes both feet of the nut to the table.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+tapes[\\s*]+both[\\s*]+feet[\\s*]+of[\\s*]+the[\\s*]+nut[\\s*]+to[\\s*]+the[\\s*]+table\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "ring",
+   "page": 4,
+   "text": "The wand's head stands inside the ring on the lid.",
+   "regex": "(?i)The[\\s*]+wand's[\\s*]+head[\\s*]+stands[\\s*]+inside[\\s*]+the[\\s*]+ring[\\s*]+on[\\s*]+the[\\s*]+lid\\.",
+   "why": "K"
+  },
+  {
+   "id": "pinch_step",
+   "page": 4,
+   "text": "No finger between the wand and any steel. Keep fingers out from between the wand's head and the lid. Never open the wand or the capsule.",
+   "regex": "(?i)No[\\s*]+finger[\\s*]+between[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+any[\\s*]+steel\\.[\\s*]+Keep[\\s*]+fingers[\\s*]+out[\\s*]+from[\\s*]+between[\\s*]+the[\\s*]+wand's[\\s*]+head[\\s*]+and[\\s*]+the[\\s*]+lid\\.[\\s*]+Never[\\s*]+open[\\s*]+the[\\s*]+wand[\\s*]+or[\\s*]+the[\\s*]+capsule\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "paper_gap",
+   "page": 4,
+   "text": "Lay the strip of paper your grown-up cut on the lid. Turn the rim to the left, against the clock seen from above, until the strip only just slides. Pull the strip out.",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+strip[\\s*]+of[\\s*]+paper[\\s*]+your[\\s*]+grown-up[\\s*]+cut[\\s*]+on[\\s*]+the[\\s*]+lid\\.[\\s*]+Turn[\\s*]+the[\\s*]+rim[\\s*]+to[\\s*]+the[\\s*]+left,[\\s*]+against[\\s*]+the[\\s*]+clock[\\s*]+seen[\\s*]+from[\\s*]+above,[\\s*]+until[\\s*]+the[\\s*]+strip[\\s*]+only[\\s*]+just[\\s*]+slides\\.[\\s*]+Pull[\\s*]+the[\\s*]+strip[\\s*]+out\\.",
+   "why": "K"
+  },
+  {
+   "id": "tricky_gap",
+   "page": 4,
+   "text": "Tricky? Your grown-up turns the rim; you say when the strip slides.",
+   "regex": "(?i)Tricky\\?[\\s*]+Your[\\s*]+grown-up[\\s*]+turns[\\s*]+the[\\s*]+rim;[\\s*]+you[\\s*]+say[\\s*]+when[\\s*]+the[\\s*]+strip[\\s*]+slides\\.",
+   "why": "R"
+  },
+  {
+   "id": "tape_pointer",
+   "page": 4,
+   "text": "Pointer not at the front? Stick a bit of tape on the rim's front, below the lid. Now that is your pointer.",
+   "regex": "(?i)Pointer[\\s*]+not[\\s*]+at[\\s*]+the[\\s*]+front\\?[\\s*]+Stick[\\s*]+a[\\s*]+bit[\\s*]+of[\\s*]+tape[\\s*]+on[\\s*]+the[\\s*]+rim's[\\s*]+front,[\\s*]+below[\\s*]+the[\\s*]+lid\\.[\\s*]+Now[\\s*]+that[\\s*]+is[\\s*]+your[\\s*]+pointer\\.",
+   "why": "K: the thread decides where the pointer ends up"
+  },
+  {
+   "id": "mark_line",
+   "page": 4,
+   "text": "Stick a strip of tape on the nut, under the pointer. Draw a line on it where the pointer points.",
+   "regex": "(?i)Stick[\\s*]+a[\\s*]+strip[\\s*]+of[\\s*]+tape[\\s*]+on[\\s*]+the[\\s*]+nut,[\\s*]+under[\\s*]+the[\\s*]+pointer\\.[\\s*]+Draw[\\s*]+a[\\s*]+line[\\s*]+on[\\s*]+it[\\s*]+where[\\s*]+the[\\s*]+pointer[\\s*]+points\\.",
+   "why": "K"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first!",
+   "regex": "(?i)Guess[\\s*]+first!",
+   "why": "G"
+  },
+  {
+   "id": "hands_off",
+   "page": 5,
+   "text": "Hands off the table. Wait until the number is still. Read it and write it down.",
+   "regex": "(?i)Hands[\\s*]+off[\\s*]+the[\\s*]+table\\.[\\s*]+Wait[\\s*]+until[\\s*]+the[\\s*]+number[\\s*]+is[\\s*]+still\\.[\\s*]+Read[\\s*]+it[\\s*]+and[\\s*]+write[\\s*]+it[\\s*]+down\\.",
+   "why": "K"
+  },
+  {
+   "id": "one_turn",
+   "page": 5,
+   "text": "Turn the rim one full turn to the right, clockwise seen from above, until the pointer is over the line again. Now the gap is 4 mm wider.",
+   "regex": "(?i)Turn[\\s*]+the[\\s*]+rim[\\s*]+one[\\s*]+full[\\s*]+turn[\\s*]+to[\\s*]+the[\\s*]+right,[\\s*]+clockwise[\\s*]+seen[\\s*]+from[\\s*]+above,[\\s*]+until[\\s*]+the[\\s*]+pointer[\\s*]+is[\\s*]+over[\\s*]+the[\\s*]+line[\\s*]+again\\.[\\s*]+Now[\\s*]+the[\\s*]+gap[\\s*]+is[\\s*]+4[\\s*]+mm[\\s*]+wider\\.",
+   "why": "K"
+  },
+  {
+   "id": "next_column",
+   "page": 5,
+   "text": "The new number goes under the next turn.",
+   "regex": "(?i)The[\\s*]+new[\\s*]+number[\\s*]+goes[\\s*]+under[\\s*]+the[\\s*]+next[\\s*]+turn\\.",
+   "why": "K"
+  },
+  {
+   "id": "middle_number",
+   "page": 5,
+   "text": "Turn back up four turns to the left and do it all again, three times in all. Take the middle number.",
+   "regex": "(?i)Turn[\\s*]+back[\\s*]+up[\\s*]+four[\\s*]+turns[\\s*]+to[\\s*]+the[\\s*]+left[\\s*]+and[\\s*]+do[\\s*]+it[\\s*]+all[\\s*]+again,[\\s*]+three[\\s*]+times[\\s*]+in[\\s*]+all\\.[\\s*]+Take[\\s*]+the[\\s*]+middle[\\s*]+number\\.",
+   "why": "K"
+  },
+  {
+   "id": "check_strip",
+   "page": 5,
+   "text": "Before each new round, check with the paper strip: it only just slides. Too tight or too loose? Turn the rim until the strip only just slides. Draw a new line under the pointer.",
+   "regex": "(?i)Before[\\s*]+each[\\s*]+new[\\s*]+round,[\\s*]+check[\\s*]+with[\\s*]+the[\\s*]+paper[\\s*]+strip:[\\s*]+it[\\s*]+only[\\s*]+just[\\s*]+slides\\.[\\s*]+Too[\\s*]+tight[\\s*]+or[\\s*]+too[\\s*]+loose\\?[\\s*]+Turn[\\s*]+the[\\s*]+rim[\\s*]+until[\\s*]+the[\\s*]+strip[\\s*]+only[\\s*]+just[\\s*]+slides\\.[\\s*]+Draw[\\s*]+a[\\s*]+new[\\s*]+line[\\s*]+under[\\s*]+the[\\s*]+pointer\\.",
+   "why": "K"
+  },
+  {
+   "id": "pinch_step_2",
+   "page": 5,
+   "text": "Keep fingers out from between the wand's head and the lid.",
+   "regex": "(?i)Keep[\\s*]+fingers[\\s*]+out[\\s*]+from[\\s*]+between[\\s*]+the[\\s*]+wand's[\\s*]+head[\\s*]+and[\\s*]+the[\\s*]+lid\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "stop_step",
+   "page": 5,
+   "text": "Something cracks, comes loose or leaks? Stop and call the grown-up.",
+   "regex": "(?i)Something[\\s*]+cracks,[\\s*]+comes[\\s*]+loose[\\s*]+or[\\s*]+leaks\\?[\\s*]+Stop[\\s*]+and[\\s*]+call[\\s*]+the[\\s*]+grown-up\\.",
+   "why": "F: at the step"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "pinch_further",
+   "page": 6,
+   "text": "No finger between the wand and any steel. Keep fingers out from between the wand's head and the lid.",
+   "regex": "(?i)No[\\s*]+finger[\\s*]+between[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+any[\\s*]+steel\\.[\\s*]+Keep[\\s*]+fingers[\\s*]+out[\\s*]+from[\\s*]+between[\\s*]+the[\\s*]+wand's[\\s*]+head[\\s*]+and[\\s*]+the[\\s*]+lid\\.",
+   "why": "F: 9–12 step"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "wand": [
+   "magnet wand holder"
+  ],
+  "stand": [
+   "tower",
+   "rack"
+  ],
+  "screw": [
+   "bolt",
+   "jack"
+  ],
+  "nut": [
+   "collar",
+   "sleeve"
+  ],
+  "lid": [
+   "ceiling",
+   "roof"
+  ],
+  "capsule": [
+   "puck"
+  ],
+  "slot": [
+   "shelf",
+   "drawer"
+  ],
+  "gap": [
+   "distance"
+  ],
+  "pull": [
+   "force field",
+   "magic"
+  ],
+  "pointer": [
+   "needle"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "sealing",
+   "when": "only without a wand or capsule: during printing",
+   "regex": "(?i)Printing[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+the[\\s*]+capsule[\\s*]+too\\?[\\s*]+Add[\\s*]+a[\\s*]+pause[\\s*]+at[\\s*]+6\\.2[\\s*]+mm[\\s*]+in[\\s*]+the[\\s*]+slicer\\.[\\s*]+At[\\s*]+the[\\s*]+pause,[\\s*]+lay[\\s*]+the[\\s*]+coin[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+capsule[\\s*]+first,[\\s*]+then[\\s*]+the[\\s*]+magnet[\\s*]+flat[\\s*]+in[\\s*]+the[\\s*]+wand,[\\s*]+both[\\s*]+below[\\s*]+the[\\s*]+rim,[\\s*]+and[\\s*]+resume:[\\s*]+the[\\s*]+printer[\\s*]+closes[\\s*]+the[\\s*]+lids\\.[\\s*]+You[\\s*]+do[\\s*]+this[\\s*]+alone\\.[\\s*]+Keep[\\s*]+the[\\s*]+magnet[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+coin,[\\s*]+from[\\s*]+the[\\s*]+printer's[\\s*]+steel[\\s*]+parts[\\s*]+and[\\s*]+from[\\s*]+your[\\s*]+fingers:[\\s*]+it[\\s*]+can[\\s*]+pinch\\.[\\s*]+The[\\s*]+nozzle[\\s*]+and[\\s*]+bed[\\s*]+stay[\\s*]+hot\\.[\\s*]+Children[\\s*]+never[\\s*]+handle[\\s*]+the[\\s*]+loose[\\s*]+magnet[\\s*]+or[\\s*]+the[\\s*]+loose[\\s*]+coin\\."
+  },
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+strings[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+in[\\s*]+the[\\s*]+thread[\\s*]+of[\\s*]+the[\\s*]+nut[\\s*]+and[\\s*]+of[\\s*]+the[\\s*]+screw\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\."
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+turn[\\s*]+the[\\s*]+screw[\\s*]+into[\\s*]+the[\\s*]+nut[\\s*]+until[\\s*]+its[\\s*]+rim[\\s*]+sits[\\s*]+on[\\s*]+the[\\s*]+nut,[\\s*]+and[\\s*]+out[\\s*]+again\\.[\\s*]+It[\\s*]+turns[\\s*]+with[\\s*]+two[\\s*]+fingers\\.[\\s*]+Too[\\s*]+stiff\\?[\\s*]+Turn[\\s*]+it[\\s*]+in[\\s*]+and[\\s*]+out[\\s*]+ten[\\s*]+times\\.[\\s*]+Still[\\s*]+stiff\\?[\\s*]+Print[\\s*]+the[\\s*]+looser[\\s*]+nut[\\s*]+nut_L[\\s*]+from[\\s*]+fit_variants\\.3mf,[\\s*]+same[\\s*]+folder,[\\s*]+and[\\s*]+use[\\s*]+it[\\s*]+instead\\.[\\s*]+The[\\s*]+wand's[\\s*]+handle[\\s*]+slides[\\s*]+into[\\s*]+each[\\s*]+slot[\\s*]+of[\\s*]+the[\\s*]+stand\\."
+  },
+  {
+   "id": "load_capsule",
+   "when": "the day before",
+   "regex": "(?i)Push[\\s*]+capsule[\\s*]+R[\\s*]+into[\\s*]+the[\\s*]+open[\\s*]+end[\\s*]+of[\\s*]+the[\\s*]+screw,[\\s*]+smooth[\\s*]+face[\\s*]+first,[\\s*]+until[\\s*]+it[\\s*]+touches[\\s*]+the[\\s*]+lid\\.[\\s*]+Now[\\s*]+the[\\s*]+letter[\\s*]+R[\\s*]+looks[\\s*]+at[\\s*]+you\\.[\\s*]+Hold[\\s*]+it[\\s*]+there[\\s*]+with[\\s*]+two[\\s*]+strips[\\s*]+of[\\s*]+tape,[\\s*]+each[\\s*]+6[\\s*]+cm[\\s*]+long,[\\s*]+crossed[\\s*]+over[\\s*]+its[\\s*]+back[\\s*]+and[\\s*]+up[\\s*]+the[\\s*]+inside[\\s*]+wall\\."
+  },
+  {
+   "id": "choose_slot",
+   "when": "the day before",
+   "regex": "(?i)Choose[\\s*]+the[\\s*]+slot\\.[\\s*]+Put[\\s*]+the[\\s*]+scale[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+with[\\s*]+free[\\s*]+room[\\s*]+beside[\\s*]+it\\.[\\s*]+Set[\\s*]+the[\\s*]+stand[\\s*]+on[\\s*]+it,[\\s*]+its[\\s*]+front[\\s*]+level[\\s*]+with[\\s*]+the[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+platform,[\\s*]+then[\\s*]+the[\\s*]+full[\\s*]+bottle[\\s*]+on[\\s*]+the[\\s*]+frame,[\\s*]+then[\\s*]+the[\\s*]+wand[\\s*]+in[\\s*]+a[\\s*]+slot,[\\s*]+three[\\s*]+dots[\\s*]+down\\.[\\s*]+Set[\\s*]+the[\\s*]+screw,[\\s*]+turned[\\s*]+right[\\s*]+down[\\s*]+in[\\s*]+its[\\s*]+nut,[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+under[\\s*]+the[\\s*]+wand's[\\s*]+head\\.[\\s*]+Use[\\s*]+the[\\s*]+lowest[\\s*]+slot[\\s*]+that[\\s*]+leaves[\\s*]+a[\\s*]+gap[\\s*]+of[\\s*]+at[\\s*]+least[\\s*]+17[\\s*]+mm[\\s*]+between[\\s*]+head[\\s*]+and[\\s*]+lid\\."
+  },
+  {
+   "id": "try_once",
+   "when": "the day before",
+   "regex": "(?i)Try[\\s*]+steps[\\s*]+3[\\s*]+to[\\s*]+8[\\s*]+once\\.[\\s*]+The[\\s*]+numbers[\\s*]+should[\\s*]+shrink[\\s*]+with[\\s*]+every[\\s*]+turn\\."
+  },
+  {
+   "id": "set_up",
+   "when": "the day itself",
+   "regex": "(?i)Set-up:[\\s*]+a[\\s*]+clear,[\\s*]+level[\\s*]+table,[\\s*]+away[\\s*]+from[\\s*]+phones,[\\s*]+bank[\\s*]+cards[\\s*]+and[\\s*]+the[\\s*]+printer\\.[\\s*]+Put[\\s*]+scissors[\\s*]+and[\\s*]+other[\\s*]+steel[\\s*]+things[\\s*]+away\\."
+  },
+  {
+   "id": "bottle",
+   "when": "the day itself",
+   "regex": "(?i)The[\\s*]+bottle[\\s*]+must[\\s*]+be[\\s*]+full,[\\s*]+with[\\s*]+its[\\s*]+cap[\\s*]+shut[\\s*]+tight[\\s*]+and[\\s*]+its[\\s*]+outside[\\s*]+dry\\.[\\s*]+Wipe[\\s*]+up[\\s*]+drips[\\s*]+at[\\s*]+once,[\\s*]+also[\\s*]+from[\\s*]+the[\\s*]+floor:[\\s*]+a[\\s*]+wet[\\s*]+floor[\\s*]+is[\\s*]+slippery\\.[\\s*]+Keep[\\s*]+water[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+scale\\."
+  },
+  {
+   "id": "tape_feet",
+   "when": "the day itself",
+   "regex": "(?i)Tape[\\s*]+both[\\s*]+feet[\\s*]+of[\\s*]+the[\\s*]+nut[\\s*]+to[\\s*]+the[\\s*]+table[\\s*]+before[\\s*]+the[\\s*]+screw[\\s*]+goes[\\s*]+up:[\\s*]+the[\\s*]+magnet[\\s*]+is[\\s*]+strong[\\s*]+enough[\\s*]+to[\\s*]+lift[\\s*]+the[\\s*]+nut[\\s*]+and[\\s*]+the[\\s*]+screw\\."
+  },
+  {
+   "id": "inspect",
+   "when": "before every session",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+the[\\s*]+wand's[\\s*]+head,[\\s*]+the[\\s*]+capsule,[\\s*]+the[\\s*]+screw's[\\s*]+lid[\\s*]+and[\\s*]+thread,[\\s*]+the[\\s*]+nut's[\\s*]+thread[\\s*]+and[\\s*]+feet,[\\s*]+and[\\s*]+the[\\s*]+stand's[\\s*]+slots[\\s*]+and[\\s*]+frame[\\s*]+for[\\s*]+cracks\\."
+  },
+  {
+   "id": "clean_up",
+   "when": "after the session",
+   "regex": "(?i)Clean-up:[\\s*]+turn[\\s*]+the[\\s*]+screw[\\s*]+right[\\s*]+down,[\\s*]+take[\\s*]+the[\\s*]+wand[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+stand,[\\s*]+then[\\s*]+a[\\s*]+grown-up[\\s*]+lifts[\\s*]+off[\\s*]+the[\\s*]+bottle\\.[\\s*]+Peel[\\s*]+the[\\s*]+tape[\\s*]+off[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+put[\\s*]+it[\\s*]+in[\\s*]+the[\\s*]+bin\\.[\\s*]+Pour[\\s*]+the[\\s*]+bottle's[\\s*]+water[\\s*]+in[\\s*]+the[\\s*]+sink\\."
+  },
+  {
+   "id": "storage",
+   "when": "after the session",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+wand[\\s*]+and[\\s*]+the[\\s*]+capsule[\\s*]+in[\\s*]+a[\\s*]+closed[\\s*]+box,[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3[\\s*]+and[\\s*]+away[\\s*]+from[\\s*]+phones[\\s*]+and[\\s*]+bank[\\s*]+cards\\."
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "both_ways",
+   "text": "The magnet pulls the steel coin up. The coin pulls the magnet down just as hard. The wand rests on the scale, so the scale feels that pull and shows it in grams.",
+   "true_for": [
+    "every turn"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "fades",
+   "text": "The pull fades very fast. After the first turn less than half of it is left, often about a third, and the second turn does the same again. So the first turn takes away the most grams: there was the most to lose.",
+   "true_for": [
+    "turn 1",
+    "turn 2"
+   ],
+   "false_for": [
+    "turns 3 and 4: one gram more or less on the scale changes the share a lot"
+   ]
+  },
+  {
+   "id": "spreads",
+   "text": "Close to the magnet its pull is crowded together. Further away it spreads out in all directions, so the coin gets less and less of it.",
+   "true_for": [
+    "every turn"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "never_quite",
+   "text": "After four turns the pull is not quite gone. It is only too small for a kitchen scale.",
+   "true_for": [
+    "turn 4"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, bottle on the frame",
+   "part": "full 0.5 litre bottle, about 500 g",
+   "load_off_by": "grown-up",
+   "hands_away": "when it stands on the frame",
+   "hands": {
+    "grown-up": 2,
+    "child": 0
+   }
+  },
+  {
+   "where": "page 4, wand into the slot",
+   "part": "wand, about 31 g with its magnet",
+   "load_off_by": "child slides it in; the slot holds it",
+   "hands_away": "no finger between the wand and any steel",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "pages 4 and 5, turning the screw",
+   "part": "screw under the magnet, pulled up with up to about 202 g",
+   "load_off_by": "nut, its feet taped down",
+   "hands_away": "both hands off the table before every reading",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 what to expect",
+   "text": "68 to 202 g, 19 to 55 g, 7 to 16 g, a few grams or less",
+   "model_output": "g0 = 68 / 117 / 202; g1 = 19 / 36 / 55; g2 = 7 / 11 / 16; g3 = 2 / 4 / 6; g4 = 0 / 1 / 2 (5 % / middle / 95 % of 4000 simulated homes); with a coin that stays up against the capsule floor g4 = 0 / 2 / 3, at most 5",
+   "result": "ok"
+  },
+  {
+   "where": "page 5 guesses, page 6 result",
+   "text": "the first turn takes away the most",
+   "model_output": "homes_pct.first_turn_most = 100: 1.5 times any other turn and 5 g more; first turn's share of all that is lost [66, 70, 75] %",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 result",
+   "text": "less than half is left after the first turn and again after the second, often about a third",
+   "model_output": "left_after_turn_pct = {'1': [25, 30, 35], '2': [26, 29, 37], '3': [18, 36, 50]}; less than half after turns 1 and 2 in 100 %",
+   "result": "ok: every home for turns 1 and 2"
+  },
+  {
+   "where": "page 6 go further",
+   "text": "the number for one and a half turns lies between those for one and two turns",
+   "model_output": "g at 1.5 turns = 12 / 18 / 32; between in 100 % of 3000 homes",
+   "result": "ok"
+  },
+  {
+   "where": "page 6 help",
+   "text": "capsule the wrong way round: small numbers",
+   "model_output": "homes_all_pct_capsule_wrong_way = 32: the coin lies 6 mm further away",
+   "result": "ok"
+  },
+  {
+   "where": "not on the card",
+   "text": "doubling the gap; an exact law",
+   "model_output": "the coin always lies at least 5 mm below the magnet, inside wand, lid and capsule: the gap on the card is not the distance to the steel",
+   "result": "left out"
+  }
+ ]
+}

@@ -1,0 +1,686 @@
+{
+ "item": "MC+3",
+ "title": "The Screw That Turns a Wheel",
+ "station": null,
+ "concept": "A screw can turn a toothed wheel, one tooth for each turn. The wheel cannot turn the screw: the thread is such a gentle slope that rubbing holds it.",
+ "variable": "which part you turn: the screw or the wheel",
+ "explorers_question": "The screw turns the wheel. Can the wheel turn the screw?",
+ "answer": {
+  "statement": "No. The wheel only wiggles a little, and the disc does not turn.",
+  "tokens": [
+   "(?i)\\bonly wiggles\\b",
+   "(?i)\\bcannot turn the screw\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bgentle slope\\b",
+   "(?i)\\brubbing (holds|is stronger|wins)\\b",
+   "(?i)\\bfriction\\b"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "pages 4 and 5 may show every step, the arrow one tooth further after one turn of the disc, and the three guess pictures; the twist picture shows the hand on the knob and an arrow for the twist, never what the disc does. Before page 6 do not say that the disc does not turn (the guess may) or why"
+ },
+ "guesses": [
+  {
+   "guess": "The disc spins fast. One tooth was one whole turn.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)disc spins fast"
+  },
+  {
+   "guess": "The disc turns slowly. The knob is hard to twist.",
+   "right": false,
+   "page": 5,
+   "regex": "(?i)disc turns slowly"
+  },
+  {
+   "guess": "The disc does not turn at all.",
+   "right": true,
+   "page": 5,
+   "regex": "(?i)disc does not turn at all"
+  }
+ ],
+ "parts": [
+  {
+   "id": "base",
+   "name": "base",
+   "qty": 1,
+   "role": "frame",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "the two slots and the split post",
+   "reused_from": null
+  },
+  {
+   "id": "screw",
+   "name": "screw",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "the thread and the thin end",
+   "reused_from": null
+  },
+  {
+   "id": "wheel",
+   "name": "wheel",
+   "qty": 1,
+   "role": "moving",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "the teeth",
+   "reused_from": null
+  }
+ ],
+ "variants": [
+  {
+   "id": "wheel_E",
+   "name": "E wheel",
+   "for": "the disc is hard to turn although all plastic strings are gone",
+   "fix_regex": "(?i)E wheel"
+  }
+ ],
+ "home": {
+  "needed": [
+   {
+    "item": "tape",
+    "qty": "2 strips of about 10 cm"
+   },
+   {
+    "item": "table",
+    "qty": "firm and level"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencil",
+    "why": "write down your guess and count the turns"
+   },
+   {
+    "item": "paper",
+    "why": "a tally of the turns"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "turns_per_round",
+   "what": "turns of the disc for one round of the wheel",
+   "unit": "turns",
+   "planned": 12,
+   "tolerance": 0,
+   "booklet_regex": "(?i)(\\d+) turns (?:of the disc )?for one round",
+   "page": 6
+  },
+  {
+   "id": "teeth",
+   "what": "teeth on the wheel",
+   "unit": "teeth",
+   "planned": 12,
+   "tolerance": 0,
+   "booklet_regex": "(?i)the wheel has (\\d+) teeth",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "id": "stiff",
+   "symptom": "the disc is hard to turn",
+   "recovery": "the grown-up lifts the parts out and peels plastic strings off the thread, the teeth and the slots; still stiff: print the E wheel before the next session",
+   "fix_regex": "(?i)hard to turn[\\s\\S]{0,200}E wheel before the next session"
+  },
+  {
+   "id": "no_click",
+   "symptom": "the wheel does not go down or does not click",
+   "recovery": "push the screw away from the post until it stops; turn the wheel a little so that its teeth slip into the thread, then press; a grown-up presses if it is too hard",
+   "fix_regex": "(?i)does not click[\\s\\S]{0,200}teeth slip into the thread"
+  },
+  {
+   "id": "wheel_stays",
+   "symptom": "the disc turns but the wheel does not",
+   "recovery": "the wheel sits too high: press the knob down until it clicks",
+   "fix_regex": "(?i)wheel does not[\\s\\S]{0,120}press the knob down until it clicks"
+  },
+  {
+   "id": "screw_out",
+   "symptom": "the screw comes out of its slots",
+   "recovery": "the wheel keeps it in: lay the screw in first, then press the wheel on until it clicks",
+   "fix_regex": "(?i)comes out of its slots[\\s\\S]{0,160}until it clicks"
+  },
+  {
+   "id": "base_slides",
+   "symptom": "the base slides or lifts when you twist",
+   "recovery": "press the tape down again, or the grown-up holds the base by its far edge",
+   "fix_regex": "(?i)base slides or lifts[\\s\\S]{0,140}far edge"
+  },
+  {
+   "id": "disc_moves",
+   "symptom": "the disc turns when you twist the wheel",
+   "recovery": "check that nobody touches the disc; wipe oil or grease off the parts with dry paper, then try again; a very smooth print can slip: write down what you saw",
+   "fix_regex": "(?i)disc turns when you twist[\\s\\S]{0,200}write down what you saw"
+  },
+  {
+   "id": "count_off",
+   "symptom": "9-12: you counted 11 or 13 turns",
+   "recovery": "start with the hollow at the top and the arrow on the triangle; say one each time the hollow is back at the top",
+   "fix_regex": "(?i)11 or 13[\\s\\S]{0,200}back at the top"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "**Needed:**",
+   "regex": "(?i)Needed:",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "**Nice to have:**",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print the base, the screw and the wheel.",
+   "regex": "(?i)No[\\s*]+part[\\s*]+from[\\s*]+another[\\s*]+station[\\s*]+is[\\s*]+needed:[\\s*]+print[\\s*]+the[\\s*]+base,[\\s*]+the[\\s*]+screw[\\s*]+and[\\s*]+the[\\s*]+wheel\\.",
+   "why": "P"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "settings",
+   "page": 2,
+   "text": "Use the folder for your bed: bed_220mm, or bed_180mm for a small printer such as the A1 mini. Plain PLA, the printer's standard 0.20 mm setting, no supports, no brim. All 3 parts are on one plate. Leave the E wheel (fit_variants) for later.",
+   "regex": "(?i)bed_220mm[\\s\\S]{0,60}bed_180mm[\\s\\S]{0,140}no supports[\\s\\S]{0,80}one plate[\\s\\S]{0,60}E wheel",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Peel off loose strings of plastic and any sharp first-layer lip, above all on the thread, the teeth and in the two slots.",
+   "regex": "(?i)Peel[\\s*]+off[\\s*]+loose[\\s*]+strings[\\s*]+of[\\s*]+plastic[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip,[\\s*]+above[\\s*]+all[\\s*]+on[\\s*]+the[\\s*]+thread,[\\s*]+the[\\s*]+teeth[\\s*]+and[\\s*]+in[\\s*]+the[\\s*]+two[\\s*]+slots\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit_pinch",
+   "page": 2,
+   "text": "Keep fingers, long hair and sleeves away from the thread and the teeth while the disc turns: they can pinch.",
+   "regex": "(?i)Keep[\\s*]+fingers,[\\s*]+long[\\s*]+hair[\\s*]+and[\\s*]+sleeves[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+thread[\\s*]+and[\\s*]+the[\\s*]+teeth[\\s*]+while[\\s*]+the[\\s*]+disc[\\s*]+turns:[\\s*]+they[\\s*]+can[\\s*]+pinch\\.",
+   "why": "F, r1: the grown-up turns the disc here first"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: lay the screw in the slots, press the wheel on until it clicks, and turn the disc until the arrow has gone once round. It must turn with one fingertip. Too stiff? Print the E wheel: its teeth are thinner. It has an E on top of its knob, so you can tell the two wheels apart.",
+   "regex": "(?i)test fit[^.]*right after printing[\\s\\S]{0,140}gone once round[\\s\\S]{0,60}one fingertip[\\s\\S]{0,60}E wheel",
+   "why": "K, N; the one fit with a variant"
+  },
+  {
+   "id": "test_fit_e_mark",
+   "page": 2,
+   "text": "It has an E on top of its knob, so you can tell the two wheels apart.",
+   "regex": "(?i)an E on top of its knob",
+   "why": "Q, r1"
+  },
+  {
+   "id": "no_oil",
+   "page": 2,
+   "text": "Put no oil or grease on the parts: the test needs them dry.",
+   "regex": "(?i)Put[\\s*]+no[\\s*]+oil[\\s*]+or[\\s*]+grease[\\s*]+on[\\s*]+the[\\s*]+parts:[\\s*]+the[\\s*]+test[\\s*]+needs[\\s*]+them[\\s*]+dry\\.",
+   "why": "K: oil could let the screw slip"
+  },
+  {
+   "id": "trial",
+   "page": 2,
+   "text": "The day before, do steps 1 to 7 once yourself. Then pull the wheel straight up, lift the screw out, and leave the building to the child.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+do[\\s*]+steps[\\s*]+1[\\s*]+to[\\s*]+7[\\s*]+once[\\s*]+yourself\\.[\\s*]+Then[\\s*]+pull[\\s*]+the[\\s*]+wheel[\\s*]+straight[\\s*]+up,[\\s*]+lift[\\s*]+the[\\s*]+screw[\\s*]+out,[\\s*]+and[\\s*]+leave[\\s*]+the[\\s*]+building[\\s*]+to[\\s*]+the[\\s*]+child\\.",
+   "why": "K, N: bench check in each home"
+  },
+  {
+   "id": "place",
+   "page": 2,
+   "text": "Before the child joins, tape the base to a firm table, disc side towards the child: one strip of tape along the far edge, one along the left edge.",
+   "regex": "(?i)Before[\\s*]+the[\\s*]+child[\\s*]+joins,[\\s*]+tape[\\s*]+the[\\s*]+base[\\s*]+to[\\s*]+a[\\s*]+firm[\\s*]+table,[\\s*]+disc[\\s*]+side[\\s*]+towards[\\s*]+the[\\s*]+child:[\\s*]+one[\\s*]+strip[\\s*]+of[\\s*]+tape[\\s*]+along[\\s*]+the[\\s*]+far[\\s*]+edge,[\\s*]+one[\\s*]+along[\\s*]+the[\\s*]+left[\\s*]+edge\\.",
+   "why": "K, F: the base stays put"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (estimate): the disc turns with a light push, and the wheel has a little play. That is fine.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(estimate\\):[\\s*]+the[\\s*]+disc[\\s*]+turns[\\s*]+with[\\s*]+a[\\s*]+light[\\s*]+push,[\\s*]+and[\\s*]+the[\\s*]+wheel[\\s*]+has[\\s*]+a[\\s*]+little[\\s*]+play\\.[\\s*]+That[\\s*]+is[\\s*]+fine\\.",
+   "why": "K, N; gives nothing of the answer away"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F"
+  },
+  {
+   "id": "who_does",
+   "page": 3,
+   "text": "You do: print, clear the parts, tape the base down, check the click. The child does: lays the screw in, presses the wheel on, turns, guesses, twists.",
+   "regex": "(?i)you do:[\\s\\S]{0,200}the child does:",
+   "why": "F17"
+  },
+  {
+   "id": "pinch",
+   "page": 3,
+   "text": "Keep fingers, long hair and sleeves away from the thread and the teeth while the disc turns: they can pinch.",
+   "regex": "(?i)Keep[\\s*]+fingers,[\\s*]+long[\\s*]+hair[\\s*]+and[\\s*]+sleeves[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+thread[\\s*]+and[\\s*]+the[\\s*]+teeth[\\s*]+while[\\s*]+the[\\s*]+disc[\\s*]+turns:[\\s*]+they[\\s*]+can[\\s*]+pinch\\.",
+   "why": "F: pinch, turning part"
+  },
+  {
+   "id": "twist",
+   "page": 3,
+   "text": "Twist with finger and thumb only, gently, never with a tool: a tooth can snap and leave a sharp edge.",
+   "regex": "(?i)Twist[\\s*]+with[\\s*]+finger[\\s*]+and[\\s*]+thumb[\\s*]+only,[\\s*]+gently,[\\s*]+never[\\s*]+with[\\s*]+a[\\s*]+tool:[\\s*]+a[\\s*]+tooth[\\s*]+can[\\s*]+snap[\\s*]+and[\\s*]+leave[\\s*]+a[\\s*]+sharp[\\s*]+edge\\.",
+   "why": "F, K: overload"
+  },
+  {
+   "id": "size",
+   "page": 3,
+   "text": "The smallest part, the wheel, is about 38 mm across. Use nothing smaller than 30 mm from home, and leave no loose bits on the table.",
+   "regex": "(?i)about 38 mm across[\\s\\S]{0,60}30 mm",
+   "why": "F13"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look at the base with its slots and post, the thread of the screw and the teeth of the wheel.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+at[\\s*]+the[\\s*]+base[\\s*]+with[\\s*]+its[\\s*]+slots[\\s*]+and[\\s*]+post,[\\s*]+the[\\s*]+thread[\\s*]+of[\\s*]+the[\\s*]+screw[\\s*]+and[\\s*]+the[\\s*]+teeth[\\s*]+of[\\s*]+the[\\s*]+wheel\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if the base, a slot, the post, the screw, the wheel or a tooth cracks, or if the wheel no longer clicks on.",
+   "regex": "(?i)stop if(?=[^.]*base)(?=[^.]*slot)(?=[^.]*post)(?=[^.]*screw)(?=[^.]*wheel)(?=[^.]*tooth)",
+   "why": "F17"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put broken bits in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 3,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the base, the screw, the wheel and any broken bits, such as a snapped tooth, out of reach: small children can choke on bits.",
+   "regex": "(?i)under 3 in the house(?=[^.]*base)(?=[^.]*screw)(?=[^.]*wheel)[^.]*snapped tooth[^.]*out of reach",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean up: pull the wheel straight up by its knob, lift the screw out, peel off the tape. Store the 3 parts in a bag, out of reach of children under 3.",
+   "regex": "(?i)clean up:[\\s\\S]{0,120}3 parts in a bag, out of reach of children under 3",
+   "why": "F17"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What does the arrow do in one turn?\" \"Where does the wheel push the screw?\"",
+   "regex": "(?i)ask, don.t tell",
+   "why": "N"
+  },
+  {
+   "id": "step_taped",
+   "page": 4,
+   "text": "Grown-up: check that the base is taped down, disc side towards the child.",
+   "regex": "(?i)Grown-up:[\\s*]+check[\\s*]+that[\\s*]+the[\\s*]+base[\\s*]+is[\\s*]+taped[\\s*]+down,[\\s*]+disc[\\s*]+side[\\s*]+towards[\\s*]+the[\\s*]+child\\.",
+   "why": "K, F, before step 1"
+  },
+  {
+   "id": "step_lay",
+   "page": 4,
+   "text": "Lay the screw in the two slots. The disc hangs outside the base. Push the screw away from the post until it stops.",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+screw[\\s*]+in[\\s*]+the[\\s*]+two[\\s*]+slots\\.[\\s*]+The[\\s*]+disc[\\s*]+hangs[\\s*]+outside[\\s*]+the[\\s*]+base\\.[\\s*]+Push[\\s*]+the[\\s*]+screw[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+post[\\s*]+until[\\s*]+it[\\s*]+stops\\.",
+   "why": "K, step 1"
+  },
+  {
+   "id": "step_click",
+   "page": 4,
+   "text": "Let the wheel down over the post. Turn it a little until its teeth slip into the thread. Now press the knob down until it clicks.",
+   "regex": "(?i)over the post[\\s\\S]{0,80}slip into the thread[\\s\\S]{0,60}until it clicks",
+   "why": "K, step 2"
+  },
+  {
+   "id": "step_click_adult",
+   "page": 4,
+   "text": "Tricky? The grown-up presses it down.",
+   "regex": "(?i)Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+presses[\\s*]+it[\\s*]+down\\.",
+   "why": "R: easier way"
+  },
+  {
+   "id": "step_pinch",
+   "page": 4,
+   "text": "Keep fingers, long hair and sleeves away from the thread and the teeth while the disc turns: they can pinch.",
+   "regex": "(?i)Keep[\\s*]+fingers,[\\s*]+long[\\s*]+hair[\\s*]+and[\\s*]+sleeves[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+thread[\\s*]+and[\\s*]+the[\\s*]+teeth[\\s*]+while[\\s*]+the[\\s*]+disc[\\s*]+turns:[\\s*]+they[\\s*]+can[\\s*]+pinch\\.",
+   "why": "F, at the first turn (step 3)"
+  },
+  {
+   "id": "step_start",
+   "page": 4,
+   "text": "Put a fingertip in the hollow and turn the disc until the knob points to the triangle and the hollow is at the top.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+fingertip[\\s*]+in[\\s*]+the[\\s*]+hollow[\\s*]+and[\\s*]+turn[\\s*]+the[\\s*]+disc[\\s*]+until[\\s*]+the[\\s*]+knob[\\s*]+points[\\s*]+to[\\s*]+the[\\s*]+triangle[\\s*]+and[\\s*]+the[\\s*]+hollow[\\s*]+is[\\s*]+at[\\s*]+the[\\s*]+top\\.",
+   "why": "K, step 3: start"
+  },
+  {
+   "id": "step_start_help",
+   "page": 4,
+   "text": "Not at the triangle yet? Keep turning.",
+   "regex": "(?i)Not at the triangle yet\\?[\\s*]+Keep turning\\.[\\s\\S]{0,400}Turn the disc once",
+   "why": "K, r1: before step 4"
+  },
+  {
+   "id": "step_one_turn",
+   "page": 4,
+   "text": "Turn the disc once: the hollow goes round and stops at the top. How far did the arrow (the pointed knob) go?",
+   "regex": "(?i)turn the disc once[\\s\\S]{0,80}at the top",
+   "why": "K, step 4"
+  },
+  {
+   "id": "guess_first",
+   "page": 5,
+   "text": "Guess first: now you twist the knob on the wheel. What will the disc do?",
+   "regex": "(?i)guess[\\s\\S]{0,60}twist the knob",
+   "why": "G"
+  },
+  {
+   "id": "step_hands_off",
+   "page": 5,
+   "text": "Hands off the disc. Hold the knob near its top, between finger and thumb, above the thread.",
+   "regex": "(?i)Hands[\\s*]+off[\\s*]+the[\\s*]+disc\\.[\\s*]+Hold[\\s*]+the[\\s*]+knob[\\s*]+near[\\s*]+its[\\s*]+top,[\\s*]+between[\\s*]+finger[\\s*]+and[\\s*]+thumb,[\\s*]+above[\\s*]+the[\\s*]+thread\\.",
+   "why": "K, F, step 6: nothing holds the screw but the wheel"
+  },
+  {
+   "id": "step_twist",
+   "page": 5,
+   "text": "Twist with finger and thumb only, gently, never with a tool: a tooth can snap and leave a sharp edge.",
+   "regex": "(?i)Twist[\\s*]+with[\\s*]+finger[\\s*]+and[\\s*]+thumb[\\s*]+only,[\\s*]+gently,[\\s*]+never[\\s*]+with[\\s*]+a[\\s*]+tool:[\\s*]+a[\\s*]+tooth[\\s*]+can[\\s*]+snap[\\s*]+and[\\s*]+leave[\\s*]+a[\\s*]+sharp[\\s*]+edge\\.",
+   "why": "F, step 6"
+  },
+  {
+   "id": "step_both_ways",
+   "page": 5,
+   "text": "Twist one way, then the other. Watch the disc.",
+   "regex": "(?i)Twist[\\s*]+one[\\s*]+way,[\\s*]+then[\\s*]+the[\\s*]+other\\.[\\s*]+Watch[\\s*]+the[\\s*]+disc\\.",
+   "why": "K, step 6"
+  },
+  {
+   "id": "step_slide",
+   "page": 5,
+   "text": "It may slide in or out a tiny bit. Does it turn?",
+   "regex": "(?i)may slide in or out a tiny bit\\.[\\s*]+Does it turn\\?",
+   "why": "K, r1"
+  },
+  {
+   "id": "step_twist_adult",
+   "page": 5,
+   "text": "Tricky? The grown-up twists gently. You watch the disc.",
+   "regex": "(?i)Tricky\\?[\\s*]+The grown-up twists gently",
+   "why": "R, r1: easier way"
+  },
+  {
+   "id": "step_again",
+   "page": 5,
+   "text": "Now turn the disc again. Does the wheel still go round?",
+   "regex": "(?i)Now[\\s*]+turn[\\s*]+the[\\s*]+disc[\\s*]+again\\.[\\s*]+Does[\\s*]+the[\\s*]+wheel[\\s*]+still[\\s*]+go[\\s*]+round\\?",
+   "why": "G, K, step 7: shows that nothing is stuck"
+  },
+  {
+   "id": "step_pinch_2",
+   "page": 5,
+   "text": "Keep fingers, long hair and sleeves away from the thread and the teeth while the disc turns: they can pinch.",
+   "regex": "(?i)Keep[\\s*]+fingers,[\\s*]+long[\\s*]+hair[\\s*]+and[\\s*]+sleeves[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+thread[\\s*]+and[\\s*]+the[\\s*]+teeth[\\s*]+while[\\s*]+the[\\s*]+disc[\\s*]+turns:[\\s*]+they[\\s*]+can[\\s*]+pinch\\.",
+   "why": "F, step 7: the disc turns again"
+  },
+  {
+   "id": "answer_slide",
+   "page": 6,
+   "text": "It may slide in or out a tiny bit.",
+   "regex": "(?i)may slide in or out a tiny bit",
+   "why": "M, r1"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)if it doesn.t work",
+   "why": "K"
+  },
+  {
+   "id": "further_count",
+   "page": 6,
+   "text": "9–12: go further. Count the teeth. How many turns of the disc bring the arrow once round to the triangle? Write your guess, then count.",
+   "regex": "(?i)count the teeth[\\s\\S]{0,160}write your guess, then count",
+   "why": "G"
+  },
+  {
+   "id": "further_pinch",
+   "page": 6,
+   "text": "Keep fingers, long hair and sleeves away from the thread and the teeth while the disc turns: they can pinch.",
+   "regex": "(?i)Keep[\\s*]+fingers,[\\s*]+long[\\s*]+hair[\\s*]+and[\\s*]+sleeves[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+thread[\\s*]+and[\\s*]+the[\\s*]+teeth[\\s*]+while[\\s*]+the[\\s*]+disc[\\s*]+turns:[\\s*]+they[\\s*]+can[\\s*]+pinch\\.",
+   "why": "F, 9-12 step"
+  },
+  {
+   "id": "finish",
+   "page": 6,
+   "text": "Finished? Pull the wheel straight up, lift the screw out, peel off the tape. Store the 3 parts out of reach of children under 3.",
+   "regex": "(?i)3 parts out of reach of children under 3",
+   "why": "F13"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "screw": [
+   "worm",
+   "spindle"
+  ],
+  "thread": [
+   "spiral",
+   "ridge"
+  ],
+  "disc": [
+   "crank",
+   "handle",
+   "dial"
+  ],
+  "hollow": [
+   "dimple",
+   "dent"
+  ],
+  "knob": [
+   "wing",
+   "lever"
+  ],
+  "wheel": [
+   "gear",
+   "cog"
+  ],
+  "post": [
+   "pin",
+   "axle"
+  ],
+  "slot": [
+   "bearing",
+   "cradle"
+  ],
+  "triangle": [
+   "start mark"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)peel off loose strings of plastic"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)test fit[^.]*right after printing"
+  },
+  {
+   "id": "no_oil",
+   "when": "right after printing",
+   "regex": "(?i)no oil or grease"
+  },
+  {
+   "id": "trial",
+   "when": "the day before",
+   "regex": "(?i)the day before, do steps 1 to 7 once yourself"
+  },
+  {
+   "id": "place",
+   "when": "before the child joins",
+   "regex": "(?i)tape the base to a firm table"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)clean up:[\\s\\S]{0,140}bag"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "one_tooth",
+   "text": "Each turn of the screw moves the wheel on by one tooth. The wheel has 12 teeth, so it takes 12 turns for one round.",
+   "true_for": [
+    "a screw with one thread, 12 teeth"
+   ],
+   "false_for": [
+    "a screw with two threads: 2 teeth for each turn"
+   ]
+  },
+  {
+   "id": "slope",
+   "text": "The thread is a gentle slope wound round a rod. When the disc turns, the slope slides past the teeth and pushes the wheel along.",
+   "true_for": [
+    "turning the disc"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "why_not_back",
+   "text": "When you twist the wheel, its tooth pushes almost straight along the screw. Only a small part of that push tries to turn the screw, and rubbing is stronger. So the screw does not turn.",
+   "true_for": [
+    "one thread, 6 degrees of slope, dry plastic"
+   ],
+   "false_for": [
+    "a much steeper thread",
+    "very slippery parts"
+   ]
+  },
+  {
+   "id": "honest",
+   "text": "Nothing locks. It is rubbing, also called friction, that holds the wheel. With a steep thread or a slippery one, a wheel can turn its screw.",
+   "true_for": [
+    "always"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "trade",
+   "text": "The wheel turns 12 times slower than the disc. Slow, but it stays where you leave it.",
+   "true_for": [
+    "one thread, 12 teeth"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "real_life",
+   "text": "The tuning pegs of many guitars work this way: a small screw turns a small wheel, and the string cannot unwind it.",
+   "true_for": [
+    "guitars with geared tuning pegs"
+   ],
+   "false_for": [
+    "violins: their pegs are held by rubbing alone, with no screw"
+   ]
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4 step 2",
+   "part": "wheel pressed over the split post",
+   "load_off_by": "child or grown-up lets go after the click",
+   "hands_away": "fingers on the knob, not under the wheel",
+   "hands": {
+    "grown-up": 1,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5 step 6",
+   "part": "wheel twisted against the screw",
+   "load_off_by": "child lets the knob go",
+   "hands_away": "nobody touches the disc or the thread",
+   "hands": {
+    "grown-up": 1,
+    "child": 1
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 4 step 4",
+   "text": "one turn moves the arrow by one tooth",
+   "model_output": "30 degrees a turn; a child's eye error is 4 degrees (assumed)",
+   "result": "clear"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "the wheel cannot turn the screw",
+   "model_output": "the wheel turns the screw in 0.0 % of 2000 simulated homes (rubbing 0.12 to 0.50); it would need rubbing under 0.10",
+   "result": "clear"
+  },
+  {
+   "where": "page 6 answer",
+   "text": "the wheel only wiggles a little",
+   "model_output": "arrow [3.9, 5.3, 6.7] degrees (5th, middle, 95th), [1.0, 1.3, 1.7] mm at its tip; one tooth is 30 degrees",
+   "result": "clear"
+  },
+  {
+   "where": "page 2 test fit",
+   "text": "it must turn with one fingertip",
+   "model_output": "push [0.05, 0.14, 0.56] N (5th, middle, 95th)",
+   "result": "ok"
+  },
+  {
+   "where": "page 6, 9-12",
+   "text": "12 turns for one round",
+   "model_output": "12 teeth, one thread: 12 turns (geometry)",
+   "result": "ok"
+  }
+ ]
+}

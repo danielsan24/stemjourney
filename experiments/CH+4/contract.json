@@ -1,0 +1,744 @@
+{
+ "item": "CH+4",
+ "title": "Molecules You Can Hold",
+ "station": null,
+ "concept": "Every molecule has its own shape: the bonds of its middle atom point in fixed directions, as far apart as they can.",
+ "variable": "the middle atom: the oxygen of water, the carbon of carbon dioxide, then the carbon of methane",
+ "explorers_question": "Water and carbon dioxide each have three atoms. Do they have the same shape?",
+ "answer": {
+  "statement": "No. Water is bent, a little wider than the corner of a sheet of paper. Carbon dioxide is straight. Methane, with five atoms, is a pyramid that stands on any three hydrogens.",
+  "tokens": [
+   "(?i)\\bwater is bent\\b",
+   "(?i)\\bcarbon dioxide is straight\\b",
+   "(?i)\\bpyramid\\b",
+   "(?i)\\bwider than (the|a) corner\\b"
+  ],
+  "mechanism_tokens": [
+   "(?i)\\bas far apart as\\b",
+   "(?i)\\bpairs? of electrons\\b",
+   "(?i)\\bneed(s)? room\\b"
+  ],
+  "symbols": [
+   "answer",
+   "why",
+   "result"
+  ],
+  "reveal_page": 6,
+  "instruction_pages_may_show": "single balls, pegs and links; a peg going into a ball; water with one hydrogen on and the second one still in the hand; the paper with a ? where the third letter will be; carbon dioxide the same way; methane with the ball that is being pushed on, never standing on the table. Page 1 shows loose pieces, or water and carbon dioxide each behind a ?. The Grown-up check gives the result to the adult"
+ },
+ "guesses": [
+  {
+   "guess": "Yes: both are a straight row.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)both[\\s*]+are[\\s*]+a[\\s*]+straight[\\s*]+row"
+  },
+  {
+   "guess": "Yes: both are bent like a V.",
+   "right": false,
+   "page": 4,
+   "regex": "(?i)both[\\s*]+are[\\s*]+bent[\\s*]+like[\\s*]+a[\\s*]+V"
+  },
+  {
+   "guess": "No: one is straight and one is bent.",
+   "right": true,
+   "page": 4,
+   "regex": "(?i)one[\\s*]+is[\\s*]+straight[\\s*]+and[\\s*]+one[\\s*]+is[\\s*]+bent"
+  }
+ ],
+ "parts": [
+  {
+   "id": "hydrogen",
+   "name": "hydrogen ball",
+   "qty": 4,
+   "role": "end atom, one square hole, letter H",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "balls",
+   "reused_from": null
+  },
+  {
+   "id": "oxygen_water",
+   "name": "water oxygen",
+   "qty": 1,
+   "role": "middle atom of water, two square holes, letter O",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "balls",
+   "reused_from": null
+  },
+  {
+   "id": "oxygen_double",
+   "name": "slot oxygen",
+   "qty": 2,
+   "role": "end atom of carbon dioxide, one slot, letter O",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "balls",
+   "reused_from": null
+  },
+  {
+   "id": "carbon_four",
+   "name": "four-hole carbon",
+   "qty": 1,
+   "role": "middle atom of methane, four square holes, letter C on three sides",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "balls",
+   "reused_from": null
+  },
+  {
+   "id": "carbon_double",
+   "name": "slot carbon",
+   "qty": 1,
+   "role": "middle atom of carbon dioxide, two slots, letter C",
+   "answer_bearing": true,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "balls",
+   "reused_from": null
+  },
+  {
+   "id": "peg",
+   "name": "peg",
+   "qty": 4,
+   "role": "single bond, slit at both ends",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "pegs",
+   "reused_from": null
+  },
+  {
+   "id": "link",
+   "name": "link",
+   "qty": 2,
+   "role": "double bond, two bars",
+   "answer_bearing": false,
+   "small": false,
+   "captive_in": null,
+   "inspect_each_session": true,
+   "inspect_what": "links",
+   "reused_from": null
+  }
+ ],
+ "variants": [],
+ "home": {
+  "needed": [
+   {
+    "item": "paper",
+    "qty": "1 sheet, A4 or Letter, with square corners"
+   }
+  ],
+  "nice": [
+   {
+    "item": "pencil",
+    "why": "to draw the three shapes; to colour letters that are hard to see"
+   },
+   {
+    "item": "tape",
+    "why": "one turn round a peg that is loose"
+   },
+   {
+    "item": "cardboard box with a lid",
+    "why": "keeps the 15 pieces together, out of reach of small children"
+   }
+  ]
+ },
+ "measurements": [
+  {
+   "id": "water_outside_cm",
+   "what": "how far the letter of the second hydrogen lies outside the corner of the paper",
+   "unit": "cm",
+   "tolerance": 1,
+   "booklet_regex": "(?i)other H lies outside, by about (\\d+) cm",
+   "page": 2
+  },
+  {
+   "id": "hydrogens_that_touch_the_table",
+   "what": "methane: hydrogen balls that touch the table",
+   "unit": "balls",
+   "tolerance": 0,
+   "booklet_regex": "(?i)Methane stands on (\\d) hydrogen balls",
+   "page": 2
+  },
+  {
+   "id": "pieces",
+   "what": "printed pieces",
+   "unit": "pieces",
+   "tolerance": 0,
+   "booklet_regex": "(?i)print these (\\d+) pieces",
+   "page": 1
+  },
+  {
+   "id": "ball_smallest_mm",
+   "what": "width of the smallest ball",
+   "unit": "mm",
+   "tolerance": 0,
+   "booklet_regex": "(?i)ball is at least (\\d+) mm across",
+   "page": 3
+  },
+  {
+   "id": "peg_long_mm",
+   "what": "length of a peg and of a link",
+   "unit": "mm",
+   "tolerance": 0,
+   "booklet_regex": "(?i)link is (\\d+) mm long",
+   "page": 3
+  },
+  {
+   "id": "million_times_bigger_at_least",
+   "what": "model against real molecule, bond for bond: water 491, carbon dioxide 422, methane 442 million times",
+   "unit": "million times",
+   "tolerance": 0,
+   "booklet_regex": "(?i)more than (\\d+) million times closer",
+   "page": 6
+  }
+ ],
+ "failure_rows": [
+  {
+   "symptom": "A ball falls off its peg or link.",
+   "recovery": "The peg or link is a little loose. Push it in until it stops. Still loose? The grown-up wraps one turn of sticky tape round that end.",
+   "fix_regex": "(?i)A[\\s*]+ball[\\s*]+falls[\\s*]+off[\\s*]+its[\\s*]+peg[\\s*]+or[\\s*]+link[\\s\\S]{0,60}The[\\s*]+peg[\\s*]+or[\\s*]+link[\\s*]+is[\\s*]+a[\\s*]+little[\\s*]+loose"
+  },
+  {
+   "symptom": "A peg will not go in.",
+   "recovery": "Turn it a quarter turn, or look for a thin plastic thread in the hole. Then stand the ball on the table. The grown-up pushes the peg straight down.",
+   "fix_regex": "(?i)A[\\s*]+peg[\\s*]+will[\\s*]+not[\\s*]+go[\\s*]+in[\\s\\S]{0,60}Turn[\\s*]+it[\\s*]+a[\\s*]+quarter[\\s*]+turn,[\\s*]+or[\\s*]+look[\\s*]+for[\\s*]+a[\\s*]+thin[\\s*]+plastic[\\s*]+thread[\\s*]+in[\\s*]+the[\\s*]+hole"
+  },
+  {
+   "symptom": "A link will not go in.",
+   "recovery": "A link fits only the flat slots, a peg only the square holes. Turn the link until its flat side lines up with the slot.",
+   "fix_regex": "(?i)A[\\s*]+link[\\s*]+will[\\s*]+not[\\s*]+go[\\s*]+in[\\s\\S]{0,60}A[\\s*]+link[\\s*]+fits[\\s*]+only[\\s*]+the[\\s*]+flat[\\s*]+slots,[\\s*]+a[\\s*]+peg[\\s*]+only[\\s*]+the[\\s*]+square[\\s*]+holes"
+  },
+  {
+   "symptom": "Two balls will not come apart.",
+   "recovery": "Pull straight, never sideways. The grown-up holds one ball in each hand and pulls.",
+   "fix_regex": "(?i)Two[\\s*]+balls[\\s*]+will[\\s*]+not[\\s*]+come[\\s*]+apart[\\s\\S]{0,60}Pull[\\s*]+straight,[\\s*]+never[\\s*]+sideways"
+  },
+  {
+   "symptom": "The molecule rocks on the table.",
+   "recovery": "A letter is not looking up. Pull that ball off, turn it and push it on again.",
+   "fix_regex": "(?i)The[\\s*]+molecule[\\s*]+rocks[\\s*]+on[\\s*]+the[\\s*]+table[\\s\\S]{0,60}A[\\s*]+letter[\\s*]+is[\\s*]+not[\\s*]+looking[\\s*]+up"
+  },
+  {
+   "symptom": "The other H is under the paper.",
+   "recovery": "Move the paper: its corner on the middle of the O, its edge over the middle of one H. Push both pegs in until they stop.",
+   "fix_regex": "(?i)The[\\s*]+other[\\s*]+H[\\s*]+is[\\s*]+under[\\s*]+the[\\s*]+paper[\\s\\S]{0,60}Move[\\s*]+the[\\s*]+paper:[\\s*]+its[\\s*]+corner[\\s*]+on[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+O,[\\s*]+its[\\s*]+edge[\\s*]+over[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+one[\\s*]+H"
+  },
+  {
+   "symptom": "The three letters of carbon dioxide are not in line.",
+   "recovery": "Push both links in until they stop. Lay the edge over the middle of the first O and the middle of the C again.",
+   "fix_regex": "(?i)The[\\s*]+three[\\s*]+letters[\\s*]+of[\\s*]+carbon[\\s*]+dioxide[\\s*]+are[\\s*]+not[\\s*]+in[\\s*]+line[\\s\\S]{0,60}Push[\\s*]+both[\\s*]+links[\\s*]+in[\\s*]+until[\\s*]+they[\\s*]+stop"
+  },
+  {
+   "symptom": "A peg snaps.",
+   "recovery": "Stop. The grown-up puts the broken bits in the bin and prints a new peg before the next session.",
+   "fix_regex": "(?i)A[\\s*]+peg[\\s*]+snaps[\\s\\S]{0,60}The[\\s*]+grown-up[\\s*]+puts[\\s*]+the[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+and[\\s*]+prints[\\s*]+a[\\s*]+new[\\s*]+peg[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session"
+  }
+ ],
+ "required_lines": [
+  {
+   "id": "needed_row",
+   "page": 1,
+   "text": "Needed: 1 sheet of paper, A4 or Letter, with square corners.",
+   "regex": "(?i)Needed:[\\s*]+1[\\s*]+sheet[\\s*]+of[\\s*]+paper,[\\s*]+A4[\\s*]+or[\\s*]+Letter,[\\s*]+with[\\s*]+square[\\s*]+corners\\.",
+   "why": "B"
+  },
+  {
+   "id": "nice_row",
+   "page": 1,
+   "text": "Nice to have: a pencil to draw the shapes; sticky tape, in case a peg is loose; a cardboard box with a lid for the pieces.",
+   "regex": "(?i)Nice[\\s*]+to[\\s*]+have:[\\s*]+a[\\s*]+pencil[\\s*]+to[\\s*]+draw[\\s*]+the[\\s*]+shapes;[\\s*]+sticky[\\s*]+tape,[\\s*]+in[\\s*]+case[\\s*]+a[\\s*]+peg[\\s*]+is[\\s*]+loose;[\\s*]+a[\\s*]+cardboard[\\s*]+box[\\s*]+with[\\s*]+a[\\s*]+lid[\\s*]+for[\\s*]+the[\\s*]+pieces\\.",
+   "why": "B"
+  },
+  {
+   "id": "all_parts",
+   "page": 1,
+   "text": "No part from another station is needed: print these 15 pieces.",
+   "regex": "(?i)No[\\s*]+part[\\s*]+from[\\s*]+another[\\s*]+station[\\s*]+is[\\s*]+needed:[\\s*]+print[\\s*]+these[\\s*]+15[\\s*]+pieces\\.",
+   "why": "P"
+  },
+  {
+   "id": "no_chemicals",
+   "page": 1,
+   "text": "This card uses no chemicals: only paper and the printed pieces.",
+   "regex": "(?i)This[\\s*]+card[\\s*]+uses[\\s*]+no[\\s*]+chemicals:[\\s*]+only[\\s*]+paper[\\s*]+and[\\s*]+the[\\s*]+printed[\\s*]+pieces\\.",
+   "why": "F4"
+  },
+  {
+   "id": "printer_adult",
+   "page": 2,
+   "text": "Printing is a grown-up job. Print in a ventilated room; children stay away from the running printer.",
+   "regex": "(?i)Printing[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Print[\\s*]+in[\\s*]+a[\\s*]+ventilated[\\s*]+room;[\\s*]+children[\\s*]+stay[\\s*]+away[\\s*]+from[\\s*]+the[\\s*]+running[\\s*]+printer\\.",
+   "why": "F9"
+  },
+  {
+   "id": "print_files",
+   "page": 2,
+   "text": "Files: the download CH-plus-4-print, folder bed_220mm (one plate) or, for a 180 mm bed, bed_180mm (one plate).",
+   "regex": "(?i)Files:[\\s*]+the[\\s*]+download[\\s*]+CH-plus-4-print,[\\s*]+folder[\\s*]+bed_220mm[\\s*]+\\(one[\\s*]+plate\\)[\\s*]+or,[\\s*]+for[\\s*]+a[\\s*]+180[\\s*]+mm[\\s*]+bed,[\\s*]+bed_180mm[\\s*]+\\(one[\\s*]+plate\\)\\.",
+   "why": "A"
+  },
+  {
+   "id": "print_settings",
+   "page": 2,
+   "text": "Ordinary PLA, your slicer's standard 0.20 mm profile, no supports, no brim. Leave every piece as it lies on the plate: 9 balls, 4 pegs and 2 links.",
+   "regex": "(?i)Ordinary[\\s*]+PLA,[\\s*]+your[\\s*]+slicer's[\\s*]+standard[\\s*]+0\\.20[\\s*]+mm[\\s*]+profile,[\\s*]+no[\\s*]+supports,[\\s*]+no[\\s*]+brim\\.[\\s*]+Leave[\\s*]+every[\\s*]+piece[\\s*]+as[\\s*]+it[\\s*]+lies[\\s*]+on[\\s*]+the[\\s*]+plate:[\\s*]+9[\\s*]+balls,[\\s*]+4[\\s*]+pegs[\\s*]+and[\\s*]+2[\\s*]+links\\.",
+   "why": "A, K"
+  },
+  {
+   "id": "clear_prints",
+   "page": 2,
+   "text": "Clear the prints: pull off thin plastic threads (strings) and any sharp first-layer lip by hand, also in the holes and in the slits of the pegs. Put them in the bin straight away.",
+   "regex": "(?i)Clear[\\s*]+the[\\s*]+prints:[\\s*]+pull[\\s*]+off[\\s*]+thin[\\s*]+plastic[\\s*]+threads[\\s*]+\\(strings\\)[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip[\\s*]+by[\\s*]+hand,[\\s*]+also[\\s*]+in[\\s*]+the[\\s*]+holes[\\s*]+and[\\s*]+in[\\s*]+the[\\s*]+slits[\\s*]+of[\\s*]+the[\\s*]+pegs\\.[\\s*]+Put[\\s*]+them[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "test_fit",
+   "page": 2,
+   "text": "Test fit, right after printing: stand a hydrogen ball on the table, hole up. Turn a peg until it slips into the square hole, then push it down until it stops. Only the last bit of the slit still shows. Lift the peg: the ball stays on. Do this with all 4 hydrogen balls. Then push a link into both slot oxygens.",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing:[\\s*]+stand[\\s*]+a[\\s*]+hydrogen[\\s*]+ball[\\s*]+on[\\s*]+the[\\s*]+table,[\\s*]+hole[\\s*]+up\\.[\\s*]+Turn[\\s*]+a[\\s*]+peg[\\s*]+until[\\s*]+it[\\s*]+slips[\\s*]+into[\\s*]+the[\\s*]+square[\\s*]+hole,[\\s*]+then[\\s*]+push[\\s*]+it[\\s*]+down[\\s*]+until[\\s*]+it[\\s*]+stops\\.[\\s*]+Only[\\s*]+the[\\s*]+last[\\s*]+bit[\\s*]+of[\\s*]+the[\\s*]+slit[\\s*]+still[\\s*]+shows\\.[\\s*]+Lift[\\s*]+the[\\s*]+peg:[\\s*]+the[\\s*]+ball[\\s*]+stays[\\s*]+on\\.[\\s*]+Do[\\s*]+this[\\s*]+with[\\s*]+all[\\s*]+4[\\s*]+hydrogen[\\s*]+balls\\.[\\s*]+Then[\\s*]+push[\\s*]+a[\\s*]+link[\\s*]+into[\\s*]+both[\\s*]+slot[\\s*]+oxygens\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "test_build",
+   "page": 2,
+   "text": "The day before, build all three molecules once and take them apart again. Pull straight, never sideways.",
+   "regex": "(?i)The[\\s*]+day[\\s*]+before,[\\s*]+build[\\s*]+all[\\s*]+three[\\s*]+molecules[\\s*]+once[\\s*]+and[\\s*]+take[\\s*]+them[\\s*]+apart[\\s*]+again\\.[\\s*]+Pull[\\s*]+straight,[\\s*]+never[\\s*]+sideways\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "fit_loose",
+   "page": 2,
+   "text": "A ball falls off its peg or link? Wrap one turn of sticky tape round that end and push it in again. Try this the day before: nobody has tried it yet.",
+   "regex": "(?i)A[\\s*]+ball[\\s*]+falls[\\s*]+off[\\s*]+its[\\s*]+peg[\\s*]+or[\\s*]+link\\?[\\s*]+Wrap[\\s*]+one[\\s*]+turn[\\s*]+of[\\s*]+sticky[\\s*]+tape[\\s*]+round[\\s*]+that[\\s*]+end[\\s*]+and[\\s*]+push[\\s*]+it[\\s*]+in[\\s*]+again\\.[\\s*]+Try[\\s*]+this[\\s*]+the[\\s*]+day[\\s*]+before:[\\s*]+nobody[\\s*]+has[\\s*]+tried[\\s*]+it[\\s*]+yet\\.",
+   "why": "K: untested fallback"
+  },
+  {
+   "id": "fit_tight",
+   "page": 2,
+   "text": "A peg or link will not go in? Take plastic threads out of the hole, stand the ball on the table and push the peg or link straight down yourself. It still will not go in? Print that peg or link again.",
+   "regex": "(?i)A[\\s*]+peg[\\s*]+or[\\s*]+link[\\s*]+will[\\s*]+not[\\s*]+go[\\s*]+in\\?[\\s*]+Take[\\s*]+plastic[\\s*]+threads[\\s*]+out[\\s*]+of[\\s*]+the[\\s*]+hole,[\\s*]+stand[\\s*]+the[\\s*]+ball[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+and[\\s*]+push[\\s*]+the[\\s*]+peg[\\s*]+or[\\s*]+link[\\s*]+straight[\\s*]+down[\\s*]+yourself\\.[\\s*]+It[\\s*]+still[\\s*]+will[\\s*]+not[\\s*]+go[\\s*]+in\\?[\\s*]+Print[\\s*]+that[\\s*]+peg[\\s*]+or[\\s*]+link[\\s*]+again\\.",
+   "why": "K"
+  },
+  {
+   "id": "reprint_before_next",
+   "page": 2,
+   "text": "A new part is printed before the next session, never during it.",
+   "regex": "(?i)A[\\s*]+new[\\s*]+part[\\s*]+is[\\s*]+printed[\\s*]+before[\\s*]+the[\\s*]+next[\\s*]+session,[\\s*]+never[\\s*]+during[\\s*]+it\\.",
+   "why": "LESSONS 54"
+  },
+  {
+   "id": "what_to_expect",
+   "page": 2,
+   "text": "What to expect (model estimate): water is bent. With the corner of the paper on the O and its edge over one H, the other H lies outside, by about 1 cm. In carbon dioxide all three letters lie along one straight edge. Methane stands on 3 hydrogen balls, whichever way up you put it.",
+   "regex": "(?i)What[\\s*]+to[\\s*]+expect[\\s*]+\\(model[\\s*]+estimate\\):[\\s*]+water[\\s*]+is[\\s*]+bent\\.[\\s*]+With[\\s*]+the[\\s*]+corner[\\s*]+of[\\s*]+the[\\s*]+paper[\\s*]+on[\\s*]+the[\\s*]+O[\\s*]+and[\\s*]+its[\\s*]+edge[\\s*]+over[\\s*]+one[\\s*]+H,[\\s*]+the[\\s*]+other[\\s*]+H[\\s*]+lies[\\s*]+outside,[\\s*]+by[\\s*]+about[\\s*]+1[\\s*]+cm\\.[\\s*]+In[\\s*]+carbon[\\s*]+dioxide[\\s*]+all[\\s*]+three[\\s*]+letters[\\s*]+lie[\\s*]+along[\\s*]+one[\\s*]+straight[\\s*]+edge\\.[\\s*]+Methane[\\s*]+stands[\\s*]+on[\\s*]+3[\\s*]+hydrogen[\\s*]+balls,[\\s*]+whichever[\\s*]+way[\\s*]+up[\\s*]+you[\\s*]+put[\\s*]+it\\.",
+   "why": "K, N"
+  },
+  {
+   "id": "expect_homes",
+   "page": 2,
+   "text": "In our computer model the pegs hold and the shapes show in about 97 of 100 homes.",
+   "regex": "(?i)In[\\s*]+our[\\s*]+computer[\\s*]+model[\\s*]+the[\\s*]+pegs[\\s*]+hold[\\s*]+and[\\s*]+the[\\s*]+shapes[\\s*]+show[\\s*]+in[\\s*]+about[\\s*]+97[\\s*]+of[\\s*]+100[\\s*]+homes\\.",
+   "why": "K"
+  },
+  {
+   "id": "set_up",
+   "page": 3,
+   "text": "Set-up: clear a steady table and lay the sheet of paper on it. Keep the printed pieces in their box until the child has guessed: the holes give the answer away.",
+   "regex": "(?i)Set-up:[\\s*]+clear[\\s*]+a[\\s*]+steady[\\s*]+table[\\s*]+and[\\s*]+lay[\\s*]+the[\\s*]+sheet[\\s*]+of[\\s*]+paper[\\s*]+on[\\s*]+it\\.[\\s*]+Keep[\\s*]+the[\\s*]+printed[\\s*]+pieces[\\s*]+in[\\s*]+their[\\s*]+box[\\s*]+until[\\s*]+the[\\s*]+child[\\s*]+has[\\s*]+guessed:[\\s*]+the[\\s*]+holes[\\s*]+give[\\s*]+the[\\s*]+answer[\\s*]+away\\.",
+   "why": "N, G"
+  },
+  {
+   "id": "supervision",
+   "page": 3,
+   "text": "Stay with the child for the whole session.",
+   "regex": "(?i)Stay[\\s*]+with[\\s*]+the[\\s*]+child[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F17"
+  },
+  {
+   "id": "who_does_what",
+   "page": 3,
+   "text": "You do: print, check, test the fit, push or pull where a peg is stiff, count the pieces. The child does: guesses, builds, looks with the paper and explains.",
+   "regex": "(?i)You[\\s*]+do:[\\s*]+print,[\\s*]+check,[\\s*]+test[\\s*]+the[\\s*]+fit,[\\s*]+push[\\s*]+or[\\s*]+pull[\\s*]+where[\\s*]+a[\\s*]+peg[\\s*]+is[\\s*]+stiff,[\\s*]+count[\\s*]+the[\\s*]+pieces\\.[\\s*]+The[\\s*]+child[\\s*]+does:[\\s*]+guesses,[\\s*]+builds,[\\s*]+looks[\\s*]+with[\\s*]+the[\\s*]+paper[\\s*]+and[\\s*]+explains\\.",
+   "why": "F17"
+  },
+  {
+   "id": "stiff",
+   "page": 3,
+   "text": "A stiff peg is a grown-up job. Push straight down on the table. Keep fingers out from between two balls.",
+   "regex": "(?i)A[\\s*]+stiff[\\s*]+peg[\\s*]+is[\\s*]+a[\\s*]+grown-up[\\s*]+job\\.[\\s*]+Push[\\s*]+straight[\\s*]+down[\\s*]+on[\\s*]+the[\\s*]+table\\.[\\s*]+Keep[\\s*]+fingers[\\s*]+out[\\s*]+from[\\s*]+between[\\s*]+two[\\s*]+balls\\.",
+   "why": "F: pinch"
+  },
+  {
+   "id": "part_size",
+   "page": 3,
+   "text": "Every ball is at least 32 mm across at its widest, and every peg and link is 36 mm long. Do not add beads, beans, marbles or other small things: a child can choke on them.",
+   "regex": "(?i)Every[\\s*]+ball[\\s*]+is[\\s*]+at[\\s*]+least[\\s*]+32[\\s*]+mm[\\s*]+across[\\s*]+at[\\s*]+its[\\s*]+widest,[\\s*]+and[\\s*]+every[\\s*]+peg[\\s*]+and[\\s*]+link[\\s*]+is[\\s*]+36[\\s*]+mm[\\s*]+long\\.[\\s*]+Do[\\s*]+not[\\s*]+add[\\s*]+beads,[\\s*]+beans,[\\s*]+marbles[\\s*]+or[\\s*]+other[\\s*]+small[\\s*]+things:[\\s*]+a[\\s*]+child[\\s*]+can[\\s*]+choke[\\s*]+on[\\s*]+them\\.",
+   "why": "F13"
+  },
+  {
+   "id": "no_mouth",
+   "page": 3,
+   "text": "No piece goes in the mouth, and nobody throws the balls. Pick up a ball from the floor at once: somebody could slip on it.",
+   "regex": "(?i)No[\\s*]+piece[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+mouth,[\\s*]+and[\\s*]+nobody[\\s*]+throws[\\s*]+the[\\s*]+balls\\.[\\s*]+Pick[\\s*]+up[\\s*]+a[\\s*]+ball[\\s*]+from[\\s*]+the[\\s*]+floor[\\s*]+at[\\s*]+once:[\\s*]+somebody[\\s*]+could[\\s*]+slip[\\s*]+on[\\s*]+it\\.",
+   "why": "F18, F15"
+  },
+  {
+   "id": "inspect",
+   "page": 3,
+   "text": "Before every session, look over all 9 balls, 4 pegs and 2 links for cracks. Look above all at the two halves at each end of a peg and at the bars of the links.",
+   "regex": "(?i)Before[\\s*]+every[\\s*]+session,[\\s*]+look[\\s*]+over[\\s*]+all[\\s*]+9[\\s*]+balls,[\\s*]+4[\\s*]+pegs[\\s*]+and[\\s*]+2[\\s*]+links[\\s*]+for[\\s*]+cracks\\.[\\s*]+Look[\\s*]+above[\\s*]+all[\\s*]+at[\\s*]+the[\\s*]+two[\\s*]+halves[\\s*]+at[\\s*]+each[\\s*]+end[\\s*]+of[\\s*]+a[\\s*]+peg[\\s*]+and[\\s*]+at[\\s*]+the[\\s*]+bars[\\s*]+of[\\s*]+the[\\s*]+links\\.",
+   "why": "F13"
+  },
+  {
+   "id": "bin_broken",
+   "page": 3,
+   "text": "Put a broken bit in the bin straight away.",
+   "regex": "(?i)Put[\\s*]+a[\\s*]+broken[\\s*]+bit[\\s*]+in[\\s*]+the[\\s*]+bin[\\s*]+straight[\\s*]+away\\.",
+   "why": "F13"
+  },
+  {
+   "id": "stop_condition",
+   "page": 3,
+   "text": "Stop if a peg, a link or a ball cracks, or if a bit snaps off or stays stuck in a hole: take the piece away and put all broken bits in the bin.",
+   "regex": "(?i)Stop[\\s*]+if[\\s*]+a[\\s*]+peg,[\\s*]+a[\\s*]+link[\\s*]+or[\\s*]+a[\\s*]+ball[\\s*]+cracks,[\\s*]+or[\\s*]+if[\\s*]+a[\\s*]+bit[\\s*]+snaps[\\s*]+off[\\s*]+or[\\s*]+stays[\\s*]+stuck[\\s*]+in[\\s*]+a[\\s*]+hole:[\\s*]+take[\\s*]+the[\\s*]+piece[\\s*]+away[\\s*]+and[\\s*]+put[\\s*]+all[\\s*]+broken[\\s*]+bits[\\s*]+in[\\s*]+the[\\s*]+bin\\.",
+   "why": "F17"
+  },
+  {
+   "id": "under_3",
+   "page": 3,
+   "text": "Children under 3 in the house: keep the balls, the pegs, the links and any broken bits out of reach, during and after the session. A snapped end of a peg is small enough to choke on. For them, a whole ball, peg or link can be a choking hazard too.",
+   "regex": "(?i)Children[\\s*]+under[\\s*]+3[\\s*]+in[\\s*]+the[\\s*]+house:[\\s*]+keep[\\s*]+the[\\s*]+balls,[\\s*]+the[\\s*]+pegs,[\\s*]+the[\\s*]+links[\\s*]+and[\\s*]+any[\\s*]+broken[\\s*]+bits[\\s*]+out[\\s*]+of[\\s*]+reach,[\\s*]+during[\\s*]+and[\\s*]+after[\\s*]+the[\\s*]+session\\.[\\s*]+A[\\s*]+snapped[\\s*]+end[\\s*]+of[\\s*]+a[\\s*]+peg[\\s*]+is[\\s*]+small[\\s*]+enough[\\s*]+to[\\s*]+choke[\\s*]+on\\.[\\s*]+For[\\s*]+them,[\\s*]+a[\\s*]+whole[\\s*]+ball,[\\s*]+peg[\\s*]+or[\\s*]+link[\\s*]+can[\\s*]+be[\\s*]+a[\\s*]+choking[\\s*]+hazard[\\s*]+too\\.",
+   "why": "F13"
+  },
+  {
+   "id": "clean_up",
+   "page": 3,
+   "text": "Clean-up: pull the molecules apart, count 15 pieces back into the box and close it. Look under the table for lost ones.",
+   "regex": "(?i)Clean-up:[\\s*]+pull[\\s*]+the[\\s*]+molecules[\\s*]+apart,[\\s*]+count[\\s*]+15[\\s*]+pieces[\\s*]+back[\\s*]+into[\\s*]+the[\\s*]+box[\\s*]+and[\\s*]+close[\\s*]+it\\.[\\s*]+Look[\\s*]+under[\\s*]+the[\\s*]+table[\\s*]+for[\\s*]+lost[\\s*]+ones\\.",
+   "why": "F17"
+  },
+  {
+   "id": "storage",
+   "page": 3,
+   "text": "Keep the closed box out of reach of children under 3. The paper can be used again.",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+closed[\\s*]+box[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.[\\s*]+The[\\s*]+paper[\\s*]+can[\\s*]+be[\\s*]+used[\\s*]+again\\.",
+   "why": "F13"
+  },
+  {
+   "id": "ask_dont_tell",
+   "page": 3,
+   "text": "Ask, don't tell: \"What is different about the holes in these two balls?\" Let the child guess and find out first.",
+   "regex": "(?i)Ask,[\\s*]+don't[\\s*]+tell:[\\s*]+\"What[\\s*]+is[\\s*]+different[\\s*]+about[\\s*]+the[\\s*]+holes[\\s*]+in[\\s*]+these[\\s*]+two[\\s*]+balls\\?\"[\\s*]+Let[\\s*]+the[\\s*]+child[\\s*]+guess[\\s*]+and[\\s*]+find[\\s*]+out[\\s*]+first\\.",
+   "why": "N"
+  },
+  {
+   "id": "supervision_step",
+   "page": 4,
+   "text": "A grown-up stays for the whole session.",
+   "regex": "(?i)A[\\s*]+grown-up[\\s*]+stays[\\s*]+for[\\s*]+the[\\s*]+whole[\\s*]+session\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "no_mouth_step",
+   "page": 4,
+   "text": "No piece goes in the mouth, and nobody throws the balls.",
+   "regex": "(?i)No[\\s*]+piece[\\s*]+goes[\\s*]+in[\\s*]+the[\\s*]+mouth,[\\s*]+and[\\s*]+nobody[\\s*]+throws[\\s*]+the[\\s*]+balls\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "guess_first",
+   "page": 4,
+   "text": "Guess first! Keep the box closed.",
+   "regex": "(?i)Guess[\\s*]+first![\\s*]+Keep[\\s*]+the[\\s*]+box[\\s*]+closed\\.",
+   "why": "G"
+  },
+  {
+   "id": "push_step",
+   "page": 4,
+   "text": "Turn the peg until it slips in. Then push straight down until it stops. Keep fingers out from between two balls.",
+   "regex": "(?i)Turn[\\s*]+the[\\s*]+peg[\\s*]+until[\\s*]+it[\\s*]+slips[\\s*]+in\\.[\\s*]+Then[\\s*]+push[\\s*]+straight[\\s*]+down[\\s*]+until[\\s*]+it[\\s*]+stops\\.[\\s*]+Keep[\\s*]+fingers[\\s*]+out[\\s*]+from[\\s*]+between[\\s*]+two[\\s*]+balls\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "push_tricky",
+   "page": 4,
+   "text": "Tricky? The grown-up pushes. Turn every ball so that its letter faces you.",
+   "regex": "(?i)Tricky\\?[\\s*]+The[\\s*]+grown-up[\\s*]+pushes\\.[\\s*]+Turn[\\s*]+every[\\s*]+ball[\\s*]+so[\\s*]+that[\\s*]+its[\\s*]+letter[\\s*]+faces[\\s*]+you\\.",
+   "why": "R"
+  },
+  {
+   "id": "letters_up",
+   "page": 4,
+   "text": "Lay it on the table with every letter up. A letter looks sideways? Pull that ball off, turn it and push it on again.",
+   "regex": "(?i)Lay[\\s*]+it[\\s*]+on[\\s*]+the[\\s*]+table[\\s*]+with[\\s*]+every[\\s*]+letter[\\s*]+up\\.[\\s*]+A[\\s*]+letter[\\s*]+looks[\\s*]+sideways\\?[\\s*]+Pull[\\s*]+that[\\s*]+ball[\\s*]+off,[\\s*]+turn[\\s*]+it[\\s*]+and[\\s*]+push[\\s*]+it[\\s*]+on[\\s*]+again\\.",
+   "why": "K"
+  },
+  {
+   "id": "corner_rule",
+   "page": 4,
+   "text": "Lay the paper on top. Its corner sits on the middle of the O. One edge runs over the middle of one H. Hold the paper still. Where is the other H?",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+paper[\\s*]+on[\\s*]+top\\.[\\s*]+Its[\\s*]+corner[\\s*]+sits[\\s*]+on[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+O\\.[\\s*]+One[\\s*]+edge[\\s*]+runs[\\s*]+over[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+one[\\s*]+H\\.[\\s*]+Hold[\\s*]+the[\\s*]+paper[\\s*]+still\\.[\\s*]+Where[\\s*]+is[\\s*]+the[\\s*]+other[\\s*]+H\\?",
+   "why": "K: how to look"
+  },
+  {
+   "id": "link_step",
+   "page": 5,
+   "text": "Push straight down until it stops. Keep fingers out from between two balls.",
+   "regex": "(?i)Push[\\s*]+straight[\\s*]+down[\\s*]+until[\\s*]+it[\\s*]+stops\\.[\\s*]+Keep[\\s*]+fingers[\\s*]+out[\\s*]+from[\\s*]+between[\\s*]+two[\\s*]+balls\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "edge_rule",
+   "page": 5,
+   "text": "Lay the long edge of the paper over the middle of one O and the middle of the C. Hold the paper still. Where is the other O?",
+   "regex": "(?i)Lay[\\s*]+the[\\s*]+long[\\s*]+edge[\\s*]+of[\\s*]+the[\\s*]+paper[\\s*]+over[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+one[\\s*]+O[\\s*]+and[\\s*]+the[\\s*]+middle[\\s*]+of[\\s*]+the[\\s*]+C\\.[\\s*]+Hold[\\s*]+the[\\s*]+paper[\\s*]+still\\.[\\s*]+Where[\\s*]+is[\\s*]+the[\\s*]+other[\\s*]+O\\?",
+   "why": "K: how to look"
+  },
+  {
+   "id": "pull_step",
+   "page": 5,
+   "text": "Take the water apart. Hold two balls and pull straight, never sideways. Stiff? The grown-up pulls.",
+   "regex": "(?i)Take[\\s*]+the[\\s*]+water[\\s*]+apart\\.[\\s*]+Hold[\\s*]+two[\\s*]+balls[\\s*]+and[\\s*]+pull[\\s*]+straight,[\\s*]+never[\\s*]+sideways\\.[\\s*]+Stiff\\?[\\s*]+The[\\s*]+grown-up[\\s*]+pulls\\.",
+   "why": "F, K"
+  },
+  {
+   "id": "stand_rule",
+   "page": 5,
+   "text": "Stand it on the table. Count the hydrogen balls that touch the table. Turn it over and count again.",
+   "regex": "(?i)Stand[\\s*]+it[\\s*]+on[\\s*]+the[\\s*]+table\\.[\\s*]+Count[\\s*]+the[\\s*]+hydrogen[\\s*]+balls[\\s*]+that[\\s*]+touch[\\s*]+the[\\s*]+table\\.[\\s*]+Turn[\\s*]+it[\\s*]+over[\\s*]+and[\\s*]+count[\\s*]+again\\.",
+   "why": "K"
+  },
+  {
+   "id": "floor_step",
+   "page": 5,
+   "text": "Pick up a ball from the floor at once: somebody could slip on it.",
+   "regex": "(?i)Pick[\\s*]+up[\\s*]+a[\\s*]+ball[\\s*]+from[\\s*]+the[\\s*]+floor[\\s*]+at[\\s*]+once:[\\s*]+somebody[\\s*]+could[\\s*]+slip[\\s*]+on[\\s*]+it\\.",
+   "why": "F: repeated at the step"
+  },
+  {
+   "id": "tidy",
+   "page": 5,
+   "text": "Finished? Count 15 pieces back into the box. The grown-up closes it and keeps it out of reach of children under 3.",
+   "regex": "(?i)Finished\\?[\\s*]+Count[\\s*]+15[\\s*]+pieces[\\s*]+back[\\s*]+into[\\s*]+the[\\s*]+box\\.[\\s*]+The[\\s*]+grown-up[\\s*]+closes[\\s*]+it[\\s*]+and[\\s*]+keeps[\\s*]+it[\\s*]+out[\\s*]+of[\\s*]+reach[\\s*]+of[\\s*]+children[\\s*]+under[\\s*]+3\\.",
+   "why": "F13"
+  },
+  {
+   "id": "if_it_doesnt_work",
+   "page": 6,
+   "text": "If it doesn't work",
+   "regex": "(?i)If[\\s*]+it[\\s*]+doesn't[\\s*]+work",
+   "why": "K"
+  },
+  {
+   "id": "model_honest",
+   "page": 6,
+   "text": "The holes point where scientists have measured the bonds in real molecules. The model copies the shape. It does not prove it.",
+   "regex": "(?i)The[\\s*]+holes[\\s*]+point[\\s*]+where[\\s*]+scientists[\\s*]+have[\\s*]+measured[\\s*]+the[\\s*]+bonds[\\s*]+in[\\s*]+real[\\s*]+molecules\\.[\\s*]+The[\\s*]+model[\\s*]+copies[\\s*]+the[\\s*]+shape\\.[\\s*]+It[\\s*]+does[\\s*]+not[\\s*]+prove[\\s*]+it\\.",
+   "why": "M"
+  },
+  {
+   "id": "model_limits",
+   "page": 6,
+   "text": "Real atoms are not coloured balls on pegs. In a real molecule, their middles are more than 400 million times closer than in your model.",
+   "regex": "(?i)Real[\\s*]+atoms[\\s*]+are[\\s*]+not[\\s*]+coloured[\\s*]+balls[\\s*]+on[\\s*]+pegs\\.[\\s*]+In[\\s*]+a[\\s*]+real[\\s*]+molecule,[\\s*]+their[\\s*]+middles[\\s*]+are[\\s*]+more[\\s*]+than[\\s*]+400[\\s*]+million[\\s*]+times[\\s*]+closer[\\s*]+than[\\s*]+in[\\s*]+your[\\s*]+model\\.",
+   "why": "M"
+  },
+  {
+   "id": "water_other_half",
+   "page": 6,
+   "text": "The C in carbon dioxide has no such pairs. Its two double bonds point opposite ways: straight.",
+   "regex": "(?i)The[\\s*]+C[\\s*]+in[\\s*]+carbon[\\s*]+dioxide[\\s*]+has[\\s*]+no[\\s*]+such[\\s*]+pairs\\.[\\s*]+Its[\\s*]+two[\\s*]+double[\\s*]+bonds[\\s*]+point[\\s*]+opposite[\\s*]+ways:[\\s*]+straight\\.",
+   "why": "M"
+  }
+ ],
+ "choice_sets": [
+  [
+   "illustrations/guess-a.svg",
+   "illustrations/guess-b.svg",
+   "illustrations/guess-c.svg"
+  ]
+ ],
+ "glossary": {
+  "ball": [
+   "sphere",
+   "bead"
+  ],
+  "peg": [
+   "pin"
+  ],
+  "link": [
+   "double peg",
+   "connector"
+  ],
+  "slot": [
+   "groove"
+  ],
+  "piece": [
+   "component"
+  ]
+ },
+ "adult_prep": [
+  {
+   "id": "clear_prints",
+   "when": "right after printing",
+   "regex": "(?i)pull[\\s*]+off[\\s*]+thin[\\s*]+plastic[\\s*]+threads[\\s*]+\\(strings\\)[\\s*]+and[\\s*]+any[\\s*]+sharp[\\s*]+first-layer[\\s*]+lip"
+  },
+  {
+   "id": "test_fit",
+   "when": "right after printing",
+   "regex": "(?i)Test[\\s*]+fit,[\\s*]+right[\\s*]+after[\\s*]+printing"
+  },
+  {
+   "id": "test_build",
+   "when": "the day before",
+   "regex": "(?i)build[\\s*]+all[\\s*]+three[\\s*]+molecules[\\s*]+once"
+  },
+  {
+   "id": "fit_loose",
+   "when": "the day before",
+   "regex": "(?i)Wrap[\\s*]+one[\\s*]+turn[\\s*]+of[\\s*]+sticky[\\s*]+tape[\\s*]+round[\\s*]+that[\\s*]+end"
+  },
+  {
+   "id": "box_closed",
+   "when": "the day itself, before the child joins",
+   "regex": "(?i)Keep[\\s*]+the[\\s*]+printed[\\s*]+pieces[\\s*]+in[\\s*]+their[\\s*]+box[\\s*]+until[\\s*]+the[\\s*]+child[\\s*]+has[\\s*]+guessed"
+  },
+  {
+   "id": "clean_up",
+   "when": "clean-up",
+   "regex": "(?i)count[\\s*]+15[\\s*]+pieces[\\s*]+back[\\s*]+into[\\s*]+the[\\s*]+box"
+  }
+ ],
+ "science_statements": [
+  {
+   "id": "apart",
+   "text": "The bonds round a middle atom point as far apart as they can.",
+   "true_for": [
+    "carbon dioxide: opposite ways",
+    "methane: to the corners of a pyramid"
+   ],
+   "false_for": [
+    "water, unless the oxygen's two other pairs of electrons are counted too"
+   ]
+  },
+  {
+   "id": "water_why",
+   "text": "The oxygen in water has two more pairs of electrons that make no bond. They need room too, and push the two bonds closer together.",
+   "true_for": [
+    "water"
+   ],
+   "false_for": [
+    "carbon dioxide",
+    "methane: the carbon has no such pairs"
+   ]
+  },
+  {
+   "id": "double",
+   "text": "In carbon dioxide each oxygen holds on with a double bond. That is why the link has two bars.",
+   "true_for": [
+    "carbon dioxide"
+   ],
+   "false_for": [
+    "water",
+    "methane"
+   ]
+  },
+  {
+   "id": "angles",
+   "text": "The angle is about 104 and a half degrees in water, 180 degrees in carbon dioxide and about 109 and a half degrees in methane.",
+   "true_for": [
+    "all three"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "where",
+   "text": "Carbon dioxide is the gas in fizzy water. Methane is the main part of natural gas.",
+   "true_for": [
+    "all"
+   ],
+   "false_for": []
+  },
+  {
+   "id": "copy",
+   "text": "The holes point where scientists have measured the bonds in real molecules. The model copies the shape. It does not prove it.",
+   "true_for": [
+    "all three"
+   ],
+   "false_for": []
+  }
+ ],
+ "load_steps": [
+  {
+   "where": "page 4, building water; page 5, building carbon dioxide and methane",
+   "part": "peg or link pushed into a ball on the table",
+   "load_off_by": "the peg stops at the bottom of the hole; the grown-up pushes a stiff one",
+   "hands_away": "fingers stay out from between two balls",
+   "hands": {
+    "grown-up": 0,
+    "child": 2
+   }
+  },
+  {
+   "where": "page 5, taking water apart",
+   "part": "two balls on a peg",
+   "load_off_by": "the ball slides off; nothing springs or flies",
+   "hands_away": "never between the balls",
+   "hands": {
+    "grown-up": 2,
+    "child": 2
+   }
+  }
+ ],
+ "model_checks": [
+  {
+   "where": "page 2 and 6",
+   "text": "the other H lies outside the corner by about 1 cm",
+   "model_output": "water_outside_corner_mm = 11.8; 5.8 to 17.5 mm in 9 of 10 homes; whole letter outside in 98.7 %",
+   "result": "clear, 5.9 times the reading noise"
+  },
+  {
+   "where": "page 6",
+   "text": "all three letters of carbon dioxide lie along one straight edge",
+   "model_output": "co2_beside_edge_homes_mm = -6.1 to 5.9 (letter 8 mm)",
+   "result": "ok: say 'along the edge', not 'exactly on it'"
+  },
+  {
+   "where": "page 6",
+   "text": "methane stands on three hydrogens, any way up",
+   "model_output": "hydrogens_that_touch_the_table = 3, assembly_checks lowest_points_methane_mm; the four directions are alike",
+   "result": "ok"
+  },
+  {
+   "where": "page 2",
+   "text": "about 97 of 100 homes",
+   "model_output": "homes_all_joints_and_shapes_pct = 97.5",
+   "result": "ok; peg forces are assumed, not measured"
+  },
+  {
+   "where": "page 6",
+   "text": "more than 400 million times closer",
+   "model_output": "million_times_bigger = 491, 422, 442",
+   "result": "ok"
+  },
+  {
+   "where": "page 6",
+   "text": "real atoms sit closer together than the balls: said as \"more than 400 million times closer than in your model\"",
+   "model_output": "14 mm of peg shows between two balls; in real molecules the atoms overlap",
+   "result": "ok"
+  }
+ ]
+}

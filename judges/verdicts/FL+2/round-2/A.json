@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "FL+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check FL+2 (run by me): frame 140x115x31 and slider 40x68x28, ok=True, watertight, one body each, no overhang islands; .stl and .3mf of both parts exist and agree in volume and size (checked separately).",
+  "cad/out/check_mesh.json: one bridge, the slider's channel ceiling, 17.9 mm (limit 20). Wall p05 3.0 mm on both parts; design walls 3.0/3.5/5.0 mm and 2.2 mm over the channel (fl_plus_2.py). The lower ray minima (slider 1.51) are not a designed thin wall: my own sampling finds thin readings at the sharp 45-degree dovetail edges of rail and channel.",
+  "Caps: volume model 48.8 g / 1.52 h; print_notes.md 'Estimates' and spec 7 record 46.0 g / 1.81 h from OrcaSlicer. Print tier light, under the 72 g / 3.6 h target, so no shrink pass is due. The slicer record release/slicer.json is not one of my inputs and was not opened.",
+  "A1 mini: native fit, no brim. out/bed_180mm/plate_1.3mf (tool's current plate folder) holds both parts inside 180x180, clear of the detection corner; its two meshes equal the exported STLs in volume and size.",
+  "Fits: SEAT_CLR/SEAT_D, WING_SLOT, THUMB_SLOT, ROD_U and RAIL_CLR are named parameters and assembly_checks() asserts them at -0.15/0/+0.15 with the smallest and largest assumed syringe. Wing and thumb slots are +0.60 (free class 0.45 + 0.15 bought object). Rail 0.45 mm each side, 0.30/0.60 at the tolerance limits.",
+  "print_notes.md 'Fits': each row says what adjusts it; the rubber band takes up barrel play; a sticking slider is reprinted at X-Y contour compensation -0.15 mm, with the setting's name per slicer. The channel is open at both ends, so its sides are outlines and the arithmetic (0.45 to 0.60) is right. No sanding or drilling is asked for. The fit coupon is referenced, with the reason it is not needed.",
+  "print_notes.md 'Printer compatibility' names the stock PLA profile of all five printers, matching print/compatibility.md, and says openly that Prusa and Creality were not sliced and that nothing has been printed.",
+  "Images viewed: cad/out/preview/frame.png, cad/out/preview/slider.png. Both show a flat bed face, open-top seats and slots; no supports needed. No LW-PLA, so A5.4 does not apply.",
+  "4 and not 5: only the polish in non_blocking remains (a cradle clearance slightly over the free class, documented and taken up by the band; a rail whose vertical room has no adjustment of its own)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/FL+2/cad/fl_plus_2.py, SEAT_CLR: 0.70 mm is 0.05 over the free class plus the bought-object allowance (0.50 + 0.15). It is documented as a deliberate loose cradle; 0.65 would put it in class.",
+  "experiments/FL+2/cad/fl_plus_2.py, RAIL_CLR: one parameter sets both the side and the top clearance. A separate top clearance (for example RAIL_TOP_CLR = 0.60) would give the 17.9 mm bridge more sag room; at -0.15 mm only 0.30 mm is left and contour compensation cannot change it.",
+  "experiments/FL+2/cad/print_notes.md, 'Printer compatibility': slice the plate with the Prusa CORE One+ and Creality K3 profiles too, and record the result."
+ ],
+ "judged_hash": "c0918b5f7f9dcc85e14da0d54e5fc60dc087e01e380f14c11c991fd849ba7944",
+ "confidence": "high"
+}

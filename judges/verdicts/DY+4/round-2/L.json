@@ -1,0 +1,70 @@
+{
+ "judge": "L",
+ "item": "DY+4",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Images viewed: dist/preview/DY+4/page-1.png to page-6.png (rendered from dist/pdf-a4/DY+4.pdf); experiments/DY+4/cad/out/preview/wheel.png and stand.png.",
+  "L1, L2, L3, L11: spec.md section 11 records CAND-044 as a commercial kit known by title only, no URL, not an allowed licence, redesign from concept. research/candidates.jsonl CAND-044 and seeds.jsonl SEED-044 (opened to resolve that reference) hold only that title. Nothing in the episode's files is marked or appears as adapted, so no attribution line or NOTICE.md row is due.",
+  "model.py and expected.md: the flat-plate force formula is declared as general knowledge with no source consulted, and every other assumption is labelled assumed or estimated; no table, text or code is taken from a source.",
+  "L4: a text search of experiments/DY+4 and content/DY+4 finds no reference to the quarantine folder or a file in it.",
+  "L5, L6: printer and slicer names occur only in spec.md section 7 (Printing) and cad/print_notes.md (Printer compatibility); the vendor tech-specs URL in cad/check_mesh.json is the one in NOTICE.md. The booklet names only 'A1 mini', in the grown-up Print box on page 2. No brand in the title, story.md, figures or file names.",
+  "L7: pages 1-6 have the project's own card layout and figures; no quotation, logo, mascot, outside character or reproduced panel. The passenger is a plain stick figure.",
+  "L8: design/STORY_BIBLE.md section 8 has the table; every row is DISTINCT with a reason, and dated provenance is kept. The card itself shows no cast.",
+  "L9: cad/dy_plus_4.py is the editable build123d source of both parts (wheel, stand), with 'Original design, Apache-2.0, no outside geometry'; print_notes.md Licence section says the same. The geometry is built from primitives and own outlines, with no imported mesh. The skewer size range is credited to the project's own AC-3.",
+  "Figures: make_figs.py draws from the CAD through tools/cadfig.py; the SVG files hold no embedded raster image and no outside link.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md exists with third-party items and their scope. The repository-run parts of L4 and L10 were not audited in this episode run."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+4/cad/print_notes.md, Licence: 'no outside number' could read 'no number from an outside source; the flat-plate formula in model.py is general knowledge', to match the note in model.py."
+ ],
+ "judged_hash": "fc364510a1bc6828796a438dacee14706c48c7df79a57491aba102c7038db576",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

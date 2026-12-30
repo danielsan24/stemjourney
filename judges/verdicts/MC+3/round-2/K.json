@@ -1,0 +1,24 @@
+{
+ "judge": "K",
+ "item": "MC+3",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+3/page-1.png to page-6.png (page images of dist/pdf-a4/MC+3.pdf, rebuilt before judging) and experiments/MC+3/cad/out/preview/base.png, screw.png, wheel.png, wheel_E.png.",
+  "K5.1 met: p5 step 6 asks one yes/no observation (does the disc turn?), with a 17 mm hollow in a 58 mm disc as the marker; p6 states success: 'The wheel only wiggles a little. The disc does not turn. It may slide in or out a tiny bit.' Step 4 has a visible result too: one turn = one tooth, 30 deg, against an assumed 4 deg of eye error (expected.md). The end play and the wiggle, which could be mistaken for turning, are announced on p2, p5 and p6.",
+  "Margin (model estimate, no bench test): own check, slope = 9/81.7 = 0.110, so rubbing in the thread alone holds above about 0.10; expected.md assumes 0.12-0.50 for dry PLA and gets 0.0 % back-driving and 98.3 % of simulated homes working. Condition that would make it fail: oil or an unusually slippery print; p2 forbids oil and p6 gives the symptom and the recovery.",
+  "K5.2 met but for polish: running fits keep 0.30-0.60 mm of air over +-0.15 mm (assembly_checks.json, print_notes Fits), play at the teeth 2.6 deg, spare E wheel 3.8 deg with a clear test ('must turn with one fingertip') and a mark to tell it apart (p2). No bought object enters a fit. The screw is held in by the wheel in all 18 checked directions.",
+  "Recoveries stand where the failure happens: p4 wheel does not go down or click, disc hard to turn, crack; p5 disc turns but wheel does not, screw comes out, base slides; p6 disc turns when the wheel is twisted, 11 or 13 turns counted. Each begins with something the child can see or feel. All rows of spec section 6 are present.",
+  "No hidden skill: the seating of the screw (cut-away inset, p4 step 1) and the meshing of the teeth (inset, step 2) are drawn and worded; an adult fallback is given for pressing and twisting; step 3 says to keep turning until knob and hollow line up. The grown-up does steps 1-7 the day before with a stated expected result.",
+  "Wheel on its tube: print_notes Fits gives a recovery if this fit binds (peel strings and first-layer lip out of the wheel's hole and off the tube). The p4 row 'The disc is hard to turn?' names only thread, teeth and slots, and the E wheel has the same hole. Judged polish, not a 3: the fit still runs at -0.15 mm, the hole has a 0.4 mm chamfer at the bed, and p2 already asks to peel off 'any sharp first-layer lip'.",
+  "K5.3 met: about 15 min for the grown-up before the day, 30 min session, 5 min clean-up, 3 parts on one plate (about 2.3 h, slicer estimate); under the 60 min cap for 9-12."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+3/story.md, p4 'The disc is hard to turn?': add the wheel's hole and the post to the places to peel ('off the thread, the teeth, the slots, the hole in the wheel and the post'); the E wheel does not cure a tight hole.",
+  "content/MC+3/story.md, p2 'Set-up': say to tape the base near the child's edge of the table. At the bottom of a turn the middle of the hollow is only 13.5 mm above the table (axis 31 mm, hollow at 17.5 mm), so a hand held as drawn on p4 can touch the table.",
+  "content/MC+3/story.md, p3 'Clean-up' and p6 'Finished?': add 'hold the base down with the other hand' before pulling the wheel up; the click needs an estimated 9-21 N, which can lift a base held only by two strips of tape."
+ ],
+ "judged_hash": "c914402f3f8afb61259a85a801f202d4191206d21e6d0f5b6a6a724db0de353e",
+ "confidence": "med"
+}

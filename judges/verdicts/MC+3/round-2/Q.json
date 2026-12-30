@@ -1,0 +1,31 @@
+{
+ "judge": "Q",
+ "item": "MC+3",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "Viewed all four part previews (experiments/MC+3/cad/out/preview/base.png, screw.png, wheel.png, wheel_E.png) and all six page images (dist/preview/MC+3/page-1.png to page-6.png), plus enlarged crops of the figures on pages 1-5. After make cad and make build the images were byte-identical to the ones viewed.",
+  "Q5.1 count: page-1.png 'Printed for this card: base x1, screw x1, wheel x1' and the picture labels 1 base, 1 screw, 1 wheel match spec.md section 8 and parts.json (qty 1 each). page-4.png chips: step 1 '1 x base, 1 x screw', step 2 '1 x wheel'. The E wheel is qty 0 (spare) and is described on page 2 by its E on the knob, which wheel_E.png shows.",
+  "Q5.1 shape: base.png against page-1.png (parts picture) and page-4.png step 1: split post on a stepped tube, two open slots with the hook on the side away from the post, long and small window, cut-through triangle, all in the same places. screw.png against page-1.png: disc, lopsided single thread, thin end; the fingertip hollow is on the face that screw.png hides, and matches HOLLOW_AT / HOLLOW_R in mc_plus_3.py. wheel.png against pages 1 to 6: 12 teeth, half-round hub, knob pointed at one end only.",
+  "Drawn thread: the figure generator redraws the thread; its own check run against out/screw.stl gives 0.066 mm largest and 0.014 mm mean distance, so handedness and pitch are those of the part.",
+  "Q5.2 labels, page-1.png: knob = arrow, wheel, screw, hollow, disc, post, base, triangle and both ends of '2 slots' touch the right feature. page-3.png 'can pinch' ring is where the teeth meet the thread. page-4.png 'triangle' points at the cut-out in steps 2 and 3. page-6.png 'only wiggles' is on the knob, 'does not turn' on the disc.",
+  "Q5.3 order: page-4.png step 1 screw into the slots, step 2 wheel over the post; assembly_checks confirm both paths (screw laid in 0.039 mm3 overlap, wheel let down past the screw 0.0). The step 1 close-up shows the slot open towards the post and the thin end pushed to the closed side, as in bearing(). page-3.png clean-up reverses the order: wheel 1, screw 2.",
+  "Q5.3 motion: disc arrows are clockwise for the child and wheel arrows clockwise from above on page-2.png and page-6.png, as in print_notes.md and wheel_angle(). The knob is on the triangle with the hollow at the top in step 3 and one tooth further on after a turn in step 4, as in the CAD start position. page-5.png step 6 shows the hand on the knob above the thread and none on the disc; step 7 the finger back in the hollow.",
+  "page-2.png set-up from above matches the top view in base.png: triangle left, small window near left, long window at the far edge, disc outside the near edge; the left tape leaves the triangle free.",
+  "Q5.4: judged on the page PNGs; every feature a step needs is readable there. Q5.5: design/style/assets.svg holds no parts of this card; all part figures are generated from the CAD by content/MC+3/illustrations/make_figs.py, so a CAD change carries into the pictures when they are regenerated."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+3/illustrations/make_figs.py parts(), page 1: the leader of 'post' runs beside the edge of the long window and looks like a double line; moving the label a few mm down would separate them."
+ ],
+ "judged_hash": "c914402f3f8afb61259a85a801f202d4191206d21e6d0f5b6a6a724db0de353e",
+ "pages_viewed": [
+  "dist/preview/MC+3/page-1.png",
+  "dist/preview/MC+3/page-2.png",
+  "dist/preview/MC+3/page-3.png",
+  "dist/preview/MC+3/page-4.png",
+  "dist/preview/MC+3/page-5.png",
+  "dist/preview/MC+3/page-6.png"
+ ],
+ "confidence": "high"
+}

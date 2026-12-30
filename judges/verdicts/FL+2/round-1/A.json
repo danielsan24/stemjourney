@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "FL+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check EP=FL+2 run clean: frame 140 x 115 x 31 mm and slider 40 x 68 x 28 mm, both ok=True, 48.8 g / 1.52 h by the volume model, print tier light; no shrink pass is needed (under 72 g / 3.6 h). print_notes.md also gives 46.0 g / 1.81 h as a slicer estimate; I did not re-run a slicer and did not open release/slicer.json (not an input).",
+  "My own check of cad/out/*.stl and *.3mf with trimesh: watertight, one body, equal volumes in both formats, z minimum 0. No downward face steeper than 45 degrees except the slider's channel ceiling at z 3.7 mm (716 mm2, span 17.9 mm, cap 20 mm).",
+  "cad/check_mesh.json: wall p05 3.0 mm on both parts. The low minima (2.26 and 1.51 mm) come from rays through the acute edges of the dovetail, not from a wall; the walls are 3.0, 3.5 and 5.0 mm, the channel roof 2.2 mm.",
+  "Viewed as images: cad/out/preview/frame.png and cad/out/preview/slider.png. Flat bed faces, seats and thumb slot open upward, jaws upright from the bed: support-free in the declared orientation.",
+  "A1 mini: native fit, tightest part frame, 20 mm per side; cad/out/bed_180mm/plate_1.3mf (the current folder name for cad/out/a1mini, see tools/a1mini.py) holds both parts inside 140 x 161 mm, watertight, detection corner free.",
+  "cad/fl_plus_2.py: RAIL_CLR, SEAT_CLR/SEAT_D, WING_SLOT, THUMB_SLOT and ROD_U are named parameters; assembly_checks() asserts clearances at -0.15/0/+0.15 and tests the smallest and largest assumed syringe by collision. First-layer squash is relieved by FOOT.",
+  "print_notes.md 'Printer compatibility' names stock PLA profiles for all five printers, matching print/compatibility.md; it says honestly that the Prusa and Creality profiles were not sliced and that nothing was printed. No LW-PLA, so A5.4 and A3.2 do not apply.",
+  "Not a 5: A5.2/A5.3 are met in function but not to the letter. SEAT_CLR is 0.70 mm over the widest barrel yet is labelled 'location' (+0.15/+0.25, +0.15 on a bought object); ROD_U is 0.90 mm over the rod against the free class's 0.50 + 0.15; the rail has no adjustable feature or looser variant. Not a 3: all fits hold at +/-0.15 mm, the oversize is explained by the brand range, the rubber band adjusts the seat, and no hand-finishing is needed."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/FL+2/cad/print_notes.md 'Fits', row 'barrel in its two seats': change class 'location' to 'loose cradle, bought object: +0.70 mm over the widest barrel, on purpose; the rubber band takes up the play', and correct the matching '# location' comment on SEAT_CLR in cad/fl_plus_2.py.",
+  "experiments/FL+2/cad/print_notes.md 'Fits', row 'plunger rod in the slider': change class to 'clearance opening, not a fit' and add the reason for +0.90 mm (the rod must never rub; the thumb rest is held by the slot).",
+  "experiments/FL+2/cad/print_notes.md 'Fits' row 'slider on the rail' and 'After printing' step 2: 'print it again' at the same size repeats the same result on the same printer. Export a looser spare (slider_L, RAIL_CLR 0.60, qty 0, print only if the first one sticks) from cad/fl_plus_2.py, or name the slicer's hole/contour compensation value to change before the reprint.",
+  "experiments/FL+2/cad/print_notes.md 'Needs a human': the 17.9 mm bridge leaves only 0.30 mm above the rail at -0.15 mm; add the largest sag that still glides (0.30 mm) so the tester has a pass value."
+ ],
+ "judged_hash": "e0c912ccb1636d0d6ee77cb68ef81ecfcebc8b0de49338272d5c905001e7ce99",
+ "confidence": "high"
+}

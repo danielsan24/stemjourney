@@ -1,0 +1,33 @@
+{
+ "judge": "Q",
+ "item": "DY+4",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: experiments/DY+4/cad/out/preview/wheel.png, experiments/DY+4/cad/out/preview/stand.png, dist/preview/DY+4/page-1.png to page-6.png; the figures of pages 1, 2, 4, 5 and 6 were viewed again as enlarged crops of dist/pdf-a4/DY+4.pdf to check callout tips. Pages built with make cad and make build before judging.",
+  "Q5.1 count and shape: page-1.png 'What you need' shows 1 wheel and 1 stand, the counts of spec section 8 and QTY in dy_plus_4.py. The wheel matches wheel.png: round closed plate, open ring with cross ribs, 12 slots of three kinds, thin tube with three cone-backed rings. The stand matches stand.png: rounded foot, U fork with two ribs, V post, pocket block. No invented or missing printed part.",
+  "Q5.2 callouts: page-4.png step 1 pocket, fork and front edge; step 2 drum (the longer gap, between the two rings nearest the plate and the middle); step 3 section with the closed end at the plate; page-2.png slanted, flat and edge each end on the mouth of the right slot. All exist on the mesh.",
+  "Q5.3 order, page-4.png steps 1 to 4: stand taped first; string taped to the drum; wheel pushed on the skewer drum end first (the bore is open at that end only); close-up of step 4 shows the tail in the pocket and the raised neck coming down into the fork. In the main picture the fork sits between the end ring and the middle ring, as Z_GROOVE0/1 require, and the second tape lies between pocket and V post. assembly_checks.json confirms the neck clears the fork by 3.5 mm or more when held up.",
+  "Slots, page-5.png steps 5, 7, 8 against wheel.png: flat mouth along the closed front, slanted mouth just behind it, edge mouth parallel to the axle; each red outline is on the right mouth and the tongue lines up with it. The wheel is turned 45 degrees in step 8, as the slot angles in SLOTS require.",
+  "Handedness, page-6.png: with ROLL +45.6 the wind turns the wheel counter-clockwise seen from the front; the answer arrow and the 'round the circle' diagram agree, and the string hangs on the side of the drum that rises. Not mirrored between the pictures of pages 1, 4, 5 and 6.",
+  "Card pieces, page-2.png: blade 56 x 122 with a 14 x 12 tongue and passenger 60 x 80 are drawn in proportion and equal BLADE_W, BLADE_FREE + STEM_L, STEM_W, PASS_W, PASS_H. Flag and passenger at 40 and 60 cm on page-4.png step 2 are to scale.",
+  "Q5.5: make_figs.py projects the figures from the CAD solids, so a CAD change changes the pictures; design/style/assets.svg has no DY+4 symbol of its own.",
+  "4 and not 5 because of the small polish items listed in non_blocking; none changes what a reader does."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+4/illustrations/adult-cut.svg, page 2: the leader of 'tongue 14 wide' runs over the cut-away corner and passes close to the dot of 'cut away 21 x 12'; bring it in from above or from the left so the two leaders do not nearly touch.",
+  "content/DY+4/illustrations/step-6.svg (page 5) and adult-setup.svg (page 3): the left tip of the 50 cm arrow reaches past the dashed line under the wheel, towards the passenger; end the tip on the dashed line.",
+  "content/DY+4/illustrations/step-5.svg, page 5: the caption says to hold the wheel still with one hand, the picture shows no hand; add a hand on the wheel's rim in the close-up if it fits."
+ ],
+ "judged_hash": "fc364510a1bc6828796a438dacee14706c48c7df79a57491aba102c7038db576",
+ "pages_viewed": [
+  "dist/preview/DY+4/page-1.png",
+  "dist/preview/DY+4/page-2.png",
+  "dist/preview/DY+4/page-3.png",
+  "dist/preview/DY+4/page-4.png",
+  "dist/preview/DY+4/page-5.png",
+  "dist/preview/DY+4/page-6.png"
+ ],
+ "confidence": "high"
+}

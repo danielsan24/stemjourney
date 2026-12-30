@@ -1,0 +1,36 @@
+{
+ "judge": "Q",
+ "item": "DY+4",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Images viewed: experiments/DY+4/cad/out/preview/wheel.png, experiments/DY+4/cad/out/preview/stand.png, dist/preview/DY+4/page-1.png to page-6.png; pages 1, 2, 4, 5 and 6 also as enlarged crops of the PDF. The score is set on what the A4 page shows.",
+  "Parts, page-1.png against wheel.png and stand.png: 1 wheel and 1 stand, as in spec section 8 and parts.json. The wheel has the round plate, 12 slot boxes, ring and three-ring stem; the stand has the foot, tail pocket, V post, fork and ribs. Silhouettes and proportions match.",
+  "FAIL (Q3.1), page-4.png step 2, drum close-up: the text says 'Tape the string to the drum', but the yellow tape is a finished band round the drum and the string runs over the OUTSIDE of it. No tape covers the string and its end is not visible. Copied as drawn, the string is not held. The same is seen on the drum in steps 3 and 4. In make_figs.py the tape is a ring of 9.4 mm outside diameter, while the string's centre line is at 5.2 to 5.6 mm radius, so the string is always outside the tape.",
+  "Page-4.png step 2, right end: the string stops on top of the passenger with no tape drawn, although the text says 'Tape on the passenger'. The chips show only wheel and passenger, not the string or the short tapes. The adult can still do the step from the text, so this is a 3, not a 1.",
+  "Page-4.png step 1: front edge on the table edge, fork towards the room, first strip across the back of the foot; fork, pocket and front edge labels sit on those features in stand.png. Step 3: the drum end goes on first and the section shows the skewer against the closed front (CAP_T, blind bore). Step 4: the tail is in the pocket, the raised neck goes down into the fork, the second strip lies between pocket and V post. This order agrees with assembly_checks (neck clears the fork when held up).",
+  "Page-2.png slot picture: flat, slanted and edge pointers land on the right slot mouths. Page-5.png steps 5, 7 and 8: the outlined mouths are the flat, slanted and edge slots, the blade tongue is lined up with each, and four blades are drawn each time.",
+  "Page-6.png: with the CAD slant (ROLL 45.6) and wind from the child, the blade on the string's side is pushed up, which agrees with the turning arrow, the string winding up and the blade section 'Slanted'. The 9-12 picture shows two opposite blades left in, as the text says.",
+  "Page-1.png and page-3.png: tape, stand, wheel, card blade, string, flag, passenger and fan line labels point at the right things. Q5.5: assets.svg holds no DY+4 part; the figures are drawn from the CAD solids by make_figs.py."
+ ],
+ "blocking_fixes": [
+  "content/DY+4/illustrations/make_figs.py, drum_tape() and step2() (page 4, step 2 close-up; also hang() and string() for steps 3 and 4): draw the string's end lying on the blue drum with a short piece of tape OVER it, the string coming out from under the tape, instead of a string running over a closed yellow band. Regenerate step-2.svg, step-3.svg, step-4.svg and every other figure that uses drum_tape().",
+  "content/DY+4/illustrations/make_figs.py, step2() (page 4, step 2, right end): draw a short piece of tape over the string's end on the passenger card, so that the picture shows how it is fixed."
+ ],
+ "non_blocking": [
+  "Page 4, step 2: add chips for the string and the short pieces of tape.",
+  "Page 5, step 5: add a '4 x blade' chip, since the blades first appear there.",
+  "Page 2, slot picture: the crop cuts the wheel's bottom edge right at the flat slot; move the crop down a few millimetres so that the whole flat slot shows.",
+  "Page 4, step 4 close-up: the string is left out on the raised wheel; draw it."
+ ],
+ "judged_hash": "d1e33bb2f0f9642bef69bb38bcc1ca2201b9b350c0cd30091a551f3c8631f175",
+ "pages_viewed": [
+  "dist/preview/DY+4/page-1.png",
+  "dist/preview/DY+4/page-2.png",
+  "dist/preview/DY+4/page-3.png",
+  "dist/preview/DY+4/page-4.png",
+  "dist/preview/DY+4/page-5.png",
+  "dist/preview/DY+4/page-6.png"
+ ],
+ "confidence": "high"
+}

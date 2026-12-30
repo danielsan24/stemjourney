@@ -1,0 +1,25 @@
+{
+ "judge": "M",
+ "item": "EM+2",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+2/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, and an enlarged crop of the 'Why it works' figure on page 6.",
+  "M3.2, page 6 'What did you see?' and story.md: 'After every turn less than half of the pull is left' is stated as a rule for all four turns. spec.md section 3 and expected.md test this only for turns 1 and 2 ('less than half left after turn 1 and after turn 2', 100 %); expected.md gives 18 / 36 / 50 % for turn 3 and no figure for turn 4.",
+  "I ran the episode's own model.py (1500 simulated homes, middle of three tries, whole grams): the statement holds for turns 1 and 2 in all homes, but fails at turn 3 in about 9 %, at turn 4 in about 16 %, and at one turn or more in about 24 %. A correct run such as 6 g then 3 g, or 3 g then 2 g, contradicts the printed sentence, and no line says that small readings may do so. 'Our numbers are an example (estimate)' covers the numbers, not the pattern.",
+  "M5.4, main result: 'the first turn takes away the most' is sound. My independent axisymmetric field calculation (disc 25 x 5 mm, 1.28 T, 18.75 x 1.67 mm steel coin) gives about 150, 54, 20, 8, 4 g at 5.5, 9.5, 13.5, 17.5, 21.5 mm from magnet to coin; the project's equations give 144, 51, 18, 6.6, 2.6 g. They agree well for turns 0 to 2; the project's far values may be low by 1 to 2 g. Both are calculations, not measurements.",
+  "M5.1, page 6 'Why it works': equal and opposite pull between magnet and coin, carried by the wand and stand to the scale, is the correct mechanism. Figure: equal arrows, down at the wand and up at the screw, shorter pair after one turn: correct directions.",
+  "M5.2: no intention given to magnet or steel. '9-12: Close to the magnet its pull is crowded together. Further away it spreads out' is a true simplification; no exact distance law is claimed.",
+  "M5.5: 4 mm a turn, grams, mm and cm used consistently. Pages 2, 4, 5: turning directions fit a right-hand screw (left raises, right lowers) and the drawn arrows agree. Page 5 guess graphs match their texts; page 6 bars 117, 36, 11, 4, 1 g match spec.md section 3.",
+  "Page 6 'If it doesn't work': 'number drops suddenly' because the wand rests on the lid is physically right."
+ ],
+ "blocking_fixes": [
+  "content/EM+2/story.md, page 6 'What did you see?', the 9-12 line (and the same sentence in experiments/EM+2/spec.md section 1 'Result', model.py booklet_says and contract.json where it occurs): replace 'After every turn less than half of the pull is left, often about a third. After four turns almost nothing is left.' with 'After the first turn less than half of the pull is left, often about a third. The second turn does the same again. After four turns almost nothing is left. The last numbers are so small that one gram more or less changes a lot.'"
+ ],
+ "non_blocking": [
+  "content/EM+2/story.md, page 2 'What to expect': '2 g or less after four' may be a little low (my calculation gives about 3 to 4 g if the coin stays up against the capsule floor). 'A few grams or less after four' is safer; the page 6 row 'Not back to about 0 after four turns?' could then say 'Still more than about 5 g after four turns?'.",
+  "content/EM+2/illustrations/science.svg, page 6: the blue lines have no label and run past the coin. A label 'the magnet's pull' would tie them to 'crowded together' and 'spreads out'."
+ ],
+ "judged_hash": "160a26b422136fdac64a2b97ac1ddb99b9b0d9d41253205c5302438aa8c9ad28",
+ "confidence": "med"
+}

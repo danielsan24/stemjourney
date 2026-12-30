@@ -1,0 +1,27 @@
+{
+ "judge": "A",
+ "item": "EM+2",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad / make cad-check EM+2: stand, nut, screw all ok=True, watertight, one body; 0 mm2 overhang area over the limit; wall p05 1.6 mm; .stl and .3mf exist for each and their volumes agree (own trimesh check).",
+  "cad/out/check_mesh.json: stand bridges span 16.8 mm (cap 20); largest part 112.5 x 70 x 64.4 mm (envelope 170); 69.8 g / 2.1 h by the volume model, print tier light, under the 72 g / 3.6 h target, so no shrink pass is due. print_notes.md 'Estimates' states 66.7 g / 2.3 h from OrcaSlicer (stated there; the slicer record is not one of my inputs and was not opened).",
+  "Own measurement on the meshes: steepest downward face 45.0 deg from vertical on nut and screw (the small chamfers), thread flanks 42.7 deg; the only flat undersides are the stand's shelves and the 0.6 mm deep ring in the screw's lid (1.3 mm span by the checker).",
+  "cad/em_plus_2.py: every fit is a named parameter (CLEAR_R, CLEAR_AX, CAP_PLAY, SLOT_PLAY, SLOT_OVER, END_PLAY); assembly_checks() poses the real EM-1 wand in all three slots, nominal and 0.15 mm tighter, and tests the thread over the full 30 mm travel, also 0.15 mm tighter. No bought object goes in a printed bore of this card, so the +0.15 mm bore rule does not arise.",
+  "Own check with the screw posed in the nut (features.json screw_pose) at 10 and 30 mm opening: no collision; the shortest distance between the flanks is 0.20 mm, against 0.35 mm radial and 0.30 mm axial in the print notes.",
+  "print_notes.md 'Fits': the thread is the one moving fit; its only remedy is 'turn it in and out ten times'. Three handle rows say 'none needed'. CLEAR_AX 0.30 mm lies below and SLOT_OVER 0.60 mm above the +0.35/+0.50 mm free class as written, and the table does not say whether the class is meant per side or in total. The parts still fit at +/-0.15 mm on the CAD's checks, so this is held to be polish, not a failed fit.",
+  "print_notes.md 'Printer compatibility' names a stock PLA profile for all five printers, matching print/compatibility.md; it says plainly that A1, P2S and A1 mini were sliced, Prusa and Creality were not, and nothing has been printed.",
+  "A1 mini: native fit, one plate in cad/out/bed_180mm/ (plate_1.3mf, .svg, plates.json); the three objects match the current meshes in volume, lie within 178.5 x 128 mm, and leave the detection corner free. No brim.",
+  "PLA only, no LW-PLA parts: A5.4 does not apply. The fit coupon is named and its omission explained (every joint free, no bought object).",
+  "Images viewed: cad/out/preview/stand.png, nut.png, screw.png."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/EM+2/cad/print_notes.md, 'Fits', row 'screw in nut': add a real adjustment for a screw that stays stiff after ten turns, e.g. a looser nut variant (nut_L, CLEAR_R and CLEAR_AX +0.10 mm, printed only if the test fit fails), and name it in 'After printing' step 2.",
+  "experiments/EM+2/cad/print_notes.md, 'Fits': state that values are per side and give the total clearance next to each; add the smallest flank-to-flank distance (0.20 mm nominal); add one line of reason for CLEAR_AX 0.30 mm and SLOT_OVER 0.60 mm, which lie outside +0.35/+0.50 mm.",
+  "experiments/EM+2/cad/print_notes.md, 'Fits', the three wand-handle rows: replace 'none needed' with a simple shim, e.g. one strip of tape on the handle if it wobbles.",
+  "experiments/EM+2/cad/print_notes.md, 'Printer compatibility': slice the plate with the Prusa CORE One and Creality K3 profiles too and record the result."
+ ],
+ "judged_hash": "160a26b422136fdac64a2b97ac1ddb99b9b0d9d41253205c5302438aa8c9ad28",
+ "confidence": "high"
+}

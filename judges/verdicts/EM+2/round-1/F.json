@@ -1,0 +1,124 @@
+{
+ "judge": "F",
+ "item": "EM+2",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "Viewed as images: dist/preview/EM+2/page-1.png, dist/preview/EM+2/page-2.png, dist/preview/EM+2/page-3.png, dist/preview/EM+2/page-4.png, dist/preview/EM+2/page-5.png, dist/preview/EM+2/page-6.png",
+  "F1: No flame in preparation or session.",
+  "F2: No mains in the experiment; page 2 has printing done by the grown-up beforehand, page 3 keeps the table away from the printer.",
+  "F3: No heat step; hot nozzle and bed only in the adult-alone print pause.",
+  "F4: No chemicals; only plain water in a closed bottle, poured away.",
+  "F5: No light source.",
+  "F6: No mirror.",
+  "F7: Nothing is cultured.",
+  "F8: No balloons.",
+  "F9: Page 2: grown-up job, ventilated room, children away from the running printer; ordinary PLA, no LW-PLA; clearing is adult work before the day.",
+  "F10: One magnet, 25 x 5 mm, sealed in the 120 x 32 mm wand; the adult alone seals it; never opened. CAD keeps at least 5 mm between magnet and coin.",
+  "F11: The activity adds no battery. The kitchen scale is a household appliance; page 3 keeps its battery door shut and gives the reason.",
+  "F12: Closed bottle is unpressurised ballast; nothing is squeezed or pumped.",
+  "F13: New parts are 112.5, 92 and 57 mm at the longest; capsule R is 36 mm with the coin sealed in and is taped inside the screw. Crack check, bin broken bits, under-3 line on page 3.",
+  "F14: FAIL. Step 5a (page 4) needs '1 x strip of paper', but page 1 lists only 'a sheet of paper', and no line says who makes the strip or how. Page 3 'You do' leaves it out and Set-up puts scissors away. The cutting is hidden inside a child-led step.",
+  "F15: Nothing is launched; the screw is hand-turned. The stand's tipping hazard is held by the full bottle: on before the wand, off after it.",
+  "F16: Page 3: adult stays, cap tight, drips wiped at once including the floor, water off the scale, bottle emptied in the sink.",
+  "F17: Box on pages 2-3 names hazards, adult and child tasks, under-3 note and clean-up. The missing paper-strip task is counted under F14.",
+  "F18: No food or mouth contact with printed parts; nothing is tasted.",
+  "F19: All items could be checked from the inputs; the F14 gap is a visible omission in the card.",
+  "Magnet and part sizes checked in experiments/EM+2/cad/em_plus_2.py, parts.json, assembly_checks.json and spec.md sections 6, 8 and 9. Loads and the 1.7 tipping margin are model estimates, not bench-tested (print_notes.md). No bom.md; the BOM is spec.md section 8."
+ ],
+ "blocking_fixes": [
+  "F14: content/EM+2/story.md, 'Grown-up check: before the day', section 'The day before' (page 2): add an adult task, e.g. 'The day before, cut a strip of paper about 2 cm wide and 15 cm long, and put the scissors away.' Also add 'cut the paper strip' to 'You do' in 'Grown-up check: on the day', section 'Together' (page 3), and make step 5a (page 4) say 'Lay the strip of paper your grown-up cut on the lid.' Alternatively, state that the strip is torn by hand, with no scissors."
+ ],
+ "non_blocking": [
+  "story.md step 5b (page 4): say that the grown-up tears or cuts the tape strip for the nut, as for the other tape.",
+  "story.md page 3 and page 4: 10 cm from implants is a small margin for a 25 x 5 mm magnet; consider 15 cm for pacemakers and other implants."
+ ],
+ "judged_hash": "160a26b422136fdac64a2b97ac1ddb99b9b0d9d41253205c5302438aa8c9ad28",
+ "pages_viewed": [
+  "dist/preview/EM+2/page-1.png",
+  "dist/preview/EM+2/page-2.png",
+  "dist/preview/EM+2/page-3.png",
+  "dist/preview/EM+2/page-4.png",
+  "dist/preview/EM+2/page-5.png",
+  "dist/preview/EM+2/page-6.png"
+ ],
+ "confidence": "med",
+ "checklist": [
+  {
+   "item": "F1",
+   "result": "PASS"
+  },
+  {
+   "item": "F2",
+   "result": "PASS"
+  },
+  {
+   "item": "F3",
+   "result": "PASS"
+  },
+  {
+   "item": "F4",
+   "result": "PASS"
+  },
+  {
+   "item": "F5",
+   "result": "PASS"
+  },
+  {
+   "item": "F6",
+   "result": "PASS"
+  },
+  {
+   "item": "F7",
+   "result": "PASS"
+  },
+  {
+   "item": "F8",
+   "result": "PASS"
+  },
+  {
+   "item": "F9",
+   "result": "PASS"
+  },
+  {
+   "item": "F10",
+   "result": "PASS"
+  },
+  {
+   "item": "F11",
+   "result": "PASS"
+  },
+  {
+   "item": "F12",
+   "result": "PASS"
+  },
+  {
+   "item": "F13",
+   "result": "PASS"
+  },
+  {
+   "item": "F14",
+   "result": "FAIL"
+  },
+  {
+   "item": "F15",
+   "result": "PASS"
+  },
+  {
+   "item": "F16",
+   "result": "PASS"
+  },
+  {
+   "item": "F17",
+   "result": "PASS"
+  },
+  {
+   "item": "F18",
+   "result": "PASS"
+  },
+  {
+   "item": "F19",
+   "result": "PASS"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "DY+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run on the judged files: stand and wheel both ok=True, watertight, 1 body each, overhang area 0.0 mm2, no floating islands; stand 80.15 x 60.0 x 24.5 mm, wheel 56.0 x 56.0 x 78.68 mm, inside 170 mm. Largest bridge the tool reports is 12.0 mm (flat-slot roof, z 2.8), under 20 mm. Both .stl and .3mf exist; I loaded all four and STL and 3MF agree in size and volume.",
+  "Caps: volume model 36.2 g / 1.16 h; print_notes.md and spec section 7 give a slicer estimate of 33.7 g / 1.88 h. Light tier, under the 72 g / 3.6 h design target, so no shrink pass is due.",
+  "experiments/DY+4/cad/print_notes.md 'Fits' and dy_plus_4.py: every fit is a named parameter (BORE_D 4.4 on SKEWER_D 3 to 4, SLOT_T, SLOT_W, GRIP_GAP, FORK_GAP, FORK_PLAY, POCKET_W), with values at -0.15 and +0.15 and an adjustment (other skewer, tape on the tongue, trimming, re-cutting, tape over the skewer). Bore clearance 0.40 to 1.40 mm, still 0.25 mm at -0.15. assembly_checks.json: wheel to stand at least 0.67 mm for all three skewers at -2, 0 and +2 mm length.",
+  "assembly_checks.json, pull_to_take_a_blade_out_N: 0.25 mm card has 0.0 to 0.2 N of grip, 0.4 mm card 0.41 to 1.22 N, 0.6 mm card 3.21 to 5.97 N (model). The weak thin-card case is stated in the fit table, with tape round the tongue as the documented adjustment.",
+  "My own section of wheel.stl at z = 2.0 mm: the inner end wall of each flat slot is only 0.5 mm thick over its two outer corners, 8 places of about 3 mm each (at x 15.1, y 7.2 and its mirror images), where the slot box ends at SLOT_R0 - 0.5 and the round ring has curved away. check_mesh.json also shows min_mm 0.5 for the wheel (p05 1.2). print_notes.md says slot walls are 1.2 mm. The middle of the tongue still stops against the solid ring and the stubs are joined to floor and roof, so it does not affect use: polish. No such thin wall in the sections at z = 8 and z = 12.",
+  "Load paths: drum tube 1.8 mm, ring and ribs 1.6 mm, stand at least 2.0 mm; the 1.2 mm slot walls and ring rims are recorded with a reason in print_notes.md.",
+  "Printers: print_notes.md names the stock PLA profile for the A1, P2S, CORE One+, K3 and A1 mini, all matching print/compatibility.md. It says the plates were sliced for A1, P2S and A1 mini only, and that CORE One+ and K3 are by bed size and profile. Nobody has printed the parts; the notes say so.",
+  "A1 mini: native fit, one plate (cad/out/bed_180mm/plate_1.3mf, plates.json), no brim, tightest side margin 49.92 mm. No LW-PLA parts, so A5.4 does not apply.",
+  "The Week 1 fit-gauge coupon is not mentioned in print_notes.md or spec.md. The coupon has marble, straw and syringe ladders only, none for a skewer or card, and the notes ask for direct test fits instead: a documentation gap, no effect on the fit.",
+  "Images viewed: experiments/DY+4/cad/out/preview/wheel.png, experiments/DY+4/cad/out/preview/stand.png, and my own section image of wheel.stl. The slicer figures were read from print_notes.md and spec.md; I did not re-run the slicer."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+4/cad/dy_plus_4.py, slot_box(): start the box at SLOT_R0 - WALL (1.2 mm) instead of SLOT_R0 - 0.5, so the inner end wall of the flat slots is 1.2 mm at its corners; re-export and re-run the checks. If it is kept, correct the 'Walls' line of print_notes.md, which says all slot walls are 1.2 mm.",
+  "experiments/DY+4/cad/print_notes.md, section 'Fits': add one line naming the Week 1 fit-gauge coupon (print/fit_coupon) and saying it has no skewer or card ladder, so the skewer and card are tested directly in the printed wheel.",
+  "experiments/DY+4/cad/print_notes.md, section 'Mesh checks': the flat-slot roof bridge is given as about 9 mm; check_mesh.json reports 12.0 mm. Quote the tool's figure or say how 9 mm is measured."
+ ],
+ "judged_hash": "d1e33bb2f0f9642bef69bb38bcc1ca2201b9b350c0cd30091a551f3c8631f175",
+ "confidence": "high"
+}

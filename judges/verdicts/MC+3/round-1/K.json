@@ -1,0 +1,19 @@
+{"judge": "K", "item": "MC+3", "round": 1, "score": 4,
+ "evidence": [
+  "Viewed as images: pages 1 to 6 of dist/pdf-a4/MC+3.pdf (rendered at 110 dpi) and experiments/MC+3/cad/out/preview/base.png, screw.png, wheel.png, wheel_E.png.",
+  "K5.1, effect visible: pages 4-5 steps 4, 6 and 7 give three plain observations (arrow moves by one tooth; disc stays still when the knob is twisted; wheel goes round again). Page 6 states success: 'The wheel only wiggles a little. The disc does not turn.' and 'One turn moves it by one tooth.' expected.md: 30 degrees per turn against 4 degrees of reading noise (ratio 7.5, clear); wiggle 3.9 to 6.7 degrees, well under half a tooth.",
+  "K5.1, first try: expected.md gives 98.3 % of 2000 simulated homes working and 0.0 % in which the wheel turns the screw, with rubbing assumed at 0.12 to 0.50. These are estimates; no part has been printed (spec section 12). The result would fail with rubbing under about 0.10, for example oil; page 2 forbids oil and page 6 gives the symptom and the recovery.",
+  "K5.2, fit: mc_plus_3.py FREE 0.45 mm on the diameter leaves 0.30 / 0.60 mm at -0.15 / +0.15 mm; CLICK 0.40 mm gives an estimated pull-off of 9 to 21 N; the E wheel has teeth 0.35 mm thinner for a tight print. No bought object enters a fit, so no material variant can spoil it.",
+  "K5.2, recoveries: pages 4, 5 and 6 pair a visible sign with an action for no click, stiff disc, disc turning without the wheel, screw out of its slots, base sliding, cracks, disc turning when the wheel is twisted, and a miscount. Page 2 has the grown-up test fit and try steps 1 to 7 the day before, so the E wheel can be printed before the session.",
+  "K5.2, small gap 1: page 4, the line 'The arrow is not at the triangle? Keep turning until it is, with the hollow at the top.' stands under step 4 but belongs to step 3. After a correct step 4 the arrow is 30 degrees off the triangle, so the line can be read as a fault. Steps 5 to 7 work from any position, so the effect is not lost.",
+  "K5.2, small gap 2: spec section 2 and print_notes.md say the disc may slide in or out by about half a millimetre when the wheel is twisted; pages 2, 5 and 6 do not say so.",
+  "No unstated skill: the one fiddly action, step 2 on page 4, is described (turn a little until the teeth slip into the thread), has an inset picture, a grown-up fallback and a recovery line.",
+  "K5.3, burden: about 15 min of preparation, 30 min session (project cap 60 min for ages 9-12), 5 min clean-up (pages 1 to 3)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+3/story.md, page 4: move 'The arrow is not at the triangle? Keep turning until it is, with the hollow at the top.' into the step 3 caption, or begin it with 'Before step 4:'.",
+  "content/MC+3/story.md, page 5, under step 6 (or page 2, 'What to expect'): add 'The disc may slide in or out a tiny bit. Watch whether it turns.'"
+ ],
+ "judged_hash": "2803a60ac6cbad9b27dbdb0d16f8e3e0dfdcea40800e78f2bff920650a6cd7d2",
+ "confidence": "med"}

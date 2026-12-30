@@ -1,0 +1,80 @@
+{
+ "judge": "L",
+ "item": "CH+4",
+ "round": 1,
+ "score": 1,
+ "evidence": [
+  "L11 FAIL: experiments/CH+4/model.py lines 11-18 take WATER_DEG 104.5, CO2_DEG 180 and three bond lengths from https://cccbdb.nist.gov/exp2x.asp?casno=7732185, 124389 and 74828; spec.md section 11 says 'read 2026-12-30'. A search of research/url_ledger.csv and NOTICE.md for 'cccbdb' and 'nist.gov' finds no row. The angles set the direction of the printed holes (ch_plus_4.py WATER_DIRS, CO2_DIRS), and booklet page 6 rests on them ('where scientists have measured the bonds').",
+  "L11 judgement: these are facts, not copyrightable expression, so 'adapted asset' could be read more narrowly. The lower anchor is applied because NOTICE.md says url_ledger.csv lists the pages touched, and the comparable measured data used as geometry in PL+1 (Wikidata) has both ledger and NOTICE rows.",
+  "CAND-271 is traceable: research/url_ledger.csv line 329 (status 200, read) and research/candidates.jsonl line 271; licence recorded as '(c) blog; model licence not checked'; spec.md section 11 and print_notes.md state that nothing was copied. I did not open that page, so I did not compare the designs side by side.",
+  "Viewed all 6 rendered pages of dist/pdf-a4/CH+4.pdf as images: own flat line-art of the CAD parts, no logo, photo, brand mark or outside character. Red O, white H and grey C are the common chemistry colour convention, not a brand identity.",
+  "Viewed experiments/CH+4/cad/out/preview/ hydrogen.png, oxygen_water.png, oxygen_double.png, carbon_four.png, carbon_double.png, peg.png, link.png: plain spheres, slit pegs and two-bar links that match the parametric source.",
+  "content/CH+4/illustrations/make_figs.py draws the figures from the project's CAD with tools/cadfig.py; no <image>, base64 or font-face in the SVG files.",
+  "Built with make build EP=CH+4; the hash was the same before and after judging."
+ ],
+ "blocking_fixes": [
+  "research/url_ledger.csv, end of file: add one row for each of https://cccbdb.nist.gov/exp2x.asp?casno=7732185, https://cccbdb.nist.gov/exp2x.asp?casno=124389 and https://cccbdb.nist.gov/exp2x.asp?casno=74828, with the real fetch time, the real HTTP status, source class 'research' and 'read'. If there is no record of the original fetch, fetch the pages again and record that; confirm that they give the values in experiments/CH+4/model.py. Do not write a row for a page that was not fetched."
+ ],
+ "non_blocking": [
+  "NOTICE.md, 'Material adapted from outside sources': for consistency with the Bambu Lab and Wikidata rows, consider a row for experiments/CH+4/model.py: NIST CCCBDB, SRD 101, the three URLs, 'bond angles and lengths only; no text, table or image copied', with the licence as stated at the source."
+ ],
+ "judged_hash": "fc4f3c6abc24824ccf94541f6644c2fb25ed8740307b3ade37142e4a25d32ddb",
+ "confidence": "med",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No text, image, code or geometry adapted from outside; only measured facts (bond angles, lengths) are used."
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapted expression, so no licence notice is owed; model.py names the database and URLs beside the numbers."
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "CAND-271 (Prusa blog, (c), model licence not checked) is cited by URL only; its kit is magnetic, this design uses slit square pegs and two-bar links."
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No reference to a quarantined file in the episode's files. Repository-run part not applicable."
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Brand names only in spec provenance, print_notes, HOW_TO_PRINT and check data; 'A1 mini' only in the booklet's Print section (page 2). None in story text, pictures or file names."
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "The one outside kit is named factually in spec section 11 with its URL."
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation, reproduced panel, diagram, character or page layout found on pages 1-6."
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "Card without characters; STORY_BIBLE section 8 table is present, all rows DISTINCT, provenance dated."
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "All 7 parts built from primitives in ch_plus_4.py + model.py; licence note in print_notes; parametric source in the repository."
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "LICENSE is Apache-2.0 and NOTICE.md exists; full repository run not part of this episode run."
+  },
+  {
+   "item": "L11",
+   "result": "FAIL",
+   "note": "blocked - provenance missing: the three NIST CCCBDB pages that supply the bond angles are in neither research/url_ledger.csv nor NOTICE.md."
+  }
+ ]
+}

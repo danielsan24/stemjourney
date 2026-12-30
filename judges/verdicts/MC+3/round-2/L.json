@@ -1,0 +1,67 @@
+{
+ "judge": "L",
+ "item": "MC+3",
+ "round": 2,
+ "score": 5,
+ "evidence": [
+  "L1, L2: no adapted element found. experiments/MC+3/spec.md §11 and cad/print_notes.md 'Licence' declare a redesign from concept; cad/mc_plus_3.py header says 'No outside geometry, no outside number'. No NOTICE.md row is therefore needed.",
+  "L3, L11: the one source candidate (CAND-130, 'Educational Gear Examples 1') is named in spec.md §11 with its URL, 'licence not verified; treated as not allowed'. research/url_ledger.csv line 1134 records it as 'not-fetched ... cited only', so nothing shows that its files were available to copy.",
+  "L3, L9: cad/mc_plus_3.py builds base, screw, wheel and E wheel from parameters in build123d; model.py generates the tooth form by rolling the thread along the wheel. No mesh or outside file is imported. The parametric source is in the repository; print_notes.md records Apache-2.0 for the original design.",
+  "L4: a search of experiments/MC+3 and content/MC+3 finds no reference to quarantine/.",
+  "L5, L6: in the booklet the only product name is 'A1 mini', PDF page 2, Print section of the Grown-up check: a factual mention of a small printer. Other printer names are in cad/print_notes.md, compatibility and estimate sections, and the tech-spec URL in cad/check_mesh.json. No brand in the title, child-facing text, pictures or file names; no endorsement implied.",
+  "L7: pages 1-6 of dist/pdf-a4/MC+3.pdf contain no quotation from a source, logo, mascot or outside character. 'Many guitar tuning pegs hide a small screw and wheel' (page 6) is a generic fact. The PDF has no embedded raster image and the SVGs have no embedded image, font or remote link; content/MC+3/illustrations/make_figs.py draws the figures from the project's CAD.",
+  "L8: design/STORY_BIBLE.md §8 has the distinctiveness table, all rows DISTINCT, with dated provenance, against design/comparison_set.md. The card itself has no characters.",
+  "L10: LICENSE is Apache-2.0 and NOTICE.md is present; the repository-run part was not run for this episode.",
+  "Images viewed: dist/preview/MC+3/page-1.png to page-6.png; experiments/MC+3/cad/out/preview/base.png, screw.png, wheel.png, wheel_E.png (the four part previews in one contact sheet). The figures were viewed as rendered on the pages."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "c914402f3f8afb61259a85a801f202d4191206d21e6d0f5b6a6a724db0de353e",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS"
+  },
+  {
+   "item": "L2",
+   "result": "PASS"
+  },
+  {
+   "item": "L3",
+   "result": "PASS"
+  },
+  {
+   "item": "L4",
+   "result": "PASS"
+  },
+  {
+   "item": "L5",
+   "result": "PASS"
+  },
+  {
+   "item": "L6",
+   "result": "PASS"
+  },
+  {
+   "item": "L7",
+   "result": "PASS"
+  },
+  {
+   "item": "L8",
+   "result": "PASS"
+  },
+  {
+   "item": "L9",
+   "result": "PASS"
+  },
+  {
+   "item": "L10",
+   "result": "PASS"
+  },
+  {
+   "item": "L11",
+   "result": "PASS"
+  }
+ ]
+}

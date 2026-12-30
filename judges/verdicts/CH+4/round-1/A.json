@@ -1,0 +1,25 @@
+{
+ "judge": "A",
+ "item": "CH+4",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "make cad + make cad-check EP=CH+4: all 7 parts ok=True, watertight, one body, .stl and .3mf present for each; largest part 36 mm (envelope 170 mm); only bridges are the 4.4 mm slot roofs of carbon_double (limit 20 mm). Own mesh measurement: residual area over 45 deg is at most 10.3 mm2 (carbon_four), no overhang islands; flat feet of the balls 415 to 587 mm2, so no brim is needed.",
+  "cad/ch_plus_4.py + model.py: side-lying square holes stand on a corner (roof just under 45 deg); every joint size is a named parameter (HOLE, PEG_W, PEG_T, SLIT, BULGE, SLOT_W, SLOT_T, LINK_W, LINK_T, LINK_BULGE). Walls: peg halves 2.05 mm, link bars 3.2 mm, 3.43 mm between holes.",
+  "cad/assembly_checks.json: body clearances 0.40 to 0.50 mm nominal; with hole 0.15 mm and peg 0.10 mm off in opposite ways 0.15 to 0.75 mm, still free; bumps still squeezed 0.125 to 0.425 mm per side; strain at most 1.28 %; zero overlap in all three posed molecules. No bought object enters a bore, so the +0.15 mm rule does not apply; experiments/CH+4/cad/print_notes.md Fits says why the Week 1 coupon is not needed.",
+  "Caps: volume model 75.2 g / 2.25 h (medium tier); print_notes.md quotes a slicer estimate of 67.0 g / 2.41 h. Under 90 g / 5 h. The required 'Shrink pass:' line is in spec.md section 8, with before and after figures (80.3 to 75.2 g by the model).",
+  "A1 mini: native fit. cad/out/bed_180mm/plate_1.3mf holds all 15 pieces in 175.7 x 98.9 mm; volumes and sizes of the plate meshes match the current STL files; detection corner empty.",
+  "print/compatibility.md records bed and stock PLA profile for all four printers and the A1 mini; print_notes.md names the same profiles and says honestly that the Prusa and Creality profiles were not sliced and that nothing was printed. No LW-PLA: A5.4 does not apply.",
+  "Viewed as images: cad/out/preview/peg.png, cad/out/preview/carbon_four.png (hole and slit shapes as described).",
+  "Why 4 and not 5: only polish in the print notes remains (class label of the spring bumps, no line for a joint that is too tight, no spare peg); a family would still print and fit the set."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/CH+4/cad/print_notes.md section Fits: the body clearances 0.40 and 0.50 mm are the free class (+0.35 to +0.50 mm), not 'location to free': correct the class column; add that the bumps' 0.5 to 0.6 mm total overlap is a spring, deliberately outside the press-fit class (-0.05 to +0.10 mm).",
+  "experiments/CH+4/cad/print_notes.md section 'After printing': add the too-tight case (clear strings and the first-layer lip, turn the peg a quarter, grown-up presses it straight down on the table); today only the loose case has an adjustment.",
+  "experiments/CH+4/cad/print_notes.md section 'Print quantities per file': suggest one optional spare peg (about 1.3 g), since spec.md section 6 asks for a new peg when one snaps.",
+  "experiments/CH+4/cad/ch_plus_4.py main(): min_wall_mm in parts.json is 3.43 for every ball, although that is the value of oxygen_water only (carbon_four is 5.69): write the value per part."
+ ],
+ "judged_hash": "fc4f3c6abc24824ccf94541f6644c2fb25ed8740307b3ade37142e4a25d32ddb",
+ "confidence": "high"
+}

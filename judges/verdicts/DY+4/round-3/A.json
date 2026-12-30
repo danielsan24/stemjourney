@@ -1,0 +1,26 @@
+{
+ "judge": "A",
+ "item": "DY+4",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "make cad and make cad-check run by me: both parts ok=True, watertight, one body, no overhang area; 36.3 g / 1.17 h by the volume model, light tier, one plate, so no shrink pass is due (cad/out/check_mesh.json).",
+  "Loaded wheel and stand .stl and .3mf myself: watertight, 1 body, base at z = 0. Wheel 56.0 x 56.0 x 78.7 mm, stand 80.2 x 60 x 24.5 mm, inside the 170 mm envelope. Steepest sloping underside 44.8 deg (wheel) and 44.2 deg (stand); longest bridge 12.0 mm (flat-slot roofs, z 2.8).",
+  "Walls: wheel slot walls and rims 1.2 mm (non-load), drum tube 1.8 mm, ring and ribs 1.6 mm; stand 2 mm or more. The 0.6 mm minimum in check_mesh.json is not a thin wall: my ray sampling found readings under 1.15 mm on only about 0.2 % of the surface, in the samples listed all at the rim (r 27.7 to 28 mm), where the rim cylinder cuts the slot edges.",
+  "Viewed as images: cad/out/preview/wheel.png (closed front down, drum up, three coned rings, 12 slots) and cad/out/preview/stand.png (foot down, fork, V post, tail pocket). Orientations match print_notes.md; no support needed.",
+  "Fits are named parameters in cad/dy_plus_4.py (BORE_D, SLOT_T, GRIP_GAP, SLOT_W, FORK_GAP, FORK_PLAY, POCKET_W) and tabulated at -0.15 / +0.15 in print_notes.md 'Fits'. Clearances stay positive at -0.15: 4 mm skewer in the 4.4 mm bore has 0.25 mm. Adjustable features: V groove for 3 to 4 mm skewers, thinner skewer, tape on the card tongue, 3 mm axial play.",
+  "The bore has +0.40 mm on the thickest skewer, without the extra +0.15 mm for a bought object. print_notes.md records the reason, and the alternative (a thinner skewer, tested by the grown-up right after printing); a 3.5 mm skewer has 0.9 mm. Taken as a documented, adjustable exception, not a full 5.",
+  "The coupon is referenced in print_notes.md, which says honestly that it has no skewer or card ladder (print/fit_coupon/print_notes.md confirms: marble, straw, syringe) and gives a direct test fit in the printed wheel.",
+  "Compatibility: print_notes.md names the stock PLA profile of all five printers, each matching print/compatibility.md. It reports slicing for the A1, P2S and A1 mini only (33.7 g, 1.87 h) and says the CORE One+ and K3 were not sliced and that nobody has printed the parts. I did not re-run the slicer.",
+  "A1 mini: native fit; plate cad/out/bed_180mm/plate_1.3mf (the current folder name set in tools/a1mini.py) holds both parts within 142.1 x 60 x 78.7 mm. No LW-PLA, so A5.4 does not apply."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "experiments/DY+4/cad/dy_plus_4.py, BORE_D: 4.55 instead of 4.4 would give the full +0.15 mm bought-object allowance on a 4 mm skewer; the notes put the cost at about 3 % more rubbing. Update print_notes.md 'Fits' with it.",
+  "experiments/DY+4/cad/print_notes.md, 'Mesh checks': the wheel's steepest underside measures 44.8 deg on the exported mesh, not 44.6; correct the figure.",
+  "experiments/DY+4/cad/print_notes.md, 'Mesh checks': add that the 0.6 mm min_mm in check_mesh.json comes from slot edges cut by the rim, not from a wall.",
+  "print/a1mini.md, fit table rows DY+4 (lines 431 to 436): they still describe the dropped design (bottle-top yoke, detent clips, 20 mm drum, bucket); replace them with the fits of the wheel and stand."
+ ],
+ "judged_hash": "e35b902b14e3a4e2582378bb397110d2ad004291babc0f3ada6b09c14b366b45",
+ "confidence": "high"
+}

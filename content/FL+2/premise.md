@@ -15,7 +15,7 @@ Readers write a sentence with a reason.
 
 **Expected failure and retry.** The first grabs go well, so Teo yanks the GRIP plunger hard. The jaws go limp and a string of bubbles zips into the tube. Mira sees the bubbles start at the joint: the tube is loose there. Pia re-seats it, wraps it with tape and refills under water. Now a firm pull closes the jaws every time, and the cork stays put.
 
-**Story Return.** Their claw opens on a push and closes on a pull. Mira's Logbook: "When I pull, the air outside pushes the small plunger in." The long lever hole grabs the cork 8 times out of 10; the short one only 4. The children write a sign for the shop owner: "Your claw can let go too. Water can pull, if no air gets in."
+**Story Return.** Their claw opens on a push and closes on a pull. Mira's Logbook: "When I pull, the air outside pushes the small plunger in." The long lever hole grabs the cork 8 times out of 10; the short one only 4. The children write a sign for the shop owner: "Your claw can let go too. A pull works through water, if no air gets in."
 
 **Stamp Moment.** The child draws open jaws with a push arrow and closed jaws with a pull arrow. They may add three words, such as "pull closes too".
 

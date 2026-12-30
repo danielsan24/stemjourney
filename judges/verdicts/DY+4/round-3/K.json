@@ -1,0 +1,24 @@
+{
+ "judge": "K",
+ "item": "DY+4",
+ "round": 3,
+ "score": 4,
+ "evidence": [
+  "Images viewed: dist/preview/DY+4/page-1.png to page-6.png; experiments/DY+4/cad/out/preview/wheel.png and stand.png. Text also extracted from dist/pdf-a4/DY+4.pdf. I did not run make cad or make build myself: the built PDF is newer than story.md, the illustrations and the CAD source, and the part previews are newer than the CAD source, so the existing outputs were used. Some generated CAD files were rewritten by another process while I judged; the hash was the same before and after.",
+  "K5.1: the effect is visible without a tool: the passenger rises and the 40 cm flag reaches the drum. Page 5 step 6 asks 'Does the passenger rise?', page 5 top says to stop when the flag reaches the drum, page 3 'What to expect' gives 6 to 17 s for one kind of slot and no or almost no rise for the others, page 6 shows the three outcomes.",
+  "expected.md (model estimate, not a bench test): slanted blades reach the flag within a count of 30 in 92.9 % of simulated homes, flat 0.2 %, edge-on 0 %. The condition that would make it fail is weak fanning (0.6 to 1.0 m/s): 46.1 % within the count. Page 2 'Try it once' makes the grown-up test this gently, as the child would, and pages 2 and 5 give the recovery: bigger strokes, or a second person fanning.",
+  "K5.2, fits: bore 4.4 mm on a 3 to 4 mm skewer (0.4 to 1.4 mm clearance, still 0.25 at -0.15); slots hold card of 0.25 to 0.6 mm. The weak case, 0.25 mm card with almost no grip (0.1 N, 0 N at +0.15), is caught by the upside-down test on page 2 with one layer of tape as the adjustment; thick card, tight skewer and touching blades also have a remedy there.",
+  "K5.2, recoveries: page 4 covers a wheel that will not turn and a stand that tips or slides; page 5 covers nothing lifts, more than one kind lifts, passenger stays up, a blade slides out, string does not wind, and a flag that catches. Each starts from something the child can see and ends in an action. The stand would tip without tape (print_notes.md), and step 1 tapes it before the wheel goes in.",
+  "Skills: fixed slots set the angles, so no angle is judged by eye. The fiddly steps (taping, pushing the wheel on, pushing blades) have a grown-up fallback on pages 4 and 5. Resetting the passenger before each try is stated on pages 2, 5 and 6.",
+  "K5.3: day before 25 min; on the day 5 min set-up, 35 or 45 min session and 5 min clean-up, so 45 and 55 min, inside the 45 and 60 min caps of GUIDANCE 3.3. Print about 1.9 h.",
+  "Not a 5: the small gaps under non_blocking remain. They do not stop the main experiment."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/DY+4/story.md, page 2 'Test fit' or page 4 'The wheel will not turn when you tap it?': the wheel's groove takes a skewer of 118 to 122 mm only (print_notes.md, Fits), but the card gives no tolerance and no remedy for a wrong length; pushing the same skewer in again cannot cure it. Add: 'Still touching? Measure the skewer: it must be 12 cm. If not, the grown-up cuts a new one.'",
+  "content/DY+4/story.md, page 6 '9-12: go further': 'Can the wheel still lift it' does not say how high counts. Change to 'Can the wheel still lift it until the flag reaches the drum before you count to 30?'",
+  "content/DY+4/story.md, page 6 '9-12: go further': in the model two blades fail to lift even the bare passenger in at least 1 of 10 homes (expected.md), and the record line has no entry for that. Add: 'Not even the passenger? Write \"none\".'"
+ ],
+ "judged_hash": "e35b902b14e3a4e2582378bb397110d2ad004291babc0f3ada6b09c14b366b45",
+ "confidence": "med"
+}

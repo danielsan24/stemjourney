@@ -132,6 +132,15 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   2 does not say to take the towers off after the trial or that more tape is needed, and "nothing smaller than 30 mm"
   is loose; no easier way for the taping in step 2 or the sliding; small writing lines on page 6; small wording and
   drawing points in the other rows; `experiments/PL+2/spec.md` gives no URL for CAND-101.
+- **Card MC+3** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The turning and the holding are model
+  estimates; a first build must show that one fingertip turns the disc, one tooth a turn, that twisting the wheel does
+  not turn the screw, and that the wheel clicks on and holds. Notes left open (none blocks;
+  `judges/verdicts/MC+3/round-2/`): the peeling help leaves out the wheel's hole and the post, and the E wheel does not
+  cure a tight hole; page 2 does not say to tape the base near the child's edge of the table; pulling the wheel off can
+  lift the taped base, with no line to hold it down; page 6 does not repeat the crack stop line, asks to write where
+  saying would do, and "rubbing holds the wheel" could be put more exactly; the spare wheel is not named at clean-up;
+  some thread facets lean more than 45 degrees; two 0.5 mm axial gaps are not named parameters; the E wheel's bore is
+  no looser; the CORE One+ and K3 profiles were not sliced; small drawing points (the "post" leader, the dark triangle).
 - **The other 58 prepared Optional episodes:** their specs were written before any CAD existed. The triage
   (`experiments/OPTIONAL_TRIAGE.md`) says which to build, simplify, merge or hold. Eleven of the 13 that were known to reuse
   Core parts name wrong sizes, so check the real CAD first (`experiments/CARD_A_BRIEF.md`).
@@ -330,6 +339,43 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   the last turn, the row for gaps does not suggest a fresher marker, and step 11 names only one end of the short arm;
   the 12 cm estimate is not given for hole 2 (about 10 cm); step 8 does not say that the grown-up takes off a stiff
   cap; small drawing points on pages 4 and 5.
+- **Card FL+2** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The claw's movement and squeeze are
+  model estimates; a first build must show that the tube stays on both tips on a hard pull, that the slider glides on the
+  rail, and that the jaws open, close and hold the paper ball while the claw is lifted. Notes left open (none blocks;
+  `judges/verdicts/FL+2/round-2/`): the help rows do not name steps 2 to 7 or an oversize ball for jaws that open too
+  little, or a dripping or slipping join; page 3 does not give the child the tube's end in "You do" or say where the ball
+  goes at clean-up; page 5 does not repeat the line against putting the tube round a neck; the easier grip for a hard pull
+  appears only on page 6; page 1's "Needed" list and page 5 step 7 are dense; in the pictures the grown-up's hand reaches
+  the rear seat, page 3 shows the slider already on the rail, page 4 draws no hand on the tube, and step 8 shows two
+  moments at once; the cradle's 0.70 mm play is above the free-fit class (declared in
+  `experiments/FL+2/cad/print_notes.md`) and one parameter sets both rail clearances; the Prusa and Creality profiles
+  were not sliced; the FL+2 rows of `print/a1mini.md` still describe the dropped gantry design.
+- **Card MC+1** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The holding of the bottle is a model
+  estimate; a first build must show that the click arm springs back at every tooth, holds the hanging bottle and keeps
+  its spring. Notes left open (none blocks; `judges/verdicts/MC+1/round-2/`): the looser and snugger winders carry no
+  mark and look the same; `experiments/MC+1/cad/print_notes.md` omits the thin flange rim and places the two 1.6 mm
+  bridges wrongly; page 1 gives no table height and no kind of tape; page 4 does not name a string caught under the
+  winder, and its "grown-up reads" tag comes after the steps; page 6 leaves the stopping tooth to a picture label, states
+  the sinking distance as fact, gives no reason for the most it can sink and does not say who steadies the ruler; small
+  wording and drawing points in the other rows.
+- **Card EM+2** (2026-12-30) passed its seven AI judges in round 3 and was sliced. The pull is a model estimate; a first
+  build must show that the screw turns with two fingers, that tape holds its nut down under the magnet, and that a kitchen
+  scale follows the change of a few grams from turn to turn. Notes left open (none blocks;
+  `judges/verdicts/EM+2/round-3/`): Prusa and Creality profiles were not sliced, and two fits lie outside the free-fit
+  class (reasons in `experiments/EM+2/cad/print_notes.md`); page 6 does not say how far apart three tries may be at turn
+  0, its "Nut turns or lifts?" row does not say to take the wand away first, and it calls the field the "pull"; page 3
+  does not say who takes the wand out; page 4 step 5b and page 5 step 8 lack their own easier way; page 5 does not say
+  how to find the middle number; page 2 does not say which side of a wide scale to use; small wording and drawing points
+  in the other rows.
+- **Card DY+4** (2026-12-30) passed its seven AI judges in round 3 and was sliced. The lifting is a model estimate; a first
+  build must show that the slanted blades take the flag up to the drum before a count of 30 with a child's fanning, and
+  that the flat and edge-on blades hardly lift the passenger. Notes left open (none blocks;
+  `judges/verdicts/DY+4/round-3/`): no remedy for a skewer cut to the wrong length; the 9-12 task does not say how high
+  counts or how to record that two blades lift nothing; no easier way for a child who cannot fan for a count of 30; seven
+  tape strips are cut and five are used; the cut string end is not sent to the bin; the 4.4 mm bore lacks the
+  bought-object allowance on a 4 mm skewer (reason in the print notes); two mesh-check remarks in
+  `experiments/DY+4/cad/print_notes.md` need correction; the DY+4 rows of `print/a1mini.md` still describe the dropped
+  design; CAND-044 has no URL; small drawing points on pages 4 to 6.
 
 ## 3. Languages
 

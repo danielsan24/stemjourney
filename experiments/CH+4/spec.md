@@ -9,109 +9,124 @@ branches_from: CH-1
 row: R07
 bands: [9-12]
 difficulty: 2
-session_minutes: {6-8: null, 9-12: 50}
-print_hours: 2.3
-filament_grams: 70
-mass_model: corrected
+session_minutes: {6-8: null, 9-12: 35}
+print_hours: 2.41
+filament_grams: 67.0
 source_candidates: [CAND-271]
 licence_provenance: redesign-from-concept
 status: prepared
-mass_at_risk: true
 ---
 
-# CH+4 — Molecules You Can Hold
+# CH+4: Molecules You Can Hold (activity card)
 
-## 1. Concept
-Molecules are atoms joined at fixed angles, so each has its own shape: water is bent, carbon dioxide is straight, and methane is a three-dimensional pyramid.
-- **6–8:** not a 6–8 episode (abstract scale; atom names). A younger sibling can be the "counter": they count the atoms in each model and find the one that matches a picture card ("two little balls and one big one"). The one true sentence for them: "Everything is made of tiny pieces joined together in shapes."
-- **9–12:** atoms join by bonds, and the bonds around an atom spread out as far from each other as they can. Carbon's four bonds point to the corners of a pyramid (109.5° apart); oxygen in water has two bonds and two lone pairs, giving a bent shape (about 104.5°); carbon dioxide's two double bonds point opposite ways (180°). The models are about 100 million times bigger than real molecules, and real atoms are not coloured balls; the models show counts and angles, not what atoms look like.
+An activity card (`design/CARD_TEMPLATE.md`), English only, 6 pages (`pages.json`). The words to print are in `contract.json`.
 
-## 2. Bands and what differs
-| | 6–8 | 9–12 |
+## 1. What the card does
+Nine printed balls with letters, four pegs and two links build three molecules, one after the other: water, carbon dioxide, methane. The holes point where scientists have measured the bonds. A sheet of paper shows the shape: its corner is a square corner, its long edge is straight.
+
+- **Question:** Water and carbon dioxide each have three atoms. Do they have the same shape?
+- **One thing changes:** the middle atom.
+- **Answer:** no. Water is bent, a little wider than the corner of the paper (104.5°). Carbon dioxide is straight (180°). Methane, with five atoms, is a pyramid that stands on any three hydrogens (109.5°).
+- **Idea:** the bonds of a middle atom point as far apart as they can. In water the oxygen has two more pairs of electrons that make no bond. They need room too.
+- **Honest wording:** the holes were put there by us, from measurements. The model copies a shape; it does not prove it. Real atoms are not coloured balls on pegs, and they sit much closer together. The models are 420 to 490 million times bigger than the molecules, bond for bond: the card says "more than 400 million".
+
+## 2. The numbers, and how sure they are
+Model: `model.py`, results `expected.md`. All are **model estimates, not bench-tested**.
+
+| what the child sees | model | in 9 of 10 simulated homes |
 |---|---|---|
-| child's role | not in band; sibling role: counts atoms, matches models to picture cards | predicts each shape by drawing, builds water, carbon dioxide and methane, measures angles with the protractor card (booklet page glued on card), then "rebuilds" the fizz reaction from CH-1 (baking soda + vinegar → carbon dioxide) by counting atoms |
-| reading | read-aloud by the adult (sibling role only) | reads alone |
-| steps the child does | (sibling) count and match | draw-predict → build 3 molecules → measure angles → atom count of the fizz gas |
-| prediction form | (sibling) pick a picture: which model is water | a sketch + sentence for each molecule: "Water will be straight/bent because…" |
-| why-it-works | (sibling) picture: water's three atoms | Claim–Evidence–Reasoning with their angle readings |
+| water: letter H outside the paper's corner | 11.8 mm | 6 to 18 mm; the whole letter is outside in 98.7 % |
+| carbon dioxide: letter O beside the paper's edge | 0 mm | 6 mm to either side; the letter is 8 mm tall |
+| methane: hydrogens on the table | 3 of 4, 90 mm tall | geometry |
+| push that seats a peg / a link | 16 N / 15 N | 9 to 25 N / 9 to 24 N |
+| pull that draws it out | 5 N / 5 N | 2 to 9.5 N / 2 to 9 N |
 
-## 3. Pedagogical devices used
-- **POE:** sketch each shape → build → explain (introduced MS-1).
-- **5E:** episode spine.
-- **CER (9–12):** from the measured angles.
-- **Productive failure:** Mira draws water as a straight line H–O–H, "the neatest"; the oxygen's sockets only take the hydrogens at a bent angle, and her straight build will not fit. The peg sockets are the evidence (introduced MS-1).
-- **Dialogic prompts:** "Why won't the straight water fit?", "What is different between oxygen in water and carbon in CO₂?", "Is a real atom red?"
-- **Guided-discovery fading:** water is pictured; methane and CO₂ are built from the rule "bonds spread out".
+**2000 simulated homes** (printer, stiffness, friction, tired springs, play in the joints, paper laid askew, reading error, all varied at once):
 
-## 4. Builds on
-- **Earlier episodes:** CH-1 (kitchen substances; acids and bases; the fizz of baking soda and vinegar that makes a gas). Optional: CH+3 if done (the fizz gas).
-- **Prerequisites for an optional entry:** CH-1 done. Skill: kitchen-lab rules (no chemicals are used in this episode except an optional tiny fizz).
+| arrangement | share of homes in which it works |
+|---|---|
+| **chosen: one size of slit peg and link** | 97.5 % |
+| plain peg without a slit, one size (joint only) | 39.5 % |
+| plain peg without a slit, best of S, M and L (joint only) | 78 % |
 
-## 5. Episode premise
-Teo asks what the bubbles in the cabbage fizz actually are. Mira's book says "CO₂" and "H₂O", which look like codes. The children print atoms with angled sockets and discover that the codes have shapes. Side-quest off Cabbage Colour Detective. Full premise: `content/CH+4/premise.md`.
+"Works" means: every joint goes in with 40 N or less, holds 1 N or more, water looks bent and carbon dioxide straight. The heaviest thing that hangs from one peg weighs under 0.9 N, computed as if solid.
 
-## 6. Predicted result, failure modes and recoveries
-- **Expected observation:** water builds only bent (≈ 104.5° on the protractor card), CO₂ only straight (180°), methane as a pyramid that stands on any three hydrogens. Children often predict all three as flat; the models show otherwise.
-- **Designed expected failure (productive failure):** a straight water model does not fit the oxygen's sockets.
-- **Failure modes:**
+**What is not known:** the friction and the spring of printed PLA, and the push a child of 9 gives (40 N assumed). So the grown-up tries every joint once, the day before.
 
-| symptom | cause | recovery |
+## 3. Ages
+9–12 only. The child guesses, builds, looks with the paper and explains from the holes. Go further: draw the three shapes from above, or ask why four hydrogens never lie flat. A younger child can count atoms and find letters. Session about 35 min.
+
+## 4. Reuse of other parts: none
+The card needs no part of another station. The prepared spec named none.
+
+## 5. Steps (pages 4 and 5)
+1. **Guess first,** with the box closed: both straight, both bent, or one of each?
+2. **Pegs in:** stand two hydrogens on the table, hole up. Turn a peg until it slips in, push it down until it stops.
+3. **Water:** push the water oxygen (two square holes) down onto one peg, then onto the other. Lay it down, letters up.
+4. **Look:** the corner of the paper on the O, one edge over one H. Where is the other H?
+5. **Carbon dioxide:** a link into each slot oxygen, then push the slot carbon down onto one link and onto the other.
+6. **Look:** the long edge of the paper over one O and the C. Where is the other O?
+7. **Take the water apart,** pulling straight. Its two hydrogens and pegs are needed again.
+8. **Methane:** pegs in all four hydrogens; push the four-hole carbon onto them, one by one.
+9. **Stand it on the table.** How many hydrogens touch? Turn it over and count again. Then count the pieces back into the box.
+
+**It comes apart again:** a straight pull on two balls. Nothing clicks, locks or springs away.
+
+## 6. If it doesn't work
+| sign | cause | do |
 |---|---|---|
-| bond pegs fall out | socket loose (printer variation) | use the S/M/L peg variant from the strip; or one turn of tape on the peg (adjustable) |
-| bond pegs won't go in | socket tight | use the S peg; twist gently while pushing |
-| double bond won't seat | wrong peg | double bonds use the flat two-prong peg marked "=" |
-| angle reading way off | protractor card not centred on the middle atom | put the card's centre hole over the middle atom's top dimple |
-| hydrogen spheres roll away | round | each atom has a flat seat facet; rest it on the facet |
+| a ball falls off its peg or link | loose spring | push it in until it stops; then one turn of sticky tape round that end (grown-up; nobody has tried this yet) |
+| a peg will not go in | not lined up, or a thin plastic thread in the hole | a quarter turn; clear the hole; the grown-up pushes it straight down on the table |
+| a link will not go in | square hole, or not lined up | links fit only the flat slots; line it up; the grown-up pushes a stiff one straight down on the table |
+| two balls will not come apart | tight | pull straight, never sideways; the grown-up pulls |
+| the molecule rocks | a letter looks sideways | that ball off, turn it, push it on again |
+| the other H is under the paper | paper askew, peg not home | lay the paper again; push both pegs in |
+| the letters of carbon dioxide are not in line | the same | the same, with the links |
+| a peg snaps | sideways force | stop; bits in the bin; a new peg before the next session |
 
 ## 7. Time
-- **Printing:** ≈ 2.3 h, 70 g on the corrected mass model (Q-009), 2 plates. Atoms are hollow, 1.2 mm walls (not load-bearing), with a solid boss round each socket. Per part (shell = min(volume, area × 0.85 mm), 20 % infill, PLA 1.24 g/cm³, 8 mm³/s):
-  - carbon (×2): hollow Ø 36, 4 socket bosses; volume ≈ 6.1 cm³, area ≈ 96 cm² each → 7.6 g each, 15.2 g, 0.42 h
-  - oxygen (×3): hollow Ø 33, 2 socket bosses; volume ≈ 4.6 cm³ each → 5.7 g each, 17.1 g, 0.48 h
-  - hydrogen (×6): hollow Ø 30, 1 socket boss; volume ≈ 3.5 cm³ each → 4.4 g each, 26.2 g, 0.73 h
-  - single-bond pegs (×8: 6 M, 1 S, 1 L): Ø 6 × 35 with collar; ≈ 1.1 cm³ each → 8.3 g, 0.23 h
-  - double-bond pegs (×2): 35 × 14 × 4; ≈ 2.0 cm³ each → 3.3 g, 0.09 h
-  - plate overhead 2 × 0.15 h. Total 70.0 g, 2.25 h (rounded to 70 g, 2.3 h).
-- **Family session:** 9–12: 50 min.
-- **Adult prep:** 10 min: check peg fit and sort pegs by S/M/L; glue the booklet's protractor page on card, cut it out and poke the centre hole with a pencil.
-- **Mass at risk (corrected model, shrink pass 2026-10-27):** the plan above is on the corrected model but no CAD exists yet; `tools/check_mesh.py` must confirm ≤ 72 g and ≤ 3.6 h when the CAD is built, then the `mass_at_risk` flag is cleared.
-- A1 mini: native fit (planned: no printed part in this spec is over 170 mm, per the survey in `print/a1mini.md`; `tools/cad_check.py` confirms it, and the plate count, when the CAD exists). HUMAN_DIRECTIVES 15.
+- **Printing:** 1 plate, 2.41 h, 67.0 g (slicer estimate, `release/slicer.json`; sliced only).
+- **Grown-up before:** about 15 min: clear the pieces, test fit, build each molecule once. **Session:** 35 min, with 5 min to count the pieces back.
 
-## 8. Bill of materials
-**Printed parts**
+## 8. What you need
+| printed part | size (mm) | what it does |
+|---|---|---|
+| hydrogen ball ×4 | 32 across | end atom, one square hole, letter H |
+| water oxygen ×1 | 34 across | two square holes, 104.5° apart, letter O |
+| slot oxygen ×2 | 34 across | end atom of carbon dioxide, one slot, letter O |
+| four-hole carbon ×1 | 36 across | four square holes, 109.5° apart, letter C |
+| slot carbon ×1 | 36 across | two slots, opposite, letter C |
+| peg ×4 | 36 × 7.5 × 6.6 | single bond, slit at both ends |
+| link ×2 | 36 × 13 × 4 | double bond, two bars |
 
-| name | function | rough size (mm) | filament | S/M/L |
-|---|---|---|---|---|
-| carbon atoms (×2) | hollow Ø 36 spheres with 4 sockets at tetrahedral angles (109.5°) and an alternative CO₂ version with 2 opposite double-bond slots (one of the two carbons); embossed "C"; flat seat facet | Ø 36 | PLA | — |
-| oxygen atoms (×3) | hollow Ø 33 spheres: one water-type with 2 single sockets at 104.5°, and two CO₂-type with 1 double-bond slot; embossed "O" | Ø 33 | PLA | — |
-| hydrogen atoms (×6) | hollow Ø 30 spheres with one socket; embossed "H" | Ø 30 | PLA | — |
-| single-bond pegs (×8) | 35 mm pegs with a stop collar, so they can't push all the way in; 6 M for water and methane, plus 1 S and 1 L | Ø 6 × 35 | PLA | S/M/L pegs (Ø 5.8 / 6.0 / 6.2) on a strip |
-| double-bond pegs (×2) | flat two-prong link marked "=" | 35 × 14 × 4 | PLA | — |
+15 pieces. **Needed, from home:** paper, 1 sheet, A4 or Letter, with square corners. **Nice to have:** a pencil; sticky tape, for a loose peg; a cardboard box with a lid for the pieces. **Bought:** nothing.
 
-All spheres print without supports: each is cut flat at −45° latitude (the seat facet), so no overhang exceeds 45°; sockets are teardrop bores; the hollow inside has a pointed (45°) roof, so it needs no support either. Every part is ≥ 30 mm.
+Shrink pass: the first CAD (balls 33, 35 and 37 mm) sliced at 71.6 g and 2.52 h, model 80.3 g. Balls 1 mm smaller: 67.0 g and 2.41 h, model 75.2 g. Smaller still would bring the hydrogen close to the 30 mm floor; hollow balls save nothing, because their inner walls weigh as much as the light infill.
 
-Episode total: **≈ 70 g, ≈ 2.3 h** (corrected-model plan, not yet confirmed by CAD).
+A1 mini: native fit.
 
-- **Shrink pass:** 90.0 g, 4.51 h → 70 g, 2.3 h (corrected model). Tried and kept: atoms printed hollow with 1.2 mm walls instead of infilled solids (the biggest saving); carbon Ø 40 → 36 and oxygen Ø 36 → 33 (still told apart by letter and size; hydrogen stays Ø 30, the small-part floor); the printed protractor card replaced by the booklet's protractor page glued on card; single-bond pegs 10 → 8 (6 needed at once, plus S and L); 2 plates. Tried and rejected: 4 hydrogens instead of 6 (water and methane could no longer stand side by side). Under the 72 g / 3.6 h target; every shape and angle is unchanged. Atoms are told apart by embossed letter and size, not by colour (any colour filament works; colours used by chemists may be added as an option).
+## 9. Safety
+In full in `contract.json`, `required_lines`.
+- **Designed out:** no magnets, no chemicals (the optional fizz cup is gone), no loose size variants, no small parts, no blade, heat, water or pressure.
+- **Small parts:** every piece is 32 mm or more in one direction. A snapped half of a peg would be about 12 mm long and can choke: pegs and links are looked over before every session, broken bits go in the bin, all of it stays out of reach of children under 3. Count 15 pieces back.
+- **Pinch:** fingers stay out from between two balls; the grown-up does the stiff ones.
+- **Balls on the floor:** pick them up at once. Nobody throws them. Nothing goes in the mouth.
+- **Stop** if a peg, a link or a ball cracks, or a bit snaps off or stays stuck in a hole.
 
-**Home kit:** pencil; paper; ruler; card (cereal box) and white glue for the protractor card (protractor page in the booklet; the adult pokes the centre hole with a pencil). Optional for the reaction box: 1 teaspoon baking soda + 2 tablespoons white vinegar (5 % acidity) in an open cup, to watch the gas the models represent.
-
-**Top-up:** none (the source's embedded magnets are replaced by printed peg-and-socket bonds).
-
-## 9. Safety notes (feeds the Grown-up check)
-- **Magnets (rule 18):** none; the bonds are printed pegs.
-- **Small parts (rule 21, F13):** every part is ≥ 30 mm (hydrogen Ø 30, pegs 35 mm). The peg tips are rounded. Younger children in the house: the models are a bag of 21 pieces; count them back into the box; a toddler should not play with the pegs.
-- **Chemicals (F4, optional box only):** 1 teaspoon baking soda + 2 tablespoons 5 % white vinegar in an open cup; nothing is tasted; poured away after; no other chemicals.
-- **Pressure (F12):** the optional fizz is in an open cup.
-- **Heat, batteries, tools, water beyond the optional cup, launched or rotating parts:** none.
-- **Printing (F9):** adult prints in a ventilated room; children away from the running printer.
-- **What the adult does:** checks peg fit; runs the optional fizz cup; asks "is a real atom red?"
-- **What the child does:** predicts shapes, builds, measures angles, counts atoms, explains.
-- **Clean-up:** count all 21 parts back into the box.
-
-## 10. Curriculum fit
-- **Indicazioni Nazionali:** science — matter is made of tiny particles; transformations; models; mathematics — angles and solid shapes.
-- **NGSS (K–6 practices):** developing and using models; using mathematics (angles). Content pointer: 5-PS1-1 (matter is made of particles too small to be seen).
+## 10. Curriculum
+- NGSS: 5-PS1-1 (matter is made of particles too small to be seen); practice "developing and using models". Indicazioni Nazionali: Scienze (matter and its models), Matematica (angles, solid shapes).
 
 ## 11. Licence provenance
-- Source candidate CAND-271: Prusa blog "Stampiamo degli atomi" (https://blog.prusa3d.com/it/stampiamo-degli-atomi-lapprendimento-della-chimica-a-scuola-non-deve-essere-noioso_74320/), © blog; model licence not checked (model host blocked).
-- **Redesign from concept: no geometry, text or images copied.** Sphere sizes, sockets, pegs and the protractor page are original designs; bond angles are standard published values (water 104.5°, methane 109.5°, CO₂ 180°). No brand name appears in child-facing text.
+CAND-271: Prusa blog "Stampiamo degli atomi" (https://blog.prusa3d.com/it/stampiamo-degli-atomi-lapprendimento-della-chimica-a-scuola-non-deve-essere-noioso_74320/), © blog; model licence not checked. Redesign from concept: no geometry, text or images copied. Bond angles and lengths: NIST Computational Chemistry Comparison and Benchmark Database, SRD 101, experimental geometries, read 2026-12-30: https://cccbdb.nist.gov/exp2x.asp?casno=7732185 (water), https://cccbdb.nist.gov/exp2x.asp?casno=124389 (carbon dioxide), https://cccbdb.nist.gov/exp2x.asp?casno=74828 (methane); facts, cited only.
+
+## 12. Needs a human
+No part has been made. Still to try on a bench: push and pull of every joint, ten times each; whether the springs tire; one turn of tape on a loose end; the push of a child of 9; the roofs of the square holes; whether the balls stay on the plate.
+
+## 13. Changes from the prepared spec
+- **One peg size** (triage). A plain peg in S, M and L would hold in 78 % of homes; a slit peg that springs holds in one size. Round pegs became square: the side-lying holes stand on a corner and need no support, and the peg grips alike in all four ways of turning.
+- **Four hydrogens instead of six, 4 pegs instead of 8, one molecule at a time** (triage): 15 pieces instead of 21.
+- **No protractor card.** A sheet of paper laid on top shows bent against straight without glue, cutting or reading degrees.
+- **No fizz cup,** so no chemicals and no spills.
+- **The straight water that "will not fit" is gone:** the holes do not let a child try it. The guess comes first, with the box closed.
+- **Balls** 32, 34 and 36 mm instead of 30, 33 and 36, solid with light infill instead of thin shells, each with a flat side opposite its letter, so that the molecules lie still.
+- **Print:** 70 g and 2.3 h planned; now 67.0 g and 2.41 h (slicer). Session 35 min instead of 50. The story sections went out.

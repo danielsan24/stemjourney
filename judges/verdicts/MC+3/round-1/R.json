@@ -1,0 +1,33 @@
+{
+ "judge": "R",
+ "item": "MC+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images, one by one: dist/preview/MC+3/page-1.png, dist/preview/MC+3/page-2.png, dist/preview/MC+3/page-3.png, dist/preview/MC+3/page-4.png, dist/preview/MC+3/page-5.png, dist/preview/MC+3/page-6.png. Also viewed desaturated copies of all six pages.",
+  "R5.1: tools/check_pdf.py reports min_text_pt 11.0; span sizes in dist/pdf-a4/MC+3.pdf are 11.0-11.5 pt for body, 11 pt or more for figure labels; only the page number is 9 pt. templates/booklet-a4.css margins are 14-16 mm.",
+  "R5.2: in the greyscale copies every instruction stays readable. Base and wheel fall to nearly the same grey (pages 1-6), but parts are told apart by shape, black outline and word labels; the colour chips on page 4 carry the names '1 x base', '1 x screw', '1 x wheel'; guesses A/B/C on page 5 differ by arrows, a cross and words. Page 2 says one filament colour is fine and the arrow is the pointed knob shape.",
+  "R5.2, minor: the start triangle is a small dark-outlined mark on the dark blue base. It is labelled on page 1 and in step 3 (page 4), but not in step 2, the first step that needs it ('Point the knob at the triangle'); in greyscale it is faint there.",
+  "R5.3: left-aligned ragged-right sans-serif, line-height 1.4 (templates/booklet-card.css), strong contrast, no italic or all-caps paragraphs, no text over busy pictures. Bold is kept to lead-ins and safety lines.",
+  "R5.4: the band is 9-12 only; a younger child watches the arrow (page 1). Parts are large (wheel about 38 mm, disc 58 mm), the disc needs one fingertip in a hollow, the grown-up tapes the base and clears the prints, and step 2 has 'Tricky? The grown-up presses it down.' Step 6, the finger-and-thumb twist, is the one pinch-grip action with no stated alternative.",
+  "R5.5: nothing bought, no garden, car or appliance; only two strips of tape and a firm table, and pencil and paper are optional. Fits a 180 mm bed.",
+  "R5.6: a card has no characters; the hands shown have different skin tones (page 2 against pages 1, 3, 4, 5) and the text speaks of 'grown-up' and 'child' with no assumed family.",
+  "Plain English: short literal sentences and no back-reference to other episodes. One part feature has two names, 'knob' and 'arrow'; page 1 links them with the label 'knob = arrow'."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+3/story.md, page 5, step 6: after 'Watch the disc.' add '**Tricky?** The grown-up twists gently, and you watch the disc.'",
+  "content/MC+3/illustrations/step-2.svg (page 4): add the label 'triangle' with a leader line, as in step-3.svg, so that the mark is found in greyscale at the first step that uses it.",
+  "content/MC+3/story.md, page 4, step 4: change 'How far did the arrow go?' to 'How far did the arrow (the pointed knob) go?', so that a reader does not have to remember the page 1 label."
+ ],
+ "judged_hash": "2803a60ac6cbad9b27dbdb0d16f8e3e0dfdcea40800e78f2bff920650a6cd7d2",
+ "pages_viewed": [
+  "dist/preview/MC+3/page-1.png",
+  "dist/preview/MC+3/page-2.png",
+  "dist/preview/MC+3/page-3.png",
+  "dist/preview/MC+3/page-4.png",
+  "dist/preview/MC+3/page-5.png",
+  "dist/preview/MC+3/page-6.png"
+ ],
+ "confidence": "high"
+}

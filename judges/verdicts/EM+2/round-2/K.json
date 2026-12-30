@@ -1,0 +1,26 @@
+{
+ "judge": "K",
+ "item": "EM+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Inputs: spec.md, expected.md, model.py, cad/em_plus_2.py, parts.json, features.json, assembly_checks.json, check_mesh.json, print_notes.md; the existing built PDF and CAD output were used (dated after their sources), not rebuilt. Viewed as images: all six pages of dist/pdf-a4/EM+2.pdf (rendered to PNG) and experiments/EM+2/cad/out/preview/stand.png, nut.png, nut_L.png, screw.png.",
+  "K5.1 met. Success is a falling row of whole grams the child reads and writes (p5 table). p6 states it: 'The first turn takes away the most', less than half left after turn 1, almost nothing after four. expected.md (estimate, no bench test): 68-202 g, 19-55, 7-16, 2-6, 0-2 g against 1 g scale noise, so turns 0 to 2 are far above noise. The largest unknown, the coin's steel (0.65-1.1 assumed), scales all the numbers and leaves the pattern.",
+  "Sloppy build tolerated: turn 0 is set with a paper strip, so scale height and print error drop out; later gaps are counted 4 mm turns; the model allows 5 mm off-centre and the p4 step 4 ring guides the placing. Failure condition: a capsule the wrong way round, which the p6 'Under about 50 g' row catches.",
+  "Slot heights recomputed from em_plus_2.py (shelves 26.0, 38.8, 51.6 mm; screw and nut 49 mm; travel 30 mm): the p2 rule 'lowest slot that leaves a gap of at least 17 mm' gives a slot with enough travel for platforms from about 14.4 to 50 mm, before the head's play of up to 0.9 mm.",
+  "K5.2 met but for polish. Thread 0.35 mm radial and 0.30 mm per flank, still free at -0.15 mm; p2 gives ten turns, then nut_L. Scale, bottle, magnet and coin sizes are stated on p1. p6 has seven rows with a visible symptom and an action: small number, number drops, over 5 g left, scale off, nut lifts, rim down early, rounds far apart.",
+  "No unstated skill: turning direction is given in words and arrows (p4 step 5a, p5 step 8), a tape pointer covers a pointer that ends up out of view (p4 step 5b), the grown-up tries steps 3 to 8 the day before (p2), and roles can be swapped (p5 'Tricky?').",
+  "K5.3 met: p3 set-up 10 + guess 3 + rounds 15 + result 10 + clean-up 7 = 45 min, as on p1; the graph adds about 10 min, still within 60 min for ages 9-12. Preparation, about 15 min, is stated on p1."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/EM+2/story.md, p4-5: the scale is tared at step 3, then taping, paper strip, line and the 3 min guess (step 6) follow before the first reading, so a scale with a short automatic switch-off can go dark in the first round. The p6 row recovers it; putting the guess before step 3 would avoid it.",
+  "content/EM+2/story.md, p2 Test fit: 'The wand's handle slides into each slot' has no action if it does not. Add: clear strings from the slot and the handle's edges. Also carry over the print_notes.md remedy for a wand that wobbles or rocks: one strip of tape on the handle.",
+  "content/EM+2/story.md, p5 step 7: 'Write it under turn 0' is repeated through step 8's 'Do step 7 again'. Add in step 8: write it under the next turn.",
+  "content/EM+2/story.md, p5 step 9: 'Turn back up four turns' does not repeat the direction. Add 'to the left'.",
+  "content/EM+2/story.md, p6 row 'Under about 50 g': add that if all is right, a small number is fine and the pattern still counts.",
+  "content/EM+2/story.md, p2 slot choice: at the 15 mm lower limit the top slot leaves 17.6 mm, or about 16.7 mm if the head hangs by its full play, so the '17 mm' test can just fail although four turns (16 mm) still fit. State the minimum platform height as 16 mm."
+ ],
+ "judged_hash": "0abe6887b762ac0f3670b90603be937945853ccbe07ab73fa4069dbe04b41a8b",
+ "confidence": "med"
+}

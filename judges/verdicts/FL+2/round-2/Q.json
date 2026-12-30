@@ -1,0 +1,34 @@
+{
+ "judge": "Q",
+ "item": "FL+2",
+ "round": 2,
+ "score": 4,
+ "evidence": [
+  "Images opened: experiments/FL+2/cad/out/preview/frame.png, experiments/FL+2/cad/out/preview/slider.png, and dist/preview/FL+2/page-1.png, dist/preview/FL+2/page-2.png, dist/preview/FL+2/page-3.png, dist/preview/FL+2/page-4.png, dist/preview/FL+2/page-5.png, dist/preview/FL+2/page-6.png. Also viewed: magnified crops of the figures on pages 1 to 6 from dist/pdf-a4/FL+2.pdf, only to check pointer ends.",
+  "Q5.1 count: spec.md section 8 and parts.json list frame x1 and slider x1; page-1.png shows 'frame x1' and 'slider x1', the text beside it says the same, and page-4.png step 1 repeats '1 x frame', '1 x slider'. No picture shows a printed part that does not exist.",
+  "Q5.1 shape: frame.png against page-1.png (parts box) and page-4.png step 1: handle with cut corners, rear seat, two headed posts, light window, two ribs, wing slot, fixed jaw with turned-in tip and dovetail rail all match, not mirrored. slider.png against the same figures: U-shaped rear wall, thumb slot, long moving jaw with tip turned towards the fixed jaw, two ribs and slab all match.",
+  "Q5.2 labels: page-2.png 'wing slot', 'thumb slot', both 'seat', 'rail', 'slider' end on the features named in features.json. page-5.png step 7 'wing slot', 'wings', 'thumb slot', 'thumb rest', 'post', 'rubber band' and step 8 'moving jaw' end on the right feature. page-4.png 'line 10', 'line 6', 'line 2' end at the ring's edge nearest the tip, as step 2 tells the child to read it.",
+  "Q5.3 order: page-4.png step 1 puts the slider on the open rail end, thumb slot first, before the syringe goes in; with the dovetail (fl_plus_2.py RAIL_UND 2.4) this is the only way on. page-5.png step 7 drops the syringe in from above with wings and thumb rest in open-topped slots, then the band goes under both post heads. All feasible.",
+  "Q5.3 states agree: claw syringe on line 2 in steps 5 to 7 with jaws nearly shut; hand syringe right in and jaws wide in step 8 and step 9 (page-5.png); hand syringe on line 5 and the 40 mm ball between both jaws in the answer (page-6.png). Guesses A to C on page-5.png are a true top view, as in frame.png and slider.png.",
+  "page-1.png hero: the claw is turned handle up, jaws down, as held in the game on page 6; the syringe side, jaw side and slider direction stay correct.",
+  "Q5.5: the printed parts in the figures are drawn directly from the CAD (content/FL+2/illustrations/make_figs.py loads fl_plus_2.py), so proportions follow the CAD; design/style/assets.svg holds no separate drawing of these parts.",
+  "Why 4 and not 5: small picture slips remain (see non_blocking); none changes a part, a count, an orientation or a step."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/FL+2/illustrations/make_figs.py holder() (steps 8 and 9 on page 5, answer on page 6): the grown-up's flat hand lies on the rear corner of the handle and its fingertips reach the barrel end and rear seat. Move it to the middle of the handle bar, closed round it as in the hero on page 1.",
+  "content/FL+2/illustrations/make_figs.py adult_setup() (page 3): the slider is already on the rail, but step 1 on page 4 starts with it off. Draw the slider beside the frame.",
+  "content/FL+2/illustrations/make_figs.py step4() (page 4): the text says a grown-up holds the tube's free end deep in the water, but no hand is drawn at the tube. Add a grown-up's hand on the tube at the jug.",
+  "content/FL+2/illustrations/make_figs.py step8() (page 5): the push arrow and the ball already in place show two moments in one picture. Mark the order with 'first: push' and 'then: ball', as step 4 does."
+ ],
+ "judged_hash": "c0918b5f7f9dcc85e14da0d54e5fc60dc087e01e380f14c11c991fd849ba7944",
+ "pages_viewed": [
+  "dist/preview/FL+2/page-1.png",
+  "dist/preview/FL+2/page-2.png",
+  "dist/preview/FL+2/page-3.png",
+  "dist/preview/FL+2/page-4.png",
+  "dist/preview/FL+2/page-5.png",
+  "dist/preview/FL+2/page-6.png"
+ ],
+ "confidence": "high"
+}

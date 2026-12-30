@@ -1,0 +1,25 @@
+{
+ "judge": "M",
+ "item": "MC+3",
+ "round": 1,
+ "score": 4,
+ "evidence": [
+  "Viewed as images: dist/preview/MC+3/page-1.png, page-2.png, page-3.png, page-4.png, page-5.png, page-6.png, plus enlarged crops of the page 2 set-up figure and the page 6 answer and go-further figures. Also read: story.md, premise.md, spec.md, expected.md and design/GUIDANCE.md (sections 1 to 6 and the start of 7).",
+  "M5.1 met. Page 6 Why it works: the thread as a slope wound round a rod, the tooth pushing almost along the screw, only a small part of the push trying to turn it, friction stronger. This is the correct self-holding condition (slope angle below friction angle). 'Nothing locks: rubbing holds the wheel. A steep or slippery thread can let the wheel turn the screw' prevents the 'worm gears always lock' misconception.",
+  "M5.2 met. No intention is attributed to parts; 'tries to turn the screw' (page 6) describes a force component and is followed by the comparison with friction.",
+  "M5.3: the card is for 9-12 only, so there is no 6-8 explanation to compare; the 9-12 text keeps the causal chain and links to what the child saw.",
+  "Numbers checked: 9 mm rise over about 82 mm is atan(9/82) = 6.3 degrees; 12 teeth and one thread give 30 degrees per turn and 12 turns per round (pages 4 and 6). The page 6 slope figure is drawn at about the true ratio (0.11), with the push arrow along the screw axis.",
+  "Directions checked. Pages 2, 4 and 5 show the disc turning clockwise seen from the child; pages 2 and 6 show the wheel turning clockwise from above. Sections of experiments/MC+3/cad/out/screw.stl show a right-hand thread with 9 mm pitch, which gives exactly this pairing, so the arrows are right. (The mesh and two CAD/figure sources were opened only for this check; they are outside the listed inputs.)",
+  "M5.4: the result (wheel wiggles, disc does not turn) follows from the model for friction 0.12 to 0.50 (threshold 0.104 thread only). expected.md and spec section 12 say it is a model estimate, with no bench test. Page 2 says 'What to expect (estimate)', the grown-up tries steps 1 to 7 the day before, and page 6 handles the other outcome ('A very smooth print can slip: write down what you saw'). So the framing is adequate and M3.2 is not reached.",
+  "M5.5 met: mm, cm, g, h and min are used correctly; PLA is named; the card says no oil or grease (page 2), which matches the friction mechanism.",
+  "Real-world link (page 6): many guitar tuning machines do use a small worm and wheel; true as worded with 'Many'."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [
+  "content/MC+3/story.md, 'What did you see?' (page 6): spec section 2 expects the disc to slide in or out by about half a millimetre when the wheel is twisted, but the card never says so, and a child may read it as the disc moving. After 'The disc does not turn.' add: 'It may slide in or out a tiny bit.'",
+  "content/MC+3/illustrations/answer.svg (page 6): the two wiggle arrows float in the air to the left of the knob; move them next to the knob's pointed end so that they clearly show its small to-and-fro turn.",
+  "content/MC+3/premise.md: it still describes the old design (20 turns, two-thread screw that creeps, hanging pot), which contradicts the card's 12 turns and the model's result for two threads. It is not printed; mark it as superseded or update it."
+ ],
+ "judged_hash": "2803a60ac6cbad9b27dbdb0d16f8e3e0dfdcea40800e78f2bff920650a6cd7d2",
+ "confidence": "med"
+}

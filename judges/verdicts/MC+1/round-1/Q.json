@@ -1,0 +1,37 @@
+{
+ "judge": "Q",
+ "item": "MC+1",
+ "round": 1,
+ "score": 3,
+ "evidence": [
+  "Viewed as images: experiments/MC+1/cad/out/preview/base.png, experiments/MC+1/cad/out/preview/winder.png, experiments/MC+1/cad/out/preview/pin.png, and dist/preview/MC+1/page-1.png to page-6.png (all six); figures also enlarged from dist/pdf-a4/MC+1.pdf to check details. Findings were weighed at page scale.",
+  "Count and shape: page-1.png 'What you need' shows base, winder and pin once each, with ×1 in the text, as in spec.md section 8 and parts.json. Against experiments/MC+1/cad/out/preview/base.png the base has the two windows, post, guard ring with its opening, click arm in its slot, slanted tab, grooved nose and curved arrow, and is not mirrored. Against experiments/MC+1/cad/out/preview/winder.png the winder has the 12-tooth wheel, drum, flange with the small hole opposite the slanted arm, and the handle. Against experiments/MC+1/cad/out/preview/pin.png the pin has the half-round flat head, split tail and bulge.",
+  "page-4.png step 1: base only, front edge at the table's edge, only the nose out, tape over both back corners; 'nose', 'edges level' and 'tape' point at the right places.",
+  "page-4.png step 2, left panel: MISMATCH. The base has no winder on it, yet the string runs tight from the bottle up to the nose and ends there. The string is tied to the winder (page 2, 'The string'), which goes on only in step 3, and steps 3 and 4 show the string hanging loose beside the nose; it goes into the groove only in step 5. Nothing in step 2 could hold the string as drawn. content/MC+1/illustrations/make_figs.py step2() builds crane(winder=False, pin=False) and draws the string to z1=-6. The step (bottle on the towel below the nose) can still be done from the text, so Q3.1 and not Q1.1; the 6-8 band rule makes a mismatch on a step blocking.",
+  "page-4.png steps 3 to 5: feasible order. The tab is held out, the winder goes down over the post, the pin goes in from above, split end first, then the string lies in the groove. The 'tab' label is on the tab.",
+  "page-5.png steps 6 to 8: lifting arrow clockwise like the arrow on the base, letting-down arrow the other way; the string leaves the far side of the drum, in line with the nose; in step 8 the click arm is drawn pulled out.",
+  "page-6.png science figure: seen from above, the gentle side lifts the arm when turning and the steep side stands against the tip after letting go; this agrees with ratchet_pts() and arm_plan() in mc_plus_1.py. 'click arm' and 'tooth' point at real features.",
+  "page-2.png and page-3.png: the knot is on top of the flange at the string hole; tail of the pin in the wider hole under the plate; rings 1 teeth, 2 drum, 3 string are at the right places.",
+  "Q5.5: the figures are made straight from the CAD solids by make_figs.py, so a CAD change carries over; design/style/assets.svg holds no separate drawing of these parts that could drift."
+ ],
+ "blocking_fixes": [
+  "content/MC+1/illustrations/make_figs.py step2() (step-2.svg, page 4, step 2, left panel): do not show the string held up by the nose of a base without a winder. Show the winder lying on the table beside the base, with the loose string running from its hole over the table's edge beside the nose (not in the groove) and down to the bottle, as in steps 3 and 4. Record the winder in the figure's state and alt text."
+ ],
+ "non_blocking": [
+  "make_figs.py step3() (page 4, step 3): add a short arrow at the tab showing which way to pull it (away from the winder), and a 'click arm' label on the strip; the text of pages 2 to 5 names the click arm, but it is labelled for the first time on page 6.",
+  "make_figs.py step4() (page 4, step 4): the slanted arrow points at the hole, not along the push. A straight-down arrow beside the pin would show the action.",
+  "make_figs.py adult_apart() (page 2): the hand is far too small for the 9.8 mm hole; the fingertip looks as if it fits inside. Draw it to scale, pressing on the tail.",
+  "make_figs.py step3() alt text says the other hand lowers the winder, but that hand is cropped out of the picture; answer() alt text names a close-up that is not in the figure.",
+  "make_figs.py hero() (page 1): two short lines cross the hanging string just above the bottle, like a join; remove them."
+ ],
+ "judged_hash": "6730187574e84c465f893b219b0afa697a5b31d5f323dc832396c76a52ae2743",
+ "pages_viewed": [
+  "dist/preview/MC+1/page-1.png",
+  "dist/preview/MC+1/page-2.png",
+  "dist/preview/MC+1/page-3.png",
+  "dist/preview/MC+1/page-4.png",
+  "dist/preview/MC+1/page-5.png",
+  "dist/preview/MC+1/page-6.png"
+ ],
+ "confidence": "med"
+}

@@ -1,0 +1,75 @@
+{
+ "judge": "L",
+ "item": "EM+2",
+ "round": 3,
+ "score": 5,
+ "evidence": [
+  "Images viewed: dist/preview/EM+2/page-1.png to page-6.png (rendered from dist/pdf-a4/EM+2.pdf) and cad/out/preview/stand.png, nut.png, nut_L.png, screw.png (as one contact sheet). No logo, brand, character or photo on any; kitchen scale, bottle, phone and bank card are generic drawings.",
+  "experiments/EM+2/cad/em_plus_2.py: header states original design, Apache-2.0, redesign from concept (CAND-336), no outside geometry. The code builds the stand from boxes and the thread from its own radius function; imports only project files (EM-1 CAD, model.py, tools/cadlib) and libraries listed in NOTICE.md.",
+  "experiments/EM+2/spec.md section 10: source rig cited with authors and URL, licence recorded as not named and so not allowed; research/url_ledger.csv line 485 records the fetch.",
+  "content/EM+2/illustrations/make_figs.py draws all 21 SVGs from the project's CAD and primitives; the SVGs hold no <image>, base64 data, font-face or link other than the SVG namespace.",
+  "Search of the episode's text files for quarantine, kit brands, model-sharing sites and the supplementary character names: no hit. Printer names stand only in print, spec and CAD check files and in the page 2 print box.",
+  "Limit: the ASEE paper itself is not an input, so 'nothing copied' rests on the provenance notes and on the code, which is visibly built from the project's own parameters. The EM+1 and EM-1 files the card imports were not opened (not inputs)."
+ ],
+ "blocking_fixes": [],
+ "non_blocking": [],
+ "judged_hash": "288cd001ff82570275ef1f0e438456cf04da4d752119ac1b847bf36057532467",
+ "confidence": "high",
+ "checklist": [
+  {
+   "item": "L1",
+   "result": "PASS",
+   "note": "No adapted element found: stand, nut and screw are coded from scratch; wand and capsule R are the project's own EM-1 parts"
+  },
+  {
+   "item": "L2",
+   "result": "PASS",
+   "note": "No adapting file in the episode. NOTICE.md has the row that covers the printer bed figure (A1MINI constant), with URL"
+  },
+  {
+   "item": "L3",
+   "result": "PASS",
+   "note": "CAND-336 (licence not named) is treated as not allowed, cited by URL only; no trace of copied text, picture or geometry in the inputs"
+  },
+  {
+   "item": "L4",
+   "result": "PASS",
+   "note": "No text file of the episode mentions quarantine; repository-run part not judged here"
+  },
+  {
+   "item": "L5",
+   "result": "PASS",
+   "note": "Printer and slicer names only in print_notes.md, spec.md section 7, CAD check data and the booklet's print box (page 2, 'A1 mini'); none in story text, pictures or file names"
+  },
+  {
+   "item": "L6",
+   "result": "PASS",
+   "note": "References are factual; the ASEE rig carries its URL in spec.md section 10"
+  },
+  {
+   "item": "L7",
+   "result": "PASS",
+   "note": "No quotation, reproduced panel, character, mascot or foreign layout on the six pages"
+  },
+  {
+   "item": "L8",
+   "result": "PASS",
+   "note": "No character on the card (judges/JUDGES.md Cards); STORY_BIBLE.md section 8 table and dated provenance 8.1 are present, rows DISTINCT"
+  },
+  {
+   "item": "L9",
+   "result": "PASS",
+   "note": "Original geometry; editable parametric source cad/em_plus_2.py with an Apache-2.0 and provenance line; licence note in print_notes.md"
+  },
+  {
+   "item": "L10",
+   "result": "PASS",
+   "note": "Repository-run item; LICENSE has the Apache-2.0 header and NOTICE.md exists with third-party scopes"
+  },
+  {
+   "item": "L11",
+   "result": "PASS",
+   "note": "CAND-336 resolves: url_ledger.csv line 485 (HTTP 200, literature, read) and spec.md section 10"
+  }
+ ]
+}
