@@ -6,7 +6,7 @@ addresses in it are the download links to the release and the link to this repos
 
 It shows the judged booklets reflowed for a screen (comics panel by panel, steps to tick, places to write and draw),
 the journey map, a notebook and the safety page, in the six languages of the family site. It can be installed from
-Chrome and used offline. The printed booklet of every adventure stays one tap away as a PDF.
+Chrome and used offline. The printed booklet of every adventure stays one tap away as a PDF. The activity cards the site offers (`extras` in `site-src/episodes.json`) are in the app too, in English.
 
 ## How it is generated
 

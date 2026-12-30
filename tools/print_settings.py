@@ -109,6 +109,8 @@ def check():
             bad.append(f"{ep}: no such episode")
         for l in LANGS:
             v = d.get(l)
+            if v is None and l != "en" and "+" in ep:
+                continue          # an activity card is in English only, and so is its read-me (HUMAN_DIRECTIVES 33)
             if not isinstance(v, list) or not v or not all(isinstance(x, str) and x.strip() for x in v):
                 bad.append(f"{ep}: no text for {l}")
             elif len(v) != len(d["en"]) or numbers(v) != numbers(d["en"]):

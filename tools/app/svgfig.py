@@ -470,6 +470,8 @@ class Figure:
 
 
 _cache = {}
+TAG = re.compile(r"""<\w(?:[^"'<>]|"[^"]*"|'[^']*')*>""")
+BARE = re.compile(r"""((?:"[^"]*"|'[^']*'|[^"'])*?\s[\w:-]+=)([^\s"'<>=]+)""")      # name=value without quotes, never inside a quoted value
 
 
 def load(path):
@@ -478,7 +480,11 @@ def load(path):
             _cache.clear()
         used = set()
         txt = render.inline_svg(path, used)
-        _cache[path] = (etree.fromstring(txt.encode("utf-8"), etree.XMLParser(huge_tree=True, remove_comments=True)), used)
+        parse = lambda s: etree.fromstring(s.encode("utf-8"), etree.XMLParser(huge_tree=True, remove_comments=True))
+        try:
+            _cache[path] = (parse(txt), used)
+        except etree.XMLSyntaxError:         # a judged picture may hold an attribute without quotes: right in the booklet's HTML, not in XML
+            _cache[path] = (parse(TAG.sub(lambda m: BARE.sub(r'\1"\2"', m.group(0)), txt)), used)
     root, used = _cache[path]
     return copy.deepcopy(root), used
 

@@ -15,10 +15,10 @@ Sources, per field (first that has the field wins):
   parts, grams, hours   experiments/<id>/cad/print_notes.md (the estimate model), or release/slicer.json when it has the episode
   places       locales/<lang>/map.yaml (place.N, theme.N)
   extras       the passed activity cards (Optional episodes, English only): title, question and minutes from content/<id>/story.md,
-               parts from experiments/<id>/contract.json, grams and hours from release/slicer.json
+               parts from experiments/<id>/contract.json, what to buy from experiments/<id>/topups.csv, grams and hours from release/slicer.json
 For en-US the word table of locales/en-US/shared.yaml is applied to English text (tools/l10n.py word_table).
 """
-import argparse, json, os, re, sys
+import argparse, csv, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -184,6 +184,16 @@ def story_title(ep):
     return str(yaml.safe_load(m.group(1))["title"])
 
 
+def card_buy(i):
+    """what a card's family has to buy (experiments/<id>/topups.csv), in one line, or None"""
+    p = os.path.join(ROOT, "experiments", i, "topups.csv")
+    rows = [r for r in csv.DictReader(open(p, encoding="utf-8")) if float(r["line_total"] or 0)] if os.path.exists(p) else []
+    if not rows:
+        return None
+    t = "; ".join(f"{re.sub(r' *[(][^()]*[)]', '', r['item']).strip()}, about \u20ac{float(r['line_total']):g} (estimate)" for r in rows)
+    return t[:1].upper() + t[1:]
+
+
 def extras():
     """the Optional episodes that passed as cards, in the order of their branch stations"""
     import booklet_format
@@ -206,7 +216,7 @@ def extras():
                     "topic": topics[ids.topic(i)]["name"], "topic_code": ids.topic(i), "bands": fm["band"], "difficulty": fm["difficulty"],
                     "session": {str(b): int(m) for b, m in fm["session_minutes"].items()},
                     "parts": sum(int(p["qty"]) for p in parts if not p.get("reused_from")), "reuses": reused,
-                    "grams": slicer[i]["grams"], "hours": slicer[i]["hours"]})
+                    "grams": slicer[i]["grams"], "hours": slicer[i]["hours"], "buy": card_buy(i)})
     return sorted(out, key=lambda e: (ids.station_no(e["branches_from"]), e["id"]))
 
 

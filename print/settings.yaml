@@ -3,7 +3,7 @@
 # The .3mf files hold shapes only, no settings: whatever is not said here is lost between the CAD notes and the family.
 # Sources: page 2 or 3 of the judged booklet (English and each edition) where it names the setting, else the
 # "Print settings" line or the parts table of experiments/<id>/cad/print_notes.md. `source` says which.
-# Rules (checked by `tools/release_assets.py --names`): all five languages, the same numbers in each, and an entry for
+# Rules (checked by `tools/release_assets.py --names`): all five languages (an activity card, `+`, needs English only), the same numbers in each, and an entry for
 # every episode whose booklet or print notes ask for more than the stock profile (2 wall loops, 5 top and 3 bottom shell
 # layers, 15 % infill, 0.2 mm, no brim). `optional_brim` lists episodes whose notes lay out a brim but do not ask for it.
 optional_brim: [MS-1]   # print_notes.md: only if the top of the pan's bail wobbles on your machine
@@ -134,6 +134,14 @@ episodes:
     fr: ['Les plateaux mélangent deux sortes de filament. Imprime chaque sorte à part, avec les fichiers de single_parts ; le jeu PLA (noms en _pla) est le choix normal.', 'Embouts 1, 2 et 3 (cap) : remplissage 100 %.', 'Ailes, queue et dérive (wing, tail, fin) : 1 paroi, remplissage 0 %.', 'Seulement pour le jeu LW-PLA, la bande de test (flow_strip) : largeur de ligne de la première couche 0,45 mm, sinon le trancheur la refuse.']
     es: ['Las placas mezclan dos tipos de filamento. Imprime cada tipo por separado con los archivos de single_parts; el juego PLA (nombres que acaban en _pla) es el normal.', 'Tapones 1, 2 y 3 (cap): relleno 100 %.', 'Alas, cola y deriva (wing, tail, fin): 1 perímetro, relleno 0 %.', 'Solo para el juego LW-PLA, la tira de prueba (flow_strip): ancho de línea de la primera capa 0,45 mm; si no, el laminador la rechaza.']
     de: ['Die Platten mischen zwei Filamentarten. Drucke jede Art einzeln mit den Dateien aus single_parts; das PLA-Set (Namen mit _pla am Ende) ist der Normalfall.', 'Kappen 1, 2 und 3 (cap): 100 % Füllung.', 'Flügel, Leitwerk und Finne (wing, tail, fin): 1 Wandlinie, 0 % Füllung.', 'Nur für das LW-PLA-Set, der Teststreifen (flow_strip): Linienbreite der ersten Schicht 0,45 mm, sonst lehnt der Slicer ihn ab.']
+  EM+1:
+    source: booklet
+    slicer: []
+    en: ['Only if you also print the wand, from the EM-1 download: add a pause at 6.2 mm, to seal the magnet in. A grown-up does this alone: read the card''s Grown-up check before you start the print. The stand in this download needs no pause.']
+  EM+2:
+    source: booklet
+    slicer: []
+    en: ['Only if you also print the wand and the capsule, from the EM-1 download: add a pause at 6.2 mm, to seal the magnet and the coin in. A grown-up does this alone: read the card''s Grown-up check before you start the print. The parts in this download need no pause.']
   EM-1:
     source: booklet; the brim from the print notes
     slicer: [{parts: [rim_frame], brim: 5}]

@@ -190,7 +190,7 @@ Why: an A1 mini version keeps every such fit at its native value (HUMAN_DIRECTIV
 
 The rows of MS+3, FL+3 and AC+5 describe the prepared specs. Their activity cards (2026-12-23) were redesigned: see each `experiments/<id>/spec.md`. All three fit the 180 mm bed.
 
-The rows of the 37 activity cards that passed on 2026-12-29 and 2026-12-30 (listed in `experiments/OPTIONAL_TRIAGE.md`, "Built") were replaced on 2026-12-30 with the final design of each card (its `spec.md`, `cad/print_notes.md` and `cad/parts.json`). All 37 fit the 180 mm bed. The counts in the result above are those of the survey of 2026-11-26.
+The rows of the 37 activity cards built on 2026-12-29 and 2026-12-30 (listed in `experiments/OPTIONAL_TRIAGE.md`, "Built") were replaced on 2026-12-30 with the final design of each card (its `spec.md`, `cad/print_notes.md` and `cad/parts.json`). All 37 fit the 180 mm bed. The counts in the result above are those of the survey of 2026-11-26.
 
 Known ambiguities reported by the surveyors (not resolved here): MA-2 §4 still names MC-1's old 4.5 mm crank holes (MC-1 now has 6.3 mm); MC+1 §4 still mentions a paper flag on the MC-1 15-tooth gear, which MC-1 no longer uses (settled 2026-12-30: the built MC+1 uses no part of MC-1); MS-1's row lists the week-1 fit coupon (a separate print); FL-3's divers are listed because their 18 mm width must pass a bottle neck of about 21 mm.
 

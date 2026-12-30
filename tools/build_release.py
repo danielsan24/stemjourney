@@ -133,6 +133,17 @@ def over_line(tier):
             "(≤ 72 g, ≤ 3.6 h, per-part mass plan) before it is printed.")
 
 
+def unbooked():
+    """a passed Optional card with a bought item (its topups.csv) that is not in the ledger: said, never added to the total"""
+    out = []
+    for tier, x in items:
+        p = os.path.join(ROOT, "experiments", x["exp"], "topups.csv")
+        if tier != "optional" or status(x["exp"]) != "passed" or not os.path.exists(p) or any(r["exp_id"] == x["exp"] for r in top):
+            continue
+        out += [f"{x['exp']}: {r['item']}, about {float(r['line_total']):.2f} EUR (estimate)" for r in csv.DictReader(open(p, encoding="utf-8")) if float(r["line_total"] or 0)]
+    return ["**Needed by an Optional card, not booked in the ledger and not in the total:** " + "; ".join(out) + ".", ""] if out else []
+
+
 top = list(csv.DictReader(open(os.path.join(ROOT, "release", "topup_ledger.csv"))))
 spent = sum(float(r["line_total"]) for r in top)
 
@@ -145,7 +156,7 @@ o = ["# Year bill of materials", "",
      "| id | item | qty | cost (EUR) | running total |", "|---|---|---|---|---|"]
 for r in top:
     o.append(f"| {r['exp_id']} | {r['item'][:90]} | {r['qty']} | {float(r['line_total']):.2f} | {float(r['running_total']):.2f} |")
-o += ["", f"**Total: {spent:.2f} EUR of the {BUDGET:.0f} EUR year budget** ({'within' if spent <= BUDGET else 'OVER'} budget).", "",
+o += ["", f"**Total: {spent:.2f} EUR of the {BUDGET:.0f} EUR year budget** ({'within' if spent <= BUDGET else 'OVER'} budget).", ""] + unbooked() + [
       "## Filament and print time", "",
       f"Built items so far: **{g_built:.0f} g, {h_built:.1f} h** (plus the Week 1 fit coupon, about 33 g and 1.2 h).", "",
       "Prepared items carry spec estimates. Estimates made before the mass model was corrected (QUESTIONS.md Q-009) under-count by about 25 %, so the "
