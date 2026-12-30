@@ -1,6 +1,6 @@
 # Known gaps and limits
 
-State of 2026-12-22. Each line names the file where you can check it. Keys such as `Q-027` are explained in
+State of 2026-12-30. Each line names the file where you can check it. Keys such as `Q-027` are explained in
 [docs/how-this-was-made.md](../docs/how-this-was-made.md).
 
 ## 1. Nothing is built or tested yet
@@ -42,7 +42,28 @@ None of these is a safety finding; each was left open as non-blocking by the jud
 - **LO-1:** the coded note in a page-2 comic panel runs past the panel edge.
 - **PL-2 (it-IT):** a figure label says "mezzodì" while the text says "mezzogiorno solare" (`locales/it/PL-2.yaml`).
 - **DY-1 (en-US):** "round the former" on pages 2, 7 and 9 is left in British English (`locales/en-US/DY-1.yaml`).
-
+- **All 39 Optional activity cards offered (2026-12-30): what a family should know.** Each card's state is in
+  `experiments/<id>/status.json`.
+  - Nobody has printed or tried a card. Every card was sliced (`release/slicer.json`); every effect is a model estimate.
+  - **Held, not offered: MA+5 The Oval-Drawing Machine and MS+4 The Clicking Measuring Wheel.** Both passed 7 of 7 in
+    round 2. They were judged again after the drawing helper was fixed, and new blocking rows came up. A fixed version
+    passes in a fourth round, which is over the limit of 3 rounds. It is on the branch `cards/ma5-ms4-round4` and waits for
+    the maintainer (`held_note` in `experiments/MA+5/status.json` and `experiments/MS+4/status.json`).
+  - **Not built: DY+2 The Counterweight Thrower.** It is a working counterweight catapult, so it was left as a prepared spec
+    (`experiments/OPTIONAL_TRIAGE.md`).
+  - **Weak effect: DY+4 The Windmill Lifter.** With weak fanning the flag reaches the drum within a count of 30 in about 46 %
+    of the simulated homes (`experiments/DY+4/expected.md`).
+  - **Weak effect: EM+5 Charge You Can Carry.** On a damp day the first go works in about 32 % of the simulated homes
+    (`experiments/EM+5/expected.md`). Choose a dry day.
+  - **PL+2 The Shake Table Towers:** the gate accepts its verdicts, but judge A left three rows marked blocking, all in
+    `experiments/PL+2/cad/print_notes.md` (see its entry below).
+  - **OP+1 The Turn-Dark Window** needs one bought item, a sheet of polarising film (about 4 euro, an unconfirmed estimate,
+    `experiments/OP+1/topups.csv`). It is not in `release/topup_ledger.csv` or the total of `release/YEAR_BOM.md` yet.
+  - The title of AC+2 is now "Two Sizes of Whistle". The Italian, French, Spanish and German map files still hold the old
+    title (`locales/<lang>/map.yaml`, `title.AC+2`). It is not printed on the map.
+  - 21 Optional episodes are still prepared specs, written before any CAD existed (`release/INDEX.md`). The triage
+    (`experiments/OPTIONAL_TRIAGE.md`) says which to build, simplify, merge or hold. Check every reused Core part against the
+    real CAD first (`experiments/CARD_A_BRIEF.md`).
 - **The first four activity cards** (MC+2, MS+3, FL+3, AC+5; 2026-12-23) passed their seven AI judges and were sliced. Nobody
   has printed or tried one. What a first print must show:
   - **AC+5:** the other long tooth swings clearly within about 3 seconds. The model says 96 % of homes, but the string's
@@ -66,21 +87,10 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   rib in the thick-cup cutaway and draws the string about as wide as the knot; page 1 hides the round hole behind the cup
   wall; the thin cup's 0.8 mm floor stays a recorded wall exception; the first "Fits" row of
   `experiments/AC+3/cad/print_notes.md` should name "one more knot" for a loose slot.
-- **Card MS+4** (2026-12-30) passed its seven AI judges in round 4, after its pictures were regenerated, and was
-  sliced. The click and the rolling are model estimates; a first build must show that the wheel clicks once a turn and
-  rolls without skidding, and that one turn is about 50 cm. Notes left open (none blocks;
-  `judges/verdicts/MS+4/round-4/`): the gap between wheel and plain arm allows a light rub (about 5 mm would remove
-  it; else soften "it does not touch" in `print_notes.md`); the CORE One+ and K3 plates are not sliced; the "Fits" row
-  for the wheel on the pin should name `WHEEL_FREE`; page 1 and 2 preparation time leaves out the test fit; page 2
-  gives no remedy for a tight pin and no option for a home with only polished tiles; page 4 puts "Click!" beside an
-  arrow already straight down, draws one of the child's two hands and no break mark on the "more than 3" arrow; page 5
-  steps 8 and 9 do not say to lift and turn the wheel to set the arrow down, and "Click!" is weak in greyscale; page 6
-  does not say who takes the wheel out of the fork or lifts it after an early click, and "and a bit" nearly merges
-  with the tape in greyscale; `spec.md` section 11 has a read date that matches no ledger row.
 - **Card BI+3** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The animals' behaviour is a model
   estimate; a first build must show that most of six woodlice are in the damp room at the last count, and that the wall
   holds the paper flat so that none gets under it. Notes left open (none blocks; `judges/verdicts/BI+3/round-2/`):
-  `research/url_ledger.csv` has no row for the cited weirdscience.eu page; the island in the base's letter A may not
+   the island in the base's letter A may not
   print; the second run does not say to refill the bowl and wet a new square, and page 1 does not say to take water
   outdoors; the totals assume three counts; the first help row is too firm about woodlice that sit still; the 8 mm bar
   sits under a woodlouse drawn about three times as long; a few pictures hide letters or lack woodlice; no line for a
@@ -93,8 +103,7 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   lid with a raised rim may catch; page 6 gives 75 % and 25 % without saying they are for perfect films, and its "lid"
   pointer line can be read as the rim; step 7 shows no hands; the numbers on the small dials are about 2 mm high; the
   dial's 0.60 mm play is above the free-fit class (declared in `experiments/OP+1/cad/print_notes.md`); the price link in
-  `topups.csv` has no row in `research/url_ledger.csv`; the OP+1 rows of `print/a1mini.md` still describe the dropped
-  design with 41 mm discs; small wording and drawing points in the other rows.
+  `topups.csv` has no row in `research/url_ledger.csv` (the shop's page refused the fetch); small wording and drawing points in the other rows.
 - **Card LO+4** (2026-12-29) passed its seven AI judges in round 3, by closing check, and was sliced. The handling is a
   model estimate; a first build must show that every bead snaps onto its rod, stays on, slides and stays put, and that
   counted beads can be told from waiting ones. Notes left open (none blocks; `judges/verdicts/LO+4/round-3/`): there is
@@ -102,8 +111,7 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   the sag of the 5.7 mm groove roof are open; page 5 does not repeat the crack or missing-bead stop line; page 2 has no
   line for beads that are tight everywhere; page 6 has no hint for taking 4 away from 6 in 58 + 67, can blur what counts
   as one swap, and its grown-up parts carry no reader tag; the "narrow place" label on page 4 touches the end bar;
-  `research/url_ledger.csv` has no rows for the two cited Wikipedia pages; lines 527 and 528 of `print/a1mini.md` were
-  reported for correction; how easily a six-year-old moves one bead is untested.
+   how easily a six-year-old moves one bead is untested.
 - **Card CH+1** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The effect is a model estimate; a first
   build must show that the pot stays down in the slow pull and comes up for a moment in the fast one, and that the 130 mm
   disc stays on the bed on its four ribs. Notes left open (none blocks; `judges/verdicts/CH+1/round-2/`): a brim, the
@@ -112,9 +120,7 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   "slides off after a moment" under the model estimate; the pot's width condition is missing from page 1; page 5 does not
   say where to watch in the fast pull; page 6 has no line for a pot that still comes up with the thinner goo, and its
   grains change colour between the two halves; the Needed list is one long sentence; the fate of the yoghurt pot is not
-  stated; `research/url_ledger.csv` has no rows for the two arXiv pages and the UCLA plan cited in the spec, and one
-  paper's title is cut in `experiments/CH+1/model.py`; the CH+1 rows of `print/a1mini.md` still describe the dropped drop
-  tower; small wording and drawing points in the other rows.
+  stated; one paper's title is cut in `experiments/CH+1/model.py`; small wording and drawing points in the other rows.
 - **Card CH+5** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The drying and the crystal shapes are
   model estimates; a first build must show that the tray holds salt water for a week and that all three wells show their
   own shape in that time. Notes left open (none blocks; `judges/verdicts/CH+5/round-2/`): the syringe is not rinsed after
@@ -122,8 +128,7 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   shape its own a little too firmly, and its "No needles in well E?" row does not say to wash hands; the water in the
   tilted pot on page 5 has a straight side edge; no easier way for the minute of stirring or the slow push; the drawing
   circles are small; two phrases on page 4 are idiomatic; no other base is named for a home without a wide flat plate;
-  the CH+5 row of `print/a1mini.md` still lists the thread-holder bar; `research/url_ledger.csv` has no rows for the two
-  cited fact pages; `experiments/CH+5/cad/print_notes.md` does not explain the 0.38 mm wall sample in the mesh check;
+   `experiments/CH+5/cad/print_notes.md` does not explain the 0.38 mm wall sample in the mesh check;
   small drawing and preview points in the other rows.
 - **Card PL+2** (2026-12-30) passed its seven AI judges in round 1, with rows, and was sliced. The swaying is a model
   estimate; a first build must show that both plain towers sway alike and that the one with the paper cross sways
@@ -147,9 +152,6 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   saying would do, and "rubbing holds the wheel" could be put more exactly; the spare wheel is not named at clean-up;
   some thread facets lean more than 45 degrees; two 0.5 mm axial gaps are not named parameters; the E wheel's bore is
   no looser; the CORE One+ and K3 profiles were not sliced; small drawing points (the "post" leader, the dark triangle).
-- **The other 58 prepared Optional episodes:** their specs were written before any CAD existed. The triage
-  (`experiments/OPTIONAL_TRIAGE.md`) says which to build, simplify, merge or hold. Eleven of the 13 that were known to reuse
-  Core parts name wrong sizes, so check the real CAD first (`experiments/CARD_A_BRIEF.md`).
 - **Card DY+6** (2026-12-29) passed its seven AI judges in round 2 and was sliced. The flight is a model estimate; a first
   build must show that the glider with the middle clip flies farthest with real card and a child's push. Notes left open
   (none blocks; `judges/verdicts/DY+6/round-2/`): the light clip's ball measures 1.54 mm against a 1.6 mm wall, and the
@@ -165,9 +167,7 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   `judges/verdicts/BI+2/round-3/`): no spare film square is cut for a sheet torn while peeling; page 4 does not say who
   holds the bottle at step 6, and a grown-up alone gets no way to steady it for the trial; page 5 step 9 has no
   "Tricky?" line; clear lungs may be hard to see without the pen; the under-3 and no-mouth lines and the old sheet's
-  disposal could be repeated; "Air leaks in." and "Up: flat." could be worded more clearly; `NOTICE.md` does not name
-  `experiments/BI+2/cad/bi_plus_2.py` in the BOSL2 row; the BI+2 rows of `print/a1mini.md` still describe the dropped
-  design; the Prusa and Creality profiles were not sliced; small drawing and print-note points in the other rows.
+  disposal could be repeated; "Air leaks in." and "Up: flat." could be worded more clearly;  the Prusa and Creality profiles were not sliced; small drawing and print-note points in the other rows.
 - **Card CH+2** (2026-12-30) passed its seven AI judges again in round 3, after its pictures were regenerated, and was
   sliced (the slice is recorded in `release/slicer.json`). The sorting is a model estimate; a first build must show that
   the stack with the holes getting smaller downwards leaves one thing on each of its four levels in 50 slides, and that
@@ -199,7 +199,7 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   light from behind as the only cause of grey paper, and draws the arrow upright without saying the view is from above;
   the 0.80 mm cradle play is above the free-fit class (declared in `experiments/OP+4/cad/print_notes.md`), the stripe
   plate's play in an L viewer is not given there, and `experiments/OP+4/cad/parts.json` lists the stand's 1.4 mm floor as
-  its load-path wall; the OP+4 rows of `print/a1mini.md` still describe the dropped lantern design; the Prusa CORE One+
+  its load-path wall; the Prusa CORE One+
   and K3 profiles were not sliced; small drawing points on pages 1, 4 and 5.
 - **Card PL+5** (2026-12-30) passed its seven AI judges in round 3, after its pictures were regenerated (the slice is
   recorded in `release/slicer.json`). The turning is a model estimate; a first build must show that the rotor turns on for
@@ -259,16 +259,6 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   step 3 does not say who holds the two racks together; on page 3 the helper's shoe is close to the "keep clear" spot;
   small label and drawing points in steps 1, 4 and 6; the print notes' "no overhang" wording leaves out the 45 degree
   chamfers and the thinner wall they make, and the CORE One+ and K3 plates were not sliced.
-- **Card MA+5** (2026-12-30) passed its seven AI judges again in round 4, after its pictures were regenerated, and was
-  sliced. The ovals are a model estimate; a first build must show that a child gets the arm all the way round with the
-  pencil upright and the holder flat, twice without the tape giving way, and that the second oval reads clearly lower at
-  about the same width. Notes left open (none blocks; `judges/verdicts/MA+5/round-4/`): the pencil bore leaves 0.05 mm
-  for an 8.5 mm pencil on a tight printer; the holder's foot holds the bed on a strip of only about 1.2 mm; the CORE
-  One+ and K3 plates were not sliced; page 2 does not say to sharpen and try the coloured pencil; page 5 has no cure for
-  a second line that falls on the first or is not about 4 cm lower, and does not repeat the help for tired hands; the
-  help questions on page 4 run together in two paragraphs; on page 6 "2 cm less at the top and bottom" can be read as 2
-  cm in all, the answer drawing's sizes lack "about", and the slider dots seem to point at the arm's edge; the letters
-  and numbers in the step 7 picture are very small; the fonts point in `NOTICE.md` is still open.
 - **Card DY+1** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The flight paths are a model estimate; a
   first build must show that a child's puffs are even enough for hole 60 to land clearly nearer the hole 30 target than
   hole 80 does, that real paper rockets come down soft from the steep holes, and that bendy straws sit well in all three
@@ -288,8 +278,7 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   ceiling only, and its brightness line not for the paper-scrap way out; white paper is not offered to a child who
   cannot look up; one paragraph on page 5 is long; small drawing points on pages 5 and 6; the star holes have no
   first-layer chamfer and the cap's 0.8 mm lip has only a reprint as remedy; the spec does not say that no URL is
-  recorded for CAND-046, and the docstring of `make_figs.py` does not name the source of the star positions; the PL+1
-  rows of `print/a1mini.md` still describe the dropped design; the Prusa and Creality profiles were not sliced.
+  recorded for CAND-046, and the docstring of `make_figs.py` does not name the source of the star positions;  the Prusa and Creality profiles were not sliced.
 - **Card MA+3** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The soap films are a model estimate; a
   first build must show that films reach every pin and stay when the board is lifted flat, long enough to draw them, and
   that four pins give two forks joined by a bridge. Notes left open (none blocks; `judges/verdicts/MA+3/round-2/`): page 5
@@ -325,19 +314,17 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   help for spoons that hang crooked, or for a stone's number well over 3; the 4 g repeat limit is loose for the spoons'
   water; page 2 gives no remedy for poor grip on the plate; the Needed list is one long sentence; the CORE One+ and K3
   profiles were not sliced; `experiments/MS+2/cad/print_notes.md` names 15 % infill while the volume model assumes 20 %;
-  the MS+2 rows of `print/a1mini.md` still describe the dropped design; `content/MS+2/premise.md` still says the snail
+   `content/MS+2/premise.md` still says the snail
   blocks float; small wording and drawing points in the other rows.
 - **Card MC+5** (2026-12-30) passed its seven AI judges in round 3, by closing check, and was sliced. The standing and
   tipping are model estimates; a first build must show that the middle string holds in the slits without slipping (at 10
   mm of slip the model tower does not stand), that the tower stands about level, and that it tips over when the string
-  at the dot is slid out. Notes left open (none blocks; `judges/verdicts/MC+5/round-3/`): the MC+5 rows of
-  `print/a1mini.md` still describe the prepared design with corner holes and tapered pins; page 1 "stands on four
+  at the dot is slid out. Notes left open (none blocks; `judges/verdicts/MC+5/round-3/`):  page 1 "stands on four
   strings" can suggest that the strings carry the top from below; step 6 on page 4 does not say to keep the middle
   string tight while sliding it in; step 1 has no "Tricky?" line; the 9-12 help does not check for loose strings, nor
   that the marker touches nothing; page 2 does not point to the help on page 5 or get the tape ready before the scissors
   go away; one help bullet on page 5 lacks the hands-and-faces line; the dot is very small in the pictures of steps 7
-  and 8; some pictures leave out the loose string ends; a head on page 3 is close to the arm tip; `NOTICE.md` says each
-  spec gives a URL for its sources, but CAND-144 has none.
+  and 8; some pictures leave out the loose string ends; a head on page 3 is close to the arm tip.
 - **Card MA+2** (2026-12-30) passed its seven AI judges in round 3 and was sliced. The drawing is a model estimate; a
   first build must show that the pen is back at its dot after two turns of the big gear and far from it after one, with
   both holes, that the foot of the pen stand does not smudge the line or catch on the paper's edge, and that the handle
@@ -358,7 +345,7 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   the rear seat, page 3 shows the slider already on the rail, page 4 draws no hand on the tube, and step 8 shows two
   moments at once; the cradle's 0.70 mm play is above the free-fit class (declared in
   `experiments/FL+2/cad/print_notes.md`) and one parameter sets both rail clearances; the Prusa and Creality profiles
-  were not sliced; the FL+2 rows of `print/a1mini.md` still describe the dropped gantry design.
+  were not sliced.
 - **Card MC+1** (2026-12-30) passed its seven AI judges in round 2 and was sliced. The holding of the bottle is a model
   estimate; a first build must show that the click arm springs back at every tooth, holds the hanging bottle and keeps
   its spring. Notes left open (none blocks; `judges/verdicts/MC+1/round-2/`): the looser and snugger winders carry no
@@ -376,15 +363,15 @@ None of these is a safety finding; each was left open as non-blocking by the jud
   does not say who takes the wand out; page 4 step 5b and page 5 step 8 lack their own easier way; page 5 does not say
   how to find the middle number; page 2 does not say which side of a wide scale to use; small wording and drawing points
   in the other rows.
-- **Card DY+4** (2026-12-30) passed its seven AI judges in round 4, after its pictures were regenerated, and was sliced.
-  The lifting is a model estimate; a first build must show that the slanted blades take the flag up to the drum before a
-  count of 30 with a child's fanning, and that the flat and edge-on blades hardly lift the passenger. Notes left open
-  (none blocks; `judges/verdicts/DY+4/round-4/`): the 4.4 mm bore lacks the bought-object allowance on a 4 mm skewer
-  (reason in the print notes); the flat-slot corner wedges start in the air; the CORE One+ and K3 profiles were not
-  sliced; page 2 gives no string and tape lengths for the trial and its 10 minutes is tight; page 2 does not send the card
-  bits to the bin; page 3's role list omits sliding the wheel on and does not say that two tape strips are spare; page 5
-  step 6 says where to fan only by picture and "Press the blades flat" can be misread; page 6 does not say what to write
-  if two blades lift nothing; one optional layout point on page 5; small drawing points on pages 4 to 6.
+- **Card DY+4** (2026-12-30) passed its seven AI judges in round 3 and was sliced. The lifting is a model estimate; a
+  first build must show that the slanted blades take the flag up to the drum before a count of 30 with a child's fanning,
+  and that the flat and edge-on blades hardly lift the passenger. Its pictures are those drawn before the drawing helper
+  was corrected (`tools/cadfig.py`), so a thin flat face can be missing in a drawing. Notes left open (none blocks;
+  `judges/verdicts/DY+4/round-3/`): the 4.4 mm bore lacks part of the bought-object allowance on a 4 mm skewer; the
+  wheel's groove takes a skewer of 118 to 122 mm only, and the card names neither the tolerance nor the remedy; page 4
+  does not send the cut piece to the bin; page 6 does not say what to write if two blades lift nothing; page 3 does not
+  say that two tape strips are spare; no easier way for a child who cannot fan for a count of 30; small drawing points
+  on pages 4 to 6 and two figures in the print notes.
 
 ## 3. Languages
 

@@ -19,13 +19,15 @@ Every episode uses only the home kit (`design/GUIDANCE.md` §5.4) plus printed p
 
 **Total: 32.70 EUR of the 40 EUR year budget** (within budget).
 
+**Needed by an Optional card, not booked in the ledger and not in the total:** OP+1: linear polarising film, one sheet, at least 10 x 10 cm, at most 0.8 mm thick, not sticky-backed (cut by the grown-up into two pieces of 4.5 x 3.5 cm), about 4.00 EUR (estimate).
+
 ## Filament and print time
 
-Built items so far: **2007 g, 83.2 h** (plus the Week 1 fit coupon, about 33 g and 1.2 h).
+Built items so far: **3750 g, 152.2 h** (plus the Week 1 fit coupon, about 33 g and 1.2 h).
 
 Prepared items carry spec estimates. Estimates made before the mass model was corrected (QUESTIONS.md Q-009) under-count by about 25 %, so the **corrected g** column shows estimate × 1.25 and the **corrected h** column estimate × 1.22 for them (the built items' hours rose by 20–24 % under the corrected model). A row is flagged **mass at risk** when that corrected value exceeds the 72 g design margin or the spec sets `mass_at_risk: true` (re-planned on the corrected model, not yet confirmed by CAD). Flagged rows are not within caps until their CAD passes `tools/check_mesh.py`.
 
-Flagged rows: **43** (6 Core, 37 Optional).
+Flagged rows: **18** (6 Core, 12 Optional).
 
 **Optional side-quests over the hard caps (90 g or 5 h, corrected model): none.**
 
@@ -69,68 +71,68 @@ Flagged rows: **43** (6 Core, 37 Optional).
 | core | MA-3 | 43 | Where Will the Lentils Fall? | passed | 68.8 | 2.45 | 68.8 | 2.45 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | core | LO-2 | 44 | Counting Without Fingers | passed | 46.8 | 2.09 | 46.8 | 2.09 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | core | PL-2 | 45 | Telling Time with the Sun | passed | 21.7 | 0.99 | 21.7 | 0.99 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
-| optional | MC+1 | MC-1 | The Click-Click Crane | prepared | 60 | 2.0 | 60.0 | 2.0 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | MC+1 | MC-1 | The Click-Click Crane | passed | 43.0 | 1.94 | 43.0 | 1.94 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | MC+2 | MC-1 | Turn It, Slide It | passed | 39.7 | 1.82 | 39.7 | 1.82 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
-| optional | MC+3 | MC-1 | The Screw That Turns a Wheel | prepared | 52 | 2.6 | 65.0 | 3.17 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
+| optional | MC+3 | MC-1 | The Screw That Turns a Wheel | passed | 54.3 | 2.3 | 54.3 | 2.3 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | MC+4 | MC-1 | Two Wheels, Two Speeds | prepared | 62 | 2.2 | 62.0 | 2.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | MC+5 | MC-1 | The Floating Tower | prepared | 54 | 2.4 | 67.5 | 2.93 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | MA+1 | MA-1 | How Many Pointy Cups Fill the Box? | prepared | 60 | 1.9 | 60.0 | 1.9 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | MA+2 | MA-1 | The Two-Arm Drawing Machine | prepared | 48 | 1.5 | 48.0 | 1.5 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | MA+3 | MA-1 | Soap Film Shortcuts | prepared | 50 | 2.8 | 62.5 | 3.42 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | MA+4 | MA-1 | The Bridge That Holds Itself Up | prepared | 52 | 1.6 | 52.0 | 1.6 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | MA+5 | MA-1 | The Oval-Drawing Machine | prepared | 39 | 1.3 | 39.0 | 1.3 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | MC+5 | MC-1 | The Floating Tower | passed | 30.1 | 1.86 | 30.1 | 1.86 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | MA+1 | MA-1 | How Many Pointy Cups Fill the Box? | passed | 59.6 | 2.0 | 59.6 | 2.0 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | MA+2 | MA-1 | The Two-Arm Drawing Machine | passed | 23.5 | 1.39 | 23.5 | 1.39 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | MA+3 | MA-1 | Soap Film Shortcuts | passed | 35.5 | 1.42 | 35.5 | 1.42 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | MA+4 | MA-1 | The Bridge That Holds Itself Up | passed | 49.0 | 1.72 | 49.0 | 1.72 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | MA+5 | MA-1 | The Oval-Drawing Machine | held | 39.5 | 1.71 | 39.5 | 1.71 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | MS+1 | MS-1 | The Swinging-Pointer Scale | prepared | 44 | 2.2 | 55.0 | 2.68 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | MS+2 | MS-1 | The Overflow Can Detective | prepared | 36 | 1.2 | 36.0 | 1.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | MS+2 | MS-1 | The Overflow Can Detective | passed | 67.1 | 2.71 | 67.1 | 2.71 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | MS+3 | MS-1 | The Stretchy Weighing Scale | passed | 15.6 | 0.68 | 15.6 | 0.68 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
-| optional | MS+4 | MS-1 | The Clicking Measuring Wheel | prepared | 51 | 1.8 | 51.0 | 1.8 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | MS+5 | MS-1 | How Tall Is the Courtyard Tree? | prepared | 56 | 2.6 | 70.0 | 3.17 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
+| optional | MS+4 | MS-1 | The Clicking Measuring Wheel | held | 61.2 | 1.84 | 61.2 | 1.84 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | MS+5 | MS-1 | How Tall Is the Courtyard Tree? | passed | 61.9 | 2.21 | 61.9 | 2.21 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | FL+1 | FL-1 | The Water-Muscle Arm | prepared | 68 | 2.2 | 68.0 | 2.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | FL+2 | FL-1 | The Claw Game | prepared | 65 | 2.1 | 65.0 | 2.1 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | FL+2 | FL-1 | The Claw Game | passed | 46.0 | 1.81 | 46.0 | 1.81 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | FL+3 | FL-1 | Beetle Boats | passed | 63.4 | 1.94 | 63.4 | 1.94 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | FL+4 | FL-1 | The Squeeze Pump | prepared | 55 | 2.8 | 68.8 | 3.42 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | FL+5 | FL-1 | Three Fish, Three Depths | prepared | 67 | 2.2 | 67.0 | 2.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | OP+1 | OP-1 | The Turn-Dark Window | prepared | 32 | 1.6 | 40.0 | 1.95 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
+| optional | OP+1 | OP-1 | The Turn-Dark Window | passed | 36.2 | 1.26 | 36.2 | 1.26 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | OP+2 | OP-1 | Rainbows Inside Plastic | prepared | 38 | 1.9 | 47.5 | 2.32 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | OP+3 | OP-1 | The Lens Rail | prepared | 29 | 1.0 | 29.0 | 1.0 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | OP+4 | OP-1 | How Big Is the Pinhole Picture? | prepared | 39 | 1.4 | 39.0 | 1.4 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | OP+5 | OP-1 | The Spinning Picture Drum | prepared | 52 | 2.9 | 65.0 | 3.54 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | AC+1 | AC-1 | The Wave Ladder | prepared | 59 | 1.8 | 59.0 | 1.8 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | AC+2 | AC-1 | Three Sizes of Whistle | prepared | 42 | 2.4 | 52.5 | 2.93 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | AC+3 | AC-1 | The String Telephone | prepared | 43 | 1.4 | 43.0 | 1.4 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | OP+4 | OP-1 | How Big Is the Pinhole Picture? | passed | 61.4 | 2.28 | 61.4 | 2.28 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | OP+5 | OP-1 | The Spinning Picture Drum | passed | 62.9 | 2.07 | 62.9 | 2.07 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | AC+1 | AC-1 | The Wave Ladder | passed | 53.1 | 2.59 | 53.1 | 2.59 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | AC+2 | AC-1 | Two Sizes of Whistle | passed | 30.6 | 1.08 | 30.6 | 1.08 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | AC+3 | AC-1 | The String Telephone | passed | 42.4 | 1.37 | 42.4 | 1.37 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | AC+4 | AC-1 | Tubes That Sing When You Blow | prepared | 43 | 1.4 | 43.0 | 1.4 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | AC+5 | AC-1 | The Copycat Comb | passed | 67.5 | 2.4 | 67.5 | 2.4 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
-| optional | EM+1 | EM-1 | How Far Does the Magnet Reach? | prepared | 33 | 1.1 | 33.0 | 1.1 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | EM+2 | EM-1 | Weighing an Invisible Pull | prepared | 58 | 1.8 | 58.0 | 1.8 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | EM+1 | EM-1 | How Far Does the Magnet Reach? | passed | 58.7 | 1.8 | 58.7 | 1.8 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | EM+2 | EM-1 | Weighing an Invisible Pull | passed | 66.7 | 2.28 | 66.7 | 2.28 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | EM+3 | EM-1 | What Stops the Magnet's Pull? | prepared | 56 | 2.3 | 70.0 | 2.81 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | EM+4 | EM-1 | Leaves That Push Apart | prepared | 40 | 1.8 | 50.0 | 2.2 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | EM+5 | EM-1 | Charge You Can Carry | prepared | 47 | 1.6 | 47.0 | 1.6 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | DY+1 | DY-1 | Two Paths to the Target | prepared | 56 | 1.9 | 56.0 | 1.9 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | EM+4 | EM-1 | Leaves That Push Apart | passed | 25.6 | 0.8 | 25.6 | 0.8 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | EM+5 | EM-1 | Charge You Can Carry | passed | 38.7 | 2.42 | 38.7 | 2.42 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | DY+1 | DY-1 | Two Paths to the Target | passed | 53.2 | 2.67 | 53.2 | 2.67 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | DY+2 | DY-1 | The Counterweight Thrower | prepared | 55 | 1.7 | 55.0 | 1.7 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | DY+3 | DY-1 | The Geared Top Launcher | prepared | 67 | 2.1 | 67.0 | 2.1 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | DY+4 | DY-1 | The Windmill Lifter | prepared | 59 | 1.8 | 59.0 | 1.8 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | DY+5 | DY-1 | The Ice Cube Race | prepared | 71 | 2.2 | 71.0 | 2.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | DY+6 | DY-1 | The Card-Plate Glider | prepared | 30 | 1.6 | 37.5 | 1.95 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
+| optional | DY+4 | DY-1 | The Windmill Lifter | passed | 33.7 | 1.87 | 33.7 | 1.87 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | DY+5 | DY-1 | The Ice Cube Race | passed | 57.9 | 1.82 | 57.9 | 1.82 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | DY+6 | DY-1 | The Card-Plate Glider | passed | 44.9 | 1.79 | 44.9 | 1.79 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | DY+7 | DY-1 | The Printed Dart Glider | prepared | 46 | 2.8 | 57.5 | 3.42 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | CH+1 | CH-1 | The Goo That Fights Back | prepared | 38 | 1.7 | 47.5 | 2.07 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | CH+2 | CH-1 | The Sieve Tower | prepared | 38 | 1.2 | 38.0 | 1.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | CH+1 | CH-1 | The Goo That Fights Back | passed | 17.0 | 1.86 | 17.0 | 1.86 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | CH+2 | CH-1 | The Sieve Tower | passed | 54.1 | 1.81 | 54.1 | 1.81 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | CH+3 | CH-1 | The Fizz Press | prepared | 40 | 1.5 | 50.0 | 1.83 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | CH+4 | CH-1 | Molecules You Can Hold | prepared | 70 | 2.3 | 70.0 | 2.3 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | CH+5 | CH-1 | The Crystal Garden Tray | prepared | 52 | 2.2 | 65.0 | 2.68 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
+| optional | CH+4 | CH-1 | Molecules You Can Hold | passed | 67.0 | 2.41 | 67.0 | 2.41 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | CH+5 | CH-1 | The Crystal Garden Tray | passed | 40.5 | 1.15 | 40.5 | 1.15 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | BI+1 | BI-1 | Light from Below | prepared | 44 | 2.0 | 55.0 | 2.44 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | BI+2 | BI-1 | The Bottle That Breathes | prepared | 36 | 1.6 | 45.0 | 1.95 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | BI+3 | BI-1 | Damp or Dry? A Minibeast Choice | prepared | 35 | 1.2 | 35.0 | 1.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | BI+2 | BI-1 | The Bottle That Breathes | passed | 21.4 | 1.35 | 21.4 | 1.35 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | BI+3 | BI-1 | Damp or Dry? A Minibeast Choice | passed | 50.1 | 1.55 | 50.1 | 1.55 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | BI+4 | BI-1 | The Pulse Pointer | prepared | 26 | 1.2 | 32.5 | 1.46 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
 | optional | BI+5 | BI-1 | The Window Bee Hotel | prepared | 66 | 2.1 | 66.0 | 2.1 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | PL+1 | PL-1 | Stars on the Ceiling | prepared | 63 | 2.1 | 63.0 | 2.1 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | PL+2 | PL-1 | The Shake Table Towers | prepared | 66 | 2.2 | 66.0 | 2.2 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | PL+1 | PL-1 | Stars on the Ceiling | passed | 48.2 | 1.66 | 48.2 | 1.66 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | PL+2 | PL-1 | The Shake Table Towers | passed | 68.5 | 2.08 | 68.5 | 2.08 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | PL+3 | PL-1 | The Crank-Turned Sky Machine | prepared | 60 | 1.9 | 60.0 | 1.9 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | PL+4 | PL-1 | The Weather Pointer | prepared | 50 | 2.4 | 62.5 | 2.93 | ok | spec estimate, pre-Q-009 model (prepared, not built) |
-| optional | PL+5 | PL-1 | Count the Wind | prepared | 55 | 1.8 | 55.0 | 1.8 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | PL+5 | PL-1 | Count the Wind | passed | 55.7 | 2.98 | 55.7 | 2.98 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 | optional | LO+1 | LO-1 | The Marble Adding Machine | prepared | 61 | 1.9 | 61.0 | 1.9 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | LO+2 | LO-1 | The Marble Computer That Stops by Itself | prepared | 50 | 1.6 | 50.0 | 1.6 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
 | optional | LO+3 | LO-1 | The Slide-and-Peg Computer | prepared | 55 | 1.9 | 55.0 | 1.9 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | LO+4 | LO-1 | The Five-and-One Bead Counter | prepared | 47 | 1.6 | 47.0 | 1.6 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
-| optional | LO+5 | LO-1 | Push-Stick Logic Gates | prepared | 66 | 2.0 | 66.0 | 2.0 | mass at risk (re-planned ≤ 72 g; CAD must confirm) | spec estimate on the corrected model (prepared, not built) |
+| optional | LO+4 | LO-1 | The Five-and-One Bead Counter | passed | 36.8 | 1.58 | 36.8 | 1.58 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
+| optional | LO+5 | LO-1 | Push-Stick Logic Gates | passed | 46.7 | 1.6 | 46.7 | 1.6 | ok | sliced (OrcaSlicer, Bambu Lab A1, own settings); not printed |
 
 ### Printing per week (Core)
 
@@ -179,69 +181,69 @@ Each Core week's corrected hours plus any other print in the same week (the Week
 
 A side-quest is printed and done in a buffer (rest-stop) week, or in a Core week only if that week's Core hours plus the side-quest hours stay ≤ 5 h (JOURNEY §4). **Headroom** = 5 h − the Core week total above (corrected Core hours plus any same-week extra print). Each side-quest is listed under the Core week of the station it branches from. **fits in its week**: its corrected hours are within that headroom. **buffer week only**: within the 90 g / 5 h caps but over the headroom, so it goes in a buffer week (or any later Core week whose headroom covers it). **not shippable until re-planned**: its corrected value is over 90 g or 5 h, so it is not printed in any week until its spec is re-planned.
 
-Side-quests: **42 fit in their week**, **20 buffer week only**, **0 not shippable until re-planned**.
+Side-quests: **43 fit in their week**, **19 buffer week only**, **0 not shippable until re-planned**.
 
 | week | station | Core week total h | headroom h | side-quest | corrected g | corrected h | check |
 |---|---|---|---|---|---|---|---|
 | 1 | MS-1 | 5.01 | -0.01 | MS+1 The Swinging-Pointer Scale | 55.0 | 2.68 | buffer week only |
-| 1 | MS-1 | 5.01 | -0.01 | MS+2 The Overflow Can Detective | 36.0 | 1.2 | buffer week only |
+| 1 | MS-1 | 5.01 | -0.01 | MS+2 The Overflow Can Detective | 67.1 | 2.71 | buffer week only |
 | 1 | MS-1 | 5.01 | -0.01 | MS+3 The Stretchy Weighing Scale | 15.6 | 0.68 | buffer week only |
-| 1 | MS-1 | 5.01 | -0.01 | MS+4 The Clicking Measuring Wheel | 51.0 | 1.8 | buffer week only |
-| 1 | MS-1 | 5.01 | -0.01 | MS+5 How Tall Is the Courtyard Tree? | 70.0 | 3.17 | buffer week only |
-| 2 | MC-1 | 2.83 | 2.17 | MC+1 The Click-Click Crane | 60.0 | 2.0 | fits in its week |
+| 1 | MS-1 | 5.01 | -0.01 | MS+4 The Clicking Measuring Wheel | 61.2 | 1.84 | buffer week only |
+| 1 | MS-1 | 5.01 | -0.01 | MS+5 How Tall Is the Courtyard Tree? | 61.9 | 2.21 | buffer week only |
+| 2 | MC-1 | 2.83 | 2.17 | MC+1 The Click-Click Crane | 43.0 | 1.94 | fits in its week |
 | 2 | MC-1 | 2.83 | 2.17 | MC+2 Turn It, Slide It | 39.7 | 1.82 | fits in its week |
-| 2 | MC-1 | 2.83 | 2.17 | MC+3 The Screw That Turns a Wheel | 65.0 | 3.17 | buffer week only |
+| 2 | MC-1 | 2.83 | 2.17 | MC+3 The Screw That Turns a Wheel | 54.3 | 2.3 | buffer week only |
 | 2 | MC-1 | 2.83 | 2.17 | MC+4 Two Wheels, Two Speeds | 62.0 | 2.2 | buffer week only |
-| 2 | MC-1 | 2.83 | 2.17 | MC+5 The Floating Tower | 67.5 | 2.93 | buffer week only |
-| 4 | MA-1 | 2.17 | 2.83 | MA+1 How Many Pointy Cups Fill the Box? | 60.0 | 1.9 | fits in its week |
-| 4 | MA-1 | 2.17 | 2.83 | MA+2 The Two-Arm Drawing Machine | 48.0 | 1.5 | fits in its week |
-| 4 | MA-1 | 2.17 | 2.83 | MA+3 Soap Film Shortcuts | 62.5 | 3.42 | buffer week only |
-| 4 | MA-1 | 2.17 | 2.83 | MA+4 The Bridge That Holds Itself Up | 52.0 | 1.6 | fits in its week |
-| 4 | MA-1 | 2.17 | 2.83 | MA+5 The Oval-Drawing Machine | 39.0 | 1.3 | fits in its week |
+| 2 | MC-1 | 2.83 | 2.17 | MC+5 The Floating Tower | 30.1 | 1.86 | fits in its week |
+| 4 | MA-1 | 2.17 | 2.83 | MA+1 How Many Pointy Cups Fill the Box? | 59.6 | 2.0 | fits in its week |
+| 4 | MA-1 | 2.17 | 2.83 | MA+2 The Two-Arm Drawing Machine | 23.5 | 1.39 | fits in its week |
+| 4 | MA-1 | 2.17 | 2.83 | MA+3 Soap Film Shortcuts | 35.5 | 1.42 | fits in its week |
+| 4 | MA-1 | 2.17 | 2.83 | MA+4 The Bridge That Holds Itself Up | 49.0 | 1.72 | fits in its week |
+| 4 | MA-1 | 2.17 | 2.83 | MA+5 The Oval-Drawing Machine | 39.5 | 1.71 | fits in its week |
 | 8 | FL-1 | 0.73 | 4.27 | FL+1 The Water-Muscle Arm | 68.0 | 2.2 | fits in its week |
-| 8 | FL-1 | 0.73 | 4.27 | FL+2 The Claw Game | 65.0 | 2.1 | fits in its week |
+| 8 | FL-1 | 0.73 | 4.27 | FL+2 The Claw Game | 46.0 | 1.81 | fits in its week |
 | 8 | FL-1 | 0.73 | 4.27 | FL+3 Beetle Boats | 63.4 | 1.94 | fits in its week |
 | 8 | FL-1 | 0.73 | 4.27 | FL+4 The Squeeze Pump | 68.8 | 3.42 | fits in its week |
 | 8 | FL-1 | 0.73 | 4.27 | FL+5 Three Fish, Three Depths | 67.0 | 2.2 | fits in its week |
-| 16 | OP-1 | 2.05 | 2.95 | OP+1 The Turn-Dark Window | 40.0 | 1.95 | fits in its week |
+| 16 | OP-1 | 2.05 | 2.95 | OP+1 The Turn-Dark Window | 36.2 | 1.26 | fits in its week |
 | 16 | OP-1 | 2.05 | 2.95 | OP+2 Rainbows Inside Plastic | 47.5 | 2.32 | fits in its week |
 | 16 | OP-1 | 2.05 | 2.95 | OP+3 The Lens Rail | 29.0 | 1.0 | fits in its week |
-| 16 | OP-1 | 2.05 | 2.95 | OP+4 How Big Is the Pinhole Picture? | 39.0 | 1.4 | fits in its week |
-| 16 | OP-1 | 2.05 | 2.95 | OP+5 The Spinning Picture Drum | 65.0 | 3.54 | buffer week only |
-| 18 | AC-1 | 1.17 | 3.83 | AC+1 The Wave Ladder | 59.0 | 1.8 | fits in its week |
-| 18 | AC-1 | 1.17 | 3.83 | AC+2 Three Sizes of Whistle | 52.5 | 2.93 | fits in its week |
-| 18 | AC-1 | 1.17 | 3.83 | AC+3 The String Telephone | 43.0 | 1.4 | fits in its week |
+| 16 | OP-1 | 2.05 | 2.95 | OP+4 How Big Is the Pinhole Picture? | 61.4 | 2.28 | fits in its week |
+| 16 | OP-1 | 2.05 | 2.95 | OP+5 The Spinning Picture Drum | 62.9 | 2.07 | fits in its week |
+| 18 | AC-1 | 1.17 | 3.83 | AC+1 The Wave Ladder | 53.1 | 2.59 | fits in its week |
+| 18 | AC-1 | 1.17 | 3.83 | AC+2 Two Sizes of Whistle | 30.6 | 1.08 | fits in its week |
+| 18 | AC-1 | 1.17 | 3.83 | AC+3 The String Telephone | 42.4 | 1.37 | fits in its week |
 | 18 | AC-1 | 1.17 | 3.83 | AC+4 Tubes That Sing When You Blow | 43.0 | 1.4 | fits in its week |
 | 18 | AC-1 | 1.17 | 3.83 | AC+5 The Copycat Comb | 67.5 | 2.4 | fits in its week |
-| 24 | DY-1 | 3.73 | 1.27 | DY+1 Two Paths to the Target | 56.0 | 1.9 | buffer week only |
+| 24 | DY-1 | 3.73 | 1.27 | DY+1 Two Paths to the Target | 53.2 | 2.67 | buffer week only |
 | 24 | DY-1 | 3.73 | 1.27 | DY+2 The Counterweight Thrower | 55.0 | 1.7 | buffer week only |
 | 24 | DY-1 | 3.73 | 1.27 | DY+3 The Geared Top Launcher | 67.0 | 2.1 | buffer week only |
-| 24 | DY-1 | 3.73 | 1.27 | DY+4 The Windmill Lifter | 59.0 | 1.8 | buffer week only |
-| 24 | DY-1 | 3.73 | 1.27 | DY+5 The Ice Cube Race | 71.0 | 2.2 | buffer week only |
-| 24 | DY-1 | 3.73 | 1.27 | DY+6 The Card-Plate Glider | 37.5 | 1.95 | buffer week only |
+| 24 | DY-1 | 3.73 | 1.27 | DY+4 The Windmill Lifter | 33.7 | 1.87 | buffer week only |
+| 24 | DY-1 | 3.73 | 1.27 | DY+5 The Ice Cube Race | 57.9 | 1.82 | buffer week only |
+| 24 | DY-1 | 3.73 | 1.27 | DY+6 The Card-Plate Glider | 44.9 | 1.79 | buffer week only |
 | 24 | DY-1 | 3.73 | 1.27 | DY+7 The Printed Dart Glider | 57.5 | 3.42 | buffer week only |
-| 26 | EM-1 | 2.88 | 2.12 | EM+1 How Far Does the Magnet Reach? | 33.0 | 1.1 | fits in its week |
-| 26 | EM-1 | 2.88 | 2.12 | EM+2 Weighing an Invisible Pull | 58.0 | 1.8 | fits in its week |
+| 26 | EM-1 | 2.88 | 2.12 | EM+1 How Far Does the Magnet Reach? | 58.7 | 1.8 | fits in its week |
+| 26 | EM-1 | 2.88 | 2.12 | EM+2 Weighing an Invisible Pull | 66.7 | 2.28 | buffer week only |
 | 26 | EM-1 | 2.88 | 2.12 | EM+3 What Stops the Magnet's Pull? | 70.0 | 2.81 | buffer week only |
-| 26 | EM-1 | 2.88 | 2.12 | EM+4 Leaves That Push Apart | 50.0 | 2.2 | buffer week only |
-| 26 | EM-1 | 2.88 | 2.12 | EM+5 Charge You Can Carry | 47.0 | 1.6 | fits in its week |
-| 32 | CH-1 | 1.65 | 3.35 | CH+1 The Goo That Fights Back | 47.5 | 2.07 | fits in its week |
-| 32 | CH-1 | 1.65 | 3.35 | CH+2 The Sieve Tower | 38.0 | 1.2 | fits in its week |
+| 26 | EM-1 | 2.88 | 2.12 | EM+4 Leaves That Push Apart | 25.6 | 0.8 | fits in its week |
+| 26 | EM-1 | 2.88 | 2.12 | EM+5 Charge You Can Carry | 38.7 | 2.42 | buffer week only |
+| 32 | CH-1 | 1.65 | 3.35 | CH+1 The Goo That Fights Back | 17.0 | 1.86 | fits in its week |
+| 32 | CH-1 | 1.65 | 3.35 | CH+2 The Sieve Tower | 54.1 | 1.81 | fits in its week |
 | 32 | CH-1 | 1.65 | 3.35 | CH+3 The Fizz Press | 50.0 | 1.83 | fits in its week |
-| 32 | CH-1 | 1.65 | 3.35 | CH+4 Molecules You Can Hold | 70.0 | 2.3 | fits in its week |
-| 32 | CH-1 | 1.65 | 3.35 | CH+5 The Crystal Garden Tray | 65.0 | 2.68 | fits in its week |
+| 32 | CH-1 | 1.65 | 3.35 | CH+4 Molecules You Can Hold | 67.0 | 2.41 | fits in its week |
+| 32 | CH-1 | 1.65 | 3.35 | CH+5 The Crystal Garden Tray | 40.5 | 1.15 | fits in its week |
 | 33 | BI-1 | 1.58 | 3.42 | BI+1 Light from Below | 55.0 | 2.44 | fits in its week |
-| 33 | BI-1 | 1.58 | 3.42 | BI+2 The Bottle That Breathes | 45.0 | 1.95 | fits in its week |
-| 33 | BI-1 | 1.58 | 3.42 | BI+3 Damp or Dry? A Minibeast Choice | 35.0 | 1.2 | fits in its week |
+| 33 | BI-1 | 1.58 | 3.42 | BI+2 The Bottle That Breathes | 21.4 | 1.35 | fits in its week |
+| 33 | BI-1 | 1.58 | 3.42 | BI+3 Damp or Dry? A Minibeast Choice | 50.1 | 1.55 | fits in its week |
 | 33 | BI-1 | 1.58 | 3.42 | BI+4 The Pulse Pointer | 32.5 | 1.46 | fits in its week |
 | 33 | BI-1 | 1.58 | 3.42 | BI+5 The Window Bee Hotel | 66.0 | 2.1 | fits in its week |
-| 41 | PL-1 | 2.3 | 2.7 | PL+1 Stars on the Ceiling | 63.0 | 2.1 | fits in its week |
-| 41 | PL-1 | 2.3 | 2.7 | PL+2 The Shake Table Towers | 66.0 | 2.2 | fits in its week |
+| 41 | PL-1 | 2.3 | 2.7 | PL+1 Stars on the Ceiling | 48.2 | 1.66 | fits in its week |
+| 41 | PL-1 | 2.3 | 2.7 | PL+2 The Shake Table Towers | 68.5 | 2.08 | fits in its week |
 | 41 | PL-1 | 2.3 | 2.7 | PL+3 The Crank-Turned Sky Machine | 60.0 | 1.9 | fits in its week |
 | 41 | PL-1 | 2.3 | 2.7 | PL+4 The Weather Pointer | 62.5 | 2.93 | buffer week only |
-| 41 | PL-1 | 2.3 | 2.7 | PL+5 Count the Wind | 55.0 | 1.8 | fits in its week |
+| 41 | PL-1 | 2.3 | 2.7 | PL+5 Count the Wind | 55.7 | 2.98 | buffer week only |
 | 42 | LO-1 | 1.49 | 3.51 | LO+1 The Marble Adding Machine | 61.0 | 1.9 | fits in its week |
 | 42 | LO-1 | 1.49 | 3.51 | LO+2 The Marble Computer That Stops by Itself | 50.0 | 1.6 | fits in its week |
 | 42 | LO-1 | 1.49 | 3.51 | LO+3 The Slide-and-Peg Computer | 55.0 | 1.9 | fits in its week |
-| 42 | LO-1 | 1.49 | 3.51 | LO+4 The Five-and-One Bead Counter | 47.0 | 1.6 | fits in its week |
-| 42 | LO-1 | 1.49 | 3.51 | LO+5 Push-Stick Logic Gates | 66.0 | 2.0 | fits in its week |
+| 42 | LO-1 | 1.49 | 3.51 | LO+4 The Five-and-One Bead Counter | 36.8 | 1.58 | fits in its week |
+| 42 | LO-1 | 1.49 | 3.51 | LO+5 Push-Stick Logic Gates | 46.7 | 1.6 | fits in its week |
