@@ -109,11 +109,11 @@ These are the top 5 KEEP or MODIFY items per matrix row with a triage score of a
 | EM+3 | EM-1 | Physics kit family: Magnipulation (CAND-079) | R05 | 6-8,9-12 | 1 | 0 (reuses the EM-1 magnet) |
 | EM+4 | EM-1 | Physics kit family: Electrostatics (CAND-086) | R05 | 6-8,9-12 | 2 | 0 |
 | EM+5 | EM-1 | Charge and Carry: foam-plate electrophorus with pie-pan plat (CAND-325) | R05 | 9-12 | 2 | 0 |
-| DY+1 | DY-1 | STEM kit family: Projectile Cannon (CAND-107) | R06 | 9-12 | 2 | 0 |
+| DY+1 | DY-1 | STEM kit family: Projectile Cannon (CAND-107) | R06 | 6-8,9-12 | 2 | 0 |
 | DY+2 | DY-1 | Mini popsicle-stick trebuchet with AA-battery counterweight  (CAND-186) | R06 | 9-12 | 2 | 0 |
 | DY+3 | DY-1 | Pull-starter + 12:1 printed gear-train launcher for spinning (CAND-209) | R06 | 9-12 | 2 | 0 |
 | DY+4 | DY-1 | Wind Generator, 055927 (CAND-044) | R06 | 6-8,9-12 | 2 | 0 |
-| DY+5 | DY-1 | Physics kit family: Heat Transfer (CAND-076) | R06 | 6-8,9-12 | 2 | 0 |
+| DY+5 | DY-1 | Physics kit family: Heat Transfer (CAND-076) | R06 | 6-8,9-12 | 1 | 0 |
 | DY+6 | DY-1 | FPG-9 foam-plate glider with penny ballast, up-bent elevons  (CAND-453) | R06 | 6-8,9-12 | 1 | 2 |
 | DY+7 | DY-1 | One-piece Fusion 360 plastic dart glider designed by a 7th g (CAND-451) | R06 | 9-12 | 2 | 0 |
 | CH+1 | CH-1 | Oobleck: Bring Science Home (Scientific American) (CAND-280) | R07 | 6-8,9-12 | 1 | 0 |
